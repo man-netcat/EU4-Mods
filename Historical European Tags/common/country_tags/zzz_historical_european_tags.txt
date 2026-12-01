@@ -30,6 +30,9 @@ URW = "countries/Urach.txt"
 FRE = "countries/Freising.txt"
 ZEA = "countries/Zeeland.txt"
 GRN = "countries/Groningen.txt"
+# Oversticht: the lands beyond the IJssel held by the Bishop of Utrecht;
+# releasable from province 4381 (Oversticht), not a second bishopric.
+OVS = "countries/Oversticht.txt"
 FRB = "countries/Freiburg.txt"
 VID = "countries/Vidin.txt"
 DOB = "countries/Dobruja.txt"

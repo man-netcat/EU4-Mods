@@ -1,0 +1,74 @@
+# Oversticht. The lands beyond the IJssel held by the Bishop of Utrecht:
+# Salland, Twente and the northern drift lands, with Zwolle, Deventer and
+# Kampen. The bishop governed them through a stadtholder and a landdag, and
+# the three cities often dealt with Gelre behind his back. The landdag is
+# what a released Oversticht represents: a provincial estate that has ceased
+# to obey the bishop, not a second bishopric.
+
+graphical_culture = westerngfx
+
+color = { 168 38 52 }
+
+revolutionary_colors = { 10 0 10 }
+
+historical_score = 200
+
+historical_idea_groups = {
+	defensive_ideas
+	trade_ideas
+	economic_ideas
+	offensive_ideas
+	quantity_ideas
+	administrative_ideas
+	innovative_ideas
+	quality_ideas
+}
+
+historical_units = {
+	western_medieval_infantry
+	western_medieval_knights
+	western_men_at_arms
+	swiss_landsknechten
+	dutch_maurician
+	austrian_tercio
+	austrian_grenzer
+	austrian_white_coat
+	prussian_uhlan
+	mixed_order_infantry
+	open_order_cavalry
+	napoleonic_square
+	napoleonic_lancers
+}
+
+monarch_names = {
+	"Herman #0" = 25
+	"Jacob #0" = 20
+	"Willem #0" = 20
+	"Jan #0" = 20
+	"Gerrit #0" = 15
+	"Roelof #0" = 15
+	"Hendrik #0" = 15
+	"Dirk #0" = 15
+
+	"Maria #0" = -1
+	"Anna #0" = -1
+	"Margaretha #0" = -1
+}
+
+leader_names = {
+	"van Zwolle" "van Deventer" "van Kampen" "van Voorst"
+	"van Diepholt" "van Bentheim" "van Lippe" "van Ommen"
+	"ter Horst" "van Raalte" "van Hardenberg" "van Almelo"
+}
+
+ship_names = {
+	"Zwolle" "Deventer" "Kampen" "IJssel" "Vecht" "Zwarte Water"
+}
+
+army_names = {
+	"Landdag Army"
+}
+
+fleet_names = {
+	"IJssel Flotilla"
+}

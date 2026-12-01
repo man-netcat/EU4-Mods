@@ -86,3 +86,24 @@ Example: STR (Bavaria-Straubing) with Bavarian cantons.
   BL: FRA.tga resized to 128x128. BR: solid gules.
 - FRA.tga source: "WappenWiki Flags for EUIV - Custom" mod gfx/flags/FRA.tga
   (the semy of fleurs-de-lis on azure).
+
+## OVS (Oversticht) — lion and wavy IJssel on Or
+
+- Blazon: or, a lion rampant gules, armed and langued azure, over a fesse
+  wavy azure. The arms of modern Overijssel are the historic Oversticht
+  arms: the Utrecht lion crossed by the blue wavy IJssel.
+- Source: WappenWiki `https://wappenwiki.org/images/2/2e/Overijssel.svg`,
+  kept in `tools/flags-research/svg-sources/OVS_Overijssel_wappenwiki.svg`.
+  The live URL is behind Cloudflare; the local copy came from Wayback
+  snapshot `20251228063735`.
+- The SVG is layered: `root[0]` holds the Or field and the Azure fesse path,
+  `root[1]` holds the 148-element lion, and `root[2]` is the shield-border
+  polygon. Render only the fesse and the lion group at 1536 px. Their black
+  outlines are kept; only the Or field and the shield border are dropped.
+- The fesse is cropped in x to its Azure fill so blue, not the old shield
+  edge stroke, lands on the canvas edges. It is then stretched to the full
+  256 px width while its wavy top and bottom strokes stay intact. The lion
+  is fitted within 236x230 px, centred 8 px below the middle, and painted
+  over the fesse (the source painting order).
+- Final flag: ~72% Or, 16% Gules, 13% Azure, plus ~850 black outline pixels.
+- Builder: `tools/flags-research/build_ovs_flag.py`.

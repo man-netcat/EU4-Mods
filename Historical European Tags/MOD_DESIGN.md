@@ -65,18 +65,18 @@ do not strip the BOM or transliterate names.
 
 ## Tags in this mod
 
-74 tags are registered in `common/country_tags/zzz_historical_european_tags.txt`.
+75 tags are registered in `common/country_tags/zzz_historical_european_tags.txt`.
 All are unique to the base game and to this mod.
 
 ```
 ALV ARS ATN BRL CGR CIL DOB DOR FAE FDA FRB FRC FRE GOR GRL GRN GTN GTY
 GZR HLS HOY JMT JUL KAK KRB KRN KTN KUY KZN LGN LIM LUD LXM MRB MST MTZ
-NAM NMB NVO OCC ORA ORK OSL OST PBH PSG PST RAV RCB REV SKN SLA SML STG
+NAM NMB NVO OCC ORA ORK OSL OST OVS PBH PSG PST RAV RCB REV SKN SLA SML STG
 STR SXN SYE TCK TPL TSR URG URW VBO VBT VDN VGL VID WEI WRC WRM ZEA ZEM
 ZUR ZWE
 ```
 
-65 of the 74 have at least one core province and are therefore releasable.
+66 of the 75 have at least one core province and are therefore releasable.
 
 Nine tags have no core and exist only as the target of a form decision:
 
@@ -108,13 +108,34 @@ SLA: 152, 1767, 4756    SML: 3, 4166          TPL: 378, 4297
 VGL: 7, 4163
 ```
 
+## Oversticht: releasable from Utrecht
+
+`OVS` is a releasable, not a resident 1444 vassal. Vanilla province 4381
+(Oversticht, Zwolle) is owned by `UTR` and Utrecht's capital is 98, so 4381
+passes the capital rule in the same way that Zeeland (96) does under Holland.
+Province 4381 carries `add_core = OVS`; there is no `vassal` block for UTR.
+
+The bishop ruled both the Nedersticht and the Oversticht, administering the
+eastern lands through a stadtholder and a landdag. A released Oversticht
+represents that provincial estate breaking with the bishop, not a second
+prince-bishopric. It is therefore a monarchy with `feudalism_reform`, dutch,
+catholic, HRE, rank 1, `fixed_capital = 4381` and generic idea groups.
+
+The flag is the WappenWiki Overijssel arms — Or, a lion rampant Gules armed
+and langued Azure, over a fesse wavy Azure. The Or field and the shield
+border are dropped, but the black outlines on both charges are kept. The
+fesse is stretched to both edges of the square; the lion stays centred on
+top of it. The builder is `tools/flags-research/build_ovs_flag.py`; the
+source and blazon are recorded in `tools/flags-research/source-manifest.csv`
+and `tools/FLAG_NOTES.md`.
+
 ## Known gaps
 
 These are unfinished, not intentional. Fix them when touching the file.
 
-- **Only 8 of 74 tags have a national idea group.** `CGR`, `FAE`, `GRL`,
+- **Only 8 of 75 tags have a national idea group.** `CGR`, `FAE`, `GRL`,
   `KAK`, `ORK`, `REV`, `SLA` and `URG` have a `<TAG>_ideas = {` block in
-  `common/ideas/historical_european_tags_country_ideas.txt`. The other 66
+  `common/ideas/historical_european_tags_country_ideas.txt`. The other 67
   have `<TAG>_ideas:` localisation but no block, so they fall back to the
   generic idea groups listed in their `common/countries/` file. An idea
   group is not required for the game to load, so this is cosmetic.
@@ -310,7 +331,7 @@ a country:
 python3 tools/verify_releasables.py
 ```
 
-Current baseline is 74 tags, 54 FAIL, 36 WARN. The failures are mostly
+Current baseline is 75 tags, 55 FAIL, 36 WARN. The failures are mostly
 known data-quality items in the basegame province set, not mod errors; the
 checks that guard the mod's own rules (decision cultures exist, culture
 keys are real, decision areas exist, palette indices in range) all pass.

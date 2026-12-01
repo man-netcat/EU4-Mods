@@ -1,0 +1,10 @@
+government = monarchy
+add_government_reform = feudalism_reform
+government_rank = 1
+technology_group = western
+primary_culture = dutch
+religion = catholic
+capital = 4381	# Oversticht (Zwolle)
+fixed_capital = 4381
+
+#releasable from province 4381, held by UTR at the start
