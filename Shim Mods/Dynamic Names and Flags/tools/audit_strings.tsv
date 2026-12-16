@@ -1,0 +1,975 @@
+tag	base_name	adj	rank_key	rank_text	construction_key	final_name	ctx
+REB	Rebels	Rebel Alliance	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Rebels	hist
+PIR	Pirates	Pirate	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Pirates	hist
+NAT	Natives	Native	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Natives	hist
+SWE	Sweden	Swedish	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Sweden	hist
+DAN	Denmark	Danish	rank_kingdom	Kingdom	redux_archkingdom	Arch-Kingdom of Denmark	hist
+FIN	Finland	Finnish	rank_duchy	Duchy	redux_grand_duchy	Grand Duchy of Finland	hist
+GOT	Gotland	Gotland	rank_duchy	Duchy	redux_duchy_2	Duchy of Gotland	hist
+NOR	Norway	Norwegian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Norway	hist
+SHL	Holstein	Holsteinian	rank_duchy	Duchy	redux_county_2	County of Holstein	hist
+SCA	Scandinavia	Scandinavian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Scandinavia	hist
+EST	Estonia	Estonian	rank_duchy	Duchy	redux_duchy_2	Duchy of Estonia	hist
+LVA	Latvia	Latvian	rank_duchy	Duchy	redux_duchy_2	Duchy of Latvia	hist
+LTG	Latgalia	Latgalian	rank_duchy	Duchy	redux_duchy_2	Duchy of Latgalia	hist
+SMI	Sápmi	Sámi	rank_duchy	Duchy	redux_chiefdom_2	Sámi Chiefdom	hist
+KRL	Karelia	Karelian	rank_duchy	Duchy	redux_chiefdom_2	Karelian Chiefdom	hist
+ICE	Iceland	Icelandic	rank_kingdom_republic	Republic	redux_republic	Republic of Iceland	hist
+ACH	Achaea	Achaean	rank_duchy	Duchy	redux_duchy_2	Duchy of Achaea	hist
+ALB	Albania	Albanian	rank_duchy	Duchy	redux_princedom_2	Princedom of Albania	hist
+ATH	Athens	Athenian	rank_duchy	Duchy	redux_duchy_2	Duchy of Athens	hist
+BOS	Bosnia	Bosnian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Bosnia	hist
+BUL	Bulgaria	Bulgarian	rank_kingdom_tsar	Tsardom	redux_kingdom_6	Kingdom of Bulgaria	hist
+BYZ	Byzantium	Byzantine	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Byzantine Empire	hist
+LAE	Latin Empire	Latin	rank_empire	Empire	country_name_construction_name	Latin Empire	hist
+CEP	Corfu	Corfiote	rank_county_palatine	County Palatine	redux_duchy_2	Duchy of Corfu	hist
+CRO	Croatia	Croatian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Croatia	hist
+CRT	Candia	Candian	rank_kingdom_candia	Kingdom	redux_duchy_2	Duchy of Candia	hist
+CYP	Cyprus	Cypriot	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Cyprus	hist
+DAL	Dalmatia	Dalmatian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Dalmatia	hist
+EPI	Epirus	Epirote	rank_kingdom_despotate	Despotate	redux_despotate	Despotate of Epirus	hist
+GRE	Greece	Greek	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Greece	hist
+KNI	Knights Hospitaller	Hospitaller	rank_duchy_order	Order		Knights Hospitaller	hist
+MOE	Morea	Achaean	rank_kingdom_despotate	Despotate	redux_despotate	Despotate of Morea	hist
+MOL	Moldavia	Moldavian	rank_duchy_principality	Principality	redux_principality_eastern	Principality of Moldavia	hist
+MON	Montenegro	Montenegrin	rank_duchy	Duchy	redux_despotate	Despotate of Montenegro	hist
+NAX	Naxos	Naxian	rank_duchy	Duchy	redux_duchy_2	Duchy of Naxos	hist
+RAG	Ragusa	Ragusan	rank_duchy_republic	Republic	redux_republic	Republic of Ragusa	hist
+RMN	Romania	Romanian	rank_kingdom	Kingdom	redux_principality_eastern	Principality of Romania	hist
+SER	Serbia	Serbian	rank_kingdom_despotate	Despotate	redux_kingdom_6	Kingdom of Serbia	hist
+TRA	Transylvania	Transylvanian	rank_duchy	Duchy	redux_duchy_2	Duchy of Transylvania	hist
+WAL	Wallachia	Wallachian	rank_duchy_principality	Principality	redux_principality_eastern	Principality of Wallachia	hist
+HUN	Hungary	Hungarian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Hungary	hist
+SLO	Nitra	Nitran	rank_duchy	Duchy	redux_duchy_2	Duchy of Nitra	hist
+TUR	Ottomans	Ottoman	rank_sublime_state	State	country_name_construction_prefix_adjective_rank	Sublime Ottoman State	hist
+CNN	Clanricarde	Clanricarde	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Clanricarde	hist
+CRN	Cornwall	Cornish	rank_duchy	Duchy	redux_duchy_2	Duchy of Cornwall	hist
+ENG	England	English	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of England	hist
+LEI	Leinster	Leinstrian	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Leinster	hist
+IRE	Éire	Éireann	rank_kingdom	Kingdom	redux_high_kingdom	High Kingdom of Éire	hist
+MNS	Thomond	Thomond	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Thomond	hist
+SCO	Scotland	Scottish	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Scotland	hist
+TYR	Tyrone	Tyronen	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Tyrone	hist
+WLS	Cymru	Cymreig	rank_duchy_principality	Principality	redux_wls_principality	Principality of Cymru	hist
+NOL	Northumberland	Northumbrian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Northumberland	hist
+GBR	Great Britain	British	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Great Britain	hist
+AVE	Angevin Kingdom	Angevin	rank_kingdom	Kingdom	country_name_construction_name	Angevin Kingdom	hist
+MTH	Meath	Meathian	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Meath	hist
+ULS	Ulster	Ulster	rank_duchy	Duchy	redux_earldom	Earldom of Ulster	hist
+DMS	Desmond	Desmond	rank_duchy	Duchy	redux_earldom	Earldom of Desmond	hist
+SLN	Sligo	Sligo	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Sligo	hist
+KID	Kildare	Kildarian	rank_duchy	Duchy	redux_earldom	Earldom of Kildare	hist
+HSC	Moray	Morayvian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Moray	hist
+ORD	Ormond	Ormond	rank_duchy	Duchy	redux_earldom	Earldom of Ormond	hist
+TRY	Tyrconnell	Tyrconnell	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Tyrconnell	hist
+FLY	Offaly	Offaly	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Offaly	hist
+MCM	Munster	Munsterian	rank_duchy	Duchy	redux_kingdom_4	Kingdom of Munster	hist
+KOI	Mann	Manx	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Mann	hist
+LOI	Isles	Isles	rank_duchy_lordship	Lordship	redux_lordship	Lordship of Isles	hist
+EIC	East India Company	East Indian	rank_kingdom_commonwealth_british_republic	Commonwealth	redux_trade_company	East Indian Company	hist
+BRZ	Brazil	Brazilian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Brazil	hist
+CAN	Canada	Canadian	rank_kingdom_commonwealth_british_republic	Commonwealth	redux_republic	Republic of Canada	hist
+CHL	Chile	Chilean	rank_empire_republic	Republic	country_name_construction_prefix_adjective_rank	Imperial Chilean Republic	hist
+COL	Colombia	Colombian	rank_kingdom_republic	Republic	redux_republic	Republic of Colombia	hist
+HAT	Haiti	Haitian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Haiti	hist
+LAP	La Plata	La Platan	rank_kingdom_republic	Republic	redux_republic	Republic of La Plata	hist
+LOU	Louisiana	Louisianan	rank_kingdom_republic	Republic	redux_republic	Republic of Louisiana	hist
+MEX	Mexico	Mexican	rank_kingdom_republic	Republic	redux_republic	Republic of Mexico	hist
+PEU	Peru	Peruvian	rank_kingdom_republic	Republic	redux_republic	Republic of Peru	hist
+PRG	Paraguay	Paraguayan	rank_kingdom_republic	Republic	redux_republic	Republic of Paraguay	hist
+QUE	Quebec	Quebec	rank_kingdom_republic	Republic	redux_republic	Republic of Quebec	hist
+CAM	United Central America	Central American	rank_kingdom_republic	Republic	redux_republic	Republic of United Central America	hist
+USA	America	American	rank_kingdom_united_states	States	redux_usa	United States of America	hist
+VNZ	Venezuela	Venezuelan	rank_kingdom_republic	Republic	redux_republic	Republic of Venezuela	hist
+AUS	Australia	Australian	rank_kingdom_commonwealth_british_republic	Commonwealth	redux_republic	Republic of Australia	hist
+CAL	California	Californian	rank_kingdom_republic	Republic	redux_republic	Republic of California	hist
+TEX	Texas	Texan	rank_kingdom_republic	Republic	redux_republic	Republic of Texas	hist
+CSC	Cascadia	Cascadian	rank_kingdom_commonwealth_british_republic	Commonwealth	redux_republic	Republic of Cascadia	hist
+ALA	Alaska	Alaskan	rank_kingdom_republic	Republic	redux_republic	Republic of Alaska	hist
+NZL	New Zealand	New Zealand	rank_kingdom_commonwealth_british_republic	Commonwealth	redux_republic	Republic of New Zealand	hist
+ILI	Illinois	Illinoisan	rank_kingdom_republic	Republic	redux_republic	Republic of Illinois	hist
+FLO	Florida	Floridian	rank_kingdom_republic	Republic	redux_republic	Republic of Florida	hist
+VRM	Vermont	Vermonter	rank_kingdom_republic	Republic	redux_republic	Republic of Vermont	hist
+SNA	Sonora	Sonoran	rank_kingdom_republic	Republic	redux_republic	Republic of Sonora	hist
+WSI	West Indies	Caribbean	rank_kingdom_commonwealth_british_republic	Commonwealth	redux_republic	Republic of West Indies	hist
+CUB	Cuba	Cuban	rank_kingdom_republic	Republic	redux_republic	Republic of Cuba	hist
+DNZ	Danzig	Danzig	rank_duchy_republic	Republic	redux_republic	Republic of Danzig	hist
+KRA	Krakow	Krakowian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Krakow	hist
+LIT	Lithuania	Lithuanian	rank_kingdom_grand_duchy_LIT	Grand Duchy	redux_grand_duchy	Grand Duchy of Lithuania	hist
+LIV	Livonian Order	Livonian	rank_duchy_order	Order		Livonian Order	hist
+MAZ	Mazovia	Mazovian	rank_duchy	Duchy	redux_duchy_2	Duchy of Mazovia	hist
+POL	Poland	Polish	rank_kingdom	Kingdom	country_name_construction_crown	Kingdom of Poland	hist
+PRU	Prussia	Prussian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Prussia	hist
+KUR	Courland	Courlandish	rank_duchy	Duchy	redux_duchy_2	Duchy of Courland	hist
+RIG	Riga	Rigan	rank_duchy_bishopric	Prince-Archbishopric	redux_bishopric	Bishopric of Riga	hist
+TEU	Teutonic Order	Teutonic	rank_duchy_order	Order		Teutonic Order	hist
+PLC	Poland-Lithuania	Polish-Lithuanian	rank_kingdom_commonwealth_polish_lithuanian	Commonwealth	country_name_construction_prefix_adjective_rank	Polish-Lithuanian Commonwealth	hist
+VOL	Volhynia	Volhynian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Volhynia	hist
+KIE	Kyiv	Kyivan	rank_duchy	Duchy	redux_principality	Principality of Kyiv	hist
+CHR	Chernihiv	Chernihivian	rank_duchy	Duchy	redux_principality	Principality of Chernihiv	hist
+OKA	Odoyev	Odoyevian	rank_duchy	Duchy	redux_principality	Principality of Odoyev	hist
+ALE	Alençon	Alençon	rank_duchy	Duchy	redux_duchy_2	Duchy of Alençon	hist
+ALS	Strasbourgum	Strasbourgian	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Strasbourgum	hist
+AMG	Armagnac	Armagnac	rank_duchy	Duchy	redux_appanage	Appanage of Armagnac	hist
+AUV	Auvergne	Auvergnese	rank_duchy	Duchy	redux_appanage	Appanage of Auvergne	hist
+AVI	Avignon	Avignonese	rank_duchy_bishopric	Prince-Archbishopric	redux_bishopric	Bishopric of Avignon	hist
+BOU	Bourbon	Bourbonnean	rank_duchy	Duchy	redux_appanage	Appanage of Bourbon	hist
+BRI	Brittany	Breton	rank_duchy	Duchy	redux_duchy_2	Duchy of Brittany	hist
+BUR	Burgundy	Burgundian	rank_duchy	Duchy	redux_duchy_2	Duchy of Burgundy	hist
+CHP	Champagne	Champagnian	rank_duchy	Duchy	redux_appanage	Appanage of Champagne	hist
+COR	Corsica	Corsican	rank_duchy	Duchy	redux_county_2	County of Corsica	hist
+DAU	Viennois	Viennois	rank_duchy_dauphiny	Dauphinate	country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank	Dauphinate of Viennois	hist
+FOI	Foix	Foixian	rank_duchy	Duchy	redux_appanage	Appanage of Foix	hist
+FRA	France	French	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of France	hist
+GUY	Gascony	Gascon	rank_duchy	Duchy	redux_appanage	Appanage of Gascony	hist
+NEV	Nevers	Neveriase	rank_duchy	Duchy	redux_duchy_2	Duchy of Nevers	hist
+NRM	Normandy	Norman	rank_duchy	Duchy	redux_appanage	Appanage of Normandy	hist
+ORL	Orleans	Orleanaise	rank_duchy	Duchy	redux_appanage	Appanage of Orleans	hist
+PIC	Picardy	Picardian	rank_duchy	Duchy	redux_duchy_2	Duchy of Picardy	hist
+PRO	Provence	Provencal	rank_duchy	Duchy	redux_duchy_2	Duchy of Provence	hist
+SPI	Piedmont	Piedmontese	rank_duchy	Duchy	redux_county_2	County of Piedmont	hist
+TOU	Toulouse	Toulousian	rank_duchy	Duchy	redux_appanage	Appanage of Toulouse	hist
+BER	Berry	Berrian	rank_duchy	Duchy	redux_appanage	Appanage of Berry	hist
+AAC	Aachen	Aachener	rank_duchy_free_city	City	redux_city	Imperial Free City of Aachen	hist
+ANH	Anhalt	Anhalter	rank_county	County	redux_county_2	County of Anhalt	hist
+ANS	Ansbach	Ansbacher	rank_county	County	redux_county_2	County of Ansbach	hist
+AUG	Augusta Vindelicorum	Augustanensis	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Augusta Vindelicorum	hist
+BAD	Baden	Badish	rank_county_margraviate	Margraviate	redux_county_2	County of Baden	hist
+BAV	Bavaria	Bavarian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Bavaria	hist
+BOH	Bohemia	Bohemian	rank_kingdom	Kingdom	redux_crown_czech	Crown of Bohemia	hist
+BRA	Brandenburg	Brandenburgian	rank_duchy	Duchy	redux_electorate	Electorate of Brandenburg	hist
+BRE	Bremen	Bremian	rank_duchy_free_city	City	redux_city	Imperial Free City of Bremen	hist
+BRU	Brunswick-Wolfenbüttel	Brunswickian	rank_duchy	Duchy	redux_county_2	County of Brunswick-Wolfenbüttel	hist
+EFR	East Frisia	East Frisian	rank_duchy_republic	Republic	country_name_construction_prefix_adjective_rank	East Frisian Republic	hist
+FRN	Frankfurt	Frankfurter	rank_duchy_free_city	City	redux_city	Imperial Free City of Frankfurt	hist
+GER	Germany	German	rank_empire	Empire	country_name_construction_prefix_adjective_rank	German Empire	hist
+HAB	Austria	Austrian	rank_duchy_archduchy	Archduchy	country_name_construction_prefix_adjective_rank	Austrian Archduchy	hist
+HAM	Hamburg	Hamburgian	rank_duchy_free_city	City	redux_city	Imperial Free City of Hamburg	hist
+HAN	Hanover	Hanoverian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Hanover	hist
+HES	Hesse	Hessian	rank_county_landgraviate	Landgraviate	redux_landgraviate	Landgraviate of Hesse	hist
+HLR	Holy Roman Empire	Imperial	rank_empire	Empire	country_name_construction_name	Holy Roman Empire	hist
+KLE	Cleves	Clevian	rank_duchy	Duchy	redux_county_2	County of Cleves	hist
+KOL	Cologne	Colognian	rank_duchy_bishopric	Prince-Archbishopric	redux_electorate_bishopric	Electoral Bishopric of Cologne	hist
+LAU	Saxe-Lauenburg	Saxe-Lauenburgian	rank_duchy	Duchy	redux_county_2	County of Saxe-Lauenburg	hist
+LOR	Lorraine	Lorrainian	rank_duchy	Duchy	redux_county_2	County of Lorraine	hist
+LUN	Brunswick-Lüneburg	Lüneburgian	rank_duchy	Duchy	redux_county_2	County of Brunswick-Lüneburg	hist
+MAG	Magdeburg	Magdeburgian	rank_duchy_bishopric	Prince-Archbishopric	redux_prince_bishopric	Prince-Bishopric of Magdeburg	hist
+MAI	Mainz	Mainzian	rank_duchy_bishopric	Prince-Archbishopric	redux_electorate_bishopric	Electoral Bishopric of Mainz	hist
+MEI	Meissen	Meissener	rank_county_margraviate	Margraviate	redux_county_2	County of Meissen	hist
+MKL	Mecklenburg	Mecklenburgian	rank_county	County	redux_county_2	County of Mecklenburg	hist
+MUN	Münster	Münster	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Münster	hist
+MVA	Moravia	Moravian	rank_duchy	Duchy	redux_county_2	County of Moravia	hist
+OLD	Oldenburg	Oldenburgian	rank_county	County	redux_county_2	County of Oldenburg	hist
+PAL	Rhine	Rhine	rank_duchy_palatinate	Palatinate	country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank	Palatinate of the Rhine	hist
+POM	Pomerania	Pomeranian	rank_duchy	Duchy	redux_county_2	County of Pomerania	hist
+SAX	Saxony	Saxon	rank_duchy	Duchy	redux_electorate	Electorate of Saxony	hist
+SIL	Silesia	Silesian	rank_duchy	Duchy	redux_county_2	County of Silesia	hist
+SLZ	Salzburg	Salzburgian	rank_duchy_bishopric	Prince-Archbishopric	redux_prince_bishopric	Prince-Bishopric of Salzburg	hist
+STY	Styria	Styrian	rank_duchy	Duchy	redux_county_2	County of Styria	hist
+SWI	Switzerland	Swiss	rank_confederation	Confederation	redux_swiss_confederacy	Swiss Confederacy	hist
+THU	Thuringia	Thuringian	rank_county_landgraviate	Landgraviate	redux_county_2	County of Thuringia	hist
+TIR	Tyrol	Tyrolean	rank_county	County	redux_county_2	County of Tyrol	hist
+TRI	Trier	Trierian	rank_duchy_bishopric	Prince-Archbishopric	redux_electorate_bishopric	Electoral Bishopric of Trier	hist
+ULM	Ulm	Ulmer	rank_duchy_free_city	City	redux_city	Imperial Free City of Ulm	hist
+WBG	Würzburg	Würzburgian	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Würzburg	hist
+WES	Westphalia	Westphalian	rank_kingdom_republic	Republic	redux_republic	Republic of Westphalia	hist
+WUR	Württemberg	Württemberger	rank_county	County	redux_county_2	County of Württemberg	hist
+NUM	Nuremberg	Nuremberger	rank_duchy_free_city	City	redux_city	Imperial Free City of Nuremberg	hist
+MEM	Memmingen	Memminger	rank_duchy_free_city	City	redux_city	Imperial Free City of Memmingen	hist
+VER	Verden	Verdenese	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Verden	hist
+NSA	Nassau	Nassau	rank_county	County	redux_county_2	County of Nassau	hist
+RVA	Dortmund	Dortmunder	rank_duchy_free_city	City	redux_city	Imperial Free City of Dortmund	hist
+DTT	Dithmarschen	Dithmarschian	rank_county_republic	Republic	redux_peasant_republic	Peasant Republic of Dithmarschen	hist
+AUH	Austria-Hungary	Austro-Hungarian	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Austro-Hungarian Empire	hist
+GMA	Great Moravia	Great Moravian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Great Moravia	hist
+ARA	Aragon	Aragonese	rank_kingdom_crown	Crown	country_name_construction_crown	Crown of Aragon	hist
+CAS	Castile	Castilian	rank_kingdom_crown	Crown	country_name_construction_crown	Crown of Castile	hist
+CAT	Catalonia	Catalonian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Catalonia	hist
+GRA	Granada	Granadan	rank_duchy_muslim_nasrids	Emirate	country_name_construction_sultanate	Nasrid Emirate of Granada	hist
+NAV	Navarre	Navarrese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Navarre	hist
+POR	Portugal	Portuguese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Portugal	hist
+SPA	Spain	Spanish	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Spain	hist
+GAL	Galicia	Galician	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Galicia	hist
+LON	León	Leonese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of León	hist
+ADU	Al-'Andalus	Andalusi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Al-'Andalus	hist
+VAL	Valencia	Valencian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Valencia	hist
+ASU	Asturias	Asturias	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Asturias	hist
+MJO	Mallorca	Mallorcan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Mallorca	hist
+AQU	Aquileia	Aquileian	rank_duchy_bishopric	Prince-Archbishopric	redux_bishopric	Bishopric of Aquileia	hist
+ETR	Etruria	Etrurian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Etruria	hist
+FER	Ferrara	Ferrarese	rank_duchy	Duchy	redux_county_2	County of Ferrara	hist
+GEN	Genoa	Genoese	rank_kingdom_republic_genoa	Republic	redux_republic	Republic of Genoa	hist
+ITA	Italy	Italian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Italy	hist
+MAN	Mantua	Mantovan	rank_duchy	Duchy	redux_county_2	County of Mantua	hist
+MLO	Milan	Milanese	rank_duchy	Duchy	redux_duchy_2	Duchy of Milan	hist
+MOD	Modena	Modenese	rank_duchy	Duchy	redux_county_2	County of Modena	hist
+NAP	Naples	Neapolitan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Naples	hist
+PAP	Papal States	Papal	rank_kingdom_papacy	Papacy	country_name_construction_name	Papal States	hist
+PAR	Parma	Parmesan	rank_county	County	redux_county_2	County of Parma	hist
+PIS	Pisa	Pisan	rank_county_republic	Republic	redux_republic	Republic of Pisa	hist
+SAR	Sardinia	Sardinian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Sardinia	hist
+SAV	Savoy	Savoyard	rank_duchy	Duchy	redux_duchy_2	Duchy of Savoy	hist
+SIC	Sicily	Sicilian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Sicily	hist
+SIE	Siena	Sienese	rank_county_republic	Republic	redux_republic	Republic of Siena	hist
+TUS	Tuscany	Tuscan	rank_duchy_republic	Republic	redux_republic	Republic of Tuscany	hist
+URB	Urbino	Urbinate	rank_duchy	Duchy	redux_duchy_2	Duchy of Urbino	hist
+VEN	Venice	Venetian	rank_kingdom_republic_venice	Republic	redux_republic	Republic of Venice	hist
+MFA	Montferrat	Montferratine	rank_county_margraviate	Margraviate	redux_county_2	County of Montferrat	hist
+LUC	Lucca	Lucchese	rank_county_republic	Republic	redux_republic	Republic of Lucca	hist
+LAN	Florence	Florentine	rank_duchy_republic	Republic	redux_republic	Republic of Florence	hist
+JAI	Malta	Maltese	rank_duchy	Duchy	redux_duchy_2	Duchy of Malta	hist
+BRB	Brabant	Brabantian	rank_duchy	Duchy	redux_duchy_2	Duchy of Brabant	hist
+FLA	Flanders	Flemish	rank_duchy	Duchy	redux_duchy_2	Duchy of Flanders	hist
+FRI	Frisia	Frisian	rank_duchy_frisian_freedom	Freedom	country_name_construction_prefix_adjective_rank	Frisian Freedom	hist
+GEL	Guelders	Gueldern	rank_duchy	Duchy	redux_county_2	County of Guelders	hist
+HAI	Hainaut	Hainautian	rank_county	County	redux_county_2	County of Hainaut	hist
+HOL	Holland	Hollandish	rank_county	County	redux_county_2	County of Holland	hist
+LIE	Liege	Liegian	rank_duchy_bishopric	Prince-Archbishopric	redux_prince_bishopric	Prince-Bishopric of Liege	hist
+LUX	Luxembourg	Luxembourgish	rank_duchy	Duchy	redux_county_2	County of Luxembourg	hist
+NED	Netherlands	Netherlands	rank_duchy	Duchy	redux_duchy_2	Duchy of Netherlands	hist
+UTR	Utrecht	Utrechtian	rank_duchy_bishopric	Prince-Archbishopric	redux_prince_bishopric	Prince-Bishopric of Utrecht	hist
+VOC	Vereenigde Oostindische Compagnie	Dutch	rank_duchy_republic	Republic	redux_trade_company	Dutch Company	hist
+ARM	Armenia	Armenian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Armenia	hist
+AST	Astrakhan	Astrakhani	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Astrakhani Khānate	hist
+CRI	Crimea	Crimean	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Crimean Khānate	hist
+GEO	Georgia	Georgian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Georgia	hist
+KAZ	Kazan	Kazan	rank_kingdom_horde	Khānate	country_name_construction_prefix_rank_of_name	Khānate of Kazan	hist
+MOS	Muscovy	Muscovite	rank_duchy	Duchy	redux_grand_principality	Grand Principality of Muscovy	hist
+NOV	Velikiy Novgorod	Novgorodian	rank_duchy_republic_novgorod	Republic	redux_novgorod_republic	Lord Novgorod the Great	hist
+PSK	Pskov	Pskovian	rank_duchy_russian_city_state	Republic	redux_republic	Republic of Pskov	hist
+QAS	Qasim	Qasim	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Qasim Khānate	hist
+RUS	Russia	Russian	rank_empire_tsar	Tsardom	country_name_construction_prefix_adjective_rank	Russian Tsardom	hist
+RYA	Ryazan	Ryazanian	rank_duchy	Duchy	redux_principality	Principality of Ryazan	hist
+TVE	Tver	Tverian	rank_duchy	Duchy	redux_principality	Principality of Tver	hist
+UKR	Ruthenia	Ruthenian	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Ruthenian Empire	hist
+YAR	Yaroslavl	Yaroslavlian	rank_duchy	Duchy	redux_principality	Principality of Yaroslavl	hist
+ZAZ	Zaporizhia	Zaporozhian	rank_kingdom_republic	Republic	redux_grand_hetmanate	Grand Hetmanate of Zaporizhia	hist
+NOG	Nogai Horde	Nogai Horde	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Nogai Horde Khānate	hist
+SIB	Taibugids	Taibugid	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Taibugid Khānate	hist
+PLT	Polotsk	Polotskian	rank_duchy	Duchy	redux_principality	Principality of Polotsk	hist
+PRM	Perm	Permian	rank_duchy	Duchy	country_name_great_perm	Great Perm	hist
+FEO	Theodoro	Theodorian	rank_duchy_principality	Principality	redux_principality_eastern	Principality of Theodoro	hist
+BSH	Bashkiria	Bashkir	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Bashkir Khānate	hist
+BLO	Beloozero	Beloozeroan	rank_duchy	Duchy	redux_principality	Principality of Beloozero	hist
+RSO	Sretensk Rostov	Rostovian	rank_duchy	Duchy	redux_principality	Principality of Sretensk Rostov	hist
+GOL	Golden Horde	Golden Horde	rank_kingdom_horde	Khānate	country_name_construction_name	Golden Horde	hist
+GLH	Kipchak	Kipchak	rank_empire_horde	Khāgānate	country_name_construction_prefix_name_horde_empire	Kipchak Khāghānate	hist
+ADE	Aden	Adeni	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Aden	hist
+ALH	Haasa	Haasalese	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Haasa	hist
+ANZ	Anizah	Anezī	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Anizah	hist
+ARB	Arabia	Arabian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Arabia	hist
+ARD	Ardalan	Ardalani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Ardalan	hist
+BHT	Soran	Sorani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Soran	hist
+DAW	Dawasir	Dawasir	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Dawasir	hist
+ERE	Eretnids	Eretnid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Eretnids	hist
+FAD	Āl Faḍl	Fadli	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Āl Faḍl	hist
+GRM	Germiyanids	Germiyan	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Germiyanids	hist
+HDR	Kathiri	Kathiri	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kathiri	hist
+HED	Hejaz	Hejazi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Hejaz	hist
+LEB	Lebanon	Lebanese	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Lebanon	hist
+MAK	Makuria	Makurian	rank_kingdom	Kingdom	redux_kingdom_5	Makurian Kingdom	hist
+MDA	Medina	Medini	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Medina	hist
+MFL	Mikhlaf	Mikhlafi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Mikhlaf	hist
+MHR	Mahra	Dhofari	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Mahra	hist
+NAJ	Najd	Najdi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Najd	hist
+NJR	Najran	Najrani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Najran	hist
+OMA	Oman	Omani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Oman	hist
+RAS	Rassids	Rassid	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of the Rassids	hist
+SHM	Shammar	Al-Shammari	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Shammar	hist
+SHR	Sharjah	Sharjahi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Sharjah	hist
+SRV	Shirvan	Shirvan	rank_kingdom_shirvan	Shahdom	country_name_construction_sultanate	Shahdom of Shirvan	hist
+YAS	Yas	Yas	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Yas	hist
+YEM	Yemen	Yemeni	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Yemen	hist
+HSN	Ayyubids	Ayyubid	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of the Ayyubids	hist
+BTL	Bitlis	Bitlisi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Bitlis	hist
+AKK	Aq Qoyunlu	Aq Qoyunlu	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Aq Qoyunlu	hist
+AYD	Aydınids	Aydınid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Aydınids	hist
+CND	Candarids	Candarid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Candarids	hist
+DUL	Dulkadirids	Dulkadiri	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Dulkadirids	hist
+IRQ	Iraq	Iraqi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Iraq	hist
+KAR	Karamanids	Karaman	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Karamanids	hist
+SYR	Syria	Syrian	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Syria	hist
+TRE	Trapezuntine Empire	Trapezuntine	rank_kingdom	Kingdom	country_name_construction_name	Trapezuntine Empire	hist
+SRU	Saruhanids	Saruhanid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Saruhanids	hist
+MEN	Menteşeids	Menteşeid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Menteşeids	hist
+RAM	Ramazanids	Ramazanid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Ramazanids	hist
+AVR	Avaria	Avar	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Avaria	hist
+MLK	Khachen	Khachen	rank_duchy_principality	Principality	redux_duchy_2	Duchy of Khachen	hist
+SME	Samtskhe	Samtskhe	rank_duchy	Duchy	redux_duchy_2	Duchy of Samtskhe	hist
+ARL	Ardabil	Ardabil	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Ardabil	hist
+MSY	Musha'sha'	Musha'sha'	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Musha'sha'	hist
+RUM	Rûm	Rûmi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Rûm	hist
+ALG	Algiers	Algerian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Algiers	hist
+FEZ	Fez	Fezzan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Fez	hist
+MAM	Egypt	Egyptian	rank_kingdom_muslim_mamluk	Sultanate	country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank	Mamlūk Sultanate of Egypt	hist
+MOR	Morocco	Moroccan	rank_kingdom_muslim_wattasids	Sultanate	country_name_construction_sultanate	Wattasid Sultanate of Morocco	hist
+TRP	Tripoli	Tripolitanian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Tripoli	hist
+TUN	Tunis	Tunisian	rank_kingdom_muslim_hafsids	Sultanate	country_name_construction_sultanate	Hafsid Sultanate of Tunis	hist
+EGY	Egypt	Egyptian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Egypt	hist
+KBA	Kabylia	Kabyle	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Kabylia	hist
+TFL	Tafilalt	Tafilaltian	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Tafilalt	hist
+SOS	Sus	Susian	rank_duchy_theocracy	Theocracy	country_name_construction_sultanate	High Theocracy of Sus	hist
+TLC	Tlemcen	Tlemceni	rank_kingdom_muslim_zayyanids	Sultanate	country_name_construction_sultanate	Zayyanid Sultanate of Tlemcen	hist
+TGT	Touggourt	Touggourtian	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Touggourt	hist
+GHD	Djerid	Djerid	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Djerid	hist
+FZA	Fezzan	Fezzani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Fezzan	hist
+MZB	Mzab	Mzabian	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Mzab	hist
+SLE	Salé	Salé	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Salé	hist
+TET	Tétouan	Tétouanese	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Tétouan	hist
+MRK	Marrakesh	Marrakechi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Marrakesh	hist
+KZH	Kazakh	Kazakh	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Kazakh Khānate	hist
+KHI	Khiva	Khivan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Khiva	hist
+SHY	Shaybanids	Shaybanid	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Shaybanid Khānate	hist
+KOK	Fergāna	Ferghāna	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Fergāna	hist
+BUK	Bukhara	Bukharan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Bukhara	hist
+AFG	Kabul	Kabuli	rank_duchy_timurid_prince	Timurid Emirate	country_name_construction_sultanate	Timurid Emirate of Kabul	hist
+KHO	Nīshāpūr	Nīshāpūri	rank_duchy_timurid_prince	Timurid Emirate	country_name_construction_sultanate	Timurid Emirate of Nīshāpūr	hist
+PER	Persia	Persian	rank_empire_persian	Empire	country_name_construction_prefix_adjective_rank	Persian Empire	hist
+ERS	Eranshahr	Eranian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Eranshahr	hist
+QAR	Qara Qoyunlu	Qara Qoyunlu	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Qara Qoyunlu	hist
+TIM	Timurid	Timurid	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Timurid Empire	hist
+TRS	Samarqand	Samarqandi	rank_duchy_timurid_prince	Timurid Emirate	country_name_construction_sultanate	Timurid Emirate of Samarqand	hist
+KRY	Biya-pish	Biya-pishi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Biya-pish	hist
+CIR	Circassia	Circassian	rank_duchy	Duchy	redux_chiefdom_2	Circassian Chiefdom	hist
+GAZ	Gazikumukh	Gazikumukh	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Gazikumukh	hist
+IME	Imereti	Imeretian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Imereti	hist
+TAB	Māzandarān	Māzandarāni	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Māzandarān	hist
+ORM	Ormus	Ormuzi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Ormus	hist
+LRI	Luristan	Luristani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Luristan	hist
+SIS	Sistan	Sistani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Sistan	hist
+BPI	Biya-pas	Biya-pasi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Biya-pas	hist
+FRS	Shīrāz	Fārsi	rank_duchy_persian	Malikdom	country_name_construction_sultanate	Malikdom of Shīrāz	hist
+KRM	Kerman	Kerman	rank_duchy_persian	Malikdom	country_name_construction_sultanate	Malikdom of Kerman	hist
+YZD	Yazd	Yazdi	rank_duchy_persian	Malikdom	country_name_construction_sultanate	Malikdom of Yazd	hist
+ISF	Isfahan	Isfahani	rank_duchy_persian	Malikdom	country_name_construction_sultanate	Malikdom of Isfahan	hist
+TBR	Tabriz	Tabrizi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Tabriz	hist
+BSR	Basra	Basran	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Basra	hist
+MGR	Maregheh	Mareghehi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Maregheh	hist
+QOM	Irāq-e Ajam	Ajamī	rank_duchy_timurid_prince	Timurid Emirate	country_name_construction_sultanate	Timurid Emirate of Irāq-e Ajam	hist
+AZT	Aztecs	Aztec	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Aztec Empire	hist
+CHE	Cherokee	Cherokee	rank_duchy	Duchy	redux_tribe	Cherokee Tribe	hist
+CHM	Chimu	Chimuan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Chimu	hist
+CRE	Creek	Creek	rank_duchy	Duchy	redux_tribe	Creek Tribe	hist
+HUR	Hūrga	Hūrga	rank_duchy	Duchy	redux_tribe	Hūrga Tribe	hist
+INC	Inca	Incan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Inca	hist
+IRO	Iroquois	Iroquois	rank_duchy	Duchy	redux_tribe	Iroquois Tribe	hist
+MAY	Maya	Maya	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Maya Empire	hist
+SHA	Shawnee	Shawnee	rank_duchy	Duchy	redux_tribe	Shawnee Tribe	hist
+ZAP	Zaachila	Zaachila	rank_kingdom	Kingdom	redux_altepetl_federation	Zaachila Federation	hist
+ASH	Ashanti	Ashanti	rank_kingdom	Kingdom	redux_kingdom_5	Ashanti Kingdom	hist
+BEN	Benin	Benin	rank_kingdom	Kingdom	redux_kingdom_5	Benin Kingdom	hist
+ETH	Ethiopia	Ethiopian	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Ethiopian Empire	hist
+KON	Kongo	Kongo	rank_kingdom	Kingdom	redux_kingdom_5	Kongo Kingdom	hist
+MAL	Mali	Malian	rank_kingdom_muslim	Sultanate	country_name_construction_prefix_name_rank	Mali Sultanate	hist
+NUB	Funj	Funj	rank_kingdom	Kingdom	redux_kingdom_5	Funj Kingdom	hist
+SON	Songhai	Songhai	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Songhai	hist
+ZAN	Kilwa	Kilwan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kilwa	hist
+ZIM	Mutapa	Mutapa	rank_kingdom_zimbabwe	Kingdom	redux_kingdom_5	Mutapa Kingdom	hist
+ADA	Adal	Adalite	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Adal	hist
+HAU	Hausa	Hausa	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Hausa	hist
+KBO	Kanem	Kanem	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kanem	hist
+LOA	Loango	Loango	rank_duchy	Duchy	redux_chiefdom_2	Loango Chiefdom	hist
+OYO	Oyo	Oyo	rank_kingdom	Kingdom	redux_kingdom_5	Oyo Kingdom	hist
+SOF	Segu	Seguian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Segu	hist
+SOK	Sokoto	Sokoto	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Sokoto	hist
+JOL	Jolof	Jolof	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Jolof	hist
+SFA	Sofala	Sofalan	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Sofala	hist
+MBA	Mombassa	Mombassan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Mombassa	hist
+MLI	Malindi	Malindian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Malindi	hist
+AJU	Ajuran	Ajuran	rank_kingdom_theocracy	Theocracy	country_name_construction_sultanate	Grand Theocracy of Ajuran	hist
+MDI	Mogadishu	Mogadishian	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Mogadishu	hist
+ENA	Ennarea	Ennarean	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Ennarea	hist
+WGD	Wagadugu	Wagadugu	rank_kingdom	Kingdom	redux_kingdom_5	Wagadugu Kingdom	hist
+ZND	Zandoma	Zandoman	rank_kingdom	Kingdom	redux_kingdom_5	Zandoman Kingdom	hist
+GUR	Fada N'gourma	Fada N'gourma	rank_kingdom	Kingdom	redux_kingdom_5	Fada N'gourma Kingdom	hist
+TEN	Tenkodogo	Tenkodogo	rank_kingdom	Kingdom	redux_kingdom_5	Tenkodogo Kingdom	hist
+OGD	Ogaadeen	Ogaadeen	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Ogaadeen	hist
+ZUL	Zulu	Zulu	rank_kingdom	Kingdom	redux_kingdom_5	Zulu Kingdom	hist
+SOM	Sōma	Sōma	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Sōma	hist
+AKS	Aksum	Aksumite	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Aksumite Empire	hist
+GZI	Zimbabwe	Zimbabwe	rank_kingdom_zimbabwe	Kingdom	redux_kingdom_5	Zimbabwe Kingdom	hist
+NBI	Nubia	Nubian	rank_kingdom	Kingdom	redux_kingdom_5	Nubian Kingdom	hist
+RZI	Rozwi Empire	Rozwi	rank_kingdom_zimbabwe	Kingdom	country_name_construction_name	Rozwi Empire	hist
+KIT	Kitara	Kitaran	rank_kingdom	Kingdom	redux_kingdom_5	Kitaran Kingdom	hist
+WAD	Wadai	Wadai	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Wadai	hist
+AFA	Dankali	Dankali	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Dankali	hist
+ALO	Alodia	Alodian	rank_kingdom	Kingdom	redux_kingdom_5	Alodian Kingdom	hist
+DAR	Darfur	Darfur	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Darfur	hist
+GLE	Geledi	Geledi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Geledi	hist
+HAR	Harar	Harar	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Harar	hist
+HOB	Hobyo	Hobyo	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Hobyo	hist
+KAF	Kaffa	Kaffa	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Kaffa	hist
+MED	Medri Bahri	Medri Bahri	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Medri Bahri	hist
+MJE	Majerteen	Majerteen	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Majerteen	hist
+MRE	Marehan	Marehan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Marehan	hist
+PTE	Pate	Patean	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Pate	hist
+WAR	Warsangali	Warsangali	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Warsangali	hist
+BTI	Simien	Simien	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Simien	hist
+BEJ	Beja	Beja	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Beja	hist
+JIM	Jimma	Jimman	rank_kingdom	Kingdom	redux_kingdom_5	Jimman Kingdom	hist
+WLY	Welayta	Welaytan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Welayta	hist
+DAM	Damot	Damotian	rank_duchy	Duchy	redux_princedom_2	Princedom of Damot	hist
+HDY	Hadiya	Hadiya	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Hadiya	hist
+SOA	Shewa	Shewan	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Shewan Empire	hist
+JJI	Janjiro	Janjiroan	rank_kingdom	Kingdom	redux_kingdom_5	Janjiroan Kingdom	hist
+ABB	Dongola	Dongola	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Dongola	hist
+TYO	Tyo	Tyoan	rank_kingdom	Kingdom	redux_kingdom_5	Tyoan Kingdom	hist
+SYO	Soyot	Soyot	rank_kingdom	Kingdom	redux_kingdom_5	Soyot Kingdom	hist
+KSJ	Kasanje	Kasanjean	rank_kingdom	Kingdom	redux_kingdom_5	Kasanjean Kingdom	hist
+LUB	Luba	Luba	rank_kingdom	Kingdom	redux_kingdom_5	Luba Kingdom	hist
+LND	Lunda	Lunda	rank_kingdom	Kingdom	redux_kingdom_5	Lunda Kingdom	hist
+CKW	Chokwe	Chokwe	rank_kingdom	Kingdom	redux_kingdom_5	Chokwe Kingdom	hist
+KIK	Kikondja	Kikondja	rank_kingdom	Kingdom	redux_kingdom_5	Kikondja Kingdom	hist
+KZB	Kazembe	Kazemban	rank_kingdom	Kingdom	redux_kingdom_5	Kazemban Kingdom	hist
+YAK	Yaka	Yaka	rank_kingdom	Kingdom	redux_kingdom_5	Yaka Kingdom	hist
+KLD	Kalundwe	Kalundwe	rank_kingdom	Kingdom	redux_kingdom_5	Kalundwe Kingdom	hist
+KUB	Kuba	Kuba	rank_kingdom	Kingdom	redux_kingdom_5	Kuba Kingdom	hist
+RWA	Rwanda	Rwandan	rank_kingdom	Kingdom	redux_kingdom_5	Rwandan Kingdom	hist
+BUU	Burundi	Burundian	rank_kingdom	Kingdom	redux_kingdom_5	Burundian Kingdom	hist
+BUG	Buganda	Bugandian	rank_kingdom	Kingdom	redux_kingdom_5	Bugandian Kingdom	hist
+NKO	Nkore	Nkore	rank_kingdom	Kingdom	redux_kingdom_5	Nkore Kingdom	hist
+KRW	Karagwe	Karagwe	rank_kingdom	Kingdom	redux_kingdom_5	Karagwe Kingdom	hist
+BNY	Bunyoro	Bunyoro	rank_kingdom	Kingdom	redux_kingdom_5	Bunyoro Kingdom	hist
+BSG	Busoga	Busogan	rank_kingdom	Kingdom	redux_kingdom_5	Busogan Kingdom	hist
+UBH	Buha	Buhan	rank_kingdom	Kingdom	redux_kingdom_5	Buhan Kingdom	hist
+MRA	Maravi	Maravian	rank_kingdom	Kingdom	redux_kingdom_5	Maravian Kingdom	hist
+LDU	Lundu	Lundu	rank_duchy	Duchy	redux_chiefdom_2	Lundu Chiefdom	hist
+TBK	Tumbuka	Tumbukan	rank_kingdom	Kingdom	redux_kingdom_5	Tumbukan Kingdom	hist
+MKU	Makua	Makuan	rank_kingdom	Kingdom	redux_kingdom_5	Makuan Kingdom	hist
+RZW	Butua	Butuan	rank_duchy	Duchy	redux_chiefdom_2	Butuan Chiefdom	hist
+MIR	Imerina	Imerinan	rank_duchy	Duchy	redux_chiefdom_2	Imerinan Chiefdom	hist
+SKA	Sakalava	Sakalavan	rank_duchy	Duchy	redux_chiefdom_2	Sakalavan Chiefdom	hist
+BTS	Betsimisaraka	Betsimisarakan	rank_duchy	Duchy	redux_chiefdom_2	Betsimisarakan Chiefdom	hist
+MFY	Mahafaly	Mahafaly	rank_duchy	Duchy	redux_chiefdom_2	Mahafaly Chiefdom	hist
+ANT	Antemoro	Antemoro	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Antemoro	hist
+ANN	Annaly	Annaly	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Annaly	hist
+ARK	Mrauk U	Arakanese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Mrauk U	hist
+ATJ	Aceh	Acehnese	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Aceh	hist
+AYU	Ayutthaya	Ayutthaya	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Ayutthaya	hist
+BLI	Bali	Balinese	rank_duchy	Duchy	redux_princedom_2	Princedom of Bali	hist
+BAN	Banten	Bantenese	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Banten	hist
+BEI	Brunei	Bruneian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Brunei	hist
+CHA	Champa	Champa	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Champa	hist
+CHG	Moghulistan	Moghul	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Moghul Khānate	hist
+CHK	Champasak	Champassaki	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Champasak	hist
+DAI	Đại Việt	Đại Việt	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Đại Việt	hist
+JAP	Japan	Japanese	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Japanese Empire	hist
+AMA	Amago	Amago	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Amago	hist
+ASA	Asakura	Asakura	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Asakura	hist
+CSK	Chōsokabe	Chōsokabe	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Chōsokabe	hist
+DTE	Date	Date	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Date	hist
+HJO	Honjō	Honjō	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Honjō	hist
+HSK	Hosokawa	Hosokawa	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Hosokawa	hist
+HTK	Hatakeyama	Hatakeyama	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Hatakeyama	hist
+IKE	Ikeda	Ikeda	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Ikeda	hist
+IMG	Imagawa	Imagawa	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Imagawa	hist
+MAE	Maeda	Maeda	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Maeda	hist
+MRI	Mōri	Mōri	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Mōri	hist
+ODA	Oda	Oda	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Oda	hist
+OTM	Ōtomo	Ōtomo	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Ōtomo	hist
+OUC	Ōuchi	Ōuchi	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Ōuchi	hist
+SBA	Shiba	Shiba	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Shiba	hist
+SMZ	Shimazu	Shimazu	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Shimazu	hist
+TKD	Takeda	Takeda	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Takeda	hist
+TKG	Tokugawa	Tokugawa	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Tokugawa	hist
+UES	Uesugi	Uesugi	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Uesugi	hist
+YMN	Yamana	Yamana	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Yamana	hist
+RFR	Nanbu	Nanbu	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Nanbu	hist
+ASK	Ashikaga	Ashikaga	rank_japanese_shogunate	Shogunate	redux_generic_2	Ashikaga Shogunate	hist
+KTB	Kitabatake	Kitabatake	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Kitabatake	hist
+ANU	Ainu	Ainu	rank_duchy	Duchy	redux_tribe	Ainu Tribe	hist
+AKM	Akamatsu	Akamatsu	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Akamatsu	hist
+AKT	Andō	Andō	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Andō	hist
+CBA	Chiba	Chiba	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Chiba	hist
+ISK	Isshiki	Isshiki	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Isshiki	hist
+ITO	Itō	Itō	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Itō	hist
+KKC	Kikuchi	Kikuchi	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Kikuchi	hist
+KNO	Kōno	Kōno	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Kōno	hist
+OGS	Ogasawara	Ogasawara	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Ogasawara	hist
+SHN	Shōni	Shōni	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Shōni	hist
+STK	Satake	Satake	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Satake	hist
+TKI	Toki	Toki	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Toki	hist
+UTN	Utsunomiya	Utsunomiya	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Utsunomiya	hist
+TTI	Tsutsui	Tsutsui	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Tsutsui	hist
+KHA	Mongol	Mongol	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Mongol Khānate	hist
+KHM	Khmer	Khmer	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Khmer	hist
+KOR	Joseon	Joseon	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Joseon	hist
+LNA	Lan Na	Lan Na	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Lan Na	hist
+LUA	Luang Prabang	Luang Prabangi	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Luang Prabang	hist
+LXA	Lan Xang	Lan Xangian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Lan Xang	hist
+MAJ	Majapahit	Majapahit	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Majapahit	hist
+MCH	Manchu	Manchu	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Manchu Khānate	hist
+MKS	Makassar	Makassari	rank_duchy	Duchy	redux_duchy_2	Duchy of Makassar	hist
+MLC	Malacca	Malaccan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Malacca	hist
+MNG	Míng	Chinese	rank_empire_dynasty	Dynasty	country_name_construction_prefix_name	Great Míng	hist
+MTR	Mataram	Matarami	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Mataram	hist
+OIR	Oirat	Oirat	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Oirat Khānate	hist
+PAT	Pattani	Pattani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Pattani	hist
+PEG	Hanthawaddy	Hanthawaddy	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Hanthawaddy	hist
+QNG	Qīng	Qīng	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Qīng Empire	hist
+RYU	Ryūkyū	Ryūkyū	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Ryūkyū	hist
+SST	Shan	Shan	rank_kingdom	Kingdom	redux_mong	Mong Shan	hist
+SUK	Sukhothai	Sukhothai	rank_duchy	Duchy	redux_duchy_2	Duchy of Sukhothai	hist
+SUL	Lupah Sug	Lupah Sug	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Lupah Sug	hist
+TAU	Taungu	Taunguan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Taungu	hist
+TIB	Tibet	Tibetan	rank_kingdom_republic	Republic	redux_grand_princedom	Grand Princedom of Tibet	hist
+TOK	Tonkin	Tonkini	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Tonkin	hist
+VIE	Vientiane	Vientiane	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Vientiane	hist
+CZH	Zhou	Zhou	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Zhou	hist
+CSH	Shùn	Shùn	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Shùn	hist
+CXI	Xī	Xī	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Xī	hist
+YUA	Yuan	Yuan	rank_empire_dynasty	Dynasty	country_name_construction_prefix_name	Great Yuan	hist
+FRM	Tûng-nèn	Tûng-nèn	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Tûng-nèn	hist
+ILK	Hülegü Ulus	Hülegüid	rank_empire_ilkhanate	Ulus	country_name_construction_sultanate	Ulus of the Hülegü Ulus	hist
+KLM	Kalmyk	Kalmyk	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Kalmyk Khānate	hist
+MGE	Mongol	Mongol	rank_empire_horde	Khāgānate	country_name_construction_prefix_name_horde_empire	Mongol Khāghānate	hist
+SOO	Sō	Sō	rank_japanese_daimyo	Domain	redux_duchy_2	Duchy of Sō	hist
+NVK	Nivkh	Nivkh	rank_duchy	Duchy	redux_tribe	Nivkh Tribe	hist
+SOL	Solon	Solon	rank_duchy	Duchy	redux_tribe	Solon Tribe	hist
+EJZ	Nanai	Nanai	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Nanai Khānate	hist
+NHX	Orochoni	Orochoni	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Orochoni Khānate	hist
+MYR	Xibe	Xiben	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Xiben Khānate	hist
+MHX	Haixi	Haixi	rank_kingdom_horde	Khānate	country_name_jurchens	Haixi Jurchens	hist
+MJZ	Jianzhou	Jianzhou	rank_kingdom_horde	Khānate	country_name_jurchens	Jianzhou Jurchens	hist
+KRC	Korchin	Korchin	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Korchin Khānate	hist
+KLK	Khalkha	Khalkha	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Khalkha Khānate	hist
+HMI	Kara Del	Kara Del	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Kara Del Khānate	hist
+ZUN	Dzungar	Dzungar	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Dzungar Khānate	hist
+KAS	Yarkand	Yarkandi	rank_duchy_muslim	Emirate	country_name_dughlats	Yarkand Dughlats	hist
+CHH	Chahar	Chahari	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Chahari Khānate	hist
+KSD	Khoshuud	Khoshuud	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Khoshuud Khānate	hist
+SYG	Sariğ Yoğir	Yugur	rank_kingdom_horde	Khānate	country_name_construction_prefix_name_horde	Yugur Khānate	hist
+UTS	Rinpungpa	Rinpungpa	rank_rinpungpa	Lordship	redux_chiefdom_2	Rinpungpa Chiefdom	hist
+KAM	Kham	Kham	rank_duchy	Duchy	redux_chiefdom_2	Kham Chiefdom	hist
+GUG	Guge	Guge	rank_kingdom	Kingdom	redux_kingdom_5	Guge Kingdom	hist
+PHA	Phagmodrupa	Phagmodrupa	rank_phagmodrupa	Kingdom	redux_chiefdom_2	Phagmodrupa Chiefdom	hist
+CDL	Dali	Dali	rank_kingdom	Kingdom	country_name_construction_name	Dali	hist
+CYI	Yí	Yí	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Yí	hist
+CMI	Miáo	Miáo	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Miáo	hist
+MIN	Mǐn	Mǐn	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Mǐn	hist
+YUE	Yuè	Yuè	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Yuè	hist
+SHU	Shǔ	Shǔ	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Shǔ	hist
+NNG	Níng	Níng	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Níng	hist
+CHC	Chǔ	Chǔ	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Chǔ	hist
+TNG	Táng	Táng	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Táng	hist
+WUU	Wú	Wú	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Wú	hist
+QIC	Qí	Qí	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Qí	hist
+YAN	Yān	Yān	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Yān	hist
+JIN	Jìn	Jìn	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Jìn	hist
+LNG	Liáng	Liáng	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Liáng	hist
+QIN	Qín	Qín	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Qín	hist
+HUA	Huái	Huái	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Huái	hist
+CGS	Changsheng	Changsheng	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Changsheng	hist
+BAL	Balochistan	Baloch	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Balochistan	hist
+BNG	Bengal	Bengali	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Bengal	hist
+BIJ	Bijapur	Bijapuri	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Bijapur	hist
+BAH	Bahmanis	Bahmani	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Bahmanis	hist
+DLH	Delhi	Dehlavi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Delhi	hist
+GOC	Golkonda	Golkondan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Golkonda	hist
+DEC	Deccan	Deccani	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Deccani Empire	hist
+MAR	Marathas	Marathi	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Marathas	hist
+MUG	Mughal	Mughal	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Mughal Empire	hist
+MYS	Mysore	Mysori	rank_duchy	Duchy	redux_princedom_2	Princedom of Mysore	hist
+VIJ	Vijayanagar	Vijayanagari	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Vijayanagar	hist
+AHM	Ahmednagar	Ahmednagari	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Ahmednagar	hist
+ASS	Assam	Assamese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Assam	hist
+GUJ	Gujarat	Gujarati	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Gujarat	hist
+JNP	Jaunpur	Jaunpuri	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Jaunpur	hist
+MAD	Ma'bar	Ma'bari	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Ma'bar	hist
+MLW	Malwa	Malwan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Malwa	hist
+MAW	Marwar	Marwari	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Marwar	hist
+MER	Mewar	Mewari	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Mewar	hist
+MUL	Langah	Langahi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Langah	hist
+NAG	Nagar	Nagari	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Nagar	hist
+NPL	Nepal	Nepalese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Nepal	hist
+ORI	Orissa	Odia	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Orissa	hist
+PUN	Punjab	Punjabi	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Punjab	hist
+SND	Sindh	Sindhi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Sindh	hist
+BRR	Béarn	Béarnais	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Béarn	hist
+JAN	Jangladesh	Jangladeshi	rank_duchy	Duchy	redux_chiefdom_2	Jangladeshi Chiefdom	hist
+KRK	Carnatic	Carnatic	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Carnatic	hist
+GDW	Garha	Garhan	rank_duchy	Duchy	redux_chiefdom_2	Garhan Chiefdom	hist
+GRJ	Garjat	Garjati	rank_duchy	Duchy	redux_chiefdom_2	Garjati Chiefdom	hist
+GWA	Gwalior	Gwaliori	rank_duchy	Duchy	redux_princedom_2	Princedom of Gwalior	hist
+DHU	Dhundhar	Dhundhari	rank_duchy	Duchy	redux_princedom_2	Princedom of Dhundhar	hist
+KSH	Kashmir	Kashmiri	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kashmir	hist
+KLN	Keladi	Keladi	rank_duchy	Duchy	redux_princedom_2	Princedom of Keladi	hist
+KHD	Khandesh	Khandeshi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Khandesh	hist
+ODH	Oudh	Oudh	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Oudh	hist
+VND	Venad	Venadi	rank_duchy	Duchy	redux_princedom_2	Princedom of Venad	hist
+MAB	Calicut	Calicuti	rank_duchy	Duchy	redux_princedom_2	Princedom of Calicut	hist
+MEW	Mewat	Mewati	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Mewat	hist
+BDA	Breda	Breda	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Breda	hist
+BST	Bastar	Bastari	rank_duchy	Duchy	redux_chiefdom_2	Bastari Chiefdom	hist
+BHU	Lho Mon	Lho Mon	rank_kingdom_theocracy_dharmic	Theocracy	redux_state_2	Holy State of Lho Mon	hist
+BND	Bundelkhand	Bundelkhandi	rank_duchy	Duchy	redux_princedom_2	Princedom of Bundelkhand	hist
+CEY	Kotte	Kotti	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Kotte	hist
+JSL	Jaisalmer	Jaisalmeri	rank_duchy	Duchy	redux_princedom_2	Princedom of Jaisalmer	hist
+KAC	Kachar	Kachari	rank_duchy	Duchy	redux_chiefdom_2	Kachari Chiefdom	hist
+KMT	Koch	Kochi	rank_duchy	Duchy	redux_princedom_2	Princedom of Koch	hist
+KGR	Kangra	Kangri	rank_duchy	Duchy	redux_princedom_2	Princedom of Kangra	hist
+KAT	Kutch	Kutchi	rank_duchy_principality	Principality	redux_chiefdom_2	Kutchi Chiefdom	hist
+KOC	Kochin	Kochi	rank_duchy	Duchy	redux_princedom_2	Princedom of Kochin	hist
+MLB	Kangleipak	Kanglei	rank_kingdom	Kingdom	redux_kingdom_5	Kanglei Kingdom	hist
+HAD	Hadoti	Hadoti	rank_duchy	Duchy	redux_princedom_2	Princedom of Hadoti	hist
+NGA	Nagaur	Nagauri	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Nagaur	hist
+RMP	Rohilkhand	Rohilla	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Rohilkhand	hist
+LDK	Ladakh	Ladakhi	rank_kingdom	Kingdom	redux_kingdom_5	Ladakhi Kingdom	hist
+BGL	Bagelkhand	Bagelkhandi	rank_duchy	Duchy	redux_princedom_2	Princedom of Bagelkhand	hist
+JFN	Jaffna	Jaffnan	rank_duchy	Duchy	redux_princedom_2	Princedom of Jaffna	hist
+PTA	Patiala	Patialan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Patiala	hist
+GHR	Garhwal	Garhwal	rank_duchy	Duchy	redux_princedom_2	Princedom of Garhwal	hist
+CHD	Chanda	Chandan	rank_duchy	Duchy	redux_chiefdom_2	Chandan Chiefdom	hist
+NGP	Jharkhand	Jharkhandi	rank_duchy	Duchy	redux_chiefdom_2	Jharkhandi Chiefdom	hist
+JAJ	Habsan	Habsani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Habsan	hist
+TRT	Tirhuti	Oiniwar	rank_duchy	Duchy	redux_princedom_2	Princedom of Tirhuti	hist
+CMP	Rewa Kantha	Rewa Kanthi	rank_duchy	Duchy	redux_princedom_2	Princedom of Rewa Kantha	hist
+BGA	Baglana	Baglanan	rank_duchy	Duchy	redux_princedom_2	Princedom of Baglana	hist
+TPR	Tripura	Tripuran	rank_duchy	Duchy	redux_chiefdom_2	Tripuran Chiefdom	hist
+SDY	Sadiya	Sadiya	rank_duchy	Duchy	redux_chiefdom_2	Sadiya Chiefdom	hist
+BHA	Bharat	Bharathi	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Bharathi Empire	hist
+YOR	Andhra	Andhran	rank_duchy	Duchy	redux_princedom_2	Princedom of Andhra	hist
+DGL	Maldives	Maldivian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Maldives	hist
+MBL	Mallabhum	Mallabhum	rank_duchy	Duchy	redux_chiefdom_2	Mallabhum Chiefdom	hist
+SKK	Sikkim	Sikkimese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Sikkim	hist
+IDR	Idar	Idari	rank_duchy	Duchy	redux_princedom_2	Princedom of Idar	hist
+JLV	Jhalavad	Jhalavadi	rank_duchy	Duchy	redux_chiefdom_2	Jhalavadi Chiefdom	hist
+PTL	Palitana	Palitanan	rank_duchy	Duchy	redux_princedom_2	Princedom of Palitana	hist
+NVR	Navanagar	Navanagari	rank_duchy	Duchy	redux_chiefdom_2	Navanagari Chiefdom	hist
+RJK	Rajkot	Rajkoti	rank_duchy	Duchy	redux_chiefdom_2	Rajkoti Chiefdom	hist
+JGD	Junagarh	Junagarhi	rank_duchy	Duchy	redux_chiefdom_2	Junagarhi Chiefdom	hist
+PRB	Porbandar	Porbandari	rank_duchy	Duchy	redux_chiefdom_2	Porbandari Chiefdom	hist
+PAN	Kalinjar	Kalinjari	rank_duchy	Duchy	redux_princedom_2	Princedom of Kalinjar	hist
+KLP	Kalpi	Kalpi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Kalpi	hist
+SBP	Sambalpur	Sambalpuri	rank_duchy	Duchy	redux_chiefdom_2	Sambalpuri Chiefdom	hist
+PTT	Patna	Patnan	rank_duchy	Duchy	redux_chiefdom_2	Patnan Chiefdom	hist
+RTT	Ratanpur	Ratanpuri	rank_duchy	Duchy	redux_chiefdom_2	Ratanpuri Chiefdom	hist
+KLH	Kalahandi	Kalahandian	rank_duchy	Duchy	redux_chiefdom_2	Kalahandian Chiefdom	hist
+KJH	Keonhjar	Keonhjari	rank_duchy	Duchy	redux_chiefdom_2	Keonhjari Chiefdom	hist
+PRD	Parlakhimidi	Parlakhimidi	rank_duchy	Duchy	redux_chiefdom_2	Parlakhimidi Chiefdom	hist
+JPR	Jeypore	Jeyporan	rank_duchy	Duchy	redux_chiefdom_2	Jeyporan Chiefdom	hist
+SRG	Surguja	Surgujan	rank_duchy	Duchy	redux_chiefdom_2	Surgujan Chiefdom	hist
+KND	Kandy	Kandian	rank_duchy	Duchy	redux_duchy_2	Duchy of Kandy	hist
+TLG	Telingana	Telinganan	rank_duchy	Duchy	redux_princedom_2	Princedom of Telingana	hist
+KLT	Kolathunadu	Kolathunaduan	rank_duchy	Duchy	redux_princedom_2	Princedom of Kolathunadu	hist
+DNG	Dang	Dangali	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Dang	hist
+DTI	Doti	Doti	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Doti	hist
+GRK	Gorkha	Gorkhan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Gorkha	hist
+JML	Jumla	Jumlan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Jumla	hist
+LWA	Limbuwan	Limbuwan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Limbuwan	hist
+MKP	Makwanpur	Makwanpuri	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Makwanpur	hist
+SRM	Sirmur	Sirmuri	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Sirmur	hist
+KTU	Kathmandu	Kathmandu	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Kathmandu	hist
+KMN	Kumaon	Kumaon	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Kumaon	hist
+GNG	Gingee	Gingee	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Gingee	hist
+TNJ	Tanjore	Tanjori	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Tanjore	hist
+SRH	Sirhind	Sirhindi	rank_duchy	Duchy	redux_princedom_2	Princedom of Sirhind	hist
+RJP	Rajputana	Rajputani	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Rajputani Empire	hist
+BAR	Bar	Barroise	rank_duchy	Duchy	redux_duchy_2	Duchy of Bar	hist
+HSA	Hansa	Hanseatic	country_rank_league	League	country_name_construction_prefix_adjective_rank	Hanseatic League	hist
+SMO	Smolensk	Smolenskian	rank_duchy	Duchy	redux_principality	Principality of Smolensk	hist
+NZH	Nizhny Novgorod	Nizhny Novgorodian	rank_duchy	Duchy	redux_principality	Principality of Nizhny Novgorod	hist
+KOJ	Jerusalem	Jerusalemite	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Jerusalem	hist
+MSA	Malacca	Malaccan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Malacca	hist
+HIN	Hindustan	Hindustani	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Hindustani Empire	hist
+ABE	Abenaki	Abenaki	rank_duchy	Duchy	redux_tribe	Abenaki Tribe	hist
+APA	Apache	Apache	rank_duchy	Duchy	redux_tribe	Apache Tribe	hist
+ASI	Assiniboine	Assiniboine	rank_duchy	Duchy	redux_tribe	Assiniboine Tribe	hist
+BLA	Blackfoot	Blackfoot	rank_duchy	Duchy	redux_tribe	Blackfoot Tribe	hist
+CAD	Kadawdaachuh	Kadawdaachuh	rank_duchy	Duchy	redux_tribe	Kadawdaachuh Tribe	hist
+CHI	Chickasha	Chickasha	rank_duchy	Duchy	redux_tribe	Chickasha Tribe	hist
+CHO	Chahta	Chahta	rank_duchy	Duchy	redux_tribe	Chahta Tribe	hist
+CHY	Cheyenne	Cheyenne	rank_duchy	Duchy	redux_tribe	Cheyenne Tribe	hist
+COM	Comanche	Comanche	rank_duchy	Duchy	redux_tribe	Comanche Tribe	hist
+FOX	Fox	Fox	rank_duchy	Duchy	redux_tribe	Fox Tribe	hist
+ILL	Illiniwek	Illiniwek	rank_duchy	Duchy	redux_tribe	Illiniwek Tribe	hist
+LEN	Lenape	Lenape	rank_duchy	Duchy	redux_tribe	Lenape Tribe	hist
+MAH	Mahiyan	Mahiyan	rank_duchy	Duchy	redux_tribe	Mahiyan Tribe	hist
+MIK	Mi'kmaq	Mi'kmaq	rank_duchy	Duchy	redux_tribe	Mi'kmaq Tribe	hist
+MMI	Miami	Miami	rank_duchy	Duchy	redux_tribe	Miami Tribe	hist
+NAH	Navajo	Navajo	rank_duchy	Duchy	redux_tribe	Navajo Tribe	hist
+OJI	Ojibwe	Ojibwe	rank_duchy	Duchy	redux_tribe	Ojibwe Tribe	hist
+OSA	Osaki	Osaki	rank_duchy	Duchy	redux_tribe	Osaki Tribe	hist
+OTT	Ottawa	Ottawa	rank_duchy	Duchy	redux_tribe	Ottawa Tribe	hist
+PAW	Pawnee	Pawnee	rank_duchy	Duchy	redux_tribe	Pawnee Tribe	hist
+PEQ	Pequot	Pequot	rank_duchy	Duchy	redux_tribe	Pequot Tribe	hist
+PIM	Akimel O'odham	Akimel O'odham	rank_duchy	Duchy	redux_tribe	Akimel O'odham Tribe	hist
+POT	Potawatomi	Potawatomi	rank_duchy	Duchy	redux_tribe	Potawatomi Tribe	hist
+POW	Powhatan	Powhatan	rank_duchy	Duchy	redux_tribe	Powhatan Tribe	hist
+PUE	Pueblo	Puebloans	rank_duchy	Duchy	redux_tribe	Pueblo Tribe	hist
+SHO	Shoshone	Shoshone	rank_duchy	Duchy	redux_tribe	Shoshone Tribe	hist
+SIO	Sioux	Sioux	rank_duchy	Duchy	redux_tribe	Sioux Tribe	hist
+SUS	Susquehannock	Susquehannock	rank_duchy	Duchy	redux_tribe	Susquehannock Tribe	hist
+WCR	Cree	Cree	rank_duchy	Duchy	redux_tribe	Cree Tribe	hist
+AIR	Kel Aïr	Kel Aïr	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kel Aïr	hist
+BON	Bonoman	Bonoman	rank_kingdom	Kingdom	redux_kingdom_5	Bonoman Kingdom	hist
+DAH	Dahomey	Dahomeyan	rank_kingdom	Kingdom	redux_kingdom_5	Dahomeyan Kingdom	hist
+DGB	Dagbon	Dagbon	rank_kingdom	Kingdom	redux_kingdom_5	Dagbon Kingdom	hist
+FUL	Great Fulo	Great Fulo	rank_kingdom	Kingdom	redux_kingdom_5	Great Fulo Kingdom	hist
+JNN	Jenné	Jennéan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Jenné	hist
+KAN	Kano	Kano	rank_kingdom	Kingdom	redux_kingdom_5	Kano Kingdom	hist
+KBU	Kaabu	Kaabu	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kaabu	hist
+KNG	Kong	Kong	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kong	hist
+KTS	Katsina	Katsina	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Katsina	hist
+MSI	Mossi	Mossi	rank_kingdom	Kingdom	redux_kingdom_5	Mossi Kingdom	hist
+NUP	Nupe	Nupe	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Nupe	hist
+TMB	Timbuktu	Timbuktu	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Timbuktu	hist
+YAO	Yáo	Yáo	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Yáo	hist
+YAT	Yatenga	Yatenga	rank_kingdom	Kingdom	redux_kingdom_5	Yatenga Kingdom	hist
+ZAF	Macina	Macina	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Macina	hist
+ZZZ	Zazzau	Zazzau	rank_kingdom	Kingdom	redux_kingdom_5	Zazzau Kingdom	hist
+NDO	Ndongo	Ndongo	rank_duchy	Duchy	redux_chiefdom_2	Ndongo Chiefdom	hist
+AVA	Ava	Ava	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Ava	hist
+HSE	Hsenwi	Hsenwi	rank_kingdom	Kingdom	redux_mong	Mong Hsenwi	hist
+JOH	Johor	Johori	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Johor	hist
+KED	Kedah	Kedah	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kedah	hist
+LIG	Ligor	Ligor	rank_duchy	Duchy	redux_duchy_2	Duchy of Ligor	hist
+MPH	Muang Phuan	Muang Phuan	rank_duchy	Duchy	redux_duchy_2	Duchy of Muang Phuan	hist
+MYA	Möng Yang	Möng Yang	rank_kingdom	Kingdom	redux_mong	Mong Möng Yang	hist
+PRK	Perak	Perakian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Perak	hist
+MMA	Möng Mao	Möng Mao	rank_kingdom	Kingdom	redux_mong	Mong Möng Mao	hist
+MKA	Möng Kawng	Möng Kawng	rank_kingdom	Kingdom	redux_mong	Mong Möng Kawng	hist
+MPA	Möng Pai	Möng Pai	rank_kingdom	Kingdom	redux_mong	Mong Möng Pai	hist
+MNI	Möng Nai	Möng Nai	rank_kingdom	Kingdom	redux_mong	Mong Möng Nai	hist
+KAL	Kale	Kale	rank_kingdom	Kingdom	redux_mong	Mong Kale	hist
+HSI	Hsipaw	Hsipaw	rank_kingdom	Kingdom	redux_mong	Mong Hsipaw	hist
+BPR	Prome	Prome	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Prome	hist
+CHU	Chukchi	Chukchi	rank_duchy	Duchy	redux_tribe	Chukchi Tribe	hist
+HOD	Khodynt	Khodyntian	rank_duchy	Duchy	redux_tribe	Khodynt Tribe	hist
+CHV	Chavchuveny	Chavchuvenian	rank_duchy	Duchy	redux_tribe	Chavchuveny Tribe	hist
+KMC	Kamchadals	Kamchadese	rank_duchy	Duchy	redux_tribe	Kamchadals Tribe	hist
+BRT	Buryats	Buryat	rank_duchy	Duchy	redux_tribe	Buryats Tribe	hist
+ARP	Arapaho	Arapahoan	rank_duchy	Duchy	redux_tribe	Arapaho Tribe	hist
+CLM	Coliman	Coliman	rank_kingdom	Kingdom	redux_altepetl_federation	Coliman Federation	hist
+CNK	Chinook	Chinook	rank_duchy	Duchy	redux_tribe	Chinook Tribe	hist
+COC	Cocom	Cocom	rank_kingdom	Kingdom	redux_kingdom_5	Cocom Kingdom	hist
+HDA	Hada	Hada	rank_duchy	Duchy	redux_tribe	Hada Tribe	hist
+ITZ	Itza	Itza	rank_kingdom	Kingdom	redux_kingdom_5	Itza Kingdom	hist
+KIC	K'iche'	K'iche'	rank_kingdom	Kingdom	redux_kingdom_5	K'iche' Kingdom	hist
+KIO	Kaiowá	Kaiowá	rank_duchy	Duchy	redux_tribe	Kaiowá Tribe	hist
+MIX	Yucu Dzaa	Yucu Dzaa	rank_kingdom	Kingdom	redux_altepetl_federation	Yucu Dzaa Federation	hist
+SAL	Salish	Salishan	rank_duchy	Duchy	redux_tribe	Salish Tribe	hist
+TAR	Purépecha	Purépechan	rank_kingdom	Kingdom	redux_altepetl_federation	Purépecha Federation	hist
+TLA	Tlapanec	Tlapanecan	rank_kingdom	Kingdom	redux_altepetl_federation	Tlapanec Federation	hist
+TLX	Tlaxcallan	Tlaxcallan	rank_kingdom_republic	Republic	redux_republic	Republic of Tlaxcallan	hist
+TOT	Totonac	Totonac	rank_kingdom	Kingdom	redux_altepetl_federation	Totonac Federation	hist
+WIC	Wichita	Wichita	rank_duchy	Duchy	redux_tribe	Wichita Tribe	hist
+XIU	Tutul-Xiu	Tutul-Xiu	rank_kingdom	Kingdom	redux_kingdom_5	Tutul-Xiu Kingdom	hist
+BLM	Blambangan	Blambangan	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Blambangan	hist
+BTN	Buton	Buton	rank_duchy	Duchy	redux_duchy_2	Duchy of Buton	hist
+CRB	Cirebon	Cirebonese	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Cirebon	hist
+DMK	Demak	Demak	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Demak	hist
+PGR	Pagarruyung	Pagarruyung	rank_duchy	Duchy	redux_duchy_2	Duchy of Pagarruyung	hist
+PLB	Palembang	Palembang	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Palembang	hist
+PSA	Pasai	Pasai	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Pasai	hist
+SAK	Siak	Siakian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Siak	hist
+SUN	Sunda	Sundanese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Sunda	hist
+KUT	Kutch	Kutchi	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Kutch	hist
+BNJ	Banjar	Banjari	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Banjar	hist
+LFA	Lanfang	Lanfang	rank_kingdom_republic	Republic	redux_republic	Republic of Lanfang	hist
+LNO	Lanao	Lanao	rank_kingdom_republic	Republic	country_name_construction_sultanate	Grand Republic of Lanao	hist
+LUW	Luwu	Luwu	rank_duchy	Duchy	redux_duchy_2	Duchy of Luwu	hist
+MGD	Wenduling	Wenduling	rank_duchy	Duchy	redux_duchy_2	Duchy of Wenduling	hist
+TER	Ternate	Ternaten	rank_duchy	Duchy	redux_duchy_2	Duchy of Ternate	hist
+TID	Tidore	Tidorean	rank_duchy	Duchy	redux_duchy_2	Duchy of Tidore	hist
+MAS	Madya-as	Madya-as	rank_duchy_republic	Republic	redux_barangay	Barangay of Madya-as	hist
+PGS	Pangasinan	Pangasinan	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Pangasinan	nohist
+TDO	Tondo	Tondo	rank_kingdom	Kingdom	redux_grand_barangay	Grand Barangay of Tondo	hist
+MNA	Maynila	Maynila	rank_duchy	Duchy	redux_barangay	Barangay of Maynila	hist
+CEB	Cebu	Cebu	rank_duchy	Duchy	redux_barangay	Barangay of Cebu	hist
+BTU	Butuan	Butuan	rank_duchy	Duchy	redux_barangay	Barangay of Butuan	hist
+CSU	Qusqu	Qusqu	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Qusqu	hist
+CCQ	Calchaqui	Calchaqui	rank_kingdom	Kingdom	redux_kingdom_5	Calchaqui Kingdom	hist
+MPC	Mapuche	Mapuche	rank_duchy	Duchy	redux_tribe	Mapuche Tribe	hist
+MCA	Muisca	Muiscan	rank_kingdom	Kingdom	redux_kingdom_5	Muiscan Kingdom	hist
+QTO	Quito	Quitean	rank_kingdom	Kingdom	redux_kingdom_5	Quitean Kingdom	hist
+CJA	Cajamarca	Cajamarcan	rank_kingdom	Kingdom	redux_kingdom_5	Cajamarcan Kingdom	hist
+HJA	Huyla	Huylan	rank_kingdom	Kingdom	redux_kingdom_5	Huylan Kingdom	hist
+PTG	Potiguara	Potiguara	rank_duchy	Duchy	redux_tribe	Potiguara Tribe	hist
+TPQ	Tupiniquim	Tupiniquim	rank_duchy	Duchy	redux_tribe	Tupiniquim Tribe	hist
+TPA	Tupinamba	Tupinamba	rank_duchy	Duchy	redux_tribe	Tupinamba Tribe	hist
+TUA	Tapuia	Tapuian	rank_duchy	Duchy	redux_tribe	Tapuia Tribe	hist
+GUA	Guahan	Chamoru	rank_duchy	Duchy	redux_tribe	Guahan Tribe	hist
+CUA	Charrua	Charrua	rank_duchy	Duchy	redux_tribe	Charrua Tribe	hist
+WKA	Wanka	Wanka	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Wanka	hist
+CYA	Sacha-p-qulla	Sacha-p-qulla	rank_kingdom	Kingdom	redux_kingdom_5	Sacha-p-qulla Kingdom	hist
+CLA	Qulla	Qulla	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Qulla	hist
+CRA	Charka	Charka	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Charka	hist
+PCJ	Paka Jaqis	Paka Jaqis	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Paka Jaqis	hist
+ARW	Te Arawa	Arawan	rank_duchy	Duchy	redux_tribe	Te Arawa Tribe	hist
+CAB	Carib	Cariban	rank_duchy	Duchy	redux_tribe	Carib Tribe	hist
+ICM	Ichma	Ichma	rank_kingdom_theocracy	Theocracy	redux_state_2	Holy State of Ichma	hist
+MAT	Matlatzinca	Matlatzincan	rank_kingdom	Kingdom	redux_altepetl_federation	Matlatzinca Federation	hist
+COI	Yodzo Coo	Yodzo Coo	rank_kingdom	Kingdom	redux_altepetl_federation	Yodzo Coo Federation	hist
+TEO	Teotitlan	Teotitlan	rank_kingdom	Kingdom	redux_altepetl_federation	Teotitlan Federation	hist
+XAL	Xalisco	Xalisco	rank_kingdom	Kingdom	redux_altepetl_federation	Xalisco Federation	hist
+GAM	Guamar	Guamare	rank_duchy	Duchy	redux_tribe	Guamar Tribe	hist
+HST	Huastec	Huastec	rank_kingdom	Kingdom	redux_kingdom_5	Huastec Kingdom	hist
+CCM	Chichimeca	Chichimecan	rank_duchy	Duchy	redux_tribe	Chichimeca Tribe	hist
+OTO	Xilotepec	Xilotepec	rank_kingdom	Kingdom	redux_altepetl_federation	Xilotepec Federation	hist
+YOK	Yoko t'aanob	Yoko t'aanob	rank_kingdom	Kingdom	redux_kingdom_5	Yoko t'aanob Kingdom	hist
+LAC	Tzotzil	Tzotzil	rank_kingdom	Kingdom	redux_kingdom_5	Tzotzil Kingdom	hist
+KAQ	Kaqchikel	Kaqchikel	rank_kingdom	Kingdom	redux_kingdom_5	Kaqchikel Kingdom	hist
+CTM	Cháak te' éemal	Cháak te' éemal	rank_kingdom	Kingdom	redux_kingdom_5	Cháak te' éemal Kingdom	hist
+KER	Tsi'ya	Tsi'ya	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Tsi'ya	nohist
+ZNI	Zuni	Zuni	rank_duchy	Duchy	redux_tribe	Zuni Tribe	hist
+MSC	Xumanos	Xumanos	rank_duchy	Duchy	redux_tribe	Xumanos Tribe	hist
+LIP	Lipan	Lipan	rank_duchy	Duchy	redux_tribe	Lipan Tribe	hist
+CHT	Chorti	Chorti	rank_kingdom	Kingdom	redux_kingdom_5	Chorti Kingdom	hist
+MIS	Miskito	Miskito	rank_duchy	Duchy	redux_tribe	Miskito Tribe	hist
+TAI	Tairona	Tairona	rank_duchy	Duchy	redux_tribe	Tairona Tribe	hist
+CNP	Can Pech	Can Pech	rank_kingdom	Kingdom	redux_kingdom_5	Can Pech Kingdom	hist
+TON	Tecpatitlan	Tecpatitlan	rank_kingdom	Kingdom	redux_altepetl_federation	Tecpatitlan Federation	hist
+YAQ	Yaqui	Yaqui	rank_duchy	Duchy	redux_tribe	Yaqui Tribe	hist
+YKT	Yokuts	Yokuts	rank_duchy	Duchy	redux_tribe	Yokuts Tribe	hist
+NSS	New Providence	New Providence	rank_duchy_pirate_republic	Republic	redux_pirate_republic	Pirate Republic of New Providence	hist
+PRY	Port Royal	Port Royal	rank_duchy_pirate_republic	Republic	redux_pirate_republic	Pirate Republic of Port Royal	hist
+TOR	Tortuga	Tortugan	rank_duchy_pirate_republic	Republic	redux_pirate_republic	Pirate Republic of Tortuga	hist
+LIB	Libertalia	Libertalian	rank_duchy_pirate_republic	Republic	redux_pirate_republic	Pirate Republic of Libertalia	hist
+UBV	Bavaria-Munich	Municher	rank_duchy	Duchy	redux_county_2	County of Bavaria-Munich	hist
+LBV	Bavaria-Landshut	Landshuter	rank_duchy	Duchy	redux_county_2	County of Bavaria-Landshut	hist
+ING	Bavaria-Ingolstadt	Ingolstadter	rank_duchy	Duchy	redux_county_2	County of Bavaria-Ingolstadt	hist
+PSS	Passau	Passauer	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Passau	hist
+MBZ	Bregenz	Bregenzer	rank_county	County	redux_county_2	County of Bregenz	hist
+KNZ	Konstanz	Konstanzer	rank_duchy_free_city	City	redux_city	Imperial Free City of Konstanz	hist
+ROT	Rothenburg	Rothenburgian	rank_duchy_free_city	City	redux_city	Imperial Free City of Rothenburg	hist
+BYT	Kulmbach	Kulmbach	rank_county	County	redux_county_2	County of Kulmbach	hist
+REG	Regensburg	Regensburgian	rank_duchy_free_city	City	redux_city	Imperial Free City of Regensburg	hist
+GNV	Genève	Genevois	rank_county_republic	Republic	redux_republic	Republic of Genève	hist
+TTL	Three Leagues	Three Leagues	rank_duchy_republic	Republic	redux_three_leagues	Three Leagues	hist
+OPL	Opole	Opole	rank_duchy	Duchy	redux_county_2	County of Opole	hist
+GLG	Głogów	Głogówian	rank_duchy	Duchy	redux_county_2	County of Głogów	hist
+BLG	Bologna	Bolognese	rank_duchy_republic	Republic	redux_republic	Republic of Bologna	hist
+PDV	Padua	Paduan	rank_duchy_republic	Republic	redux_republic	Republic of Padua	hist
+SZO	Saluzzo	Saluzzese	rank_county_margraviate	Margraviate	redux_county_2	County of Saluzzo	hist
+SPL	Spoleto	Spoletan	rank_duchy	Duchy	redux_duchy_2	Duchy of Spoleto	hist
+WOL	Pomerania-Wolgast	Wolgaster	rank_duchy	Duchy	redux_county_2	County of Pomerania-Wolgast	hist
+STE	Pomerania-Stettin	Stettiner	rank_duchy	Duchy	redux_county_2	County of Pomerania-Stettin	hist
+GOS	Goslar	Goslarian	rank_duchy_free_city	City	redux_city	Imperial Free City of Goslar	hist
+SOR	Lusatia	Lusatian	rank_county_margraviate	Margraviate	redux_county_2	County of Lusatia	hist
+RUG	Rügen	Rügener	rank_duchy	Duchy	redux_county_2	County of Rügen	hist
+CLI	Cilli	Cilli	rank_county	County	redux_county_2	County of Cilli	hist
+HRZ	Hum	Humite	rank_duchy	Duchy	redux_hercegseg	Duchy of Saint Sava	hist
+TNT	Trent	Trentine	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Trent	hist
+BRG	Berg	Berger	rank_county	County	redux_county_2	County of Berg	hist
+MLH	Mulhouse	Mulhouser	rank_county_republic	Republic	redux_republic	Republic of Mulhouse	hist
+BAM	Bamberg	Bamberger	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Bamberg	hist
+RUP	Ruppin	Ruppi	rank_duchy	Duchy	redux_county_2	County of Ruppin	hist
+LPP	Lippe	Lippian	rank_county	County	redux_county_2	County of Lippe	hist
+PAD	Paderborn	Paderborner	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Paderborn	hist
+CLB	Calenberg	Calenberger	rank_duchy	Duchy	redux_county_2	County of Calenberg	hist
+DWT	Donauwörth	Donauwörthish	rank_duchy_republic	Republic	redux_republic	Republic of Donauwörth	hist
+OSN	Osnabrück	Osnabrücker	rank_county_bishopric	Prince-Bishopric	redux_prince_bishopric	Prince-Bishopric of Osnabrück	hist
+VRN	Verona	Veronese	rank_duchy_republic	Republic	redux_republic	Republic of Verona	hist
+COB	Coburg	Coburger	rank_duchy	Duchy	redux_county_2	County of Coburg	hist
+LOT	Lotharingia	Lotharingian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Lotharingia	hist
+PGA	Perugia	Perugine	rank_duchy_republic	Republic	redux_republic	Republic of Perugia	hist
+TTS	Two Sicilies	Sicilian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Two Sicilies	hist
+FKN	Franconia	Franconian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Franconia	hist
+SWA	Swabia	Swabian	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Swabia	hist
+BNE	Bone	Bone	rank_duchy	Duchy	redux_duchy_2	Duchy of Bone	hist
+BEU	Berau	Berau	rank_duchy	Duchy	redux_princedom_2	Princedom of Berau	hist
+SMB	Sambas	Sambas	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Sambas	hist
+BRS	Barus	Barus	rank_duchy	Duchy	redux_princedom_2	Princedom of Barus	hist
+DLI	Deli	Delian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Deli	hist
+JMB	Jambi	Jambi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Jambi	hist
+PAH	Pahang	Pahang	rank_duchy	Duchy	redux_duchy_2	Duchy of Pahang	hist
+KEL	Kelantan	Kelantanese	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Kelantan	hist
+IND	Indrapura	Indrapuran	rank_duchy	Duchy	redux_princedom_2	Princedom of Indrapura	hist
+JAR	Jarai	Jarai	rank_kingdom	Kingdom	redux_people	Jarai People	hist
+RHA	Rhade	Rhade	rank_kingdom	Kingdom	redux_people	Rhade People	hist
+KOH	Koho	Koho	rank_kingdom	Kingdom	redux_people	Koho People	hist
+SIA	Siam	Siamese	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Siam	hist
+TIW	Tiwi	Tiwi	rank_duchy	Duchy	redux_tribe	Tiwi Tribe	hist
+LAR	Larrakia	Larrakia	rank_duchy	Duchy	redux_tribe	Larrakia Tribe	hist
+YOL	Yolngu	Yolngu	rank_duchy	Duchy	redux_tribe	Yolngu Tribe	hist
+YNU	Yanuwa	Yanuwa	rank_duchy	Duchy	redux_tribe	Yanuwa Tribe	hist
+AWN	Awngthim	Awngthim	rank_duchy	Duchy	redux_tribe	Awngthim Tribe	hist
+GMI	Kamilaroi	Kamilaroi	rank_duchy	Duchy	redux_tribe	Kamilaroi Tribe	hist
+MIA	Mianjin	Mianjin	rank_duchy	Duchy	redux_tribe	Mianjin Tribe	hist
+EOR	Eora	Eora	rank_duchy	Duchy	redux_tribe	Eora Tribe	hist
+KUL	Kulin	Kulin	rank_duchy	Duchy	redux_tribe	Kulin Tribe	hist
+KAU	Kaurna	Kaurna	rank_duchy	Duchy	redux_tribe	Kaurna Tribe	hist
+PLW	Palawa	Palawa	rank_duchy	Duchy	redux_tribe	Palawa Tribe	hist
+WRU	Wurundjeri	Wurundjeri	rank_duchy	Duchy	redux_tribe	Wurundjeri Tribe	hist
+NOO	Nyoongah	Nyoongah	rank_duchy	Duchy	redux_tribe	Nyoongah Tribe	hist
+MLG	Malgana	Malgana	rank_duchy	Duchy	redux_tribe	Malgana Tribe	hist
+AOT	Aotearoa	Aotearoan	rank_kingdom_maori	Kingitanga	redux_kingdom_5	Aotearoan Kingdom	hist
+MAA	Ngati Awa	Ngati Awa	rank_duchy	Duchy	redux_chiefdom_2	Ngati Awa Chiefdom	hist
+TAN	Tainui	Tainui	rank_duchy	Duchy	redux_chiefdom_2	Tainui Chiefdom	hist
+TAK	Ngāti Kahungunu	Ngāti Kahungunu	rank_duchy	Duchy	redux_chiefdom_2	Ngāti Kahungunu Chiefdom	hist
+TNK	Ngati Toa	Ngati Toa	rank_duchy	Duchy	redux_chiefdom_2	Ngati Toa Chiefdom	hist
+TEA	Te Arawa	Arawan	rank_duchy	Duchy	redux_chiefdom_2	Arawan Chiefdom	hist
+TTT	Ngapuhi	Ngapuhi	rank_duchy	Duchy	redux_chiefdom_2	Ngapuhi Chiefdom	hist
+WAI	Waitaha	Waitaha	rank_duchy	Duchy	redux_chiefdom_2	Waitaha Chiefdom	hist
+UHW	Hawai'i	Hawaiian	rank_kingdom	Kingdom	redux_kingdom_5	Hawaiian Kingdom	hist
+HAW	Hawaiʻi Nui	Hiloan	rank_kingdom	Kingdom	redux_kingdom_5	Hiloan Kingdom	hist
+MAU	Maui	Mauin	rank_kingdom	Kingdom	redux_kingdom_5	Mauin Kingdom	hist
+OAH	Oʻahu	Oʻahuan	rank_kingdom	Kingdom	redux_kingdom_5	Oʻahuan Kingdom	hist
+KAA	Kauaʻi	Kauaʻian	rank_kingdom	Kingdom	redux_kingdom_5	Kauaʻian Kingdom	hist
+TOG	Tonga	Tongan	rank_kingdom	Kingdom	redux_kingdom_5	Tongan Kingdom	hist
+SAM	Samoa	Samoan	rank_kingdom	Kingdom	redux_kingdom_5	Samoan Kingdom	hist
+VIT	Viti	Vitian	rank_kingdom	Kingdom	redux_kingdom_5	Vitian Kingdom	hist
+VIL	Vili	Vili	rank_duchy	Duchy	redux_chiefdom_2	Vili Chiefdom	hist
+VNL	Vanua Levu	Vanuan	rank_duchy	Duchy	redux_chiefdom_2	Vanuan Chiefdom	hist
+LAI	Lau	Lauan	rank_duchy	Duchy	redux_chiefdom_2	Lauan Chiefdom	hist
+ALT	Altamaha	Altamaha	rank_duchy	Duchy	redux_tribe	Altamaha Tribe	hist
+ICH	Ichijō	Ichijō	rank_duchy	Duchy	redux_tribe	Ichijō Tribe	hist
+COF	Cofitachequi	Cofitachequi	rank_duchy	Duchy	redux_tribe	Cofitachequi Tribe	hist
+JOA	Joara	Joara	rank_duchy	Duchy	redux_tribe	Joara Tribe	hist
+ETO	Etowah	Etowah	rank_duchy	Duchy	redux_tribe	Etowah Tribe	hist
+SAT	Satapo	Satapo	rank_duchy	Duchy	redux_tribe	Satapo Tribe	hist
+CIA	Chiaha	Chiaha	rank_duchy	Duchy	redux_tribe	Chiaha Tribe	hist
+COO	Coosa	Coosa	rank_duchy	Duchy	redux_tribe	Coosa Tribe	hist
+ABI	Abihka	Abihka	rank_duchy	Duchy	redux_tribe	Abihka Tribe	hist
+COW	Coweta	Coweta	rank_duchy	Duchy	redux_tribe	Coweta Tribe	hist
+NTZ	Natchez	Natchez	rank_duchy	Duchy	redux_tribe	Natchez Tribe	hist
+CAQ	Casqui	Casqui	rank_duchy	Duchy	redux_tribe	Casqui Tribe	hist
+PCH	Pacaha	Pacaha	rank_duchy	Duchy	redux_tribe	Pacaha Tribe	hist
+QUI	Quizquiz	Quizquiz	rank_duchy	Duchy	redux_tribe	Quizquiz Tribe	hist
+CCA	Chisca	Chisca	rank_duchy	Duchy	redux_tribe	Chisca Tribe	hist
+ATA	Atahachi	Atahachi	rank_duchy	Duchy	redux_tribe	Atahachi Tribe	hist
+KSI	Kasihta	Kasihta	rank_duchy	Duchy	redux_tribe	Kasihta Tribe	hist
+OEO	Oneota	Oneota	rank_duchy	Duchy	redux_tribe	Oneota Tribe	hist
+ANL	Anilco	Anilco	rank_duchy	Duchy	redux_tribe	Anilco Tribe	hist
+NTC	Nashit'ush	Nashit'ush	rank_duchy	Duchy	redux_tribe	Nashit'ush Tribe	hist
+HNI	Hasinai	Hasinai	rank_duchy	Duchy	redux_tribe	Hasinai Tribe	hist
+MOH	Mohawk	Mohawk	rank_duchy	Duchy	redux_tribe	Mohawk Tribe	hist
+ONE	Oneida	Oneida	rank_duchy	Duchy	redux_tribe	Oneida Tribe	hist
+ONO	Ononda'gega'	Ononda'gega'	rank_duchy	Duchy	redux_tribe	Ononda'gega' Tribe	hist
+CAY	Cayuga	Cayuga	rank_duchy	Duchy	redux_tribe	Cayuga Tribe	hist
+SEN	Seneca	Seneca	rank_duchy	Duchy	redux_tribe	Seneca Tribe	hist
+TAH	Taontaenrat	Taontaenrat	rank_duchy	Duchy	redux_tribe	Taontaenrat Tribe	hist
+ATT	Attignawantan	Attignawantan	rank_duchy	Duchy	redux_tribe	Attignawantan Tribe	hist
+AGG	Attigneenongnahac	Attigneenongnahac	rank_duchy	Duchy	redux_tribe	Attigneenongnahac Tribe	hist
+ATW	Attiwandaron	Attiwandaron	rank_duchy	Duchy	redux_tribe	Attiwandaron Tribe	hist
+ARN	Arendaronon	Arendaronon	rank_duchy	Duchy	redux_tribe	Arendaronon Tribe	hist
+TIO	Tionontate	Tionontate	rank_duchy	Duchy	redux_tribe	Tionontate Tribe	hist
+OSH	Osheaga	Osheaga	rank_duchy	Duchy	redux_tribe	Osheaga Tribe	hist
+STA	Stadacona	Stadaconan	rank_duchy	Duchy	redux_tribe	Stadacona Tribe	hist
+ERI	Erielhonan	Erielhonan	rank_duchy	Duchy	redux_tribe	Erielhonan Tribe	hist
+WEN	Wenro	Wenro	rank_duchy	Duchy	redux_tribe	Wenro Tribe	hist
+TSC	Tuscarora	Tuscarora	rank_duchy	Duchy	redux_tribe	Tuscarora Tribe	hist
+OHK	Ohkwee Ówîngeh	Ohkwee Ówîngeh	rank_duchy	Duchy	redux_tribe	Ohkwee Ówîngeh Tribe	hist
+ISL	Shiewhibak	Shiewhibak	rank_duchy	Duchy	redux_tribe	Shiewhibak Tribe	hist
+ACO	Áak'u	Áak'u	rank_duchy	Duchy	redux_tribe	Áak'u Tribe	hist
+CAO	Cahokia	Cahokia	rank_duchy	Duchy	redux_tribe	Cahokia Tribe	hist
+PEO	Peewareewa	Peewareewa	rank_duchy	Duchy	redux_tribe	Peewareewa Tribe	hist
+KSK	Kaskaskia	Kaskaskia	rank_duchy	Duchy	redux_tribe	Kaskaskia Tribe	hist
+PEN	Penobscot	Penobscot	rank_duchy	Duchy	redux_tribe	Penobscot Tribe	hist
+MLS	Wolastokwewiyik	Wolastokwewiyik	rank_duchy	Duchy	redux_tribe	Wolastokwewiyik Tribe	hist
+NEH	Nehiyaw	Nehiyaw	rank_duchy	Duchy	redux_tribe	Nehiyaw Tribe	hist
+NAK	Nakajo	Nakajo	rank_duchy	Duchy	redux_tribe	Nakajo Tribe	hist
+HWK	Hathawekela	Hathawekela	rank_duchy	Duchy	redux_tribe	Hathawekela Tribe	hist
+CLG	Chalahgawtha	Chalahwgawtha	rank_duchy	Duchy	redux_tribe	Chalahgawtha Tribe	hist
+KSP	Kispoko	Kispoko	rank_duchy	Duchy	redux_tribe	Kispoko Tribe	hist
+MSG	Missisage	Missisage	rank_duchy	Duchy	redux_tribe	Missisage Tribe	hist
+WCY	Wichiyena	Wichiyena	rank_duchy	Duchy	redux_tribe	Wichiyena Tribe	hist
+LAK	Lakota	Lakota	rank_duchy	Duchy	redux_tribe	Lakota Tribe	hist
+INN	Innu	Innu	rank_duchy	Duchy	redux_tribe	Innu Tribe	hist
+WAM	Waima	Wampanoag	rank_duchy	Duchy	redux_tribe	Waima Tribe	hist
+AGQ	Algonquin	Algonquin	rank_duchy	Duchy	redux_tribe	Algonquin Tribe	hist
+JMN	Jan Mayen	Jan Mayen	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Jan Mayen	hist
+ROM	Rome	Roman	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Roman Empire	hist
+SYN	Synthetics	Synthetic	rank_empire_republic	Republic	country_name_construction_prefix_adjective_rank	Imperial Synthetic Republic	hist
+ISR	Israel	Israeli	rank_kingdom	Kingdom	redux_kingdom_6	Kingdom of Israel	hist
