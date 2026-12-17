@@ -256,6 +256,16 @@ class TestConditionalPicks(unittest.TestCase):
         v = float(A.SHIM_CFG["map_min_scale"])
         self.assertTrue(0.0 < v <= 1.0)
 
+    def test_patterns_come_from_config_not_code(self):
+        # reeval/plain-guard pattern lists live only in
+        # tools/shim_config.txt; shim and simulator both read them
+        # there (no hardcoded literals in the C++ defaults).
+        self.assertEqual(A.REEVAL_PATTERNS, ["_bishopric"])
+        self.assertEqual(A.PLAIN_GUARD_PATTERNS, ["_order"])
+        src = open(os.path.join(HERE, "shim", "dynname_core.cpp")).read()
+        self.assertNotIn('g_reevalPatterns = {"_bishopric"}', src)
+        self.assertNotIn('g_plainGuardPatterns = {"_order"}', src)
+
     def test_KOL_rank_change_moves_bishopric_title(self):
         # KOL setup duchy (1), EU4 start kingdom (2): demoting to
         # duchy live is the county tier (Prince-Bishopric), empire

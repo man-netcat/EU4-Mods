@@ -262,6 +262,12 @@ try:
 except Exception:
     pass
 _DEV_TIER_STEP = int(SHIM_CFG.get("dev_tier_step", "100"))
+def _cfg_patterns(key):
+    return [p.strip() for p in SHIM_CFG.get(key, "").split(",") if p.strip()]
+# Pattern lists come from tools/shim_config.txt only (no code defaults,
+# mirroring the shim): empty when unconfigured.
+REEVAL_PATTERNS = _cfg_patterns("reeval_patterns")
+PLAIN_GUARD_PATTERNS = _cfg_patterns("plain_guard_patterns")
 RANK_FLOORS = {}
 try:
     for _ln in open(os.path.join(HERE, "tools", "rank_floors.txt")):
@@ -645,7 +651,7 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     # setup tier 0 with REPUBLIC govname, e.g. FRI/EFR/DTT - at county
     # tier construction is "Republic of X", not duchy adjective forms
     # like "East Frisian Republic"/"Frisian Freedom").
-    _is_bishop = "_bishopric" in rkey
+    _is_bishop = any(p in rkey for p in REEVAL_PATTERNS)
     _is_county_rep = (tag in SETUP_RANKS and SETUP_RANKS[tag] == 0
                       and _gnkey == "REPUBLIC")
     if (_is_bishop or _is_county_rep) and tag in SETUP_RANKS:
@@ -735,7 +741,7 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     # mirror shim guard: military-order ranks stay plain. Rank-word
     # names are handled by EU5-style identity construction texts in
     # the generated entry itself (no word list here).
-    if "_order" in rkey:
+    if any(p in rkey for p in PLAIN_GUARD_PATTERNS):
         ckey = ""
     # UI context: full title at every rank (map context handled in shim:
     # small tags plain on map only, simulated separately if needed)

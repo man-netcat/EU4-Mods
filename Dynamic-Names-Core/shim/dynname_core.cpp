@@ -354,13 +354,19 @@ int g_cfgDevTierStep = 100;
 int g_cfgReligionCount = 63;
 int g_cfgMapPlainBelow = 2;
 double g_cfgMapMinScale = 0.30; // min engine-style font scale for the full title on the map
-std::vector<std::string> g_reevalPatterns = {"_bishopric"};
-std::vector<std::string> g_plainGuardPatterns = {"_order"};
+// Pattern lists have NO built-in defaults: they come from
+// tools/shim_config.txt (reeval_patterns / plain_guard_patterns) and
+// stay empty (features off, with a load warning) if unconfigured.
+std::vector<std::string> g_reevalPatterns;
+std::vector<std::string> g_plainGuardPatterns;
 static void loadShimConfigOnce() {
     if (g_shimCfgLoaded || g_modRoot.empty()) return;
     g_shimCfgLoaded = true;
     std::ifstream in(g_modRoot + "/tools/shim_config.txt");
-    if (!in) return;
+    if (!in) {
+        logline("shim-config: no tools/shim_config.txt (patterns empty, features off)");
+        return;
+    }
     auto trim = [](const std::string& s) {
         size_t a = s.find_first_not_of(" \t");
         if (a == std::string::npos) return std::string();
@@ -403,6 +409,10 @@ static void loadShimConfigOnce() {
     if (itR != g_shimCfg.end()) { auto v = splitList(itR->second); if (!v.empty()) g_reevalPatterns = v; }
     auto itP = g_shimCfg.find("plain_guard_patterns");
     if (itP != g_shimCfg.end()) { auto v = splitList(itP->second); if (!v.empty()) g_plainGuardPatterns = v; }
+    if (g_reevalPatterns.empty())
+        logline("shim-config: no reeval_patterns configured (setup-rank re-eval off)");
+    if (g_plainGuardPatterns.empty())
+        logline("shim-config: no plain_guard_patterns configured (plain guard off)");
     logline("shim-config: %zu keys loaded", g_shimCfg.size());
 }
 static std::string cfgStr(const char* k, const char* dflt) {
