@@ -90,6 +90,14 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("HAB", rank=3, is_emperor=True, dev=400),
                          ('HAB', 'Archduchy of Austria'))
 
+    def test_HUN_sunni_sultanate(self):
+        # Hungarian hand texts are guarded NOT muslim: a Sunni
+        # Hungary takes the muslim title from the govname picker
+        # instead of the generic Kingdom revert.
+        self.assertEqual(self.pick("HUN", religion="sunni"),
+                         ('HUN', 'Sultanate of Hungary'))
+        self.assertEqual(self.pick("HUN"), ('HUN', 'Kingdom of Hungary'))
+
     def test_emperor_tier_by_development(self):
         # Dynamic Names Redux HRE_EMPEROR_* bands: the emperor dignity
         # (EU4 rank 3) must not shoot the country name to Empire;

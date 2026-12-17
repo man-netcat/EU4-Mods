@@ -1425,11 +1425,11 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MOY', self.defs)
 
     def test_HSE_1444_start(self):
-        self.assertEqual(self.picks.get('HSE'), ('HSE', 'Duchy of Hsenwi'))
+        self.assertEqual(self.picks.get('HSE'), ('HSE', 'State of Hsenwi'))
         self.assertIn('HSE', self.defs)
 
     def test_HSI_1444_start(self):
-        self.assertEqual(self.picks.get('HSI'), ('HSI', 'Duchy of Hsipaw'))
+        self.assertEqual(self.picks.get('HSI'), ('HSI', 'State of Hsipaw'))
         self.assertIn('HSI', self.defs)
 
     def test_HSK_1444_start(self):
@@ -1657,7 +1657,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GAZ', self.defs)
 
     def test_KAL_1444_start(self):
-        self.assertEqual(self.picks.get('KAL'), ('KAL', 'Duchy of Kale'))
+        self.assertEqual(self.picks.get('KAL'), ('KAL', 'State of Kale'))
         self.assertIn('KAL', self.defs)
 
     def test_KAM_1444_start(self):
@@ -2345,7 +2345,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('JNZ', self.defs)
 
     def test_MKA_1444_start(self):
-        self.assertEqual(self.picks.get('MKA'), ('MKA', 'Duchy of Möng Kawng'))
+        self.assertEqual(self.picks.get('MKA'), ('MKA', 'Möng Kawng'))
         self.assertIn('MKA', self.defs)
 
     def test_MKL_1444_start(self):
@@ -2404,7 +2404,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MLW', self.defs)
 
     def test_MMA_1444_start(self):
-        self.assertEqual(self.picks.get('MMA'), ('MMA', 'Duchy of Möng Mao'))
+        self.assertEqual(self.picks.get('MMA'), ('MMA', 'Möng Mao'))
         self.assertIn('MMA', self.defs)
 
     def test_MMI_1444_start(self):
@@ -2420,7 +2420,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CHI_Ming_dragon', self.defs)
 
     def test_MNI_1444_start(self):
-        self.assertEqual(self.picks.get('MNI'), ('MNI_buddhist', 'Duchy of Möng Nai'))
+        self.assertEqual(self.picks.get('MNI'), ('MNI_buddhist', 'Möng Nai'))
         self.assertIn('MNI_buddhist', self.defs)
 
     def test_MNS_1444_start(self):
@@ -2456,7 +2456,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MOS', self.defs)
 
     def test_MPA_1444_start(self):
-        self.assertEqual(self.picks.get('MPA'), ('MPA', 'Duchy of Mong Pai'))
+        self.assertEqual(self.picks.get('MPA'), ('MPA', 'Mong Pai'))
         self.assertIn('MPA', self.defs)
 
     def test_MPC_1444_start(self):
@@ -2530,7 +2530,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MVA', self.defs)
 
     def test_MYA_1444_start(self):
-        self.assertEqual(self.picks.get('MYA'), ('MYA', 'Duchy of Möng Yang'))
+        self.assertEqual(self.picks.get('MYA'), ('MYA', 'Möng Yang'))
         self.assertIn('MYA', self.defs)
 
     def test_MYR_1444_start(self):
@@ -3405,7 +3405,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SRV', self.defs)
 
     def test_SST_1444_start(self):
-        self.assertEqual(self.picks.get('SST'), ('SHA', 'Duchy of Shan'))
+        self.assertEqual(self.picks.get('SST'), ('SHA', 'Shan States'))
         self.assertIn('SHA', self.defs)
 
     def test_STA_1444_start(self):

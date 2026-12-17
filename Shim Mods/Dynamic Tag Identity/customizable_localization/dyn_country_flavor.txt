@@ -9,6 +9,7 @@ defined_text = {
 text = {
 		localisation_key = "rank_duchy_archduchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			tag = HAB
 			has_reform = austrian_archduchy_reform
 		}
@@ -17,6 +18,7 @@ text = {
 	text = {
 		localisation_key = "rank_county"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -27,6 +29,7 @@ text = {
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -38,6 +41,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -49,6 +53,7 @@ text = {
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			primary_culture = hungarian
 			government = monarchy
 			government_rank = 1
@@ -59,6 +64,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			primary_culture = hungarian
 			government = monarchy
 			government_rank = 2
@@ -69,6 +75,7 @@ text = {
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			primary_culture = hungarian
 			government = monarchy
 			government_rank = 3
@@ -78,6 +85,7 @@ text = {
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = czech
@@ -91,6 +99,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = czech
@@ -104,6 +113,7 @@ text = {
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = czech
@@ -116,6 +126,7 @@ text = {
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = slovak
@@ -129,6 +140,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = slovak
@@ -142,6 +154,7 @@ text = {
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = slovak
@@ -154,6 +167,7 @@ text = {
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			OR = {
 				primary_culture = georgian
 				primary_culture = georgian_new
@@ -170,6 +184,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			OR = {
 				primary_culture = georgian
 				primary_culture = georgian_new
@@ -186,6 +201,7 @@ text = {
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			OR = {
 				primary_culture = georgian
 				primary_culture = georgian_new
@@ -201,6 +217,7 @@ text = {
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			NOT = {
 				government_rank = 3
@@ -214,6 +231,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			NOT = {
 				government_rank = 3
@@ -227,6 +245,7 @@ text = {
 	text = {
 		localisation_key = "rank_county"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = peasants_republic
 			primary_culture = scanian
 			government_rank = 1
@@ -237,6 +256,7 @@ text = {
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = peasants_republic
 			primary_culture = scanian
 			government_rank = 2
@@ -247,6 +267,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = peasants_republic
 			primary_culture = scanian
 			government_rank = 3
@@ -254,28 +275,9 @@ text = {
 	}
 
 	text = {
-		localisation_key = "rank_county"
-		trigger = {
-			government = monarchy
-			primary_culture = shan
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
-			government = monarchy
-			primary_culture = shan
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
+			NOT = { religion_group = muslim }
 			government = republic
 			OR = {
 				AND = {
@@ -293,6 +295,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = republic
 			OR = {
 				AND = {
@@ -310,6 +313,7 @@ text = {
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = republic
 			OR = {
 				AND = {
@@ -326,6 +330,7 @@ text = {
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_ruler_flag = savonarola_flag
 			government_rank = 1
 			NOT = { government_rank = 2 }
@@ -335,6 +340,7 @@ text = {
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_ruler_flag = savonarola_flag
 			government_rank = 2
 			NOT = { government_rank = 3 }
@@ -344,6 +350,7 @@ text = {
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_ruler_flag = savonarola_flag
 			government_rank = 3
 		}
@@ -352,6 +359,7 @@ text = {
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			culture_group = germanic
 			government_rank = 3
 			OR = {

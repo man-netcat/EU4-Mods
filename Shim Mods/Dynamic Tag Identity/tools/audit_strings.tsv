@@ -508,7 +508,7 @@ PAT	Pattani	Pattani	rank_duchy_muslim	Emirate	country_name_construction_sultanat
 PEG	Pegu	Pegu	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Pegu	hist
 QNG	Qīng	Qīng	rank_empire_dynasty	Empire	country_name_construction_prefix_name	Great Qīng	hist
 RYU	Ryūkyū	Ryūkyū	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Ryūkyū	hist
-SST	Shan	Shan	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Shan	hist
+SST	Shan States	Shan	rank_kingdom	Mong	country_name_construction_name	Shan States	hist
 SUK	Sukhothai	Sukhothai	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Sukhothai	hist
 SUL	Lupah Sug	Lupah Sug	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Lupah Sug	hist
 TAU	Taungu	Taunguan	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Taungu	hist
@@ -720,19 +720,19 @@ ZAF	Macina	Macina	rank_kingdom_muslim	Sultanate	country_name_construction_sultan
 ZZZ	Zazzau	Zazzau	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Zazzau	hist
 NDO	Ndongo	Ndongo	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ndongo	hist
 AVA	Ava	Ava	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Ava	hist
-HSE	Hsenwi	Hsenwi	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Hsenwi	hist
+HSE	Hsenwi	Hsenwi	rank_kingdom	Mong	country_name_construction_state_of_name	State of Hsenwi	hist
 JOH	Johor	Johori	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Johor	hist
 KED	Kedah	Kedah	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kedah	hist
 LIG	Ligor	Ligor	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Ligor	hist
 MPH	Muang Phuan	Muang Phuan	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Muang Phuan	hist
-MYA	Möng Yang	Möng Yang	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Möng Yang	hist
+MYA	Möng Yang	Möng Yang	rank_kingdom	Mong	country_name_construction_name	Möng Yang	hist
 PRK	Perak	Perakian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Perak	hist
-MMA	Möng Mao	Möng Mao	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Möng Mao	hist
-MKA	Möng Kawng	Möng Kawng	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Möng Kawng	hist
-MPA	Mong Pai	Mong Pai	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Mong Pai	hist
-MNI	Möng Nai	Möng Nai	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Möng Nai	hist
-KAL	Kale	Kale	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Kale	hist
-HSI	Hsipaw	Hsipaw	rank_kingdom	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Hsipaw	hist
+MMA	Möng Mao	Möng Mao	rank_kingdom	Mong	country_name_construction_name	Möng Mao	hist
+MKA	Möng Kawng	Möng Kawng	rank_kingdom	Mong	country_name_construction_name	Möng Kawng	hist
+MPA	Mong Pai	Mong Pai	rank_kingdom	Mong	country_name_construction_name	Mong Pai	hist
+MNI	Möng Nai	Möng Nai	rank_kingdom	Mong	country_name_construction_name	Möng Nai	hist
+KAL	Kale	Kale	rank_kingdom	Mong	country_name_construction_state_of_name	State of Kale	hist
+HSI	Hsipaw	Hsipaw	rank_kingdom	Mong	country_name_construction_state_of_name	State of Hsipaw	hist
 BPR	Prome	Prome	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Prome	hist
 CHU	Chukchi	Chukchi	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Chukchi	hist
 HOD	Khodynt	Khodyntian	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Khodynt	hist

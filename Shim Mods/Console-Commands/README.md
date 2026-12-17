@@ -1,7 +1,7 @@
 # Console Commands (binary shim)
 
 Extra EU4 console commands, implemented in the binary via a small
-`LD_PRELOAD` shim. Companion mod to Dynamic Names Core — load both `.so`
+`LD_PRELOAD` shim. Companion mod to Dynamic Tag Identity — load both `.so`
 files to get names/flags plus these commands; either works alone.
 
 ## Commands
@@ -38,7 +38,7 @@ cd shim && ./build.sh
 cp libconsole_commands.so ~/libconsole_commands.so
 ```
 
-Then preload it alongside Dynamic Names Core. With the anvil-linux launcher
+Then preload it alongside Dynamic Tag Identity. With the anvil-linux launcher
 script (`~/Paradox/tools/anvil-linux/tools/run-eu4.sh`), append
 `~/libconsole_commands.so` to its `LD_PRELOAD` chain (paths must contain no
 spaces). Via Steam: launch options

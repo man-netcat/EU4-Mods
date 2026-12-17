@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run EU4 with Dynamic Names Core shim + your enabled mod set (dlc_load.json).
+# Run EU4 with Dynamic Tag Identity shim + your enabled mod set (dlc_load.json).
 #
 # Usage:
 #   ./run.sh                 build (if needed) + launch
@@ -68,13 +68,13 @@ try:
 except Exception:
     d = {}
 mods = d.setdefault("enabled_mods", [])
-if "mod/Dynamic-Names-Core.mod" not in mods:
+if "mod/Dynamic Tag Identity.mod" not in mods:
     shutil.copy(p, p + ".bak")
-    mods.append("mod/Dynamic-Names-Core.mod")
+    mods.append("mod/Dynamic Tag Identity.mod")
     json.dump(d, open(p, "w"), indent=1)
-    print("added Dynamic-Names-Core to enabled mods")
+    print("added Dynamic Tag Identity to enabled mods")
 else:
-    print("Dynamic-Names-Core already enabled")
+    print("Dynamic Tag Identity already enabled")
 PY
 
 echo "launching EU4 with dynname-core (mods from dlc_load.json)..."

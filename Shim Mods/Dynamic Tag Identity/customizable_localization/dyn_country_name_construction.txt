@@ -150,6 +150,69 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = country_name_construction_state_of_name
+		trigger = {
+		tag = HSE
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_state_of_name
+		trigger = {
+		tag = HSI
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_state_of_name
+		trigger = {
+		tag = KAL
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
+		tag = MKA
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
+		tag = MMA
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
+		tag = MNI
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
+		tag = MPA
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
+		tag = MYA
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
+		tag = SST
+		}
+	}
+
+	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
 		tag = ALS

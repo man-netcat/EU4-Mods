@@ -208,6 +208,8 @@ def _construction_probe(tags):
         fkey = A.entry_key(flavour_entry, tag, c)
         return gn, rkey, pkey, fkey, ckey_real, ckey_virt, is_bishop
     bishop, countyrep, order = [], [], {}
+    plain_identity = []
+    state_titled = []
     bishop_constr = {}
     prefix_groups = {}
     for tag in tags:
@@ -223,6 +225,18 @@ def _construction_probe(tags):
             order[tag] = rkey0
         if tag in A.SETUP_RANKS and A.SETUP_RANKS[tag] == 0 and gn0 == "REPUBLIC":
             countyrep.append(tag)
+        if gn0 == "MONG":
+            _base0 = loc_of(tag)
+            _norm0 = unicodedata.normalize("NFKD", _base0 or "")
+            _norm0 = "".join(c for c in _norm0 if not unicodedata.combining(c)).lower()
+            if (not _norm0.startswith("mong")
+                    and A.BOUND.get(tag) == tag):
+                # Same-code Shan polity whose name is not already
+                # Mong-prefixed: keep a title (State of X, generated
+                # below) instead of the plain base name.
+                state_titled.append(tag)
+            else:
+                plain_identity.append(tag)
         for field in range(4):
             gn, rkey, pkey, fkey, ckey_real, ckey_virt, is_bishop_f = eval_at(tag, base_ctx, field)
             if is_bishop_f and ckey_virt and ckey_virt != ckey_real:
@@ -240,6 +254,7 @@ def _construction_probe(tags):
             if drop or strip:
                 prefix_groups.setdefault((tag, pkey), set()).add(field)
     return {"bishop": bishop, "countyrep": countyrep, "order": order,
+            "plain_identity": plain_identity, "state_titled": state_titled,
             "bishop_constr": bishop_constr,
             "prefix": prefix_groups, "setup": dict(A.SETUP_RANKS),
             "eu4start": dict(A.EU4_RANKS)}
@@ -560,6 +575,9 @@ def main():
                        "country_name_construction_name_tribe": "$NAME$ Tribe",
                        "DGL_THE": "$common_string_prefix_article$",
                        "rank_peasant_republic_prefix": "Peasant",
+                       # User-directed full name for SST (EU4 "Shan",
+                       # EU5 SHA "Shan"): the Shan States confederation.
+                       "SST": "Shan States",
                        # Empty-prefix marker for per-tag tier-drop texts in
                        # country_flavor_prefix (see _construction_probe).
                        "rank_prefix_none": ""}
@@ -721,6 +739,7 @@ def main():
     _FLAVOUR_HAND_TEXTS = r"""text = {
 		localisation_key = "rank_duchy_archduchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			tag = HAB
 			has_reform = austrian_archduchy_reform
 		}
@@ -729,6 +748,7 @@ def main():
 	text = {
 		localisation_key = "rank_county"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -739,6 +759,7 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -750,6 +771,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -761,6 +783,7 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			primary_culture = hungarian
 			government = monarchy
 			government_rank = 1
@@ -771,6 +794,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			primary_culture = hungarian
 			government = monarchy
 			government_rank = 2
@@ -781,6 +805,7 @@ def main():
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			primary_culture = hungarian
 			government = monarchy
 			government_rank = 3
@@ -790,6 +815,7 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = czech
@@ -803,6 +829,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = czech
@@ -816,6 +843,7 @@ def main():
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = czech
@@ -828,6 +856,7 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = slovak
@@ -841,6 +870,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = slovak
@@ -854,6 +884,7 @@ def main():
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			OR = {
 				primary_culture = slovak
@@ -866,6 +897,7 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			OR = {
 				primary_culture = georgian
 				primary_culture = georgian_new
@@ -882,6 +914,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			OR = {
 				primary_culture = georgian
 				primary_culture = georgian_new
@@ -898,6 +931,7 @@ def main():
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			OR = {
 				primary_culture = georgian
 				primary_culture = georgian_new
@@ -913,6 +947,7 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			NOT = {
 				government_rank = 3
@@ -926,6 +961,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = monarchy
 			NOT = {
 				government_rank = 3
@@ -939,6 +975,7 @@ def main():
 	text = {
 		localisation_key = "rank_county"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = peasants_republic
 			primary_culture = scanian
 			government_rank = 1
@@ -949,6 +986,7 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = peasants_republic
 			primary_culture = scanian
 			government_rank = 2
@@ -959,6 +997,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_reform = peasants_republic
 			primary_culture = scanian
 			government_rank = 3
@@ -966,28 +1005,9 @@ def main():
 	}
 
 	text = {
-		localisation_key = "rank_county"
-		trigger = {
-			government = monarchy
-			primary_culture = shan
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
-			government = monarchy
-			primary_culture = shan
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
+			NOT = { religion_group = muslim }
 			government = republic
 			OR = {
 				AND = {
@@ -1005,6 +1025,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = republic
 			OR = {
 				AND = {
@@ -1022,6 +1043,7 @@ def main():
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			government = republic
 			OR = {
 				AND = {
@@ -1038,6 +1060,7 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_ruler_flag = savonarola_flag
 			government_rank = 1
 			NOT = { government_rank = 2 }
@@ -1047,6 +1070,7 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_ruler_flag = savonarola_flag
 			government_rank = 2
 			NOT = { government_rank = 3 }
@@ -1056,6 +1080,7 @@ def main():
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			has_ruler_flag = savonarola_flag
 			government_rank = 3
 		}
@@ -1064,6 +1089,7 @@ def main():
 	text = {
 		localisation_key = "rank_empire"
 		trigger = {
+			NOT = { religion_group = muslim }
 			culture_group = germanic
 			government_rank = 3
 			OR = {
@@ -1114,6 +1140,17 @@ def main():
                             "trigger": [{"AND": [{"tag": ["@EU4@" + _tag]},
                                                  {"government_type": ["government_type:republic"]},
                                                  {f"country_rank_is_{_TIER_NAMES[_start]}": ["yes"]}]}]})
+    if _probe["state_titled"]:
+        EXTRA_LOC_SYNTH["country_name_construction_state_of_name"] = "State of $NAME$"
+        EXTRA_LOC_SYNTH["country_name_construction_state_of_name_ADJ"] = "State of $NAME$"
+    for _tag in _probe["state_titled"]:
+        _constr_ins.append({"localization_key": ['"country_name_construction_state_of_name"'],
+                            "trigger": [{"tag": ["@EU4@" + _tag]}]})
+    for _tag in _probe["plain_identity"]:
+        # Shan/Mong polities: EU4 govname word is part of the base name
+        # itself (Mong Pai, Möng Yang); keep the plain base name.
+        _constr_ins.append({"localization_key": ['"country_name_construction_name"'],
+                            "trigger": [{"tag": ["@EU4@" + _tag]}]})
     for (_tag, _field), _ckey in sorted(_probe["bishop_constr"].items()):
         _constr_ins.append({"localization_key": [f'"{_ckey}"'],
                             "trigger": [{"AND": [{"tag": ["@EU4@" + _tag]},
@@ -1163,7 +1200,7 @@ def main():
     _constr_ins.extend(t for _neg, t in _horde_texts)
     _horde_ins = len(_horde_texts)
     generic_constr[1:1] = _constr_ins
-    report.append(f"construction: per-tag order={len(_probe['order'])} countyrep={len(_probe['countyrep'])} bishop={len(_probe['bishop_constr'])} horde={_horde_ins}")
+    report.append(f"construction: per-tag order={len(_probe['order'])} countyrep={len(_probe['countyrep'])} bishop={len(_probe['bishop_constr'])} horde={_horde_ins} plain_identity={len(_probe['plain_identity'])} state_titled={len(_probe['state_titled'])}")
 
     _constr_before = len(out_lines)
     emit_generic("country_name_construction", generic_constr, "construction", allow_duplicate_keys=True)

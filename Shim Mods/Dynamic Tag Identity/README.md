@@ -1,4 +1,4 @@
-# Dynamic Names Core (EU4 binary shim)
+# Dynamic Tag Identity (EU4 binary shim)
 
 EU5-style dynamic country names and flags for EU4 v1.37.5.0 (Linux), implemented
 in the binary via an `LD_PRELOAD` shim. No script events, no polling: the engine
@@ -39,7 +39,7 @@ Works already, verified in-game:
    (or just run `./run.sh` from the mod root, which builds, copies and
    launches with your enabled mod set.)
 
-4. Enable mod **Dynamic Names Core** in the launcher playset (needed for the
+4. Enable mod **Dynamic Tag Identity** in the launcher playset (needed for the
    data files: `customizable_localization/`, `localisation/`, `gfx/flags/`).
 
 The shim only activates when preloaded into the `eu4` binary itself and checks
