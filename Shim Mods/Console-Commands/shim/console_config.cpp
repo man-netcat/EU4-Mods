@@ -35,10 +35,12 @@ void ConsoleConfig::ensureLoaded() {
     logline("console-config: %zu commands, %zu aliases loaded", names_.size(), govAliases_.size());
 }
 const char* ConsoleConfig::name(const char* id, const char* dflt) {
+    ensureLoaded();
     auto it = names_.find(id);
     return it == names_.end() ? dflt : it->second.c_str();
 }
 const char* ConsoleConfig::desc(const char* id, const char* dflt) {
+    ensureLoaded();
     auto it = descs_.find(id);
     return it == descs_.end() ? dflt : it->second.c_str();
 }

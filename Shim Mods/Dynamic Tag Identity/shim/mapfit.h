@@ -33,10 +33,12 @@ private:
     std::vector<ProvGeom> provGeom_;
     std::vector<std::vector<int>> provAdj_;
     bool geomTried_ = false, geomOk_ = false;
+    bool geomMissingLogged_ = false;
     std::array<int, 256> glyphAdv_{};
     std::map<uint32_t, int> glyphKern_;
     int lineHeight_ = 100;
     bool fontTried_ = false, fontOk_ = false;
+    bool fontMissingLogged_ = false;
     std::map<int, BlobStat> blobCache_;
 };
 } // namespace dynname

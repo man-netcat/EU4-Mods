@@ -9,12 +9,12 @@ void ShimConfig::ensureLoaded() {
     if (loaded_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
-    loaded_ = true;
     std::ifstream in(root + "/tools/shim_config.txt");
     if (!in) {
-        logline("shim-config: no tools/shim_config.txt (built-in defaults)");
+        if (!missingLogged_) { missingLogged_ = true; logline("shim-config: no tools/shim_config.txt (built-in defaults)"); }
         return;
     }
+    loaded_ = true;
     auto trim = [](const std::string& s) {
         size_t a = s.find_first_not_of(" \t");
         if (a == std::string::npos) return std::string();
@@ -51,9 +51,9 @@ void RankFloors::ensureLoaded() {
     if (tried_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
-    tried_ = true;
     std::ifstream in(root + "/tools/rank_floors.txt");
     if (!in) return;
+    tried_ = true;
     std::string line;
     while (std::getline(in, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();

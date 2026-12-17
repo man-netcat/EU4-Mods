@@ -23,10 +23,14 @@ extern "C" DynRuntime* dynflag_runtimePtr = nullptr;
 // Load manifest + EU4ctx list once (runtime lookups only).
 void FlagResolver::ensureLoaded() {
     if (generated_) return;
-    generated_ = true;
     const std::string& root = root_.root();
+    if (root.empty()) return;
     std::ifstream man(root + "/tools/flag_manifest.txt");
-    if (!man) { logline("coa-compose: no manifest (root=%s)", root.c_str()); return; }
+    if (!man) {
+        if (!manifestMissingLogged_) { manifestMissingLogged_ = true; logline("coa-compose: no manifest (root=%s)", root.c_str()); }
+        return;
+    }
+    generated_ = true;
     std::string line;
     while (std::getline(man, line)) {
         std::istringstream ss(line);

@@ -36,13 +36,12 @@ static std::string exeDirPath() {
 
 void MapFit::ensureGeometryLoaded() {
     if (geomTried_) return;
-    geomTried_ = true;
     std::string mapDir;
     for (const std::string& cand : {exeDirPath() + "/map/", std::string("map/")}) {
         std::ifstream probe(cand + "definition.csv");
         if (probe) { mapDir = cand; break; }
     }
-    if (mapDir.empty()) { logline("map-geom: definition.csv not found, rank fallback"); return; }
+    if (mapDir.empty()) { if (!geomMissingLogged_) { geomMissingLogged_ = true; logline("map-geom: definition.csv not found, rank fallback"); } return; }
     // colour -> province id (open-addressing hash, packed RGB key)
     const int HSIZE = 1 << 15;
     std::vector<uint32_t> hkeys(HSIZE, UINT32_MAX);
@@ -82,7 +81,7 @@ void MapFit::ensureGeometryLoaded() {
         }
     }
     std::ifstream bin(mapDir + "provinces.bmp", std::ios::binary);
-    if (!bin || maxId <= 0) { logline("map-geom: provinces.bmp missing, rank fallback"); return; }
+    if (!bin || maxId <= 0) { if (!geomMissingLogged_) { geomMissingLogged_ = true; logline("map-geom: provinces.bmp missing, rank fallback"); } return; }
     std::vector<char> data((std::istreambuf_iterator<char>(bin)), std::istreambuf_iterator<char>());
     auto u32 = [&](size_t o) { return (uint32_t)(unsigned char)data[o] | ((uint32_t)(unsigned char)data[o+1] << 8) |
                                      ((uint32_t)(unsigned char)data[o+2] << 16) | ((uint32_t)(unsigned char)data[o+3] << 24); };
@@ -92,7 +91,7 @@ void MapFit::ensureGeometryLoaded() {
     uint32_t dataOff = u32(10);
     int W = i32(18), Hraw = i32(22);
     if (u16(28) != 24 || u32(30) != 0 || W <= 0 || Hraw == 0) {
-        logline("map-geom: unsupported bmp (bpp=%u comp=%u), rank fallback", u16(28), u32(30));
+        if (!geomMissingLogged_) { geomMissingLogged_ = true; logline("map-geom: unsupported bmp (bpp=%u comp=%u), rank fallback", u16(28), u32(30)); }
         return;
     }
     int H = Hraw < 0 ? -Hraw : Hraw;
@@ -133,17 +132,21 @@ void MapFit::ensureGeometryLoaded() {
     long seen = 0;
     for (auto& g : provGeom_) if (g.count > 0) ++seen;
     geomOk_ = seen > 0;
+    geomTried_ = true;
     logline("map-geom: provinces.bmp %dx%d, %ld provinces, %zu adjacency edges", W, H, seen, edges.size());
 }
 
 void MapFit::ensureFontLoaded() {
     if (fontTried_) return;
-    fontTried_ = true;
-    glyphAdv_.fill(-1);
     const std::string& root = root_.root();
     if (root.empty()) return;
     std::ifstream in(root + "/gfx/fonts/Mapfont.fnt");
-    if (!in) { logline("map-font: no Mapfont.fnt (root=%s), rank fallback", root.c_str()); return; }
+    if (!in) {
+        if (!fontMissingLogged_) { fontMissingLogged_ = true; logline("map-font: no Mapfont.fnt (root=%s), rank fallback", root.c_str()); }
+        return;
+    }
+    fontTried_ = true;
+    glyphAdv_.fill(-1);
     auto kv = [](const std::string& tok, const char* key) -> int {
         std::string pat = std::string(key) + "=";
         auto p = tok.find(pat);

@@ -20,6 +20,7 @@ public:
 private:
     ModRootProvider& root_;
     bool loaded_ = false;
+    bool missingLogged_ = false;
     std::map<std::string, std::string> values_;
     int throttleMs_ = 200;
     int devTierStep_ = 100;

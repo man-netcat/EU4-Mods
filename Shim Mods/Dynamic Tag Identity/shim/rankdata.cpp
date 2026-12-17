@@ -13,8 +13,9 @@ void RankData::ensureSetupLoaded() {
     if (triedSetup_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
-    triedSetup_ = true;
     std::ifstream in(root + "/tools/setup_ranks.txt");
+    if (!in) return;
+    triedSetup_ = true;
     std::string line;
     while (std::getline(in, line)) {
         std::istringstream iss(line);
@@ -36,8 +37,9 @@ void RankData::ensureEu4Loaded() {
     if (triedEu4_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
-    triedEu4_ = true;
     std::ifstream in(root + "/tools/eu4_ranks.txt");
+    if (!in) return;
+    triedEu4_ = true;
     std::string line;
     while (std::getline(in, line)) {
         std::istringstream iss(line);
@@ -103,9 +105,12 @@ void RankData::ensureExoticLoaded() {
     if (exoticTried_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
-    exoticTried_ = true;
     std::ifstream in(root + "/tools/exotic_govnames.txt");
-    if (!in) { logline("govnames: no exotic_govnames.txt (root=%s)", root.c_str()); return; }
+    if (!in) {
+        if (!exoticMissingLogged_) { exoticMissingLogged_ = true; logline("govnames: no exotic_govnames.txt (root=%s)", root.c_str()); }
+        return;
+    }
+    exoticTried_ = true;
     std::string line;
     while (std::getline(in, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();

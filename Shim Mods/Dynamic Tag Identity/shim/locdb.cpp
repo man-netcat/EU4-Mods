@@ -11,7 +11,9 @@ CString LocDb::localized(const std::string& key) {
 // templates are read verbatim from our generated loc file instead.
 void LocDb::ensureLoaded() {
     if (tried_) return;
-    tried_ = true;
+    const std::string& root = root_.root();
+    if (root.empty()) return;
+    bool anyOpened = false;
     {
         // Load the EU5 base-name overrides first, then the dynamic loc
         // file (identical on the few overlapping keys). Base names must
@@ -24,7 +26,9 @@ void LocDb::ensureLoaded() {
             "/localisation/dynamic_names_core_l_english.yml",
         };
         for (const char* locFile : locFiles) {
-        std::ifstream in(root_.root() + locFile);
+        std::ifstream in(root + locFile);
+        if (!in) continue;
+        anyOpened = true;
         std::string line;
         while (std::getline(in, line)) {
             size_t colon = line.find(':');
@@ -47,6 +51,7 @@ void LocDb::ensureLoaded() {
         }
         }
     }
+    if (anyOpened) tried_ = true;
 }
 CString LocDb::rawLocalize(const std::string& key) {
     ensureLoaded();

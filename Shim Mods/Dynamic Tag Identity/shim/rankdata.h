@@ -35,5 +35,6 @@ private:
     std::map<std::string, CString> govNameCache_;
     std::vector<std::string> exoticKeys_;
     bool exoticTried_ = false;
+    bool exoticMissingLogged_ = false;
 };
 } // namespace dynname

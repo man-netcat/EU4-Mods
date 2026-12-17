@@ -80,6 +80,7 @@ private:
     std::mutex& mu_;
     std::mutex coaMu_;
     bool generated_ = false;
+    bool manifestMissingLogged_ = false;
     bool swept_ = false;
     std::map<std::string, std::string> manifest_;
     std::map<std::string, void*> gpuCache_;

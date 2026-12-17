@@ -17,9 +17,12 @@ void Transliterate::ensureLoaded() {
     if (tried_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
-    tried_ = true;
     std::ifstream in(root + "/tools/translit.txt");
-    if (!in) { logline("translit: no table (root=%s)", root.c_str()); return; }
+    if (!in) {
+        if (!missingLogged_) { missingLogged_ = true; logline("translit: no table (root=%s)", root.c_str()); }
+        return;
+    }
+    tried_ = true;
     std::string line;
     while (std::getline(in, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();

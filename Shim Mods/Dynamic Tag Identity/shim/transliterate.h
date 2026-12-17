@@ -15,6 +15,7 @@ private:
     void ensureLoaded();
     ModRootProvider& root_;
     bool tried_ = false;
+    bool missingLogged_ = false;
     std::map<int, std::string> table_;
 };
 } // namespace dynname
