@@ -249,6 +249,13 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("AUG", rank=3),
                          ('AUG', 'King-Archbishopric of Augsburg'))
 
+    def test_map_min_scale_configured(self):
+        # Map labels: full title only when its fit scale against the
+        # country blob reaches map_min_scale (tools/shim_config.txt,
+        # read by the shim; 0<scale<=1 by construction).
+        v = float(A.SHIM_CFG["map_min_scale"])
+        self.assertTrue(0.0 < v <= 1.0)
+
     def test_KOL_rank_change_moves_bishopric_title(self):
         # KOL setup duchy (1), EU4 start kingdom (2): demoting to
         # duchy live is the county tier (Prince-Bishopric), empire

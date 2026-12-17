@@ -1,6 +1,12 @@
 # Dynamic Names Core shim configuration (key=value, # comments).
 # Loaded at startup from tools/shim_config.txt; missing keys fall back
 # to the defaults noted in comments. Edit and restart the game.
+# Map label fit: full title on the map only if its engine-style fit
+# scale against the country's blob is >= map_min_scale (0.20 = 20 map
+# px text height at native font size); otherwise plain base name.
+map_min_scale=0.20
+# Fallback when province geometry/font data is unavailable: plain
+# base name on the map below this EU4 rank (2 = kingdom).
 map_plain_below_rank=2
 dev_tier_step=100
 religion_count=63

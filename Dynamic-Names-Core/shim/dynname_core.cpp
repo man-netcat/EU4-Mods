@@ -36,6 +36,8 @@
 #include <fstream>
 #include <sstream>
 #include <array>
+#include <unordered_map>
+#include <unordered_set>
 #define STB_IMAGE_IMPLEMENTATION
 
 // Assembly flag stubs (stubs.S) and their trampoline targets.
@@ -69,6 +71,12 @@ constexpr uintptr_t ADDR_PdxLocalize      = 0x1feeaaf; // PdxLocalizeAndReplace(
 constexpr uintptr_t ADDR_ShouldUseCustom  = 0xfa5508; // CCountry::ShouldUseCustomName() const
 constexpr uintptr_t ADDR_IsRevolutionary  = 0xfdfbc6; // CCountry::IsRevolutionary() const
 constexpr uintptr_t ADDR_CountryDBInst    = 0x2fc52f8; // CCountryDataBase::_pInstance (void**)
+constexpr uintptr_t ADDR_GameStateInst    = 0x2fca490; // CCurrentGameState::_pInstance (void**)
+constexpr size_t OFF_GS_PROVINCES_BEGIN  = 0x1c60; // CProvince** begin
+constexpr size_t OFF_GS_PROVINCES_END    = 0x1c68; // CProvince** end
+constexpr size_t OFF_GS_PROVBASE         = 0x1c78; // CProvince array base (stride below)
+constexpr size_t PROVINCE_STRIDE         = 0x2d20;
+constexpr size_t OFF_PROVINCE_OWNER      = 0x448;  // CCountryTag word (chars + index)
 constexpr uintptr_t ADDR_CustLocDBInst    = 0x2fc5770; // CCustomizableLocalisationDatabase::_pInstance (void**)
 constexpr uintptr_t ADDR_GetFlag          = 0x1c45524; // CFlagTexturemap::GetFlag(int) const
 constexpr uintptr_t ADDR_TagIndexToTexIdx = 0x1c4555c; // CFlagTexturemap::TagIndexToTextureIndex(int) const
@@ -111,7 +119,7 @@ Fn_GetAdjective orig_GetAdjective = nullptr;
 struct Slot {
     std::string key;       // last localisation key chosen by the entry ("" = none)
     std::string name;      // resolved display name for key (UI context)
-    std::string mapName;   // map-context display name (small tags plain)
+    std::string mapName;   // map-context display name (plain when full title would not fit)
     std::string adj;       // resolved adjective for key + "_ADJ"
     uint64_t lastMs = 0;
     bool valid = false;
@@ -345,6 +353,7 @@ int g_cfgThrottleMs = 200;
 int g_cfgDevTierStep = 100;
 int g_cfgReligionCount = 63;
 int g_cfgMapPlainBelow = 2;
+double g_cfgMapMinScale = 0.20; // min engine-style font scale for the full title on the map
 std::vector<std::string> g_reevalPatterns = {"_bishopric"};
 std::vector<std::string> g_plainGuardPatterns = {"_order"};
 static void loadShimConfigOnce() {
@@ -375,6 +384,8 @@ static void loadShimConfigOnce() {
     g_cfgDevTierStep = cfgInt("dev_tier_step", g_cfgDevTierStep);
     g_cfgReligionCount = cfgInt("religion_count", g_cfgReligionCount);
     g_cfgMapPlainBelow = cfgInt("map_plain_below_rank", g_cfgMapPlainBelow);
+    { auto it = g_shimCfg.find("map_min_scale");
+      if (it != g_shimCfg.end()) g_cfgMapMinScale = atof(it->second.c_str()); }
     auto splitList = [](const std::string& s) {
         std::vector<std::string> out;
         size_t pos = 0;
@@ -776,6 +787,252 @@ static std::string transliterateWide(const std::string& in) {
     return out;
 }
 
+// ---- Map-name fit: province geometry + mapfont metrics -------------------
+// The map label choice (full title vs plain base name) is based on how
+// large the rendered text would be against the country's actual map
+// footprint, mirroring the engine's own sizing in
+// CGenerateNamesWork::AddNameArea (text scaled to the blob's principal
+// axis, height limited by its average thickness). Geometry comes from
+// the game's map/provinces.bmp + definition.csv (per-province pixel
+// bbox/count and border adjacency); the owned blob is the largest
+// connected component of the tag's provinces, re-derived from live
+// province owners (cached 2 s). Text width uses glyph advances and
+// kerning from the shipped gfx/fonts/Mapfont.fnt at native size.
+struct ProvGeom { int minx = INT_MAX, miny = INT_MAX, maxx = -1, maxy = -1; long count = 0; };
+static std::vector<ProvGeom> g_provGeom;
+static std::vector<std::vector<int>> g_provAdj;
+static bool g_provGeomTried = false, g_provGeomOk = false;
+static std::array<int, 256> g_glyphAdv;
+static std::map<uint32_t, int> g_glyphKern;
+static int g_lineHeight = 100;
+static bool g_fontTried = false, g_fontOk = false;
+
+static std::string exeDirPath() {
+    char buf[4096] = {0};
+    ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
+    if (n <= 0) return "";
+    std::string p(buf, (size_t)n);
+    auto s = p.rfind('/');
+    return s == std::string::npos ? "" : p.substr(0, s);
+}
+
+static void loadProvinceGeomOnce() {
+    if (g_provGeomTried) return;
+    g_provGeomTried = true;
+    std::string mapDir;
+    for (const std::string& cand : {exeDirPath() + "/map/", std::string("map/")}) {
+        std::ifstream probe(cand + "definition.csv");
+        if (probe) { mapDir = cand; break; }
+    }
+    if (mapDir.empty()) { logline("map-geom: definition.csv not found, rank fallback"); return; }
+    // colour -> province id (open-addressing hash, packed RGB key)
+    const int HSIZE = 1 << 15;
+    std::vector<uint32_t> hkeys(HSIZE, UINT32_MAX);
+    std::vector<int> hvals(HSIZE, 0);
+    auto hinsert = [&](uint32_t key, int val) {
+        uint32_t h = (key * 2654435761u) >> (32 - 15);
+        while (hkeys[h] != UINT32_MAX && hkeys[h] != key) h = (h + 1) & (HSIZE - 1);
+        hkeys[h] = key; hvals[h] = val;
+    };
+    auto hlookup = [&](uint32_t key) -> int {
+        uint32_t h = (key * 2654435761u) >> (32 - 15);
+        while (hkeys[h] != UINT32_MAX) {
+            if (hkeys[h] == key) return hvals[h];
+            h = (h + 1) & (HSIZE - 1);
+        }
+        return 0;
+    };
+    int maxId = 0;
+    {
+        std::ifstream in(mapDir + "definition.csv");
+        std::string line;
+        while (std::getline(in, line)) {
+            std::vector<std::string> f;
+            size_t pos = 0;
+            while (true) {
+                size_t t = line.find(';', pos);
+                f.push_back(line.substr(pos, t == std::string::npos ? std::string::npos : t - pos));
+                if (t == std::string::npos) break;
+                pos = t + 1;
+            }
+            if (f.size() < 4 || f[0].empty() || !isdigit((unsigned char)f[0][0])) continue;
+            int id = atoi(f[0].c_str());
+            uint32_t key = ((uint32_t)atoi(f[1].c_str()) << 16) | ((uint32_t)atoi(f[2].c_str()) << 8) |
+                           (uint32_t)atoi(f[3].c_str());
+            hinsert(key, id);
+            if (id > maxId) maxId = id;
+        }
+    }
+    std::ifstream bin(mapDir + "provinces.bmp", std::ios::binary);
+    if (!bin || maxId <= 0) { logline("map-geom: provinces.bmp missing, rank fallback"); return; }
+    std::vector<char> data((std::istreambuf_iterator<char>(bin)), std::istreambuf_iterator<char>());
+    auto u32 = [&](size_t o) { return (uint32_t)(unsigned char)data[o] | ((uint32_t)(unsigned char)data[o+1] << 8) |
+                                     ((uint32_t)(unsigned char)data[o+2] << 16) | ((uint32_t)(unsigned char)data[o+3] << 24); };
+    auto i32 = [&](size_t o) { return (int32_t)u32(o); };
+    auto u16 = [&](size_t o) { return (uint16_t)((unsigned char)data[o] | ((unsigned char)data[o+1] << 8)); };
+    if (data.size() < 54) return;
+    uint32_t dataOff = u32(10);
+    int W = i32(18), Hraw = i32(22);
+    if (u16(28) != 24 || u32(30) != 0 || W <= 0 || Hraw == 0) {
+        logline("map-geom: unsupported bmp (bpp=%u comp=%u), rank fallback", u16(28), u32(30));
+        return;
+    }
+    int H = Hraw < 0 ? -Hraw : Hraw;
+    bool bottomUp = Hraw > 0;
+    size_t stride = ((size_t)W * 3 + 3) / 4 * 4;
+    g_provGeom.assign(maxId + 1, ProvGeom());
+    std::unordered_set<uint64_t> edges;
+    edges.reserve(1 << 15);
+    std::vector<int> prevRow(W, -1), curRow(W, -1);
+    for (int row = 0; row < H; ++row) {
+        int y = bottomUp ? (H - 1 - row) : row;
+        const unsigned char* rp = (const unsigned char*)data.data() + dataOff + (size_t)row * stride;
+        if (rp + (size_t)W * 3 > (const unsigned char*)data.data() + data.size()) break;
+        for (int x = 0; x < W; ++x) {
+            uint32_t key = ((uint32_t)rp[x*3+2] << 16) | ((uint32_t)rp[x*3+1] << 8) | rp[x*3];
+            int id = hlookup(key);
+            curRow[x] = id;
+            if (id > 0 && id <= maxId) {
+                ProvGeom& g = g_provGeom[id];
+                if (x < g.minx) g.minx = x;
+                if (x > g.maxx) g.maxx = x;
+                if (y < g.miny) g.miny = y;
+                if (y > g.maxy) g.maxy = y;
+                ++g.count;
+                if (x > 0 && curRow[x-1] > 0 && curRow[x-1] != id)
+                    edges.insert(((uint64_t)std::min(curRow[x-1], id) << 32) | (uint32_t)std::max(curRow[x-1], id));
+                if (prevRow[x] > 0 && prevRow[x] != id)
+                    edges.insert(((uint64_t)std::min(prevRow[x], id) << 32) | (uint32_t)std::max(prevRow[x], id));
+            }
+        }
+        prevRow.swap(curRow);
+    }
+    g_provAdj.assign(maxId + 1, {});
+    for (uint64_t e : edges) {
+        int a = (int)(e >> 32), b = (int)(e & 0xffffffffu);
+        if (a > 0 && a <= maxId && b > 0 && b <= maxId) { g_provAdj[a].push_back(b); g_provAdj[b].push_back(a); }
+    }
+    long seen = 0;
+    for (auto& g : g_provGeom) if (g.count > 0) ++seen;
+    g_provGeomOk = seen > 0;
+    logline("map-geom: provinces.bmp %dx%d, %ld provinces, %zu adjacency edges", W, H, seen, edges.size());
+}
+
+extern std::string g_modRoot; // defined in the coa section below
+static void loadCoaDefsOnce(); // defined in the coa section below
+
+static void loadMapFontOnce() {
+    if (g_fontTried) return;
+    g_fontTried = true;
+    g_glyphAdv.fill(-1);
+    loadCoaDefsOnce();
+    if (g_modRoot.empty()) return;
+    std::ifstream in(g_modRoot + "/gfx/fonts/Mapfont.fnt");
+    if (!in) { logline("map-font: no Mapfont.fnt (root=%s), rank fallback", g_modRoot.c_str()); return; }
+    auto kv = [](const std::string& tok, const char* key) -> int {
+        std::string pat = std::string(key) + "=";
+        auto p = tok.find(pat);
+        return p == std::string::npos ? INT_MIN : atoi(tok.c_str() + p + pat.size());
+    };
+    std::string line;
+    while (std::getline(in, line)) {
+        std::istringstream ss(line);
+        std::string kind; ss >> kind;
+        if (kind == "char") {
+            int id = INT_MIN, adv = INT_MIN;
+            for (std::string t; ss >> t;) { if (id == INT_MIN) id = kv(t, "id"); if (adv == INT_MIN) adv = kv(t, "xadvance"); }
+            if (id >= 0 && id < 256 && adv != INT_MIN) g_glyphAdv[id] = adv;
+        } else if (kind == "kerning") {
+            int a = INT_MIN, b = INT_MIN, amt = 0;
+            for (std::string t; ss >> t;) { int v; if ((v = kv(t, "first")) != INT_MIN) a = v; else if ((v = kv(t, "second")) != INT_MIN) b = v; else if ((v = kv(t, "amount")) != INT_MIN) amt = v; }
+            if (a >= 0 && a < 256 && b >= 0 && b < 256) g_glyphKern[((uint32_t)a << 8) | b] = amt;
+        } else if (kind == "common") {
+            for (std::string t; ss >> t;) { int v = kv(t, "lineHeight"); if (v != INT_MIN) g_lineHeight = v; }
+        }
+    }
+    int n = 0;
+    for (int a : g_glyphAdv) if (a >= 0) ++n;
+    g_fontOk = n > 0 && g_lineHeight > 0;
+    logline("map-font: %d glyphs, lineHeight=%d", n, g_lineHeight);
+}
+
+static long mapTextWidthNative(const CString& s) {
+    long w = 0;
+    int prev = -1;
+    for (char ch : s) {
+        int c = (unsigned char)ch;
+        int a = g_glyphAdv[c];
+        if (a < 0) a = g_glyphAdv['?'] >= 0 ? g_glyphAdv['?'] : 12;
+        w += a;
+        if (prev >= 0) {
+            auto it = g_glyphKern.find(((uint32_t)prev << 8) | c);
+            if (it != g_glyphKern.end()) w += it->second;
+        }
+        prev = c;
+    }
+    return w;
+}
+
+struct BlobStat { int bw = 0, bh = 0; long pixels = 0; uint64_t lastMs = 0; bool valid = false; };
+static std::map<int, BlobStat> g_blobCache;
+
+// Largest connected component (by pixels) of the tag's owned provinces:
+// bbox size + pixel count. False when geometry/owners unavailable.
+static bool blobStatForTag(int tagIdx, int& bwOut, int& bhOut, long& pxOut) {
+    loadProvinceGeomOnce();
+    if (!g_provGeomOk) return false;
+    uint64_t now = nowMs();
+    auto cit = g_blobCache.find(tagIdx);
+    if (cit != g_blobCache.end() && cit->second.valid && now - cit->second.lastMs < 2000) {
+        bwOut = cit->second.bw; bhOut = cit->second.bh; pxOut = cit->second.pixels;
+        return true;
+    }
+    void* gs = *reinterpret_cast<void**>(ADDR_GameStateInst);
+    if (!gs) return false;
+    void** begin = *reinterpret_cast<void***>((char*)gs + OFF_GS_PROVINCES_BEGIN);
+    void** end = *reinterpret_cast<void***>((char*)gs + OFF_GS_PROVINCES_END);
+    char* provBase = *reinterpret_cast<char**>((char*)gs + OFF_GS_PROVBASE);
+    if (!begin || !end || !provBase) return false;
+    long count = (long)(end - begin);
+    if (count <= 0 || count > 200000) return false;
+    std::unordered_set<int> owned;
+    for (long pid = 0; pid < count && pid < (long)g_provGeom.size(); ++pid) {
+        const char* prov = provBase + (size_t)pid * PROVINCE_STRIDE;
+        uint64_t word = *reinterpret_cast<const uint64_t*>(prov + OFF_PROVINCE_OWNER);
+        int idx = (int16_t)((word >> 32) & 0xffff);
+        if (idx == tagIdx && g_provGeom[pid].count > 0) owned.insert((int)pid);
+    }
+    if (owned.empty()) return false;
+    std::unordered_set<int> seen;
+    long bestPx = -1; int bw = 0, bh = 0;
+    std::vector<int> stack;
+    for (int s : owned) {
+        if (seen.count(s)) continue;
+        std::vector<int> comp;
+        stack.clear(); stack.push_back(s); seen.insert(s);
+        while (!stack.empty()) {
+            int u = stack.back(); stack.pop_back();
+            comp.push_back(u);
+            if (u >= (int)g_provAdj.size()) continue;
+            for (int v : g_provAdj[u])
+                if (owned.count(v) && !seen.count(v)) { seen.insert(v); stack.push_back(v); }
+        }
+        long px = 0; int mnx = INT_MAX, mny = INT_MAX, mxx = -1, mxy = -1;
+        for (int c : comp) {
+            const ProvGeom& g = g_provGeom[c];
+            px += g.count;
+            mnx = std::min(mnx, g.minx); mxx = std::max(mxx, g.maxx);
+            mny = std::min(mny, g.miny); mxy = std::max(mxy, g.maxy);
+        }
+        if (px > bestPx) { bestPx = px; bw = mxx - mnx + 1; bh = mxy - mny + 1; }
+    }
+    if (bestPx <= 0) return false;
+    BlobStat st; st.bw = bw; st.bh = bh; st.pixels = bestPx; st.lastMs = now; st.valid = true;
+    g_blobCache[tagIdx] = st;
+    bwOut = bw; bhOut = bh; pxOut = bestPx;
+    return true;
+}
+
 // Returns pointer to shim-owned slot string for this tag's dynamic name, or
 // nullptr to fall through to the original engine result.
 // Caller must hold g_mu (see resolveDynamic wrapper below).
@@ -839,13 +1096,34 @@ const CString* resolveDynamicLocked(const TagObj* tag, bool wantAdj, bool mapCtx
     CString finalName = constructed.empty() ? baseName : constructed;
     // Never display an unresolved $var$: fall back to the vanilla path.
     if (finalName.find('$') != std::string::npos) return negative();
-    // Map context: small tags (below kingdom tier) show the plain name;
-    // big tags show the full title. UI context always shows the full name.
+    // Map context: the plain name is used only when the full title
+    // would render too small against the country's actual map
+    // footprint (engine-style fit scale, see map-geom section above).
+    // UI context always shows the full name. Falls back to the old
+    // below-kingdom rule when geometry/font data is unavailable.
     int crank = *reinterpret_cast<int*>((char*)country + 0x2838);
     loadShimConfigOnce();
     int fl = rankFloorFor(tagStr);
     if (crank < fl) crank = fl; // effective rank (see applyConstruction)
-    CString mapName = (crank < g_cfgMapPlainBelow && rankTemplate) ? baseName : finalName;
+    CString mapName = finalName;
+    if (rankTemplate) {
+        bool plain = false;
+        loadMapFontOnce();
+        int bw = 0, bh = 0; long px = 0;
+        if (g_fontOk && blobStatForTag(tag->index, bw, bh, px)) {
+            double axis = std::sqrt((double)bw * bw + (double)bh * bh);
+            double minor = axis > 0 ? (double)px / axis : 0;
+            long tw = mapTextWidthNative(finalName);
+            double scale = tw > 0 ? std::min(axis / (double)tw, minor / (double)g_lineHeight) : 0;
+            plain = scale < g_cfgMapMinScale;
+            if (getenv("DYN_DEBUG_MAP"))
+                logline("mapfit %s bw=%d bh=%d px=%ld tw=%ld scale=%.3f -> %s", tagStr.c_str(),
+                        bw, bh, px, tw, scale, plain ? "plain" : "full");
+        } else {
+            plain = crank < g_cfgMapPlainBelow;
+        }
+        if (plain) mapName = baseName;
+    }
     finalName = CString(transliterateWide(finalName));
     mapName = CString(transliterateWide(mapName));
     baseAdj = CString(transliterateWide(baseAdj));
