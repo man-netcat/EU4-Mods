@@ -13,15 +13,41 @@
 #include <vector>
 
 namespace dynname {
+// Stub-visible flag state (written by FlagResolver under its lock,
+// read by stubs.S). Layout is ABI for the asm stubs: DynRuntime is
+// { FlagResolver* flags; FlagStubState stub; } so from the runtime
+// base: tex@+8, fake@+16, packed@+24, origGetFlag@+32,
+// origTagIndexToTextureIndex@+40, origGetMatrixDimensions@+48,
+// origGetTexture@+56, origHasFlag@+64. Keep in sync with stubs.S.
+struct FlagStubState {
+    void* tex = nullptr;
+    int fake = -1;
+    uint64_t packed = 0;
+    void* origGetFlag = nullptr;
+    void* origTagIndexToTextureIndex = nullptr;
+    void* origGetMatrixDimensions = nullptr;
+    void* origGetTexture = nullptr;
+    void* origHasFlag = nullptr;
+};
+class FlagResolver;
+struct DynRuntime {
+    FlagResolver* flags = nullptr;
+    FlagStubState stub;
+};
+// Set-once handle for the asm stubs; assigned by the composition
+// root during preload init, never reassigned afterwards.
+extern "C" DynRuntime* dynflag_runtimePtr;
+
 // Dynamic flag selection: flag_<TAG> defined-text entry evaluated
 // live at the virtual rank, served from pre-rendered per-def TGA
 // files through the engine texture handler (disc atlas fallback).
 class FlagResolver {
 public:
-    FlagResolver(const CountryApi& countries, const TextureApi& textures, IEntryEvaluator& entries,
-                 ShimConfig& config, RankData& ranks, ModRootProvider& root, std::mutex& mu)
-        : countries_(countries), textures_(textures), entries_(entries), config_(config), ranks_(ranks),
-          root_(root), mu_(mu) {}
+    FlagResolver(DynRuntime& runtime, const CountryApi& countries, const TextureApi& textures,
+                 IEntryEvaluator& entries, ShimConfig& config, RankData& ranks, ModRootProvider& root,
+                 std::mutex& mu)
+        : runtime_(runtime), countries_(countries), textures_(textures), entries_(entries),
+          config_(config), ranks_(ranks), root_(root), mu_(mu) {}
     void* getTexture(void* texmap, int tagIdx);
     uint64_t getFlagPacked(void* texmap, int tagIdx);
     int resolve(int tagIdx);
@@ -44,6 +70,7 @@ private:
     void* getOrCreateCustomTexture(const std::string& fileKey, void* texmap, const std::string& stem = "");
     ResolvedFlag resolveLocked(void* texmap, int tagIdx);
     ResolvedFlag resolveWithLock(void* texmap, int tagIdx);
+    DynRuntime& runtime_;
     const CountryApi& countries_;
     const TextureApi& textures_;
     IEntryEvaluator& entries_;
@@ -60,5 +87,4 @@ private:
     std::vector<Slot> slots_;
     std::map<std::string, int> variantRegistry_;
 };
-void setFlagResolverInstance(FlagResolver* r);
 } // namespace dynname

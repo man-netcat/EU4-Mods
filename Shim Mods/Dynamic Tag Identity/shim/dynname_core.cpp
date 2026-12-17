@@ -45,7 +45,8 @@ struct Services {
     MapFit mapfit{root};
     std::mutex sharedMu;
     NameResolver names{engine.country, loc, entries, config, floors, ranks, translit, mapfit, sharedMu};
-    FlagResolver flags{engine.country, engine.textures, entries, config, ranks, root, sharedMu};
+    DynRuntime runtime;
+    FlagResolver flags{runtime, engine.country, engine.textures, entries, config, ranks, root, sharedMu};
 };
 } // namespace dynname
 
@@ -55,7 +56,8 @@ __attribute__((constructor)) static void init() {
     if (n <= 0 || !strstr(exe, "eu4")) return; // only when preloaded into eu4 itself
     shimlog::init("[dynname-core]", "dynname_core.log");
     static dynname::Services svc;
-    dynname::setFlagResolverInstance(&svc.flags);
-    dynname::HookInstaller installer(svc.names, svc.flags);
+    dynname::dynflag_runtimePtr = &svc.runtime;
+    svc.runtime.flags = &svc.flags;
+    dynname::HookInstaller installer(svc.runtime, svc.names, svc.flags);
     installer.installAll(exe);
 }

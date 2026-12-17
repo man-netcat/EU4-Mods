@@ -9,12 +9,13 @@ namespace dynname {
 // and the AddNameArea ToUpper NOP + wide-atlas byte patches.
 class HookInstaller {
 public:
-    HookInstaller(NameResolver& names, FlagResolver& flags)
-        : names_(names), flags_(flags) {}
+    HookInstaller(DynRuntime& runtime, NameResolver& names, FlagResolver& flags)
+        : runtime_(runtime), names_(names), flags_(flags) {}
     void installAll(const char* exe);
 private:
     bool installHook(uintptr_t target, void* hookFunc, int stolenLen, void** trampolineOut, unsigned char* page);
     bool allocLowPage();
+    DynRuntime& runtime_;
     NameResolver& names_;
     FlagResolver& flags_;
     unsigned char* lowPage_ = nullptr;

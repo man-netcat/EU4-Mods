@@ -7,20 +7,9 @@
 #include <sstream>
 #include <sys/mman.h>
 
-extern "C" {
-void* dynorig_GetFlag = nullptr;
-void* dynorig_TagIndexToTextureIndex = nullptr;
-void* dynorig_GetMatrixDimensions = nullptr;
-void* dynorig_GetTexture = nullptr;
-void* dynorig_HasFlag = nullptr;
-int dynflag_g_fake = -1;
-void* dynflag_g_tex = nullptr;
-uint64_t dynflag_g_packed = 0;
-}
 
 namespace dynname {
-FlagResolver* g_flagInstance = nullptr;
-void setFlagResolverInstance(FlagResolver* r) { g_flagInstance = r; }
+extern "C" DynRuntime* dynflag_runtimePtr = nullptr;
 // ---- Pre-rendered flags (no runtime composition) -------------------------
 // The mod ships only pre-rendered gfx/flags/<stem>.tga files (generated
 // offline by tools/build_flag_tgas.py from EU5/EU5-1444 defs). At runtime
@@ -96,9 +85,9 @@ void FlagResolver::registerVariants(void* texmap, std::vector<CString>* files) {
 
 // Caller must hold g_mu (see resolveFlag wrapper below).
 FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx) {
-    dynflag_g_tex = nullptr;
-    dynflag_g_fake = -1;
-    dynflag_g_packed = 0;
+    runtime_.stub.tex = nullptr;
+    runtime_.stub.fake = -1;
+    runtime_.stub.packed = 0;
     ResolvedFlag r;
     if (HookGuard::inFlagHook || HookGuard::inHook || tagIdx < 0) return r;
     ensureLoaded();
@@ -108,16 +97,16 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
     uint64_t now = nowMs();
     if (slot.valid && now - slot.lastMs < (uint64_t)config_.throttleMs()) {
         r.fake = slot.fakeIdx; r.tex = slot.custTex; r.key = slot.key;
-        dynflag_g_fake = r.fake; dynflag_g_tex = r.tex;
-        dynflag_g_packed = r.tex ? (1ULL << 63) : 0;
+        runtime_.stub.fake = r.fake; runtime_.stub.tex = r.tex;
+        runtime_.stub.packed = r.tex ? (1ULL << 63) : 0;
         return r;
     }
     auto finish = [&](ResolvedFlag rr) {
         slot.key = rr.key; slot.fakeIdx = rr.fake; slot.custTex = rr.tex;
         slot.custKey = rr.tex ? rr.key : std::string();
         slot.valid = true; slot.lastMs = now;
-        dynflag_g_fake = rr.fake; dynflag_g_tex = rr.tex;
-        dynflag_g_packed = rr.tex ? (1ULL << 63) : 0;
+        runtime_.stub.fake = rr.fake; runtime_.stub.tex = rr.tex;
+        runtime_.stub.packed = rr.tex ? (1ULL << 63) : 0;
         return rr;
     };
     void* country = countries_.countryByIndex(tagIdx, nullptr);
@@ -182,9 +171,9 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
 
 FlagResolver::ResolvedFlag FlagResolver::resolveWithLock(void* texmap, int tagIdx) {
     if (HookGuard::inFlagHook || HookGuard::inHook || tagIdx < 0) {
-        dynflag_g_tex = nullptr;
-        dynflag_g_fake = -1;
-        dynflag_g_packed = 0;
+        runtime_.stub.tex = nullptr;
+        runtime_.stub.fake = -1;
+        runtime_.stub.packed = 0;
         return ResolvedFlag();
     }
     std::lock_guard<std::mutex> lock(mu_);
@@ -205,7 +194,7 @@ void* FlagResolver::getTexture(void* texmap, int tagIdx) {
 }
 uint64_t FlagResolver::getFlagPacked(void* texmap, int tagIdx) {
     resolveWithLock(texmap, tagIdx);
-    return dynflag_g_packed;
+    return runtime_.stub.packed;
 }
 int FlagResolver::resolve(int tagIdx) {
     return resolveWithLock(nullptr, tagIdx).fake;
@@ -214,13 +203,16 @@ int FlagResolver::resolve(int tagIdx) {
 } // namespace dynname
 
 extern "C" void* dynflag_getTexture(void* texmap, int tagIdx) {
-    return dynname::g_flagInstance ? dynname::g_flagInstance->getTexture(texmap, tagIdx) : nullptr;
+    dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
+    return rt && rt->flags ? rt->flags->getTexture(texmap, tagIdx) : nullptr;
 }
 extern "C" uint64_t dynflag_getFlagPacked(void* texmap, int tagIdx) {
-    return dynname::g_flagInstance ? dynname::g_flagInstance->getFlagPacked(texmap, tagIdx) : 0;
+    dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
+    return rt && rt->flags ? rt->flags->getFlagPacked(texmap, tagIdx) : 0;
 }
 extern "C" int dynflag_resolve(int tagIdx) {
-    return dynname::g_flagInstance ? dynname::g_flagInstance->resolve(tagIdx) : -1;
+    dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
+    return rt && rt->flags ? rt->flags->resolve(tagIdx) : -1;
 }
 
 // Texmap array guards for the stubs' tail-jumps into the engine

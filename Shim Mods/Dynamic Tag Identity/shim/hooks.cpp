@@ -10,11 +10,6 @@ void dynstub_TagIndexToTextureIndex();
 void dynstub_GetMatrixDimensions();
 void dynstub_GetTexture();
 void dynstub_HasFlag();
-extern void* dynorig_GetFlag;
-extern void* dynorig_TagIndexToTextureIndex;
-extern void* dynorig_GetMatrixDimensions;
-extern void* dynorig_GetTexture;
-extern void* dynorig_HasFlag;
 }
 
 namespace dynname {
@@ -141,11 +136,11 @@ void HookInstaller::installAll(const char* exe) {
     // --- dynamic flag hooks (CFlagTexturemap) ---
     struct FlagHook { uintptr_t addr; void* stub; void** orig; int stolen; unsigned char expect[6]; const char* name; };
     static const FlagHook flagHooks[] = {
-        {ADDR_GetFlag,          (void*)&dynstub_GetFlag,          &dynorig_GetFlag,          6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetFlag"},
-        {ADDR_TagIndexToTexIdx, (void*)&dynstub_TagIndexToTextureIndex, &dynorig_TagIndexToTextureIndex, 6, {0x89,0xf0,0x48,0x8b,0x4f,0x30}, "TagIndexToTextureIndex"},
-        {ADDR_GetMatrixDim,     (void*)&dynstub_GetMatrixDimensions, &dynorig_GetMatrixDimensions, 6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetMatrixDimensions"},
-        {ADDR_GetTexture,       (void*)&dynstub_GetTexture,       &dynorig_GetTexture,       6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetTexture"},
-        {ADDR_HasFlag,          (void*)&dynstub_HasFlag,          &dynorig_HasFlag,          5, {0x89,0xf0,0x48,0x8b,0x0f,0x00}, "HasFlag"},
+        {ADDR_GetFlag,          (void*)&dynstub_GetFlag,          &runtime_.stub.origGetFlag,          6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetFlag"},
+        {ADDR_TagIndexToTexIdx, (void*)&dynstub_TagIndexToTextureIndex, &runtime_.stub.origTagIndexToTextureIndex, 6, {0x89,0xf0,0x48,0x8b,0x4f,0x30}, "TagIndexToTextureIndex"},
+        {ADDR_GetMatrixDim,     (void*)&dynstub_GetMatrixDimensions, &runtime_.stub.origGetMatrixDimensions, 6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetMatrixDimensions"},
+        {ADDR_GetTexture,       (void*)&dynstub_GetTexture,       &runtime_.stub.origGetTexture,       6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetTexture"},
+        {ADDR_HasFlag,          (void*)&dynstub_HasFlag,          &runtime_.stub.origHasFlag,          5, {0x89,0xf0,0x48,0x8b,0x0f,0x00}, "HasFlag"},
     };
     uintptr_t hints[] = {0x0a000000, 0x0b000000, 0x0c000000, 0x0d000000, 0x0e000000};
     for (int i = 0; i < 5; ++i) {
