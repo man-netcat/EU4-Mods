@@ -353,7 +353,7 @@ int g_cfgThrottleMs = 200;
 int g_cfgDevTierStep = 100;
 int g_cfgReligionCount = 63;
 int g_cfgMapPlainBelow = 2;
-double g_cfgMapMinScale = 0.20; // min engine-style font scale for the full title on the map
+double g_cfgMapMinScale = 0.30; // min engine-style font scale for the full title on the map
 std::vector<std::string> g_reevalPatterns = {"_bishopric"};
 std::vector<std::string> g_plainGuardPatterns = {"_order"};
 static void loadShimConfigOnce() {
