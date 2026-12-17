@@ -1318,7 +1318,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ZMW', self.defs)
 
     def test_HAB_1444_start(self):
-        self.assertEqual(self.picks.get('HAB'), ('HAB', 'Austrian Empire'))
+        self.assertEqual(self.picks.get('HAB'), ('HAB', 'Archduchy of Austria'))
         self.assertIn('HAB', self.defs)
 
     def test_HAD_1444_start(self):

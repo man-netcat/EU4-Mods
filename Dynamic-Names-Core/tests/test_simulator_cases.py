@@ -83,8 +83,26 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("MAM", rank=3), ('MAM', 'Mamlūk Empire of Egypt'))
 
     def test_HAB_empire_rank_stays_archduchy(self):
-        # rank_duchy_archduchy rank condition stripped for HAB.
-        self.assertEqual(self.pick("HAB", rank=3), ('HAB', 'Austrian Empire'))
+        # HRE emperor rank (EU4 field 3) must not title Austria
+        # "Empire": archduchy flavour text (no rank condition) wins
+        # over the govname, prefix-rank-of-name construction.
+        self.assertEqual(self.pick("HAB", rank=3), ('HAB', 'Archduchy of Austria'))
+        self.assertEqual(self.pick("HAB", rank=3, is_emperor=True, dev=400),
+                         ('HAB', 'Archduchy of Austria'))
+
+    def test_emperor_tier_by_development(self):
+        # Dynamic Names Redux HRE_EMPEROR_* bands: the emperor dignity
+        # (EU4 rank 3) must not shoot the country name to Empire;
+        # tier follows development (<50 county, <300 duchy, <1000
+        # kingdom, >=1000 natural empire).
+        self.assertEqual(self.pick("BOH", rank=3, is_emperor=True, dev=30),
+                         ('BOH', 'County of Bohemia'))
+        self.assertEqual(self.pick("BOH", rank=3, is_emperor=True, dev=150),
+                         ('BOH', 'Duchy of Bohemia'))
+        self.assertEqual(self.pick("BOH", rank=3, is_emperor=True, dev=400),
+                         ('BOH', 'Kingdom of Bohemia'))
+        self.assertEqual(self.pick("BOH", rank=3, is_emperor=True, dev=1200),
+                         ('BOH', 'Bohemian Empire'))
 
     def test_CND_county_rank_minor_beylik(self):
         # rank_county_turkish -> "Minor" prefix + Beylik.

@@ -96,7 +96,7 @@ VNL: bound=None texts=2
 WLS: bound=WLS texts=3
 WOL: bound=None texts=2
 YAO: bound=None texts=2
-construction: synthesized identity texts=6+tribe
+construction: synthesized identity texts=7+tribe
 construction: per-tag order=3 countyrep=10 bishop=15
 construction: key=polynesian_empire_construction UNMAPPED (or all-unmapped)
 construction: key=oceania_construction PLACEHOLDER-LOC dropped
@@ -106,7 +106,7 @@ construction: key=country_name_vychegda_perm PLACEHOLDER-LOC dropped
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform turkoman_confederation)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform shamkhalate)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform utsmiate)
-construction: texts=60
+construction: texts=61
 rank: key=country_rank_people UNMAPPED (country_type)
 rank: key=country_rank_colony_viceroyalty UNMAPPED (overlord)
 rank: key=rank_county_governorate UNMAPPED (subject_type governorate)

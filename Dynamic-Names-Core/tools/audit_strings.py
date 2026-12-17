@@ -609,6 +609,13 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     Extracted verbatim from main(); main() and the conditional
     simulator-case tests share this single implementation."""
     ctx = dict(ctx)
+    # Basic (invisible) gov reforms the engine grants implicitly
+    # (mirrors eu4_govname_key): entry triggers like the HRE-emperor
+    # flavour bands test has_reform = monarchy_mechanic in-engine.
+    if ctx.get("gov") == "monarchy":
+        ctx["reforms"] = set(ctx.get("reforms", set())) | {"monarchy_mechanic"}
+    if ctx.get("gov") == "tribal":
+        ctx["reforms"] = set(ctx.get("reforms", set())) | {"tribe_mechanic"}
     # Virtual EU5 rank from EU4's own government-name picker (mirrors
     # shim virtualNameRank asking CCountry::GetGovernmentName): if the
     # engine-selected govname key is COUNTY (hre_county trigger:

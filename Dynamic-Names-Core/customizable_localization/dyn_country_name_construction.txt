@@ -13,6 +13,26 @@ defined_text = {
 	}
 
 	text = {
+
+		localisation_key = country_name_construction_prefix_rank_of_name
+
+		trigger = {
+
+		has_reform = monarchy_mechanic
+
+		is_emperor = yes
+
+		is_part_of_hre = yes
+
+		NOT = { total_development = 1000 }
+
+		}
+
+	}
+
+
+
+	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
 		tag = KNI
@@ -288,6 +308,14 @@ defined_text = {
 		localisation_key = country_name_construction_name
 		trigger = {
 		tag = HSA
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = HAB
+		has_reform = austrian_archduchy_reform
 		}
 	}
 

@@ -433,7 +433,7 @@ def main():
         for _tok in re.findall(r"[A-Za-zÀ-ÿ']+", _ancient):
             _nt = _norm_nm(_tok)
             if len(_nt) < 7: continue
-            for _cid in pf.EU4_CULTURES:
+            for _cid in sorted(pf.EU4_CULTURES):  # sorted: set order is hash-randomized (slovak vs slovak_new flip)
                 for _cand in (_cid, eu4_loc.get(_cid, "")):
                     if _cand and len(_norm_nm(_cand)) >= 5 and _lev(_nt, _norm_nm(_cand)) <= 2:
                         _ruleA = _cid; break
@@ -689,6 +689,15 @@ def main():
     # Hansa explicit league identity (see HSA_league name key above).
     _synth_identity.append({"localization_key": ['"country_name_construction_name"'],
                             "trigger": [{"tag": ["HSA"]}]})
+    # Austria stays Archduchy even as HRE emperor (EU4 rank 3): EU5's
+    # archduchy flavour text has no rank condition, and the generic
+    # adjective construction at empire field would mis-title it
+    # "Austrian Empire" via the govname. Pair with the archduchy
+    # flavour hand text below (rank word) so the name is
+    # "Archduchy of Austria" at every rank.
+    _synth_identity.append({"localization_key": ['"country_name_construction_prefix_rank_of_name"'],
+                            "trigger": [{"tag": ["@EU4@HAB"],
+                                         "has_reform": ["austrian_archduchy_reform"]}]})
     # Native-government nations take the suffix form "<X> Tribe"
     # (user-directed), ahead of EU5 prefix constructions. Synthesized
     # template loc is in EXTRA_LOC_SYNTH below.
@@ -697,6 +706,46 @@ def main():
     generic_constr = _synth_tribe + _synth_identity + generic_constr
     report.append(f"construction: synthesized identity texts={len(_synth_identity)}+tribe")
     _FLAVOUR_HAND_TEXTS = r"""text = {
+		localisation_key = "rank_duchy_archduchy"
+		trigger = {
+			tag = HAB
+			has_reform = austrian_archduchy_reform
+		}
+	}
+
+	text = {
+		localisation_key = "rank_county"
+		trigger = {
+			has_reform = monarchy_mechanic
+			is_emperor = yes
+			is_part_of_hre = yes
+			NOT = { total_development = 50 }
+		}
+	}
+
+	text = {
+		localisation_key = "rank_duchy"
+		trigger = {
+			has_reform = monarchy_mechanic
+			is_emperor = yes
+			is_part_of_hre = yes
+			total_development = 50
+			NOT = { total_development = 300 }
+		}
+	}
+
+	text = {
+		localisation_key = "rank_kingdom"
+		trigger = {
+			has_reform = monarchy_mechanic
+			is_emperor = yes
+			is_part_of_hre = yes
+			total_development = 300
+			NOT = { total_development = 1000 }
+		}
+	}
+
+	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
 			primary_culture = hungarian
@@ -1063,6 +1112,23 @@ def main():
     emit_generic("country_name_construction", generic_constr, "construction", allow_duplicate_keys=True)
     _constr_lines = out_lines[_constr_before:]
     del out_lines[_constr_before:]
+    # HRE emperor construction (Dynamic Names Redux HRE_EMPEROR_*):
+    # below 1000 dev the emperor keeps a dev-band tier name instead
+    # of shooting to Empire at EU4 rank 3. Raw EU4 text inserted
+    # after the tribe block (first text), before generic templates.
+    _constr_hand = """\ttext = {
+\t\tlocalisation_key = country_name_construction_prefix_rank_of_name
+\t\ttrigger = {
+\t\thas_reform = monarchy_mechanic
+\t\tis_emperor = yes
+\t\tis_part_of_hre = yes
+\t\tNOT = { total_development = 1000 }
+\t\t}
+\t}
+
+""".splitlines(True)
+    _second_text = next(i for i, l in enumerate(_constr_lines) if l.startswith("\ttext = {") and i > 4)
+    _constr_lines[_second_text:_second_text] = _constr_hand
     # rank_duchy_archduchy exception: EU5 ties it to duchy rank, but Austria
     # stays Archduchy even as HRE emperor (EU4 rank 3). Emit it FIRST with
     # its government_rank condition stripped (tag+reform still required),

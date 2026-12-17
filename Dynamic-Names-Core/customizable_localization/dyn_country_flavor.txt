@@ -7,6 +7,46 @@ defined_text = {
 	name = country_flavor
 
 text = {
+		localisation_key = "rank_duchy_archduchy"
+		trigger = {
+			tag = HAB
+			has_reform = austrian_archduchy_reform
+		}
+	}
+
+	text = {
+		localisation_key = "rank_county"
+		trigger = {
+			has_reform = monarchy_mechanic
+			is_emperor = yes
+			is_part_of_hre = yes
+			NOT = { total_development = 50 }
+		}
+	}
+
+	text = {
+		localisation_key = "rank_duchy"
+		trigger = {
+			has_reform = monarchy_mechanic
+			is_emperor = yes
+			is_part_of_hre = yes
+			total_development = 50
+			NOT = { total_development = 300 }
+		}
+	}
+
+	text = {
+		localisation_key = "rank_kingdom"
+		trigger = {
+			has_reform = monarchy_mechanic
+			is_emperor = yes
+			is_part_of_hre = yes
+			total_development = 300
+			NOT = { total_development = 1000 }
+		}
+	}
+
+	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
 			primary_culture = hungarian
