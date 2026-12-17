@@ -52,37 +52,6 @@ void FlagResolver::ensureLoaded() {
 // Load a pre-rendered flag file through the engine texture handler
 // (cached per file key; failures NOT cached, disc atlas is fallback).
 // texmap embedded in CEU3Graphics at +0x32608; handler at graphics+0x458.
-void* FlagResolver::getOrCreateCustomTexture(const std::string& fileKey, void* texmap, const std::string& stem) {
-    (void)stem;
-    if (!texmap || fileKey.empty()) return nullptr;
-    std::lock_guard<std::mutex> lock(coaMu_);
-    auto it = gpuCache_.find(fileKey);
-    if (it != gpuCache_.end()) return it->second;
-    void* graphics = (char*)texmap - 0x32608;
-    void* handler = *reinterpret_cast<void**>((char*)graphics + 0x458);
-    if (!handler) {
-        logline("coa-compose: no texture handler for %s (retry later)", fileKey.c_str());
-        return nullptr;
-    }
-    const std::string rel = "gfx/flags/" + fileKey + ".tga";
-    int idx = textures_.addTexture(handler, CString(rel), true, true, false, false, false, true, false, 0);
-    void* tex = nullptr;
-    if (idx >= 0) {
-        tex = textures_.getTextureByIndex(handler, idx);
-    }
-    logline("coa-compose: AddTexture %s -> idx %d tex %p", fileKey.c_str(), idx, tex);
-    if (!tex) {
-        logline("coa-compose: texture creation failed for %s", fileKey.c_str());
-        return nullptr;
-    }
-    gpuCache_[fileKey] = tex;
-    return tex;
-}
-
-// Called from hook_NeedsUpdate (before the original runs). Pre-rendered
-// flag files were written at load (before the engine enumerated mods),
-// so the engine packs them itself; dynamic flags are served by loading
-// the pre-rendered per-def file through the texture handler.
 void FlagResolver::registerVariants(void* texmap, std::vector<CString>* files) {
     (void)texmap; (void)files;
     ensureLoaded();
@@ -227,55 +196,4 @@ extern "C" int dynflag_resolve(int tagIdx) {
         dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
         return rt && rt->flags ? rt->flags->resolve(tagIdx) : -1;
     } catch (...) { return -1; }
-}
-
-// Texmap array guards for the stubs' tail-jumps into the engine
-// originals. The originals dereference texmap+0x30 (tag->texture
-// array, also +0x18 textures / +0x0 has-flag bytes) unconditionally;
-// on early frames after load those arrays are not built yet, and a
-// custom-flag tag reaches TagIndexToTextureIndex with a null +0x30
-// (its GetFlag/GetMatrixDimensions calls short-circuit in our stubs)
-// -> SIGSEGV at TagIndexToTextureIndex+0x6. The same stack crashed
-// intermittently in December with the array present but its page
-// gone (freed/rebuilt mid-frame), so the guards also mincore-probe
-// the exact element address before letting the stub tail. Return 0
-// (not ok) so the stub serves a safe default for that frame.
-static bool pageMapped(const void* addr) {
-    unsigned char vec = 0;
-    return ::mincore(const_cast<void*>(addr), 1, &vec) == 0;
-}
-extern "C" int dynflag_arr30Ok(void* texmap, int idx) {
-    try {
-    if (!texmap || idx < 0 || idx >= 65536) return 0;
-    void* arr = *reinterpret_cast<void**>((char*)texmap + 0x30);
-    if (!arr) return 0;
-    return pageMapped((char*)arr + (size_t)idx * 4) ? 1 : 0;
-    } catch (...) { return 0; }
-}
-extern "C" int dynflag_arr0Ok(void* texmap, int idx) {
-    try {
-    if (!texmap || idx < 0 || idx >= 65536) return 0;
-    void* arr = *reinterpret_cast<void**>(texmap);
-    if (!arr) return 0;
-    return pageMapped((char*)arr + idx) ? 1 : 0;
-    } catch (...) { return 0; }
-}
-extern "C" int dynflag_tagIndexGuard(void* texmap, int idx) {
-    try {
-    if (!texmap) return 1;
-    void* arr = *reinterpret_cast<void**>((char*)texmap + 0x30);
-    int div = *reinterpret_cast<int*>((char*)texmap + 0x58);
-    bool mapped = arr && pageMapped((char*)arr + (size_t)(idx < 0 ? 0 : idx) * 4);
-    if (!arr || idx < 0 || idx >= 65536 || div == 0 || !mapped) {
-        static std::atomic<int> s_logged{0};
-        if (s_logged.fetch_add(1) < 100) {
-            logline("tagindex-guard block: texmap=%p arr30=%p idx=%d div=%d mapped=%d f34=%d f38=%d",
-                    texmap, arr, idx, div, (int)mapped,
-                    *reinterpret_cast<int*>((char*)texmap + 0x34),
-                    *reinterpret_cast<int*>((char*)texmap + 0x38));
-        }
-        return 1;
-    }
-    return 0;
-    } catch (...) { return 1; }
 }

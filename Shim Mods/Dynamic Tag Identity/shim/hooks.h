@@ -14,6 +14,8 @@ public:
     void installAll(const char* exe);
 private:
     bool installHook(uintptr_t target, void* hookFunc, int stolenLen, void** trampolineOut, unsigned char* page);
+    void applyBytePatches();
+    static bool rel32Fits(uintptr_t from, uintptr_t to);
     bool allocLowPage();
     DynRuntime& runtime_;
     NameResolver& names_;
