@@ -43,6 +43,15 @@ constexpr size_t OFF_GS_PROVINCES_BEGIN    = 0x1c60;
 constexpr size_t OFF_GS_PROVINCES_END      = 0x1c68;
 constexpr size_t OFF_GS_PROVBASE           = 0x1c78;
 constexpr size_t PROVINCE_STRIDE           = 0x2d20;
+constexpr uintptr_t ADDR_CmdEntryLeak            = 0x2f9e138;
+constexpr uintptr_t ADDR_CmdEntryLeakGpu         = 0x2f9e1d8;
+constexpr uintptr_t ADDR_CmdEntryWriteTest       = 0x2fa2238;
+constexpr uintptr_t ADDR_CmdEntryTimerReset      = 0x2f9ea98;
+constexpr uintptr_t ADDR_CmdEntryHelpHelp        = 0x2fa0078;
+constexpr uintptr_t ADDR_CmdEntryTimerDump       = 0x2f9ebd8;
+constexpr uintptr_t ADDR_CmdEntryTimerStart      = 0x2f9e8b8;
+constexpr uintptr_t ADDR_CmdEntryTimerShow       = 0x2f9e958;
+constexpr uintptr_t ADDR_CmdEntryTimerRestart    = 0x2f9e9f8;
 
 using Fn_GetTagHelper = uint64_t (*)(const std::vector<CString>&, int);
 using Fn_CultureAccess = void* (*)();

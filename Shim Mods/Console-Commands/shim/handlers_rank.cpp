@@ -17,10 +17,10 @@ static const char* rankName(int r) {
                  case 2: return "kingdom"; case 3: return "empire"; default: return "?"; }
 }
 
-extern "C" CmdResult onExecuteChangeRank(const std::vector<CString>& args) {
+CmdResult ChangeRankHandler::execute(const std::vector<CString>& args) {
     CmdResult res{false, ""};
     auto fail = [&](const std::string& m) { res.msg = m; return res; };
-    g_ctx->registry.ensureApplied(g_ctx->config);
+    ctx_.registry.ensureApplied(ctx_.config);
     const char* usage = "Usage: change_rank <county|duchy|kingdom|empire> [tag]";
     if (args.empty()) return fail(usage);
     std::string a0 = toLowerStr(args[0]);
@@ -34,11 +34,11 @@ extern "C" CmdResult onExecuteChangeRank(const std::vector<CString>& args) {
         if (rank < 0 || rank > 3) rank = -1;
     }
     if (rank < 0) return fail("Unknown rank '" + std::string(args[0].c_str()) + "'. " + usage);
-    auto tr = g_ctx->engine.country.resolveTagCountry(args, 1);
+    auto tr = ctx_.engine.country.resolveTagCountry(args, 1);
     void* country = tr.country;
     if (!country) return fail("Unknown country");
     int oldRank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
-    g_ctx->engine.government.setGovernmentRank(country, rank, true, false);
+    ctx_.engine.government.setGovernmentRank(country, rank, true, false);
     int newRank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
     logline("change_rank: country tr.idx %d rank %d (%s) -> %d (%s) requested %d",
             (int)tr.idx, oldRank, rankName(oldRank), newRank, rankName(newRank), rank);
@@ -49,16 +49,5 @@ extern "C" CmdResult onExecuteChangeRank(const std::vector<CString>& args) {
     res.msg = "Changed rank to " + std::string(rankName(rank)) + " (" + std::to_string(rank) + ")";
     return res;
 }
-
-void installRankCommand() {
-    static const char kArgRank[] = "<rank>";
-    static const char kArgTag[] = "<tag>";
-    // Slot: the timer_reset debug entry.
-    g_ctx->registry.registerCommand(0x2f9ea98, "timer_reset", g_ctx->config.name("change_rank", "change_rank"),
-                       g_ctx->config.desc("change_rank", "Change country government rank (county/duchy/kingdom/empire)"),
-                       (void*)&onExecuteChangeRank, 2, kArgRank, kArgTag, "change_rank");
-}
-
-
 
 } // namespace consolecmd

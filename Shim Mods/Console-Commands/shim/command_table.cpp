@@ -1,8 +1,42 @@
 #include "command_table.h"
+#include "context.h"
 #include <cstring>
 #include <sys/mman.h>
 
 namespace consolecmd {
+
+CommandRegistry::~CommandRegistry() = default;
+
+void* CommandRegistry::trampolineFor(int idx) {
+    switch (idx) {
+        case 0: return (void*)&cmdTrampoline<0>;
+        case 1: return (void*)&cmdTrampoline<1>;
+        case 2: return (void*)&cmdTrampoline<2>;
+        case 3: return (void*)&cmdTrampoline<3>;
+        case 4: return (void*)&cmdTrampoline<4>;
+        case 5: return (void*)&cmdTrampoline<5>;
+        case 6: return (void*)&cmdTrampoline<6>;
+        case 7: return (void*)&cmdTrampoline<7>;
+        case 8: return (void*)&cmdTrampoline<8>;
+        case 9: return (void*)&cmdTrampoline<9>;
+        default: return nullptr;
+    }
+}
+
+void CommandRegistry::registerHandler(uintptr_t entry, const char* expectName, const char* newName,
+                                      const char* newDesc, std::unique_ptr<ICommand> handler,
+                                      uint64_t nargs, const char* arg1, const char* arg2, const char* id) {
+    int idx = (int)handlers_.size();
+    void* fn = trampolineFor(idx);
+    handlers_.push_back(std::move(handler));
+    registerCommand(entry, expectName, newName, newDesc, fn, nargs, arg1, arg2, id);
+}
+
+CmdResult CommandRegistry::dispatch(int idx, const std::vector<CString>& args) {
+    if (idx < 0 || idx >= (int)handlers_.size() || !handlers_[idx])
+        return {false, "Unknown command"};
+    return handlers_[idx]->execute(args);
+}
 void CommandRegistry::ensureApplied(ConsoleConfig& config) {
     if (applied_) return;
     config.ensureLoaded();

@@ -14,20 +14,20 @@ namespace consolecmd {
 // arg1@+0x40, arg2@+0x48).
 
 
-extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
+CmdResult ChangeCultureHandler::execute(const std::vector<CString>& args) {
     CmdResult res{false, ""};
     auto fail = [&](const std::string& m) { res.msg = m; return res; };
-    g_ctx->registry.ensureApplied(g_ctx->config);
+    ctx_.registry.ensureApplied(ctx_.config);
     const char* usage = "You need to specify either a province ID (and possibly a culture) or just a culture. Usage: change_culture <Province ID> <Culture>";
     if (args.empty()) return fail(usage);
 
-    void* cultDb = g_ctx->engine.culture.cultureAccess();
+    void* cultDb = ctx_.engine.culture.cultureAccess();
     if (!cultDb) return fail("Culture database not ready");
     // GetCulture returns the null-culture singleton for unknown names
     // (unlike GetReligion, which returns null), so reject it explicitly.
     void* nullCulture = *reinterpret_cast<void**>(ADDR_NullCultureInst);
     auto lookupCulture = [&](const std::string& lowered) -> const void* {
-        const void* c = g_ctx->engine.culture.getCulture(cultDb, lowered);
+        const void* c = ctx_.engine.culture.getCulture(cultDb, lowered);
         return (c == nullCulture) ? nullptr : c;
     };
 
@@ -46,7 +46,7 @@ extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
         char* provBase = *reinterpret_cast<char**>((char*)gs + OFF_GS_PROVBASE);
         if (!provBase) return fail("No game running");
         void* province = provBase + (size_t)pid * PROVINCE_STRIDE;
-        g_ctx->engine.culture.provSetCulture(province, culture, false, false);
+        ctx_.engine.culture.provSetCulture(province, culture, false, false);
         res.ok = true;
         res.msg = "Changed culture to " + std::string(args[1].c_str());
         logline("change_culture: province %d culture -> %s", pid, args[1].c_str());
@@ -56,41 +56,14 @@ extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
     std::string cname = toLowerStr(args[0]);
     const void* culture = lookupCulture(cname);
     if (!culture) return fail("Unknown culture: " + std::string(args[0].c_str()));
-    auto tr = g_ctx->engine.country.resolveTagCountry(args, 1);
+    auto tr = ctx_.engine.country.resolveTagCountry(args, 1);
     void* country = tr.country;
     if (!country) return fail("Unknown country");
-    g_ctx->engine.culture.setPrimaryCulture(country, culture, false, false);
+    ctx_.engine.culture.setPrimaryCulture(country, culture, false, false);
     res.ok = true;
     res.msg = "Changed culture to " + std::string(args[0].c_str());
     logline("change_culture: country tr.idx %d culture -> %s", (int)tr.idx, args[0].c_str());
     return res;
 }
-
-void installChangeCultureCommand() {
-    constexpr uintptr_t kBearEntry = ADDR_BearHasLandedEntry; // 160-byte entry, name@+0
-    const char* cur = *reinterpret_cast<const char* const*>(kBearEntry);
-    if (!cur || strcmp(cur, "bearhaslanded") != 0) {
-        logline("change_culture: bearhaslanded entry check failed (%p), skipped", (const void*)cur);
-        return;
-    }
-    const char* kName = g_ctx->config.name("change_culture", "change_culture");
-    const char* kDesc = g_ctx->config.desc("change_culture", "Change primary culture of a province or the current country");
-    static const char kArg2[] = "<culture>";
-    uintptr_t pageBase = kBearEntry & ~uintptr_t(4095);
-    if (mprotect((void*)pageBase, 4096, PROT_READ | PROT_WRITE) != 0) {
-        logline("change_culture: mprotect failed");
-        return;
-    }
-    *reinterpret_cast<const char**>(kBearEntry + 0x00) = kName;
-    *reinterpret_cast<const char**>(kBearEntry + 0x28) = kDesc;
-    *reinterpret_cast<void**>(kBearEntry + 0x30) = (void*)&onExecuteChangeCulture;
-    *reinterpret_cast<uint64_t*>(kBearEntry + 0x38) = 2;
-    *reinterpret_cast<const char**>(kBearEntry + 0x40) = (const char*)ADDR_BearArgString; // "<province ID>"
-    *reinterpret_cast<const char**>(kBearEntry + 0x48) = kArg2;
-    mprotect((void*)pageBase, 4096, PROT_READ);
-    g_ctx->registry.addRecord(kBearEntry, "change_culture", kName, kDesc);
-    logline("change_culture console command installed (bearhaslanded slot)");
-}
-
 
 } // namespace consolecmd
