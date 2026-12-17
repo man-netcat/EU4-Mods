@@ -1,0 +1,56 @@
+#pragma once
+#include "config.h"
+#include "engine_api.h"
+#include "entries.h"
+#include "locdb.h"
+#include "mapfit.h"
+#include "rankdata.h"
+#include "transliterate.h"
+#include "types.h"
+#include <cstdint>
+#include <mutex>
+#include <string>
+#include <vector>
+
+namespace dynname {
+// Dynamic country-name resolution: per-tag slot cache (200 ms
+// throttle) over the generic construction pipeline. Depends only on
+// injected interfaces (loc, entries) and data services; all tier
+// cases live in the generated customizable localisation entries.
+class NameResolver {
+public:
+    NameResolver(const EngineApi& engine, ILocDb& loc, IEntryEvaluator& entries, ShimConfig& config,
+                 RankFloors& floors, RankData& ranks, Transliterate& translit, MapFit& mapfit, std::mutex& mu)
+        : engine_(engine), loc_(loc), entries_(entries), config_(config), floors_(floors),
+          ranks_(ranks), translit_(translit), mapfit_(mapfit), mu_(mu) {}
+    const CString* resolve(const TagObj* tag, bool wantAdj, bool mapCtx = false);
+private:
+    struct Slot {
+        std::string key;
+        std::string name;
+        std::string mapName;
+        std::string adj;
+        uint64_t lastMs = 0;
+        bool valid = false;
+    };
+    const CString* resolveLocked(const TagObj* tag, bool wantAdj, bool mapCtx);
+    CString applyConstruction(void* country, const CString& baseName, const CString& baseAdj,
+                              bool* rankTemplateUsed, const std::string& tagStr,
+                              const std::string& baseKey, std::string& govNameOut);
+    const EngineApi& engine_;
+    ILocDb& loc_;
+    IEntryEvaluator& entries_;
+    ShimConfig& config_;
+    RankFloors& floors_;
+    RankData& ranks_;
+    Transliterate& translit_;
+    MapFit& mapfit_;
+    std::mutex& mu_;
+    std::vector<Slot> slots_;
+    bool swept_ = false;
+    const void* constrEntry_ = nullptr;
+    const void* rankEntry_ = nullptr;
+    const void* prefixEntry_ = nullptr;
+    const void* flavourEntry_ = nullptr;
+};
+} // namespace dynname

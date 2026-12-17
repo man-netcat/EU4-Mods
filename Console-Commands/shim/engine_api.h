@@ -1,0 +1,87 @@
+#pragma once
+#include "common.h"
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
+namespace consolecmd {
+constexpr uintptr_t ADDR_CountryDBInst     = 0x2fc52f8;
+constexpr uintptr_t ADDR_GetTagHelper      = 0x19f09f8;
+constexpr uintptr_t ADDR_CultureAccess     = 0xf4c518;
+constexpr uintptr_t ADDR_GetCulture        = 0xf4d2de;
+constexpr uintptr_t ADDR_SetPrimaryCulture = 0xfa82b2;
+constexpr uintptr_t ADDR_ProvSetCulture    = 0x16115fc;
+constexpr uintptr_t ADDR_GameStateInst     = 0x2fca490;
+constexpr uintptr_t ADDR_TechDBAccess      = 0xdb2dbc;
+constexpr uintptr_t ADDR_GetTechTable      = 0x1773a9c;
+constexpr uintptr_t ADDR_TechSetLevel      = 0x1777a94;
+constexpr uintptr_t ADDR_GovDBAccess       = 0x140a3ca;
+constexpr uintptr_t ADDR_GovGetGovernment  = 0x140aa64;
+constexpr uintptr_t ADDR_NullGovernment    = 0x140a380;
+constexpr uintptr_t ADDR_SetGovernment     = 0x100f2a6;
+constexpr uintptr_t ADDR_GrantIndependence = 0x10a4d76;
+constexpr uintptr_t ADDR_SetGovernmentRank = 0xffd958;
+constexpr size_t OFF_COUNTRY_RANK          = 0x2838;
+constexpr size_t OFF_COUNTRY_OVERLORD      = 0x18d8;
+constexpr uintptr_t ADDR_SetEmperorHRE     = 0x139709e;
+constexpr uintptr_t ADDR_SetEmperorCelest  = 0x13a1c38;
+constexpr uintptr_t ADDR_ReligionGetPapacy = 0x16aea62;
+constexpr uintptr_t ADDR_PapacyCanPlay     = 0x16b093e;
+constexpr uintptr_t ADDR_PapacyAccessInst  = 0x1685fde;
+constexpr uintptr_t ADDR_PapacySetPope     = 0x1966584;
+constexpr size_t OFF_GS_CELESTIAL_EMPIRE   = 0x1b20;
+constexpr size_t OFF_GS_HRE_EMPIRE         = 0x15d8;
+constexpr size_t OFF_COUNTRY_RELIGION      = 0xf10;
+constexpr size_t OFF_DB_COUNTRIES          = 0xf8;
+constexpr size_t OFF_DB_COUNTRYCOUNT       = 0xe0;
+
+using Fn_GetTagHelper = uint64_t (*)(const std::vector<CString>&, int);
+using Fn_CultureAccess = void* (*)();
+using Fn_GetCulture = const void* (*)(const void* db, const CString& name);
+using Fn_SetPrimaryCulture = void (*)(void* country, const void* culture, bool, bool);
+using Fn_ProvSetCulture = void (*)(void* province, const void* culture, bool, bool);
+using Fn_VFSGetLoc2 = CString (*)(const CString&);
+using Fn_TechDBAccess = void* (*)();
+using Fn_GetTechTable = const void* (*)(const void* db, const CString& name);
+using Fn_TechSetLevel = void (*)(void* status, const void* table, int level, bool apply);
+using Fn_GovDBAccess = void* (*)();
+using Fn_GovGetGovernment = const void* (*)(const void* db, const CString& name);
+using Fn_GetNullGovernment = const void* (*)();
+using Fn_SetGovernment = void (*)(void* country, const void* gov, bool, bool);
+using Fn_GrantIndependence = void (*)(void* country, bool, bool);
+using Fn_SetEmperor = void (*)(void* empire, uint64_t tag, int reformStatus, bool, bool);
+using Fn_ReligionGetPapacy = const void* (*)(const void* religion);
+using Fn_PapacyCanPlay = bool (*)(const void* papacy);
+using Fn_PapacyAccessInst = void* (*)(const void* papacy);
+using Fn_PapacySetPope = void (*)(void* instData, uint64_t tag, bool);
+using Fn_SetGovernmentRank = void (*)(void* country, int rank, bool, bool);
+// Anti-corruption layer over the engine ABI: every hardcoded
+// address lives here, behind typed members. Handler modules depend
+// on this interface, never on raw addresses.
+struct EngineApi {
+    Fn_GetTagHelper getTagHelper = reinterpret_cast<Fn_GetTagHelper>(ADDR_GetTagHelper);
+    Fn_CultureAccess cultureAccess = reinterpret_cast<Fn_CultureAccess>(ADDR_CultureAccess);
+    Fn_GetCulture getCulture = reinterpret_cast<Fn_GetCulture>(ADDR_GetCulture);
+    Fn_SetPrimaryCulture setPrimaryCulture = reinterpret_cast<Fn_SetPrimaryCulture>(ADDR_SetPrimaryCulture);
+    Fn_ProvSetCulture provSetCulture = reinterpret_cast<Fn_ProvSetCulture>(ADDR_ProvSetCulture);
+    Fn_VFSGetLoc2 vfsGetLoc2 = reinterpret_cast<Fn_VFSGetLoc2>(0x2551926);
+    Fn_TechDBAccess techDBAccess = reinterpret_cast<Fn_TechDBAccess>(0xdb2dbc);
+    Fn_GetTechTable getTechTable = reinterpret_cast<Fn_GetTechTable>(0x1773a9c);
+    Fn_TechSetLevel techSetLevel = reinterpret_cast<Fn_TechSetLevel>(0x1777a94);
+    Fn_GovDBAccess govDBAccess = reinterpret_cast<Fn_GovDBAccess>(ADDR_GovDBAccess);
+    Fn_GovGetGovernment govGetGovernment = reinterpret_cast<Fn_GovGetGovernment>(ADDR_GovGetGovernment);
+    Fn_GetNullGovernment getNullGovernment = reinterpret_cast<Fn_GetNullGovernment>(ADDR_NullGovernment);
+    Fn_SetGovernment setGovernment = reinterpret_cast<Fn_SetGovernment>(ADDR_SetGovernment);
+    Fn_GrantIndependence grantIndependence = reinterpret_cast<Fn_GrantIndependence>(ADDR_GrantIndependence);
+    Fn_SetEmperor setEmperorHRE = reinterpret_cast<Fn_SetEmperor>(ADDR_SetEmperorHRE);
+    Fn_SetEmperor setEmperorCelest = reinterpret_cast<Fn_SetEmperor>(ADDR_SetEmperorCelest);
+    Fn_ReligionGetPapacy religionGetPapacy = reinterpret_cast<Fn_ReligionGetPapacy>(ADDR_ReligionGetPapacy);
+    Fn_PapacyCanPlay papacyCanPlay = reinterpret_cast<Fn_PapacyCanPlay>(ADDR_PapacyCanPlay);
+    Fn_PapacyAccessInst papacyAccessInst = reinterpret_cast<Fn_PapacyAccessInst>(ADDR_PapacyAccessInst);
+    Fn_PapacySetPope papacySetPope = reinterpret_cast<Fn_PapacySetPope>(ADDR_PapacySetPope);
+    Fn_SetGovernmentRank setGovernmentRank = reinterpret_cast<Fn_SetGovernmentRank>(ADDR_SetGovernmentRank);
+    void* countryByIndex(int idx, int* countOut = nullptr) const;
+    struct TagResolve { uint64_t word; int16_t idx; void* country; };
+    TagResolve resolveTagCountry(const std::vector<CString>& args, int pos) const;
+};
+} // namespace consolecmd

@@ -1,9 +1,12 @@
 #!/bin/sh
 # Build the Dynamic Names Core shim for EU4 v1.37.5.0 (Linux).
-# Addresses in dynname_core.cpp are for this exact binary build; if the game
+# Addresses in engine_api.h are for this exact binary build; if the game
 # updates, re-derive them (nm -C eu4 | grep ...) and bump the constants.
 set -eu
 cd "$(dirname "$0")"
-g++ -O2 -std=c++17 -fPIC -shared -o libdynname_core.so dynname_core.cpp stubs.S
+g++ -O2 -std=c++17 -fPIC -shared -o libdynname_core.so \
+    dynname_core.cpp log.cpp guard.cpp engine_api.cpp config.cpp locdb.cpp \
+    entries.cpp rankdata.cpp transliterate.cpp mapfit.cpp names.cpp \
+    flags.cpp hooks.cpp stubs.S
 echo "built libdynname_core.so"
 nm -D libdynname_core.so | head -n 20 || true

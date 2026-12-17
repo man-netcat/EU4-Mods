@@ -1,0 +1,32 @@
+#pragma once
+#include "config.h"
+#include "engine_api.h"
+#include "locdb.h"
+#include "modroot.h"
+#include "types.h"
+#include <map>
+#include <string>
+
+namespace dynname {
+// EU5 setup ranks + EU4 start ranks (tools/setup_ranks.txt,
+// tools/eu4_ranks.txt): virtual-rank translation between the EU5
+// tier a text was authored for and the EU4 rank field.
+class RankData {
+public:
+    RankData(const EngineApi& engine, ShimConfig& config, ModRootProvider& root, ILocDb& loc)
+        : engine_(engine), config_(config), root_(root), loc_(loc) {}
+    int virtualNameRank(void* country, const std::string& tag, int eu4Rank, std::string& govNameOut);
+    int virtualFlagRank(void* country, const std::string& tag, int eu4Rank);
+    bool govNameIs(const CString& gn, const char* key);
+private:
+    void ensureSetupLoaded();
+    void ensureEu4Loaded();
+    const EngineApi& engine_;
+    ShimConfig& config_;
+    ModRootProvider& root_;
+    ILocDb& loc_;
+    std::map<std::string, int> setupRanks_, eu4Ranks_;
+    bool triedSetup_ = false, triedEu4_ = false;
+    std::map<std::string, CString> govNameCache_;
+};
+} // namespace dynname
