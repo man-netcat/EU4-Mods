@@ -115,9 +115,6 @@ KNOWN_EXCEPTIONS: dict[str, dict[str, str]] = {
         "landed_vassal": "Silesian duchy of Wroclaw: present in 1444, holding its seat directly as a vassal of the Crown of Bohemia",
     },
     "PBH": {"ideas": "inherits vanilla POM_ideas via primary_culture = pommeranian"},
-    "URG": {
-        "landed_vassal": "Catalan county of Urgell: present in 1444, holding its seat directly under the Central Counties appanage of John II of Aragon, whose rule over it the Catalan revolt of 1442 was aimed at",
-    },
     "ALV": {
         "landed_vassal": "ALV holds its own provinces at 1444 rather than being released from a liege, so the landed_vassal rules do not apply. It is a separate crown in personal union with POR, declared in history/diplomacy",
         "ideas": "no national ideas yet - the Algarve is a duplicate Portuguese crown in personal union, the same gap CIL and ATN carry",

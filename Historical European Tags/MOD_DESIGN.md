@@ -76,7 +76,7 @@ STR SXN SYE TCK TPL TSR URG URW VBO VBT VDN VGL VID WEI WRC WRM ZEA ZEM
 ZUR ZWE
 ```
 
-66 of the 75 have at least one core province and are therefore releasable.
+67 of the 75 have at least one core province and are therefore releasable.
 
 Nine tags have no core and exist only as the target of a form decision:
 
