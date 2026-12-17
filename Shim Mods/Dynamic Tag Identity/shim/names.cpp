@@ -145,7 +145,7 @@ const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool
     const void* entry = entries_.find(tagStr);
     if (!entry) entry = entries_.find("DynName_" + tagStr);
 
-    void* country = engine_.countryByIndex(tag->index);
+    void* country = countries_.countryByIndex(tag->index, nullptr);
     if (!country) return negative();
 
     CString key;
@@ -155,8 +155,8 @@ const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool
         // in contexts the original code would short-circuit.)
         const CString& ovk = *reinterpret_cast<const CString*>((char*)country + OFF_COUNTRY_OVERRIDEKEY);
         if (!ovk.empty()) return negative();
-        if (engine_.shouldUseCustom(country)) return negative();
-        if (engine_.isRevolutionary(country)) return negative();
+        if (countries_.shouldUseCustom(country)) return negative();
+        if (countries_.isRevolutionary(country)) return negative();
         key = entries_.eval(entry, country);
     }
 
@@ -227,10 +227,10 @@ const CString* NameResolver::resolve(const TagObj* tag, bool wantAdj, bool mapCt
     if (!swept_ && getenv("DYN_VERIFY_ALL")) {
         swept_ = true;
         int count = 0;
-        (void)engine_.countryByIndex(0, &count);
+        (void)countries_.countryByIndex(0, &count);
         logline("verify-sweep: names for %d tags", count);
         for (int i = 0; i < count; ++i) {
-            void* c = engine_.countryByIndex(i);
+            void* c = countries_.countryByIndex(i, nullptr);
             if (!c) continue;
             TagObj t;
             memcpy(t.chars, (char*)c + 0x1c, 4);

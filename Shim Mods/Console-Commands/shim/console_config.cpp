@@ -9,7 +9,7 @@ namespace consolecmd {
 // binary-specific engine ABI). Missing file -> built-in defaults.
 void ConsoleConfig::ensureLoaded() {
     if (loaded_) return;
-    CString loc = engine_.vfsGetLoc2(CString("tools/console_commands.txt"));
+    CString loc = vfs_.vfsGetLoc2(CString("tools/console_commands.txt"));
     if (loc.empty()) return; // VFS not ready yet; retry on next call
     std::string root = loc;
     auto slash = root.rfind('/');

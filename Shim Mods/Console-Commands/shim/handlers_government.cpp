@@ -26,16 +26,16 @@ extern "C" CmdResult onExecuteChangeGovernment(const std::vector<CString>& args)
     if (type != "monarchy" && type != "republic" && type != "theocracy" &&
         type != "tribal" && type != "native")
         return fail("Unknown government type: " + std::string(args[0].c_str()));
-    void* db = g_ctx->engine.govDBAccess();
+    void* db = g_ctx->engine.government.govDBAccess();
     if (!db) return fail("Government database not ready");
     CString tname(type);
-    const void* gov = g_ctx->engine.govGetGovernment(db, tname);
-    if (!gov || gov == g_ctx->engine.getNullGovernment())
+    const void* gov = g_ctx->engine.government.govGetGovernment(db, tname);
+    if (!gov || gov == g_ctx->engine.government.getNullGovernment())
         return fail("Unknown government type: " + std::string(args[0].c_str()));
-    auto tr = g_ctx->engine.resolveTagCountry(args, 1);
+    auto tr = g_ctx->engine.country.resolveTagCountry(args, 1);
     void* country = tr.country;
     if (!country) return fail("Unknown country");
-    g_ctx->engine.setGovernment(country, gov, true, true);
+    g_ctx->engine.government.setGovernment(country, gov, true, true);
     res.ok = true;
     res.msg = "Changed government to " + type;
     logline("change_government: country tr.idx %d government -> %s", (int)tr.idx, type.c_str());
@@ -46,13 +46,13 @@ extern "C" CmdResult onExecuteFreeCountry(const std::vector<CString>& args) {
     CmdResult res{false, ""};
     auto fail = [&](const std::string& m) { res.msg = m; return res; };
     g_ctx->registry.ensureApplied(g_ctx->config);
-    auto tr = g_ctx->engine.resolveTagCountry(args, 0);
+    auto tr = g_ctx->engine.country.resolveTagCountry(args, 0);
     void* country = tr.country;
     if (!country) return fail("Unknown country");
     uint64_t ov = *reinterpret_cast<uint64_t*>((char*)country + OFF_COUNTRY_OVERLORD);
     if ((ov >> 56) == 0) return fail("Country is not a subject");
     char ovtag[5] = {(char)(ov & 0xff), (char)((ov >> 8) & 0xff), (char)((ov >> 16) & 0xff), 0, 0};
-    g_ctx->engine.grantIndependence(country, false, true);
+    g_ctx->engine.government.grantIndependence(country, false, true);
     uint64_t ov2 = *reinterpret_cast<uint64_t*>((char*)country + OFF_COUNTRY_OVERLORD);
     logline("free_country: country tr.idx %d overlord %s, word 0x%llx -> 0x%llx",
             (int)tr.idx, ovtag, (unsigned long long)ov, (unsigned long long)ov2);

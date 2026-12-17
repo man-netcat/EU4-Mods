@@ -3,7 +3,7 @@
 
 namespace dynname {
 CString LocDb::localized(const std::string& key) {
-    return engine_.pdxLocalize(key.c_str(), nullptr, 0);
+    return loc_.pdxLocalize(key.c_str(), nullptr, 0);
 }
 
 // Raw loc values for construction templates: PdxLocalizeAndReplace with

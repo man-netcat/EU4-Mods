@@ -17,7 +17,7 @@ namespace dynname {
 // own sizing in CGenerateNamesWork::AddNameArea.
 class MapFit {
 public:
-    MapFit(const EngineApi& engine, ModRootProvider& root) : engine_(engine), root_(root) {}
+    explicit MapFit(ModRootProvider& root) : root_(root) {}
     // Fit scale for fullName against the tag's blob; false when
     // geometry/font data is unavailable (caller falls back).
     bool fitScale(int tagIdx, const CString& fullName, double& scaleOut,
@@ -29,7 +29,6 @@ private:
     void ensureFontLoaded();
     bool blobStatForTag(int tagIdx, int& bwOut, int& bhOut, long& pxOut);
     long textWidthNative(const CString& s);
-    const EngineApi& engine_;
     ModRootProvider& root_;
     std::vector<ProvGeom> provGeom_;
     std::vector<std::vector<int>> provAdj_;

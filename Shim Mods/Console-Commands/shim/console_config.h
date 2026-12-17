@@ -10,14 +10,14 @@ namespace consolecmd {
 // VFS is not safe to touch during startup init.
 class ConsoleConfig {
 public:
-    explicit ConsoleConfig(const EngineApi& engine) : engine_(engine) {}
+    explicit ConsoleConfig(const VfsApi& vfs) : vfs_(vfs) {}
     void ensureLoaded();
     bool loaded() const { return loaded_; }
     const char* name(const char* id, const char* dflt);
     const char* desc(const char* id, const char* dflt);
     bool govAliasFor(const std::string& fromLower, std::string& out);
 private:
-    const EngineApi& engine_;
+    const VfsApi& vfs_;
     bool loaded_ = false;
     std::map<std::string, std::string> names_, descs_, govAliases_;
 };

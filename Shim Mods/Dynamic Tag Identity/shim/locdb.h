@@ -18,13 +18,13 @@ struct ILocDb {
 };
 class LocDb : public ILocDb {
 public:
-    LocDb(const EngineApi& engine, ModRootProvider& root) : engine_(engine), root_(root) {}
+    LocDb(const LocApi& loc, ModRootProvider& root) : loc_(loc), root_(root) {}
     CString rawLocalize(const std::string& key) override;
     CString localized(const std::string& key) override;
     CString resolveNested(CString text) override;
 private:
     void ensureLoaded();
-    const EngineApi& engine_;
+    const LocApi& loc_;
     ModRootProvider& root_;
     bool tried_ = false;
     std::map<std::string, std::string> rawMap_;

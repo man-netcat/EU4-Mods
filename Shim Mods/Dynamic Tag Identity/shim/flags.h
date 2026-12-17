@@ -18,9 +18,10 @@ namespace dynname {
 // files through the engine texture handler (disc atlas fallback).
 class FlagResolver {
 public:
-    FlagResolver(const EngineApi& engine, IEntryEvaluator& entries, ShimConfig& config, RankData& ranks,
-                 ModRootProvider& root, std::mutex& mu)
-        : engine_(engine), entries_(entries), config_(config), ranks_(ranks), root_(root), mu_(mu) {}
+    FlagResolver(const CountryApi& countries, const TextureApi& textures, IEntryEvaluator& entries,
+                 ShimConfig& config, RankData& ranks, ModRootProvider& root, std::mutex& mu)
+        : countries_(countries), textures_(textures), entries_(entries), config_(config), ranks_(ranks),
+          root_(root), mu_(mu) {}
     void* getTexture(void* texmap, int tagIdx);
     uint64_t getFlagPacked(void* texmap, int tagIdx);
     int resolve(int tagIdx);
@@ -43,7 +44,8 @@ private:
     void* getOrCreateCustomTexture(const std::string& fileKey, void* texmap, const std::string& stem = "");
     ResolvedFlag resolveLocked(void* texmap, int tagIdx);
     ResolvedFlag resolveWithLock(void* texmap, int tagIdx);
-    const EngineApi& engine_;
+    const CountryApi& countries_;
+    const TextureApi& textures_;
     IEntryEvaluator& entries_;
     ShimConfig& config_;
     RankData& ranks_;

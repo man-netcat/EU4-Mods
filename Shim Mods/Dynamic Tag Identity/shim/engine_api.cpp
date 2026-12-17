@@ -1,20 +1,19 @@
 #include "engine_api.h"
-#include "log.h"
 #include "shim_country.h"
 
 namespace dynname {
-void* EngineApi::countryByIndex(int idx, int* countOut) const {
+
+void* countryByIndexImpl(int idx, int* countOut) {
     void* db = *reinterpret_cast<void**>(ADDR_CountryDBInst);
     return shimcommon::countryByIndexAt(db, OFF_DB_COUNTRIES, OFF_DB_COUNTRYCOUNT, idx, countOut);
 }
-
 
 // Total development from the engine's cached per-religion dev array
 // (CCountry+0x20c0 -> int[religion] CFixedPoint, scaled x1000: verified
 // in-game OLD arr[1]=7000 for dev 7). Used only for the >100 dev tier
 // step on offset tags (EU4 has no county->duchy step for them; dev is
 // the reachable EU5-tier equivalent).
-int EngineApi::countryDevelopment(const void* country, int religionCount) const {
+int countryDevelopmentImpl(const void* country, int religionCount) {
     if (!country) return 0;
     const int* arr = *reinterpret_cast<const int* const*>((const char*)country + 0x20c0);
     if (!arr) return 0;
@@ -28,11 +27,4 @@ int EngineApi::countryDevelopment(const void* country, int religionCount) const 
     return (int)(sum / 1000);
 }
 
-std::string EngineApi::discoverModRoot() const {
-    CString loc = vfsGetLoc2(CString("tools/flag_manifest.txt"));
-    std::string root = loc;
-    auto slash = root.rfind('/');
-    if (slash != std::string::npos && root.find(".txt") != std::string::npos) root = root.substr(0, slash);
-    return root;
-}
 } // namespace dynname

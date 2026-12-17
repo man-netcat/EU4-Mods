@@ -10,8 +10,8 @@ namespace consolecmd {
 // cannot take parameters).
 struct ConsoleContext {
     EngineApi engine;
-    ConsoleConfig config{engine};
-    CommandRegistry registry{engine};
+    ConsoleConfig config{engine.vfs};
+    CommandRegistry registry;
 };
 extern ConsoleContext* g_ctx;
 } // namespace consolecmd

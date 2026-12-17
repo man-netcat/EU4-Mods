@@ -19,9 +19,9 @@ namespace dynname {
 // cases live in the generated customizable localisation entries.
 class NameResolver {
 public:
-    NameResolver(const EngineApi& engine, ILocDb& loc, IEntryEvaluator& entries, ShimConfig& config,
+    NameResolver(const CountryApi& countries, ILocDb& loc, IEntryEvaluator& entries, ShimConfig& config,
                  RankFloors& floors, RankData& ranks, Transliterate& translit, MapFit& mapfit, std::mutex& mu)
-        : engine_(engine), loc_(loc), entries_(entries), config_(config), floors_(floors),
+        : countries_(countries), loc_(loc), entries_(entries), config_(config), floors_(floors),
           ranks_(ranks), translit_(translit), mapfit_(mapfit), mu_(mu) {}
     const CString* resolve(const TagObj* tag, bool wantAdj, bool mapCtx = false);
 private:
@@ -37,7 +37,7 @@ private:
     CString applyConstruction(void* country, const CString& baseName, const CString& baseAdj,
                               bool* rankTemplateUsed, const std::string& tagStr,
                               const std::string& baseKey, std::string& govNameOut);
-    const EngineApi& engine_;
+    const CountryApi& countries_;
     ILocDb& loc_;
     IEntryEvaluator& entries_;
     ShimConfig& config_;

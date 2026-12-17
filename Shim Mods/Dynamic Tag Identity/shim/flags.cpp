@@ -71,10 +71,10 @@ void* FlagResolver::getOrCreateCustomTexture(const std::string& fileKey, void* t
         return nullptr;
     }
     const std::string rel = "gfx/flags/" + fileKey + ".tga";
-    int idx = engine_.addTexture(handler, CString(rel), true, true, false, false, false, true, false, 0);
+    int idx = textures_.addTexture(handler, CString(rel), true, true, false, false, false, true, false, 0);
     void* tex = nullptr;
     if (idx >= 0) {
-        tex = engine_.getTextureByIndex(handler, idx);
+        tex = textures_.getTextureByIndex(handler, idx);
     }
     logline("coa-compose: AddTexture %s -> idx %d tex %p", fileKey.c_str(), idx, tex);
     if (!tex) {
@@ -120,7 +120,7 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
         dynflag_g_packed = rr.tex ? (1ULL << 63) : 0;
         return rr;
     };
-    void* country = engine_.countryByIndex(tagIdx);
+    void* country = countries_.countryByIndex(tagIdx, nullptr);
     if (!country) return finish(r);
     char tagbuf[5] = {0, 0, 0, 0, 0};
     memcpy(tagbuf, (char*)country + 0x1c, 4);
@@ -128,7 +128,7 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
 
     std::string dynKey;
     const void* entry = entries_.find(config_.str("flag_entry_prefix", "flag_") + tagStr);
-    if (entry && !engine_.isRevolutionary(country)) {
+    if (entry && !countries_.isRevolutionary(country)) {
         int* rankField = reinterpret_cast<int*>((char*)country + 0x2838);
         int savedRank = *rankField;
         int virtRank = ranks_.virtualFlagRank(country, tagStr, savedRank);
@@ -191,7 +191,7 @@ FlagResolver::ResolvedFlag FlagResolver::resolveWithLock(void* texmap, int tagId
     if (!swept_ && texmap && getenv("DYN_VERIFY_ALL")) {
         swept_ = true;
         int count = 0;
-        (void)engine_.countryByIndex(0, &count);
+        (void)countries_.countryByIndex(0, &count);
         logline("verify-sweep: flags for %d tags", count);
         for (int i = 0; i < count; ++i) resolveLocked(texmap, i);
         logline("verify-sweep: flags done");

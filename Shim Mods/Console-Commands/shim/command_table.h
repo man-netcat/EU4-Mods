@@ -13,7 +13,7 @@ namespace consolecmd {
 // constructor time); installs write built-in defaults immediately.
 class CommandRegistry {
 public:
-    explicit CommandRegistry(const EngineApi& engine) : engine_(engine) {}
+    CommandRegistry() = default;
     void ensureApplied(ConsoleConfig& config);
     void registerCommand(uintptr_t entry, const char* expectName, const char* newName,
                          const char* newDesc, void* func, uint64_t nargs,
@@ -28,7 +28,6 @@ private:
         const char* dfltName;
         const char* dfltDesc;
     };
-    const EngineApi& engine_;
     std::vector<RegRec> regs_;
     bool applied_ = false;
 };

@@ -32,10 +32,10 @@ CString EntryDb::eval(const void* entry, void* country) {
     memset(scopeBuf, 0, sizeof(scopeBuf));
     uint64_t tw;
     memcpy(&tw, (char*)country + 0x1c, 8);
-    engine_.scopeCtor(scopeBuf, tw, 0, 0);
-    engine_.scopeSetTag(scopeBuf, tw);
-    CString key = engine_.getLocKey(entry, scopeBuf);
-    engine_.scopeDtor(scopeBuf);
+    scope_.scopeCtor(scopeBuf, tw, 0, 0);
+    scope_.scopeSetTag(scopeBuf, tw);
+    CString key = scope_.getLocKey(entry, scopeBuf);
+    scope_.scopeDtor(scopeBuf);
     return key;
 }
 

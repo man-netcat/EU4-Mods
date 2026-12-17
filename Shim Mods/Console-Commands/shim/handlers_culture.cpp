@@ -21,13 +21,13 @@ extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
     const char* usage = "You need to specify either a province ID (and possibly a culture) or just a culture. Usage: change_culture <Province ID> <Culture>";
     if (args.empty()) return fail(usage);
 
-    void* cultDb = g_ctx->engine.cultureAccess();
+    void* cultDb = g_ctx->engine.culture.cultureAccess();
     if (!cultDb) return fail("Culture database not ready");
     // GetCulture returns the null-culture singleton for unknown names
     // (unlike GetReligion, which returns null), so reject it explicitly.
     void* nullCulture = *reinterpret_cast<void**>(0x2fc4f70);
     auto lookupCulture = [&](const std::string& lowered) -> const void* {
-        const void* c = g_ctx->engine.getCulture(cultDb, lowered);
+        const void* c = g_ctx->engine.culture.getCulture(cultDb, lowered);
         return (c == nullCulture) ? nullptr : c;
     };
 
@@ -46,7 +46,7 @@ extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
         char* provBase = *reinterpret_cast<char**>((char*)gs + 0x1c78);
         if (!provBase) return fail("No game running");
         void* province = provBase + (size_t)pid * 0x2d20;
-        g_ctx->engine.provSetCulture(province, culture, false, false);
+        g_ctx->engine.culture.provSetCulture(province, culture, false, false);
         res.ok = true;
         res.msg = "Changed culture to " + std::string(args[1].c_str());
         logline("change_culture: province %d culture -> %s", pid, args[1].c_str());
@@ -56,10 +56,10 @@ extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
     std::string cname = toLowerStr(args[0]);
     const void* culture = lookupCulture(cname);
     if (!culture) return fail("Unknown culture: " + std::string(args[0].c_str()));
-    auto tr = g_ctx->engine.resolveTagCountry(args, 1);
+    auto tr = g_ctx->engine.country.resolveTagCountry(args, 1);
     void* country = tr.country;
     if (!country) return fail("Unknown country");
-    g_ctx->engine.setPrimaryCulture(country, culture, false, false);
+    g_ctx->engine.culture.setPrimaryCulture(country, culture, false, false);
     res.ok = true;
     res.msg = "Changed culture to " + std::string(args[0].c_str());
     logline("change_culture: country tr.idx %d culture -> %s", (int)tr.idx, args[0].c_str());

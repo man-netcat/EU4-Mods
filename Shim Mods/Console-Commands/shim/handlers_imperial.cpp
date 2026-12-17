@@ -22,7 +22,7 @@ CmdResult setEmperorCmd(const std::vector<CString>& args, size_t gsOff,
     g_ctx->registry.ensureApplied(g_ctx->config);
     void* gs = *reinterpret_cast<void**>(ADDR_GameStateInst);
     if (!gs) return fail("No game running");
-    auto tr = g_ctx->engine.resolveTagCountry(args, 0);
+    auto tr = g_ctx->engine.country.resolveTagCountry(args, 0);
     if (!tr.country) return fail("Unknown country");
     fn((char*)gs + gsOff, tr.word, 0, true, false);
     res.ok = true;
@@ -32,28 +32,28 @@ CmdResult setEmperorCmd(const std::vector<CString>& args, size_t gsOff,
 }
 
 extern "C" CmdResult onExecuteMakeEmperor(const std::vector<CString>& args) {
-    return setEmperorCmd(args, OFF_GS_HRE_EMPIRE, g_ctx->engine.setEmperorHRE, "make_emperor",
+    return setEmperorCmd(args, OFF_GS_HRE_EMPIRE, g_ctx->engine.imperial.setEmperorHRE, "make_emperor",
                          "Made country the Holy Roman Emperor");
 }
 extern "C" CmdResult onExecuteMakeEoc(const std::vector<CString>& args) {
-    return setEmperorCmd(args, OFF_GS_CELESTIAL_EMPIRE, g_ctx->engine.setEmperorCelest, "make_eoc",
+    return setEmperorCmd(args, OFF_GS_CELESTIAL_EMPIRE, g_ctx->engine.imperial.setEmperorCelest, "make_eoc",
                          "Made country the Emperor of China");
 }
 extern "C" CmdResult onExecuteSetPapalController(const std::vector<CString>& args) {
     CmdResult res{false, ""};
     auto fail = [&](const std::string& m) { res.msg = m; return res; };
     g_ctx->registry.ensureApplied(g_ctx->config);
-    auto tr = g_ctx->engine.resolveTagCountry(args, 0);
+    auto tr = g_ctx->engine.country.resolveTagCountry(args, 0);
     void* country = tr.country;
     if (!country) return fail("Unknown country");
     const void* religion = *reinterpret_cast<const void**>((char*)country + OFF_COUNTRY_RELIGION);
     if (!religion) return fail("Country has no religion");
-    const void* papacy = g_ctx->engine.religionGetPapacy(religion);
-    if (!papacy || !g_ctx->engine.papacyCanPlay(papacy))
+    const void* papacy = g_ctx->engine.imperial.religionGetPapacy(religion);
+    if (!papacy || !g_ctx->engine.imperial.papacyCanPlay(papacy))
         return fail("Country's religion has no playable papacy");
-    void* inst = g_ctx->engine.papacyAccessInst(papacy);
+    void* inst = g_ctx->engine.imperial.papacyAccessInst(papacy);
     if (!inst) return fail("Papacy instance data not ready");
-    g_ctx->engine.papacySetPope(inst, tr.word, false);
+    g_ctx->engine.imperial.papacySetPope(inst, tr.word, false);
     res.ok = true;
     res.msg = "Made country the Papal Controller";
     logline("set_papal_controller: country tr.idx %d made papal controller", (int)tr.idx);

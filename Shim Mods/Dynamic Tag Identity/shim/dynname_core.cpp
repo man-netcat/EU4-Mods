@@ -35,17 +35,17 @@
 namespace dynname {
 struct Services {
     EngineApi engine;
-    ModRootProvider root{engine};
+    ModRootProvider root{engine.vfs};
     ShimConfig config{root};
     RankFloors floors{root};
-    LocDb loc{engine, root};
-    EntryDb entries{engine};
-    RankData ranks{engine, config, root, loc};
+    LocDb loc{engine.loc, root};
+    EntryDb entries{engine.scope};
+    RankData ranks{engine.ranks, engine.country, config, root, loc};
     Transliterate translit{root};
-    MapFit mapfit{engine, root};
+    MapFit mapfit{root};
     std::mutex sharedMu;
-    NameResolver names{engine, loc, entries, config, floors, ranks, translit, mapfit, sharedMu};
-    FlagResolver flags{engine, entries, config, ranks, root, sharedMu};
+    NameResolver names{engine.country, loc, entries, config, floors, ranks, translit, mapfit, sharedMu};
+    FlagResolver flags{engine.country, engine.textures, entries, config, ranks, root, sharedMu};
 };
 } // namespace dynname
 
@@ -56,6 +56,6 @@ __attribute__((constructor)) static void init() {
     shimlog::init("[dynname-core]", "dynname_core.log");
     static dynname::Services svc;
     dynname::setFlagResolverInstance(&svc.flags);
-    dynname::HookInstaller installer(svc.engine, svc.names, svc.flags);
+    dynname::HookInstaller installer(svc.names, svc.flags);
     installer.installAll(exe);
 }

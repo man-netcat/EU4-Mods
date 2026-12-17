@@ -12,10 +12,10 @@ struct IEntryEvaluator {
 };
 class EntryDb : public IEntryEvaluator {
 public:
-    explicit EntryDb(const EngineApi& engine) : engine_(engine) {}
+    explicit EntryDb(const ScopeApi& scope) : scope_(scope) {}
     const void* find(const std::string& name) override;
     CString eval(const void* entry, void* country) override;
 private:
-    const EngineApi& engine_;
+    const ScopeApi& scope_;
 };
 } // namespace dynname

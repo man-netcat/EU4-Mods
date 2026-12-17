@@ -34,6 +34,7 @@ constexpr size_t OFF_GS_HRE_EMPIRE         = 0x15d8;
 constexpr size_t OFF_COUNTRY_RELIGION      = 0xf10;
 constexpr size_t OFF_DB_COUNTRIES          = 0xf8;
 constexpr size_t OFF_DB_COUNTRYCOUNT       = 0xe0;
+constexpr uintptr_t ADDR_VFSGetLoc2        = 0x2551926;
 
 using Fn_GetTagHelper = uint64_t (*)(const std::vector<CString>&, int);
 using Fn_CultureAccess = void* (*)();
@@ -55,33 +56,57 @@ using Fn_PapacyCanPlay = bool (*)(const void* papacy);
 using Fn_PapacyAccessInst = void* (*)(const void* papacy);
 using Fn_PapacySetPope = void (*)(void* instData, uint64_t tag, bool);
 using Fn_SetGovernmentRank = void (*)(void* country, int rank, bool, bool);
-// Anti-corruption layer over the engine ABI: every hardcoded
-// address lives here, behind typed members. Handler modules depend
-// on this interface, never on raw addresses.
-struct EngineApi {
+using Fn_CountryByIndex = void* (*)(int, int*);
+
+void* countryByIndexImpl(int idx, int* countOut);
+
+// Anti-corruption layer over the engine ABI, split into domain
+// facades. Every hardcoded address lives here, behind typed
+// members. Handler modules depend on the one facade they need,
+// never on raw addresses.
+struct CountryApi {
     Fn_GetTagHelper getTagHelper = reinterpret_cast<Fn_GetTagHelper>(ADDR_GetTagHelper);
+    Fn_CountryByIndex countryByIndex = &countryByIndexImpl;
+    struct TagResolve { uint64_t word; int16_t idx; void* country; };
+    TagResolve resolveTagCountry(const std::vector<CString>& args, int pos) const;
+};
+struct CultureApi {
     Fn_CultureAccess cultureAccess = reinterpret_cast<Fn_CultureAccess>(ADDR_CultureAccess);
     Fn_GetCulture getCulture = reinterpret_cast<Fn_GetCulture>(ADDR_GetCulture);
     Fn_SetPrimaryCulture setPrimaryCulture = reinterpret_cast<Fn_SetPrimaryCulture>(ADDR_SetPrimaryCulture);
     Fn_ProvSetCulture provSetCulture = reinterpret_cast<Fn_ProvSetCulture>(ADDR_ProvSetCulture);
-    Fn_VFSGetLoc2 vfsGetLoc2 = reinterpret_cast<Fn_VFSGetLoc2>(0x2551926);
-    Fn_TechDBAccess techDBAccess = reinterpret_cast<Fn_TechDBAccess>(0xdb2dbc);
-    Fn_GetTechTable getTechTable = reinterpret_cast<Fn_GetTechTable>(0x1773a9c);
-    Fn_TechSetLevel techSetLevel = reinterpret_cast<Fn_TechSetLevel>(0x1777a94);
+};
+struct TechApi {
+    Fn_TechDBAccess techDBAccess = reinterpret_cast<Fn_TechDBAccess>(ADDR_TechDBAccess);
+    Fn_GetTechTable getTechTable = reinterpret_cast<Fn_GetTechTable>(ADDR_GetTechTable);
+    Fn_TechSetLevel techSetLevel = reinterpret_cast<Fn_TechSetLevel>(ADDR_TechSetLevel);
+};
+struct GovApi {
     Fn_GovDBAccess govDBAccess = reinterpret_cast<Fn_GovDBAccess>(ADDR_GovDBAccess);
     Fn_GovGetGovernment govGetGovernment = reinterpret_cast<Fn_GovGetGovernment>(ADDR_GovGetGovernment);
     Fn_GetNullGovernment getNullGovernment = reinterpret_cast<Fn_GetNullGovernment>(ADDR_NullGovernment);
     Fn_SetGovernment setGovernment = reinterpret_cast<Fn_SetGovernment>(ADDR_SetGovernment);
     Fn_GrantIndependence grantIndependence = reinterpret_cast<Fn_GrantIndependence>(ADDR_GrantIndependence);
+    Fn_SetGovernmentRank setGovernmentRank = reinterpret_cast<Fn_SetGovernmentRank>(ADDR_SetGovernmentRank);
+};
+struct ImperialApi {
     Fn_SetEmperor setEmperorHRE = reinterpret_cast<Fn_SetEmperor>(ADDR_SetEmperorHRE);
     Fn_SetEmperor setEmperorCelest = reinterpret_cast<Fn_SetEmperor>(ADDR_SetEmperorCelest);
     Fn_ReligionGetPapacy religionGetPapacy = reinterpret_cast<Fn_ReligionGetPapacy>(ADDR_ReligionGetPapacy);
     Fn_PapacyCanPlay papacyCanPlay = reinterpret_cast<Fn_PapacyCanPlay>(ADDR_PapacyCanPlay);
     Fn_PapacyAccessInst papacyAccessInst = reinterpret_cast<Fn_PapacyAccessInst>(ADDR_PapacyAccessInst);
     Fn_PapacySetPope papacySetPope = reinterpret_cast<Fn_PapacySetPope>(ADDR_PapacySetPope);
-    Fn_SetGovernmentRank setGovernmentRank = reinterpret_cast<Fn_SetGovernmentRank>(ADDR_SetGovernmentRank);
-    void* countryByIndex(int idx, int* countOut = nullptr) const;
-    struct TagResolve { uint64_t word; int16_t idx; void* country; };
-    TagResolve resolveTagCountry(const std::vector<CString>& args, int pos) const;
+};
+struct VfsApi {
+    Fn_VFSGetLoc2 vfsGetLoc2 = reinterpret_cast<Fn_VFSGetLoc2>(ADDR_VFSGetLoc2);
+};
+
+struct EngineApi {
+    CountryApi country;
+    CultureApi culture;
+    TechApi tech;
+    GovApi government;
+    ImperialApi imperial;
+    VfsApi vfs;
 };
 } // namespace consolecmd

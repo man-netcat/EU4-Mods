@@ -31,7 +31,6 @@ inline constexpr uintptr_t ADDR_GetMatrixDim     = 0x1c4556a; // CFlagTexturemap
 inline constexpr uintptr_t ADDR_GetTexture       = 0x1c4558e; // CFlagTexturemap::GetTexture(int) const
 inline constexpr uintptr_t ADDR_HasFlag          = 0x1c4b93a; // CFlagTexturemap::HasFlag(int) const
 inline constexpr uintptr_t ADDR_NeedsUpdate      = 0x1c455a8; // CFlagTexturemap::NeedsUpdate(CString const&, CArray<CString> const&)
-inline constexpr uintptr_t ADDR_VFSEnumFiles     = 0x2551f4a; // VFSGetEnumeratedFiles(char const*, CArray<CString>&, char const*, char const*, int)
 inline constexpr uintptr_t ADDR_GetGovernmentName = 0xffdf6c; // CCountry::GetGovernmentName() const
 inline constexpr uintptr_t ADDR_VFSGetLoc2       = 0x2551926; // VFSGetFileLocation2
 inline constexpr uintptr_t ADDR_AddTexture       = 0x22a8504; // texture handler AddTexture
@@ -53,41 +52,55 @@ using Fn_ScopeSetTag  = void (*)(void* scope, uint64_t tag);
 using Fn_ScopeDtor    = void (*)(void* scope);
 using Fn_CountryBool  = bool (*)(const void* country);
 using Fn_GetGovernmentName = const CString* (*)(const void*);
-using Fn_VFSEnum      = void (*)(const char* dir, std::vector<CString>& out, const char* ext, const char* sub, int flags);
 using Fn_VFSGetLoc2   = CString (*)(const CString&);
 using Fn_AddTexture   = int (*)(void*, const CString&, bool, bool, bool, bool, bool, bool, bool, unsigned int);
 using Fn_GetTextureByIdx = void* (*)(void*, int);
 using Fn_NeedsUpdate  = bool (*)(void* self, const CString& folder, std::vector<CString>* files);
+using Fn_CountryByIndex = void* (*)(int, int*);
+using Fn_CountryDevelopment = int (*)(const void*, int);
 
-// Anti-corruption layer over the engine ABI: every hardcoded address
-// and engine struct offset lives here, behind typed members. Shim
-// modules depend on this interface, never on raw addresses.
-struct EngineApi {
-    Fn_GetLocKey getLocKey = reinterpret_cast<Fn_GetLocKey>(ADDR_GetLocKey);
+// Default implementations (engine_api.cpp); facades hold them as
+// replaceable function pointers so unit tests can substitute fakes.
+void* countryByIndexImpl(int idx, int* countOut);
+int countryDevelopmentImpl(const void* country, int religionCount);
+
+// Anti-corruption layer over the engine ABI, split into domain
+// facades. Every hardcoded address and engine struct offset lives
+// in this header; shim modules depend on the one facade they need,
+// never on raw addresses.
+struct CountryApi {
+    Fn_CountryBool shouldUseCustom = reinterpret_cast<Fn_CountryBool>(ADDR_ShouldUseCustom);
+    Fn_CountryBool isRevolutionary = reinterpret_cast<Fn_CountryBool>(ADDR_IsRevolutionary);
+    Fn_CountryByIndex countryByIndex = &countryByIndexImpl;
+    Fn_CountryDevelopment countryDevelopment = &countryDevelopmentImpl;
+};
+struct LocApi {
     Fn_PdxLocalize pdxLocalize = reinterpret_cast<Fn_PdxLocalize>(ADDR_PdxLocalize);
+};
+struct ScopeApi {
+    Fn_GetLocKey getLocKey = reinterpret_cast<Fn_GetLocKey>(ADDR_GetLocKey);
     Fn_ScopeCtor scopeCtor = reinterpret_cast<Fn_ScopeCtor>(ADDR_ScopeCtor);
     Fn_ScopeDtor scopeDtor = reinterpret_cast<Fn_ScopeDtor>(ADDR_ScopeDtor);
     Fn_ScopeSetTag scopeSetTag = reinterpret_cast<Fn_ScopeSetTag>(ADDR_ScopeSetTag);
-    Fn_CountryBool shouldUseCustom = reinterpret_cast<Fn_CountryBool>(ADDR_ShouldUseCustom);
-    Fn_CountryBool isRevolutionary = reinterpret_cast<Fn_CountryBool>(ADDR_IsRevolutionary);
-    Fn_GetGovernmentName getGovernmentName = reinterpret_cast<Fn_GetGovernmentName>(ADDR_GetGovernmentName);
+};
+struct VfsApi {
     Fn_VFSGetLoc2 vfsGetLoc2 = reinterpret_cast<Fn_VFSGetLoc2>(ADDR_VFSGetLoc2);
-    Fn_VFSEnum vfsEnum = reinterpret_cast<Fn_VFSEnum>(ADDR_VFSEnumFiles);
+};
+struct TextureApi {
     Fn_AddTexture addTexture = reinterpret_cast<Fn_AddTexture>(ADDR_AddTexture);
     Fn_GetTextureByIdx getTextureByIndex = reinterpret_cast<Fn_GetTextureByIdx>(ADDR_GetTextureByIdx);
+};
+struct RankApi {
+    Fn_GetGovernmentName getGovernmentName = reinterpret_cast<Fn_GetGovernmentName>(ADDR_GetGovernmentName);
+};
 
-    void* countryByIndex(int idx, int* countOut = nullptr) const;
-    void* gameState() const { return *reinterpret_cast<void* const*>(ADDR_GameStateInst); }
-    int countryRank(const void* country) const {
-        return *reinterpret_cast<const int*>((const char*)country + OFF_COUNTRY_RANK);
-    }
-    void setCountryRank(void* country, int r) const {
-        *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK) = r;
-    }
-    // Total development from the cached per-religion dev array.
-    int countryDevelopment(const void* country, int religionCount) const;
-    // Mod root via VFS (tools/flag_manifest.txt location, dir part).
-    std::string discoverModRoot() const;
+struct EngineApi {
+    CountryApi country;
+    LocApi loc;
+    ScopeApi scope;
+    VfsApi vfs;
+    TextureApi textures;
+    RankApi ranks;
 };
 
 } // namespace dynname

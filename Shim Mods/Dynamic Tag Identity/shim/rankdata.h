@@ -14,8 +14,9 @@ namespace dynname {
 // tier a text was authored for and the EU4 rank field.
 class RankData {
 public:
-    RankData(const EngineApi& engine, ShimConfig& config, ModRootProvider& root, ILocDb& loc)
-        : engine_(engine), config_(config), root_(root), loc_(loc) {}
+    RankData(const RankApi& ranks, const CountryApi& countries, ShimConfig& config,
+             ModRootProvider& root, ILocDb& loc)
+        : ranks_(ranks), countries_(countries), config_(config), root_(root), loc_(loc) {}
     int virtualNameRank(void* country, const std::string& tag, int eu4Rank, std::string& govNameOut);
     int virtualFlagRank(void* country, const std::string& tag, int eu4Rank);
     bool govNameIs(const CString& gn, const char* key);
@@ -24,7 +25,8 @@ private:
     void ensureSetupLoaded();
     void ensureExoticLoaded();
     void ensureEu4Loaded();
-    const EngineApi& engine_;
+    const RankApi& ranks_;
+    const CountryApi& countries_;
     ShimConfig& config_;
     ModRootProvider& root_;
     ILocDb& loc_;

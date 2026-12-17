@@ -71,7 +71,7 @@ int RankData::virtualNameRank(void* country, const std::string& tagStr, int eu4R
     // ("County", "Duchy", "Kingdom", ...). County-tier key at EU4
     // rank 1 demotes to EU5 county (0); KINGDOM/EMPIRE keys confirm
     // tiers 2/3; everything else passes the EU4 rank through.
-    const CString* gn = engine_.getGovernmentName(country);
+    const CString* gn = ranks_.getGovernmentName(country);
     if (!gn) return eu4Rank;
     govNameOut = *gn;
     if (getenv("DYN_DEBUG_RANK"))
@@ -92,7 +92,7 @@ int RankData::virtualFlagRank(void* country, const std::string& tagStr, int eu4R
     auto itE = eu4Ranks_.find(tagStr);
     if (itS == g_setupRanks.end() || itE == g_eu4Ranks.end()) return eu4Rank;
     int v = itS->second + (eu4Rank - itE->second);
-    if (itS->second != itE->second && engine_.countryDevelopment(country, config_.religionCount()) > config_.devTierStep()) v += 1;
+    if (itS->second != itE->second && countries_.countryDevelopment(country, config_.religionCount()) > config_.devTierStep()) v += 1;
     if (v < 0) v = 0;
     if (v > 3) v = 3;
     return v;

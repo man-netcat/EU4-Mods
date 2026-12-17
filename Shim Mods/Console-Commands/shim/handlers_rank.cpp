@@ -34,11 +34,11 @@ extern "C" CmdResult onExecuteChangeRank(const std::vector<CString>& args) {
         if (rank < 0 || rank > 3) rank = -1;
     }
     if (rank < 0) return fail("Unknown rank '" + std::string(args[0].c_str()) + "'. " + usage);
-    auto tr = g_ctx->engine.resolveTagCountry(args, 1);
+    auto tr = g_ctx->engine.country.resolveTagCountry(args, 1);
     void* country = tr.country;
     if (!country) return fail("Unknown country");
     int oldRank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
-    g_ctx->engine.setGovernmentRank(country, rank, true, false);
+    g_ctx->engine.government.setGovernmentRank(country, rank, true, false);
     int newRank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
     logline("change_rank: country tr.idx %d rank %d (%s) -> %d (%s) requested %d",
             (int)tr.idx, oldRank, rankName(oldRank), newRank, rankName(newRank), rank);
