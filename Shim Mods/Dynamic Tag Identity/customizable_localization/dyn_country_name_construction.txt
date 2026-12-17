@@ -201,6 +201,13 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
+		tag = MPH
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
 		tag = MYA
 		}
 	}

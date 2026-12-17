@@ -2464,7 +2464,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MPC', self.defs)
 
     def test_MPH_1444_start(self):
-        self.assertEqual(self.picks.get('MPH'), ('MPH', 'Princedom of Muang Phuan'))
+        self.assertEqual(self.picks.get('MPH'), ('MPH', 'Muang Phuan'))
         self.assertIn('MPH', self.defs)
 
     def test_MRA_1444_start(self):

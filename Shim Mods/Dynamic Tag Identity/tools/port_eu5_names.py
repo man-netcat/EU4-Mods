@@ -225,10 +225,10 @@ def _construction_probe(tags):
             order[tag] = rkey0
         if tag in A.SETUP_RANKS and A.SETUP_RANKS[tag] == 0 and gn0 == "REPUBLIC":
             countyrep.append(tag)
+        _base0 = loc_of(tag)
+        _norm0 = unicodedata.normalize("NFKD", _base0 or "")
+        _norm0 = "".join(c for c in _norm0 if not unicodedata.combining(c)).lower()
         if gn0 == "MONG":
-            _base0 = loc_of(tag)
-            _norm0 = unicodedata.normalize("NFKD", _base0 or "")
-            _norm0 = "".join(c for c in _norm0 if not unicodedata.combining(c)).lower()
             if (not _norm0.startswith("mong")
                     and A.BOUND.get(tag) == tag):
                 # Same-code Shan polity whose name is not already
@@ -237,6 +237,11 @@ def _construction_probe(tags):
                 state_titled.append(tag)
             else:
                 plain_identity.append(tag)
+        elif _norm0.startswith("muang "):
+            # Tai muang polity: the base name already carries the
+            # polity word (Muang Phuan), like the Mong-prefixed Shan
+            # names above - keep it plain.
+            plain_identity.append(tag)
         for field in range(4):
             gn, rkey, pkey, fkey, ckey_real, ckey_virt, is_bishop_f = eval_at(tag, base_ctx, field)
             if is_bishop_f and ckey_virt and ckey_virt != ckey_real:
