@@ -2890,7 +2890,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('PGS', self.defs)
 
     def test_PHA_1444_start(self):
-        self.assertEqual(self.picks.get('PHA'), ('PHA', 'Theocratic Chiefdom of the Phagmodrupa'))
+        self.assertEqual(self.picks.get('PHA'), ('PHA', 'Chiefdom of the Phagmodrupa'))
         self.assertIn('PHA', self.defs)
 
     def test_PIC_1444_start(self):

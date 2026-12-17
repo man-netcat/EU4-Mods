@@ -1051,6 +1051,29 @@ def main():
                         [{"tag": ["@EU4@" + _tag]}, {f"country_rank_is_{_TIER_NAMES[_f]}": ["yes"]}]}
                 _prefix_empties.append({"localization_key": ['"rank_prefix_none"'], "trigger": [_blk]})
     prefix_texts[1:1] = _prefix_empties
+    # Gov-form prefix guard: EU5 flavour prefixes that name a government
+    # form (e.g. "Theocratic" for rank_phagmodrupa, authored for EU5-1444's
+    # theocratic PHA) must not fire for EU4 tags whose actual government
+    # lacks that mechanic (EU4 PHA/UTS are tribal_kingdom, so the prefix
+    # produced hybrids like "Theocratic Chiefdom"). Data table:
+    # adjective -> EU4 reform mechanic that must be held for it to apply.
+    _GOVFORM_PREFIX_GUARDS = {"theocratic": "theocracy_mechanic"}
+    for _t in prefix_texts:
+        _lk = _t.get("localization_key")
+        if not _lk or not _t.get("trigger"):
+            continue
+        _k = str(scalar(_lk[0])).strip('"')
+        if not _k.endswith("_prefix"):
+            continue
+        _adj = (_eu5_loc_all.get(_k) or "").strip().casefold()
+        _mech = _GOVFORM_PREFIX_GUARDS.get(_adj)
+        if not _mech:
+            continue
+        _blk = scalar(_t["trigger"][0])
+        if isinstance(_blk, dict):
+            _t["trigger"] = [_copy2.deepcopy(_blk)]
+            _t["trigger"][0]["has_reform"] = [f"government_reform:{_mech}"]
+            report.append(f"flavorprefix: govform guard {_k} requires {_mech}")
     report.append(f"flavorprefix: per-tag empty texts={len(_prefix_empties)}")
     emit_generic("country_flavor_prefix", prefix_texts, "flavorprefix", not_empire_keys={"rank_sublime_state_prefix"})
     # Flavour entry (dyn_country_flavor.txt): EU5 country_flavor texts

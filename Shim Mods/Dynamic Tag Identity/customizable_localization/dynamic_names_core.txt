@@ -3842,6 +3842,7 @@ defined_text = {
 		trigger = {
 		OR = { tag = PHA tag = UTS }
 		OR = { dynasty = "Lang" AND = { has_regency = yes dynasty = "Lang" } }
+		has_reform = theocracy_mechanic
 		}
 	}
 

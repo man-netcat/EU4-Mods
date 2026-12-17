@@ -234,6 +234,7 @@ rank: key=rank_county_nahua UNMAPPED (group nahua_group)
 rank: key=rank_county_barangay UNMAPPED (language  ['language_family:philippine_language_family']}))
 rank: key=rank_county_thai UNMAPPED (group thai_group)
 rank: texts=152
+flavorprefix: govform guard rank_phagmodrupa_prefix requires theocracy_mechanic
 flavorprefix: per-tag empty texts=104
 flavorprefix: key=rank_prefix_none UNMAPPED (reform nutsaldom)
 flavorprefix: key=rank_prefix_none UNMAPPED (reform shamkhalate)

@@ -97,6 +97,14 @@ class TestConditionalPicks(unittest.TestCase):
                          ('HUN', 'Sultanate of Hungary'))
         self.assertEqual(self.pick("HUN"), ('HUN', 'Kingdom of Hungary'))
 
+    def test_PHA_tribal_chiefdom(self):
+        # EU5-1444's rank_phagmodrupa prefix ("Theocratic") is authored
+        # for a theocratic PHA; EU4 PHA/UTS are tribal, so the govform
+        # guard suppresses the prefix unless theocracy_mechanic held.
+        self.assertEqual(self.pick("PHA"), ('PHA', 'Chiefdom of the Phagmodrupa'))
+        themed = self.pick("PHA", gov="theocracy", set_reforms={"theocracy_mechanic"})
+        self.assertTrue(themed[1].startswith("Theocratic "), themed)
+
     def test_JAP_empire_and_ashikaga_shogunate(self):
         # JAP is Imperial Japan (Empire of Japan at empire tier); the
         # Ashikaga shogunate name belongs to the separate Ashikaga
