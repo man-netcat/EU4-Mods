@@ -1,0 +1,13 @@
+eu5_1444_code	eu5_name	capital	setup_rank	ruler_1444	eu4_tag	binding	flag_pick	title_pick	verdict
+TIM	Timurid	- (formable/org; no 1444 setup country, fragmented successors)	empire	-	TIM	bound=TIM defkey=TIM source=1444-scripted	TIM	Timurid Empire	OK-bound: EU5-1444 TIM entry (gurkani_unified, now dynasty-gated: Timurid heir in regency counts) + 1444 def
+HRT	Herat	herat	empire	tim_shahrukh_mirza	-	none	-	-	OK-no-EU4-tag: Herat Timurid country subsumed by EU4 KHO formable area; KHO now binds TIG (Khurasan) instead
+TIS	Samarqand	samarkand	kingdom	(timurids_template)	TRS	bound=TIS defkey=TIS source=1444-scripted	TIS	Timurid Emirate of Samarqand	OK-bound: Transoxiana = Samarkand Timurids
+TTK	Balkh	balkh	-	(timurids_template)	-	none	-	-	OK-no-EU4-tag: Balkh Timurids subsumed by EU4 AFG/KHO formable areas
+TIK	Kabul	kabul	duchy	tim_pir_muhammad_mirza / tzg_masud_mirza	AFG	bound=TIK defkey=TIK source=1444-scripted (FLAG_TIE AFG:TIK)	TIK	Timurid Emirate of Kabul	OK-rebound: EU4 Afghanistan (capital Kabul, dynasty Timurid) -> Kabul Timurids (was EU5 AFG formable code, plain def)
+TIG	Nīshāpūr	nishapur	duchy	tim_shahrukh_mirza	KHO	bound=TIG defkey=TIG source=1444-scripted (FLAG_TIE KHO:TIG)	TIG	Timurid Emirate of Nīshāpūr	OK-rebound: EU4 Khorasan -> Khurasan Timurids (was nobound + EU5 KHO Khoshut flag tie to HRT, superseded)
+TII	Irāq-e Ajam	qom	kingdom	tii_sultan_muhammad	QOM	bound=TII defkey=TII source=1444-scripted (FLAG_TIE QOM:TII)	TII	Timurid Emirate of Irāq-e Ajam	OK-rebound: EU4 Ajam (capital Qom) -> Iraq-i Ajam (EU5-1444 QOM minor at Qom supplanted; EU4 QOM is the Timurid Ajam formable)
+TIF	Shīrāz	shiraz	duchy	tif_abdullah_mirza	FRS	bound=TIF defkey=TIF source=1444-scripted (FLAG_TIE FRS:TIF)	TIF	Emirate of Shīrāz	OK-rebound: EU4 Fars (capital Shiraz) -> Fars Timurids
+TIX	- (Timurid Workaround)	kunduz	duchy	tim_abu_bakr	-	none	-	-	OK-no-EU4-tag: workaround country, no EU4 counterpart
+AFG	Afghanistan	- (formable AFG_f in EU5-1444)	-	-	AFG	bound was AFG (see TIK row)	-	-	NOTE: EU4 AFG now binds TIK (setup country); EU5-1444 AFG code is the Afghanistan formable, def is plain black/red placeholder
+MUG	Mughal	- (formable MUG_f REPLACE in EU5-1444)	-	-	MUG	bound=MUG defkey=MUG source=EU5-scripted	MUG	Timurid Emirate of the Mughal	OK-keep: EU5-vanilla scripted def; no EU5-1444 def override found; EU4 MUG dynasty Timurid (Babur line)
+QOM	Qom	qom	-	random	-	none (EU5-1444 minor)	-	-	NOTE: EU5-1444 QOM setup country (Qom city minor, random ruler) has no EU4 counterpart; EU4 QOM binds TII instead (see TII row)

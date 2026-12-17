@@ -1,0 +1,4 @@
+# Minimum virtual rank per tag for name evaluation: TAG<space>floor
+# (0=county 1=duchy 2=kingdom 3=empire). Adjudicated floors only;
+# MAM has no duchy-tier Mamluk rank text in EU5-1444.
+MAM 2

@@ -1,0 +1,184 @@
+Manual audit of all 974 EU4 tags at 1444.11.11 (2026-12-16)
+============================================================
+
+Generation
+----------
+- tools/verify_all_tags.py --write-golden: 974/974 tags offline, 0 mismatches.
+- tools/audit_strings.tsv: 974 rows (tag, base, adj, rank key/text,
+  construction, final name, ctx source).
+- Live sweep (DYN_VERIFY_ALL=1, Afghanistan1444_11_11.eu4): engine logged
+  names for 663 golden tags alive in the save; 311 golden tags are dead/
+  formable at the save date (no live country), simulator-only coverage.
+- Tests: 1052 tests OK.
+
+Text anomalies (final names)
+----------------------------
+- Adjacent duplicate word (Serene Serene style): 0.
+- Unresolved $vars$: 0.
+- Plain names (final == base): 12, all EU5 identities/orders:
+  AVE Angevin Kingdom, CDL Dali, GOL Great Horde, HLR Holy Roman Empire,
+  HSA Hanseatic League (user-directed), LAE Latin Empire, PAP Papal States,
+  RZI Rozwi Empire, KNI Knights Hospitaller, LIV Livonian Order,
+  TEU Teutonic Order.
+
+Flags
+-----
+- Pick flag_key resolves to an EU5 def for all 974; stem TGA present for all.
+- eu4ctx stems: 336, every one picks its own stem (vanilla art preserved).
+- Manifest: 1803 stems.
+
+Bindings (tools/tag_index.tsv)
+------------------------------
+- Sources: EU5-scripted 460, 1444-scripted 113, template-EU5 59,
+  template-1444 5, template-EU4ctx 337 (EU4 name/art kept by design).
+- Scripted-source name_sim=diff: 55, all documented EU5 endonyms/rebinds
+  (e.g. AFG->TIK Kabul Timurids, KOR->JOE Joseon, BYT->KUL County of
+  Kulmbach, MAD->MAB Kingdom of Ma'bar, HSC->MOY Kingdom of Moray,
+  MYR->YER Yeren Jurchens). Noted quirks, EU5-faithful, left unchanged:
+  * LVA "Duchy of the Latvia" (EU5 LVA_THE article applied to base Latvia)
+  * USA "United Grand Republic of America" (EU5 United prefix on EU4
+    Grand Republic govname; formable-only tag)
+  * PLC "Polish-Lithuanian Kingdom" (EU4 KINGDOM govname overrides EU5
+    commonwealth rank text; govname-wins principle, cf. bishopric/
+    timurid flavour-file exceptions)
+
+Rank offsets (setup tier != EU4 start rank): 150 tags, classes:
+- Bishoprics re-evaluated at setup rank (county/duchy Prince-/Arch-).
+- Setup-county republics (setup 0 + REPUBLIC govname) at virtual county:
+  FRI/EFR/DNZ/GNV/LUC/MLH/PIS/SIE/VRN/DTT forms unchanged except FRI/EFR.
+- HRE county demotion via engine govname COUNTY (dev<50 inside hre_county).
+- Daimyo (setup county, EU4 duchy) -> Domain via flavour entry.
+- Free cities (setup county) -> Free City via EU4 govname.
+- MAM floor kingdom; formables GER/JAP/MGE/MUG by decision rank.
+- EU4-rank-driven (name follows EU4 rank, not EU5 setup): e.g. ANN/BDA/
+  GAZ/SOM EU4 kingdom vs EU5 county setup; INC/KHA EU5 empire setup at
+  EU4 kingdom/duchy. Accepted EU4-rank-authoritative principle for names
+  (flags use setup-shifted virtual rank instead).
+
+Simulator bugs found & fixed during audit (shim/live were already right)
+--------------------------------------------------------------------------
+- tribe_mechanic basic reform missing in govname picker: 35 tribal tags
+  now take engine titles (Tribal Kingdom/Chiefdom/Tribe/Grand Barangay),
+  incl. New World kept per user direction. Golden diff: 36 names.
+- History glob missed "KER- Keres.txt" / "PGS  - Pangasinan.txt"
+  (nonstandard spacing; only two such files in EU4): KER Tribe of Tsi'ya,
+  PGS Grand Barangay of Pangasinan now simulator-found.
+- Regent-heir dynasty (EU5 ruler_or_heir_if_regent): FRS -> Timurid
+  Emirate of Shiraz (1442 Simnani regent, Timurid heir).
+- Per-tag test asserts fixed: MYR assertIn YER (rebind), GOL assertIn GTH.
+
+Remaining accepted divergences (simulator vs Afghanistan save)
+---------------------------------------------------------------
+- SRH: live Nawabate (save religion muslim) vs new-game Princedom of
+  Sirhind (EU4 history religion hinduism). Simulator = EU4 new game.
+- Diacritic folding in live log (shim transliterates >U+00FF to base
+  Latin; known and intended).
+- DTT at kingdom tier live = "Peasant Grand Republic of Dithmarschen";
+  "Grand Peasant Republic" form parked (user: could also become).
+
+Addendum (New World titles, user-directed)
+------------------------------------------
+- EU4 govname flavour titles kept for Mesoamerica: removed hand exotic
+  mesoamerican/nahuatl generic-revert texts. Maya tags now render
+  Kuchkabal of <X> (rank2) / Cah / Great League by EU4 govname ladder;
+  Nahua/Otomanguean tags render Altepetl Federation of <X> (Altepetl at
+  rank1). 24 names changed.
+- Native-government nations render "<X> Tribe" (synthesized suffix
+  construction country_name_construction_name_tribe, trigger
+  government=native, first in construction entry): 129 names changed
+  from "Tribe of <X>". Tribal-government Polynesian/Maori/African/Indian
+  tags keep engine Chiefdom/Tribal Kingdom titles.
+- New World tribe binding pass (36 unbound native/New World tribal tags
+  attempted: EU5 loc-name match + culture share over pop locations):
+  bound ALT->YMS (Yamasee), CAB->KGN (Kalinago), CHE->GDW (Cherokee
+  towns) via ACCOUNT_REMAP; names stay Altamaha/Carib/Cherokee Tribe
+  (EU5 pops have no name entry), flag art now EU5 template defs.
+  Remaining 33: no EU5 pop country with matching culture/name found
+  (EU5 1337 Americas mostly location pops without country codes);
+  IRO->IRO prior no-bind verdict stands. Māori 1-location culture hits
+  (MAA/TNK) too ambiguous, left unbound.
+- DGL article: synthesized DGL_THE="$common_string_prefix_article$"
+  -> Sultanate of the Maldives.
+- Tribe binding batch 2 (all 345 tribal/native tags swept by culture
+  share over EU5 pop locations + loc-name evidence): rebound ATW->TIO,
+  MAH->MCN, NTZ->NCZ, PEQ->PQT, POW->TSN, OSA->WZZ, HNI->CAD,
+  MCA->ZIP, ZUL->NGU, KIK/KLD/KZB->LBA (shared Luba entity with LUB),
+  TOT->TOT, HDA->XDA (EU5 HDA is Jurchen Hada, not Haida), CCM->IZT,
+  LAC->LAC, NAH->DNE; reclassified COI/MIX same-code pops to
+  template-EU5 (EU5 art now). eu4ctx stems 336->314. Names unchanged
+  (EU5 pops have no name entry; EU4 bases kept, suffix Tribe forms).
+  Remaining unbound tribal/native tags (~30: APA, ASI, AWN, BLA, CHH,
+  COM, GMI, HOD, HST, IRO, JAN, JAR, KAU, KMC, KSI, KSK, KUL, MIA, MIS,
+  MLG, MMI, NOO, POT, RZW, SAL, SAT, SEN, SHA, SHO, SIO, SRG, TLA, TUA):
+  no EU5 coded entity with matching culture/name exists (EU5 cultures
+  for these peoples are location pops without country codes, or
+  town-level pops too ambiguous to assign uniquely) - left nobound
+  with EU4 name/art, attempted and documented.
+- Tribe binding batch 3 (scored matcher over 1182-code EU5 tribe
+  registry: capital exact > loc overlap > name > culture share):
+  rebound CAQ->CSQ, COF->CFQ, EJZ->HUR, HWK->HAT, KRC->SNC, LAK->LKT,
+  NAK->NKW, NJR->YAM, OSH->OSG, QUI->QUZ, TLA->YPZ, ZIM->MUP;
+  Haudenosaunee/Huron: MOH->KKA, ONE->ONY, SEN->ONN, CAY->GYO,
+  AGG->ATG; reclassified ACO/ISL/KIO/PIM/ZAP same-code pops to
+  template-EU5 (eu4ctx 314->291). HUR reverted to nobound: EU5 HUR
+  is Manchurian Hurga (bound EJZ), not Huron. Names unchanged.
+  Remaining untied tribal/native tags have no scored EU5 candidate
+  (115/149 in matcher; no capital/loc/name/culture match in the
+  778-1182 code registry) - EU5 has no coded entity for them.
+- Tribe binding batch 4 (fuzzy location-token matcher): ABI/ATA->MCG,
+  AGQ->WSK, CAO->CHK, CCA->TSO, CHV->CKC, CIA->OTL, GUA->NDV,
+  HST->TZH, ICH->OCT, KMC->ITM, KSI->TUC, KSK->KKH, LRI->LCK,
+  MMI->AKG, RTT->RTP, SAL->LHT, SDY->CUT, SUS->AKY, ABE->SOK;
+  CHG reclassified. Batch 5 (in_game/setup culture sweep): TSC->SKR,
+  OTT->ODW, WEN->WRO, TTT->PUH, TNK->RUA, VNL->TOV, CRE->MCG,
+  CHY->TTS (Tsetsehesahese); MSG reclassified. eu4ctx now 261 stems.
+  Remaining untied tribal/native tags (~90) have no EU5 coded entity
+  on any evidence channel (EU5 holds only uncoded location pops for
+  them, or town pops too ambiguous vs the EU4 tag) - documented keep.
+- Universal tie-out batches (user: every EU4 tag tied to EU5/1444):
+  v9 matcher binds BEU->TDG CEY->KTE AVI->VNS AMA->AMO BPI->BIP
+  KAF->GAZ KNO->KOO MAT->MLN MSY->MSS SIS->MIH TAU->TNG HED->MEC
+  ALH->JRW JAN->SHR KRK->SMV GOC->RCH CGS->ZHU; reclassifies
+  AYD ERE FRI MAM ORM PCJ PEG ARK AFA MJE CHR. Batch 6: ADE->RAS
+  ANN->DAI TOK->DAI GZI->ZMW MON->ZTA YOR->RDY (+SOR reclassify,
+  ANN zz base Annaly->Annam). Batch 7: PGS->PGS SLO->SLO binds;
+  reclassify CRA GUR KNI MGE MLB SUL QNG YUA MGD; revert wrong-code
+  binds ARW/DLI/KUT/NAG/BRR to nobound. eu4ctx stems now 215.
+  Final: tied-real 758, template-EU4ctx(bound) 137 (EU5-block art
+  with EU4 context where EU5 has no entity for the tag), nobound 79
+  (EU5 same-code is a different country verified per tag, or EU5
+  holds only uncoded location pops / no coded entity at all).
+- Strasbourg (ALS): EU5 uses Latin Strasbourgum only under specific
+  language conditions; EU4 has no language system - parked for a
+  later mechanism per user note. Current always-Latin form retained.
+- Ancient-name mechanism (user-directed, data-driven, no tag list):
+  detected in porter where EU5 country loc is not a current place
+  name but EU4 loc is an EU5 location name. Synthesized dyn texts:
+  ancient form under associated culture (dynastic-culture token in
+  the ancient name -> primary_culture == that culture; else Latin/
+  Romance culture_group), vernacular ({TAG}_LOCAL) fallback.
+  Examples verified in simulator: ALS Strasbourg (Swabian) /
+  Strasbourgum (Latin group); AUG Augsburg / Augusta Vindelicorum;
+  ING Bavaria-Ingolstadt (Bavarian) / Ingolstadt (Swabian);
+  LBV Bavaria-Landshut / Landshut. 21 start names vernacularized.
+- Ancient-name keys renamed flag-style (user-directed): vernacular
+  {TAG}_local, conditional form {TAG}_{culture} (ING_bavarian,
+  LBV_bavarian) or {TAG}_ancient (ALS_ancient, AUG_ancient) for the
+  Latin-group rule. Golden picks unchanged (0 diffs); live keys
+  verified ALS_local/AUG_local/ING_bavarian/LBV_bavarian.
+- zz stale-collision cleanup: dropped zz base lines for ARW (Te
+  Arawa), BRR (Bear n), GUA (Guahan), HUR (Hurga), KUT (Kutch),
+  NAG (Nagar) so EU4 vernacular bases return (Arawak Tribe,
+  Sultanate of Berar, Guarani Tribe, Huron Tribe, Kingdom of
+  Kutai, Kingdom of Nagpur). Other base!=EU4name tags reviewed:
+  legitimate EU5 endonyms/rebinds, left as-is.
+- Shim de-hardcoding (user-directed): tunables moved to
+  tools/shim_config.txt (entry names, thresholds, pattern lists),
+  rank floors to tools/rank_floors.txt, transliteration table to
+  tools/translit.txt (143 entries); govname compares now use
+  engine-localized keys (language-agnostic) instead of English
+  literals. Simulator reads the same data files. Remaining code
+  constants are engine ABI (addresses/offsets/entry-name defaults,
+  nogovernmentname raw-key fallback). Console-Commands shim audited:
+  command slots/addresses/descriptions are binary-level by necessity
+  (EU4 has no txt API for console commands); left in code.

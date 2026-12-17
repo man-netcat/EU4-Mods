@@ -1,0 +1,15 @@
+# Console Commands metadata, loaded by libconsole_commands.so at startup.
+# Command lines: <id>\t<name>\t<description> (tab-separated)
+# Alias lines:   alias\t<from>\t<to> (change_government type aliases, lower-case)
+# Missing file or keys fall back to the shim's built-in defaults.
+change_culture	change_culture	Change primary culture of a province or the current country
+adm_tech	adm_tech	Set administrative technology level
+dip_tech	dip_tech	Set diplomatic technology level
+mil_tech	mil_tech	Set military technology level
+change_government	change_government	Change government type (monarchy/republic/theocracy/tribal/native)
+free_country	free_country	Free country from its overlord (break subject relationship)
+make_emperor	make_emperor	Make country the Holy Roman Emperor
+make_eoc	make_eoc	Make country the Emperor of China
+set_papal_controller	set_papal_controller	Make country the Papal Controller
+change_rank	change_rank	Change country government rank (county/duchy/kingdom/empire)
+alias	native_council	native

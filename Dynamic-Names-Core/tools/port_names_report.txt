@@ -1,0 +1,256 @@
+construction text country_name_construction_prefix_name_rank: no tag condition, generic entry
+construction text country_name_dughlats: no tag condition, generic entry
+construction text country_name_construction_prefix_name_rank: no tag condition, generic entry
+construction text country_name_construction_prefix_name: no tag condition, generic entry
+construction text country_name_construction_prefix_name_horde_empire: no tag condition, generic entry
+construction text country_name_construction_prefix_name_horde: no tag condition, generic entry
+construction text country_name_construction_sultanate: no tag condition, generic entry
+ancient-name tags: ['ABB', 'ABI', 'ALS', 'ALT', 'AST', 'ATA', 'AUG', 'AVI', 'BAD', 'BRE', 'BRU', 'BTL', 'BYT', 'DMK', 'ERI', 'GDW', 'HSA', 'ICH', 'ING', 'KAA', 'KAF', 'KAZ', 'KND', 'KNO', 'KSI', 'KZB', 'LBV', 'LUN', 'MAD', 'MBA', 'MBL', 'MHR', 'MPA', 'NGA', 'NJR', 'NOV', 'NUM', 'ORM', 'PAT', 'PEG', 'RSO', 'SDY', 'SEN', 'SLO', 'SOK', 'STE', 'SYO', 'TOR', 'UBV', 'VNL', 'WOL', 'YAO']
+ABB: bound=None texts=2
+ABI: bound=None texts=2
+ADU: bound=ADU texts=2
+ALS: bound=None texts=2
+ALT: bound=None texts=2
+AST: bound=None texts=2
+ATA: bound=None texts=2
+AUG: bound=None texts=2
+AVI: bound=None texts=2
+BAD: bound=None texts=2
+BAL(BAL): key=baluchi_kalat UNMAPPED (culture brahui_culture)
+BAL: bound=BAL texts=1
+BRE: bound=None texts=2
+BRU: bound=None texts=2
+BTL: bound=None texts=2
+BYT: bound=None texts=2
+BYZ(BYZ): key=country_name_construction_BYZ_greek UNMAPPED (game_rule)
+BYZ: bound=BYZ texts=2
+CHG: bound=CHG texts=2
+DMK: bound=None texts=2
+ENG: bound=ENG texts=2
+ERI: bound=None texts=2
+GBR: bound=GBR texts=5
+GDW: bound=None texts=2
+GLH(GLH): key=GLH_cuman UNMAPPED (culture cuman_culture)
+GLH: bound=GLH texts=3
+GOL: bound=GTH texts=2
+HIN: bound=HIN texts=2
+HSA: bound=None texts=1
+ICH: bound=None texts=2
+ILK: bound=ILK texts=2
+ING: bound=None texts=2
+IRE: bound=IRE texts=2
+KAA: bound=None texts=2
+KAF: bound=None texts=2
+KAZ: bound=None texts=2
+KLK(KHL): key=chahar_khalkha UNMAPPED (culture mongolian_culture)
+KLK: bound=KHL texts=1
+KND: bound=None texts=2
+KNO: bound=None texts=2
+KSI: bound=None texts=2
+KZB: bound=None texts=2
+LBV: bound=None texts=2
+LUN: bound=None texts=2
+MAD: bound=None texts=2
+MBA: bound=None texts=2
+MBL: bound=None texts=2
+MHR: bound=None texts=2
+MPA: bound=None texts=2
+MUL: bound=MLA texts=2
+MYR(YER): key=nanai_yeren UNMAPPED (culture hurga_culture)
+MYR(YER): key=udege_yeren UNMAPPED (culture udege_culture)
+MYR: bound=YER texts=1
+NGA: bound=None texts=2
+NJR: bound=None texts=2
+NOG: bound=NOG texts=2
+NOV: bound=None texts=2
+NUM: bound=None texts=2
+ORM: bound=None texts=2
+PAP: bound=PAP texts=2
+PAT: bound=None texts=2
+PEG: bound=None texts=2
+PER(IRA): key=sassanid_persia UNMAPPED (dynasty baduspanid_dynasty)
+PER: bound=IRA texts=3
+PHA(PHA): key=PHA PLACEHOLDER-LOC dropped
+PHA: bound=PHA texts=2
+PLC(PLC): key=PLC_ruthenian UNMAPPED (has_estate_privilege)
+PLC: bound=PLC texts=2
+ROM: bound=ROM texts=3
+RSO: bound=RSO texts=4
+SCO(SCO): key=SCO_scots PLACEHOLDER-LOC dropped
+SCO(SCO): key=SCO_scotch PLACEHOLDER-LOC dropped
+SCO: bound=SCO texts=4
+SDY: bound=None texts=2
+SEN: bound=None texts=2
+SLO: bound=None texts=2
+SMI: bound=SMI texts=3
+SOK: bound=None texts=2
+SPA: bound=SPA texts=2
+STE: bound=None texts=2
+SYO: bound=None texts=2
+TIM: bound=TIM texts=2
+TOR: bound=None texts=2
+TRE: bound=None texts=1
+UBV: bound=None texts=2
+UTS: bound=RIN texts=2
+VNL: bound=None texts=2
+WLS: bound=WLS texts=3
+WOL: bound=None texts=2
+YAO: bound=None texts=2
+construction: synthesized identity texts=6+tribe
+construction: key=polynesian_empire_construction UNMAPPED (or all-unmapped)
+construction: key=oceania_construction PLACEHOLDER-LOC dropped
+construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform warring_state)
+construction: key=country_name_uriankhai UNMAPPED (govtype tribe)
+construction: key=country_name_vychegda_perm PLACEHOLDER-LOC dropped
+construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform turkoman_confederation)
+construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform shamkhalate)
+construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform utsmiate)
+construction: texts=32
+rank: key=country_rank_people UNMAPPED (country_type)
+rank: key=country_rank_colony_viceroyalty UNMAPPED (overlord)
+rank: key=rank_county_governorate UNMAPPED (subject_type governorate)
+rank: key=country_rank_governor UNMAPPED (or all-unmapped)
+rank: key=rank_empire_revolutionary UNMAPPED (is_revolutionary)
+rank: key=rank_empire_conquistador UNMAPPED (reform conquistador_country)
+rank: key=rank_empire_czech_commonwealth UNMAPPED (reform bohemian_commonwealth_reform)
+rank: key=rank_county_republic_maya UNMAPPED (language maya_language)
+rank: key=rank_empire_timurid_prince UNMAPPED (character:tim_shahrukh_mirza)
+rank: key=rank_empire_timurid_prince_gurkani UNMAPPED (character:tim_shahrukh_mirza)
+rank: key=rank_empire_republic_revolutionary UNMAPPED (is_revolutionary)
+rank: key=rank_empire_republic_judicate_reform UNMAPPED (reform judicate_reform)
+rank: key=rank_empire_bank UNMAPPED (reform banking_country)
+rank: key=rank_empire_signoria UNMAPPED (reform dynastic_signoria_reform)
+rank: key=rank_empire_republic_high_alemannic UNMAPPED (culture high_alemannic)
+rank: key=rank_empire_abbey UNMAPPED (reform abbey_reform)
+rank: key=rank_empire_eldership_romuva UNMAPPED (religion romuva)
+rank: key=rank_kingdom_eldership_romuva UNMAPPED (religion romuva)
+rank: key=rank_duchy_eldership_romuva UNMAPPED (religion romuva)
+rank: key=rank_county_eldership_romuva UNMAPPED (religion romuva)
+rank: key=rank_empire_horde UNMAPPED (reform nutsaldom)
+rank: key=rank_empire_horde UNMAPPED (reform shamkhalate)
+rank: key=rank_empire_horde UNMAPPED (reform utsmiate)
+rank: key=rank_empire_horde UNMAPPED (reform utsmiate)
+rank: key=rank_empire_tribe UNMAPPED (govtype tribe)
+rank: key=rank_empire_mali UNMAPPED (culture mandinka)
+rank: key=rank_empire_inca UNMAPPED (language quechuan_language)
+rank: key=rank_empire_aymara UNMAPPED (language aymara_language)
+rank: key=rank_empire_jurchen UNMAPPED (culture jurchen_culture)
+rank: key=rank_empire_korean UNMAPPED (or all-unmapped)
+rank: key=rank_empire_muslim_marinids PLACEHOLDER-LOC dropped
+rank: key=rank_sheep_confederation UNMAPPED (reform turkoman_confederation)
+rank: key=rank_empire_warring_state UNMAPPED (reform warring_state)
+rank: key=rank_warring_state UNMAPPED (reform warring_state)
+rank: key=rank_empire_ethiopia UNMAPPED (language ethiopic_language)
+rank: key=rank_empire_kanem UNMAPPED (culture kanembu_culture)
+rank: key=rank_empire_vietnamese UNMAPPED (language vietnamese_language)
+rank: key=rank_tibetan_monastery UNMAPPED (reform gelugpa_institution)
+rank: key=rank_empire_catholic_spain UNMAPPED (trigger_if)
+rank: key=rank_empire_byzantine UNMAPPED (group byzantine)
+rank: key=rank_empire_nahua UNMAPPED (group nahua_group)
+rank: key=rank_kingdom_revolutionary UNMAPPED (is_revolutionary)
+rank: key=rank_kingdom_republic_revolutionary UNMAPPED (is_revolutionary)
+rank: key=rank_kingdom_republic_judicate_reform UNMAPPED (reform judicate_reform)
+rank: key=rank_kingdom_conquistador UNMAPPED (reform conquistador_country)
+rank: key=rank_kingdom_bank UNMAPPED (reform banking_country)
+rank: key=rank_kingdom_maya UNMAPPED (language maya_language)
+rank: key=rank_empire_signoria UNMAPPED (reform dynastic_signoria_reform)
+rank: key=rank_kingdom_republic_high_alemannic UNMAPPED (culture high_alemannic)
+rank: key=rank_kingdom_catholic_spain UNMAPPED (trigger_if)
+rank: key=rank_kingdom_abbey UNMAPPED (reform abbey_reform)
+rank: key=rank_kingdom_horde UNMAPPED (reform nutsaldom)
+rank: key=rank_kingdom_horde UNMAPPED (reform shamkhalate)
+rank: key=rank_kingdom_horde UNMAPPED (reform utsmiate)
+rank: key=rank_kingdom_tribe UNMAPPED (govtype tribe)
+rank: key=rank_kingdom_kanem UNMAPPED (culture kanembu_culture)
+rank: key=rank_kingdom_mali UNMAPPED (culture mandinka)
+rank: key=rank_kingdom_mutapa UNMAPPED (has_government_name)
+rank: key=rank_kingdom_russian_prince UNMAPPED (language east_slavic_language)
+rank: key=rank_kingdom_muslim_marinids PLACEHOLDER-LOC dropped
+rank: key=rank_kingdom_indian UNMAPPED (or all-unmapped)
+rank: key=rank_kingdom_celtic_welsh UNMAPPED (reform celtic_traditions_reform)
+rank: key=rank_kingdom_celtic UNMAPPED (reform celtic_traditions_reform)
+rank: key=rank_kingdom_ethiopia UNMAPPED (language ethiopic_language)
+rank: key=rank_kingdom_inca UNMAPPED (language quechuan_language)
+rank: key=rank_kingdom_aymara UNMAPPED (language aymara_language)
+rank: key=rank_kingdom_jurchen UNMAPPED (culture jurchen_culture)
+rank: key=rank_japanese_clan UNMAPPED (reform japanese_clan)
+rank: key=rank_kingdom_vietnamese UNMAPPED (language vietnamese_language)
+rank: key=rank_duchy_nutsaldom UNMAPPED (reform nutsaldom)
+rank: key=rank_duchy_shamkhalate UNMAPPED (reform shamkhalate)
+rank: key=rank_duchy_utsmiate UNMAPPED (reform utsmiate)
+rank: key=rank_county_nutsaldom UNMAPPED (reform nutsaldom)
+rank: key=rank_county_shamkhalate UNMAPPED (reform shamkhalate)
+rank: key=rank_county_utsmiate UNMAPPED (reform utsmiate)
+rank: key=rank_duchy_revolutionary UNMAPPED (is_revolutionary)
+rank: key=rank_duchy_republic_revolutionary UNMAPPED (is_revolutionary)
+rank: key=rank_duchy_republic_judicate_reform UNMAPPED (reform judicate_reform)
+rank: key=rank_duchy_bank UNMAPPED (reform banking_country)
+rank: key=rank_duchy_ajawil UNMAPPED (language maya_language)
+rank: key=rank_duchy_irechikwa UNMAPPED (language purepecha_language)
+rank: key=rank_empire_signoria UNMAPPED (reform dynastic_signoria_reform)
+rank: key=rank_duchy_republic_high_alemannic UNMAPPED (culture high_alemannic)
+rank: key=rank_duchy_order_german_subject UNMAPPED (overlord)
+rank: key=rank_duchy_order_subject UNMAPPED (overlord)
+rank: key=rank_duchy_abbey UNMAPPED (reform abbey_reform)
+rank: key=rank_duchy_celtic_welsh UNMAPPED (reform celtic_traditions_reform)
+rank: key=rank_duchy_celtic_irish UNMAPPED (reform celtic_traditions_reform)
+rank: key=rank_duchy_tribe_maori UNMAPPED (govtype tribe)
+rank: key=rank_duchy_tribe_haudenosaunee UNMAPPED (govtype tribe)
+rank: key=rank_duchy_tribe UNMAPPED (govtype tribe)
+rank: key=rank_duchy_bosnian_banate UNMAPPED (language serbo_croatian_language)
+rank: key=rank_duchy_voivode UNMAPPED (or all-unmapped)
+rank: key=rank_duchy_grand_principality_slavic UNMAPPED (or all-unmapped)
+rank: key=rank_duchy_principality_slavic UNMAPPED (or all-unmapped)
+rank: key=rank_duchy_muslim_marinids PLACEHOLDER-LOC dropped
+rank: key=rank_duchy_muslim_saadis UNMAPPED (dynasty saadisid_dynasty)
+rank: key=rank_duchy_indian UNMAPPED (or all-unmapped)
+rank: key=rank_duchy_electorate UNMAPPED (international_organization:hre)
+rank: key=rank_duchy_ethiopia UNMAPPED (language ethiopic_language)
+rank: key=rank_duchy_kanem UNMAPPED (culture kanembu_culture)
+rank: key=rank_duchy_mali UNMAPPED (culture mandinka)
+rank: key=rank_duchy_inca UNMAPPED (language quechuan_language)
+rank: key=rank_duchy_aymara UNMAPPED (language aymara_language)
+rank: key=rank_duchy_jurchen UNMAPPED (culture jurchen_culture)
+rank: key=rank_duchy_vietnamese UNMAPPED (language vietnamese_language)
+rank: key=rank_duchy_russian_prince UNMAPPED (language east_slavic_language)
+rank: key=rank_duchy_nahua UNMAPPED (group nahua_group)
+rank: key=rank_duchy_thai UNMAPPED (group thai_group)
+rank: key=rank_county_revolutionary UNMAPPED (is_revolutionary)
+rank: key=rank_county_republic_revolutionary UNMAPPED (is_revolutionary)
+rank: key=rank_county_republic_judicate_reform UNMAPPED (reform judicate_reform)
+rank: key=rank_county_bank UNMAPPED (reform banking_country)
+rank: key=rank_county_burgh UNMAPPED (capital )
+rank: key=rank_empire_signoria UNMAPPED (reform dynastic_signoria_reform)
+rank: key=rank_county_republic_high_alemannic UNMAPPED (culture high_alemannic)
+rank: key=rank_county_theocracy_maya UNMAPPED (language maya_language)
+rank: key=rank_county_abbey UNMAPPED (reform abbey_reform)
+rank: key=rank_county_celtic_irish UNMAPPED (reform celtic_traditions_reform)
+rank: key=rank_county_tribe_maori UNMAPPED (govtype tribe)
+rank: key=rank_county_tribe_haudenosaunee UNMAPPED (govtype tribe)
+rank: key=rank_county_tribe UNMAPPED (govtype tribe)
+rank: key=rank_kingdom_holy_state UNMAPPED (religion shia)
+rank: key=rank_county_indian UNMAPPED (or all-unmapped)
+rank: key=rank_county_mormaerdom UNMAPPED (reform irish_earldom_reform)
+rank: key=rank_county_kuchkabal UNMAPPED (language maya_language)
+rank: key=rank_county_iya UNMAPPED (or all-unmapped)
+rank: key=rank_county_kanem UNMAPPED (culture kanembu_culture)
+rank: key=rank_county_mali UNMAPPED (culture mandinka)
+rank: key=rank_county_inca UNMAPPED (language quechuan_language)
+rank: key=rank_county_aymara UNMAPPED (language aymara_language)
+rank: key=rank_county_jurchen UNMAPPED (culture jurchen_culture)
+rank: key=rank_county_vietnamese UNMAPPED (language vietnamese_language)
+rank: key=rank_county_nahua UNMAPPED (group nahua_group)
+rank: key=rank_county_barangay UNMAPPED (language  ['language_family:philippine_language_family']}))
+rank: key=rank_county_thai UNMAPPED (group thai_group)
+rank: texts=144
+flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform nutsaldom)
+flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform shamkhalate)
+flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform utsmiate)
+flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform utsmiate)
+flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform nutsaldom)
+flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform shamkhalate)
+flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform utsmiate)
+flavorprefix: texts=145
+flavor: key=rank_empire_timurid_prince UNMAPPED (character:tim_shahrukh_mirza)
+flavor: key=rank_empire_timurid_prince_gurkani UNMAPPED (character:tim_shahrukh_mirza)
+flavor: texts=8

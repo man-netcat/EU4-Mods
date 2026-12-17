@@ -1,0 +1,15 @@
+# Dynamic Names Core shim configuration (key=value, # comments).
+# Loaded at startup from tools/shim_config.txt; missing keys fall back
+# to the defaults noted in comments. Edit and restart the game.
+map_plain_below_rank=2
+dev_tier_step=100
+religion_count=63
+throttle_ms=200
+constr_entry=country_name_construction
+rank_entry=country_rank_name
+prefix_entry=country_flavor_prefix
+flavour_entry=country_flavor
+flag_entry_prefix=flag_
+template_suffix=_template
+reeval_patterns=_bishopric
+plain_guard_patterns=_order
