@@ -8,7 +8,6 @@ namespace dynname {
 // EU5-1444 setup 10_countries.txt country_rank fields). Used only for
 // bishopric rank texts: EU4's rank field does not distinguish EU5 county
 // bishoprics from duchy bishoprics.
-std::map<std::string, int> g_setupRanks;
 void RankData::ensureSetupLoaded() {
     std::lock_guard<std::mutex> lock(mu_);
     if (triedSetup_) return;
@@ -33,7 +32,6 @@ void RankData::ensureSetupLoaded() {
 // variants at game start. Virtual rank = setup + (live EU4 rank -
 // EU4 start rank), clamped 0..3, patched into the rank field only
 // for the flag entry evaluation (mirrored in the offline simulator).
-std::map<std::string, int> g_eu4Ranks;
 void RankData::ensureEu4Loaded() {
     std::lock_guard<std::mutex> lock(mu_);
     if (triedEu4_) return;
@@ -95,7 +93,7 @@ int RankData::virtualFlagRank(void* country, const std::string& tagStr, int eu4R
     ensureEu4Loaded();
     auto itS = setupRanks_.find(tagStr);
     auto itE = eu4Ranks_.find(tagStr);
-    if (itS == g_setupRanks.end() || itE == g_eu4Ranks.end()) return eu4Rank;
+    if (itS == setupRanks_.end() || itE == eu4Ranks_.end()) return eu4Rank;
     int v = itS->second + (eu4Rank - itE->second);
     if (itS->second != itE->second && countries_.countryDevelopment(country, config_.religionCount()) > config_.devTierStep()) v += 1;
     if (v < 0) v = 0;

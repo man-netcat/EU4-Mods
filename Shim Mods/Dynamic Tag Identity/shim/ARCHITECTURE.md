@@ -76,10 +76,10 @@ engine original.
 - Exceptions: enabled in the build, but a catch-all firewall wraps every
   engine-facing entry point (hook wrappers, extern "C" helpers/guards,
   preload init). Internal code uses nullptr/return-code style.
-- Known pinned bug (Q14): `RankData::virtualFlagRank` compares member-map
-  iterators against never-written globals `g_setupRanks`/`g_eu4Ranks`.
-  Behaviour is characterized by a native test; the fix is a separate
-  post-refactor commit. Do not "clean up" the globals without that fix.
+- `RankData::virtualFlagRank` maps EU4 rank to the EU5 tier a flag text
+  was authored for (setup rank + live delta, dev step via CountryApi);
+  tags absent from setup_ranks.txt/eu4_ranks.txt pass through. Pinned
+  by native tests.
 
 ## Extending
 

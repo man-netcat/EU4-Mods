@@ -111,14 +111,15 @@ static void testRankData() {
     CHECK(rd.isExoticGovName(CString("Kir\xc3\xa1lys\xc3\xa1g")));
     CHECK(!rd.isExoticGovName(CString("Kingdom")));
     CHECK(!rd.isExoticGovName(CString("Banana")));
-    // virtualFlagRank characterization (Q14 pin): AAC setup rank 0,
-    // EU4 start rank 1 (tools/setup_ranks.txt / eu4_ranks.txt). The
-    // dead-global comparison preserves this mapping today; pinning
-    // it so the separate bugfix shows up as a deliberate test change.
+    // virtualFlagRank: AAC setup rank 0, EU4 start rank 1
+    // (tools/setup_ranks.txt / eu4_ranks.txt): virtual = setup +
+    // (live - start), dev step inert with the fake zero development.
+    // Tags absent from the tables pass the EU4 rank through.
     char fakeCountry = 0;
     CHECK(rd.virtualFlagRank(&fakeCountry, "AAC", 1) == 0);
     CHECK(rd.virtualFlagRank(&fakeCountry, "AAC", 2) == 1);
     CHECK(rd.virtualFlagRank(&fakeCountry, "AAC", 3) == 2);
+    CHECK(rd.virtualFlagRank(&fakeCountry, "ZZZ", 2) == 2);
 }
 
 int main() {
