@@ -1,4 +1,7 @@
+#include "engine_api.h"
 #include "log.h"
+
+using namespace dynname;
 #include <atomic>
 #include <cstdint>
 #include <sys/mman.h>
@@ -21,7 +24,7 @@ static bool pageMapped(const void* addr) {
 extern "C" int dynflag_arr30Ok(void* texmap, int idx) {
     try {
     if (!texmap || idx < 0 || idx >= 65536) return 0;
-    void* arr = *reinterpret_cast<void**>((char*)texmap + 0x30);
+    void* arr = *reinterpret_cast<void**>((char*)texmap + OFF_TEXMAP_TAGTEXARRAY);
     if (!arr) return 0;
     return pageMapped((char*)arr + (size_t)idx * 4) ? 1 : 0;
     } catch (...) { return 0; }
@@ -29,7 +32,7 @@ extern "C" int dynflag_arr30Ok(void* texmap, int idx) {
 extern "C" int dynflag_arr0Ok(void* texmap, int idx) {
     try {
     if (!texmap || idx < 0 || idx >= 65536) return 0;
-    void* arr = *reinterpret_cast<void**>(texmap);
+    void* arr = *reinterpret_cast<void**>((char*)texmap + OFF_TEXMAP_HASFLAGARRAY);
     if (!arr) return 0;
     return pageMapped((char*)arr + idx) ? 1 : 0;
     } catch (...) { return 0; }
@@ -37,16 +40,16 @@ extern "C" int dynflag_arr0Ok(void* texmap, int idx) {
 extern "C" int dynflag_tagIndexGuard(void* texmap, int idx) {
     try {
     if (!texmap) return 1;
-    void* arr = *reinterpret_cast<void**>((char*)texmap + 0x30);
-    int div = *reinterpret_cast<int*>((char*)texmap + 0x58);
+    void* arr = *reinterpret_cast<void**>((char*)texmap + OFF_TEXMAP_TAGTEXARRAY);
+    int div = *reinterpret_cast<int*>((char*)texmap + OFF_TEXMAP_TAGINDEX_DIVISOR);
     bool mapped = arr && pageMapped((char*)arr + (size_t)(idx < 0 ? 0 : idx) * 4);
     if (!arr || idx < 0 || idx >= 65536 || div == 0 || !mapped) {
         static std::atomic<int> s_logged{0};
         if (s_logged.fetch_add(1) < 100) {
             logline("tagindex-guard block: texmap=%p arr30=%p idx=%d div=%d mapped=%d f34=%d f38=%d",
                     texmap, arr, idx, div, (int)mapped,
-                    *reinterpret_cast<int*>((char*)texmap + 0x34),
-                    *reinterpret_cast<int*>((char*)texmap + 0x38));
+                    *reinterpret_cast<int*>((char*)texmap + OFF_TEXMAP_FIELD34),
+                    *reinterpret_cast<int*>((char*)texmap + OFF_TEXMAP_FIELD38));
         }
         return 1;
     }

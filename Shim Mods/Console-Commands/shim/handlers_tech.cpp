@@ -23,7 +23,7 @@ CmdResult setTechCmd(const std::vector<CString>& args, const char* tableName, co
     auto tr = g_ctx->engine.country.resolveTagCountry(args, 1);
     void* country = tr.country;
     if (!country) return fail("Unknown country");
-    void* status = *reinterpret_cast<void**>((char*)country + 0x2448);
+    void* status = *reinterpret_cast<void**>((char*)country + OFF_COUNTRY_TECHSTATUS);
     void* db = g_ctx->engine.tech.techDBAccess();
     if (!status || !db) return fail("Technology data not ready");
     CString tname(tableName);

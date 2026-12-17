@@ -8,20 +8,20 @@ namespace dynname {
 
 void HookInstaller::applyBytePatches() {
     // Map names: EU4 uppercases them in CGenerateNamesWork::AddNameArea
-    // (CString::ToUpper call at 0x1b5dcd4 on a temp CString). NOP the call
+    // (CString::ToUpper call at ADDR_MapNameToUpperCall on a temp CString). NOP the call
     // so map text keeps the constructed mixed-case name (EU5-style with
     // our Cormorant map font). DYN_MAP_UPPER=1 keeps vanilla behavior.
     {
         const char* keepUpper = getenv("DYN_MAP_UPPER");
         bool skip = keepUpper && strcmp(keepUpper, "1") == 0;
-        unsigned char* p = reinterpret_cast<unsigned char*>(0x1b5dcd4);
+        unsigned char* p = reinterpret_cast<unsigned char*>(ADDR_MapNameToUpperCall);
         static const unsigned char expectCall[] = {0xe8, 0x25, 0xf2, 0x9e, 0x00};
         if (skip) {
             logline("mapname ToUpper patch: disabled by DYN_MAP_UPPER=1");
         } else if (memcmp(p, expectCall, sizeof(expectCall)) != 0) {
             logline("mapname ToUpper patch: call bytes mismatch at 0x1b5dcd4, skipped");
         } else {
-            uintptr_t pageBase = 0x1b5dcd4 & ~uintptr_t(4095);
+            uintptr_t pageBase = ADDR_MapNameToUpperCall & ~uintptr_t(4095);
             if (mprotect((void*)pageBase, 4096, PROT_READ | PROT_WRITE | PROT_EXEC) == 0) {
                 memset(p, 0x90, 5);
                 __builtin___clear_cache((char*)p, (char*)p + 5);
@@ -65,9 +65,9 @@ void HookInstaller::applyBytePatches() {
             logline("wide flag atlas: patched %s", what);
         };
         if (wide) {
-            patchByte(0x1c333d7, 0x80, 0xc0, "flagWidth 128->192");
-            patchByte(0x1c333e2, 0x08, 0x10, "texWidth 2048->4096");
-            patchByte(0x1c49405, 0xff, 0xfd, "row-count divisor flagW->flagH");
+            patchByte(ADDR_FlagWidthImm, 0x80, 0xc0, "flagWidth 128->192");
+            patchByte(ADDR_TexWidthImm, 0x08, 0x10, "texWidth 2048->4096");
+            patchByte(ADDR_FlagRowDivisor, 0xff, 0xfd, "row-count divisor flagW->flagH");
         }
     }
 }

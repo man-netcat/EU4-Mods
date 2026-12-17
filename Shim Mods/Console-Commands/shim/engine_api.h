@@ -35,6 +35,14 @@ constexpr size_t OFF_COUNTRY_RELIGION      = 0xf10;
 constexpr size_t OFF_DB_COUNTRIES          = 0xf8;
 constexpr size_t OFF_DB_COUNTRYCOUNT       = 0xe0;
 constexpr uintptr_t ADDR_VFSGetLoc2        = 0x2551926;
+constexpr uintptr_t ADDR_NullCultureInst   = 0x2fc4f70;
+constexpr uintptr_t ADDR_BearHasLandedEntry = 0x2f9dd78;
+constexpr uintptr_t ADDR_BearArgString     = 0x2722d24;
+constexpr size_t OFF_COUNTRY_TECHSTATUS    = 0x2448;
+constexpr size_t OFF_GS_PROVINCES_BEGIN    = 0x1c60;
+constexpr size_t OFF_GS_PROVINCES_END      = 0x1c68;
+constexpr size_t OFF_GS_PROVBASE           = 0x1c78;
+constexpr size_t PROVINCE_STRIDE           = 0x2d20;
 
 using Fn_GetTagHelper = uint64_t (*)(const std::vector<CString>&, int);
 using Fn_CultureAccess = void* (*)();

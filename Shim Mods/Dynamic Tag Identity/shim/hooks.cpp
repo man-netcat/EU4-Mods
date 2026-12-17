@@ -21,10 +21,10 @@ Fn_GetAdjective orig_GetAdjective = nullptr;
 Fn_NeedsUpdate orig_NeedsUpdate = nullptr;
 const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
     // Map-name generation lives in CEU3GraphicalMap::SetMapNameMode
-    // (0x1c29bd0-0x1c2c3b4): calls from there are map context.
+    // (ADDR_MapNameModeBegin..End): calls from there are map context.
     try {
         uintptr_t ra = (uintptr_t)__builtin_return_address(0);
-        bool isMap = (ra >= 0x1c29bd0 && ra < 0x1c2c3b4);
+        bool isMap = (ra >= ADDR_MapNameModeBegin && ra < ADDR_MapNameModeEnd);
         if (const CString* dyn = g_names->resolve(self, false, isMap)) return dyn;
     } catch (...) {
         // Exception firewall: never throw through engine frames.

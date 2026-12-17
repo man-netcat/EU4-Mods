@@ -51,7 +51,7 @@ void FlagResolver::ensureLoaded() {
 
 // Load a pre-rendered flag file through the engine texture handler
 // (cached per file key; failures NOT cached, disc atlas is fallback).
-// texmap embedded in CEU3Graphics at +0x32608; handler at graphics+0x458.
+// texmap embedded in CEU3Graphics (OFF_TEXMAP_IN_GRAPHICS); handler at OFF_GRAPHICS_TEXHANDLER.
 void FlagResolver::registerVariants(void* texmap, std::vector<CString>* files) {
     (void)texmap; (void)files;
     ensureLoaded();
@@ -88,13 +88,13 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
     void* country = countries_.countryByIndex(tagIdx, nullptr);
     if (!country) return finish(r);
     char tagbuf[5] = {0, 0, 0, 0, 0};
-    memcpy(tagbuf, (char*)country + 0x1c, 4);
+    memcpy(tagbuf, (char*)country + OFF_COUNTRY_TAGWORD, 4);
     std::string tagStr(tagbuf);
 
     std::string dynKey;
     const void* entry = entries_.find(config_.str("flag_entry_prefix", "flag_") + tagStr);
     if (entry && !countries_.isRevolutionary(country)) {
-        int* rankField = reinterpret_cast<int*>((char*)country + 0x2838);
+        int* rankField = reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
         int savedRank = *rankField;
         int virtRank = ranks_.virtualFlagRank(country, tagStr, savedRank);
         if (virtRank != savedRank) *rankField = virtRank;
@@ -107,7 +107,7 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
         static std::set<std::string> s_dumped;
         if (!s_dumped.count(tagStr)) {
             s_dumped.insert(tagStr);
-            logline("rank-dump: %s %d", tagStr.c_str(), *reinterpret_cast<int*>((char*)country + 0x2838));
+            logline("rank-dump: %s %d", tagStr.c_str(), *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK));
         }
     }
     // Pre-rendered files first: a variant dynKey loads its own per-def
@@ -127,7 +127,7 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
         else if (manifest_.count(tagStr)) want = tagStr;
         else if (!dynKey.empty() && dynKey != tagStr) want = dynKey;
     }
-    int rank = *reinterpret_cast<int*>((char*)country + 0x2838);
+    int rank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
     if (!want.empty() && texmap && !eu4ctxStems_.count(tagStr)) {
         void* tex = getOrCreateCustomTexture(want, texmap, tagStr);
         if (tex) {

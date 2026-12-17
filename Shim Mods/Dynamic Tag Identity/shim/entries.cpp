@@ -20,7 +20,7 @@ const void* EntryDb::find(const std::string& name) {
 }
 
 // Evaluate a CCustomizableLocalisation entry in a country scope.
-// IMPORTANT: engine scopes carry the full 8 bytes at country+0x1c (tag
+// IMPORTANT: engine scopes carry the full 8 bytes at the country tag word (OFF_COUNTRY_TAGWORD; tag
 // chars+index plus trailing bytes). Trigger evaluation checks byte 7 of
 // the tag word as a validity sentinel; a reconstructed word with zeroed
 // padding makes every country trigger see an "invalid" scope. Load the
@@ -31,7 +31,7 @@ CString EntryDb::eval(const void* entry, void* country) {
     alignas(16) unsigned char scopeBuf[512];
     memset(scopeBuf, 0, sizeof(scopeBuf));
     uint64_t tw;
-    memcpy(&tw, (char*)country + 0x1c, 8);
+    memcpy(&tw, (char*)country + OFF_COUNTRY_TAGWORD, 8);
     scope_.scopeCtor(scopeBuf, tw, 0, 0);
     scope_.scopeSetTag(scopeBuf, tw);
     CString key = scope_.getLocKey(entry, scopeBuf);

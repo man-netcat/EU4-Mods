@@ -33,11 +33,26 @@ inline constexpr uintptr_t ADDR_HasFlag          = 0x1c4b93a; // CFlagTexturemap
 inline constexpr uintptr_t ADDR_NeedsUpdate      = 0x1c455a8; // CFlagTexturemap::NeedsUpdate(CString const&, CArray<CString> const&)
 inline constexpr uintptr_t ADDR_GetGovernmentName = 0xffdf6c; // CCountry::GetGovernmentName() const
 inline constexpr uintptr_t ADDR_VFSGetLoc2       = 0x2551926; // VFSGetFileLocation2
+inline constexpr uintptr_t ADDR_MapNameModeBegin = 0x1c29bd0; // SetMapNameMode range begin (map-name ctx)
+inline constexpr uintptr_t ADDR_MapNameModeEnd   = 0x1c2c3b4; // SetMapNameMode range end (exclusive)
+inline constexpr uintptr_t ADDR_MapNameToUpperCall = 0x1b5dcd4; // CString::ToUpper call in AddNameArea
+inline constexpr uintptr_t ADDR_FlagWidthImm     = 0x1c333d7; // CEU3Graphics ctor flagWidth imm8
+inline constexpr uintptr_t ADDR_TexWidthImm      = 0x1c333e2; // CEU3Graphics ctor texWidth imm8
+inline constexpr uintptr_t ADDR_FlagRowDivisor   = 0x1c49405; // CreateTexturesFromDisc idiv register
 inline constexpr uintptr_t ADDR_AddTexture       = 0x22a8504; // texture handler AddTexture
 inline constexpr uintptr_t ADDR_GetTextureByIdx  = 0x22a8a2e; // texture handler GetTexture(idx)
 
 // CCountry layout offsets (verified in CCountryTag::GetName disassembly)
 inline constexpr size_t OFF_COUNTRY_OVERRIDEKEY  = 0x2638; // CString m_sNameOverrideKey
+inline constexpr size_t OFF_COUNTRY_TAGWORD      = 0x1c;    // CCountryTag word (chars + index)
+inline constexpr size_t OFF_COUNTRY_DEVARRAY     = 0x20c0;  // per-religion dev array ptr (x1000 fixed point)
+inline constexpr size_t OFF_TEXMAP_IN_GRAPHICS   = 0x32608; // CFlagTexturemap embedded in CEU3Graphics
+inline constexpr size_t OFF_GRAPHICS_TEXHANDLER  = 0x458;   // texture handler ptr in CEU3Graphics
+inline constexpr size_t OFF_TEXMAP_HASFLAGARRAY  = 0x00;    // bool per-tag array (HasFlag)
+inline constexpr size_t OFF_TEXMAP_TAGTEXARRAY   = 0x30;    // int per-tag texture-slot array
+inline constexpr size_t OFF_TEXMAP_TAGINDEX_DIVISOR = 0x58; // divisor applied to tag->texture values
+inline constexpr size_t OFF_TEXMAP_FIELD34       = 0x34;    // texmap field (guard debug log)
+inline constexpr size_t OFF_TEXMAP_FIELD38       = 0x38;    // texmap field (guard debug log)
 inline constexpr size_t OFF_COUNTRY_RANK         = 0x2838; // government rank field
 // CCountryDataBase layout
 inline constexpr size_t OFF_DB_COUNTRIES         = 0xf8;   // CCountry** array

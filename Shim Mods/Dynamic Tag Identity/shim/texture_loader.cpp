@@ -9,8 +9,8 @@ void* FlagResolver::getOrCreateCustomTexture(const std::string& fileKey, void* t
     std::lock_guard<std::mutex> lock(coaMu_);
     auto it = gpuCache_.find(fileKey);
     if (it != gpuCache_.end()) return it->second;
-    void* graphics = (char*)texmap - 0x32608;
-    void* handler = *reinterpret_cast<void**>((char*)graphics + 0x458);
+    void* graphics = (char*)texmap - OFF_TEXMAP_IN_GRAPHICS;
+    void* handler = *reinterpret_cast<void**>((char*)graphics + OFF_GRAPHICS_TEXHANDLER);
     if (!handler) {
         logline("coa-compose: no texture handler for %s (retry later)", fileKey.c_str());
         return nullptr;

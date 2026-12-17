@@ -12,13 +12,13 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
     // MAM kingdom tier: no duchy-tier Mamluk rank text exists in
     // EU5-1444). Per-tag tier cases (bishoprics, county republics)
     // are encoded in the generated entries themselves.
-    int crank0 = *reinterpret_cast<int*>((char*)country + 0x2838);
+    int crank0 = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
     int rankFloor = floors_.floorFor(tagStr);
     struct RankGuard { void* c; int saved; ~RankGuard() { *reinterpret_cast<int*>((char*)c + 0x2838) = saved; } };
     RankGuard guard{country, crank0};
     int effRank = ranks_.virtualNameRank(country, tagStr, crank0, govNameOut);
     if (rankFloor > effRank) effRank = rankFloor;
-    if (effRank != crank0) *reinterpret_cast<int*>((char*)country + 0x2838) = effRank;
+    if (effRank != crank0) *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK) = effRank;
     if (!constrEntry_) constrEntry_ = entries_.find(config_.str("constr_entry", "country_name_construction"));
     if (!rankEntry_) rankEntry_ = entries_.find(config_.str("rank_entry", "country_rank_name"));
     if (!prefixEntry_) prefixEntry_ = entries_.find(config_.str("prefix_entry", "country_flavor_prefix"));

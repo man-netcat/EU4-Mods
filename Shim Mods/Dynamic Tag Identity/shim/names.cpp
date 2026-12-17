@@ -71,7 +71,7 @@ const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool
     // footprint (engine-style fit scale, see map-geom section above).
     // UI context always shows the full name. Falls back to the old
     // below-kingdom rule when geometry/font data is unavailable.
-    int crank = *reinterpret_cast<int*>((char*)country + 0x2838);
+    int crank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
     int fl = floors_.floorFor(tagStr);
     if (crank < fl) crank = fl; // effective rank (see applyConstruction)
     CString mapName = finalName;

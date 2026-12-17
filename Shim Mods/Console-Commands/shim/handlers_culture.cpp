@@ -25,7 +25,7 @@ extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
     if (!cultDb) return fail("Culture database not ready");
     // GetCulture returns the null-culture singleton for unknown names
     // (unlike GetReligion, which returns null), so reject it explicitly.
-    void* nullCulture = *reinterpret_cast<void**>(0x2fc4f70);
+    void* nullCulture = *reinterpret_cast<void**>(ADDR_NullCultureInst);
     auto lookupCulture = [&](const std::string& lowered) -> const void* {
         const void* c = g_ctx->engine.culture.getCulture(cultDb, lowered);
         return (c == nullCulture) ? nullptr : c;
@@ -39,13 +39,13 @@ extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
         if (!culture) return fail("Unknown culture: " + std::string(args[1].c_str()));
         void* gs = *reinterpret_cast<void**>(ADDR_GameStateInst);
         if (!gs) return fail("No game running");
-        void** begin = *reinterpret_cast<void***>((char*)gs + 0x1c60);
-        void** end = *reinterpret_cast<void***>((char*)gs + 0x1c68);
+        void** begin = *reinterpret_cast<void***>((char*)gs + OFF_GS_PROVINCES_BEGIN);
+        void** end = *reinterpret_cast<void***>((char*)gs + OFF_GS_PROVINCES_END);
         int count = begin && end ? (int)(end - begin) : 0;
         if (pid <= 0 || pid >= count) return fail("Invalid province ID");
-        char* provBase = *reinterpret_cast<char**>((char*)gs + 0x1c78);
+        char* provBase = *reinterpret_cast<char**>((char*)gs + OFF_GS_PROVBASE);
         if (!provBase) return fail("No game running");
-        void* province = provBase + (size_t)pid * 0x2d20;
+        void* province = provBase + (size_t)pid * PROVINCE_STRIDE;
         g_ctx->engine.culture.provSetCulture(province, culture, false, false);
         res.ok = true;
         res.msg = "Changed culture to " + std::string(args[1].c_str());
@@ -67,7 +67,7 @@ extern "C" CmdResult onExecuteChangeCulture(const std::vector<CString>& args) {
 }
 
 void installChangeCultureCommand() {
-    constexpr uintptr_t kBearEntry = 0x2f9dd78; // 160-byte entry, name@+0
+    constexpr uintptr_t kBearEntry = ADDR_BearHasLandedEntry; // 160-byte entry, name@+0
     const char* cur = *reinterpret_cast<const char* const*>(kBearEntry);
     if (!cur || strcmp(cur, "bearhaslanded") != 0) {
         logline("change_culture: bearhaslanded entry check failed (%p), skipped", (const void*)cur);
@@ -85,7 +85,7 @@ void installChangeCultureCommand() {
     *reinterpret_cast<const char**>(kBearEntry + 0x28) = kDesc;
     *reinterpret_cast<void**>(kBearEntry + 0x30) = (void*)&onExecuteChangeCulture;
     *reinterpret_cast<uint64_t*>(kBearEntry + 0x38) = 2;
-    *reinterpret_cast<const char**>(kBearEntry + 0x40) = (const char*)0x2722d24; // "<province ID>"
+    *reinterpret_cast<const char**>(kBearEntry + 0x40) = (const char*)ADDR_BearArgString; // "<province ID>"
     *reinterpret_cast<const char**>(kBearEntry + 0x48) = kArg2;
     mprotect((void*)pageBase, 4096, PROT_READ);
     g_ctx->registry.addRecord(kBearEntry, "change_culture", kName, kDesc);
