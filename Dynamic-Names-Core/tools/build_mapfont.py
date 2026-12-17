@@ -2,10 +2,10 @@
 """Build a replacement EU4 map font (gfx/fonts/Mapfont.{dds,fnt}) using
 EU5's actual map-names typeface (Cormorant Garamond SemiBold, EU5
 loading_screen/fonts/MapNamesFonts, EU5 "MapFontStandard") with true
-lowercase glyphs instead of EU4 Trajan small caps. Renders the vanilla
-Mapfont char set plus every character used by shipped country names
-(expected_picks.tsv final names, zz/dyn loc, EU4 tag names), sized to
-vanilla cap height (shrinking until the vanilla 1024x1024 atlas fits;
+lowercase glyphs instead of EU4 Trajan small caps. Renders the
+map-relevant char set (every character used by shipped country names
+plus EU4 country/region/area/province loc values; see map_char_ids),
+sized to vanilla cap height (shrinking until the 1024x1024 atlas fits;
 a 2048 atlas renders as white squares in-engine, so 1024 it is).
 Glyph style follows EU5 map text:
 black core at vanilla alpha (~191), a clear white outline ring, then
@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TTF = os.path.join(modpaths.eu5_game(), "loading_screen/fonts/MapNamesFonts/CormorantGaramond-SemiBold.ttf")
 TTF_FALLBACK = os.path.join(modpaths.eu5_game(), "loading_screen/fonts/MapNamesFonts/NotoSerifDisplay-SemiBold.ttf")
 PAD = 5
+RPAD = 24  # render-canvas padding: shadow blur must never reach the edge
 ATLAS = 1024
 
 def parse_fnt(path):
@@ -190,10 +191,10 @@ def render_glyphs(font, fallback_font, char_ids, vanilla_chars, vanilla_tex):
             use_font = fallback_font if fallback_font is not None else font
             represented["notdef"] += 1
             missing.append(cid)
-        cw = int(use_font.getlength(ch)) + 2 * PAD + 4
-        chh = ascent + descent + 2 * PAD
+        cw = int(use_font.getlength(ch)) + 2 * RPAD + 4
+        chh = ascent + descent + 2 * RPAD
         core = Image.new("L", (max(cw, 1), max(chh, 1)), 0)
-        ImageDraw.Draw(core).text((PAD, PAD + ascent), ch, font=use_font, fill=255, anchor="ls")
+        ImageDraw.Draw(core).text((RPAD, RPAD + ascent), ch, font=use_font, fill=255, anchor="ls")
         if core.getbbox() is None:
             missing.append(cid)
             if vc is not None:
@@ -231,7 +232,7 @@ def render_glyphs(font, fallback_font, char_ids, vanilla_chars, vanilla_tex):
                             int(round(use_font.getlength(ch))))
             continue
         glyph = tmp.crop(bb2)
-        bb = (bb2[0] - PAD, bb2[1] - PAD, bb2[2] - PAD, bb2[3] - PAD)
+        bb = (bb2[0] - RPAD, bb2[1] - RPAD, bb2[2] - RPAD, bb2[3] - RPAD)
         out[cid] = (glyph, bb[0], bb[1] + 78 - ascent, int(round(use_font.getlength(ch))))
     print(f"glyph representation: primary={represented['primary']} "
           f"fallback-font={represented['fallback']} vanilla-crop={represented['vanilla']} "
@@ -247,30 +248,63 @@ def try_pack(glyphs):
     # under both offset-based and centering glyph placement (EU4's map
     # work pipeline centers glyphs in the line box, ignoring yoffset,
     # which floats true lowercase unless the baseline is baked in).
+    # Uniform left/top cell padding so ink with negative bearing
+    # offsets (shadow bleed, glyphs taller than the declared base)
+    # never draws outside its cell into a neighbouring glyph.
+    left_pad = -min([0] + [xoff for glyph, xoff, yoff, xadv in glyphs.values() if glyph is not None])
+    top_pad = -min([0] + [yoff for glyph, xoff, yoff, xadv in glyphs.values() if glyph is not None])
     cell_h = 1
     for glyph, xoff, yoff, xadv in glyphs.values():
         if glyph is not None:
-            cell_h = max(cell_h, yoff + glyph.size[1])
+            cell_h = max(cell_h, yoff + top_pad + glyph.size[1])
     atlas = Image.new("RGBA", (ATLAS, ATLAS), (0, 0, 0, 0))
     entries = {}
     # shelf-pack by descending cell width (uniform height rows)
     def cell_w_of(item):
         glyph, xoff, yoff, xadv = item[1]
         if glyph is None: return 0
-        return max(xadv, xoff + glyph.size[0])
+        return max(xadv, xoff + left_pad + glyph.size[0])
     order = sorted(glyphs.items(), key=lambda kv: -cell_w_of(kv))
     x = PAD; y = PAD
     for cid, (glyph, xoff, yoff, xadv) in order:
         if glyph is None:
             entries[cid] = dict(x=0, y=0, width=0, height=0, xoffset=0, yoffset=0, xadvance=xadv)
             continue
-        cw = max(xadv, xoff + glyph.size[0])
+        cw = max(xadv, xoff + left_pad + glyph.size[0])
         if x + cw + PAD > ATLAS: x = PAD; y += cell_h + PAD
         if y + cell_h + PAD > ATLAS: return None
-        atlas.alpha_composite(glyph, (x + xoff, y + yoff))
+        atlas.alpha_composite(glyph, (x + left_pad + xoff, y + top_pad + yoff))
         entries[cid] = dict(x=x, y=y, width=cw, height=cell_h, xoffset=0, yoffset=0, xadvance=xadv)
         x += cw + PAD
     return atlas, entries
+
+def map_char_ids():
+    """Glyph set for the atlas: characters actually used by map labels
+    (required names + EU4 country/region/area loc values + PROV*
+    province-name values), NOT the full vanilla 218-glyph set. The
+    full set forced the tuner down to ~half vanilla size to fit the
+    1024 atlas, so the engine letter-spaced names far beyond the
+    font's own kerning (e.g. Aragon). This trim lets cap height 72
+    (size 113) fit, near vanilla's 76."""
+    import glob as _glob
+    import re as _re
+    chars = set()
+
+    def _add_values(paths, prov_only=False):
+        for p in paths:
+            for line in open(p, encoding="utf-8-sig", errors="ignore"):
+                if prov_only and not _re.match(r"\s*PROV\d+:\d*\s", line):
+                    continue
+                q1 = line.rfind('"'); q0 = line.find('"')
+                if q0 >= 0 and q1 > q0:
+                    chars.update(ord(c) for c in line[q0 + 1:q1])
+
+    for pat in ("*countr*_l_english.yml", "*province*_l_english.yml",
+                "*region*_l_english.yml", "*area*_l_english.yml",
+                "*state*_l_english.yml"):
+        _add_values(_glob.glob(f"{EU4}/localisation/{pat}"))
+    _add_values(_glob.glob(f"{EU4}/localisation/*_l_english.yml"), prov_only=True)
+    return {c for c in chars if 32 <= c <= 255} | {c for c in required_char_ids() if c <= 255}
 
 def main():
     vanilla_chars, _vkern = parse_fnt(f"{EU4}/gfx/fonts/Mapfont.fnt")
@@ -281,10 +315,10 @@ def main():
     # a fixed [256] array, so codepoints above 255 cannot be glyphs.
     # The dynname shim transliterates those to base letters in the
     # names it returns (map + UI), which are all in this byte set.
-    char_ids = {c for c in (set(vanilla_chars.keys()) | required_char_ids()) if c <= 255}
+    char_ids = map_char_ids()
     _wide = sorted(c for c in required_char_ids() if c > 255)
     print(f"wide codepoints transliterated by shim (not glyphs): {[hex(c) for c in _wide]}")
-    print(f"char ids: vanilla {len(vanilla_chars)} + required union = {len(char_ids)}")
+    print(f"char ids: map-relevant set (required + EU4 map loc + PROV values) = {len(char_ids)}")
     result = None
     for target_cap in (76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 36, 32, 28, 24):
         size = tune_size(target_cap)

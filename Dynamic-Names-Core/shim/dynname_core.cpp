@@ -353,7 +353,7 @@ int g_cfgThrottleMs = 200;
 int g_cfgDevTierStep = 100;
 int g_cfgReligionCount = 63;
 int g_cfgMapPlainBelow = 2;
-double g_cfgMapMinScale = 0.30; // min engine-style font scale for the full title on the map
+double g_cfgMapMinScale = 0.22; // min engine-style font scale for the full title on the map
 static void loadShimConfigOnce() {
     if (g_shimCfgLoaded || g_modRoot.empty()) return;
     g_shimCfgLoaded = true;
