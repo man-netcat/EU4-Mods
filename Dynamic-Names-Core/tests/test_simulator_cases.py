@@ -256,15 +256,26 @@ class TestConditionalPicks(unittest.TestCase):
         v = float(A.SHIM_CFG["map_min_scale"])
         self.assertTrue(0.0 < v <= 1.0)
 
-    def test_patterns_come_from_config_not_code(self):
-        # reeval/plain-guard pattern lists live only in
-        # tools/shim_config.txt; shim and simulator both read them
-        # there (no hardcoded literals in the C++ defaults).
-        self.assertEqual(A.REEVAL_PATTERNS, ["_bishopric"])
-        self.assertEqual(A.PLAIN_GUARD_PATTERNS, ["_order"])
+    def test_construction_cases_live_in_data(self):
+        # Bishopric tiers, county-republic constructions, order
+        # identities and prefix tier-drops are per-tag texts in the
+        # generated entries (porter probe); shim/simulator/config
+        # carry no pattern lists or special-case branches for them.
         src = open(os.path.join(HERE, "shim", "dynname_core.cpp")).read()
-        self.assertNotIn('g_reevalPatterns = {"_bishopric"}', src)
-        self.assertNotIn('g_plainGuardPatterns = {"_order"}', src)
+        self.assertNotIn("reeval_patterns", src)
+        self.assertNotIn("plain_guard_patterns", src)
+        self.assertNotIn("isBishop", src)
+        flavour = open(os.path.join(
+            HERE, "customizable_localization", "dyn_country_flavor.txt")).read()
+        self.assertIn("tag = AUG", flavour)
+        self.assertIn("rank_county_bishopric", flavour)
+        constr = open(os.path.join(
+            HERE, "customizable_localization", "dyn_country_name_construction.txt")).read()
+        self.assertIn("tag = TEU", constr)
+        self.assertIn("tag = FRI", constr)
+        names = open(os.path.join(
+            HERE, "customizable_localization", "dynamic_names_core.txt")).read()
+        self.assertIn("rank_prefix_none", names)
 
     def test_KOL_rank_change_moves_bishopric_title(self):
         # KOL setup duchy (1), EU4 start kingdom (2): demoting to

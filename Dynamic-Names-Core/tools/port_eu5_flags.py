@@ -631,7 +631,11 @@ def _inv_bound():
 INV_BOUND = _inv_bound()
 
 def _tag_leaves(x, kind="tag"):
-    """EU4 leaf conds for an EU5 tag code (remapped via INV_BOUND)."""
+    """EU4 leaf conds for an EU5 tag code (remapped via INV_BOUND).
+    A leading "@EU4@" marks an already-EU4 tag: emit it verbatim
+    (used by the name porter for per-tag generated texts)."""
+    if x.startswith("@EU4@"):
+        return [f"{kind} = {x[5:]}"]
     mapped = INV_BOUND.get(x)
     if not mapped or mapped == [x]:
         return [f"{kind} = {x}"]

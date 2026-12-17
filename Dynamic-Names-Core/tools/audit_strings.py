@@ -262,12 +262,8 @@ try:
 except Exception:
     pass
 _DEV_TIER_STEP = int(SHIM_CFG.get("dev_tier_step", "100"))
-def _cfg_patterns(key):
-    return [p.strip() for p in SHIM_CFG.get(key, "").split(",") if p.strip()]
-# Pattern lists come from tools/shim_config.txt only (no code defaults,
-# mirroring the shim): empty when unconfigured.
-REEVAL_PATTERNS = _cfg_patterns("reeval_patterns")
-PLAIN_GUARD_PATTERNS = _cfg_patterns("plain_guard_patterns")
+# (reeval/plain-guard pattern lists removed: those cases are now
+# per-tag texts in the generated entries, see port_eu5_names probe.)
 RANK_FLOORS = {}
 try:
     for _ln in open(os.path.join(HERE, "tools", "rank_floors.txt")):
@@ -646,26 +642,9 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
         else: base_adj = _v
     ckey = entry_key(constr_entry, tag, ctx) if constr_entry else ""
     rkey = entry_key(rank_entry, tag, ctx) if rank_entry else ""
-    # Shim setup-rank re-evaluation: bishoprics (tier-exact texts) and
-    # setup-county republics (EU5 rank1 = EU4 rank0 virtual county:
-    # setup tier 0 with REPUBLIC govname, e.g. FRI/EFR/DTT - at county
-    # tier construction is "Republic of X", not duchy adjective forms
-    # like "East Frisian Republic"/"Frisian Freedom").
-    _is_bishop = any(p in rkey for p in REEVAL_PATTERNS)
-    _is_county_rep = (tag in SETUP_RANKS and SETUP_RANKS[tag] == 0
-                      and _gnkey == "REPUBLIC")
-    if (_is_bishop or _is_county_rep) and tag in SETUP_RANKS:
-        # Virtual rank for both: setup tier shifted by live-rank
-        # progress from the EU4 start rank (mirrors shim; at game
-        # start live == start, so this is exactly the setup tier).
-        # A later rank change moves the bishopric title too (AUG
-        # promoted to kingdom live -> duchy-tier Prince-Archbishopric).
-        _newrank = max(0, min(3, SETUP_RANKS[tag]
-                               + (ctx["rank"] - EU4_RANKS.get(tag, ctx["rank"]))))
-        if _newrank != ctx["rank"]:
-            ctx = dict(ctx); ctx["rank"] = _newrank
-            ckey = entry_key(constr_entry, tag, ctx) or ckey
-            rkey = entry_key(rank_entry, tag, ctx) or rkey
+    # Bishopric/county-republic tier cases are per-tag texts in the
+    # generated flavour/construction entries (porter probe); no
+    # setup-rank re-evaluation here.
     rank_text = loc_of(rkey) if rkey else ""
     # Title word from the engine's govname selection (mirrors shim
     # applyConstruction override): no EU5 flavour rank texts. The EU5
@@ -690,31 +669,8 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     _pfx_entry = entries.get("country_flavor_prefix")
     _pkey = entry_key(_pfx_entry, tag, ctx) if _pfx_entry else ""
     prefix_text = dyn_loc.get(_pkey, "") if _pkey else ""
-    if _gov_override and prefix_text and rank_text.lower().startswith(prefix_text.lower()):
-        prefix_text = ""  # govname already carries the title word
-    # Higher-tier EU5 flavour prefix on a lower-tier setup country
-    # must not stack on the EU4 govname (mirrors shim): EU5 rank2
-    # (duchy) = EU4 rank1, rank3 (kingdom) = EU4 rank2, rank4
-    # (empire) = EU4 rank3, rank1 (county) = EU4 rank0 (<50 dev).
-    # Kingdom-tier republic prefixes ("Superb" Genoa, "Most Serene"
-    # Venice) fire via EU5 duchy texts reusing kingdom keys, but
-    # these are duchy setups: govname alone is the title then
-    # ("Republic of Genoa", "Serene Republic of Venice").
-    if _gov_override and prefix_text and _pkey and tag in SETUP_RANKS:
-        _ptier = None
-        for _tpref, _tval in (("rank_empire_", 3), ("rank_kingdom_", 2),
-                              ("rank_duchy_", 1), ("rank_county_", 0)):
-            if _pkey.startswith(_tpref):
-                _ptier = _tval
-                break
-        # Compare against the VIRTUAL EU5 rank (setup tier shifted by
-        # live-rank progress from the EU4 start rank, as in flags):
-        # an empire-tier prefix at empire rank stays (Great Castile,
-        # Mamluk Caliphate), but at the duchy start tier it drops.
-        _virt = SETUP_RANKS[tag] + (ctx["rank"] - EU4_RANKS.get(tag, ctx["rank"]))
-        _virt = max(0, min(3, _virt))
-        if _ptier is not None and _ptier > _virt:
-            prefix_text = ""
+    # Prefix tier-drops / govname-startswith dedupes are per-tag
+    # rank_prefix_none texts in country_flavor_prefix (porter probe).
     for _ in range(4):
         _m = re.fullmatch(r"\$([A-Za-z0-9_]+)\$", (prefix_text or "").strip())
         if not _m: break
@@ -738,11 +694,8 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
         article_text = _sub
     if article_text == _bk + "_THE": article_text = ""
     final = base_name
-    # mirror shim guard: military-order ranks stay plain. Rank-word
-    # names are handled by EU5-style identity construction texts in
-    # the generated entry itself (no word list here).
-    if any(p in rkey for p in PLAIN_GUARD_PATTERNS):
-        ckey = ""
+    # Military-order plain names come from per-tag identity
+    # construction texts in the entry (porter probe).
     # UI context: full title at every rank (map context handled in shim:
     # small tags plain on map only, simulated separately if needed)
     if ckey:

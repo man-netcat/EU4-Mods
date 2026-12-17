@@ -354,17 +354,12 @@ int g_cfgDevTierStep = 100;
 int g_cfgReligionCount = 63;
 int g_cfgMapPlainBelow = 2;
 double g_cfgMapMinScale = 0.30; // min engine-style font scale for the full title on the map
-// Pattern lists have NO built-in defaults: they come from
-// tools/shim_config.txt (reeval_patterns / plain_guard_patterns) and
-// stay empty (features off, with a load warning) if unconfigured.
-std::vector<std::string> g_reevalPatterns;
-std::vector<std::string> g_plainGuardPatterns;
 static void loadShimConfigOnce() {
     if (g_shimCfgLoaded || g_modRoot.empty()) return;
     g_shimCfgLoaded = true;
     std::ifstream in(g_modRoot + "/tools/shim_config.txt");
     if (!in) {
-        logline("shim-config: no tools/shim_config.txt (patterns empty, features off)");
+        logline("shim-config: no tools/shim_config.txt (built-in defaults)");
         return;
     }
     auto trim = [](const std::string& s) {
@@ -392,27 +387,6 @@ static void loadShimConfigOnce() {
     g_cfgMapPlainBelow = cfgInt("map_plain_below_rank", g_cfgMapPlainBelow);
     { auto it = g_shimCfg.find("map_min_scale");
       if (it != g_shimCfg.end()) g_cfgMapMinScale = atof(it->second.c_str()); }
-    auto splitList = [](const std::string& s) {
-        std::vector<std::string> out;
-        size_t pos = 0;
-        while (pos <= s.size()) {
-            size_t comma = s.find(',', pos);
-            std::string tok = s.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);
-            size_t a = tok.find_first_not_of(" \t");
-            if (a != std::string::npos) out.push_back(tok.substr(a, tok.find_last_not_of(" \t") - a + 1));
-            if (comma == std::string::npos) break;
-            pos = comma + 1;
-        }
-        return out;
-    };
-    auto itR = g_shimCfg.find("reeval_patterns");
-    if (itR != g_shimCfg.end()) { auto v = splitList(itR->second); if (!v.empty()) g_reevalPatterns = v; }
-    auto itP = g_shimCfg.find("plain_guard_patterns");
-    if (itP != g_shimCfg.end()) { auto v = splitList(itP->second); if (!v.empty()) g_plainGuardPatterns = v; }
-    if (g_reevalPatterns.empty())
-        logline("shim-config: no reeval_patterns configured (setup-rank re-eval off)");
-    if (g_plainGuardPatterns.empty())
-        logline("shim-config: no plain_guard_patterns configured (plain guard off)");
     logline("shim-config: %zu keys loaded", g_shimCfg.size());
 }
 static std::string cfgStr(const char* k, const char* dflt) {
@@ -526,8 +500,8 @@ CString applyConstruction(void* country, const CString& baseName, const CString&
     // by the engine from EU4 history/reforms/decisions). The only floor
     // is the adjudicated tier floor from tools/rank_floors.txt (e.g.
     // MAM kingdom tier: no duchy-tier Mamluk rank text exists in
-    // EU5-1444). EU5 setup ranks are used ONLY for bishopric
-    // tier re-evaluation below (EU4's field cannot distinguish them).
+    // EU5-1444). Per-tag tier cases (bishoprics, county republics)
+    // are encoded in the generated entries themselves.
     int crank0 = *reinterpret_cast<int*>((char*)country + 0x2838);
     int rankFloor = rankFloorFor(tagStr);
     struct RankGuard { void* c; int saved; ~RankGuard() { *reinterpret_cast<int*>((char*)c + 0x2838) = saved; } };
@@ -558,7 +532,6 @@ CString applyConstruction(void* country, const CString& baseName, const CString&
     // e.g. rank_kingdom_muslim_mamluk_prefix -> "$mamluk$" -> "Mamluk",
     // rank_empire_theocracy_prefix -> "Holy").
     CString prefixText;
-    CString prefixKey;
     // Missing _prefix loc (e.g. rank_duchy_bishopric_prefix) means empty
     // prefix in EU5's derived entry; the engine returns the key itself for
     // missing locs, which must not leak into the display name.
@@ -568,77 +541,18 @@ CString applyConstruction(void* country, const CString& baseName, const CString&
     };
     if (prefixEntry) {
         CString pkey = evalEntry(prefixEntry, country);
-        if (!pkey.empty()) { prefixKey = pkey; prefixText = locOrEmpty(pkey); }
+        if (!pkey.empty()) prefixText = locOrEmpty(pkey);
     }
-    // Bishopric tier from EU5 setup rank: if the rank entry chose a
-    // bishopric text under the EU4 rank field, re-evaluate all three
-    // entries with the EU5 setup rank patched in (Strasbourg county vs
-    // Trier duchy). Data: tools/setup_ranks.txt (EU5 setup 10_countries).
-    // Same re-evaluation for setup-county republics (EU5 rank1 = EU4
-    // rank0 virtual county: setup tier 0 with "Republic" govname,
-    // e.g. FRI/EFR/DTT): at county tier the construction is
-    // "Republic of X", not the EU4-duchy adjective forms
-    // ("East Frisian Republic", "Frisian Freedom").
-    // Both use the virtual rank (setup tier shifted by live-rank
-    // progress from the EU4 start rank, as in flags), so a later rank
-    // change (event, decision, change_rank) moves the title too:
-    // AUG promoted duchy->kingdom becomes a duchy-tier
-    // Prince-Archbishopric, not a frozen Prince-Bishopric.
+    // Tier-exact flavour texts (bishoprics), county-republic
+    // constructions, order identities and prefix tier-drops are
+    // all encoded as per-tag texts in the generated entries
+    // (porter _construction_probe); no rank patching here.
     CString flavourKey;
-    loadShimConfigOnce();
-    bool isBishop = false;
-    for (auto& p : g_reevalPatterns)
-        if (rkey.find(p) != std::string::npos) { isBishop = true; break; }
-    loadSetupRanksOnce();
-    auto itR0 = g_setupRanks.find(tagStr);
-    bool isCountyRep = itR0 != g_setupRanks.end() && itR0->second == 0 &&
-                       govNameIs(g_lastGovName, "REPUBLIC");
-    if (isBishop || isCountyRep) {
-        auto itR = g_setupRanks.find(tagStr);
-        if (itR != g_setupRanks.end()) {
-            int* rankField = reinterpret_cast<int*>((char*)country + 0x2838);
-            int savedRank = *rankField;
-            int targetRank = itR->second;
-            // Virtual rank: setup tier shifted by live-rank progress
-            // from the EU4 start rank (as in flags). At game start
-            // live == start, so this is exactly the setup tier.
-            loadEu4RanksOnce();
-            auto itE = g_eu4Ranks.find(tagStr);
-            if (itE != g_eu4Ranks.end()) targetRank += (crank0 - itE->second);
-            if (targetRank < 0) targetRank = 0;
-            if (targetRank > 3) targetRank = 3;
-            if (targetRank != savedRank) {
-                *rankField = targetRank;
-                CString c2 = evalEntry(constrEntry, country);
-                if (!c2.empty()) { ckey = c2; text = resolveNestedRefs(rawLocalize(ckey)); }
-                if (rankEntry) {
-                    CString r2 = evalEntry(rankEntry, country);
-                    if (!r2.empty()) { rkey = r2; rankText = resolveNestedRefs(rawLocalize(rkey)); }
-                }
-                if (prefixEntry) {
-                    CString p2 = evalEntry(prefixEntry, country);
-                    prefixKey = p2;
-                    prefixText = p2.empty() ? CString() : locOrEmpty(p2);
-                }
-                // Flavour entry also tiered by setup rank (bishopric
-                // flavour texts are tier-exact): evaluate it here, at
-                // the patched setup rank, not at the EU4 rank.
-                if (flavourEntry) flavourKey = evalEntry(flavourEntry, country);
-                *rankField = savedRank;
-            }
-        }
-    }
     // Report whether this template is rank-based (for map-context rule:
     // small tags show plain names on the map, full titles in the UI).
     if (rankTemplateUsed)
         *rankTemplateUsed = (text.find("$RANK$") != std::string::npos ||
                              text.find("$ADJ$") != std::string::npos);
-    // Guard: military-order ranks stay plain (their EU4 base names already
-    // carry the order title: Teutonic Order, Livonian Order). Names
-    // already carrying a rank word are handled EU5-style via identity
-    // construction texts (country_name_construction_name) in the entry.
-    for (auto& p : g_plainGuardPatterns)
-        if (rkey.find(p) != std::string::npos) return CString();
     // Title word comes from the engine's own government-name selection
     // (no EU5 flavour rank texts: Landgraviate/Margraviate/etc. are
     // overridden by whatever EU4's govname picker returns).
@@ -646,9 +560,9 @@ CString applyConstruction(void* country, const CString& baseName, const CString&
     // (e.g. FRA) - keep the EU5 rank text in that case.
     // The EU5 flavour PREFIX (dynasty adjectives: Hafsid, Nasrid,
     // Mamluk, Timurid, Sublime, Great...) is kept on top of the govname
-    // rank word (so e.g. Hafsid + Empire = "Hafsid Empire of Tunis"),
-    // unless the govname already starts with it ("Free" + "Free City",
-    // "Grand" + "Grand Republic").
+    // rank word (so e.g. Hafsid + Empire = "Hafsid Empire of Tunis").
+    // Prefix tier-drops and govname-startswith dedupes are per-tag
+    // empty-prefix texts in country_flavor_prefix (porter-generated).
     // Flavour override entry (dyn_country_flavor.txt): exotic govname
     // titles (Hungarian/Czech/Slovak/...) revert to generic EU5 rank
     // words there, and Timurid prince phrases keep their EU5 rank text.
@@ -658,42 +572,6 @@ CString applyConstruction(void* country, const CString& baseName, const CString&
         rankText = resolveNestedRefs(rawLocalize(flavourKey));
     } else if (!g_lastGovName.empty() && !govNameIs(g_lastGovName, "nogovernmentname")) {
         rankText = g_lastGovName;
-        if (!prefixText.empty() && prefixText.size() <= g_lastGovName.size() &&
-            strncasecmp(g_lastGovName.c_str(), prefixText.c_str(), prefixText.size()) == 0)
-            prefixText = CString();
-        // Higher-tier EU5 flavour prefix on a lower-tier setup country
-        // must not stack on the EU4 govname. EU5 rank2 (duchy) = EU4
-        // rank1, EU5 rank3 (kingdom) = EU4 rank2, EU5 rank4 (empire) =
-        // EU4 rank3, EU5 rank1 (county) = EU4 rank0 (<50 dev). The
-        // kingdom-tier republic prefixes ("Superb" Genoa, "Most
-        // Serene" Venice) fire via EU5 duchy-section texts reusing
-        // kingdom keys, but these are duchy setups: at duchy tier the
-        // govname alone is the title ("Republic of Genoa", "Serene
-        // Republic of Venice"). Setup tiers in tools/setup_ranks.txt.
-        if (!prefixText.empty() && !prefixKey.empty()) {
-            int ptier = -1;
-            if (prefixKey.rfind("rank_empire_", 0) == 0) ptier = 3;
-            else if (prefixKey.rfind("rank_kingdom_", 0) == 0) ptier = 2;
-            else if (prefixKey.rfind("rank_duchy_", 0) == 0) ptier = 1;
-            else if (prefixKey.rfind("rank_county_", 0) == 0) ptier = 0;
-            if (ptier >= 0) {
-                loadSetupRanksOnce();
-                loadEu4RanksOnce();
-                auto itP = g_setupRanks.find(tagStr);
-                if (itP != g_setupRanks.end()) {
-                    // Virtual EU5 rank: setup tier shifted by live-rank
-                    // progress from the EU4 start rank (as in flags).
-                    // Empire-tier prefixes at empire rank stay (Great
-                    // Castile, Mamluk); at the duchy start tier they drop.
-                    int virt = itP->second;
-                    auto itE = g_eu4Ranks.find(tagStr);
-                    if (itE != g_eu4Ranks.end()) virt += (crank0 - itE->second);
-                    if (virt < 0) virt = 0;
-                    if (virt > 3) virt = 3;
-                    if (ptier > virt) prefixText = CString();
-                }
-            }
-        }
     }
     auto subst = [&](const char* token, const CString& val) {
         std::string pat = std::string("$") + token + "$";

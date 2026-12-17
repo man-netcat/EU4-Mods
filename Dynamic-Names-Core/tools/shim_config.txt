@@ -17,5 +17,5 @@ prefix_entry=country_flavor_prefix
 flavour_entry=country_flavor
 flag_entry_prefix=flag_
 template_suffix=_template
-reeval_patterns=_bishopric
-plain_guard_patterns=_order
+# (bishopric/county-republic/order/prefix-drop cases are per-tag
+# texts in the generated entries; no pattern config keys remain.)

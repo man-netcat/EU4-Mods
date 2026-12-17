@@ -97,6 +97,7 @@ WLS: bound=WLS texts=3
 WOL: bound=None texts=2
 YAO: bound=None texts=2
 construction: synthesized identity texts=6+tribe
+construction: per-tag order=3 countyrep=10 bishop=15
 construction: key=polynesian_empire_construction UNMAPPED (or all-unmapped)
 construction: key=oceania_construction PLACEHOLDER-LOC dropped
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform warring_state)
@@ -105,7 +106,7 @@ construction: key=country_name_vychegda_perm PLACEHOLDER-LOC dropped
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform turkoman_confederation)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform shamkhalate)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform utsmiate)
-construction: texts=32
+construction: texts=60
 rank: key=country_rank_people UNMAPPED (country_type)
 rank: key=country_rank_colony_viceroyalty UNMAPPED (overlord)
 rank: key=rank_county_governorate UNMAPPED (subject_type governorate)
@@ -243,6 +244,15 @@ rank: key=rank_county_nahua UNMAPPED (group nahua_group)
 rank: key=rank_county_barangay UNMAPPED (language  ['language_family:philippine_language_family']}))
 rank: key=rank_county_thai UNMAPPED (group thai_group)
 rank: texts=144
+flavorprefix: per-tag empty texts=104
+flavorprefix: key=rank_prefix_none UNMAPPED (reform nutsaldom)
+flavorprefix: key=rank_prefix_none UNMAPPED (reform shamkhalate)
+flavorprefix: key=rank_prefix_none UNMAPPED (reform utsmiate)
+flavorprefix: key=rank_prefix_none UNMAPPED (reform utsmiate)
+flavorprefix: key=rank_prefix_none UNMAPPED (reform nutsaldom)
+flavorprefix: key=rank_prefix_none UNMAPPED (reform shamkhalate)
+flavorprefix: key=rank_prefix_none UNMAPPED (reform utsmiate)
+flavorprefix: key=rank_prefix_none UNMAPPED (reform utsmiate)
 flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform nutsaldom)
 flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform shamkhalate)
 flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform utsmiate)
@@ -250,7 +260,8 @@ flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform utsmiate)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform nutsaldom)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform shamkhalate)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform utsmiate)
-flavorprefix: texts=145
+flavorprefix: texts=241
+flavor: per-tag bishopric texts=64
 flavor: key=rank_empire_timurid_prince UNMAPPED (character:tim_shahrukh_mirza)
 flavor: key=rank_empire_timurid_prince_gurkani UNMAPPED (character:tim_shahrukh_mirza)
-flavor: texts=8
+flavor: texts=72

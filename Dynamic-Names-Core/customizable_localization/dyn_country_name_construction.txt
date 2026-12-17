@@ -15,6 +15,243 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
+		tag = KNI
+		government = theocracy
+		has_reform = monastic_order_reform
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
+		tag = LIV
+		government = theocracy
+		has_reform = monastic_order_reform
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
+		tag = TEU
+		government = theocracy
+		has_reform = monastic_order_reform
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = DNZ
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = DTT
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = EFR
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = FRI
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = GNV
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = LUC
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = MLH
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = PIS
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = SIE
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = VRN
+		government = republic
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = ALS
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = AUG
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = AVI
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = BAM
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = KOL
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = MAI
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = MUN
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = OSN
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = PAD
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = PSS
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = RIG
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = TNT
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = TRI
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = VER
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = WBG
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name
+		trigger = {
 		tag = AVE
 		}
 	}

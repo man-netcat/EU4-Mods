@@ -3298,7 +3298,10 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SLN', self.defs)
 
     def test_SLO_1444_start(self):
-        self.assertEqual(self.picks.get('SLO'), ('SLO', 'Duchy of Nitra'))
+        # EU5 loc renamed SLO_slovak_new -> SLO_slovak: the ancient-form
+        # conditional now fires at slovak culture (Slovakia), where the
+        # stale key never matched EU4 culture and left Nitra.
+        self.assertEqual(self.picks.get('SLO'), ('SLO', 'Duchy of Slovakia'))
         self.assertIn('SLO', self.defs)
 
     def test_SLZ_1444_start(self):

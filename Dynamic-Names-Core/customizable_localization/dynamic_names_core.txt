@@ -1075,9 +1075,9 @@ defined_text = {
 	name = SLO
 
 	text = {
-		localisation_key = SLO_slovak_new
+		localisation_key = SLO_slovak
 		trigger = {
-		primary_culture = slovak_new
+		primary_culture = slovak
 		}
 	}
 
@@ -2551,6 +2551,870 @@ defined_text = {
 		has_reform = peasants_republic
 		NOT = { tag = FRI }
 		NOT = { tag = EFR }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = AAC
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = AAC
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = AAC
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = AAC
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = AAC
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = ALA
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = BRE
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = BRE
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = BRE
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = BRE
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = BRE
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = DNZ
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = DNZ
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = DWT
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = EFR
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = EFR
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = FRI
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = FRN
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = FRN
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = FRN
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = FRN
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = FRN
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic tag = GEN }
+		tag = GEN
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = GNV
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = GNV
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = GOS
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = GOS
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = GOS
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = GOS
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = GOS
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = HAM
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = HAM
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = HAM
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = HAM
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = HAM
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = KNZ
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = KNZ
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = KNZ
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = KNZ
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = KNZ
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = LAN
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = LNO
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = LUC
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = LUC
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = MAS
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = MEM
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = MEM
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = MEM
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = MEM
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = MEM
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = MLH
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = MLH
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 has_reform = steppe_horde }
+		tag = NOG
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = NUM
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = NUM
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = NUM
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = NUM
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = NUM
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = PIS
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = PIS
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = PSK
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = RAG
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = REG
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = REG
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = REG
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = REG
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = REG
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = ROT
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = ROT
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = ROT
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = ROT
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = ROT
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = RVA
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = RVA
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = RVA
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = RVA
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = RVA
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = SIE
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = SIE
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 has_reform = steppe_horde }
+		tag = SYG
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = TIB
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = TTL
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = TUS
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 1 government = republic has_reform = free_city }
+		tag = ULM
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = ULM
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = ULM
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = ULM
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = ULM
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = VEN
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { OR = { tag = VEN is_year = 9999 } government_rank = 2 government = republic }
+		tag = VEN
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { tag = VEN government_rank = 1 government = republic }
+		tag = VEN
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { tag = VEN NOT = { government_rank = 1 } government = republic }
+		tag = VEN
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = VRN
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = VRN
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = WES
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = ZAZ
+		government_rank = 2
 		}
 	}
 

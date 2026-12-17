@@ -95,6 +95,155 @@ def _index_bound():
                         _index_bound_cache[_pp[0]] = dict(zip(_hdr, _pp)).get("bound", "")
     return _index_bound_cache
 
+_TIER_NAMES = ["county", "duchy", "kingdom", "empire"]
+
+def _eu5_rank_ok(node, tier):
+    """Evaluate only the rank leaves of an EU5 trigger block at EU5 rank
+    `tier` (1 county .. 4 empire); non-rank leaves count as satisfied.
+    Used to decide which firing fields a copied prefix text can serve."""
+    if isinstance(node, list):
+        return all(_eu5_rank_ok(x, tier) for x in node)
+    if not isinstance(node, dict):
+        return True
+    for k, vals in node.items():
+        kk = k.split("@OP@")[0]
+        op = "!=" if "@OP@!=" in k else "="
+        if kk == "AND":
+            if not all(_eu5_rank_ok(v, tier) for v in vals): return False
+        elif kk == "OR":
+            if not any(_eu5_rank_ok(v, tier) for v in vals): return False
+        elif kk == "NOT":
+            if all(_eu5_rank_ok(v, tier) for v in vals): return False
+        elif kk == "country_rank":
+            want = None
+            for v in vals:
+                if isinstance(v, str):
+                    m = re.search(r"rank_(county|duchy|kingdom|empire)", v)
+                    if m: want = _TIER_NAMES.index(m.group(1)) + 1
+            if want is not None:
+                if op == "!=" and tier == want: return False
+                if op == "=" and tier != want: return False
+        elif kk.startswith("country_rank_is_"):
+            tname = kk[len("country_rank_is_"):]
+            if tname in _TIER_NAMES:
+                want = _TIER_NAMES.index(tname) + 1
+                is_yes = str(scalar(vals[0])).lower() != "no" if vals else True
+                if is_yes and tier != want: return False
+                if not is_yes and tier == want: return False
+    return True
+
+def _construction_probe(tags):
+    """Probe the previously generated entries (via the audit_strings
+    simulator) for the per-tag cases the shim used to special-case in
+    code: bishopric tier re-evaluation, setup-county republics,
+    military-order plain guard, and flavour-prefix tier-drop /
+    govname-startswith strip. The porter re-emits these cases as
+    per-tag texts in the generated entries, so runtime code needs no
+    branches. rank_prefix_none texts are skipped when finding the
+    generic firing prefix text, keeping regeneration stable."""
+    import audit_strings as A
+    entries, loc_of, dyn_loc = A.load_name_simulator()
+    rank_entry = entries.get("country_rank_name")
+    prefix_entry = entries.get("country_flavor_prefix")
+    flavour_entry = entries.get("country_flavor")
+    def first_key(entry, tag, ctx, skip=None):
+        if not entry: return ""
+        for t in entry.get("text", []):
+            if not isinstance(t, dict): continue
+            lk = t.get("localisation_key") or t.get("localization_key")
+            if not lk: continue
+            key = str(scalar(lk[0])).strip('"')
+            if skip and key == skip: continue
+            if t.get("fallback") and str(scalar(t["fallback"][0])) == "yes":
+                return key
+            trig = t.get("trigger")
+            if not trig: return key
+            if A.eval_trigger(A.pf.as_block(A.scalar(trig[0])), tag, ctx):
+                return key
+        return ""
+    def tier_of(key):
+        for pref, tv in (("rank_empire_", 3), ("rank_kingdom_", 2), ("rank_duchy_", 1), ("rank_county_", 0)):
+            if key.startswith(pref): return tv
+        return None
+    constr_entry = entries.get("country_name_construction")
+    def eval_at(tag, base_ctx, field):
+        ctx = dict(base_ctx); ctx["rank"] = field
+        gn = A.eu4_govname_key(tag, ctx)
+        c = dict(ctx)
+        if c["rank"] == 1 and gn == "COUNTY": c["rank"] = 0
+        if tag in A.RANK_FLOORS: c["rank"] = max(c["rank"], A.RANK_FLOORS[tag])
+        rkey = A.entry_key(rank_entry, tag, c)
+        is_bishop = "_bishopric" in rkey
+        is_crep = (tag in A.SETUP_RANKS and A.SETUP_RANKS[tag] == 0 and gn == "REPUBLIC")
+        # Construction key with porter-generated per-tag bishop texts
+        # skipped (trigger exactly {tag, government_rank}): without
+        # the skip, regeneration oscillates (probe sees its own output
+        # and stops emitting the texts).
+        def constr_key(ctx2):
+            if not constr_entry: return ""
+            for t in constr_entry.get("text", []):
+                if not isinstance(t, dict): continue
+                lk = t.get("localisation_key") or t.get("localization_key")
+                if not lk: continue
+                key = str(scalar(lk[0])).strip('"')
+                trig = t.get("trigger")
+                if trig:
+                    blk = A.pf.as_block(A.scalar(trig[0]))
+                    if isinstance(blk, dict) and set(blk.keys()) == {"tag", "government_rank"}:
+                        continue
+                    if t.get("fallback") and str(scalar(t["fallback"][0])) == "yes":
+                        return key
+                    if A.eval_trigger(blk, tag, ctx2):
+                        return key
+                else:
+                    return key
+            return ""
+        ckey_real = constr_key(c)
+        ckey_virt = ckey_real
+        if (is_bishop or is_crep) and tag in A.SETUP_RANKS:
+            c = dict(c)
+            c["rank"] = max(0, min(3, A.SETUP_RANKS[tag] + (c["rank"] - A.EU4_RANKS.get(tag, c["rank"]))))
+            ckey_virt = constr_key(c)
+        pkey = first_key(prefix_entry, tag, c, skip="rank_prefix_none")
+        fkey = A.entry_key(flavour_entry, tag, c)
+        return gn, rkey, pkey, fkey, ckey_real, ckey_virt, is_bishop
+    bishop, countyrep, order = [], [], {}
+    bishop_constr = {}
+    prefix_groups = {}
+    for tag in tags:
+        base_ctx = A.history_ctx(tag)
+        gn0 = A.eu4_govname_key(tag, dict(base_ctx))
+        c0 = dict(base_ctx)
+        if c0["rank"] == 1 and gn0 == "COUNTY": c0["rank"] = 0
+        if tag in A.RANK_FLOORS: c0["rank"] = max(c0["rank"], A.RANK_FLOORS[tag])
+        rkey0 = A.entry_key(rank_entry, tag, c0)
+        if "_bishopric" in rkey0 and tag in A.SETUP_RANKS and tag in A.EU4_RANKS:
+            bishop.append(tag)
+        if "_order" in rkey0:
+            order[tag] = rkey0
+        if tag in A.SETUP_RANKS and A.SETUP_RANKS[tag] == 0 and gn0 == "REPUBLIC":
+            countyrep.append(tag)
+        for field in range(4):
+            gn, rkey, pkey, fkey, ckey_real, ckey_virt, is_bishop_f = eval_at(tag, base_ctx, field)
+            if is_bishop_f and ckey_virt and ckey_virt != ckey_real:
+                bishop_constr[(tag, field)] = ckey_virt
+            if not pkey or fkey: continue
+            ptext = dyn_loc.get(pkey, "").strip('" ')
+            if not ptext: continue
+            pt = tier_of(pkey)
+            virt = None
+            if tag in A.SETUP_RANKS and tag in A.EU4_RANKS:
+                virt = max(0, min(3, A.SETUP_RANKS[tag] + (field - A.EU4_RANKS[tag])))
+            drop = pt is not None and virt is not None and pt > virt
+            gtext = loc_of(gn) if gn else ""
+            strip = (not drop) and bool(gtext) and gtext.lower().startswith(ptext.lower())
+            if drop or strip:
+                prefix_groups.setdefault((tag, pkey), set()).add(field)
+    return {"bishop": bishop, "countyrep": countyrep, "order": order,
+            "bishop_constr": bishop_constr,
+            "prefix": prefix_groups, "setup": dict(A.SETUP_RANKS),
+            "eu4start": dict(A.EU4_RANKS)}
+
 def bind(tags_eu4, eu4_names, eu5_names, entries):
     """EU4 tag -> (eu5_code, entry) or (None, None)."""
     by_name = {}
@@ -157,6 +306,10 @@ def main():
         eu5_names.update(load_loc([p]))
     tags = sorted(eu4_names.keys())
     bindings = bind(tags, eu4_names, eu5_names, entries)
+    # Probe current generated entries for per-tag construction cases.
+    # Must run before this main() mutates pf state (REFORM_APPROX pop
+    # below changes audit trigger evaluation and corrupts the probe).
+    _probe = _construction_probe(tags)
     report = []
     # construction texts per tag (prepended)
     constr_texts = {}
@@ -393,7 +546,10 @@ def main():
                        "HSA_league": "Hanseatic League", "HSA_league_ADJ": "Hanseatic League",
                        "country_name_construction_name_tribe": "$NAME$ Tribe",
                        "DGL_THE": "$common_string_prefix_article$",
-                       "rank_peasant_republic_prefix": "Peasant"}
+                       "rank_peasant_republic_prefix": "Peasant",
+                       # Empty-prefix marker for per-tag tier-drop texts in
+                       # country_flavor_prefix (see _construction_probe).
+                       "rank_prefix_none": ""}
     for _dyn, _pref in (("hafsid", "Hafsid"), ("zayyanid", "Zayyanid"), ("nasrid", "Nasrid")):
         EXTRA_LOC_SYNTH[f"rank_kingdom_muslim_{_dyn}s"] = "Sultanate"
         EXTRA_LOC_SYNTH[f"rank_empire_muslim_{_dyn}s"] = "Caliphate"
@@ -877,6 +1033,32 @@ def main():
     # (dyn_country_name_construction.txt), like EU5's separate
     # country_name_construction.txt; the engine resolves the entry by
     # name across all customizable_localization files.
+    # Per-tag construction cases formerly special-cased in the shim:
+    # military-order tags keep the plain name at every rank, and
+    # setup-county republics (EU5 county tier at EU4 duchy field) take
+    # the prefix-rank-of-name construction at their start field.
+    _constr_ins = []
+    for _tag in _probe["order"]:
+        # Identity construction only under the order conditions that
+        # select the order rank texts (theocracy + military order
+        # reform); a monarchy TEU still takes the constructed name.
+        _constr_ins.append({"localization_key": ['"country_name_construction_name"'],
+                            "trigger": [{"AND": [{"tag": ["@EU4@" + _tag]},
+                                                 {"government_type": ["government_type:theocracy"]},
+                                                 {"has_reform": ["government_reform:military_order_reform"]}]}]})
+    for _tag in _probe["countyrep"]:
+        _start = _probe["eu4start"].get(_tag, 1)
+        _constr_ins.append({"localization_key": ['"country_name_construction_prefix_rank_of_name"'],
+                            "trigger": [{"AND": [{"tag": ["@EU4@" + _tag]},
+                                                 {"government_type": ["government_type:republic"]},
+                                                 {f"country_rank_is_{_TIER_NAMES[_start]}": ["yes"]}]}]})
+    for (_tag, _field), _ckey in sorted(_probe["bishop_constr"].items()):
+        _constr_ins.append({"localization_key": [f'"{_ckey}"'],
+                            "trigger": [{"AND": [{"tag": ["@EU4@" + _tag]},
+                                                 {f"country_rank_is_{_TIER_NAMES[_field]}": ["yes"]}]}]})
+    generic_constr[1:1] = _constr_ins
+    report.append(f"construction: per-tag order={len(_probe['order'])} countyrep={len(_probe['countyrep'])} bishop={len(_probe['bishop_constr'])}")
+
     _constr_before = len(out_lines)
     emit_generic("country_name_construction", generic_constr, "construction", allow_duplicate_keys=True)
     _constr_lines = out_lines[_constr_before:]
@@ -922,6 +1104,25 @@ def main():
                             "trigger": [{"AND": [{"has_reform": ["peasants_republic"]},
                                                  {"NOT": [{"tag": ["FRI"]}]},
                                                  {"NOT": [{"tag": ["EFR"]}]}]}]})
+    # Per-tag empty-prefix texts for the tier-drop / govname-startswith
+    # cases the shim used to compute in code: copies of the generic
+    # prefix texts (original EU5 triggers + tag + exact EU5 tier for
+    # the EU4 field where the drop applies), keyed rank_prefix_none
+    # (empty loc). Inserted after the peasant text at [0].
+    import copy as _copy2
+    _prefix_empties = []
+    for (_tag, _pkey), _fields in sorted(_probe["prefix"].items()):
+        for _t in prefix_texts:
+            _lk = _t.get("localization_key")
+            if not _lk or str(scalar(_lk[0])).strip('"') != _pkey: continue
+            _orig = scalar(_t["trigger"][0]) if _t.get("trigger") else None
+            for _f in sorted(_fields):
+                if _orig is not None and not _eu5_rank_ok(_orig, _f + 1): continue
+                _blk = {"AND": ([_copy2.deepcopy(_orig)] if _orig is not None else []) +
+                        [{"tag": ["@EU4@" + _tag]}, {f"country_rank_is_{_TIER_NAMES[_f]}": ["yes"]}]}
+                _prefix_empties.append({"localization_key": ['"rank_prefix_none"'], "trigger": [_blk]})
+    prefix_texts[1:1] = _prefix_empties
+    report.append(f"flavorprefix: per-tag empty texts={len(_prefix_empties)}")
     emit_generic("country_flavor_prefix", prefix_texts, "flavorprefix", not_empire_keys={"rank_sublime_state_prefix"})
     # Flavour entry (dyn_country_flavor.txt): EU5 country_flavor texts
     # filtered to bishopric/daimyo/timurid flavour keys, emitted as the
@@ -958,6 +1159,21 @@ def main():
     # Timurid/bishopric flavour texts rely on EU5 file order
     # (empire -> kingdom -> duchy -> county sections, first match wins)
     # for exact-tier selection, as in the rank entry.
+    # Per-tag bishopric texts (formerly the shim's setup-rank
+    # re-evaluation): for each probed bishopric tag, tier t fires at
+    # EU4 field t-setup+start, encoded as the EU5 tier for that field.
+    _bishop_texts = []
+    for _tag in _probe["bishop"]:
+        _s = _probe["setup"][_tag]; _e = _probe["eu4start"][_tag]
+        for _t in (3, 2, 1, 0):
+            _f = _t - _s + _e
+            if _f < 0 or _f > 3: continue
+            _bishop_texts.append({"localization_key": [f'"rank_{_TIER_NAMES[_t]}_bishopric"'],
+                "trigger": [{"tag": ["@EU4@" + _tag], f"country_rank_is_{_TIER_NAMES[_f]}": ["yes"],
+                             "government_type": ["government_type:theocracy"],
+                             "religion.group": ["religion_group:christian"]}]})
+    _flavour_texts = _bishop_texts + _flavour_texts
+    report.append(f"flavor: per-tag bishopric texts={len(_bishop_texts)}")
     _flavour_before = len(out_lines)
     emit_generic("country_flavor", _flavour_texts, "flavor", allow_duplicate_keys=True)
     _flavour_lines = out_lines[_flavour_before:]
