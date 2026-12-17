@@ -6,6 +6,7 @@
 #include "types.h"
 #include <map>
 #include <string>
+#include <vector>
 
 namespace dynname {
 // EU5 setup ranks + EU4 start ranks (tools/setup_ranks.txt,
@@ -18,8 +19,10 @@ public:
     int virtualNameRank(void* country, const std::string& tag, int eu4Rank, std::string& govNameOut);
     int virtualFlagRank(void* country, const std::string& tag, int eu4Rank);
     bool govNameIs(const CString& gn, const char* key);
+    bool isExoticGovName(const CString& gn);
 private:
     void ensureSetupLoaded();
+    void ensureExoticLoaded();
     void ensureEu4Loaded();
     const EngineApi& engine_;
     ShimConfig& config_;
@@ -28,5 +31,7 @@ private:
     std::map<std::string, int> setupRanks_, eu4Ranks_;
     bool triedSetup_ = false, triedEu4_ = false;
     std::map<std::string, CString> govNameCache_;
+    std::vector<std::string> exoticKeys_;
+    bool exoticTried_ = false;
 };
 } // namespace dynname

@@ -142,12 +142,12 @@ BRE	Bremen	Bremian	rank_duchy_free_city	Free City	country_name_construction_pref
 BRU	Brunswick	Brunswickian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Brunswick	hist
 EFR	East Frisia	East Frisian	rank_duchy_republic	Republic	country_name_construction_prefix_rank_of_name	Republic of East Frisia	hist
 FRN	Frankfurt	Frankfurter	rank_duchy_free_city	Free City	country_name_construction_prefix_rank_of_name	Free City of Frankfurt	hist
-GER	Germany	German	rank_empire	Empire	country_name_construction_prefix_adjective_rank	German Empire	hist
+GER	Germany	German	rank_empire	Kaiserreich	country_name_construction_prefix_adjective_rank	German Kaiserreich	hist
 HAB	Austria	Austrian	rank_duchy_archduchy	Archduchy	country_name_construction_prefix_rank_of_name	Archduchy of Austria	hist
 HAM	Hamburg	Hamburgian	rank_duchy_free_city	Free City	country_name_construction_prefix_rank_of_name	Free City of Hamburg	hist
 HAN	Hanover	Hanoverian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Hanover	hist
 HES	Hesse	Hessian	rank_county_landgraviate	County	country_name_construction_prefix_rank_of_name	County of Hesse	hist
-HLR	Holy Roman Empire	Imperial	rank_empire	Empire	country_name_construction_name	Holy Roman Empire	hist
+HLR	Holy Roman Empire	Imperial	rank_empire	Kaiserreich	country_name_construction_name	Holy Roman Empire	hist
 KLE	Cleves	Clevian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Cleves	hist
 KOL	Cologne	Colognian	rank_kingdom_bishopric	Prince-Archbishopric	country_name_construction_prefix_rank_of_name	Prince-Archbishopric of Cologne	hist
 LAU	Saxe-Lauenburg	Saxe-Lauenburgian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Saxe-Lauenburg	hist
@@ -270,7 +270,7 @@ LEB	Lebanon	Lebanese	rank_kingdom_muslim	Sultanate	country_name_construction_sul
 MAK	Makuria	Makurian	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Makuria	hist
 MDA	Medina	Medini	rank_duchy_muslim	Sharifate	country_name_construction_sultanate	Sharifate of Medina	hist
 MFL	Mikhlaf	Mikhlafi	rank_duchy_muslim	Sharifate	country_name_construction_sultanate	Sharifate of Mikhlaf	hist
-MHR	Mahra	Mahri	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Mahra	hist
+MHR	Mahra	Dhofari	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Mahra	hist
 NAJ	Najd	Najdi	rank_kingdom_muslim	Emirate	country_name_construction_sultanate	Emirate of Najd	hist
 NJR	Najran	Najrani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Najran	hist
 OMA	Oman	Omani	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Oman	hist
@@ -289,7 +289,7 @@ DUL	Dulkadirids	Dulkadiri	rank_duchy_turkish	Beylik	country_name_construction_su
 IRQ	Iraq	Iraqi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Iraq	hist
 KAR	Karamanids	Karaman	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Karamanids	hist
 SYR	Syria	Syrian	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Syria	hist
-TRE	Trapezuntine Empire	Trapezuntine	rank_kingdom	Kingdom	country_name_construction_name	Trapezuntine Empire	hist
+TRE	Trebizond	Trapezuntine	rank_kingdom	Kingdom	country_name_construction_tre_empire	Trapezuntine Empire	hist
 SRU	Saruhanids	Saruhanid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Saruhanids	hist
 MEN	Menteşeids	Menteşeid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Menteşeids	hist
 RAM	Ramazanids	Ramazanid	rank_duchy_turkish	Beylik	country_name_construction_sultanate	Beylik of the Ramazanids	hist
@@ -453,44 +453,44 @@ CHA	Champa	Champa	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_
 CHG	Moghulistan	Moghul	rank_kingdom_horde	Khanate	country_name_construction_prefix_name_horde	Moghul Khanate	hist
 CHK	Champasak	Champassaki	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Champasak	hist
 DAI	Đại Việt	Đại Việt	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Đại Việt	hist
-JAP	Japan	Japanese	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Japanese Empire	hist
-AMA	Amago	Amago	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Amago	hist
-ASA	Asakura	Asakura	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Asakura	hist
-CSK	Chōsokabe	Chōsokabe	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Chōsokabe	hist
-DTE	Date	Date	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Date	hist
-HJO	Honjō	Honjō	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Honjō	hist
-HSK	Hosokawa	Hosokawa	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Hosokawa	hist
-HTK	Hatakeyama	Hatakeyama	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Hatakeyama	hist
-IKE	Ikeda	Ikeda	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Ikeda	hist
-IMG	Imagawa	Imagawa	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Imagawa	hist
-MAE	Maeda	Maeda	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Maeda	hist
-MRI	Mōri	Mōri	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Mōri	hist
-ODA	Oda	Oda	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Oda	hist
-OTM	Ōtomo	Ōtomo	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Ōtomo	hist
-OUC	Ōuchi	Ōuchi	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Ōuchi	hist
-SBA	Shiba	Shiba	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Shiba	hist
-SMZ	Shimazu	Shimazu	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Shimazu	hist
-TKD	Takeda	Takeda	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Takeda	hist
-TKG	Tokugawa	Tokugawa	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Tokugawa	hist
-UES	Uesugi	Uesugi	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Uesugi	hist
-YMN	Yamana	Yamana	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Yamana	hist
-RFR	Nanbu	Nanbu	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Nanbu	hist
-ASK	Ashikaga	Ashikaga	rank_japanese_shogunate	Shogunate	country_name_construction_prefix_rank_of_name	Shogunate of Ashikaga	hist
-KTB	Kitabatake	Kitabatake	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Kitabatake	hist
+JAP	Japan	Japanese	rank_japanese_shogunate	Empire	country_name_construction_prefix_rank_of_name	Empire of Japan	hist
+AMA	Amago	Amago	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Amago	hist
+ASA	Asakura	Asakura	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Asakura	hist
+CSK	Chōsokabe	Chōsokabe	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Chōsokabe	hist
+DTE	Date	Date	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Date	hist
+HJO	Hojo	Honjō	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Hojo	hist
+HSK	Hosokawa	Hosokawa	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Hosokawa	hist
+HTK	Hatakeyama	Hatakeyama	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Hatakeyama	hist
+IKE	Ikeda	Ikeda	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Ikeda	hist
+IMG	Imagawa	Imagawa	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Imagawa	hist
+MAE	Maeda	Maeda	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Maeda	hist
+MRI	Mōri	Mōri	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Mōri	hist
+ODA	Oda	Oda	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Oda	hist
+OTM	Ōtomo	Ōtomo	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Ōtomo	hist
+OUC	Ōuchi	Ōuchi	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Ōuchi	hist
+SBA	Shiba	Shiba	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Shiba	hist
+SMZ	Shimazu	Shimazu	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Shimazu	hist
+TKD	Takeda	Takeda	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Takeda	hist
+TKG	Tokugawa	Tokugawa	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Tokugawa	hist
+UES	Uesugi	Uesugi	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Uesugi	hist
+YMN	Yamana	Yamana	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Yamana	hist
+RFR	Nanbu	Nanbu	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Nanbu	hist
+ASK	Ashikaga	Ashikaga	rank_japanese_shogunate	Shogunate	country_name_construction_ashikaga_shogunate	Ashikaga Shogunate	hist
+KTB	Kitabatake	Kitabatake	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Kitabatake	hist
 ANU	Ainu	Ainu	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Ainu	hist
-AKM	Akamatsu	Akamatsu	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Akamatsu	hist
-AKT	Andō	Andō	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Andō	hist
-CBA	Chiba	Chiba	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Chiba	hist
-ISK	Isshiki	Isshiki	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Isshiki	hist
-ITO	Itō	Itō	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Itō	hist
-KKC	Kikuchi	Kikuchi	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Kikuchi	hist
-KNO	Kono	Kono	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Kono	hist
-OGS	Ogasawara	Ogasawara	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Ogasawara	hist
-SHN	Shōni	Shōni	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Shōni	hist
-STK	Satake	Satake	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Satake	hist
-TKI	Toki	Toki	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Toki	hist
-UTN	Utsunomiya	Utsunomiya	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Utsunomiya	hist
-TTI	Tsutsui	Tsutsui	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Tsutsui	hist
+AKM	Akamatsu	Akamatsu	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Akamatsu	hist
+AKT	Andō	Andō	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Andō	hist
+CBA	Chiba	Chiba	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Chiba	hist
+ISK	Isshiki	Isshiki	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Isshiki	hist
+ITO	Itō	Itō	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Itō	hist
+KKC	Kikuchi	Kikuchi	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Kikuchi	hist
+KNO	Kono	Kono	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Kono	hist
+OGS	Ogasawara	Ogasawara	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Ogasawara	hist
+SHN	Shōni	Shōni	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Shōni	hist
+STK	Satake	Satake	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Satake	hist
+TKI	Toki	Toki	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Toki	hist
+UTN	Utsunomiya	Utsunomiya	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Utsunomiya	hist
+TTI	Tsutsui	Tsutsui	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Tsutsui	hist
 KHA	Mongol	Mongol	rank_kingdom_horde	Horde	country_name_construction_prefix_name_horde	Mongol Horde	hist
 KHM	Khmer	Khmer	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Khmer	hist
 KOR	Joseon	Joseon	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Joseon	hist
@@ -523,7 +523,7 @@ FRM	Tûng-nèn	Tûng-nèn	rank_kingdom	Kingdom	country_name_construction_prefix_
 ILK	Hülegü Ulus	Hülegüid	rank_empire_ilkhanate	Sultanate	country_name_construction_sultanate	Sultanate of the Hülegü Ulus	hist
 KLM	Kalmyk	Kalmyk	rank_kingdom_horde	Khanate	country_name_construction_prefix_name_horde	Kalmyk Khanate	hist
 MGE	Mongol	Mongol	rank_empire_horde	Khaganate	country_name_construction_prefix_name_horde_empire	Mongol Khāghānate	hist
-SOO	Sō	Sō	rank_japanese_daimyo	Domain	country_name_construction_prefix_rank_of_name	Domain of Sō	hist
+SOO	Sō	Sō	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Sō	hist
 NVK	Nivkh	Nivkh	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Nivkh	hist
 SOL	Solon	Solon	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Solon	hist
 EJZ	Nanai	Nanai	rank_kingdom_horde	Khanate	country_name_construction_prefix_name_horde	Nanai Khanate	hist
@@ -666,7 +666,7 @@ TNJ	Tanjore	Tanjori	rank_kingdom	Kingdom	country_name_construction_prefix_rank_o
 SRH	Sirhind	Sirhindi	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Sirhind	hist
 RJP	Rajputana	Rajputani	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Rajputani Empire	hist
 BAR	Bar	Barroise	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Bar	hist
-HSA	Hanseatic League	Hanseatic League	country_rank_league	Republic	country_name_construction_name	Hanseatic League	hist
+HSA	Lübeck	Lübeckian	country_rank_league	Republic	country_name_construction_hsa_league	Hanseatic League	hist
 SMO	Smolensk	Smolenskian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Smolensk	hist
 NZH	Nizhny Novgorod	Nizhny Novgorodian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Nizhny Novgorod	hist
 KOJ	Jerusalem	Jerusalemite	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Jerusalem	hist
@@ -720,7 +720,7 @@ ZAF	Macina	Macina	rank_kingdom_muslim	Sultanate	country_name_construction_sultan
 ZZZ	Zazzau	Zazzau	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Zazzau	hist
 NDO	Ndongo	Ndongo	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ndongo	hist
 AVA	Ava	Ava	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Ava	hist
-HSE	Hsenwi	Hsenwi	rank_kingdom	Mong	country_name_construction_state_of_name	State of Hsenwi	hist
+HSE	Hsenwi	Hsenwi	rank_kingdom	Mong	country_name_construction_name_state	Hsenwi State	hist
 JOH	Johor	Johori	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Johor	hist
 KED	Kedah	Kedah	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kedah	hist
 LIG	Ligor	Ligor	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Ligor	hist
@@ -729,10 +729,10 @@ MYA	Möng Yang	Möng Yang	rank_kingdom	Mong	country_name_construction_name	Möng
 PRK	Perak	Perakian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Perak	hist
 MMA	Möng Mao	Möng Mao	rank_kingdom	Mong	country_name_construction_name	Möng Mao	hist
 MKA	Möng Kawng	Möng Kawng	rank_kingdom	Mong	country_name_construction_name	Möng Kawng	hist
-MPA	Mong Pai	Mong Pai	rank_kingdom	Mong	country_name_construction_name	Mong Pai	hist
+MPA	Möng Pai	Möng Pai	rank_kingdom	Mong	country_name_construction_name	Möng Pai	hist
 MNI	Möng Nai	Möng Nai	rank_kingdom	Mong	country_name_construction_name	Möng Nai	hist
 KAL	Kale	Kale	rank_kingdom	Mong	country_name_construction_state_of_name	State of Kale	hist
-HSI	Hsipaw	Hsipaw	rank_kingdom	Mong	country_name_construction_state_of_name	State of Hsipaw	hist
+HSI	Hsipaw	Hsipaw	rank_kingdom	Mong	country_name_construction_name_state	Hsipaw State	hist
 BPR	Prome	Prome	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Prome	hist
 CHU	Chukchi	Chukchi	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Chukchi	hist
 HOD	Khodynt	Khodyntian	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Khodynt	hist
@@ -876,9 +876,9 @@ JMB	Jambi	Jambi	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Em
 PAH	Pahang	Pahang	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Pahang	hist
 KEL	Kelantan	Kelantanese	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Kelantan	hist
 IND	Indrapura	Indrapuran	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Indrapura	hist
-JAR	Jarai	Jarai	rank_kingdom	Stateless Society	country_name_construction_prefix_rank_of_name	Stateless Society of Jarai	hist
-RHA	Rhade	Rhade	rank_kingdom	Stateless Society	country_name_construction_prefix_rank_of_name	Stateless Society of Rhade	hist
-KOH	Koho	Koho	rank_kingdom	Stateless Society	country_name_construction_prefix_rank_of_name	Stateless Society of Koho	hist
+JAR	Jarai	Jarai	rank_kingdom	Stateless Society	country_name_construction_people	Jarai People	hist
+RHA	Rhade	Rhade	rank_kingdom	Stateless Society	country_name_construction_people	Rhade People	hist
+KOH	Koho	Koho	rank_kingdom	Stateless Society	country_name_construction_people	Koho People	hist
 SIA	Siam	Siamese	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Siam	hist
 TIW	Tiwi	Tiwi	rank_duchy	Tribe	country_name_construction_name_tribe	Tiwi Tribe	hist
 LAR	Larrakia	Larrakia	rank_duchy	Tribe	country_name_construction_name_tribe	Larrakia Tribe	hist

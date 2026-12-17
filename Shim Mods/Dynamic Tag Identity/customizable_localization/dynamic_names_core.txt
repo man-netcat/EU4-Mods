@@ -430,7 +430,14 @@ defined_text = {
 	name = HSA
 
 	text = {
-		localisation_key = HSA_league
+		localisation_key = HSA_ancient
+		trigger = {
+		OR = { culture_group = latin culture_group = french culture_group = iberian }
+		}
+	}
+
+	text = {
+		localisation_key = HSA_local
 	}
 
 }
@@ -696,38 +703,6 @@ defined_text = {
 
 	text = {
 		localisation_key = MBL_local
-	}
-
-}
-
-defined_text = {
-	name = MHR
-
-	text = {
-		localisation_key = MHR_marathi
-		trigger = {
-		primary_culture = marathi
-		}
-	}
-
-	text = {
-		localisation_key = MHR_local
-	}
-
-}
-
-defined_text = {
-	name = MPA
-
-	text = {
-		localisation_key = MPA_ancient
-		trigger = {
-		OR = { culture_group = latin culture_group = french culture_group = iberian }
-		}
-	}
-
-	text = {
-		localisation_key = MPA_local
 	}
 
 }
@@ -1204,15 +1179,6 @@ defined_text = {
 
 	text = {
 		localisation_key = TOR_local
-	}
-
-}
-
-defined_text = {
-	name = TRE
-
-	text = {
-		localisation_key = TRE_empire
 	}
 
 }

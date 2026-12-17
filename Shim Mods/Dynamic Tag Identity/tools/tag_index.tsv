@@ -318,7 +318,7 @@ HED	Hejaz	MEC	MEC	template-EU5	diff	diff	diff	-	none	OK-rebound HED->MEC (EU5 ME
 HES	Hesse	HES	HES	EU5-scripted	exact	same	same	close	entry	OK
 HIN	Hindustan	HIN	HIN	EU5-scripted	exact	diff	diff	-	entry	OK
 HJA	Huyla	HJA	HJA	template-EU4ctx	diff	diff	diff	-	none	OK-templateEU4ctx
-HJO	Hojo	HJO	HJO	template-EU4ctx	diff	diff	same	-	none	OK-templateEU4ctx
+HJO	Hojo	HJO		template-EU4ctx	diff	diff	same	-	none	OK-nobound-collision (EU5-1444code HJO 'Honjō' is a different clan; EU4 Hojo kept)
 HLR	HolyRomanEmpire	HLR	HLR	template-EU4ctx	diff	diff	diff	-	none	OK-templateEU4ctx
 HMI	Kara Del	HMI	HMI	template-1444	exact	diff	diff	-	none	OK
 HNI	Hasinai	CAD	CAD	template-EU5	diff	diff	diff	-	none	OK-rebound HNI->CAD (EU5 CAD Hasinay pop; Hasinai endonym)
@@ -582,7 +582,7 @@ MOL	Moldavia	MOL	MOL	EU5-scripted	exact	diff	same	-	none	OK
 MON	Montenegro	ZTA	ZTA	template-EU5	diff	diff	group	-	none	OK-rebound MON->ZTA (EU5 ZTA Zeta; Montenegro predecessor; EU5 MON is Montfort)
 MOR	Morocco	MOR	MOR	EU5-scripted	exact	same	same	close	none	OK
 MOS	Muscovy	MOS	MOS	EU5-scripted	exact	diff	same	close	none	OK
-MPA	Mong Pai	MPA	MGP	template-EU4ctx	diff	diff	diff	-	none	OK-rebound MPA->MGP (geo+name; EU4 Mong Pai vs EU5code MPA 'Mpangu')
+MPA	Mong Pai	MPA	MGP	template-EU4ctx	diff	diff	diff	-	none	OK-rebound MPA->MGP (EU5-1444 version: EU5-1444 MGP 'Möng Pai' placed in 1337 setup, stub in 1444 setup; vanilla EU5code MPA 'Mpangu' is a different country)
 MPC	Mapuche	MPC	MPC	EU5-scripted	exact	diff	diff	close	none	OK
 MPH	Muang Phuan	MPH	MPH	1444-scripted	exact	diff	diff	-	none	OK
 MRA	Maravi	MRA	MRA	template-EU5	exact	diff	diff	close	none	OK

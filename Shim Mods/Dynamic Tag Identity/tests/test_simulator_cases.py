@@ -91,12 +91,22 @@ class TestConditionalPicks(unittest.TestCase):
                          ('HAB', 'Archduchy of Austria'))
 
     def test_HUN_sunni_sultanate(self):
-        # Hungarian hand texts are guarded NOT muslim: a Sunni
-        # Hungary takes the muslim title from the govname picker
-        # instead of the generic Kingdom revert.
+        # Exotic govname words (KIRALYSAG) fall through to the rank
+        # entry: Christians get Kingdom, Muslims get Sultanate.
         self.assertEqual(self.pick("HUN", religion="sunni"),
                          ('HUN', 'Sultanate of Hungary'))
         self.assertEqual(self.pick("HUN"), ('HUN', 'Kingdom of Hungary'))
+
+    def test_JAP_empire_and_ashikaga_shogunate(self):
+        # JAP is Imperial Japan (Empire of Japan at empire tier); the
+        # Ashikaga shogunate name belongs to the separate Ashikaga
+        # tag (dynasty-triggered construction rule, any tag).
+        self.assertEqual(self.pick("JAP"), ('JAP', 'Empire of Japan'))
+        self.assertEqual(
+            self.pick("ASH", dynasty="Ashikaga", gov="monarchy",
+                      culture="togoku", culture_group="japanese_g",
+                      rank=3, set_reforms={"shogunate"}),
+            ('ASH', 'Ashikaga Shogunate'))
 
     def test_emperor_tier_by_development(self):
         # Dynamic Names Redux HRE_EMPEROR_* bands: the emperor dignity

@@ -156,7 +156,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('AQQ', self.defs)
 
     def test_AKM_1444_start(self):
-        self.assertEqual(self.picks.get('AKM'), ('AKM', 'Domain of Akamatsu'))
+        self.assertEqual(self.picks.get('AKM'), ('AKM', 'Domain of the Akamatsu'))
         self.assertIn('AKM', self.defs)
 
     def test_AKS_1444_start(self):
@@ -164,7 +164,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('AKS', self.defs)
 
     def test_AKT_1444_start(self):
-        self.assertEqual(self.picks.get('AKT'), ('AKT', 'Domain of Andō'))
+        self.assertEqual(self.picks.get('AKT'), ('AKT', 'Domain of the Andō'))
         self.assertIn('AKT', self.defs)
 
     def test_ALA_1444_start(self):
@@ -200,7 +200,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('YMS', self.defs)
 
     def test_AMA_1444_start(self):
-        self.assertEqual(self.picks.get('AMA'), ('AMO', 'Domain of Amago'))
+        self.assertEqual(self.picks.get('AMA'), ('AMO', 'Domain of the Amago'))
         self.assertIn('AMO', self.defs)
 
     def test_AMG_1444_start(self):
@@ -285,7 +285,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ARW', self.defs)
 
     def test_ASA_1444_start(self):
-        self.assertEqual(self.picks.get('ASA'), ('ASA', 'Domain of Asakura'))
+        self.assertEqual(self.picks.get('ASA'), ('ASA', 'Domain of the Asakura'))
         self.assertIn('ASA', self.defs)
 
     def test_ASH_1444_start(self):
@@ -297,7 +297,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ASI', self.defs)
 
     def test_ASK_1444_start(self):
-        self.assertEqual(self.picks.get("ASK"), ('ASK', 'Shogunate of Ashikaga'))
+        self.assertEqual(self.picks.get("ASK"), ('ASK', 'Ashikaga Shogunate'))
         self.assertIn('ASK', self.defs)
 
     def test_ASS_1444_start(self):
@@ -672,7 +672,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GYO', self.defs)
 
     def test_CBA_1444_start(self):
-        self.assertEqual(self.picks.get('CBA'), ('CBA', 'Domain of Chiba'))
+        self.assertEqual(self.picks.get('CBA'), ('CBA', 'Domain of the Chiba'))
         self.assertIn('CBA', self.defs)
 
     def test_CCA_1444_start(self):
@@ -910,7 +910,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CSH', self.defs)
 
     def test_CSK_1444_start(self):
-        self.assertEqual(self.picks.get('CSK'), ('CSK', 'Domain of Chōsokabe'))
+        self.assertEqual(self.picks.get('CSK'), ('CSK', 'Domain of the Chōsokabe'))
         self.assertIn('CSK', self.defs)
 
     def test_CSU_1444_start(self):
@@ -1026,7 +1026,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('DZG', self.defs)
 
     def test_DTE_1444_start(self):
-        self.assertEqual(self.picks.get('DTE'), ('DTE', 'Domain of Date'))
+        self.assertEqual(self.picks.get('DTE'), ('DTE', 'Domain of the Date'))
         self.assertIn('DTE', self.defs)
 
     def test_DTI_1444_start(self):
@@ -1212,7 +1212,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GEO', self.defs)
 
     def test_GER_1444_start(self):
-        self.assertEqual(self.picks.get('GER'), ('GER_eagle', 'German Empire'))
+        self.assertEqual(self.picks.get('GER'), ('GER_eagle', 'German Kaiserreich'))
         self.assertIn('GER_eagle', self.defs)
 
     def test_GHD_1444_start(self):
@@ -1383,7 +1383,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('HJA', self.defs)
 
     def test_HJO_1444_start(self):
-        self.assertEqual(self.picks.get('HJO'), ('HJO', 'Domain of Honjō'))
+        self.assertEqual(self.picks.get('HJO'), ('HJO', 'Domain of the Hojo'))
         self.assertIn('HJO', self.defs)
 
     def test_HLR_1444_start(self):
@@ -1425,15 +1425,15 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MOY', self.defs)
 
     def test_HSE_1444_start(self):
-        self.assertEqual(self.picks.get('HSE'), ('HSE', 'State of Hsenwi'))
+        self.assertEqual(self.picks.get('HSE'), ('HSE', 'Hsenwi State'))
         self.assertIn('HSE', self.defs)
 
     def test_HSI_1444_start(self):
-        self.assertEqual(self.picks.get('HSI'), ('HSI', 'State of Hsipaw'))
+        self.assertEqual(self.picks.get('HSI'), ('HSI', 'Hsipaw State'))
         self.assertIn('HSI', self.defs)
 
     def test_HSK_1444_start(self):
-        self.assertEqual(self.picks.get('HSK'), ('HSK', 'Domain of Hosokawa'))
+        self.assertEqual(self.picks.get('HSK'), ('HSK', 'Domain of the Hosokawa'))
         self.assertIn('HSK', self.defs)
 
     def test_HSN_1444_start(self):
@@ -1445,7 +1445,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('TZH', self.defs)
 
     def test_HTK_1444_start(self):
-        self.assertEqual(self.picks.get('HTK'), ('HTK', 'Domain of Hatakeyama'))
+        self.assertEqual(self.picks.get('HTK'), ('HTK', 'Domain of the Hatakeyama'))
         self.assertIn('HTK', self.defs)
 
     def test_HUA_1444_start(self):
@@ -1481,7 +1481,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('IDR', self.defs)
 
     def test_IKE_1444_start(self):
-        self.assertEqual(self.picks.get('IKE'), ('IKE', 'Domain of Ikeda'))
+        self.assertEqual(self.picks.get('IKE'), ('IKE', 'Domain of the Ikeda'))
         self.assertIn('IKE', self.defs)
 
     def test_ILI_1444_start(self):
@@ -1501,7 +1501,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('IME', self.defs)
 
     def test_IMG_1444_start(self):
-        self.assertEqual(self.picks.get('IMG'), ('IMG', 'Domain of Imagawa'))
+        self.assertEqual(self.picks.get('IMG'), ('IMG', 'Domain of the Imagawa'))
         self.assertIn('IMG', self.defs)
 
     def test_INC_1444_start(self):
@@ -1537,7 +1537,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ISF', self.defs)
 
     def test_ISK_1444_start(self):
-        self.assertEqual(self.picks.get('ISK'), ('ISK', 'Domain of Isshiki'))
+        self.assertEqual(self.picks.get('ISK'), ('ISK', 'Domain of the Isshiki'))
         self.assertIn('ISK', self.defs)
 
     def test_ISL_1444_start(self):
@@ -1553,7 +1553,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ITA_guelph', self.defs)
 
     def test_ITO_1444_start(self):
-        self.assertEqual(self.picks.get('ITO'), ('ITO', 'Domain of Itō'))
+        self.assertEqual(self.picks.get('ITO'), ('ITO', 'Domain of the Itō'))
         self.assertIn('ITO', self.defs)
 
     def test_ITZ_1444_start(self):
@@ -1573,11 +1573,11 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SHR', self.defs)
 
     def test_JAP_1444_start(self):
-        self.assertEqual(self.picks.get("JAP"), ('JAP', 'Japanese Empire'))
+        self.assertEqual(self.picks.get("JAP"), ('JAP', 'Empire of Japan'))
         self.assertIn('JAP', self.defs)
 
     def test_JAR_1444_start(self):
-        self.assertEqual(self.picks.get('JAR'), ('JAR', 'Stateless Society of Jarai'))
+        self.assertEqual(self.picks.get('JAR'), ('JAR', 'Jarai People'))
         self.assertIn('JAR', self.defs)
 
     def test_JFN_1444_start(self):
@@ -1773,7 +1773,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('KJH', self.defs)
 
     def test_KKC_1444_start(self):
-        self.assertEqual(self.picks.get('KKC'), ('KKC', 'Domain of Kikuchi'))
+        self.assertEqual(self.picks.get('KKC'), ('KKC', 'Domain of the Kikuchi'))
         self.assertIn('KKC', self.defs)
 
     def test_KLD_1444_start(self):
@@ -1834,7 +1834,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('KNI', self.defs)
 
     def test_KNO_1444_start(self):
-        self.assertEqual(self.picks.get('KNO'), ('KOO', 'Domain of Kono'))
+        self.assertEqual(self.picks.get('KNO'), ('KOO', 'Domain of the Kono'))
         self.assertIn('KOO', self.defs)
 
     def test_KNZ_1444_start(self):
@@ -1846,7 +1846,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('KOC', self.defs)
 
     def test_KOH_1444_start(self):
-        self.assertEqual(self.picks.get('KOH'), ('KOH', 'Stateless Society of Koho'))
+        self.assertEqual(self.picks.get('KOH'), ('KOH', 'Koho People'))
         self.assertIn('KOH', self.defs)
 
     def test_KOI_1444_start(self):
@@ -1927,7 +1927,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('KPK', self.defs)
 
     def test_KTB_1444_start(self):
-        self.assertEqual(self.picks.get('KTB'), ('KTB', 'Domain of Kitabatake'))
+        self.assertEqual(self.picks.get('KTB'), ('KTB', 'Domain of the Kitabatake'))
         self.assertIn('KTB', self.defs)
 
     def test_KTS_1444_start(self):
@@ -2151,7 +2151,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MAB', self.defs)
 
     def test_MAE_1444_start(self):
-        self.assertEqual(self.picks.get('MAE'), ('MAE', 'Domain of Maeda'))
+        self.assertEqual(self.picks.get('MAE'), ('MAE', 'Domain of the Maeda'))
         self.assertIn('MAE', self.defs)
 
     def test_MAG_1444_start(self):
@@ -2456,7 +2456,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MOS', self.defs)
 
     def test_MPA_1444_start(self):
-        self.assertEqual(self.picks.get('MPA'), ('MPA', 'Mong Pai'))
+        self.assertEqual(self.picks.get('MPA'), ('MPA', 'Möng Pai'))
         self.assertIn('MPA', self.defs)
 
     def test_MPC_1444_start(self):
@@ -2476,7 +2476,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MRE', self.defs)
 
     def test_MRI_1444_start(self):
-        self.assertEqual(self.picks.get('MRI'), ('MRI', 'Domain of Mōri'))
+        self.assertEqual(self.picks.get('MRI'), ('MRI', 'Domain of the Mōri'))
         self.assertIn('MRI', self.defs)
 
     def test_MRK_1444_start(self):
@@ -2703,7 +2703,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('OAH', self.defs)
 
     def test_ODA_1444_start(self):
-        self.assertEqual(self.picks.get('ODA'), ('ODA', 'Domain of Oda'))
+        self.assertEqual(self.picks.get('ODA'), ('ODA', 'Domain of the Oda'))
         self.assertIn('ODA', self.defs)
 
     def test_ODH_1444_start(self):
@@ -2719,7 +2719,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('OGD', self.defs)
 
     def test_OGS_1444_start(self):
-        self.assertEqual(self.picks.get('OGS'), ('OGS', 'Domain of Ogasawara'))
+        self.assertEqual(self.picks.get('OGS'), ('OGS', 'Domain of the Ogasawara'))
         self.assertIn('OGS', self.defs)
 
     def test_OHK_1444_start(self):
@@ -2788,7 +2788,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('OSN', self.defs)
 
     def test_OTM_1444_start(self):
-        self.assertEqual(self.picks.get('OTM'), ('OTM', 'Domain of Ōtomo'))
+        self.assertEqual(self.picks.get('OTM'), ('OTM', 'Domain of the Ōtomo'))
         self.assertIn('OTM', self.defs)
 
     def test_OTO_1444_start(self):
@@ -2801,7 +2801,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ODW', self.defs)
 
     def test_OUC_1444_start(self):
-        self.assertEqual(self.picks.get('OUC'), ('OUC', 'Domain of Ōuchi'))
+        self.assertEqual(self.picks.get('OUC'), ('OUC', 'Domain of the Ōuchi'))
         self.assertIn('OUC', self.defs)
 
     def test_OYO_1444_start(self):
@@ -3076,11 +3076,11 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('REG', self.defs)
 
     def test_RFR_1444_start(self):
-        self.assertEqual(self.picks.get('RFR'), ('NBU', 'Domain of Nanbu'))
+        self.assertEqual(self.picks.get('RFR'), ('NBU', 'Domain of the Nanbu'))
         self.assertIn('NBU', self.defs)
 
     def test_RHA_1444_start(self):
-        self.assertEqual(self.picks.get('RHA'), ('RHA', 'Stateless Society of Rhade'))
+        self.assertEqual(self.picks.get('RHA'), ('RHA', 'Rhade People'))
         self.assertIn('RHA', self.defs)
 
     def test_RIG_1444_start(self):
@@ -3188,7 +3188,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SAX', self.defs)
 
     def test_SBA_1444_start(self):
-        self.assertEqual(self.picks.get('SBA'), ('SBA', 'Domain of Shiba'))
+        self.assertEqual(self.picks.get('SBA'), ('SBA', 'Domain of the Shiba'))
         self.assertIn('SBA', self.defs)
 
     def test_SBP_1444_start(self):
@@ -3233,7 +3233,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SHM', self.defs)
 
     def test_SHN_1444_start(self):
-        self.assertEqual(self.picks.get('SHN'), ('SHN', 'Domain of Shōni'))
+        self.assertEqual(self.picks.get('SHN'), ('SHN', 'Domain of the Shōni'))
         self.assertIn('SHN', self.defs)
 
     def test_SHO_1444_start(self):
@@ -3325,7 +3325,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SMO', self.defs)
 
     def test_SMZ_1444_start(self):
-        self.assertEqual(self.picks.get('SMZ'), ('SMZ', 'Domain of Shimazu'))
+        self.assertEqual(self.picks.get('SMZ'), ('SMZ', 'Domain of the Shimazu'))
         self.assertIn('SMZ', self.defs)
 
     def test_SNA_1444_start(self):
@@ -3361,7 +3361,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SON', self.defs)
 
     def test_SOO_1444_start(self):
-        self.assertEqual(self.picks.get('SOO'), ('SOU', 'Domain of Sō'))
+        self.assertEqual(self.picks.get('SOO'), ('SOU', 'Domain of the Sō'))
         self.assertIn('SOU', self.defs)
 
     def test_SOR_1444_start(self):
@@ -3418,7 +3418,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('STE', self.defs)
 
     def test_STK_1444_start(self):
-        self.assertEqual(self.picks.get('STK'), ('STK', 'Domain of Satake'))
+        self.assertEqual(self.picks.get('STK'), ('STK', 'Domain of the Satake'))
         self.assertIn('STK', self.defs)
 
     def test_STY_1444_start(self):
@@ -3583,15 +3583,15 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('TIW', self.defs)
 
     def test_TKD_1444_start(self):
-        self.assertEqual(self.picks.get('TKD'), ('TKD', 'Domain of Takeda'))
+        self.assertEqual(self.picks.get('TKD'), ('TKD', 'Domain of the Takeda'))
         self.assertIn('TKD', self.defs)
 
     def test_TKG_1444_start(self):
-        self.assertEqual(self.picks.get('TKG'), ('TKG', 'Domain of Tokugawa'))
+        self.assertEqual(self.picks.get('TKG'), ('TKG', 'Domain of the Tokugawa'))
         self.assertIn('TKG', self.defs)
 
     def test_TKI_1444_start(self):
-        self.assertEqual(self.picks.get('TKI'), ('TKI', 'Domain of Toki'))
+        self.assertEqual(self.picks.get('TKI'), ('TKI', 'Domain of the Toki'))
         self.assertIn('TKI', self.defs)
 
     def test_TLA_1444_start(self):
@@ -3702,7 +3702,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SKR', self.defs)
 
     def test_TTI_1444_start(self):
-        self.assertEqual(self.picks.get('TTI'), ('TTI', 'Domain of Tsutsui'))
+        self.assertEqual(self.picks.get('TTI'), ('TTI', 'Domain of the Tsutsui'))
         self.assertIn('TTI', self.defs)
 
     def test_TTL_1444_start(self):
@@ -3756,7 +3756,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('UBV', self.defs)
 
     def test_UES_1444_start(self):
-        self.assertEqual(self.picks.get('UES'), ('UES', 'Domain of Uesugi'))
+        self.assertEqual(self.picks.get('UES'), ('UES', 'Domain of the Uesugi'))
         self.assertIn('UES', self.defs)
 
     def test_UHW_1444_start(self):
@@ -3784,7 +3784,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('USA', self.defs)
 
     def test_UTN_1444_start(self):
-        self.assertEqual(self.picks.get('UTN'), ('UTN', 'Domain of Utsunomiya'))
+        self.assertEqual(self.picks.get('UTN'), ('UTN', 'Domain of the Utsunomiya'))
         self.assertIn('UTN', self.defs)
 
     def test_UTR_1444_start(self):
@@ -3977,7 +3977,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('YKT', self.defs)
 
     def test_YMN_1444_start(self):
-        self.assertEqual(self.picks.get('YMN'), ('YMN', 'Domain of Yamana'))
+        self.assertEqual(self.picks.get('YMN'), ('YMN', 'Domain of the Yamana'))
         self.assertIn('YMN', self.defs)
 
     def test_YNU_1444_start(self):
@@ -4194,7 +4194,7 @@ class TestCollisionTitles(unittest.TestCase):
             "QAS": "Qasim Horde",            # was Hasarid Khānate
             "SPI": "Kingdom of Piedmont",        # was Spiti
             "PAT": "Emirate of Pattani",       # was Patras-bound
-            "TTI": "Domain of Tsutsui",        # was Otaheite-bound
+            "TTI": "Domain of the Tsutsui",        # was Otaheite-bound
         }
         for tag, want in expect.items():
             with self.subTest(tag=tag):

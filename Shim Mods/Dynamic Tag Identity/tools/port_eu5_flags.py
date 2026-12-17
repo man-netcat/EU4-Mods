@@ -454,6 +454,7 @@ DYNASTY_MAP = {
     "savoie_vaud_dynasty": "Savoy", "tocco_dynasty": "Tocco", "cerda_dynasty": "Cerda",
     "lodi_dynasty": "Lodi", "yamato_dynasty": "Yamato",
     "langah_dynasty": "Langa",
+    "ashikaga_dynasty": "Ashikaga",
     "burgundy_castile_dynasty": "Burgundy-Castile",
     "trastamara_dynasty": "de Trastámara", "manuel_dynasty": "Manuel",
     "valencia_campos_dynasty": "Valencia", "enriquez_dynasty": "Enriquez",

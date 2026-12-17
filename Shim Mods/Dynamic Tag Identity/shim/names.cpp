@@ -76,7 +76,7 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
     if (flavourKey.empty() && flavourEntry_) flavourKey = entries_.eval(flavourEntry_, country);
     if (!flavourKey.empty()) {
         rankText = loc_.resolveNested(loc_.rawLocalize(flavourKey));
-    } else if (!govNameOut.empty() && !ranks_.govNameIs(govNameOut, "nogovernmentname")) {
+    } else if (!govNameOut.empty() && !ranks_.govNameIs(govNameOut, "nogovernmentname") && !ranks_.isExoticGovName(govNameOut)) {
         rankText = govNameOut;
     }
     auto subst = [&](const char* token, const CString& val) {

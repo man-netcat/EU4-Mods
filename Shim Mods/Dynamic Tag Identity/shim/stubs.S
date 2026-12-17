@@ -54,9 +54,17 @@ dynstub_GetTexture:
 	js 2f
 	mov %eax, %esi
 2:
+	PUSHALL
+	call dynflag_arr30Ok
+	POPALL
+	test %eax, %eax
+	jz 6f
 	mov dynorig_GetTexture@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
 	jmp *%rax
+6:
+	xor %eax, %eax
+	ret
 3:
 	ret
 
@@ -81,9 +89,17 @@ dynstub_GetFlag:
 	js 2f
 	mov %eax, %esi
 2:
+	PUSHALL
+	call dynflag_arr30Ok
+	POPALL
+	test %eax, %eax
+	jz 6f
 	mov dynorig_GetFlag@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
 	jmp *%rax
+6:
+	pxor %xmm0, %xmm0
+	ret
 
 /* ---- GetMatrixDimensions: custom -> packed (1,1) ---- */
 	.globl dynstub_GetMatrixDimensions
@@ -105,9 +121,17 @@ dynstub_GetMatrixDimensions:
 	js 2f
 	mov %eax, %esi
 2:
+	PUSHALL
+	call dynflag_arr30Ok
+	POPALL
+	test %eax, %eax
+	jz 6f
 	mov dynorig_GetMatrixDimensions@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
 	jmp *%rax
+6:
+	movabs $0x100000001, %rax
+	ret
 
 /* ---- HasFlag: custom -> true ---- */
 	.globl dynstub_HasFlag
@@ -129,14 +153,27 @@ dynstub_HasFlag:
 	js 2f
 	mov %eax, %esi
 2:
+	PUSHALL
+	call dynflag_arr0Ok
+	POPALL
+	test %eax, %eax
+	jz 6f
 	mov dynorig_HasFlag@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
 	jmp *%rax
+6:
+	xor %eax, %eax
+	ret
 
 /* ---- TagIndexToTextureIndex: fakeIdx substitution only (legacy) ---- */
 	.globl dynstub_TagIndexToTextureIndex
 	.type dynstub_TagIndexToTextureIndex, @function
 dynstub_TagIndexToTextureIndex:
+	PUSHALL
+	call dynflag_tagIndexGuard
+	POPALL
+	test %eax, %eax
+	jnz 6f
 	PUSHALL
 	mov %esi, %edi
 	call dynflag_resolve
@@ -148,5 +185,8 @@ dynstub_TagIndexToTextureIndex:
 	mov dynorig_TagIndexToTextureIndex@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
 	jmp *%rax
+6:
+	xor %eax, %eax
+	ret
 
 	.section .note.GNU-stack,"",@progbits

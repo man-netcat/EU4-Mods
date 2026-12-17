@@ -5,6 +5,7 @@
 #include <cstring>
 #include <fstream>
 #include <sstream>
+#include <sys/mman.h>
 
 extern "C" {
 void* dynorig_GetFlag = nullptr;
@@ -220,4 +221,50 @@ extern "C" uint64_t dynflag_getFlagPacked(void* texmap, int tagIdx) {
 }
 extern "C" int dynflag_resolve(int tagIdx) {
     return dynname::g_flagInstance ? dynname::g_flagInstance->resolve(tagIdx) : -1;
+}
+
+// Texmap array guards for the stubs' tail-jumps into the engine
+// originals. The originals dereference texmap+0x30 (tag->texture
+// array, also +0x18 textures / +0x0 has-flag bytes) unconditionally;
+// on early frames after load those arrays are not built yet, and a
+// custom-flag tag reaches TagIndexToTextureIndex with a null +0x30
+// (its GetFlag/GetMatrixDimensions calls short-circuit in our stubs)
+// -> SIGSEGV at TagIndexToTextureIndex+0x6. The same stack crashed
+// intermittently in December with the array present but its page
+// gone (freed/rebuilt mid-frame), so the guards also mincore-probe
+// the exact element address before letting the stub tail. Return 0
+// (not ok) so the stub serves a safe default for that frame.
+static bool pageMapped(const void* addr) {
+    unsigned char vec = 0;
+    return ::mincore(const_cast<void*>(addr), 1, &vec) == 0;
+}
+extern "C" int dynflag_arr30Ok(void* texmap, int idx) {
+    if (!texmap || idx < 0 || idx >= 65536) return 0;
+    void* arr = *reinterpret_cast<void**>((char*)texmap + 0x30);
+    if (!arr) return 0;
+    return pageMapped((char*)arr + (size_t)idx * 4) ? 1 : 0;
+}
+extern "C" int dynflag_arr0Ok(void* texmap, int idx) {
+    if (!texmap || idx < 0 || idx >= 65536) return 0;
+    void* arr = *reinterpret_cast<void**>(texmap);
+    if (!arr) return 0;
+    return pageMapped((char*)arr + idx) ? 1 : 0;
+}
+extern "C" int dynflag_tagIndexGuard(void* texmap, int idx) {
+    if (!texmap) return 1;
+    void* arr = *reinterpret_cast<void**>((char*)texmap + 0x30);
+    int div = *reinterpret_cast<int*>((char*)texmap + 0x58);
+    bool mapped = arr && pageMapped((char*)arr + (size_t)(idx < 0 ? 0 : idx) * 4);
+    if (!arr || idx < 0 || idx >= 65536 || div == 0 || !mapped) {
+        static int s_logged = 0;
+        if (s_logged < 100) {
+            ++s_logged;
+            logline("tagindex-guard block: texmap=%p arr30=%p idx=%d div=%d mapped=%d f34=%d f38=%d",
+                    texmap, arr, idx, div, (int)mapped,
+                    *reinterpret_cast<int*>((char*)texmap + 0x34),
+                    *reinterpret_cast<int*>((char*)texmap + 0x38));
+        }
+        return 1;
+    }
+    return 0;
 }

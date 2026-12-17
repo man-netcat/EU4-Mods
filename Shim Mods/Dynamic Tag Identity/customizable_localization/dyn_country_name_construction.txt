@@ -150,14 +150,22 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = country_name_construction_state_of_name
+		localisation_key = country_name_construction_domain_of_the
+		trigger = {
+		OR = { primary_culture = japanese primary_culture = togoku primary_culture = kyushuan }
+		has_reform = daimyo
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_name_state
 		trigger = {
 		tag = HSE
 		}
 	}
 
 	text = {
-		localisation_key = country_name_construction_state_of_name
+		localisation_key = country_name_construction_name_state
 		trigger = {
 		tag = HSI
 		}
@@ -167,6 +175,27 @@ defined_text = {
 		localisation_key = country_name_construction_state_of_name
 		trigger = {
 		tag = KAL
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_people
+		trigger = {
+		tag = JAR
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_people
+		trigger = {
+		tag = KOH
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_people
+		trigger = {
+		tag = RHA
 		}
 	}
 
@@ -367,6 +396,38 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = country_name_construction_tre_empire
+		trigger = {
+		tag = TRE
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_ashikaga_shogunate
+		trigger = {
+		OR = { dynasty = "Ashikaga" AND = { has_regency = yes dynasty = "Ashikaga" } }
+		has_reform = shogunate
+		NOT = { tag = JAP }
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = JAP
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_hsa_league
+		trigger = {
+		tag = HSA
+		government = republic
+		}
+	}
+
+	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
 		tag = AVE
@@ -391,20 +452,6 @@ defined_text = {
 		localisation_key = country_name_construction_name
 		trigger = {
 		tag = RZI
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = TRE
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = HSA
 		}
 	}
 

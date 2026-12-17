@@ -5,7 +5,7 @@ construction text country_name_construction_prefix_name: no tag condition, gener
 construction text country_name_construction_prefix_name_horde_empire: no tag condition, generic entry
 construction text country_name_construction_prefix_name_horde: no tag condition, generic entry
 construction text country_name_construction_sultanate: no tag condition, generic entry
-ancient-name tags: ['ABB', 'ABI', 'ALS', 'ALT', 'AST', 'ATA', 'AUG', 'AVI', 'BAD', 'BRE', 'BRU', 'BTL', 'BYT', 'DMK', 'ERI', 'GDW', 'HSA', 'ICH', 'ING', 'KAA', 'KAF', 'KAZ', 'KND', 'KNO', 'KSI', 'KZB', 'LBV', 'LUN', 'MAD', 'MBA', 'MBL', 'MHR', 'MPA', 'NGA', 'NJR', 'NOV', 'NUM', 'ORM', 'PAT', 'PEG', 'RSO', 'SDY', 'SEN', 'SLO', 'SOK', 'STE', 'SYO', 'TOR', 'UBV', 'VNL', 'WOL', 'YAO']
+ancient-name tags: ['ABB', 'ABI', 'ALS', 'ALT', 'AST', 'ATA', 'AUG', 'AVI', 'BAD', 'BRE', 'BRU', 'BTL', 'BYT', 'DMK', 'ERI', 'GDW', 'HSA', 'ICH', 'ING', 'KAA', 'KAF', 'KAZ', 'KND', 'KNO', 'KSI', 'KZB', 'LBV', 'LUN', 'MAD', 'MBA', 'MBL', 'NGA', 'NJR', 'NOV', 'NUM', 'ORM', 'PAT', 'PEG', 'RSO', 'SDY', 'SEN', 'SLO', 'SOK', 'STE', 'SYO', 'TOR', 'UBV', 'VNL', 'WOL', 'YAO']
 ABB: bound=None texts=2
 ABI: bound=None texts=2
 ADU: bound=ADU texts=2
@@ -34,7 +34,7 @@ GLH(GLH): key=GLH_cuman UNMAPPED (culture cuman_culture)
 GLH: bound=GLH texts=3
 GOL: bound=GTH texts=2
 HIN: bound=HIN texts=2
-HSA: bound=None texts=1
+HSA: bound=None texts=2
 ICH: bound=None texts=2
 ILK: bound=ILK texts=2
 ING: bound=None texts=2
@@ -53,8 +53,6 @@ LUN: bound=None texts=2
 MAD: bound=None texts=2
 MBA: bound=None texts=2
 MBL: bound=None texts=2
-MHR: bound=None texts=2
-MPA: bound=None texts=2
 MUL: bound=MLA texts=2
 MYR(YER): key=nanai_yeren UNMAPPED (culture hurga_culture)
 MYR(YER): key=udege_yeren UNMAPPED (culture udege_culture)
@@ -89,15 +87,15 @@ STE: bound=None texts=2
 SYO: bound=None texts=2
 TIM: bound=TIM texts=2
 TOR: bound=None texts=2
-TRE: bound=None texts=1
 UBV: bound=None texts=2
 UTS: bound=RIN texts=2
 VNL: bound=None texts=2
 WLS: bound=WLS texts=3
 WOL: bound=None texts=2
 YAO: bound=None texts=2
-construction: synthesized identity texts=7+tribe
-construction: per-tag order=3 countyrep=10 bishop=15 horde=3 plain_identity=7 state_titled=3
+construction: synthesized identity texts=5+tribe
+construction: per-tag order=3 countyrep=10 bishop=15 horde=3 plain_identity=7 state_titled=3 stateless_people=3
+govnames: exotic keys=17
 construction: key=polynesian_empire_construction UNMAPPED (or all-unmapped)
 construction: key=oceania_construction PLACEHOLDER-LOC dropped
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform warring_state)
@@ -106,7 +104,7 @@ construction: key=country_name_vychegda_perm PLACEHOLDER-LOC dropped
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform turkoman_confederation)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform shamkhalate)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform utsmiate)
-construction: texts=74
+construction: texts=80
 rank: key=country_rank_people UNMAPPED (country_type)
 rank: key=country_rank_colony_viceroyalty UNMAPPED (overlord)
 rank: key=rank_county_governorate UNMAPPED (subject_type governorate)
@@ -256,4 +254,5 @@ flavorprefix: texts=249
 flavor: per-tag bishopric texts=64
 flavor: key=rank_empire_timurid_prince UNMAPPED (character:tim_shahrukh_mirza)
 flavor: key=rank_empire_timurid_prince_gurkani UNMAPPED (character:tim_shahrukh_mirza)
-flavor: texts=72
+flavor: key=rank_japanese_clan UNMAPPED (reform japanese_clan)
+flavor: texts=74

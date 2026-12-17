@@ -99,4 +99,29 @@ int RankData::virtualFlagRank(void* country, const std::string& tagStr, int eu4R
 }
 
 
+void RankData::ensureExoticLoaded() {
+    if (exoticTried_) return;
+    const std::string& root = root_.root();
+    if (root.empty()) return;
+    exoticTried_ = true;
+    std::ifstream in(root + "/tools/exotic_govnames.txt");
+    if (!in) { logline("govnames: no exotic_govnames.txt (root=%s)", root.c_str()); return; }
+    std::string line;
+    while (std::getline(in, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (!line.empty()) exoticKeys_.push_back(line);
+    }
+    logline("govnames: %zu exotic govname keys", exoticKeys_.size());
+}
+bool RankData::isExoticGovName(const CString& gn) {
+    ensureExoticLoaded();
+    for (const std::string& key : exoticKeys_) {
+        if (gn == CString(key)) return true;
+        auto it = govNameCache_.find(key);
+        if (it == govNameCache_.end()) it = govNameCache_.emplace(key, loc_.localized(key)).first;
+        if (gn == it->second) return true;
+    }
+    return false;
+}
+
 } // namespace dynname

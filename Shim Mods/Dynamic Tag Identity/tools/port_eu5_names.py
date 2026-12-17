@@ -210,6 +210,7 @@ def _construction_probe(tags):
     bishop, countyrep, order = [], [], {}
     plain_identity = []
     state_titled = []
+    stateless_people = []
     bishop_constr = {}
     prefix_groups = {}
     for tag in tags:
@@ -242,6 +243,15 @@ def _construction_probe(tags):
             # polity word (Muang Phuan), like the Mong-prefixed Shan
             # names above - keep it plain.
             plain_identity.append(tag)
+        if gn0 == "STATELESS_SOCIETY":
+            # Generic construction at start (skipping our own People
+            # templates for regen stability) puts the govname word
+            # first: "Stateless Society of X" -> "<X> People" via a
+            # per-tag construction template generated below.
+            _ck0 = first_key(constr_entry, tag, c0, skip="country_name_construction_people")
+            _fk0 = A.entry_key(flavour_entry, tag, c0)
+            if _ck0 == "country_name_construction_prefix_rank_of_name" and not _fk0:
+                stateless_people.append(tag)
         for field in range(4):
             gn, rkey, pkey, fkey, ckey_real, ckey_virt, is_bishop_f = eval_at(tag, base_ctx, field)
             if is_bishop_f and ckey_virt and ckey_virt != ckey_real:
@@ -260,6 +270,7 @@ def _construction_probe(tags):
                 prefix_groups.setdefault((tag, pkey), set()).add(field)
     return {"bishop": bishop, "countyrep": countyrep, "order": order,
             "plain_identity": plain_identity, "state_titled": state_titled,
+            "stateless_people": stateless_people,
             "bishop_constr": bishop_constr,
             "prefix": prefix_groups, "setup": dict(A.SETUP_RANKS),
             "eu4start": dict(A.EU4_RANKS)}
@@ -389,6 +400,10 @@ def main():
     _eu5_loc_all = {}
     for p in sorted(glob.glob(f"{EU5_LOC}/*.yml")) + sorted(glob.glob(f"{MOD_LOC}/*.yml")):
         _eu5_loc_all.update(load_loc([p]))
+    _mod_loc_keys = set()
+    for p in sorted(glob.glob(f"{MOD_LOC}/*.yml")):
+        _mod_loc_keys.update(load_loc([p]).keys())
+    _eu5_1444_setup_codes = set(pf.setup_country_info().keys())
     def _placeholder(key):
         v = _eu5_loc_all.get(key, "")
         return bool(re.fullmatch(r"\$[A-Z_]+\$", v or "")) or len(v or "") < 2
@@ -451,8 +466,18 @@ def main():
         # bound, tag/zz) whose loc differs from the vernacular and is
         # not a current EU5 place name
         _ancient = None; _acode = None
-        for _candk in (_code, _idx_bound0.get(_tag), _tag):
+        # Candidates: bound code first, then porter binding code, then
+        # tag. A non-bound candidate counts only if EU5-1444 has loc
+        # for that code (EU5-1444-first): vanilla-only same-code forms
+        # of a differently-bound tag are different countries (MPA bound
+        # to EU5-1444 MGP 'Möng Pai' must not pick up vanilla EU5 MPA
+        # 'Mpangu' as its ancient form).
+        _cands = []
+        for _c in (_idx_bound0.get(_tag), _code, _tag):
+            if _c and _c not in _cands: _cands.append(_c)
+        for _candk in _cands:
             if not _candk: continue
+            if _candk != _idx_bound0.get(_tag) and _candk not in _mod_loc_keys and _candk not in _eu5_1444_setup_codes: continue
             _av = _eu5_loc_all.get(_candk) or _eu5_loc_all.get(_candk.split("_")[0]) or (_zz_loc.get(_tag) if _candk == _tag else None)
             if _av and _norm_nm(_av) != _norm_nm(eu4_loc.get(_tag, "")) and _norm_nm(_av) not in _locnames_norm:
                 _ancient = _av; _acode = _candk; break
@@ -493,14 +518,6 @@ def main():
             texts += constr_texts[tag]
         if entry:
             texts += texts_of(entry)
-        if tag == "TRE":
-            # Trebizond is explicitly an empire (EU5 setups it at empire
-            # rank; EU4 rank is kingdom, so generic tiers mis-title it).
-            texts.insert(0, {"localization_key": ['"TRE_empire"']})
-        if tag == "HSA":
-            # The Hansa is named as the league itself, not a republic
-            # of its base name (EU5 setup HSA is the league polity).
-            texts.insert(0, {"localization_key": ['"HSA_league"']})
         if not texts and tag not in _ancient_map: continue
         body = []
         seen = set()
@@ -575,9 +592,7 @@ def main():
     # nasrid) whose locs are missing in EU5/1444 loc files; synthesize the
     # generic muslim tier values + dynasty prefixes (EU5-1444 is the
     # authority that these ranks exist; values follow rank_*_muslim tiers).
-    EXTRA_LOC_SYNTH = {"TRE_empire": "Trapezuntine Empire", "TRE_empire_ADJ": "Trapezuntine",
-                       "HSA_league": "Hanseatic League", "HSA_league_ADJ": "Hanseatic League",
-                       "country_name_construction_name_tribe": "$NAME$ Tribe",
+    EXTRA_LOC_SYNTH = {                       "country_name_construction_name_tribe": "$NAME$ Tribe",
                        "DGL_THE": "$common_string_prefix_article$",
                        "rank_peasant_republic_prefix": "Peasant",
                        # User-directed full name for SST (EU4 "Shan",
@@ -719,12 +734,6 @@ def main():
         if len(_words) >= 2 and _words[-1] in _rank_heads:
             _synth_identity.append({"localization_key": ['"country_name_construction_name"'],
                                     "trigger": [{"tag": [_tag]}]})
-    # Trebizond explicit empire identity (see TRE_empire name key above).
-    _synth_identity.append({"localization_key": ['"country_name_construction_name"'],
-                            "trigger": [{"tag": ["TRE"]}]})
-    # Hansa explicit league identity (see HSA_league name key above).
-    _synth_identity.append({"localization_key": ['"country_name_construction_name"'],
-                            "trigger": [{"tag": ["HSA"]}]})
     # Austria stays Archduchy even as HRE emperor (EU4 rank 3): EU5's
     # archduchy flavour text has no rank condition, and the generic
     # adjective construction at empire field would mis-title it
@@ -744,7 +753,6 @@ def main():
     _FLAVOUR_HAND_TEXTS = r"""text = {
 		localisation_key = "rank_duchy_archduchy"
 		trigger = {
-			NOT = { religion_group = muslim }
 			tag = HAB
 			has_reform = austrian_archduchy_reform
 		}
@@ -753,7 +761,6 @@ def main():
 	text = {
 		localisation_key = "rank_county"
 		trigger = {
-			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -764,7 +771,6 @@ def main():
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
-			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -776,7 +782,6 @@ def main():
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
-			NOT = { religion_group = muslim }
 			has_reform = monarchy_mechanic
 			is_emperor = yes
 			is_part_of_hre = yes
@@ -784,340 +789,7 @@ def main():
 			NOT = { total_development = 1000 }
 		}
 	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			NOT = { religion_group = muslim }
-			primary_culture = hungarian
-			government = monarchy
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_kingdom"
-		trigger = {
-			NOT = { religion_group = muslim }
-			primary_culture = hungarian
-			government = monarchy
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_empire"
-		trigger = {
-			NOT = { religion_group = muslim }
-			primary_culture = hungarian
-			government = monarchy
-			government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = monarchy
-			OR = {
-				primary_culture = czech
-				tag = BOH
-			}
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_kingdom"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = monarchy
-			OR = {
-				primary_culture = czech
-				tag = BOH
-			}
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_empire"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = monarchy
-			OR = {
-				primary_culture = czech
-				tag = BOH
-			}
-			government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = monarchy
-			OR = {
-				primary_culture = slovak
-				tag = SLO
-			}
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_kingdom"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = monarchy
-			OR = {
-				primary_culture = slovak
-				tag = SLO
-			}
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_empire"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = monarchy
-			OR = {
-				primary_culture = slovak
-				tag = SLO
-			}
-			government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			NOT = { religion_group = muslim }
-			OR = {
-				primary_culture = georgian
-				primary_culture = georgian_new
-			}
-			NOT = {
-				tag = SME
-			}
-			government = monarchy
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_kingdom"
-		trigger = {
-			NOT = { religion_group = muslim }
-			OR = {
-				primary_culture = georgian
-				primary_culture = georgian_new
-			}
-			NOT = {
-				tag = SME
-			}
-			government = monarchy
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_empire"
-		trigger = {
-			NOT = { religion_group = muslim }
-			OR = {
-				primary_culture = georgian
-				primary_culture = georgian_new
-			}
-			NOT = {
-				tag = SME
-			}
-			government = monarchy
-			government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = monarchy
-			NOT = {
-				government_rank = 3
-			}
-			tag = HRZ
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_kingdom"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = monarchy
-			NOT = {
-				government_rank = 3
-			}
-			tag = HRZ
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_county"
-		trigger = {
-			NOT = { religion_group = muslim }
-			has_reform = peasants_republic
-			primary_culture = scanian
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			NOT = { religion_group = muslim }
-			has_reform = peasants_republic
-			primary_culture = scanian
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_kingdom"
-		trigger = {
-			NOT = { religion_group = muslim }
-			has_reform = peasants_republic
-			primary_culture = scanian
-			government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = republic
-			OR = {
-				AND = {
-					primary_culture = umbrian
-					religion = animism
-				}
-				primary_culture = roman
-				has_country_flag = ITA_stylize_flag
-			}
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_kingdom"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = republic
-			OR = {
-				AND = {
-					primary_culture = umbrian
-					religion = animism
-				}
-				primary_culture = roman
-				has_country_flag = ITA_stylize_flag
-			}
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_empire"
-		trigger = {
-			NOT = { religion_group = muslim }
-			government = republic
-			OR = {
-				AND = {
-					primary_culture = umbrian
-					religion = animism
-				}
-				primary_culture = roman
-				has_country_flag = ITA_stylize_flag
-			}
-			government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			NOT = { religion_group = muslim }
-			has_ruler_flag = savonarola_flag
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_kingdom"
-		trigger = {
-			NOT = { religion_group = muslim }
-			has_ruler_flag = savonarola_flag
-			government_rank = 2
-			NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = "rank_empire"
-		trigger = {
-			NOT = { religion_group = muslim }
-			has_ruler_flag = savonarola_flag
-			government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = "rank_empire"
-		trigger = {
-			NOT = { religion_group = muslim }
-			culture_group = germanic
-			government_rank = 3
-			OR = {
-				tag = HLR
-				tag = GER
-			}
-			government = monarchy
-			government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = "rank_duchy"
-		trigger = {
-			is_march = yes
-			religion_group = muslim
-			overlord = {
-				primary_culture = turkish
-			}
-			government_rank = 1
-			NOT = { government_rank = 2 }
-		}
-	}"""
+"""
 
 
     # EU5 construction entry legitimately repeats keys with different
@@ -1145,11 +817,36 @@ def main():
                             "trigger": [{"AND": [{"tag": ["@EU4@" + _tag]},
                                                  {"government_type": ["government_type:republic"]},
                                                  {f"country_rank_is_{_TIER_NAMES[_start]}": ["yes"]}]}]})
+    # Daimyo domains take the "Domain of the X" construction
+    # (synth template below; $RANK$ = Domain from the flavour entry).
+    EXTRA_LOC_SYNTH["country_name_construction_domain_of_the"] = "$RANK$ of the $NAME$"
+    EXTRA_LOC_SYNTH["country_name_construction_domain_of_the_ADJ"] = "$RANK$ of the $NAME$"
+    _constr_ins.append({"localization_key": ['"country_name_construction_domain_of_the"'],
+                        "trigger": [{"AND": [{"culture": [{"has_culture_group": ["culture_group:japanese_group"]}]},
+                                             {"has_reform": ["government_reform:daimyo"]}]}]})
+    _state_suffix_tags = set()
+    try:
+        for _ln in open(os.path.join(HERE, "tools", "state_suffix_tags.txt")):
+            _ln = _ln.strip()
+            if _ln: _state_suffix_tags.add(_ln)
+    except Exception:
+        pass
     if _probe["state_titled"]:
         EXTRA_LOC_SYNTH["country_name_construction_state_of_name"] = "State of $NAME$"
         EXTRA_LOC_SYNTH["country_name_construction_state_of_name_ADJ"] = "State of $NAME$"
+        _state_word = _eu5_loc_all.get("country_rank_state", "State")
+        EXTRA_LOC_SYNTH["country_name_construction_name_state"] = f"$NAME$ {_state_word}"
+        EXTRA_LOC_SYNTH["country_name_construction_name_state_ADJ"] = f"$NAME$ {_state_word}"
     for _tag in _probe["state_titled"]:
-        _constr_ins.append({"localization_key": ['"country_name_construction_state_of_name"'],
+        _skey = "country_name_construction_name_state" if _tag in _state_suffix_tags else "country_name_construction_state_of_name"
+        _constr_ins.append({"localization_key": ['"' + _skey + '"'],
+                            "trigger": [{"tag": ["@EU4@" + _tag]}]})
+    if _probe["stateless_people"]:
+        _people_word = _eu5_loc_all.get("country_rank_people", "People")
+        EXTRA_LOC_SYNTH["country_name_construction_people"] = f"$NAME$ {_people_word}"
+        EXTRA_LOC_SYNTH["country_name_construction_people_ADJ"] = f"$NAME$ {_people_word}"
+    for _tag in _probe["stateless_people"]:
+        _constr_ins.append({"localization_key": ['"country_name_construction_people"'],
                             "trigger": [{"tag": ["@EU4@" + _tag]}]})
     for _tag in _probe["plain_identity"]:
         # Shan/Mong polities: EU4 govname word is part of the base name
@@ -1204,8 +901,75 @@ def main():
     _horde_texts.sort(key=lambda x: x[0])
     _constr_ins.extend(t for _neg, t in _horde_texts)
     _horde_ins = len(_horde_texts)
+    # Specific-country construction rules (prefix/suffix templates
+    # in the construction entry; no dyn-entry name hardcodes):
+    # Trebizond at its start field (EU5 empire tier) takes the
+    # adjective construction (Trapezuntine Empire via TRE_ADJ loc);
+    # Ashikaga shogunate is a literal dynasty+shogunate template,
+    # other JAP empire forms use Empire of Japan; the Hansa league
+    # name is a literal template for republic HSA.
+    EXTRA_LOC_SYNTH["country_name_construction_tre_empire"] = f"$ADJ$ {_eu5_loc_all.get('rank_empire', 'Empire')}"
+    EXTRA_LOC_SYNTH["country_name_construction_tre_empire_ADJ"] = f"$ADJ$ {_eu5_loc_all.get('rank_empire', 'Empire')}"
+    _constr_ins.append({"localization_key": ['"country_name_construction_tre_empire"'],
+                        "trigger": [{"tag": ["@EU4@TRE"]}]})
+    _dyn_ash = pf.DYNASTY_MAP.get("ashikaga_dynasty", "Ashikaga")
+    _shog = _eu5_loc_all.get("rank_japanese_shogunate", "Shogunate")
+    EXTRA_LOC_SYNTH["country_name_construction_ashikaga_shogunate"] = f"{_dyn_ash} {_shog}"
+    EXTRA_LOC_SYNTH["country_name_construction_ashikaga_shogunate_ADJ"] = f"{_dyn_ash} {_shog}"
+    _constr_ins.append({"localization_key": ['"country_name_construction_ashikaga_shogunate"'],
+                        "trigger": [{"AND": [{"ruler_or_heir_if_regent.dynasty@OP@?=": [{"dynasty:ashikaga_dynasty@OP@?=": ["this"]}]},
+                                             {"has_reform": ["government_reform:shogunate"]},
+                                             {"NOT": [{"tag": ["@EU4@JAP"]}]}]}]})
+    _constr_ins.append({"localization_key": ['"country_name_construction_prefix_rank_of_name"'],
+                        "trigger": [{"AND": [{"tag": ["@EU4@JAP"]},
+                                             {"country_rank_is_empire": ["yes"]}]}]})
+    EXTRA_LOC_SYNTH["country_name_construction_hsa_league"] = "Hanseatic League"
+    EXTRA_LOC_SYNTH["country_name_construction_hsa_league_ADJ"] = "Hanseatic League"
+    _constr_ins.append({"localization_key": ['"country_name_construction_hsa_league"'],
+                        "trigger": [{"AND": [{"tag": ["@EU4@HSA"]},
+                                             {"government_type": ["government_type:republic"]}]}]})
     generic_constr[1:1] = _constr_ins
-    report.append(f"construction: per-tag order={len(_probe['order'])} countyrep={len(_probe['countyrep'])} bishop={len(_probe['bishop_constr'])} horde={_horde_ins} plain_identity={len(_probe['plain_identity'])} state_titled={len(_probe['state_titled'])}")
+    report.append(f"construction: per-tag order={len(_probe['order'])} countyrep={len(_probe['countyrep'])} bishop={len(_probe['bishop_constr'])} horde={_horde_ins} plain_identity={len(_probe['plain_identity'])} state_titled={len(_probe['state_titled'])} stateless_people={len(_probe['stateless_people'])}")
+
+    # Exotic EU4 govname keys: culture-specific govname defs
+    # (hungarian/czech/slovak/georgian/scanian primary_culture, or
+    # the tag-keyed HRZ def) whose tier word differs from the
+    # generic tier word for that rank - Kiralysag/Kralovstvi/
+    # Samepo/Hercegseg style. Shipped as tools/exotic_govnames.txt;
+    # the shim falls through to the rank entry for these instead of
+    # showing them (next applicable rule decides: Kingdom for
+    # Christians, Sultanate for Muslims, by the rank entry data).
+    import audit_strings as _Aex
+    _ex_entries, _ex_loc_of, _ex_dyn = _Aex.load_name_simulator()
+    def _find_leaves(node, keyname, out):
+        if isinstance(node, dict):
+            for kk, vv in node.items():
+                if kk.split("@OP@")[0] == keyname:
+                    out.append(str(_Aex.pf.scalar(vv[0]) if isinstance(vv, list) and vv else vv))
+                _find_leaves(vv, keyname, out)
+        elif isinstance(node, list):
+            for x in node:
+                _find_leaves(x, keyname, out)
+    _generic_tier = {0: _ex_loc_of("COUNTY"), 1: _ex_loc_of("DUCHY"),
+                     2: _ex_loc_of("KINGDOM"), 3: _ex_loc_of("EMPIRE")}
+    _exotic_keys = []
+    for _gv in _Aex.GOVNAME_DEFS:
+        _cults, _tags = [], []
+        _find_leaves(_gv.get("trigger", {}), "primary_culture", _cults)
+        _find_leaves(_gv.get("trigger", {}), "tag", _tags)
+        if not (any(c in _cults for c in ("hungarian", "czech", "slovak", "georgian", "scanian")) or "HRZ" in _tags):
+            continue
+        _rank = _gv.get("rank", [None])[0] if _gv.get("rank") else None
+        if not isinstance(_rank, dict):
+            continue
+        for _r, _kv in _rank.items():
+            _k = str(_Aex.pf.scalar(_kv)).strip('"')
+            _v = _ex_loc_of(_k)
+            if _v and _v.casefold() != _generic_tier.get(int(_r), "").casefold() and _k not in _exotic_keys:
+                _exotic_keys.append(_k)
+    with open(os.path.join(HERE, "tools", "exotic_govnames.txt"), "w") as _f:
+        _f.write("\n".join(sorted(_exotic_keys)) + "\n")
+    report.append(f"govnames: exotic keys={len(_exotic_keys)}")
 
     _constr_before = len(out_lines)
     emit_generic("country_name_construction", generic_constr, "construction", allow_duplicate_keys=True)
@@ -1300,7 +1064,7 @@ def main():
         if not _lk:
             continue
         _k = str(scalar(_lk[0])).strip('"')
-        if "bishopric" in _k or "daimyo" in _k or "timurid" in _k:
+        if "bishopric" in _k or "daimyo" in _k or "timurid" in _k or _k.startswith("rank_japanese_"):
             _flavour_texts.append(_t)
     # Timurid prince texts are tier-exact in EU5 but porter rank
     # translation is >=-threshold: guard kingdom/duchy texts with
@@ -1321,6 +1085,14 @@ def main():
                     _guards.append({"country_rank_is_kingdom": ["yes"]})
                     _guards.append({"country_rank_is_empire": ["yes"]})
                 _t["trigger"][0]["NOT"] = _guards
+        if _k == "rank_japanese_shogunate" and _t.get("trigger"):
+            # JAP (Imperial Japan) is not the Ashikaga shogunate: keep
+            # the Shogunate rank word off JAP so it reads Empire of
+            # Japan via the generic empire construction rule.
+            _blk = scalar(_t["trigger"][0])
+            if isinstance(_blk, dict):
+                _t["trigger"] = [_copy.deepcopy(_blk)]
+                _t["trigger"][0]["NOT"] = _t["trigger"][0].get("NOT", []) + [{"tag": ["JAP"]}]
     # Timurid/bishopric flavour texts rely on EU5 file order
     # (empire -> kingdom -> duchy -> county sections, first match wins)
     # for exact-tier selection, as in the rank entry.

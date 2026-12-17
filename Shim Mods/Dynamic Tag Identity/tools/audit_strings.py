@@ -192,6 +192,10 @@ def eu4_govname_key(tag, ctx):
         # grants every monarchy-mechanic country; simulator reform sets
         # from history heads carry e.g. feudalism_reform instead.
         ctx2["reforms"] = set(ctx2.get("reforms", set())) | {"monarchy_mechanic"}
+    if tag == "JAP":
+        # shogunate is JAP's implicit starting reform (its history
+        # head lists only feudalism_reform); ASK lists it explicitly.
+        ctx2["reforms"] = set(ctx2.get("reforms", set())) | {"shogunate"}
     if ctx2.get("gov") == "tribal":
         # tribe_mechanic likewise: basic reform behind the tribal
         # govname defs (TRIBE/CHIEFDOM/TRIBAL_KINGDOM ladder).
@@ -262,6 +266,13 @@ try:
 except Exception:
     pass
 _DEV_TIER_STEP = int(SHIM_CFG.get("dev_tier_step", "100"))
+EXOTIC_GOVNAMES = set()
+try:
+    for _ln in open(os.path.join(HERE, "tools", "exotic_govnames.txt")):
+        _ln = _ln.strip()
+        if _ln: EXOTIC_GOVNAMES.add(_ln)
+except Exception:
+    pass
 # (reeval/plain-guard pattern lists removed: those cases are now
 # per-tag texts in the generated entries, see port_eu5_names probe.)
 RANK_FLOORS = {}
@@ -614,6 +625,8 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     # flavour bands test has_reform = monarchy_mechanic in-engine.
     if ctx.get("gov") == "monarchy":
         ctx["reforms"] = set(ctx.get("reforms", set())) | {"monarchy_mechanic"}
+    if tag == "JAP":
+        ctx["reforms"] = set(ctx.get("reforms", set())) | {"shogunate"}
     if ctx.get("gov") == "tribal":
         ctx["reforms"] = set(ctx.get("reforms", set())) | {"tribe_mechanic"}
     # Virtual EU5 rank from EU4's own government-name picker (mirrors
@@ -662,7 +675,7 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     # phrases keep EU5 rank text. If it fires, it wins over govname.
     _flavour_entry = entries.get("country_flavor")
     _fkey = entry_key(_flavour_entry, tag, ctx) if _flavour_entry else ""
-    _gov_override = bool(_gnkey) and _gnkey != "nogovernmentname" and not _fkey
+    _gov_override = bool(_gnkey) and _gnkey != "nogovernmentname" and not _fkey and _gnkey not in EXOTIC_GOVNAMES  # exotic govname words fall through to the rank entry
     if _fkey:
         rank_text = loc_of(_fkey)
     elif _gov_override:
