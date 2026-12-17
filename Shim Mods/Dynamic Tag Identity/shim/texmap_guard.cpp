@@ -5,6 +5,7 @@ using namespace dynname;
 #include <atomic>
 #include <cstdint>
 #include <sys/mman.h>
+#include <unistd.h>
 
 // Texmap array guards for the stubs' tail-jumps into the engine
 // originals. The originals dereference texmap+0x30 (tag->texture
@@ -18,8 +19,12 @@ using namespace dynname;
 // the exact element address before letting the stub tail. Return 0
 // (not ok) so the stub serves a safe default for that frame.
 static bool pageMapped(const void* addr) {
+    // mincore requires a page-aligned address (EINVAL otherwise);
+    // align down to the containing page before probing.
+    static const size_t ps = [] { long v = sysconf(_SC_PAGESIZE); return v > 0 ? (size_t)v : (size_t)4096; }();
+    const void* page = (const void*)((uintptr_t)addr & ~(ps - 1));
     unsigned char vec = 0;
-    return ::mincore(const_cast<void*>(addr), 1, &vec) == 0;
+    return ::mincore(const_cast<void*>(page), 1, &vec) == 0;
 }
 extern "C" int dynflag_arr30Ok(void* texmap, int idx) {
     try {
