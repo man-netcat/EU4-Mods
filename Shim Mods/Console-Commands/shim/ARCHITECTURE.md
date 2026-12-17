@@ -58,12 +58,15 @@ addresses) lives in `engine_api.h`; logic files use named constants.
 ## Loading
 
 `ConsoleConfig` loads `tools/console_commands.txt` under a uniform
-load-once-when-ready policy: attempts on first use (including from
-`name()`/`desc()`), stays on built-in defaults while VFS/files aren't
-ready, retries until loaded, logs once when data lands. The registry
-re-applies config names/descriptions over the built-in defaults via
-`ensureApplied` on first command execution. This shim runs on the
-engine's command thread only — no locking anywhere by design.
+load-once-when-ready policy: stays on built-in defaults while VFS/files
+aren't ready, retries until loaded, logs once when data lands. One
+init-safety exception: `name()`/`desc()` never trigger a load, because
+installers call them from the preload constructor before the engine VFS
+is safe to touch (that ordering previously crashed startup). Loading is
+triggered at first command execution (`ensureApplied` / `govAliasFor`),
+which reapplies config names/descriptions over the built-in defaults.
+This shim runs on the engine's command thread only — no locking
+anywhere by design.
 
 ## Extending: adding a command
 

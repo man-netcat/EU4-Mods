@@ -35,13 +35,15 @@ void ConsoleConfig::ensureLoaded() {
     logline("console-config: %zu commands, %zu aliases loaded", names_.size(), govAliases_.size());
 }
 const char* ConsoleConfig::name(const char* id, const char* dflt) {
-    ensureLoaded();
+    // Deliberately does not load: installers call this from the
+    // preload constructor, before the engine VFS is safe to touch.
+    // Loading happens at first command execution (ensureApplied /
+    // govAliasFor), which reapplies names/descs over these defaults.
     auto it = names_.find(id);
     return it == names_.end() ? dflt : it->second.c_str();
 }
 const char* ConsoleConfig::desc(const char* id, const char* dflt) {
-    ensureLoaded();
-    auto it = descs_.find(id);
+    auto it = descs_.find(id); // see name(): no load here (init-time safety)
     return it == descs_.end() ? dflt : it->second.c_str();
 }
 

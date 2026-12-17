@@ -27,14 +27,18 @@ static void testConfig() {
     VfsApi vfs; vfs.vfsGetLoc2 = &fakeVfsLoc;
     ConsoleConfig cfg(vfs);
     CHECK(cfg.loaded() == false);
-    // name()/desc() trigger the lazy load (uniform policy).
+    // name()/desc() must NOT load (called from preload init before
+    // the engine VFS is ready): defaults until first execution-time load.
     const char* nm = cfg.name("change_rank", "fallback_name");
-    CHECK(nm != nullptr && std::string(nm).size() > 0);
+    CHECK(std::string(nm) == "fallback_name");
+    CHECK(cfg.loaded() == false);
+    // govAliasFor triggers the lazy load (execution-time path).
+    std::string alias;
+    cfg.govAliasFor("native_council", alias);
     CHECK(cfg.loaded());
     CHECK(std::string(cfg.name("no_such_command_xyz", "fallback_name")) == "fallback_name");
     const char* ds = cfg.desc("change_rank", "fallback_desc");
     CHECK(ds != nullptr && std::string(ds).find("rank") != std::string::npos);
-    std::string alias;
     CHECK(cfg.govAliasFor("native_council", alias));
     CHECK(alias == "native");
     CHECK(!cfg.govAliasFor("no_such_alias_xyz", alias));
