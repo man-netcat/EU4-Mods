@@ -162,10 +162,19 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("GRA", dynasty="Smith"),
                          ('GRA', 'Emirate of Granada'))
 
-    def test_MOR_marinid_dynasty_wattasid_title(self):
-        # Wattasid dynasty texts are keyed to the EU4 Marinid dynasty.
+    def test_MOR_marinid_dynasty_marinid_title(self):
+        # EU5 kingdom-section order: marinids text (dynasty Marinid)
+        # precedes wattasids text (also keyed to Marinid dynasty) and
+        # wins first-match, as in EU5.
         self.assertEqual(self.pick("MOR", dynasty="Marinid"),
-                         ('MOR', 'Wattasid Sultanate of Morocco'))
+                         ('MOR', 'Marinid Sultanate of Morocco'))
+
+    def test_NOG_tier_suffixes(self):
+        # EU5-1444 nogai horde rules ported as construction templates:
+        # stem Nogai + Yurt at county/duchy, Horde at kingdom/empire.
+        self.assertEqual(self.pick("NOG", rank=1), ('NOG', 'Nogai Yurt'))
+        self.assertEqual(self.pick("NOG", rank=2), ('NOG', 'Nogai Horde'))
+        self.assertEqual(self.pick("NOG", rank=3), ('NOG', 'Nogai Horde'))
 
     def test_MOR_other_dynasty_plain_sultanate(self):
         self.assertEqual(self.pick("MOR", dynasty="Smith"),

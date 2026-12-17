@@ -793,13 +793,6 @@ defined_text = {
 	name = NOG
 
 	text = {
-		localisation_key = NOG_horde
-		trigger = {
-		has_reform = steppe_horde
-		}
-	}
-
-	text = {
 		localisation_key = NOG
 	}
 
@@ -1498,6 +1491,14 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_empire_jurchen
+		trigger = {
+		government_rank = 3
+		primary_culture = manchu
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_seven_kingdoms
 		trigger = {
 		OR = { government_rank = 3 government_rank = 2 }
@@ -1533,6 +1534,16 @@ defined_text = {
 		localisation_key = rank_empire_muslim_mamluk
 		trigger = {
 		tag = MAM
+		government_rank = 3
+		religion_group = muslim
+		}
+	}
+
+	text = {
+		localisation_key = rank_empire_muslim_marinids
+		trigger = {
+		tag = MOR
+		OR = { dynasty = "Marinid" AND = { has_regency = yes dynasty = "Marinid" } }
 		government_rank = 3
 		religion_group = muslim
 		}
@@ -1943,6 +1954,16 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_kingdom_muslim_marinids
+		trigger = {
+		tag = MOR
+		OR = { dynasty = "Marinid" AND = { has_regency = yes dynasty = "Marinid" } }
+		government_rank = 2
+		religion_group = muslim
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_muslim_wattasids
 		trigger = {
 		tag = MOR
@@ -2022,6 +2043,14 @@ defined_text = {
 		trigger = {
 		government_rank = 2
 		OR = { tag = ARA tag = CAS AND = { tag = BOH is_year = 9999 } }
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_jurchen
+		trigger = {
+		government_rank = 2
+		primary_culture = manchu
 		}
 	}
 
@@ -2235,10 +2264,30 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_muslim_marinids
+		trigger = {
+		tag = MOR
+		OR = { dynasty = "Marinid" AND = { has_regency = yes dynasty = "Marinid" } }
+		government_rank = 1
+		religion_group = muslim
+		}
+	}
+
+	text = {
 		localisation_key = rank_duchy_muslim_wattasids
 		trigger = {
 		tag = MOR
 		OR = { dynasty = "Marinid" AND = { has_regency = yes dynasty = "Marinid" } }
+		government_rank = 1
+		religion_group = muslim
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_muslim_saadis
+		trigger = {
+		tag = MOR
+		OR = { dynasty = "Saadi" AND = { has_regency = yes dynasty = "Saadi" } }
 		government_rank = 1
 		religion_group = muslim
 		}
@@ -2327,6 +2376,14 @@ defined_text = {
 		government_rank = 1
 		OR = { tag = LAN tag = TUS tag = LIT }
 		is_year = 9999
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_jurchen
+		trigger = {
+		government_rank = 1
+		primary_culture = manchu
 		}
 	}
 
@@ -2533,6 +2590,14 @@ defined_text = {
 		localisation_key = rank_county_bailiwick
 		trigger = {
 		tag = JER
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_jurchen
+		trigger = {
+		NOT = { government_rank = 1 }
+		primary_culture = manchu
 		}
 	}
 
@@ -3587,6 +3652,14 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_empire_jurchen_prefix
+		trigger = {
+		government_rank = 3
+		primary_culture = manchu
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_seven_kingdoms_prefix
 		trigger = {
 		OR = { government_rank = 3 government_rank = 2 }
@@ -3622,6 +3695,16 @@ defined_text = {
 		localisation_key = rank_empire_muslim_mamluk_prefix
 		trigger = {
 		tag = MAM
+		government_rank = 3
+		religion_group = muslim
+		}
+	}
+
+	text = {
+		localisation_key = rank_empire_muslim_marinids_prefix
+		trigger = {
+		tag = MOR
+		OR = { dynasty = "Marinid" AND = { has_regency = yes dynasty = "Marinid" } }
 		government_rank = 3
 		religion_group = muslim
 		}
@@ -4031,6 +4114,16 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_kingdom_muslim_marinids_prefix
+		trigger = {
+		tag = MOR
+		OR = { dynasty = "Marinid" AND = { has_regency = yes dynasty = "Marinid" } }
+		government_rank = 2
+		religion_group = muslim
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_muslim_wattasids_prefix
 		trigger = {
 		tag = MOR
@@ -4110,6 +4203,14 @@ defined_text = {
 		trigger = {
 		government_rank = 2
 		OR = { tag = ARA tag = CAS AND = { tag = BOH is_year = 9999 } }
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_jurchen_prefix
+		trigger = {
+		government_rank = 2
+		primary_culture = manchu
 		}
 	}
 
@@ -4323,10 +4424,30 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_muslim_marinids_prefix
+		trigger = {
+		tag = MOR
+		OR = { dynasty = "Marinid" AND = { has_regency = yes dynasty = "Marinid" } }
+		government_rank = 1
+		religion_group = muslim
+		}
+	}
+
+	text = {
 		localisation_key = rank_duchy_muslim_wattasids_prefix
 		trigger = {
 		tag = MOR
 		OR = { dynasty = "Marinid" AND = { has_regency = yes dynasty = "Marinid" } }
+		government_rank = 1
+		religion_group = muslim
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_muslim_saadis_prefix
+		trigger = {
+		tag = MOR
+		OR = { dynasty = "Saadi" AND = { has_regency = yes dynasty = "Saadi" } }
 		government_rank = 1
 		religion_group = muslim
 		}
@@ -4415,6 +4536,14 @@ defined_text = {
 		government_rank = 1
 		OR = { tag = LAN tag = TUS tag = LIT }
 		is_year = 9999
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_jurchen_prefix
+		trigger = {
+		government_rank = 1
+		primary_culture = manchu
 		}
 	}
 
@@ -4621,6 +4750,14 @@ defined_text = {
 		localisation_key = rank_county_bailiwick_prefix
 		trigger = {
 		tag = JER
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_jurchen_prefix
+		trigger = {
+		NOT = { government_rank = 1 }
+		primary_culture = manchu
 		}
 	}
 

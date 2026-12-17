@@ -61,7 +61,7 @@ MYR(YER): key=udege_yeren UNMAPPED (culture udege_culture)
 MYR: bound=YER texts=1
 NGA: bound=None texts=2
 NJR: bound=None texts=2
-NOG: bound=NOG texts=2
+NOG: bound=NOG texts=1
 NOV: bound=None texts=2
 NUM: bound=None texts=2
 ORM: bound=None texts=2
@@ -97,7 +97,7 @@ WLS: bound=WLS texts=3
 WOL: bound=None texts=2
 YAO: bound=None texts=2
 construction: synthesized identity texts=7+tribe
-construction: per-tag order=3 countyrep=10 bishop=15
+construction: per-tag order=3 countyrep=10 bishop=15 horde=3
 construction: key=polynesian_empire_construction UNMAPPED (or all-unmapped)
 construction: key=oceania_construction PLACEHOLDER-LOC dropped
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform warring_state)
@@ -106,7 +106,7 @@ construction: key=country_name_vychegda_perm PLACEHOLDER-LOC dropped
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform turkoman_confederation)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform shamkhalate)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform utsmiate)
-construction: texts=61
+construction: texts=64
 rank: key=country_rank_people UNMAPPED (country_type)
 rank: key=country_rank_colony_viceroyalty UNMAPPED (overlord)
 rank: key=rank_county_governorate UNMAPPED (subject_type governorate)
@@ -135,9 +135,7 @@ rank: key=rank_empire_tribe UNMAPPED (govtype tribe)
 rank: key=rank_empire_mali UNMAPPED (culture mandinka)
 rank: key=rank_empire_inca UNMAPPED (language quechuan_language)
 rank: key=rank_empire_aymara UNMAPPED (language aymara_language)
-rank: key=rank_empire_jurchen UNMAPPED (culture jurchen_culture)
 rank: key=rank_empire_korean UNMAPPED (or all-unmapped)
-rank: key=rank_empire_muslim_marinids PLACEHOLDER-LOC dropped
 rank: key=rank_sheep_confederation UNMAPPED (reform turkoman_confederation)
 rank: key=rank_empire_warring_state UNMAPPED (reform warring_state)
 rank: key=rank_warring_state UNMAPPED (reform warring_state)
@@ -166,14 +164,12 @@ rank: key=rank_kingdom_kanem UNMAPPED (culture kanembu_culture)
 rank: key=rank_kingdom_mali UNMAPPED (culture mandinka)
 rank: key=rank_kingdom_mutapa UNMAPPED (has_government_name)
 rank: key=rank_kingdom_russian_prince UNMAPPED (language east_slavic_language)
-rank: key=rank_kingdom_muslim_marinids PLACEHOLDER-LOC dropped
 rank: key=rank_kingdom_indian UNMAPPED (or all-unmapped)
 rank: key=rank_kingdom_celtic_welsh UNMAPPED (reform celtic_traditions_reform)
 rank: key=rank_kingdom_celtic UNMAPPED (reform celtic_traditions_reform)
 rank: key=rank_kingdom_ethiopia UNMAPPED (language ethiopic_language)
 rank: key=rank_kingdom_inca UNMAPPED (language quechuan_language)
 rank: key=rank_kingdom_aymara UNMAPPED (language aymara_language)
-rank: key=rank_kingdom_jurchen UNMAPPED (culture jurchen_culture)
 rank: key=rank_japanese_clan UNMAPPED (reform japanese_clan)
 rank: key=rank_kingdom_vietnamese UNMAPPED (language vietnamese_language)
 rank: key=rank_duchy_nutsaldom UNMAPPED (reform nutsaldom)
@@ -202,8 +198,6 @@ rank: key=rank_duchy_bosnian_banate UNMAPPED (language serbo_croatian_language)
 rank: key=rank_duchy_voivode UNMAPPED (or all-unmapped)
 rank: key=rank_duchy_grand_principality_slavic UNMAPPED (or all-unmapped)
 rank: key=rank_duchy_principality_slavic UNMAPPED (or all-unmapped)
-rank: key=rank_duchy_muslim_marinids PLACEHOLDER-LOC dropped
-rank: key=rank_duchy_muslim_saadis UNMAPPED (dynasty saadisid_dynasty)
 rank: key=rank_duchy_indian UNMAPPED (or all-unmapped)
 rank: key=rank_duchy_electorate UNMAPPED (international_organization:hre)
 rank: key=rank_duchy_ethiopia UNMAPPED (language ethiopic_language)
@@ -211,7 +205,6 @@ rank: key=rank_duchy_kanem UNMAPPED (culture kanembu_culture)
 rank: key=rank_duchy_mali UNMAPPED (culture mandinka)
 rank: key=rank_duchy_inca UNMAPPED (language quechuan_language)
 rank: key=rank_duchy_aymara UNMAPPED (language aymara_language)
-rank: key=rank_duchy_jurchen UNMAPPED (culture jurchen_culture)
 rank: key=rank_duchy_vietnamese UNMAPPED (language vietnamese_language)
 rank: key=rank_duchy_russian_prince UNMAPPED (language east_slavic_language)
 rank: key=rank_duchy_nahua UNMAPPED (group nahua_group)
@@ -238,12 +231,11 @@ rank: key=rank_county_kanem UNMAPPED (culture kanembu_culture)
 rank: key=rank_county_mali UNMAPPED (culture mandinka)
 rank: key=rank_county_inca UNMAPPED (language quechuan_language)
 rank: key=rank_county_aymara UNMAPPED (language aymara_language)
-rank: key=rank_county_jurchen UNMAPPED (culture jurchen_culture)
 rank: key=rank_county_vietnamese UNMAPPED (language vietnamese_language)
 rank: key=rank_county_nahua UNMAPPED (group nahua_group)
 rank: key=rank_county_barangay UNMAPPED (language  ['language_family:philippine_language_family']}))
 rank: key=rank_county_thai UNMAPPED (group thai_group)
-rank: texts=144
+rank: texts=152
 flavorprefix: per-tag empty texts=104
 flavorprefix: key=rank_prefix_none UNMAPPED (reform nutsaldom)
 flavorprefix: key=rank_prefix_none UNMAPPED (reform shamkhalate)
@@ -260,7 +252,7 @@ flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform utsmiate)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform nutsaldom)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform shamkhalate)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform utsmiate)
-flavorprefix: texts=241
+flavorprefix: texts=249
 flavor: per-tag bishopric texts=64
 flavor: key=rank_empire_timurid_prince UNMAPPED (character:tim_shahrukh_mirza)
 flavor: key=rank_empire_timurid_prince_gurkani UNMAPPED (character:tim_shahrukh_mirza)

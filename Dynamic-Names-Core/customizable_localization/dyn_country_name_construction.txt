@@ -270,6 +270,33 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = country_name_construction_horde_nogai_horde
+		trigger = {
+		has_reform = steppe_horde
+		primary_culture = nogaybak
+		OR = { government_rank = 2 government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_horde_yurt_confederation
+		trigger = {
+		is_emperor = yes
+		primary_culture = nogaybak
+		OR = { government_rank = 1 NOT = { government_rank = 1 } }
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_horde_yurt
+		trigger = {
+		has_reform = steppe_horde
+		primary_culture = nogaybak
+		OR = { government_rank = 1 NOT = { government_rank = 1 } }
+		}
+	}
+
+	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
 		tag = AVE

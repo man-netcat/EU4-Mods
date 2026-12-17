@@ -2448,7 +2448,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ZTA', self.defs)
 
     def test_MOR_1444_start(self):
-        self.assertEqual(self.picks.get('MOR'), ('MOR', 'Wattasid Sultanate of Morocco'))
+        self.assertEqual(self.picks.get('MOR'), ('MOR', 'Marinid Sultanate of Morocco'))
         self.assertIn('MOR', self.defs)
 
     def test_MOS_1444_start(self):
@@ -2622,7 +2622,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CNG', self.defs)
 
     def test_NOG_1444_start(self):
-        self.assertEqual(self.picks.get('NOG'), ('NOG', 'Nogai Horde Khanate'))
+        self.assertEqual(self.picks.get('NOG'), ('NOG', 'Nogai Horde'))
         self.assertIn('NOG', self.defs)
 
     def test_NOL_1444_start(self):

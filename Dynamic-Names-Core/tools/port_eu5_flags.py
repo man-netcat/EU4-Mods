@@ -630,6 +630,52 @@ def _inv_bound():
 
 INV_BOUND = _inv_bound()
 
+_EU4_CULT_BY_NAME = None
+_EU5_CULT_NAMES = None
+
+def _culture_loc_names(paths, restrict=None):
+    out = {}
+    for p in paths:
+        for line in open(p, encoding="utf-8-sig", errors="ignore"):
+            m = re.match(r'\s*([A-Za-z0-9_]+):\d*\s+"((?:[^"\\]|\\.)*)"', line)
+            if m and (restrict is None or m.group(1) in restrict):
+                out.setdefault(m.group(1), m.group(2))
+    return out
+
+def _eu4_cultures_by_name():
+    """EU4 culture loc name (casefolded) -> culture id, from EU4 loc."""
+    global _EU4_CULT_BY_NAME
+    if _EU4_CULT_BY_NAME is None:
+        by_id = _culture_loc_names(sorted(glob.glob(f"{EU4_GAME}/localisation/*_l_english.yml")), EU4_CULTURES)
+        _EU4_CULT_BY_NAME = {}
+        for cid in sorted(by_id):
+            _EU4_CULT_BY_NAME.setdefault(by_id[cid].casefold(), cid)
+    return _EU4_CULT_BY_NAME
+
+def _eu5_culture_names():
+    """EU5 culture id -> loc name, from EU5 (+1444 mod) loc."""
+    global _EU5_CULT_NAMES
+    if _EU5_CULT_NAMES is None:
+        paths = sorted(glob.glob(f"{EU5_GAME}/main_menu/localization/english/*.yml")) \
+            + sorted(glob.glob(f"{EU5_MOD}/main_menu/localization/english/*.yml"))
+        _EU5_CULT_NAMES = _culture_loc_names(paths)
+    return _EU5_CULT_NAMES
+
+def _map_eu5_culture(name):
+    """EU5 culture id -> EU4 culture id by alias/exact match, else by
+    loc-name equality (EU5 nogai \"Nogai\" <-> EU4 nogaybak \"Nogai\").
+    No per-culture rules: the mapping is derived from both games' loc."""
+    base = name[:-8] if name.endswith("_culture") else name
+    if base in CULTURE_ALIASES and CULTURE_ALIASES[base] in EU4_CULTURES:
+        return CULTURE_ALIASES[base]
+    if name in EU4_CULTURES: return name
+    if base in EU4_CULTURES: return base
+    ename = _eu5_culture_names().get(base) or _eu5_culture_names().get(name)
+    if ename:
+        hit = _eu4_cultures_by_name().get(ename.casefold())
+        if hit: return hit
+    return None
+
 def _tag_leaves(x, kind="tag"):
     """EU4 leaf conds for an EU5 tag code (remapped via INV_BOUND).
     A leading "@EU4@" marks an already-EU4 tag: emit it verbatim
@@ -835,9 +881,8 @@ def translate_cond(key, op, val, depth, seen):
             raise Unmapped(f"religion {_rn}")
         if _tv.startswith("culture:"):
             _cn = _tv.split(":", 1)[1]
-            _cb = _cn[:-8] if _cn.endswith("_culture") else _cn
-            _cb = CULTURE_ALIASES.get(_cb, _cb)
-            if _cb in EU4_CULTURES: return [f"primary_culture = {_cb}"]
+            _mapped = _map_eu5_culture(_cn)
+            if _mapped: return [f"primary_culture = {_mapped}"]
             raise Unmapped(f"culture {_cn}")
         if _tv.startswith("c:"):
             return _tag_leaves(_tv[2:], "tag")
@@ -849,9 +894,8 @@ def translate_cond(key, op, val, depth, seen):
     if key.endswith("ruler.culture"):
         _cv = str(scalar(val))
         _cn = _cv.split(":", 1)[1] if ":" in _cv else _cv
-        _cb = _cn[:-8] if _cn.endswith("_culture") else _cn
-        _cb = CULTURE_ALIASES.get(_cb, _cb)
-        if _cb in EU4_CULTURES: return [f"primary_culture = {_cb}"]
+        _mapped = _map_eu5_culture(_cn)
+        if _mapped: return [f"primary_culture = {_mapped}"]
         raise Unmapped(f"ruler culture {_cn}")
     if key in ("is_regent", "has_regent"):
         return [f"has_regency = {scalar(val)}"]
@@ -1041,12 +1085,8 @@ def translate_cond(key, op, val, depth, seen):
         # -> swiss deliberately NOT aliased: it resurrects county-canton
         # rank texts that mis-title TTL in the offline simulator.)
         # (CULTURE_ALIASES defined at module level.)
-        base = name[:-8] if name.endswith("_culture") else name
-        if base in CULTURE_ALIASES and CULTURE_ALIASES[base] in EU4_CULTURES:
-            return [f"primary_culture = {CULTURE_ALIASES[base]}"]
-        if name in EU4_CULTURES: return [f"primary_culture = {name}"]
-        if name.endswith("_culture") and name[:-8] in EU4_CULTURES:
-            return [f"primary_culture = {name[:-8]}"]
+        _mapped = _map_eu5_culture(name)
+        if _mapped: return [f"primary_culture = {_mapped}"]
         raise Unmapped(f"culture {name}")
     if key == "has_culture_group":
         v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v

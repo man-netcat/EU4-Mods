@@ -244,7 +244,7 @@ TVE	Tver	Tverian	rank_duchy	Principality	country_name_construction_prefix_rank_o
 UKR	Ruthenia	Ruthenian	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Ruthenian Empire	hist
 YAR	Yaroslavl	Yaroslavlian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Yaroslavl	hist
 ZAZ	Zaporizhia	Zaporozhian	rank_kingdom_republic	Grand Hetmanate	country_name_construction_prefix_rank_of_name	Grand Hetmanate of Zaporizhia	hist
-NOG	Nogai Horde	Nogai Horde	rank_kingdom_horde	Khanate	country_name_construction_prefix_name_horde	Nogai Horde Khanate	hist
+NOG	Nogai	Nogai	rank_kingdom_horde	Khanate	country_name_construction_horde_nogai_horde	Nogai Horde	hist
 SIB	Taibugids	Taibugid	rank_kingdom_horde	Khanate	country_name_construction_prefix_name_horde	Taibugid Khanate	hist
 PLT	Polotsk	Polotskian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Polotsk	hist
 PRM	Perm	Permian	rank_duchy	Princedom	country_name_great_perm	Great Perm	hist
@@ -302,7 +302,7 @@ RUM	Rûm	Rûmi	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate
 ALG	Algiers	Algerian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Algiers	hist
 FEZ	Fez	Fezzan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Fez	hist
 MAM	Egypt	Egyptian	rank_kingdom_muslim_mamluk	Sultanate	country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank	Mamlūk Sultanate of Egypt	hist
-MOR	Morocco	Moroccan	rank_kingdom_muslim_wattasids	Sultanate	country_name_construction_sultanate	Wattasid Sultanate of Morocco	hist
+MOR	Morocco	Moroccan	rank_kingdom_muslim_marinids	Sultanate	country_name_construction_sultanate	Marinid Sultanate of Morocco	hist
 TRP	Tripoli	Tripolitanian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Tripoli	hist
 TUN	Tunis	Tunisian	rank_kingdom_muslim_hafsids	Sultanate	country_name_construction_sultanate	Hafsid Sultanate of Tunis	hist
 EGY	Egypt	Egyptian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Egypt	hist
