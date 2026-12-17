@@ -41,7 +41,6 @@ const CString* hook_GetAdjective(const TagObj* self) {
 }
 
 
-using Fn_NeedsUpdate = bool (*)(void* self, const CString& folder, std::vector<CString>* files);
 bool hook_NeedsUpdate(void* self, const CString& folder, std::vector<CString>* files) {
     try {
         if (folder.find("flags") != std::string::npos) g_flags->registerVariants(self, files);
@@ -51,16 +50,8 @@ bool hook_NeedsUpdate(void* self, const CString& folder, std::vector<CString>* f
     return orig_NeedsUpdate(self, folder, files);
 }
 
-struct ResolvedFlag {
-    int fake = -1;
-    void* tex = nullptr;
-    std::string key;
-};
-
 
 // ---- inline hook machinery ----
-unsigned char* lowPage_ = nullptr;
-
 bool rel32Fits(uintptr_t from, uintptr_t to) {
     int64_t d = (int64_t)to - (int64_t)(from + 5);
     return d >= INT32_MIN && d <= INT32_MAX;

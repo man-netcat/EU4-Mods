@@ -86,6 +86,5 @@ private:
     std::map<std::string, void*> gpuCache_;
     std::set<std::string> eu4ctxStems_;
     std::vector<Slot> slots_;
-    std::map<std::string, int> variantRegistry_;
 };
 } // namespace dynname
