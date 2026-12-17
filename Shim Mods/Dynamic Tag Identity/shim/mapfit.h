@@ -3,6 +3,7 @@
 #include "modroot.h"
 #include "types.h"
 #include <array>
+#include <mutex>
 #include <climits>
 #include <map>
 #include <string>
@@ -40,5 +41,6 @@ private:
     bool fontTried_ = false, fontOk_ = false;
     bool fontMissingLogged_ = false;
     std::map<int, BlobStat> blobCache_;
+    std::mutex mu_;
 };
 } // namespace dynname

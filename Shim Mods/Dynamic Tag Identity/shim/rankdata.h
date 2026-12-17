@@ -5,6 +5,7 @@
 #include "modroot.h"
 #include "types.h"
 #include <map>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -35,6 +36,7 @@ private:
     std::map<std::string, CString> govNameCache_;
     std::vector<std::string> exoticKeys_;
     bool exoticTried_ = false;
+    std::mutex mu_;
     bool exoticMissingLogged_ = false;
 };
 } // namespace dynname

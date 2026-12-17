@@ -43,10 +43,9 @@ struct Services {
     RankData ranks{engine.ranks, engine.country, config, root, loc};
     Transliterate translit{root};
     MapFit mapfit{root};
-    std::mutex sharedMu;
-    NameResolver names{engine.country, loc, entries, config, floors, ranks, translit, mapfit, sharedMu};
+    NameResolver names{engine.country, loc, entries, config, floors, ranks, translit, mapfit};
     DynRuntime runtime;
-    FlagResolver flags{runtime, engine.country, engine.textures, entries, config, ranks, root, sharedMu};
+    FlagResolver flags{runtime, engine.country, engine.textures, entries, config, ranks, root};
 };
 } // namespace dynname
 

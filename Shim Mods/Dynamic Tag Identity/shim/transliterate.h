@@ -2,6 +2,7 @@
 #include "modroot.h"
 #include "types.h"
 #include <map>
+#include <mutex>
 #include <string>
 
 namespace dynname {
@@ -15,6 +16,7 @@ private:
     void ensureLoaded();
     ModRootProvider& root_;
     bool tried_ = false;
+    std::mutex mu_;
     bool missingLogged_ = false;
     std::map<int, std::string> table_;
 };

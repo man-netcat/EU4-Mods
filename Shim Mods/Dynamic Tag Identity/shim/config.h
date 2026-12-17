@@ -2,6 +2,7 @@
 #include "modroot.h"
 #include "types.h"
 #include <map>
+#include <mutex>
 #include <string>
 
 namespace dynname {
@@ -21,6 +22,7 @@ private:
     ModRootProvider& root_;
     bool loaded_ = false;
     bool missingLogged_ = false;
+    std::mutex mu_;
     std::map<std::string, std::string> values_;
     int throttleMs_ = 200;
     int devTierStep_ = 100;
@@ -39,5 +41,6 @@ private:
     ModRootProvider& root_;
     bool tried_ = false;
     std::map<std::string, int> floors_;
+    std::mutex mu_;
 };
 } // namespace dynname

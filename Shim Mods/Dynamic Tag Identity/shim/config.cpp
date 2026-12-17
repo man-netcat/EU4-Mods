@@ -6,6 +6,7 @@
 
 namespace dynname {
 void ShimConfig::ensureLoaded() {
+    std::lock_guard<std::mutex> lock(mu_);
     if (loaded_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
@@ -48,6 +49,7 @@ std::string ShimConfig::str(const char* key, const char* dflt) {
     return it == values_.end() ? std::string(dflt) : it->second;
 }
 void RankFloors::ensureLoaded() {
+    std::lock_guard<std::mutex> lock(mu_);
     if (tried_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;

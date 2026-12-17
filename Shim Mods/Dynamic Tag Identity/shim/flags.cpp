@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <sys/mman.h>
+#include <atomic>
 
 
 namespace dynname {
@@ -101,16 +102,18 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
     uint64_t now = nowMs();
     if (slot.valid && now - slot.lastMs < (uint64_t)config_.throttleMs()) {
         r.fake = slot.fakeIdx; r.tex = slot.custTex; r.key = slot.key;
+        r.packed = r.tex ? (1ULL << 63) : 0;
         runtime_.stub.fake = r.fake; runtime_.stub.tex = r.tex;
-        runtime_.stub.packed = r.tex ? (1ULL << 63) : 0;
+        runtime_.stub.packed = r.packed;
         return r;
     }
     auto finish = [&](ResolvedFlag rr) {
         slot.key = rr.key; slot.fakeIdx = rr.fake; slot.custTex = rr.tex;
         slot.custKey = rr.tex ? rr.key : std::string();
         slot.valid = true; slot.lastMs = now;
+        rr.packed = rr.tex ? (1ULL << 63) : 0;
         runtime_.stub.fake = rr.fake; runtime_.stub.tex = rr.tex;
-        runtime_.stub.packed = rr.tex ? (1ULL << 63) : 0;
+        runtime_.stub.packed = rr.packed;
         return rr;
     };
     void* country = countries_.countryByIndex(tagIdx, nullptr);
@@ -197,8 +200,7 @@ void* FlagResolver::getTexture(void* texmap, int tagIdx) {
     return resolveWithLock(texmap, tagIdx).tex;
 }
 uint64_t FlagResolver::getFlagPacked(void* texmap, int tagIdx) {
-    resolveWithLock(texmap, tagIdx);
-    return runtime_.stub.packed;
+    return resolveWithLock(texmap, tagIdx).packed;
 }
 int FlagResolver::resolve(int tagIdx) {
     return resolveWithLock(nullptr, tagIdx).fake;
@@ -252,9 +254,8 @@ extern "C" int dynflag_tagIndexGuard(void* texmap, int idx) {
     int div = *reinterpret_cast<int*>((char*)texmap + 0x58);
     bool mapped = arr && pageMapped((char*)arr + (size_t)(idx < 0 ? 0 : idx) * 4);
     if (!arr || idx < 0 || idx >= 65536 || div == 0 || !mapped) {
-        static int s_logged = 0;
-        if (s_logged < 100) {
-            ++s_logged;
+        static std::atomic<int> s_logged{0};
+        if (s_logged.fetch_add(1) < 100) {
             logline("tagindex-guard block: texmap=%p arr30=%p idx=%d div=%d mapped=%d f34=%d f38=%d",
                     texmap, arr, idx, div, (int)mapped,
                     *reinterpret_cast<int*>((char*)texmap + 0x34),

@@ -10,6 +10,7 @@ CString LocDb::localized(const std::string& key) {
 // no pairs returns "" (or worse) for values containing $VAR$ refs, so
 // templates are read verbatim from our generated loc file instead.
 void LocDb::ensureLoaded() {
+    std::lock_guard<std::mutex> lock(mu_);
     if (tried_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;

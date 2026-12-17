@@ -20,9 +20,9 @@ namespace dynname {
 class NameResolver {
 public:
     NameResolver(const CountryApi& countries, ILocDb& loc, IEntryEvaluator& entries, ShimConfig& config,
-                 RankFloors& floors, RankData& ranks, Transliterate& translit, MapFit& mapfit, std::mutex& mu)
+                 RankFloors& floors, RankData& ranks, Transliterate& translit, MapFit& mapfit)
         : countries_(countries), loc_(loc), entries_(entries), config_(config), floors_(floors),
-          ranks_(ranks), translit_(translit), mapfit_(mapfit), mu_(mu) {}
+          ranks_(ranks), translit_(translit), mapfit_(mapfit) {}
     const CString* resolve(const TagObj* tag, bool wantAdj, bool mapCtx = false);
 private:
     struct Slot {
@@ -45,7 +45,7 @@ private:
     RankData& ranks_;
     Transliterate& translit_;
     MapFit& mapfit_;
-    std::mutex& mu_;
+    std::mutex mu_;
     std::vector<Slot> slots_;
     bool swept_ = false;
     const void* constrEntry_ = nullptr;

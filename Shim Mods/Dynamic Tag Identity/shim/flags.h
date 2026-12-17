@@ -44,10 +44,9 @@ extern "C" DynRuntime* dynflag_runtimePtr;
 class FlagResolver {
 public:
     FlagResolver(DynRuntime& runtime, const CountryApi& countries, const TextureApi& textures,
-                 IEntryEvaluator& entries, ShimConfig& config, RankData& ranks, ModRootProvider& root,
-                 std::mutex& mu)
+                 IEntryEvaluator& entries, ShimConfig& config, RankData& ranks, ModRootProvider& root)
         : runtime_(runtime), countries_(countries), textures_(textures), entries_(entries),
-          config_(config), ranks_(ranks), root_(root), mu_(mu) {}
+          config_(config), ranks_(ranks), root_(root) {}
     void* getTexture(void* texmap, int tagIdx);
     uint64_t getFlagPacked(void* texmap, int tagIdx);
     int resolve(int tagIdx);
@@ -65,6 +64,7 @@ private:
         int fake = -1;
         void* tex = nullptr;
         std::string key;
+        uint64_t packed = 0; // snapshot for stubs (sign bit set = custom tex)
     };
     void ensureLoaded();
     void* getOrCreateCustomTexture(const std::string& fileKey, void* texmap, const std::string& stem = "");
@@ -77,7 +77,7 @@ private:
     ShimConfig& config_;
     RankData& ranks_;
     ModRootProvider& root_;
-    std::mutex& mu_;
+    std::mutex mu_;
     std::mutex coaMu_;
     bool generated_ = false;
     bool manifestMissingLogged_ = false;

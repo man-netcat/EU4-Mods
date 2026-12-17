@@ -7,8 +7,9 @@ struct HookGuard {
     static thread_local bool inFlagHook;
     struct Scope {
         bool& flag;
-        explicit Scope(bool& f) : flag(f) { flag = true; }
-        ~Scope() { flag = false; }
+        bool prev;
+        explicit Scope(bool& f) : flag(f), prev(f) { flag = true; }
+        ~Scope() { flag = prev; }
         Scope(const Scope&) = delete;
         Scope& operator=(const Scope&) = delete;
     };

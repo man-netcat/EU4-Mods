@@ -35,6 +35,7 @@ static std::string exeDirPath() {
 }
 
 void MapFit::ensureGeometryLoaded() {
+    std::lock_guard<std::mutex> lock(mu_);
     if (geomTried_) return;
     std::string mapDir;
     for (const std::string& cand : {exeDirPath() + "/map/", std::string("map/")}) {
@@ -137,6 +138,7 @@ void MapFit::ensureGeometryLoaded() {
 }
 
 void MapFit::ensureFontLoaded() {
+    std::lock_guard<std::mutex> lock(mu_);
     if (fontTried_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
@@ -198,10 +200,13 @@ bool MapFit::blobStatForTag(int tagIdx, int& bwOut, int& bhOut, long& pxOut) {
     ensureGeometryLoaded();
     if (!geomOk_) return false;
     uint64_t now = nowMs();
-    auto cit = blobCache_.find(tagIdx);
-    if (cit != blobCache_.end() && cit->second.valid && now - cit->second.lastMs < 2000) {
-        bwOut = cit->second.bw; bhOut = cit->second.bh; pxOut = cit->second.pixels;
-        return true;
+    {
+        std::lock_guard<std::mutex> lock(mu_);
+        auto cit = blobCache_.find(tagIdx);
+        if (cit != blobCache_.end() && cit->second.valid && now - cit->second.lastMs < 2000) {
+            bwOut = cit->second.bw; bhOut = cit->second.bh; pxOut = cit->second.pixels;
+            return true;
+        }
     }
     void* gs = *reinterpret_cast<void**>(ADDR_GameStateInst);
     if (!gs) return false;
@@ -244,7 +249,7 @@ bool MapFit::blobStatForTag(int tagIdx, int& bwOut, int& bhOut, long& pxOut) {
     }
     if (bestPx <= 0) return false;
     BlobStat st; st.bw = bw; st.bh = bh; st.pixels = bestPx; st.lastMs = now; st.valid = true;
-    blobCache_[tagIdx] = st;
+    { std::lock_guard<std::mutex> lock(mu_); blobCache_[tagIdx] = st; }
     bwOut = bw; bhOut = bh; pxOut = bestPx;
     return true;
 }

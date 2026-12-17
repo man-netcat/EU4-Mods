@@ -10,6 +10,7 @@ namespace dynname {
 // bishoprics from duchy bishoprics.
 std::map<std::string, int> g_setupRanks;
 void RankData::ensureSetupLoaded() {
+    std::lock_guard<std::mutex> lock(mu_);
     if (triedSetup_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
@@ -34,6 +35,7 @@ void RankData::ensureSetupLoaded() {
 // for the flag entry evaluation (mirrored in the offline simulator).
 std::map<std::string, int> g_eu4Ranks;
 void RankData::ensureEu4Loaded() {
+    std::lock_guard<std::mutex> lock(mu_);
     if (triedEu4_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
@@ -49,6 +51,7 @@ void RankData::ensureEu4Loaded() {
 }
 
 bool RankData::govNameIs(const CString& gn, const char* key) {
+    std::lock_guard<std::mutex> lock(mu_);
     auto it = govNameCache_.find(key);
     if (it == govNameCache_.end()) it = govNameCache_.emplace(key, loc_.localized(key)).first;
     return gn == it->second || gn == CString(key);
@@ -102,6 +105,7 @@ int RankData::virtualFlagRank(void* country, const std::string& tagStr, int eu4R
 
 
 void RankData::ensureExoticLoaded() {
+    std::lock_guard<std::mutex> lock(mu_);
     if (exoticTried_) return;
     const std::string& root = root_.root();
     if (root.empty()) return;
@@ -121,10 +125,7 @@ void RankData::ensureExoticLoaded() {
 bool RankData::isExoticGovName(const CString& gn) {
     ensureExoticLoaded();
     for (const std::string& key : exoticKeys_) {
-        if (gn == CString(key)) return true;
-        auto it = govNameCache_.find(key);
-        if (it == govNameCache_.end()) it = govNameCache_.emplace(key, loc_.localized(key)).first;
-        if (gn == it->second) return true;
+        if (govNameIs(gn, key.c_str())) return true;
     }
     return false;
 }
