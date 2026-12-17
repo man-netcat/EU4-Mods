@@ -30,4 +30,25 @@ CmdResult EmperorHandler::execute(const std::vector<CString>& args) {
     return res;
 }
 
+CmdResult PapalControllerHandler::execute(const std::vector<CString>& args) {
+    CmdResult res{false, ""};
+    auto fail = [&](const std::string& m) { res.msg = m; return res; };
+    ctx_.registry.ensureApplied(ctx_.config);
+    auto tr = ctx_.engine.country.resolveTagCountry(args, 0);
+    void* country = tr.country;
+    if (!country) return fail("Unknown country");
+    const void* religion = *reinterpret_cast<const void**>((char*)country + OFF_COUNTRY_RELIGION);
+    if (!religion) return fail("Country has no religion");
+    const void* papacy = ctx_.engine.imperial.religionGetPapacy(religion);
+    if (!papacy || !ctx_.engine.imperial.papacyCanPlay(papacy))
+        return fail("Country's religion has no playable papacy");
+    void* inst = ctx_.engine.imperial.papacyAccessInst(papacy);
+    if (!inst) return fail("Papacy instance data not ready");
+    ctx_.engine.imperial.papacySetPope(inst, tr.word, false);
+    res.ok = true;
+    res.msg = "Made country the Papal Controller";
+    logline("set_papal_controller: country tr.idx %d made papal controller", (int)tr.idx);
+    return res;
+}
+
 } // namespace consolecmd
