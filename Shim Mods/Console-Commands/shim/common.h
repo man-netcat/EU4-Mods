@@ -2,11 +2,18 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include "shim_types.h"
+#include "shim_log.h"
+#include <cstdarg>
 
 namespace consolecmd {
-using CString = std::string;
 struct CmdResult { bool ok; std::string msg; };
-void logline(const char* fmt, ...);
+inline void logline(const char* fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    shimlog::vline(fmt, ap);
+    va_end(ap);
+}
 inline std::string toLowerStr(std::string s) {
     for (char& c : s) if (c >= 'A' && c <= 'Z') c += 32;
     return s;

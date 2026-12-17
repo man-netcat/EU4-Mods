@@ -4,9 +4,10 @@
 # updates, re-derive them (nm -C eu4 | grep ...) and bump the constants.
 set -eu
 cd "$(dirname "$0")"
-g++ -O2 -std=c++17 -fPIC -shared -o libdynname_core.so \
-    dynname_core.cpp log.cpp guard.cpp engine_api.cpp config.cpp locdb.cpp \
+g++ -O2 -std=c++17 -fPIC -shared -I../../shim_common -o libdynname_core.so \
+    dynname_core.cpp guard.cpp engine_api.cpp config.cpp locdb.cpp \
     entries.cpp rankdata.cpp transliterate.cpp mapfit.cpp names.cpp \
-    flags.cpp hooks.cpp stubs.S
+    flags.cpp hooks.cpp stubs.S \
+    ../../shim_common/shim_log.cpp ../../shim_common/shim_country.cpp
 echo "built libdynname_core.so"
 nm -D libdynname_core.so | head -n 20 || true

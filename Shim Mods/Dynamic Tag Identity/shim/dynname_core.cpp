@@ -53,6 +53,7 @@ __attribute__((constructor)) static void init() {
     char exe[PATH_MAX] = {0};
     ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
     if (n <= 0 || !strstr(exe, "eu4")) return; // only when preloaded into eu4 itself
+    shimlog::init("[dynname-core]", "dynname_core.log");
     static dynname::Services svc;
     dynname::setFlagResolverInstance(&svc.flags);
     dynname::HookInstaller installer(svc.engine, svc.names, svc.flags);

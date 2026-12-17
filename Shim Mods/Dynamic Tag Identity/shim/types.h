@@ -1,8 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <cstring>
-#include <string>
-using CString = std::string;
+#include "shim_types.h"
 struct TagObj { char chars[4]; int16_t index; };
 inline uint64_t tagWord(const TagObj* t) {
     uint64_t w = 0;

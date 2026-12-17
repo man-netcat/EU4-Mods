@@ -1,15 +1,11 @@
 #include "engine_api.h"
 #include "log.h"
+#include "shim_country.h"
 
 namespace dynname {
 void* EngineApi::countryByIndex(int idx, int* countOut) const {
     void* db = *reinterpret_cast<void**>(ADDR_CountryDBInst);
-    if (!db) return nullptr;
-    void** countries = *reinterpret_cast<void***>((char*)db + OFF_DB_COUNTRIES);
-    int count = *reinterpret_cast<int32_t*>((char*)db + OFF_DB_COUNTRYCOUNT);
-    if (countOut) *countOut = count;
-    if (!countries || idx < 0 || idx >= count) return nullptr;
-    return countries[idx];
+    return shimcommon::countryByIndexAt(db, OFF_DB_COUNTRIES, OFF_DB_COUNTRYCOUNT, idx, countOut);
 }
 
 
