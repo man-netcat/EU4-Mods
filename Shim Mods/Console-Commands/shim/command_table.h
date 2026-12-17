@@ -48,13 +48,17 @@ private:
     bool applied_ = false;
 };
 
+// Forwards through the set-once runtime context (defined in
+// command_table.cpp where ConsoleContext is complete).
+CmdResult dispatchViaRuntime(int idx, const std::vector<CString>& args);
+
 // Per-index trampolines installed as engine command fn ptrs. The
 // only g_ctx consumers in the shim besides the composition root;
 // also the exception firewall for handler execution.
 template<int N>
 CmdResult cmdTrampoline(const std::vector<CString>& args) {
     try {
-        return g_ctx->registry.dispatch(N, args);
+        return dispatchViaRuntime(N, args);
     } catch (...) {
         return {false, "Internal error"};
     }

@@ -1,5 +1,5 @@
-#include "command_table.h"
 #include "context.h"
+#include "command_table.h"
 #include <cstring>
 #include <sys/mman.h>
 
@@ -30,6 +30,10 @@ void CommandRegistry::registerHandler(uintptr_t entry, const char* expectName, c
     void* fn = trampolineFor(idx);
     handlers_.push_back(std::move(handler));
     registerCommand(entry, expectName, newName, newDesc, fn, nargs, arg1, arg2, id);
+}
+
+CmdResult dispatchViaRuntime(int idx, const std::vector<CString>& args) {
+    return g_ctx->registry.dispatch(idx, args);
 }
 
 CmdResult CommandRegistry::dispatch(int idx, const std::vector<CString>& args) {

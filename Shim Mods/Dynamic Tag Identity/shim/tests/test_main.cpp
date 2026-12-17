@@ -1,0 +1,132 @@
+// Native unit tests for the dynname shim's pure logic. Hand-rolled
+// harness (zero deps): CHECK macros count pass/fail, main() returns
+// nonzero on any failure. Run via ../test.sh from the shim dir
+// (fake VFS root ".." resolves to the mod dir).
+#include "config.h"
+#include "engine_api.h"
+#include "locdb.h"
+#include "rankdata.h"
+#include "shim_country.h"
+#include "transliterate.h"
+extern "C" int dynflag_arr30Ok(void* texmap, int idx);
+extern "C" int dynflag_arr0Ok(void* texmap, int idx);
+extern "C" int dynflag_tagIndexGuard(void* texmap, int idx);
+
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <vector>
+
+static int g_pass = 0, g_fail = 0;
+#define CHECK(cond) do { if (cond) { ++g_pass; } else { ++g_fail; \
+    std::fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); } } while (0)
+#define CHECK_EQ_STR(a, b) CHECK(std::string(a) == std::string(b))
+
+using namespace dynname;
+
+static CString fakeVfsLoc(const CString& file) {
+    (void)file;
+    return CString("../flag_manifest.txt"); // dir part ".." = mod root (VFS strips tools/)
+}
+static CString fakeLocalizeImpl(const char* key, const void*, int) {
+    std::string k(key);
+    if (k == "KIRALYSAG") return CString("Kir\xc3\xa1lys\xc3\xa1g");
+    if (k == "KINGDOM") return CString("Kingdom");
+    return CString(key);
+}
+static int fakeZeroDev(const void*, int) { return 0; }
+
+static void testCountryByIndexAt() {
+    std::vector<char> db(0x100, 0);
+    void* a = (void*)0x1111; void* b = (void*)0x2222; void* c = (void*)0x3333;
+    void* arr[3] = {a, b, c};
+    *reinterpret_cast<void***>(db.data() + 0xf8) = arr;
+    *reinterpret_cast<int32_t*>(db.data() + 0xe0) = 3;
+    int count = -1;
+    CHECK(shimcommon::countryByIndexAt(db.data(), 0xf8, 0xe0, 0) == a);
+    CHECK(shimcommon::countryByIndexAt(db.data(), 0xf8, 0xe0, 1, &count) == b);
+    CHECK(count == 3);
+    CHECK(shimcommon::countryByIndexAt(db.data(), 0xf8, 0xe0, 2) == c);
+    CHECK(shimcommon::countryByIndexAt(db.data(), 0xf8, 0xe0, 3) == nullptr);
+    CHECK(shimcommon::countryByIndexAt(db.data(), 0xf8, 0xe0, -1) == nullptr);
+    CHECK(shimcommon::countryByIndexAt(nullptr, 0xf8, 0xe0, 0) == nullptr);
+}
+
+static void testConfig() {
+    VfsApi vfs; vfs.vfsGetLoc2 = &fakeVfsLoc;
+    ModRootProvider root(vfs);
+    ShimConfig cfg(root);
+    CHECK(cfg.throttleMs() == 200);
+    CHECK(cfg.devTierStep() == 100);
+    CHECK(cfg.religionCount() == 63);
+    CHECK(std::fabs(cfg.mapMinScale() - 0.22) < 1e-9);
+    CHECK_EQ_STR(cfg.str("map_min_scale", ""), "0.22");
+    CHECK_EQ_STR(cfg.str("no_such_key_xyz", "dflt"), "dflt");
+}
+
+static void testTransliterate() {
+    VfsApi vfs; vfs.vfsGetLoc2 = &fakeVfsLoc;
+    ModRootProvider root(vfs);
+    Transliterate tr(root);
+    CHECK_EQ_STR(tr.apply("Plain ASCII 123"), "Plain ASCII 123");
+    // U+0100 (cp 256) maps to "A" in tools/translit.txt.
+    CHECK_EQ_STR(tr.apply("\xc4\x80"), "A");
+    // U+00E9 (e-acute, <= 255) passes through as one latin-1 byte.
+    CHECK_EQ_STR(tr.apply("\xc3\xa9"), std::string(1, (char)0xe9));
+    // U+4E2D is not in the table: dropped, never tofu.
+    CHECK_EQ_STR(tr.apply("\xe4\xb8\xad"), "");
+    CHECK_EQ_STR(tr.apply("a\xc4\x80" "b"), "aAb");
+}
+
+static void testTexmapGuards() {
+    std::vector<char> tex(0x60, 0);
+    int arr[4] = {10, 20, 30, 40};
+    *reinterpret_cast<void**>(tex.data() + 0x30) = arr;
+    *reinterpret_cast<int*>(tex.data() + 0x58) = 4;
+    CHECK(dynflag_arr30Ok(tex.data(), 0) == 1);
+    CHECK(dynflag_arr30Ok(tex.data(), 3) == 1);
+    CHECK(dynflag_arr30Ok(tex.data(), -1) == 0);
+    CHECK(dynflag_arr30Ok(tex.data(), 70000) == 0);
+    CHECK(dynflag_arr30Ok(nullptr, 0) == 0);
+    CHECK(dynflag_tagIndexGuard(tex.data(), 2) == 0);
+    *reinterpret_cast<int*>(tex.data() + 0x58) = 0;
+    CHECK(dynflag_tagIndexGuard(tex.data(), 2) == 1); // div by zero would fault
+    *reinterpret_cast<int*>(tex.data() + 0x58) = 4;
+    CHECK(dynflag_tagIndexGuard(tex.data(), -3) == 1);
+    *reinterpret_cast<void**>(tex.data() + 0x30) = nullptr;
+    CHECK(dynflag_arr30Ok(tex.data(), 0) == 0);
+    CHECK(dynflag_tagIndexGuard(tex.data(), 0) == 1);
+}
+
+static void testRankData() {
+    VfsApi vfs; vfs.vfsGetLoc2 = &fakeVfsLoc;
+    ModRootProvider root(vfs);
+    LocApi loc; loc.pdxLocalize = &fakeLocalizeImpl;
+    LocDb locDb(loc, root);
+    ShimConfig cfg(root);
+    RankApi ranks;
+    CountryApi countries; countries.countryDevelopment = &fakeZeroDev;
+    RankData rd(ranks, countries, cfg, root, locDb);
+    // Exotic govname words fall through (tools/exotic_govnames.txt).
+    CHECK(rd.isExoticGovName(CString("Kir\xc3\xa1lys\xc3\xa1g")));
+    CHECK(!rd.isExoticGovName(CString("Kingdom")));
+    CHECK(!rd.isExoticGovName(CString("Banana")));
+    // virtualFlagRank characterization (Q14 pin): AAC setup rank 0,
+    // EU4 start rank 1 (tools/setup_ranks.txt / eu4_ranks.txt). The
+    // dead-global comparison preserves this mapping today; pinning
+    // it so the separate bugfix shows up as a deliberate test change.
+    char fakeCountry = 0;
+    CHECK(rd.virtualFlagRank(&fakeCountry, "AAC", 1) == 0);
+    CHECK(rd.virtualFlagRank(&fakeCountry, "AAC", 2) == 1);
+    CHECK(rd.virtualFlagRank(&fakeCountry, "AAC", 3) == 2);
+}
+
+int main() {
+    testCountryByIndexAt();
+    testConfig();
+    testTransliterate();
+    testTexmapGuards();
+    testRankData();
+    std::printf("dynname native tests: %d passed, %d failed\n", g_pass, g_fail);
+    return g_fail ? 1 : 0;
+}
