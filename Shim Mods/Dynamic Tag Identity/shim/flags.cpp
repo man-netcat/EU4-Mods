@@ -208,17 +208,25 @@ int FlagResolver::resolve(int tagIdx) {
 
 } // namespace dynname
 
+// Exception firewall: asm stubs call these from engine frames;
+// nothing may throw across this boundary.
 extern "C" void* dynflag_getTexture(void* texmap, int tagIdx) {
-    dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
-    return rt && rt->flags ? rt->flags->getTexture(texmap, tagIdx) : nullptr;
+    try {
+        dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
+        return rt && rt->flags ? rt->flags->getTexture(texmap, tagIdx) : nullptr;
+    } catch (...) { return nullptr; }
 }
 extern "C" uint64_t dynflag_getFlagPacked(void* texmap, int tagIdx) {
-    dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
-    return rt && rt->flags ? rt->flags->getFlagPacked(texmap, tagIdx) : 0;
+    try {
+        dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
+        return rt && rt->flags ? rt->flags->getFlagPacked(texmap, tagIdx) : 0;
+    } catch (...) { return 0; }
 }
 extern "C" int dynflag_resolve(int tagIdx) {
-    dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
-    return rt && rt->flags ? rt->flags->resolve(tagIdx) : -1;
+    try {
+        dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
+        return rt && rt->flags ? rt->flags->resolve(tagIdx) : -1;
+    } catch (...) { return -1; }
 }
 
 // Texmap array guards for the stubs' tail-jumps into the engine
@@ -237,18 +245,23 @@ static bool pageMapped(const void* addr) {
     return ::mincore(const_cast<void*>(addr), 1, &vec) == 0;
 }
 extern "C" int dynflag_arr30Ok(void* texmap, int idx) {
+    try {
     if (!texmap || idx < 0 || idx >= 65536) return 0;
     void* arr = *reinterpret_cast<void**>((char*)texmap + 0x30);
     if (!arr) return 0;
     return pageMapped((char*)arr + (size_t)idx * 4) ? 1 : 0;
+    } catch (...) { return 0; }
 }
 extern "C" int dynflag_arr0Ok(void* texmap, int idx) {
+    try {
     if (!texmap || idx < 0 || idx >= 65536) return 0;
     void* arr = *reinterpret_cast<void**>(texmap);
     if (!arr) return 0;
     return pageMapped((char*)arr + idx) ? 1 : 0;
+    } catch (...) { return 0; }
 }
 extern "C" int dynflag_tagIndexGuard(void* texmap, int idx) {
+    try {
     if (!texmap) return 1;
     void* arr = *reinterpret_cast<void**>((char*)texmap + 0x30);
     int div = *reinterpret_cast<int*>((char*)texmap + 0x58);
@@ -264,4 +277,5 @@ extern "C" int dynflag_tagIndexGuard(void* texmap, int idx) {
         return 1;
     }
     return 0;
+    } catch (...) { return 1; }
 }

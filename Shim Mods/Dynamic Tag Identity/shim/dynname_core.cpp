@@ -54,9 +54,13 @@ __attribute__((constructor)) static void init() {
     ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
     if (n <= 0 || !strstr(exe, "eu4")) return; // only when preloaded into eu4 itself
     shimlog::init("[dynname-core]", "dynname_core.log");
-    static dynname::Services svc;
-    dynname::dynflag_runtimePtr = &svc.runtime;
-    svc.runtime.flags = &svc.flags;
-    dynname::HookInstaller installer(svc.runtime, svc.names, svc.flags);
-    installer.installAll(exe);
+    try {
+        static dynname::Services svc;
+        dynname::dynflag_runtimePtr = &svc.runtime;
+        svc.runtime.flags = &svc.flags;
+        dynname::HookInstaller installer(svc.runtime, svc.names, svc.flags);
+        installer.installAll(exe);
+    } catch (...) {
+        logline("init: exception during service setup (shim inactive)");
+    }
 }

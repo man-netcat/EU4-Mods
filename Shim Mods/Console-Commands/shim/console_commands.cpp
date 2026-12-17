@@ -26,12 +26,16 @@ __attribute__((constructor)) static void init() {
     ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
     if (n <= 0 || !strstr(exe, "eu4")) return;
     shimlog::init("[console-commands]", "console_commands.log");
-    static consolecmd::ConsoleContext ctx;
-    consolecmd::g_ctx = &ctx;
-    consolecmd::logline("loaded into %s", exe);
-    consolecmd::installChangeCultureCommand();
-    consolecmd::installTechCommands();
-    consolecmd::installGovernmentCommands();
-    consolecmd::installImperialCommands();
-    consolecmd::installRankCommand();
+    try {
+        static consolecmd::ConsoleContext ctx;
+        consolecmd::g_ctx = &ctx;
+        consolecmd::logline("loaded into %s", exe);
+        consolecmd::installChangeCultureCommand();
+        consolecmd::installTechCommands();
+        consolecmd::installGovernmentCommands();
+        consolecmd::installImperialCommands();
+        consolecmd::installRankCommand();
+    } catch (...) {
+        consolecmd::logline("init: exception during command install (shim inactive)");
+    }
 }
