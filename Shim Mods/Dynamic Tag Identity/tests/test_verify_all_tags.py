@@ -2606,8 +2606,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('NGP', self.defs)
 
     def test_NHX_1444_start(self):
-        self.assertEqual(self.picks.get('NHX'), ('ORQ', 'Orochoni Khanate'))
-        self.assertIn('ORQ', self.defs)
+        self.assertEqual(self.picks.get('NHX'), ('ORC', 'Orochoni Khanate'))
+        self.assertIn('ORC', self.defs)
 
     def test_NJR_1444_start(self):
         self.assertEqual(self.picks.get('NJR'), ('YAM', 'Emirate of Najran'))

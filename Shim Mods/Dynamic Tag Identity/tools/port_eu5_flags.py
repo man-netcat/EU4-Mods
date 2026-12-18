@@ -290,10 +290,13 @@ FLAG_TIE = {"KHA": "IMP", "KHO": "TIG", "LDK": "MAR",
             # EU4 Tuscany (Florence) -> EU5 FLO Florence lily def instead
             # of the generic EU5 TUS heraldic-console template def.
             "TUS": "FLO",
-            # NHX Orochoni -> EU5 ORQ Oroqen (same Amur Evenki people;
-            # EU5 scripted def, unbound by any EU4 tag; HXI is MHX's).
+            # NHX Orochoni -> EU5 ORC Oroch (lower-Amur Oroch people;
+            # EU5 vanilla scripted def, unbound by any EU4 tag, absent
+            # in EU5-1444 so vanilla fallback. NHX provinces (Iman,
+            # Ulch, Wolanhe) match ORC pop territory; ORQ Oroqen sits
+            # on the upper Amur/Zeya instead.)
             # Flag-only tie; name bound NHX in index.
-            "NHX": "ORQ"}
+            "NHX": "ORC"}
 
 def verify_tie_uniqueness():
     """Fail generation if a FLAG_TIE target EU5 code is already bound to a

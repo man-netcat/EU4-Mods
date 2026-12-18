@@ -619,7 +619,7 @@ NEH	Nehiyaw	NEH	NEH	template-EU4ctx	diff	diff	diff	-	none	OK-templateEU4ctx
 NEV	Nevers	NEV	NEV	EU5-scripted	exact	same	same	-	entry	OK
 NGA	Nagaur	NAU	NAU	1444-scripted	exact	diff	same	-	none	OK
 NGP	Jharkhand	NGP	NGP	template-EU4ctx	diff	diff	diff	-	none	OK-templateEU4ctx
-NHX	NorthHaixi	ORQ	NHX	EU5-scripted	diff	diff	diff	-	none	OK-flagtie NHX->ORQ (EU5 Oroqen = EU4 Orochoni, Amur Evenki people; ORQ unbound by any EU4 tag, HXI bound by MHX. Flag-only tie via FLAG_TIE; name bound NHX unchanged)
+NHX	NorthHaixi	ORC	NHX	EU5-scripted	diff	diff	diff	-	none	OK-flagtie NHX->ORC (EU5 Oroch, lower Amur; NHX provinces Iman/Ulch/Wolanhe match ORC pop territory bulava/koppi/samarginka. EU5-vanilla fallback, absent EU5-1444; ORQ Oroqen upper-Amur rejected. Flag-only tie via FLAG_TIE; name bound NHX unchanged)
 NJR	Najran	YAM	YAM	template-EU5	diff	diff	diff	-	none	OK-rebound NJR->YAM (EU5 YAM Yam pop, capital najran)
 NKO	Nkore	NKO	NKO	template-EU5	exact	diff	diff	close	none	OK
 NNG	Ning	CNG	CNG	1444-scripted	exact	diff	diff	close	none	OK
