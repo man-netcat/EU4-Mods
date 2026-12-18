@@ -307,7 +307,11 @@ FLAG_TIE = {"KHA": "IMP", "KHO": "TIG", "LDK": "MAR",
             "SPI": "SAR_piedmont",
             # QNG Qing -> EU5 CHI def ("China - Qing" scripted dragon);
             # QNG itself has no EU5 def (template art was invented).
-            "QNG": "CHI"}
+            "QNG": "CHI",
+            # LAE (EU4 Latin Empire) -> EU5 LAT scripted cross def;
+            # EU5 has no LAE code (LAT is the formable Latin Empire).
+            # Flag-only tie; name bound LAE in index.
+            "LAE": "LAT"}
 
 def verify_tie_uniqueness():
     """Fail generation if a FLAG_TIE target EU5 code is already bound to a

@@ -1967,8 +1967,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('LAC', self.defs)
 
     def test_LAE_1444_start(self):
-        self.assertEqual(self.picks.get("LAE"), ('LAE', 'Latin Empire'))
-        self.assertIn('LAE', self.defs)
+        self.assertEqual(self.picks.get("LAE"), ('LAT', 'Latin Empire'))
+        self.assertIn('LAT', self.defs)
 
     def test_LAI_1444_start(self):
         self.assertEqual(self.picks.get('LAI'), ('LAI', 'Chiefdom of Lau'))

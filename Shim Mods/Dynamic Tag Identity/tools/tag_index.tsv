@@ -462,7 +462,7 @@ KUT	Kutai	KUT		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5
 KZB	Kazembe	LBA	LBA	template-EU5	diff	diff	diff	-	none	OK-rebound KZB->LBA (EU5 LBA Luba; luba culture exact; shares LUB/LBA)
 KZH	Kazakh	KAZ	KAZ	1444-scripted	exact	diff	same	-	none	OK
 LAC	Tzotzil	LAC	LAC	template-EU5	diff	diff	diff	close	none	OK-rebound LAC->LAC (EU5 LAC Sotz'leb pop; Tzotzil endonym+culture)
-LAE	Latin Empire	LAE	LAE	template-EU4ctx	diff	diff	diff	-	none	OK-templateEU4ctx
+LAE	Latin Empire	LAT	LAE	EU5-scripted	diff	diff	diff	-	none	OK-flagtie LAE->LAT (EU5 LAT Latin Empire scripted cross def; EU4 tag is LAE, no EU5 LAE code. Flag-only tie via FLAG_TIE; name bound LAE unchanged)
 LAI	Lau	LAI	LAI	template-EU4ctx	diff	diff	diff	-	none	OK-templateEU4ctx
 LAK	Lakota	LKT	LKT	template-EU5	diff	diff	diff	-	none	OK-rebound LAK->LKT (EU5 LKT Lakota; EU5 LAK none)
 LAN	Florence	FLO	FLO	EU5-scripted	exact	same	same	-	none	OK
