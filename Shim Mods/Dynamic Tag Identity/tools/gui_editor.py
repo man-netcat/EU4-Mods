@@ -407,6 +407,7 @@ class Editor:
         self.node_parent = {}
         self.zoom = 1.0
         self.country = "HAB"
+        self.sample_text = ""
         self._img_cache = {}
 
         top = tk.Frame(root)
@@ -452,6 +453,12 @@ class Editor:
             e = tk.Entry(row, width=22)
             e.pack(side="left", fill="x", expand=True)
             self.fields[label] = e
+        srow = tk.Frame(panel)
+        srow.pack(fill="x", padx=6, pady=1)
+        tk.Label(srow, text="sample", width=10, anchor="w").pack(side="left")
+        self.sample_entry = tk.Entry(srow, width=22)
+        self.sample_entry.pack(side="left", fill="x", expand=True)
+        tk.Button(panel, text="Preview sample", command=self.apply_sample).pack(pady=2)
         tk.Button(panel, text="Apply fields", command=self.apply_fields).pack(pady=6)
         self.status = tk.Label(root, anchor="w", text="")
         self.status.pack(fill="x")
@@ -604,8 +611,13 @@ class Editor:
             if node.type == "instantTextBoxType":
                 self.draw_textbox(node, ax, ay, w, h)
             if node.type == "guiButtonType" and node.get("buttonText") and w * self.zoom > 30 and h * self.zoom > 12:
-                self.canvas.create_text((x0 + x1) / 2, (y0 + y1) / 2, anchor="center", fill="#e8e0c8",
-                                        font=("DejaVu Sans", 9), text=localize(node.get("buttonText"))[:44], tags=f"w{id(node)}")
+                bfont = node.get("buttonFont") or "vic_18"
+                btmp = Image.new("RGBA", (max(int(w * self.zoom), 1), max(int(h * self.zoom), 1)), (0, 0, 0, 0))
+                draw_text(btmp, bfont, localize(node.get("buttonText")), 0, 0, int(w * self.zoom), int(h * self.zoom),
+                          fixed=True, align="center")
+                bphoto = ImageTk.PhotoImage(btmp)
+                self._keep(bphoto)
+                self.canvas.create_image(x0, y0, anchor="nw", image=bphoto, tags=f"w{id(node)}")
             elif w * self.zoom > 46 and h * self.zoom > 14 and node.type != "instantTextBoxType":
                 self.canvas.create_text(x0 + 3, y0 + 2, anchor="nw", fill="#dfe8ff", font=("DejaVu Sans", 8),
                                         text=nm[:44], tags=f"w{id(node)}")
@@ -628,12 +640,15 @@ class Editor:
             self._refs = []
         self._refs.append(img)
 
+    def apply_sample(self):
+        self.sample_text = self.sample_entry.get()
+        self._img_cache.clear()
+        self.render()
+
     def draw_textbox(self, node, ax, ay, w, h):
         font = node.get("font") or "vic_18"
-        text = node.get("text") or ""
-        if text and not text.startswith(("PW_", "FE_")):
-            text = localize(text)
-        elif text:
+        text = self.sample_text or (node.get("text") or "")
+        if text and not self.sample_text:
             text = localize(text)
         if not text:
             nm = node.get("name") or ""
