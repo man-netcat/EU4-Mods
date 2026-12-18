@@ -645,7 +645,7 @@ class Editor:
             win = self.tree
         bad = set()
         def walk(node):
-            kids = [c for c in node.children if id(c) in self.node_abs]
+            kids = [c for c in node.children if c.type in WIDGET_TYPES and id(c) in self.node_abs]
             rects = [(c, self.node_abs[id(c)]) for c in kids]
             for i in range(len(rects)):
                 for j in range(i + 1, len(rects)):
@@ -665,10 +665,13 @@ class Editor:
         return bad
 
     def render(self, keep_sel=True):
-        idx = self.win_combo.current()
-        self.screen_mode = (idx == 0)
-        if not self.screen_mode and 1 <= idx <= len(self.windows):
-            self.sel_window = self.windows[idx - 1]
+        cur = self.win_var.get()
+        self.screen_mode = (cur == "ALL (screen)")
+        if not self.screen_mode:
+            for w in self.windows:
+                if f"{w.type}:{w.get('name', '?')}" == cur:
+                    self.sel_window = w
+                    break
         win = self.sel_window
         if not self.screen_mode and win is None:
             return
@@ -701,6 +704,7 @@ class Editor:
             # background rect (fallback when no sprite)
             self.canvas.create_rectangle(x0, y0, x1, y1, fill="#202634", outline=outline, width=width, tags=f"w{id(node)}")
             sprite = node.get("quadTextureSprite") or node.get("spriteType")
+            sprite_ok = False
             if sprite and node.type in ("iconType", "guiButtonType", "shieldtype"):
                 frame = 0
                 try:
@@ -713,6 +717,7 @@ class Editor:
                     img = render_sprite(sprite, max(int(w * self.zoom), 1), max(int(h * self.zoom), 1), frame, self.country)
                     self._img_cache[key] = img
                 if img is not None:
+                    sprite_ok = True
                     self.canvas.create_image(x0, y0, anchor="nw", image=img, tags=f"w{id(node)}")
                     self._keep(img)
             if node.type == "instantTextBoxType":
@@ -725,7 +730,7 @@ class Editor:
                 bphoto = ImageTk.PhotoImage(btmp)
                 self._keep(bphoto)
                 self.canvas.create_image(x0, y0, anchor="nw", image=bphoto, tags=f"w{id(node)}")
-            elif w * self.zoom > 46 and h * self.zoom > 14 and node.type != "instantTextBoxType":
+            elif not sprite_ok and w * self.zoom > 46 and h * self.zoom > 14 and node.type != "instantTextBoxType":
                 self.canvas.create_text(x0 + 3, y0 + 2, anchor="nw", fill="#dfe8ff", font=("DejaVu Sans", 8),
                                         text=nm[:44], tags=f"w{id(node)}")
             if node is self.sel_node:
