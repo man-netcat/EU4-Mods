@@ -526,13 +526,11 @@ class Editor:
             self.collect_windows(c, depth + 1)
 
     def refresh_window_list(self):
-        names = [f"{w.type}:{w.get('name', '?')}" for w in self.windows]
+        names = ["ALL (screen)"] + [f"{w.type}:{w.get('name', '?')}" for w in self.windows]
         self.win_combo["values"] = names
         if names:
-            best = max(range(len(self.windows)),
-                       key=lambda i: (size_of(self.windows[i])[0] * size_of(self.windows[i])[1]))
-            self.win_var.set(names[best])
-            self.sel_window = self.windows[best]
+            self.win_var.set(names[0])
+            self.sel_window = None
 
     def open_file(self):
         p = filedialog.askopenfilename(initialdir=os.path.dirname(self.path),
@@ -573,12 +571,15 @@ class Editor:
                 return (max(int(fd[0] * sc), 8), max(int(fd[1] * sc), 8))
         return (24, 24)
 
-    def layout(self, win):
-        self.node_abs = {}
-        self.node_parent = {}
-        def rec(node, ox, oy):
+    def layout(self, win, ox=0, oy=0, merge=False):
+        if not merge:
+            self.node_abs = {}
+            self.node_parent = {}
+            self.win_origin = {}
+        self.win_origin[id(win)] = (ox, oy)
+        def rec(node, px, py):
             x, y = pos_of(node, self.variant)
-            ax, ay = ox + x, oy + y
+            ax, ay = px + x, py + y
             w, h = self.widget_dims(node)
             self.node_abs[id(node)] = (ax, ay, w, h)
             for c in node.children:
@@ -586,9 +587,29 @@ class Editor:
                 rec(c, ax, ay)
         for c in win.children:
             self.node_parent[id(c)] = win
-            rec(c, 0, 0)
+            rec(c, ox, oy)
+
+    def window_origin(self, win):
+        sp = win.get_node("show_position") or win.get_node("position")
+        x = num_prop(sp, "x") if sp else 0
+        y = num_prop(sp, "y") if sp else 0
+        if (win.get("Orientation") or "") == "CENTER":
+            w, h = size_of(win, self.variant)
+            x -= w // 2
+            y -= h // 2
+        return (x, y)
+
+    def layout_all(self):
+        self.node_abs = {}
+        self.node_parent = {}
+        self.win_origin = {}
+        for win in self.windows:
+            ox, oy = self.window_origin(win)
+            self.layout(win, ox, oy, merge=True)
 
     def overlaps(self, win):
+        if win is None:
+            win = self.tree
         bad = set()
         def walk(node):
             kids = [c for c in node.children if id(c) in self.node_abs]
@@ -612,22 +633,32 @@ class Editor:
 
     def render(self, keep_sel=True):
         idx = self.win_combo.current()
-        if 0 <= idx < len(self.windows):
-            self.sel_window = self.windows[idx]
+        self.screen_mode = (idx == 0)
+        if not self.screen_mode and 1 <= idx <= len(self.windows):
+            self.sel_window = self.windows[idx - 1]
         win = self.sel_window
-        if win is None:
+        if not self.screen_mode and win is None:
             return
         self.canvas.delete("all")
         self.zoom = float(self.zoom_var.get())
         self.country = (self.tag_var.get().strip().upper() or "HAB")
-        self.layout(win)
+        if self.screen_mode:
+            self.layout_all()
+        else:
+            self.layout(win)
         bad = self.overlaps(win)
-        zw = self.widget_dims(win) if win.type in WIDGET_TYPES else size_of(win)
-        W = max(zw[0], 300); H = max(zw[1], 200)
+        W = H = 0
+        x0 = y0 = 0
         if self.node_abs:
-            W = max(W, max(r[2] for r in self.node_abs.values()))
-            H = max(H, max(r[3] for r in self.node_abs.values()))
-        self.canvas.config(scrollregion=(0, 0, W * self.zoom + 40, H * self.zoom + 40))
+            W = max(r[2] for r in self.node_abs.values())
+            H = max(r[3] for r in self.node_abs.values())
+            x0 = min(r[0] for r in self.node_abs.values())
+            y0 = min(r[1] for r in self.node_abs.values())
+        if not self.screen_mode and win is not None:
+            zw = self.widget_dims(win) if win.type in WIDGET_TYPES else size_of(win, self.variant)
+            W = max(W, zw[0]); H = max(H, zw[1])
+        W = max(W, 300); H = max(H, 200)
+        self.canvas.config(scrollregion=(x0 * self.zoom - 40, y0 * self.zoom - 40, W * self.zoom + 40, H * self.zoom + 40))
         def draw(node):
             ax, ay, w, h = self.node_abs[id(node)]
             x0, y0, x1, y1 = ax * self.zoom, ay * self.zoom, (ax + w) * self.zoom, (ay + h) * self.zoom
@@ -670,7 +701,7 @@ class Editor:
             for c in node.children:
                 if c.type in WIDGET_TYPES or c.type in WINDOW_TYPES:
                     draw(c)
-        bgname = win.get("backGround")
+        bgname = win.get("backGround") if win is not None else None
         if bgname:
             for cand in (bgname, "GFX_" + bgname):
                 img = render_sprite(cand, max(int(W * self.zoom), 1), max(int(H * self.zoom), 1), 0, self.country)
@@ -678,11 +709,19 @@ class Editor:
                     self.canvas.create_image(0, 0, anchor="nw", image=img)
                     self._keep(img)
                     break
-        for c in win.children:
-            if c.type in WIDGET_TYPES or c.type in WINDOW_TYPES:
-                draw(c)
+        if self.screen_mode:
+            for top in self.windows:
+                for c in top.children:
+                    if c.type in WIDGET_TYPES or c.type in WINDOW_TYPES:
+                        draw(c)
+            title = "ALL WINDOWS (screen composite)"
+        else:
+            for c in win.children:
+                if c.type in WIDGET_TYPES or c.type in WINDOW_TYPES:
+                    draw(c)
+            title = f"{win.get('name','?')}  {zw[0]}x{zw[1]}"
         self.canvas.create_text(8, 8, anchor="nw", fill="#9fb4d8", font=("DejaVu Sans", 10),
-                                text=f"{win.get('name','?')}  {zw[0]}x{zw[1]}  (red = overlap)")
+                                text=f"{title}  (red = overlap)")
         if keep_sel and self.sel_node is not None:
             self.show_fields(self.sel_node)
 
@@ -730,7 +769,7 @@ class Editor:
                 best = nid
         if best is None:
             return None
-        stack = [self.sel_window]
+        stack = [self.tree]
         while stack:
             n = stack.pop()
             if id(n) == best:
@@ -763,7 +802,12 @@ class Editor:
         if kind == "move":
             n, dx, dy, (px0, py0) = self._drag
             parent = self.node_parent.get(id(n), self.sel_window)
-            pax, pay = (0, 0) if parent is self.sel_window else self.node_abs[id(parent)][:2]
+            if id(parent) in getattr(self, "win_origin", {}):
+                pax, pay = self.win_origin[id(parent)]
+            elif id(parent) in self.node_abs:
+                pax, pay = self.node_abs[id(parent)][:2]
+            else:
+                pax, pay = (0, 0)
             ax, ay, w, h = self.node_abs[id(n)]
             nx = round((cx - dx) / self.zoom) - pax
             ny = round((cy - dy) / self.zoom) - pay
@@ -775,7 +819,7 @@ class Editor:
             nw = max(8, round((cx) / self.zoom) - ax)
             nh = max(8, round((cy) / self.zoom) - ay)
             self.set_size(n, nw, nh)
-        self.layout(self.sel_window)
+        (self.layout_all() if self.screen_mode else self.layout(self.sel_window))
         self.render()
 
     def on_release(self, e):
@@ -811,7 +855,7 @@ class Editor:
             return
         x, y = pos_of(self.sel_node, self.variant)
         self.set_pos(self.sel_node, x + dx, y + dy)
-        self.layout(self.sel_window)
+        (self.layout_all() if self.screen_mode else self.layout(self.sel_window))
         self.render()
 
     def show_fields(self, node):
@@ -857,7 +901,7 @@ class Editor:
             if tok is not None and v:
                 self.edits[id(tok)] = (tok, f'"{v}"')
                 n.props[key] = (v, tok)
-        self.layout(self.sel_window)
+        (self.layout_all() if self.screen_mode else self.layout(self.sel_window))
         self.render()
 
     def save(self):
