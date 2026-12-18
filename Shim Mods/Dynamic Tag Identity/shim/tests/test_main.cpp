@@ -93,14 +93,14 @@ static std::vector<std::string> splitLines(const std::string& s) {
 
 static void testWrapVic18() {
     // Short name unchanged.
-    CHECK_EQ_STR(wrapToWidthVic18("Opole", 148), "Opole");
+    CHECK_EQ_STR(wrapToWidthVic18("Opole", 138), "Opole");
     // Long name: word-boundary wrap, every line fits 200px, words intact.
     {
         std::string in = "Grand Republic of United Central America";
-        std::string w = wrapToWidthVic18(in, 148);
+        std::string w = wrapToWidthVic18(in, 138);
         auto lines = splitLines(w);
         CHECK(lines.size() == 2);
-        for (auto& ln : lines) CHECK(vic18Width(ln) <= 148);
+        for (auto& ln : lines) CHECK(vic18Width(ln) <= 138);
         std::string joined;
         for (size_t i = 0; i < lines.size(); ++i) { if (i) joined += " "; joined += lines[i]; }
         CHECK_EQ_STR(joined, in);
@@ -108,21 +108,21 @@ static void testWrapVic18() {
     // Single long word: hard break at glyph boundary, nothing lost.
     {
         std::string in(45, 'A');
-        std::string w = wrapToWidthVic18(in, 148);
+        std::string w = wrapToWidthVic18(in, 138);
         auto lines = splitLines(w);
         CHECK(lines.size() >= 2);
-        for (auto& ln : lines) CHECK(vic18Width(ln) <= 148);
+        for (auto& ln : lines) CHECK(vic18Width(ln) <= 138);
         std::string joined;
         for (auto& ln : lines) joined += ln;
         CHECK_EQ_STR(joined, in);
     }
-    // Worst mod name (VOC, 50 chars) at 148px budget: three lines, all fit, words intact.
+    // Worst mod name (VOC, 50 chars) at 138px budget: four lines, all fit, words intact.
     {
         std::string in = "Trade Company of Vereenigde Oostindische Compagnie";
-        std::string w = wrapToWidthVic18(in, 148);
+        std::string w = wrapToWidthVic18(in, 138);
         auto lines = splitLines(w);
-        CHECK(lines.size() == 3);
-        for (auto& ln : lines) CHECK(vic18Width(ln) <= 148);
+        CHECK(lines.size() == 4);
+        for (auto& ln : lines) CHECK(vic18Width(ln) <= 138);
         std::string joined;
         for (size_t i = 0; i < lines.size(); ++i) { if (i) joined += " "; joined += lines[i]; }
         CHECK_EQ_STR(joined, in);
