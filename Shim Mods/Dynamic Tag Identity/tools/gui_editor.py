@@ -227,6 +227,8 @@ def frame_dims(sd):
     if im is None:
         return None
     w, h = im.size
+    if "maskedflag" in (sd.effect or ""):
+        return (w, h, 1)
     if sd.noframes > 1:
         if sd.frames_per_row:
             cols = sd.frames_per_row
@@ -250,25 +252,36 @@ def render_sprite(name, req_w, req_h, frame=0, country_tag="HAB"):
         return None
     try:
         if sd.effect and "maskedflag" in sd.effect and sd.tex1 and sd.tex2:
-            # masked flag: country flag clipped by mask, frame on top
+            # maskedflag.shader: flag sampled into the mask bbox region,
+            # alpha = mask alpha, frame texture composited over. Point
+            # filtering in-engine -> NEAREST resampling here. (Symbol
+            # overlay layer omitted: frame index is country-state
+            # dependent in-engine; blank for plain countries.)
             flag = load_tex(f"gfx/flags/{country_tag}.tga") or load_tex(f"gfx/flags/{country_tag}.dds")
             frame_im = load_tex(sd.tex1)
             mask = load_tex(sd.tex2)
             if flag is None or frame_im is None:
                 return None
-            base = flag.resize(frame_im.size)
+            fw, fh = frame_im.size
+            out = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
             if mask is not None:
-                m = mask.resize(frame_im.size).split()[-1]
-                base.putalpha(m)
-            out = base.copy()
+                ma = mask.split()[-1]
+                bbox = ma.getbbox()
+            else:
+                bbox = (0, 0, fw, fh)
+            if bbox:
+                mx0, my0, mx1, my1 = bbox
+                # mask texture is drawn over the full frame in-engine;
+                # its bbox maps proportionally into frame space
+                fx0 = mx0 * fw // mask.size[0] if mask else 0
+                fy0 = my0 * fh // mask.size[1] if mask else 0
+                fx1 = max(mx1 * fw // mask.size[0] if mask else fw, fx0 + 1)
+                fy1 = max(my1 * fh // mask.size[1] if mask else fh, fy0 + 1)
+                f = flag.resize((fx1 - fx0, fy1 - fy0), Image.NEAREST).convert("RGBA")
+                mroi = ma.crop((mx0, my0, mx1, my1)).resize((fx1 - fx0, fy1 - fy0), Image.NEAREST)
+                f.putalpha(mroi)
+                out.alpha_composite(f, (fx0, fy0))
             out.alpha_composite(frame_im.convert("RGBA"))
-            if sd.tex3:
-                sym = load_tex(sd.tex3)
-                if sym is not None:
-                    sw, sh = sym.size
-                    cell = (sw // 32, sh // 4) if sw >= 32 and sh >= 4 else (sw, sh)
-                    sym0 = sym.crop((0, 0, cell[0], cell[1])).resize(frame_im.size)
-                    out.alpha_composite(sym0)
             im = out
         elif sd.tex1:
             im = load_tex(sd.tex1)
@@ -280,11 +293,11 @@ def render_sprite(name, req_w, req_h, frame=0, country_tag="HAB"):
         if sd.alpha:
             am = load_tex(sd.alpha)
             if am is not None:
-                am = am.resize(im.size).split()[-1]
+                am = am.resize(im.size, Image.NEAREST).split()[-1]
                 a = im.split()[-1]
                 im.putalpha(Image.composite(a, a, am))
         if (req_w, req_h) != im.size:
-            im = im.resize((max(req_w, 1), max(req_h, 1)))
+            im = im.resize((max(req_w, 1), max(req_h, 1)), Image.NEAREST)
         return ImageTk.PhotoImage(im)
     except Exception:
         return None
