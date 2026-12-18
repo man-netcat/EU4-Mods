@@ -8,6 +8,7 @@
 #include "rankdata.h"
 #include "shim_country.h"
 #include "transliterate.h"
+#include "font_vic18.h"
 extern "C" int dynflag_arr30Ok(void* texmap, int idx);
 extern "C" int dynflag_arr0Ok(void* texmap, int idx);
 extern "C" int dynflag_tagIndexGuard(void* texmap, int idx);
@@ -78,6 +79,56 @@ static void testTransliterate() {
     CHECK_EQ_STR(tr.apply("a\xc4\x80" "b"), "aAb");
 }
 
+static std::vector<std::string> splitLines(const std::string& s) {
+    std::vector<std::string> out;
+    size_t pos = 0;
+    while (true) {
+        size_t br = s.find('\n', pos);
+        if (br == std::string::npos) { out.push_back(s.substr(pos)); break; }
+        out.push_back(s.substr(pos, br - pos));
+        pos = br + 1;
+    }
+    return out;
+}
+
+static void testWrapVic18() {
+    // Short name unchanged.
+    CHECK_EQ_STR(wrapToWidthVic18("Opole", 200), "Opole");
+    // Long name: word-boundary wrap, every line fits 200px, words intact.
+    {
+        std::string in = "Grand Republic of United Central America";
+        std::string w = wrapToWidthVic18(in, 200);
+        auto lines = splitLines(w);
+        CHECK(lines.size() == 2);
+        for (auto& ln : lines) CHECK(vic18Width(ln) <= 200);
+        std::string joined;
+        for (size_t i = 0; i < lines.size(); ++i) { if (i) joined += " "; joined += lines[i]; }
+        CHECK_EQ_STR(joined, in);
+    }
+    // Single long word: hard break at glyph boundary, nothing lost.
+    {
+        std::string in(45, 'A');
+        std::string w = wrapToWidthVic18(in, 200);
+        auto lines = splitLines(w);
+        CHECK(lines.size() >= 2);
+        for (auto& ln : lines) CHECK(vic18Width(ln) <= 200);
+        std::string joined;
+        for (auto& ln : lines) joined += ln;
+        CHECK_EQ_STR(joined, in);
+    }
+    // Worst mod name (VOC, 50 chars): two lines, all fit, words intact.
+    {
+        std::string in = "Trade Company of Vereenigde Oostindische Compagnie";
+        std::string w = wrapToWidthVic18(in, 200);
+        auto lines = splitLines(w);
+        CHECK(lines.size() == 2);
+        for (auto& ln : lines) CHECK(vic18Width(ln) <= 200);
+        std::string joined;
+        for (size_t i = 0; i < lines.size(); ++i) { if (i) joined += " "; joined += lines[i]; }
+        CHECK_EQ_STR(joined, in);
+    }
+}
+
 static void testTexmapGuards() {
     std::vector<char> tex(0x60, 0);
     int arr[4] = {10, 20, 30, 40};
@@ -126,6 +177,7 @@ int main() {
     testCountryByIndexAt();
     testConfig();
     testTransliterate();
+    testWrapVic18();
     testTexmapGuards();
     testRankData();
     std::printf("dynname native tests: %d passed, %d failed\n", g_pass, g_fail);

@@ -1,4 +1,5 @@
 #include "names.h"
+#include "font_vic18.h"
 #include "guard.h"
 #include "log.h"
 #include <cstdlib>
@@ -91,24 +92,9 @@ const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool
     finalName = CString(translit_.apply(finalName));
     mapName = CString(translit_.apply(mapName));
     CString plainName = CString(translit_.apply(baseName));
-    // Diplomacy-header wrap: break the full name at word boundaries
-    // (~26 chars/line at vic_18 in the 200px label box; EU4 textboxes
-    // do not wrap long unfixedsize text, they overflow it).
-    CString headerName = finalName;
-    {
-        const size_t kLineChars = 26;
-        std::string wrapped;
-        size_t pos = 0;
-        while (headerName.size() - pos > kLineChars) {
-            size_t br = headerName.rfind(' ', pos + kLineChars);
-            if (br == std::string::npos || br <= pos) break;
-            wrapped.append(headerName.substr(pos, br - pos));
-            wrapped.push_back('\n');
-            pos = br + 1;
-        }
-        wrapped.append(headerName.substr(pos));
-        headerName = wrapped;
-    }
+    // Diplomacy-header wrap: pixel-measured word wrap (vic_18 widths)
+    // for the 200px label box; EU4 textboxes do not wrap long text.
+    CString headerName = wrapToWidthVic18(finalName, 200);
     baseAdj = CString(translit_.apply(baseAdj));
     if (finalName != slot.name || mapName != slot.mapName || plainName != slot.plain || headerName != slot.header || baseAdj != slot.adj || key != slot.key) {
         slot.key = key.empty() ? tagStr : key;
