@@ -317,12 +317,12 @@ guiTypes = {
 		{
 			name ="personality_icons_strip"
 			spriteType = "GFX_personality_icons_strip"
-			position = { x = 77  y = 173 }
+			position = { x = 77  y = 197 }
 		}
 
 		instantTextBoxType = {
 			name = "label_ruler"
-			position = { x =95  y = 173 }
+			position = { x =95  y = 197 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -339,7 +339,7 @@ guiTypes = {
 		{
 			name ="monarch_gender"
 			spriteType = "GFX_gender_icon"
-			position = { x=58 y = 199 }
+			position = { x=58 y = 223 }
 			Orientation = "UPPER_LEFT"
 		}
 
@@ -347,14 +347,14 @@ guiTypes = {
 		{
 			name ="ruler_adm_icon"
 			spriteType = "GFX_icon_powers_administrative"
-			position = { x= 75 y = 192 }
+			position = { x= 75 y = 216 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_ruler"
 		}
 
 		instantTextBoxType = {
 			name = "ruler_adm_value"
-			position = { x = 90 y = 197 }
+			position = { x = 90 y = 221 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -368,14 +368,14 @@ guiTypes = {
 		{
 			name ="ruler_dip_icon"
 			spriteType = "GFX_icon_powers_diplomatic"
-			position = { x= 125 y = 192 }
+			position = { x= 125 y = 216 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_ruler"
 		}
 
 		instantTextBoxType = {
 			name = "ruler_dip_value"
-			position = { x = 140 y = 197 }
+			position = { x = 140 y = 221 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -389,14 +389,14 @@ guiTypes = {
 		{
 			name ="ruler_mil_icon"
 			spriteType = "GFX_icon_powers_military"
-			position = { x= 175 y = 192 }
+			position = { x= 175 y = 216 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_ruler"
 		}
 
 		instantTextBoxType = {
 			name = "ruler_mil_value"
-			position = { x = 190 y = 197 }
+			position = { x = 190 y = 221 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -751,7 +751,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "election_info"
-			position = { x = 44 y = 227 }
+			position = { x = 44 y = 251 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
