@@ -104,7 +104,7 @@ guiTypes = {
 		{
 			name ="religion_icon"
 			spriteType = "GFX_country_icon_religion"
-			position = { x= 90 y = 125 }
+			position = { x= 102 y = 125 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.7
 			hint_tag = "hint_religion"
