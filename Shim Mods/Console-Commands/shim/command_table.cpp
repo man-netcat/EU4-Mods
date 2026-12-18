@@ -19,6 +19,10 @@ void* CommandRegistry::trampolineFor(int idx) {
         case 7: return (void*)&cmdTrampoline<7>;
         case 8: return (void*)&cmdTrampoline<8>;
         case 9: return (void*)&cmdTrampoline<9>;
+        case 10: return (void*)&cmdTrampoline<10>;
+        case 11: return (void*)&cmdTrampoline<11>;
+        case 12: return (void*)&cmdTrampoline<12>;
+        case 13: return (void*)&cmdTrampoline<13>;
         default: return nullptr;
     }
 }

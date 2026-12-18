@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine_api.h"
 #include <cstddef>
+#include <map>
+#include <string>
 #include <vector>
 
 namespace consolecmd {
@@ -71,6 +73,21 @@ public:
     CmdResult execute(const std::vector<CString>& args) override;
 private:
     ConsoleContext& ctx_;
+};
+
+class OwnHandler : public ICommand {
+public:
+    OwnHandler(ConsoleContext& ctx, bool core, bool region, const char* label)
+        : ctx_(ctx), core_(core), region_(region), label_(label) {}
+    CmdResult execute(const std::vector<CString>& args) override;
+private:
+    bool loadData();
+    ConsoleContext& ctx_;
+    bool core_, region_;
+    const char* label_;
+    bool loaded_ = false;
+    std::map<std::string, std::vector<int>> areas_;
+    std::map<std::string, std::vector<std::string>> regions_;
 };
 
 class ChangeRankHandler : public ICommand {

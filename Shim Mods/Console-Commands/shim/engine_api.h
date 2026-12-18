@@ -43,6 +43,13 @@ constexpr size_t OFF_GS_PROVINCES_BEGIN    = 0x1c60;
 constexpr size_t OFF_GS_PROVINCES_END      = 0x1c68;
 constexpr size_t OFF_GS_PROVBASE           = 0x1c78;
 constexpr size_t PROVINCE_STRIDE           = 0x2d20;
+constexpr size_t OFF_GS_DATE               = 0x1da0;
+constexpr uintptr_t ADDR_ProvConquer       = 0x1651fce;
+constexpr uintptr_t ADDR_ProvAddAsCore     = 0x1657e66;
+constexpr uintptr_t ADDR_CmdEntryTimerStop = 0x2f9eb38;
+constexpr uintptr_t ADDR_CmdEntryCt        = 0x2f9ec78;
+constexpr uintptr_t ADDR_CmdEntryPopupPauseAll = 0x2f9edb8;
+constexpr uintptr_t ADDR_CmdEntryGuibounds = 0x2f9ee58;
 constexpr uintptr_t ADDR_CmdEntryLeak            = 0x2f9e138;
 constexpr uintptr_t ADDR_CmdEntryLeakGpu         = 0x2f9e1d8;
 constexpr uintptr_t ADDR_CmdEntryWriteTest       = 0x2fa2238;
@@ -58,6 +65,8 @@ using Fn_CultureAccess = void* (*)();
 using Fn_GetCulture = const void* (*)(const void* db, const CString& name);
 using Fn_SetPrimaryCulture = void (*)(void* country, const void* culture, bool, bool);
 using Fn_ProvSetCulture = void (*)(void* province, const void* culture, bool, bool);
+using Fn_ProvConquer = void (*)(void* province, uint64_t tag, const void* date, const char* reason, bool, const void* params);
+using Fn_ProvAddAsCore = void (*)(void* province, uint64_t tag, const void* date, bool);
 using Fn_VFSGetLoc2 = CString (*)(const CString&);
 using Fn_TechDBAccess = void* (*)();
 using Fn_GetTechTable = const void* (*)(const void* db, const CString& name);
@@ -114,6 +123,10 @@ struct ImperialApi {
     Fn_PapacyAccessInst papacyAccessInst = reinterpret_cast<Fn_PapacyAccessInst>(ADDR_PapacyAccessInst);
     Fn_PapacySetPope papacySetPope = reinterpret_cast<Fn_PapacySetPope>(ADDR_PapacySetPope);
 };
+struct ProvinceApi {
+    Fn_ProvConquer conquer = reinterpret_cast<Fn_ProvConquer>(ADDR_ProvConquer);
+    Fn_ProvAddAsCore addAsCore = reinterpret_cast<Fn_ProvAddAsCore>(ADDR_ProvAddAsCore);
+};
 struct VfsApi {
     Fn_VFSGetLoc2 vfsGetLoc2 = reinterpret_cast<Fn_VFSGetLoc2>(ADDR_VFSGetLoc2);
 };
@@ -124,6 +137,7 @@ struct EngineApi {
     TechApi tech;
     GovApi government;
     ImperialApi imperial;
+    ProvinceApi province;
     VfsApi vfs;
 };
 } // namespace consolecmd

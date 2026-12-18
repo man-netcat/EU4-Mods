@@ -12,4 +12,8 @@ make_emperor	make_emperor	Make country the Holy Roman Emperor
 make_eoc	make_eoc	Make country the Emperor of China
 set_papal_controller	set_papal_controller	Make country the Papal Controller
 change_rank	change_rank	Change country government rank (county/duchy/kingdom/empire)
+own_area	own_area	Take ownership of all provinces in an area
+own_core_area	own_core_area	Take ownership of all provinces in an area and add cores
+own_region	own_region	Take ownership of all provinces in a region
+own_core_region	own_core_region	Take ownership of all provinces in a region and add cores
 alias	native_council	native
