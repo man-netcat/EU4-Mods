@@ -289,7 +289,46 @@ FLAG_TIE = {"KHA": "IMP", "KHO": "TIG", "LDK": "MAR",
             "HSC": "MOY",
             # EU4 Tuscany (Florence) -> EU5 FLO Florence lily def instead
             # of the generic EU5 TUS heraldic-console template def.
-            "TUS": "FLO"}
+            "TUS": "FLO",
+            # NHX Orochoni -> EU5 ORQ Oroqen (same Amur Evenki people;
+            # EU5 scripted def, unbound by any EU4 tag; HXI is MHX's).
+            # Flag-only tie; name bound NHX in index.
+            "NHX": "ORQ"}
+
+def verify_tie_uniqueness():
+    """Fail generation if a FLAG_TIE target EU5 code is already bound to a
+    different EU4 tag in tools/tag_index.tsv (bound column).
+
+    A manual flag tie must not steal another tag's EU5 entity (e.g. tying
+    NHX to HXI, which is bound by MHX). Allowed claimants of the target
+    code: the source tag itself, the EU4 namesake tag (tag == target
+    code), and tags tied/remapped to the same target. TUS->FLO is
+    grandfathered: LAN (bound FLO) and TUS are both Florentine EU4 tags
+    sharing the Florence def by verified manual tie. ACCOUNT_REMAP is
+    not checked: remap groups share targets by design."""
+    bound_by_code = {}
+    with open(os.path.join(HERE, "tools", "tag_index.tsv")) as _f:
+        _hdr = _f.readline().rstrip("\n").split("\t")
+        _ti, _bi = _hdr.index("tag"), _hdr.index("bound")
+        for _ln in _f:
+            _p = _ln.rstrip("\n").split("\t")
+            if len(_p) == len(_hdr) and _p[_bi]:
+                bound_by_code.setdefault(_p[_bi], []).append(_p[_ti])
+    _ties = dict(ACCOUNT_REMAP)
+    _ties.update(FLAG_TIE)
+    _problems = []
+    for _src, _dst in FLAG_TIE.items():
+        if (_src, _dst) == ("TUS", "FLO"):
+            continue
+        for _other in bound_by_code.get(_dst, []):
+            if _other != _src and _other != _dst and _ties.get(_other) != _dst:
+                _problems.append(
+                    f"FLAG_TIE {_src}->{_dst}: {_dst} already bound to {_other}")
+    if _problems:
+        raise SystemExit("tag connection uniqueness violations:\n" +
+                         "\n".join(sorted(_problems)))
+    print(f"tie uniqueness: OK ({len(FLAG_TIE)} FLAG_TIEs checked)")
+
 # EU5 culture -> EU4 culture renames (EU4 spellings differ).
 CULTURE_ALIASES = {"portuguese": "portugese", "castilian": "castillian",
                    "kyrgyz": "kirgiz"}
@@ -1738,6 +1777,7 @@ def main():
             base_map[tag] = src
         else:
             fallback_tags.add(tag)
+    verify_tie_uniqueness()
     # per-tag source audit: every EU4 tag from EU5-1444 / EU5, in that order
     try:
         import coa_compose as _cc2
