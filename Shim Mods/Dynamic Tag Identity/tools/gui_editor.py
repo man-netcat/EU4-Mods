@@ -598,7 +598,10 @@ class Editor:
                     self._keep(img)
             if node.type == "instantTextBoxType":
                 self.draw_textbox(node, ax, ay, w, h)
-            if w * self.zoom > 46 and h * self.zoom > 14 and node.type != "instantTextBoxType":
+            if node.type == "guiButtonType" and node.get("buttonText") and w * self.zoom > 30 and h * self.zoom > 12:
+                self.canvas.create_text((x0 + x1) / 2, (y0 + y1) / 2, anchor="center", fill="#e8e0c8",
+                                        font=("DejaVu Sans", 9), text=localize(node.get("buttonText"))[:44], tags=f"w{id(node)}")
+            elif w * self.zoom > 46 and h * self.zoom > 14 and node.type != "instantTextBoxType":
                 self.canvas.create_text(x0 + 3, y0 + 2, anchor="nw", fill="#dfe8ff", font=("DejaVu Sans", 8),
                                         text=nm[:44], tags=f"w{id(node)}")
             if node is self.sel_node:
