@@ -830,7 +830,7 @@ guiTypes = {
 				size = { x = 180 y = 32 }
 				Orientation = "UPPER_LEFT"
 				format = left
-				spacing = 6
+				spacing = 9
 		}
 
 		instantTextBoxType = {
@@ -854,7 +854,7 @@ guiTypes = {
 				size = { x = 200 y = 32 }
 				Orientation = "UPPER_LEFT"
 				format = left
-				spacing = 6
+				spacing = 9
 				hint_tag = "hint_rival"
 		}
 
