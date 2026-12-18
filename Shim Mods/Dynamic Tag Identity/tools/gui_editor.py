@@ -166,6 +166,8 @@ from PIL import Image, ImageDraw, ImageTk
 _tex_cache = {}
 
 def load_tex(relpath):
+    if not relpath:
+        return None
     relpath = relpath.replace("\\", "/").lstrip("/")
     if relpath in _tex_cache:
         return _tex_cache[relpath]
@@ -190,39 +192,53 @@ def load_tex(relpath):
     return im
 
 class SpriteDef:
-    __slots__ = ("tex1", "tex2", "tex3", "alpha", "noframes", "frames_per_row", "effect")
-    def __init__(self, body):
+    __slots__ = ("tex1", "tex2", "tex3", "alpha", "noframes", "frames_per_row", "effect", "size")
+    def __init__(self, node):
         def g(key):
-            m = re.search(rf'{key}\s*=\s*"([^"]+)"', body, re.I)
-            return m.group(1) if m else None
-        self.tex1 = g("texturefile1") or g("texturefile")
-        self.tex2 = g("texturefile2")
-        self.tex3 = g("texturefile3")
-        self.alpha = g("alphamaskfile")
-        m = re.search(r'noOfFrames\s*=\s*(\d+)', body)
-        self.noframes = int(m.group(1)) if m else 1
-        m = re.search(r'framesPerRow\s*=\s*(\d+)', body)
-        self.frames_per_row = int(m.group(1)) if m else None
-        self.effect = g("effectfile") or ""
+            v = node.get(key)
+            return v if isinstance(v, str) else None
+        self.tex1 = g("texturefile1") or g("texturefile") or g("textureFile1") or g("textureFile")
+        self.tex2 = g("texturefile2") or g("textureFile2")
+        self.tex3 = g("texturefile3") or g("textureFile3")
+        self.alpha = g("alphamaskfile") or g("alphaMaskFile")
+        try:
+            self.noframes = int(node.get("noOfFrames") or 1)
+        except Exception:
+            self.noframes = 1
+        try:
+            self.frames_per_row = int(node.get("framesPerRow")) if node.get("framesPerRow") else None
+        except Exception:
+            self.frames_per_row = None
+        self.effect = g("effectfile") or g("effectFile") or ""
+        sz = node.get_node("size")
+        self.size = (num_prop(sz, "x"), num_prop(sz, "y")) if sz is not None else None
 
 def load_sprite_defs():
     defs = {}
-    for gpath in [os.path.join(GAME, "interface", f) for f in os.listdir(os.path.join(GAME, "interface")) if f.endswith(".gfx")] + \
-                 [os.path.join(HERE, "interface", f) for f in os.listdir(os.path.join(HERE, "interface")) if f.endswith(".gfx")]:
+    blocktypes = ("spriteType", "maskedShieldType", "textSpriteType",
+                  "progressbartype", "corneredTileSpriteType")
+    paths = [os.path.join(GAME, "interface", f) for f in os.listdir(os.path.join(GAME, "interface")) if f.endswith(".gfx")] + \
+            [os.path.join(HERE, "interface", f) for f in os.listdir(os.path.join(HERE, "interface")) if f.endswith(".gfx")]
+    for gpath in paths:
         try:
-            txt = open(gpath, encoding="utf-8", errors="ignore").read()
+            tree = parse_gui(open(gpath, encoding="utf-8", errors="ignore").read())
         except Exception:
             continue
-        for m in re.finditer(r'(?:spriteType|maskedShieldType|textSpriteType)\s*=\s*\{([^}]*)\}', txt, re.S):
-            body = m.group(1)
-            nm = re.search(r'name\s*=\s*"([^"]+)"', body)
-            if nm:
-                defs[nm.group(1)] = SpriteDef(body)
+        stack = [tree]
+        while stack:
+            n = stack.pop()
+            if n.type in blocktypes:
+                nm = n.get("name")
+                if nm:
+                    defs[nm] = SpriteDef(n)
+            stack.extend(n.children)
     return defs
 
 SPRITES = {}
 
 def frame_dims(sd):
+    if getattr(sd, "size", None):
+        return (sd.size[0], sd.size[1], 1)
     im = load_tex(sd.tex1) if sd.tex1 else None
     if im is None:
         return None
@@ -288,6 +304,13 @@ def render_sprite(name, req_w, req_h, frame=0, country_tag="HAB"):
             if im is None:
                 return None
             im = crop_frame(im.copy(), sd, frame)
+            if sd.tex2 and "progress" in (sd.effect or ""):
+                fill = load_tex(sd.tex2)
+                if fill is not None:
+                    fill = fill.resize(im.size, Image.NEAREST).convert("RGBA")
+                    out = im.convert("RGBA").copy()
+                    out.alpha_composite(fill)
+                    im = out
         else:
             return None
         if sd.alpha:
@@ -336,24 +359,17 @@ def load_font(font):
     _font_cache[font] = (glyphs, kern, lh, atlas)
     return _font_cache[font]
 
-def draw_text(draw_img, font, text, x0, y0, max_w, max_h, fixed=True, align="left"):
+def draw_text(draw_img, font, text, x0, y0, max_w, max_h, fixed=True, align="left", scrollable=False, trunc=False):
     glyphs, kern, lh, atlas = load_font(font)
     if atlas is None:
         return
     lines = text.split("\n")
-    # measure + wrap (only when unfixed: engine wraps at maxWidth for
-    # scrollable boxes; fixedsize boxes clip instead — approximated here
-    # by drawing glyphs and stopping at box edge for fixed, wrapping
-    # words for unfixed when max_w is small relative to line width)
     out_lines = []
     for raw in lines:
-        if fixed:
-            out_lines.append(raw)
-        else:
-            # word wrap at max_w
-            words = raw.split(" ")
+        if scrollable:
+            # scrollable boxes (Description etc.) word-wrap at maxWidth
             cur = ""
-            for wd in words:
+            for wd in raw.split(" "):
                 t = (cur + " " + wd).strip()
                 if cur and text_adv(font, t) > max_w:
                     out_lines.append(cur)
@@ -361,6 +377,21 @@ def draw_text(draw_img, font, text, x0, y0, max_w, max_h, fixed=True, align="lef
                 else:
                     cur = t
             out_lines.append(cur)
+        elif fixed:
+            if trunc and max_w and text_adv(font, raw) > max_w:
+                # clip + ellipsis: longest prefix fitting max_w - "..." width
+                ell = text_adv(font, "...")
+                cut = ""
+                for ch in raw:
+                    if text_adv(font, cut + ch) + ell > max_w:
+                        break
+                    cut += ch
+                out_lines.append(cut.rstrip() + "...")
+            else:
+                out_lines.append(raw)
+        else:
+            # unfixed single-line: glyphs overflow the box (engine behaviour)
+            out_lines.append(raw)
     y = y0
     for line in out_lines:
         if max_h and y + lh > y0 + max_h:
@@ -379,6 +410,8 @@ def draw_text(draw_img, font, text, x0, y0, max_w, max_h, fixed=True, align="lef
                 continue
             if prev is not None:
                 cy += kern.get((prev, ord(ch)), 0)
+            if fixed and max_w and cy > x0 + max_w:
+                break
             gx = cy + g.get("xoffset", 0)
             gy = y + g.get("yoffset", 0)
             if g.get("width", 0) > 0 and g.get("height", 0) > 0:
@@ -746,15 +779,21 @@ class Editor:
         fmt = node.get("format") or "left"
         fixed = node.get("fixedsize") == "yes"
         img = Image.new("RGBA", (max(int(w * self.zoom), 1), max(int(h * self.zoom), 1)), (0, 0, 0, 0))
+        _scrollable = node.get("scrollbartype") is not None
+        _trunc = node.get("truncate") == "yes"
         # render at 1x then scale via canvas coords: draw in widget pixel space scaled by zoom
         scale = self.zoom
         glyphs, kern, lh, atlas = load_font(font)
         if atlas is not None:
             # draw at native resolution into temp image sized to box, then resize
-            tmp = Image.new("RGBA", (max(int(w), 1), max(int(h), 1)), (0, 0, 0, 0))
-            draw_text(tmp, font, text, 0, 0, w, h, fixed=fixed, align=fmt)
+            tw = w
+            if not fixed and not _scrollable:
+                tw = max(w, text_adv(font, text))
+            tmp = Image.new("RGBA", (max(int(tw), 1), max(int(h), 1)), (0, 0, 0, 0))
+            draw_text(tmp, font, text, 0, 0, w, h, fixed=fixed, align=fmt,
+                      scrollable=_scrollable, trunc=_trunc)
             if scale != 1.0:
-                tmp = tmp.resize((max(int(w * scale), 1), max(int(h * scale), 1)))
+                tmp = tmp.resize((max(int(tw * scale), 1), max(int(h * scale), 1)), Image.NEAREST)
             photo = ImageTk.PhotoImage(tmp)
             self._keep(photo)
             self.canvas.create_image(ax * scale, ay * scale, anchor="nw", image=photo, tags=f"w{id(node)}")
