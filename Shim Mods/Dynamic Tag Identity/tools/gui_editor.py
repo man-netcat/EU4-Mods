@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Simple WYSIWYG layout editor for EU4 .gui files.
+"""WYSIWYG layout editor for EU4 .gui files.
 
-Loads a .gui file, renders the selected top-level window's widget tree
-on a canvas (sprites via PIL where available), lets you drag widgets,
-nudge with arrow keys, and edit position/size/maxWidth/font/text in a
-properties panel. Save patches only the edited value spans back into
-the original text (everything else byte-identical, .bak written first).
+Loads a .gui file, renders the selected top-level window with real
+sprites (frame cropping, alpha masks, masked-flag compositing) and
+real bitmap-font text (.fnt glyph atlases), so the canvas matches
+the in-game look closely. Drag to move, drag the bottom-right handle
+to resize, arrow keys nudge (Shift = 10px), properties panel edits
+position/size/maxWidth/font/text. Overlaps outlined in red.
+Save patches only edited value spans back into the original text
+(.bak written first); everything else stays byte-identical.
 
 Run: python3 tools/gui_editor.py [file.gui]
 Default file: mod interface/countrydiplomacyview.gui.
-Sibling overlaps are outlined in red (Background/banner/shield and
-mutually-exclusive indicator pairs excluded, mirroring the overlap
-checker whitelist).
+Flag sprites use the country tag in the header field (default HAB).
 """
 import os, re, sys
 import tkinter as tk
@@ -45,12 +46,11 @@ def tokenize(text):
     return out
 
 class Node:
-    __slots__ = ("type", "props", "children", "type_tok")
-    def __init__(self, type_, type_tok=None):
+    __slots__ = ("type", "props", "children")
+    def __init__(self, type_):
         self.type = type_
-        self.props = {}      # key -> (value_str, tok_or_None) ; block values -> Node
-        self.children = []   # child Nodes (widgets/windows)
-        self.type_tok = type_tok
+        self.props = {}
+        self.children = []
     def get(self, key, default=None):
         v = self.props.get(key)
         return v[0] if v else default
@@ -77,7 +77,7 @@ def parse_gui(text):
                 v = peek()
                 if v and v.text == "{":
                     pos[0] += 1
-                    child = Node(key_tok.text.strip('"'), key_tok)
+                    child = Node(key_tok.text.strip('"'))
                     parse_items(child)
                     node.props[key_tok.text.strip('"')] = (child, None)
                     node.children.append(child)
@@ -86,69 +86,48 @@ def parse_gui(text):
                     pos[0] += 1
             elif nxt and nxt.text == "{":
                 pos[0] += 1
-                child = Node(key_tok.text.strip('"'), key_tok)
+                child = Node(key_tok.text.strip('"'))
                 parse_items(child)
                 node.props[key_tok.text.strip('"')] = (child, None)
                 node.children.append(child)
-            # bare words ignored
     root = Node("root")
     parse_items(root)
     return root
 
 def num_prop(node, key):
-    v = node.get(key)
     try:
-        return int(v)
+        return int(node.get(key))
     except Exception:
         return 0
 
+def _variant_prop(node, key):
+    p = node.get_node(key)
+    if p is not None:
+        return p
+    for c in node.children:
+        if c.type == "if_resolution":
+            q = c.get_node(key)
+            if q is not None:
+                return q
+    return None
+
 def pos_of(node):
-    p = node.get_node("position")
-    if p is None:
-        # fall back to first if_resolution variant position
-        for c in node.children:
-            if c.type == "if_resolution":
-                q = c.get_node("position")
-                if q is not None:
-                    return (num_prop(q, "x"), num_prop(q, "y"))
-        return (0, 0)
-    return (num_prop(p, "x"), num_prop(p, "y"))
+    p = _variant_prop(node, "position")
+    return (num_prop(p, "x"), num_prop(p, "y")) if p else (0, 0)
 
 def size_of(node):
-    p = node.get_node("size")
-    if p is None:
-        for c in node.children:
-            if c.type == "if_resolution":
-                q = c.get_node("size")
-                if q is not None:
-                    return (num_prop(q, "x"), num_prop(q, "y"))
-        return (0, 0)
-    return (num_prop(p, "x"), num_prop(p, "y"))
+    p = _variant_prop(node, "size")
+    return (num_prop(p, "x"), num_prop(p, "y")) if p else (0, 0)
 
 def pos_tok(node, axis):
-    """Token holding the x/y number of node.position (or first variant)."""
-    p = node.get_node("position")
-    if p is None:
-        for c in node.children:
-            if c.type == "if_resolution":
-                q = c.get_node("position")
-                if q is not None:
-                    p = q
-                    break
+    p = _variant_prop(node, "position")
     if p is None:
         return None
     v = p.props.get(axis)
     return v[1] if v else None
 
 def size_tok(node, axis):
-    p = node.get_node("size")
-    if p is None:
-        for c in node.children:
-            if c.type == "if_resolution":
-                q = c.get_node("size")
-                if q is not None:
-                    p = q
-                    break
+    p = _variant_prop(node, "size")
     if p is None:
         return None
     v = p.props.get(axis)
@@ -158,32 +137,56 @@ def prop_tok(node, key):
     v = node.props.get(key)
     return v[1] if v else None
 
-# ---------------- sprite images ----------------
-from PIL import Image, ImageTk
+def node_close_pos(node, text):
+    """Byte offset just before the closing brace of a block whose type
+    token span we know is unavailable; fall back: append at end of the
+    last property token + 1. Used only for size insertion."""
+    return None
 
-_sprite_cache = {}
+# ---------------- textures / sprites ----------------
+from PIL import Image, ImageDraw, ImageTk
 
-def sprite_image(sprite_name, w, h):
-    key = (sprite_name, w, h)
-    if key in _sprite_cache:
-        return _sprite_cache[key]
-    img = None
-    # find texturefile via game gfx defs (cached scan)
-    tex = SPRITE_DEFS.get(sprite_name)
-    if tex:
-        for base in (GAME, HERE):
-            p = os.path.join(base, tex.replace("\\", "/").lstrip("/"))
-            if os.path.exists(p):
+_tex_cache = {}
+
+def load_tex(relpath):
+    relpath = relpath.replace("\\", "/").lstrip("/")
+    if relpath in _tex_cache:
+        return _tex_cache[relpath]
+    im = None
+    for base in (GAME, HERE):
+        p = os.path.join(base, relpath)
+        cands = [p]
+        root, ext = os.path.splitext(p)
+        for alt in (".dds", ".tga"):
+            if ext.lower() != alt:
+                cands.append(root + alt)
+        for cand in cands:
+            if os.path.exists(cand):
                 try:
-                    im = Image.open(p).convert("RGBA")
-                    if im.size != (max(w, 1), max(h, 1)):
-                        im = im.resize((max(w, 1), max(h, 1)))
-                    img = ImageTk.PhotoImage(im)
+                    im = Image.open(cand).convert("RGBA")
                 except Exception:
-                    img = None
+                    im = None
                 break
-    _sprite_cache[key] = img
-    return img
+        if im is not None:
+            break
+    _tex_cache[relpath] = im
+    return im
+
+class SpriteDef:
+    __slots__ = ("tex1", "tex2", "tex3", "alpha", "noframes", "frames_per_row", "effect")
+    def __init__(self, body):
+        def g(key):
+            m = re.search(rf'{key}\s*=\s*"([^"]+)"', body, re.I)
+            return m.group(1) if m else None
+        self.tex1 = g("texturefile1") or g("texturefile")
+        self.tex2 = g("texturefile2")
+        self.tex3 = g("texturefile3")
+        self.alpha = g("alphamaskfile")
+        m = re.search(r'noOfFrames\s*=\s*(\d+)', body)
+        self.noframes = int(m.group(1)) if m else 1
+        m = re.search(r'framesPerRow\s*=\s*(\d+)', body)
+        self.frames_per_row = int(m.group(1)) if m else None
+        self.effect = g("effectfile") or ""
 
 def load_sprite_defs():
     defs = {}
@@ -193,15 +196,199 @@ def load_sprite_defs():
             txt = open(gpath, encoding="utf-8", errors="ignore").read()
         except Exception:
             continue
-        for m in re.finditer(r'spriteType\s*=\s*\{([^}]*)\}', txt, re.S):
+        for m in re.finditer(r'(?:spriteType|maskedShieldType|textSpriteType)\s*=\s*\{([^}]*)\}', txt, re.S):
             body = m.group(1)
             nm = re.search(r'name\s*=\s*"([^"]+)"', body)
-            tf = re.search(r'texturefile1?\s*=\s*"([^"]+)"', body, re.I)
-            if nm and tf:
-                defs[nm.group(1)] = tf.group(1)
+            if nm:
+                defs[nm.group(1)] = SpriteDef(body)
     return defs
 
-SPRITE_DEFS = {}
+SPRITES = {}
+
+def frame_dims(sd):
+    im = load_tex(sd.tex1) if sd.tex1 else None
+    if im is None:
+        return None
+    w, h = im.size
+    if sd.noframes > 1:
+        if sd.frames_per_row:
+            cols = sd.frames_per_row
+            rows = (sd.noframes + cols - 1) // cols
+            return (w // cols, h // rows, cols)
+        return (w // sd.noframes, h, sd.noframes)
+    return (w, h, 1)
+
+def crop_frame(im, sd, frame):
+    fd = frame_dims(sd)
+    if fd is None:
+        return im
+    fw, fh, cols = fd
+    fx = (frame % cols) * fw
+    fy = (frame // cols) * fh
+    return im.crop((fx, fy, fx + fw, fy + fh))
+
+def render_sprite(name, req_w, req_h, frame=0, country_tag="HAB"):
+    sd = SPRITES.get(name)
+    if sd is None:
+        return None
+    try:
+        if sd.effect and "maskedflag" in sd.effect and sd.tex1 and sd.tex2:
+            # masked flag: country flag clipped by mask, frame on top
+            flag = load_tex(f"gfx/flags/{country_tag}.tga") or load_tex(f"gfx/flags/{country_tag}.dds")
+            frame_im = load_tex(sd.tex1)
+            mask = load_tex(sd.tex2)
+            if flag is None or frame_im is None:
+                return None
+            base = flag.resize(frame_im.size)
+            if mask is not None:
+                m = mask.resize(frame_im.size).split()[-1]
+                base.putalpha(m)
+            out = base.copy()
+            out.alpha_composite(frame_im.convert("RGBA"))
+            if sd.tex3:
+                sym = load_tex(sd.tex3)
+                if sym is not None:
+                    sw, sh = sym.size
+                    cell = (sw // 32, sh // 4) if sw >= 32 and sh >= 4 else (sw, sh)
+                    sym0 = sym.crop((0, 0, cell[0], cell[1])).resize(frame_im.size)
+                    out.alpha_composite(sym0)
+            im = out
+        elif sd.tex1:
+            im = load_tex(sd.tex1)
+            if im is None:
+                return None
+            im = crop_frame(im.copy(), sd, frame)
+        else:
+            return None
+        if sd.alpha:
+            am = load_tex(sd.alpha)
+            if am is not None:
+                am = am.resize(im.size).split()[-1]
+                a = im.split()[-1]
+                im.putalpha(Image.composite(a, a, am))
+        if (req_w, req_h) != im.size:
+            im = im.resize((max(req_w, 1), max(req_h, 1)))
+        return ImageTk.PhotoImage(im)
+    except Exception:
+        return None
+
+# ---------------- bitmap fonts ----------------
+_font_cache = {}
+
+def load_font(font):
+    if font in _font_cache:
+        return _font_cache[font]
+    glyphs, kern, lh = {}, {}, 18
+    base = os.path.join(GAME, "gfx/fonts")
+    atlas = None
+    fnt = os.path.join(base, font + ".fnt")
+    try:
+        for ln in open(fnt, encoding="utf-8", errors="ignore"):
+            if ln.startswith("char "):
+                m = dict(re.findall(r"(\w+)=(-?\d+)", ln))
+                if "id" in m:
+                    glyphs[int(m["id"])] = {k: int(v) for k, v in m.items()}
+            elif ln.startswith("kerning "):
+                m = dict(re.findall(r"(\w+)=(-?\d+)", ln))
+                if "first" in m and "second" in m:
+                    kern[(int(m["first"]), int(m["second"]))] = int(m.get("amount", 0))
+            elif ln.startswith("common "):
+                m = dict(re.findall(r"(\w+)=(-?\d+)", ln))
+                if "lineHeight" in m:
+                    lh = int(m["lineHeight"])
+        for ext in (".tga", ".dds"):
+            p = os.path.join(base, font + ext)
+            if os.path.exists(p):
+                atlas = Image.open(p).convert("RGBA")
+                break
+    except Exception:
+        atlas = None
+    _font_cache[font] = (glyphs, kern, lh, atlas)
+    return _font_cache[font]
+
+def draw_text(draw_img, font, text, x0, y0, max_w, max_h, fixed=True, align="left"):
+    glyphs, kern, lh, atlas = load_font(font)
+    if atlas is None:
+        return
+    lines = text.split("\n")
+    # measure + wrap (only when unfixed: engine wraps at maxWidth for
+    # scrollable boxes; fixedsize boxes clip instead — approximated here
+    # by drawing glyphs and stopping at box edge for fixed, wrapping
+    # words for unfixed when max_w is small relative to line width)
+    out_lines = []
+    for raw in lines:
+        if fixed:
+            out_lines.append(raw)
+        else:
+            # word wrap at max_w
+            words = raw.split(" ")
+            cur = ""
+            for wd in words:
+                t = (cur + " " + wd).strip()
+                if cur and text_adv(font, t) > max_w:
+                    out_lines.append(cur)
+                    cur = wd
+                else:
+                    cur = t
+            out_lines.append(cur)
+    y = y0
+    for line in out_lines:
+        if max_h and y + lh > y0 + max_h:
+            break
+        lw = text_adv(font, line)
+        lx = x0
+        if align == "center" and max_w:
+            lx = x0 + max(0, (max_w - lw) // 2)
+        elif align == "right" and max_w:
+            lx = x0 + max(0, max_w - lw)
+        cy = lx
+        prev = None
+        for ch in line:
+            g = glyphs.get(ord(ch))
+            if g is None:
+                continue
+            if prev is not None:
+                cy += kern.get((prev, ord(ch)), 0)
+            gx = cy + g.get("xoffset", 0)
+            gy = y + g.get("yoffset", 0)
+            if g.get("width", 0) > 0 and g.get("height", 0) > 0:
+                crop = atlas.crop((g["x"], g["y"], g["x"] + g["width"], g["y"] + g["height"]))
+                draw_img.paste(crop, (int(gx), int(gy)), crop)
+            cy += g.get("xadvance", 0)
+            prev = ord(ch)
+        y += lh
+
+def text_adv(font, s):
+    glyphs, kern, _lh, _a = load_font(font)
+    w = 0
+    prev = None
+    for ch in s:
+        g = glyphs.get(ord(ch))
+        if prev is not None:
+            w += kern.get((prev, ord(ch)), 0)
+        w += g.get("xadvance", 4) if g else 4
+        prev = ord(ch)
+    return w
+
+_loc_cache = None
+
+def localize(text):
+    """Resolve a loc key to English text if present (placeholder keys)."""
+    global _loc_cache
+    if _loc_cache is None:
+        _loc_cache = {}
+        for p in glob.glob(f"{GAME}/localisation/*_l_english.yml") + glob.glob(f"{HERE}/localisation/*_l_english.yml"):
+            try:
+                for ln in open(p, encoding="utf-8", errors="ignore"):
+                    m = re.match(r'\s*([A-Za-z0-9_]+):\d*\s+"((?:[^"\\]|\\.)*)"', ln)
+                    if m:
+                        _loc_cache.setdefault(m.group(1), m.group(2))
+            except Exception:
+                continue
+    return _loc_cache.get(text, text)
+
+import glob as _glob
+glob = _glob
 
 # ---------------- editor app ----------------
 
@@ -211,15 +398,16 @@ class Editor:
         self.path = path
         self.text = open(path, encoding="utf-8", errors="ignore").read()
         self.tree = parse_gui(self.text)
-        self.edits = {}   # id(tok) -> (tok, new_text)
+        self.edits = {}
         self.windows = []
         self.collect_windows(self.tree)
         self.sel_window = None
         self.sel_node = None
-        self.node_abs = {}   # id(node) -> (ax, ay, w, h)
+        self.node_abs = {}
         self.node_parent = {}
         self.zoom = 1.0
-        self.img_refs = []
+        self.country = "HAB"
+        self._img_cache = {}
 
         top = tk.Frame(root)
         top.pack(fill="x")
@@ -227,23 +415,34 @@ class Editor:
         tk.Button(top, text="Save", command=self.save).pack(side="left")
         tk.Label(top, text="Window:").pack(side="left")
         self.win_var = tk.StringVar()
-        self.win_combo = ttk.Combobox(top, textvariable=self.win_var, state="readonly", width=38)
+        self.win_combo = ttk.Combobox(top, textvariable=self.win_var, state="readonly", width=34)
         self.win_combo.pack(side="left")
         self.win_combo.bind("<<ComboboxSelected>>", lambda e: self.render())
         tk.Label(top, text="Zoom:").pack(side="left")
         self.zoom_var = tk.DoubleVar(value=1.0)
         tk.Scale(top, from_=0.3, to=2.0, resolution=0.1, variable=self.zoom_var, orient="horizontal",
                  command=lambda v: self.render()).pack(side="left")
-        self.file_label = tk.Label(top, text=path)
+        tk.Label(top, text="Flag tag:").pack(side="left")
+        self.tag_var = tk.StringVar(value="HAB")
+        tk.Entry(top, textvariable=self.tag_var, width=6).pack(side="left")
+        tk.Button(top, text="Apply tag", command=lambda: self.render()).pack(side="left")
+        self.file_label = tk.Label(top, text=os.path.basename(path))
         self.file_label.pack(side="left", padx=6)
 
         body = tk.Frame(root)
         body.pack(fill="both", expand=True)
         self.canvas = tk.Canvas(body, bg="#181c24", width=980, height=620)
-        self.canvas.pack(side="left", fill="both", expand=True)
-        panel = tk.Frame(body, width=260)
-        panel.pack(side="right", fill="y")
-        self.info = tk.Label(panel, justify="left", wraplength=250, text="Click a widget.\nDrag to move.\nArrows nudge (Shift=10px).")
+        sx = tk.Scrollbar(body, orient="vertical", command=self.canvas.yview)
+        sy = tk.Scrollbar(body, orient="horizontal", command=self.canvas.xview)
+        self.canvas.configure(yscrollcommand=sx.set, xscrollcommand=sy.set)
+        self.canvas.grid(row=0, column=0, sticky="nsew")
+        sx.grid(row=0, column=1, sticky="ns")
+        sy.grid(row=1, column=0, sticky="ew")
+        body.grid_rowconfigure(0, weight=1)
+        body.grid_columnconfigure(0, weight=1)
+        panel = tk.Frame(body, width=270)
+        panel.grid(row=0, column=2, sticky="ns")
+        self.info = tk.Label(panel, justify="left", wraplength=260, text="Click a widget.\nDrag to move.\nDrag corner square to resize.\nArrows nudge (Shift=10px).")
         self.info.pack(anchor="nw", padx=6, pady=4)
         self.fields = {}
         for label in ("name", "type", "x", "y", "size_x", "size_y", "maxWidth", "maxHeight", "font", "text"):
@@ -259,7 +458,6 @@ class Editor:
         self.canvas.bind("<ButtonPress-1>", self.on_press)
         self.canvas.bind("<B1-Motion>", self.on_drag)
         self.canvas.bind("<ButtonRelease-1>", self.on_release)
-        root.bind("<KeyPress-Arrows>", self.on_nudge) if False else None
         root.bind("<Up>", lambda e: self.nudge(0, -1, e))
         root.bind("<Down>", lambda e: self.nudge(0, 1, e))
         root.bind("<Left>", lambda e: self.nudge(-1, 0, e))
@@ -295,13 +493,35 @@ class Editor:
         self.edits.clear()
         self.windows = []
         self.collect_windows(self.tree)
-        self.file_label.config(text=p)
+        self._img_cache.clear()
+        self.file_label.config(text=os.path.basename(p))
         self.refresh_window_list()
         self.render()
 
-    # ---------- geometry ----------
+    def widget_dims(self, node):
+        sx, sy = size_of(node)
+        if node.type == "instantTextBoxType":
+            mw = node.get("maxWidth")
+            mh = node.get("maxHeight")
+            w = int(mw) if mw and str(mw).isdigit() else max(sx, 60)
+            h = int(mh) if mh and str(mh).isdigit() else max(sy, 18)
+            return (w, h)
+        if sx or sy:
+            return (max(sx, 8), max(sy, 8))
+        sprite = node.get("quadTextureSprite") or node.get("spriteType")
+        sd = SPRITES.get(sprite or "")
+        if sd:
+            fd = frame_dims(sd)
+            if fd:
+                sc = 1.0
+                try:
+                    sc = float(node.get("scale") or 1.0)
+                except Exception:
+                    pass
+                return (max(int(fd[0] * sc), 8), max(int(fd[1] * sc), 8))
+        return (24, 24)
+
     def layout(self, win):
-        """node id -> abs rect (x,y,w,h) in window coords."""
         self.node_abs = {}
         self.node_parent = {}
         def rec(node, ox, oy):
@@ -316,24 +536,8 @@ class Editor:
             self.node_parent[id(c)] = win
             rec(c, 0, 0)
 
-    def widget_dims(self, node):
-        sx, sy = size_of(node)
-        if node.type == "instantTextBoxType":
-            mw = node.get("maxWidth")
-            mh = node.get("maxHeight")
-            w = int(mw) if mw and str(mw).isdigit() else max(sx, 60)
-            h = int(mh) if mh and str(mh).isdigit() else max(sy, 18)
-            return (w, h)
-        if sx or sy:
-            return (max(sx, 8), max(sy, 8))
-        return (24, 24)
-
     def overlaps(self, win):
         bad = set()
-        groups = {}
-        for c in win.children:
-            p = self.node_parent.get(id(c), win)
-            groups.setdefault(id(p), []).append(c)
         def walk(node):
             kids = [c for c in node.children if id(c) in self.node_abs]
             rects = [(c, self.node_abs[id(c)]) for c in kids]
@@ -354,7 +558,6 @@ class Editor:
         walk(win)
         return bad
 
-    # ---------- rendering ----------
     def render(self, keep_sel=True):
         idx = self.win_combo.current()
         if 0 <= idx < len(self.windows):
@@ -363,40 +566,47 @@ class Editor:
         if win is None:
             return
         self.canvas.delete("all")
-        self.img_refs = []
         self.zoom = float(self.zoom_var.get())
+        self.country = (self.tag_var.get().strip().upper() or "HAB")
         self.layout(win)
         bad = self.overlaps(win)
-        zw = size_of(win)
+        zw = self.widget_dims(win) if win.type in WIDGET_TYPES else size_of(win)
         W = max(zw[0], 300); H = max(zw[1], 200)
         self.canvas.config(scrollregion=(0, 0, W * self.zoom + 40, H * self.zoom + 40))
-        def draw(node, depth=0):
+        def draw(node):
             ax, ay, w, h = self.node_abs[id(node)]
             x0, y0, x1, y1 = ax * self.zoom, ay * self.zoom, (ax + w) * self.zoom, (ay + h) * self.zoom
             nm = node.get("name") or node.type
             outline = "red" if id(node) in bad else ("#8fd0ff" if node is self.sel_node else "#5a6a86")
             width = 2 if node is self.sel_node or id(node) in bad else 1
+            # background rect (fallback when no sprite)
+            self.canvas.create_rectangle(x0, y0, x1, y1, fill="#202634", outline=outline, width=width, tags=f"w{id(node)}")
             sprite = node.get("quadTextureSprite") or node.get("spriteType")
-            img = None
             if sprite and node.type in ("iconType", "guiButtonType", "shieldtype"):
-                img = sprite_image(sprite, max(int(w * self.zoom), 1), max(int(h * self.zoom), 1))
-            if img is not None:
-                self.canvas.create_image(x0, y0, anchor="nw", image=img, tags=f"w{id(node)}")
-                self.img_refs.append(img)
-            else:
-                fill = "#2a3242" if node.type == "instantTextBoxType" else "#232936"
-                self.canvas.create_rectangle(x0, y0, x1, y1, fill=fill, outline=outline, width=width, tags=f"w{id(node)}")
-            if img is None:
-                self.canvas.create_rectangle(x0, y0, x1, y1, fill="", outline=outline, width=width, tags=f"w{id(node)}")
-            label = nm
+                frame = 0
+                try:
+                    frame = int(node.get("frame") or 0)
+                except Exception:
+                    pass
+                key = (sprite, int(w * self.zoom), int(h * self.zoom), frame, self.country)
+                img = self._img_cache.get(key)
+                if img is None:
+                    img = render_sprite(sprite, max(int(w * self.zoom), 1), max(int(h * self.zoom), 1), frame, self.country)
+                    self._img_cache[key] = img
+                if img is not None:
+                    self.canvas.create_image(x0, y0, anchor="nw", image=img, tags=f"w{id(node)}")
+                    self._keep(img)
             if node.type == "instantTextBoxType":
-                label = (node.get("text") or "") or nm
-            if w * self.zoom > 46 and h * self.zoom > 14:
+                self.draw_textbox(node, ax, ay, w, h)
+            if w * self.zoom > 46 and h * self.zoom > 14 and node.type != "instantTextBoxType":
                 self.canvas.create_text(x0 + 3, y0 + 2, anchor="nw", fill="#dfe8ff", font=("DejaVu Sans", 8),
-                                        text=label[:44], tags=f"w{id(node)}")
+                                        text=nm[:44], tags=f"w{id(node)}")
+            if node is self.sel_node:
+                hs = 9
+                self.canvas.create_rectangle(x1 - hs, y1 - hs, x1, y1, fill="#8fd0ff", outline="#8fd0ff", tags="resize_handle")
             for c in node.children:
                 if c.type in WIDGET_TYPES or c.type in WINDOW_TYPES:
-                    draw(c, depth + 1)
+                    draw(c)
         for c in win.children:
             if c.type in WIDGET_TYPES or c.type in WINDOW_TYPES:
                 draw(c)
@@ -405,7 +615,40 @@ class Editor:
         if keep_sel and self.sel_node is not None:
             self.show_fields(self.sel_node)
 
-    # ---------- interaction ----------
+    def _keep(self, img):
+        if not hasattr(self, "_refs"):
+            self._refs = []
+        self._refs.append(img)
+
+    def draw_textbox(self, node, ax, ay, w, h):
+        font = node.get("font") or "vic_18"
+        text = node.get("text") or ""
+        if text and not text.startswith(("PW_", "FE_")):
+            text = localize(text)
+        elif text:
+            text = localize(text)
+        if not text:
+            nm = node.get("name") or ""
+            text = nm
+        fmt = node.get("format") or "left"
+        fixed = node.get("fixedsize") == "yes"
+        img = Image.new("RGBA", (max(int(w * self.zoom), 1), max(int(h * self.zoom), 1)), (0, 0, 0, 0))
+        # render at 1x then scale via canvas coords: draw in widget pixel space scaled by zoom
+        scale = self.zoom
+        glyphs, kern, lh, atlas = load_font(font)
+        if atlas is not None:
+            # draw at native resolution into temp image sized to box, then resize
+            tmp = Image.new("RGBA", (max(int(w), 1), max(int(h), 1)), (0, 0, 0, 0))
+            draw_text(tmp, font, text, 0, 0, w, h, fixed=fixed, align=fmt)
+            if scale != 1.0:
+                tmp = tmp.resize((max(int(w * scale), 1), max(int(h * scale), 1)))
+            photo = ImageTk.PhotoImage(tmp)
+            self._keep(photo)
+            self.canvas.create_image(ax * scale, ay * scale, anchor="nw", image=photo, tags=f"w{id(node)}")
+        else:
+            self.canvas.create_text(ax * scale + 3, ay * scale + 2, anchor="nw", fill="#dfe8ff",
+                                    font=("DejaVu Sans", 9), text=text[:44], tags=f"w{id(node)}")
+
     def node_at(self, cx, cy):
         best = None
         for nid, (ax, ay, w, h) in self.node_abs.items():
@@ -413,7 +656,6 @@ class Editor:
                 best = nid
         if best is None:
             return None
-        # find node object
         stack = [self.sel_window]
         while stack:
             n = stack.pop()
@@ -423,28 +665,42 @@ class Editor:
         return None
 
     def on_press(self, e):
-        n = self.node_at(e.x + (self.canvas.canvasx(e.x) - e.x), e.y + (self.canvas.canvasy(e.y) - e.y))
-        # canvasx/canvasy account for scroll; node_at expects widget coords
-        n = self.node_at(self.canvas.canvasx(e.x), self.canvas.canvasy(e.y))
+        cx, cy = self.canvas.canvasx(e.x), self.canvas.canvasy(e.y)
+        # resize handle hit?
+        if self.sel_node is not None and id(self.sel_node) in self.node_abs:
+            ax, ay, w, h = self.node_abs[id(self.sel_node)]
+            hx, hy = (ax + w) * self.zoom, (ay + h) * self.zoom
+            if hx - 12 <= cx <= hx + 4 and hy - 12 <= cy <= hy + 4:
+                self._drag = ("resize", self.sel_node, cx, cy, (w, h))
+                return
+        n = self.node_at(cx, cy)
         if n is not None:
             self.sel_node = n
             ax, ay, w, h = self.node_abs[id(n)]
-            self._drag = (n, self.canvas.canvasx(e.x) - ax * self.zoom, self.canvas.canvasy(e.y) - ay * self.zoom,
-                          pos_of(n))
+            self._drag = ("move", n, cx - ax * self.zoom, cy - ay * self.zoom, pos_of(n))
             self.show_fields(n)
             self.render()
 
     def on_drag(self, e):
         if not getattr(self, "_drag", None):
             return
-        n, dx, dy, (px0, py0) = self._drag
+        kind = self._drag[0]
         cx, cy = self.canvas.canvasx(e.x), self.canvas.canvasy(e.y)
-        ax, ay, w, h = self.node_abs[id(n)]
-        parent = self.node_parent.get(id(n), self.sel_window)
-        pax, pay = (0, 0) if parent is self.sel_window else self.node_abs[id(parent)][:2]
-        nx = round((cx - dx) / self.zoom) - pax
-        ny = round((cy - dy) / self.zoom) - pay
-        self.set_pos(n, nx, ny)
+        if kind == "move":
+            n, dx, dy, (px0, py0) = self._drag
+            parent = self.node_parent.get(id(n), self.sel_window)
+            pax, pay = (0, 0) if parent is self.sel_window else self.node_abs[id(parent)][:2]
+            ax, ay, w, h = self.node_abs[id(n)]
+            nx = round((cx - dx) / self.zoom) - pax
+            ny = round((cy - dy) / self.zoom) - pay
+            self.set_pos(n, nx, ny)
+        else:
+            n = self._drag[1]
+            w0, h0 = self._drag[4]
+            ax, ay, w, h = self.node_abs[id(n)]
+            nw = max(8, round((cx) / self.zoom) - ax)
+            nh = max(8, round((cy) / self.zoom) - ay)
+            self.set_size(n, nw, nh)
         self.layout(self.sel_window)
         self.render()
 
@@ -455,16 +711,26 @@ class Editor:
         tx, ty = pos_tok(node, "x"), pos_tok(node, "y")
         if tx: self.edits[id(tx)] = (tx, str(int(x)))
         if ty: self.edits[id(ty)] = (ty, str(int(y)))
-        p = node.get_node("position")
-        if p is None:
-            for c in node.children:
-                if c.type == "if_resolution":
-                    p = c.get_node("position")
-                    if p is not None:
-                        break
+        p = _variant_prop(node, "position")
         if p is not None:
             if "x" in p.props: p.props["x"] = (str(int(x)), p.props["x"][1])
             if "y" in p.props: p.props["y"] = (str(int(y)), p.props["y"][1])
+
+    def set_size(self, node, w, h):
+        if node.type == "instantTextBoxType":
+            for key, val in (("maxWidth", w), ("maxHeight", h)):
+                tok = prop_tok(node, key)
+                if tok is not None:
+                    self.edits[id(tok)] = (tok, str(int(val)))
+                    node.props[key] = (str(int(val)), tok)
+            return
+        tx, ty = size_tok(node, "x"), size_tok(node, "y")
+        if tx: self.edits[id(tx)] = (tx, str(int(w)))
+        if ty: self.edits[id(ty)] = (ty, str(int(h)))
+        p = _variant_prop(node, "size")
+        if p is not None:
+            if "x" in p.props: p.props["x"] = (str(int(w)), p.props["x"][1])
+            if "y" in p.props: p.props["y"] = (str(int(h)), p.props["y"][1])
 
     def nudge(self, dx, dy, e):
         if self.sel_node is None:
@@ -502,19 +768,21 @@ class Editor:
         x, y = iv("x"), iv("y")
         if x is not None and y is not None:
             self.set_pos(n, x, y)
-        for key, tokfn in (("size_x", lambda nd: size_tok(nd, "x")), ("size_y", lambda nd: size_tok(nd, "y")),
-                           ("maxWidth", lambda nd: prop_tok(nd, "maxWidth")),
-                           ("maxHeight", lambda nd: prop_tok(nd, "maxHeight")),
-                           ("font", lambda nd: prop_tok(nd, "font")),
-                           ("text", lambda nd: prop_tok(nd, "text"))):
+        sx, sy = iv("size_x"), iv("size_y")
+        if sx is not None and sy is not None:
+            self.set_size(n, sx, sy)
+        for key in ("maxWidth", "maxHeight"):
             v = self.fields[key].get().strip()
-            tok = tokfn(n)
+            tok = prop_tok(n, key)
             if tok is not None and v:
-                if key in ("font", "text"):
-                    new = f'"{v}"'
-                else:
-                    new = v
-                self.edits[id(tok)] = (tok, new)
+                self.edits[id(tok)] = (tok, v)
+                n.props[key] = (v, tok)
+        for key in ("font", "text"):
+            v = self.fields[key].get().strip()
+            tok = prop_tok(n, key)
+            if tok is not None and v:
+                self.edits[id(tok)] = (tok, f'"{v}"')
+                n.props[key] = (v, tok)
         self.layout(self.sel_window)
         self.render()
 
@@ -542,12 +810,12 @@ class Editor:
             messagebox.showerror("Save failed", str(ex))
 
 def main():
-    global SPRITE_DEFS
-    SPRITE_DEFS = load_sprite_defs()
+    global SPRITES
+    SPRITES = load_sprite_defs()
     path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_FILE
     root = tk.Tk()
-    root.title("EU4 GUI Layout Editor")
-    root.geometry("1320x720")
+    root.title("EU4 GUI Layout Editor (WYSIWYG)")
+    root.geometry("1380x760")
     Editor(root, path)
     root.mainloop()
 
