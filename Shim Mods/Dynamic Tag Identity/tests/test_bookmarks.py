@@ -178,6 +178,15 @@ class TestBookmark1792Spots(BookmarkBase):
         name = A.simulate_name("MON", ctx, self.entries, self.loc_of, self.dyn_loc)[0]
         self.assertEqual(name, "Metropolis of Montenegro")
 
+    def test_plc_ruthenia_flag_when_kiev_held(self):
+        # PLC Ruthenia-coa variant: EU4-compatible owns/subject gates
+        # only (Kiev 280 / Volhynia 1940 / Halych 2961, direct or via
+        # subject); EU5 culture/absolutist gates dropped in pf.
+        ctx = A.history_ctx("PLC")
+        ctx["owns"] = {280, 1940, 2961}
+        entry = self.flag_entries.get("flag_PLC")
+        self.assertEqual(A.entry_key(entry, "PLC", ctx), "PLC_lithuania_ruthenia_coa")
+
     def test_hab_archduchy_reform_any_rank(self):
         # Porter strips the EU5 duchy-rank condition from the
         # archduchy flavour text (tag HAB + austrian_archduchy_reform):

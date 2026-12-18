@@ -1604,6 +1604,11 @@ def main():
         try: prio_i = int(str(prio))
         except Exception: prio_i = 0
         trig_node = as_block(fd.get("trigger", []))
+        if coa in ("PLC_lithuania_ruthenia_coa", "PLC_ruthenia_coa", "PLC_lithuania_ruthenia_novgorod", "PLC_lithuania_ruthenia") and isinstance(trig_node, dict):
+            # EU4-compatible conditions: keep owns/subject clauses only
+            # (drop EU5 culture/absolutist/year gates that EU4 PLC
+            # setups - vanilla or CL - cannot satisfy).
+            trig_node = {k: v for k, v in trig_node.items() if "owns" in repr(v) or "any_subject_country" in repr(v)}
         if trig_node:
             text, why = translate_trigger(trig_node)
         else:

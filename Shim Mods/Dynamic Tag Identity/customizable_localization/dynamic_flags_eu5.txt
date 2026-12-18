@@ -3581,9 +3581,6 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_coa
 		trigger = {
-		OR = { primary_culture = lithuanian primary_culture = prussian }
-		is_year = 1637
-		AND = { government = monarchy OR = { has_reform = absolutist_france_reform has_reform = absolutist_france_reform } }
 		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
 		AND = { OR = { owns = 1940 any_subject_country = { owns = 1940 } } OR = { NOT = { exists = VOL } any_subject_country = { tag = VOL } } }
 		AND = { OR = { owns = 2961 any_subject_country = { owns = 2961 } } OR = { NOT = { exists = HAL } any_subject_country = { tag = HAL } } }
@@ -3593,8 +3590,6 @@ defined_text = {
 	text = {
 		localisation_key = PLC_ruthenia_coa
 		trigger = {
-		is_year = 1637
-		AND = { government = monarchy OR = { has_reform = absolutist_france_reform has_reform = absolutist_france_reform } }
 		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
 		AND = { OR = { owns = 1940 any_subject_country = { owns = 1940 } } OR = { NOT = { exists = VOL } any_subject_country = { tag = VOL } } }
 		AND = { OR = { owns = 2961 any_subject_country = { owns = 2961 } } OR = { NOT = { exists = HAL } any_subject_country = { tag = HAL } } }
@@ -3621,7 +3616,6 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod
 		trigger = {
-		OR = { primary_culture = lithuanian primary_culture = prussian }
 		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
 		AND = { OR = { owns = 1940 any_subject_country = { owns = 1940 } } OR = { NOT = { exists = VOL } any_subject_country = { tag = VOL } } }
 		AND = { OR = { owns = 2961 any_subject_country = { owns = 2961 } } OR = { NOT = { exists = HAL } any_subject_country = { tag = HAL } } }
@@ -3682,7 +3676,6 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia
 		trigger = {
-		OR = { primary_culture = lithuanian primary_culture = prussian }
 		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
 		AND = { OR = { owns = 1940 any_subject_country = { owns = 1940 } } OR = { NOT = { exists = VOL } any_subject_country = { tag = VOL } } }
 		AND = { OR = { owns = 2961 any_subject_country = { owns = 2961 } } OR = { NOT = { exists = HAL } any_subject_country = { tag = HAL } } }
