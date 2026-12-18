@@ -310,6 +310,13 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = BRA_wittelsbach
+		trigger = {
+		OR = { dynasty = "von Wittelsbach" AND = { has_heir = yes dynasty = "von Wittelsbach" } }
+		}
+	}
+
+	text = {
 		localisation_key = BRA_crown_scepter_sword
 		trigger = {
 		government_rank = 2

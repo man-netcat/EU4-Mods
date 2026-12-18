@@ -58,6 +58,13 @@ class TestConditionalPicks(unittest.TestCase):
         return (flag, name)
 
     # --- rank tiers -------------------------------------------------
+    def test_BRA_wittelsbach_dynasty_flag(self):
+        # EU5-1444 REPLACE:BRA prio-10 variant: Wittelsbach ruler/heir
+        # dynasty takes the quarterly Wittelsbach-Brandenburg flag.
+        self.assertEqual(self.pick("BRA", dynasty="von Wittelsbach")[0],
+                         "BRA_wittelsbach")
+        self.assertEqual(self.pick("BRA")[0], "BRA_crown")
+
     def test_TUR_empire_rank_ottoman_empire(self):
         # rank_empire (Ottoman) replaces Sublime at empire rank.
         self.assertEqual(self.pick("TUR", rank=3), ('TUR', 'Ottoman Empire'))
