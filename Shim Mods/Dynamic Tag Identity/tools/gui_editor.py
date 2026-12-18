@@ -268,35 +268,24 @@ def render_sprite(name, req_w, req_h, frame=0, country_tag="HAB"):
         return None
     try:
         if sd.effect and "maskedflag" in sd.effect and sd.tex1 and sd.tex2:
-            # maskedflag.shader: flag sampled into the mask bbox region,
-            # alpha = mask alpha, frame texture composited over. Point
-            # filtering in-engine -> NEAREST resampling here. (Symbol
-            # overlay layer omitted: frame index is country-state
-            # dependent in-engine; blank for plain countries.)
+            # maskedflag.shader with engine constants (CShieldObject::Render):
+            # FlagCoords=(1,1,0,0), FlagSize=(flagTexW,flagTexH,0,0) ->
+            # sampleUV = uv*(1-1/B) + 0.5/B  == flag stretched over the
+            # full quad (half-texel inset); alpha = mask alpha (mask
+            # stretched over quad); frame texture drawn over by caller
+            # pass order (flag, overlay, frame). Point filtering in-engine
+            # -> NEAREST here. Overlay symbol pass omitted (editor has no
+            # country-state overlay index context).
             flag = load_tex(f"gfx/flags/{country_tag}.tga") or load_tex(f"gfx/flags/{country_tag}.dds")
             frame_im = load_tex(sd.tex1)
             mask = load_tex(sd.tex2)
             if flag is None or frame_im is None:
                 return None
             fw, fh = frame_im.size
-            out = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
+            base = flag.resize((fw, fh), Image.NEAREST).convert("RGBA")
             if mask is not None:
-                ma = mask.split()[-1]
-                bbox = ma.getbbox()
-            else:
-                bbox = (0, 0, fw, fh)
-            if bbox:
-                mx0, my0, mx1, my1 = bbox
-                # mask texture is drawn over the full frame in-engine;
-                # its bbox maps proportionally into frame space
-                fx0 = mx0 * fw // mask.size[0] if mask else 0
-                fy0 = my0 * fh // mask.size[1] if mask else 0
-                fx1 = max(mx1 * fw // mask.size[0] if mask else fw, fx0 + 1)
-                fy1 = max(my1 * fh // mask.size[1] if mask else fh, fy0 + 1)
-                f = flag.resize((fx1 - fx0, fy1 - fy0), Image.NEAREST).convert("RGBA")
-                mroi = ma.crop((mx0, my0, mx1, my1)).resize((fx1 - fx0, fy1 - fy0), Image.NEAREST)
-                f.putalpha(mroi)
-                out.alpha_composite(f, (fx0, fy0))
+                base.putalpha(mask.resize((fw, fh), Image.NEAREST).split()[-1])
+            out = base.copy()
             out.alpha_composite(frame_im.convert("RGBA"))
             im = out
         elif sd.tex1:
