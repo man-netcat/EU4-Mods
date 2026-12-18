@@ -232,7 +232,7 @@ class Editor:
         self.win_combo.bind("<<ComboboxSelected>>", lambda e: self.render())
         tk.Label(top, text="Zoom:").pack(side="left")
         self.zoom_var = tk.DoubleVar(value=1.0)
-        tk.Scale(top, from_=0.3, to=2.0, step=0.1, variable=self.zoom_var, orient="horizontal",
+        tk.Scale(top, from_=0.3, to=2.0, resolution=0.1, variable=self.zoom_var, orient="horizontal",
                  command=lambda v: self.render()).pack(side="left")
         self.file_label = tk.Label(top, text=path)
         self.file_label.pack(side="left", padx=6)
@@ -385,9 +385,9 @@ class Editor:
                 self.img_refs.append(img)
             else:
                 fill = "#2a3242" if node.type == "instantTextBoxType" else "#232936"
-                self.canvas.create_rect(x0, y0, x1, y1, fill=fill, outline=outline, width=width, tags=f"w{id(node)}")
+                self.canvas.create_rectangle(x0, y0, x1, y1, fill=fill, outline=outline, width=width, tags=f"w{id(node)}")
             if img is None:
-                self.canvas.create_rect(x0, y0, x1, y1, fill="", outline=outline, width=width, tags=f"w{id(node)}")
+                self.canvas.create_rectangle(x0, y0, x1, y1, fill="", outline=outline, width=width, tags=f"w{id(node)}")
             label = nm
             if node.type == "instantTextBoxType":
                 label = (node.get("text") or "") or nm
