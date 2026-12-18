@@ -839,7 +839,7 @@ class Editor:
         kind = self._drag[0]
         cx, cy = self.canvas.canvasx(e.x), self.canvas.canvasy(e.y)
         if kind == "move":
-            n, dx, dy, (px0, py0) = self._drag
+            _, n, dx, dy, (px0, py0) = self._drag
             parent = self.node_parent.get(id(n), self.sel_window)
             if id(parent) in getattr(self, "win_origin", {}):
                 pax, pay = self.win_origin[id(parent)]
