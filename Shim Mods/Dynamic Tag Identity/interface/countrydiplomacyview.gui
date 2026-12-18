@@ -1577,7 +1577,7 @@ guiTypes = {
 				size = { x=410 y = 375}
 				Orientation = "UPPER_LEFT"
 				horizontal = 0
-				spacing = 0
+				spacing = 6
 				scrollbartype = "standardlistbox_slider"
 				borderSize = {x = 0 y = 0}
 			}
