@@ -1308,6 +1308,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_FRI
+
+	text = {
+		localisation_key = FRI_monarchy
+		trigger = {
+		government = monarchy
+		}
+	}
+
+	text = {
+		localisation_key = FRI
+	}
+
+}
+
+defined_text = {
 	name = flag_GBR
 
 	text = {
