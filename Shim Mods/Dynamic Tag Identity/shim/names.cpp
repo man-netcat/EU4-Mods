@@ -93,9 +93,9 @@ const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool
     mapName = CString(translit_.apply(mapName));
     CString plainName = CString(translit_.apply(baseName));
     // Diplomacy-header wrap: pixel-measured word wrap (vic_18 widths).
-    // Budget 138px keeps glyphs clear of the govrank icon at x=285
-    // (label starts x=142); EU4 textboxes do not wrap long text.
-    CString headerName = wrapToWidthVic18(finalName, 138);
+    // Budget 124px keeps glyphs clear of the govrank icon at x=285
+    // (label starts x=156); EU4 textboxes do not wrap long text.
+    CString headerName = wrapToWidthVic18(finalName, 124);
     baseAdj = CString(translit_.apply(baseAdj));
     if (finalName != slot.name || mapName != slot.mapName || plainName != slot.plain || headerName != slot.header || baseAdj != slot.adj || key != slot.key) {
         slot.key = key.empty() ? tagStr : key;

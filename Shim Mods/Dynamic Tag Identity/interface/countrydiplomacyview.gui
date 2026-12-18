@@ -104,7 +104,7 @@ guiTypes = {
 		{
 			name ="religion_icon"
 			spriteType = "GFX_country_icon_religion"
-			position = { x= 76 y = 125 }
+			position = { x= 90 y = 125 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.7
 			hint_tag = "hint_religion"
@@ -114,7 +114,7 @@ guiTypes = {
 		{
 			name ="secondary_religion_icon"
 			spriteType = "GFX_icon_religion_small"
-			position = { x= 104 y = 142 }
+			position = { x= 118 y = 142 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.8
 			hint_tag = "hint_religion"
@@ -123,7 +123,7 @@ guiTypes = {
 		{
 			name ="religious_school_icon"
 			spriteType = "GFX_icon_religion_small"
-			position = { x= 104 y = 142 }
+			position = { x= 118 y = 142 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.5
 			hint_tag = "hint_religion"
@@ -132,7 +132,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "label_nation"
-			position = { x = 142 y = 123 }
+			position = { x = 156 y = 123 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
