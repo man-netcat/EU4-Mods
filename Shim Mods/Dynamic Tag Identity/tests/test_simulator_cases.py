@@ -105,6 +105,14 @@ class TestConditionalPicks(unittest.TestCase):
         themed = self.pick("PHA", gov="theocracy", set_reforms={"theocracy_mechanic"})
         self.assertTrue(themed[1].startswith("Theocratic "), themed)
 
+    def test_rival_plain_base_names(self):
+        # resolveShortName (rival selection list) returns the plain
+        # base name (simulate_name[1]), never the full constructed title.
+        entries, loc_of, dyn_loc = self.sim
+        for tag, plain in (("PHA", "Phagmodrupa"), ("UTS", "Rinpungpa")):
+            r = A.simulate_name(tag, A.history_ctx(tag), entries, loc_of, dyn_loc)
+            self.assertEqual(r[1], plain)
+
     def test_JAP_empire_and_ashikaga_shogunate(self):
         # JAP is Imperial Japan (Empire of Japan at empire tier); the
         # Ashikaga shogunate name belongs to the separate Ashikaga

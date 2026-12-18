@@ -25,7 +25,12 @@ const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
     try {
         uintptr_t ra = (uintptr_t)__builtin_return_address(0);
         bool isMap = (ra >= ADDR_MapNameModeBegin && ra < ADDR_MapNameModeEnd);
-        if (const CString* dyn = g_names->resolve(self, false, isMap)) return dyn;
+        // Rival selection list (CPossibleRivalEntry ctor): short plain
+        // name only, the list box cannot fit full constructed titles.
+        bool isRival = (ra >= ADDR_PossibleRivalEntryCtor && ra < ADDR_PossibleRivalEntryCtorEnd);
+        if (isRival) {
+            if (const CString* dyn = g_names->resolveShortName(self)) return dyn;
+        } else if (const CString* dyn = g_names->resolve(self, false, isMap)) return dyn;
     } catch (...) {
         // Exception firewall: never throw through engine frames.
     }

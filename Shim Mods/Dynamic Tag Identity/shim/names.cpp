@@ -5,7 +5,7 @@
 #include <cstring>
 
 namespace dynname {
-const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool mapCtx) {
+const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool mapCtx, bool rivalCtx) {
     if (HookGuard::inHook) return nullptr;
     if (tag->index < 0) return nullptr;
 
@@ -18,7 +18,7 @@ const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool
     uint64_t now = nowMs();
     if (slot.valid && now - slot.lastMs < (uint64_t)config_.throttleMs()) {
         if (slot.key.empty()) return nullptr;
-        return wantAdj ? &slot.adj : (mapCtx ? &slot.mapName : &slot.name);
+        return wantAdj ? &slot.adj : (rivalCtx ? &slot.plain : (mapCtx ? &slot.mapName : &slot.name));
     }
     auto negative = [&]() {
         slot.key.clear(); slot.valid = true; slot.lastMs = now; return nullptr;
@@ -60,7 +60,7 @@ const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool
     std::string govName;
     CString constructed = applyConstruction(country, baseName, baseAdj, &rankTemplate, tagStr, key.empty() ? tagStr : key, govName);
     if (key.empty() && constructed.empty()) {
-        slot.key.clear(); slot.name = baseName; slot.mapName = baseName; slot.adj = baseAdj;
+        slot.key.clear(); slot.name = baseName; slot.mapName = baseName; slot.plain = baseName; slot.adj = baseAdj;
         return nullptr; // vanilla path, unchanged
     }
     CString finalName = constructed.empty() ? baseName : constructed;
@@ -90,19 +90,21 @@ const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool
     }
     finalName = CString(translit_.apply(finalName));
     mapName = CString(translit_.apply(mapName));
+    CString plainName = CString(translit_.apply(baseName));
     baseAdj = CString(translit_.apply(baseAdj));
-    if (finalName != slot.name || mapName != slot.mapName || baseAdj != slot.adj || key != slot.key) {
+    if (finalName != slot.name || mapName != slot.mapName || plainName != slot.plain || baseAdj != slot.adj || key != slot.key) {
         slot.key = key.empty() ? tagStr : key;
         slot.name = finalName;
         slot.mapName = mapName;
+        slot.plain = plainName;
         slot.adj = baseAdj;
         logline("tag %s -> key %s (name '%s')", tagStr.c_str(), slot.key.c_str(), slot.name.c_str());
     }
     if (slot.key.empty()) return nullptr;
-    return wantAdj ? &slot.adj : (mapCtx ? &slot.mapName : &slot.name);
+    return wantAdj ? &slot.adj : (rivalCtx ? &slot.plain : (mapCtx ? &slot.mapName : &slot.name));
 }
 
-const CString* NameResolver::resolve(const TagObj* tag, bool wantAdj, bool mapCtx) {
+const CString* NameResolver::resolve(const TagObj* tag, bool wantAdj, bool mapCtx, bool rivalCtx) {
     if (HookGuard::inHook) return nullptr;
     if (tag->index < 0) return nullptr;
     std::lock_guard<std::mutex> lock(mu_);
@@ -117,11 +119,15 @@ const CString* NameResolver::resolve(const TagObj* tag, bool wantAdj, bool mapCt
             TagObj t;
             memcpy(t.chars, (char*)c + 0x1c, 4);
             t.index = (int16_t)i;
-            resolveLocked(&t, false, false);
+            resolveLocked(&t, false, false, false);
         }
         logline("verify-sweep: names done");
     }
-    return resolveLocked(tag, wantAdj, mapCtx);
+    return resolveLocked(tag, wantAdj, mapCtx, rivalCtx);
+}
+
+const CString* NameResolver::resolveShortName(const TagObj* tag) {
+    return resolve(tag, false, false, true);
 }
 
 
