@@ -179,13 +179,15 @@ class TestBookmark1792Spots(BookmarkBase):
         self.assertEqual(name, "Metropolis of Montenegro")
 
     def test_plc_ruthenia_flag_when_kiev_held(self):
-        # PLC Ruthenia-coa variant: EU4-compatible owns/subject gates
-        # only (Kiev 280 / Volhynia 1940 / Halych 2961, direct or via
-        # subject); EU5 culture/absolutist gates dropped in pf.
-        ctx = A.history_ctx("PLC")
-        ctx["owns"] = {280, 1940, 2961}
+        # Plain Ruthenia variants trigger on Kiev-as-subject only
+        # (direct ownership keeps the regular PLC flag); coa variants
+        # stay absolutist-gated. EU5 culture gates dropped in pf.
         entry = self.flag_entries.get("flag_PLC")
-        self.assertEqual(A.entry_key(entry, "PLC", ctx), "PLC_lithuania_ruthenia")
+        direct = A.history_ctx("PLC"); direct["owns"] = {280}
+        self.assertNotEqual(A.entry_key(entry, "PLC", direct), "PLC_lithuania_ruthenia")
+        subj = A.history_ctx("PLC")
+        subj["subject_owns"] = {280}; subj["subject_tag"] = "KIE"
+        self.assertEqual(A.entry_key(entry, "PLC", subj), "PLC_lithuania_ruthenia")
 
     def test_hab_archduchy_reform_any_rank(self):
         # Porter strips the EU5 duchy-rank condition from the

@@ -568,6 +568,13 @@ def eval_trigger(node, tag, ctx):
                 if not eval_trigger(scalar(v) if not isinstance(v, dict) else v, tag, _sub):
                     return False
             continue
+        if kk in ("any_subject_country", "any_owned_subject_country"):
+            _sub = dict(ctx); _sub["owns"] = ctx.get("subject_owns", set())
+            _stag = ctx.get("subject_tag", tag)
+            for v in vals:
+                if not eval_trigger(scalar(v) if not isinstance(v, dict) else v, _stag, _sub):
+                    return False
+            continue
         if kk == "any_owned_province":
             for v in vals:
                 blk = scalar(v) if not isinstance(v, dict) else v

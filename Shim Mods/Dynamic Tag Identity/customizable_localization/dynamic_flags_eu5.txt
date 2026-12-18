@@ -3616,7 +3616,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod
 		trigger = {
-		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
+		AND = { any_subject_country = { owns = 280 } any_subject_country = { tag = KIE } }
 		AND = { OR = { owns = 310 any_subject_country = { owns = 310 } } OR = { NOT = { exists = NOV } any_subject_country = { tag = NOV } } }
 		}
 	}
@@ -3674,16 +3674,14 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia
 		trigger = {
-		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
+		AND = { any_subject_country = { owns = 280 } any_subject_country = { tag = KIE } }
 		}
 	}
 
 	text = {
 		localisation_key = PLC_ruthenia
 		trigger = {
-		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
-		AND = { OR = { owns = 1940 any_subject_country = { owns = 1940 } } OR = { NOT = { exists = VOL } any_subject_country = { tag = VOL } } }
-		AND = { OR = { owns = 2961 any_subject_country = { owns = 2961 } } OR = { NOT = { exists = HAL } any_subject_country = { tag = HAL } } }
+		AND = { any_subject_country = { owns = 280 } any_subject_country = { tag = KIE } }
 		}
 	}
 

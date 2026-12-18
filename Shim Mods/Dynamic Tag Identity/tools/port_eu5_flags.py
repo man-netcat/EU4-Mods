@@ -1608,11 +1608,18 @@ def main():
             # Coa variants: drop only the culture gate (EU4 PLC culture
             # is polish in vanilla/CL); absolutist/year gates stay EU5.
             trig_node = {k: v for k, v in trig_node.items() if "primary_culture" not in repr(v)}
-        elif coa in ("PLC_lithuania_ruthenia_novgorod", "PLC_lithuania_ruthenia") and isinstance(trig_node, dict):
-            # Plain ruthenia variants: EU4-compatible Kiev clause only
-            # (drop EU5 culture/absolutist/year gates that EU4 PLC
-            # setups - vanilla or CL - cannot satisfy).
-            trig_node = {k: v for k, v in trig_node.items() if "280" in repr(v) or "KIE" in repr(v) or "310" in repr(v)}
+        elif coa in ("PLC_ruthenia", "PLC_lithuania_ruthenia_novgorod", "PLC_lithuania_ruthenia") and isinstance(trig_node, dict):
+            # Plain ruthenia variants: Kiev-as-subject only (direct
+            # ownership leaves the regular flag in place; the variant
+            # marks Kiev held as a subject). EU4-compatible gates only.
+            _subj = {"AND": [{"any_subject_or_below": [{"owns": ["location:kyiv"]}]},
+                             {"any_subject_or_below": [{"this": ["c:KIE"]}]}]}
+            if coa == "PLC_lithuania_ruthenia_novgorod":
+                for _k, _v in trig_node.items():
+                    if "310" in repr(_v) or "novgorod" in repr(_v):
+                        _subj["AND"].append(_v if isinstance(_v, dict) else {_k: _v})
+                        break
+            trig_node = _subj
         if trig_node:
             text, why = translate_trigger(trig_node)
         else:
