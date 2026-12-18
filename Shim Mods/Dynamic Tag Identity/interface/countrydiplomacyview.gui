@@ -95,7 +95,7 @@ guiTypes = {
 		{
 			name ="countryshield_glow"
 			quadTextureSprite = "GFX_shield_thin_great_power_glow"
-			position = { x= -4 y = 100 }
+			position = { x= 8 y = 112 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
