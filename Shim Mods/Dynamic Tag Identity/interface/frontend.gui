@@ -442,7 +442,7 @@ guiTypes = {
 					{
 						name ="continue_game_shield"
 						spriteType = "standarddialogshield"
-						position = { x= -34 y = -26 }
+						position = { x= -62 y = -26 }
 					}
 
 					instantTextBoxType = {
