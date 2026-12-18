@@ -121,10 +121,14 @@ def _area_provinces():
     _AREA_PROVS_CACHE = out
     return out
 
+_setup_info_cache = None
 def setup_country_info():
     """EU5 setup per-code rank tier + include templates, from
     main_menu/setup/1337/10_countries.txt (EU5-1444 first, then vanilla).
     Returns {code: {"rank": 0-3, "includes": [...]}}."""
+    global _setup_info_cache
+    if _setup_info_cache is not None:
+        return _setup_info_cache
     info = {}
     for path in (f"{EU5_MOD}/main_menu/setup/1337/10_countries.txt",
                  f"{EU5_GAME}/main_menu/setup/1337/10_countries.txt"):
@@ -151,6 +155,7 @@ def setup_country_info():
             im = re.search(r'include = "([^"]+)"', line)
             if im:
                 info[cur]["includes"].append(im.group(1))
+    _setup_info_cache = info
     return info
 
 def eu5_gov_class(includes):
@@ -296,7 +301,13 @@ FLAG_TIE = {"KHA": "IMP", "KHO": "TIG", "LDK": "MAR",
             # Ulch, Wolanhe) match ORC pop territory; ORQ Oroqen sits
             # on the upper Amur/Zeya instead.)
             # Flag-only tie; name bound NHX in index.
-            "NHX": "ORC"}
+            "NHX": "ORC",
+            # SPI Sardinia-Piedmont -> EU5 SAR_piedmont formable def
+            # (scripted Piedmont-Sardinia 18th c.); PIE was wrong entity.
+            "SPI": "SAR_piedmont",
+            # QNG Qing -> EU5 CHI def ("China - Qing" scripted dragon);
+            # QNG itself has no EU5 def (template art was invented).
+            "QNG": "CHI"}
 
 def verify_tie_uniqueness():
     """Fail generation if a FLAG_TIE target EU5 code is already bound to a

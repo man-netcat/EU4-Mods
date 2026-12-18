@@ -80,7 +80,7 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("MAM", rank=1), ('MAM', 'Mamlūk Emirate of Egypt'))
 
     def test_MAM_empire_rank_caliphate(self):
-        self.assertEqual(self.pick("MAM", rank=3), ('MAM', 'Mamlūk Empire of Egypt'))
+        self.assertEqual(self.pick("MAM", rank=3), ('MAM', 'Mamlūk Caliphate of Egypt'))
 
     def test_HAB_empire_rank_stays_archduchy(self):
         # HRE emperor rank (EU4 field 3) must not title Austria
@@ -103,7 +103,7 @@ class TestConditionalPicks(unittest.TestCase):
         # guard suppresses the prefix unless theocracy_mechanic held.
         self.assertEqual(self.pick("PHA"), ('PHA', 'Chiefdom of the Phagmodrupa'))
         themed = self.pick("PHA", gov="theocracy", set_reforms={"theocracy_mechanic"})
-        self.assertTrue(themed[1].startswith("Theocratic "), themed)
+        self.assertTrue(themed[1].startswith("Theocracy of "), themed)
 
     def test_rival_plain_base_names(self):
         # resolveShortName (rival selection list) returns the plain
@@ -357,7 +357,7 @@ class TestConditionalPicks(unittest.TestCase):
             ('SFC', 'Prince-Bishopric of Strasbourgum'))
 
     def test_DAU_dauphinate_of_viennois(self):
-        self.assertEqual(self.pick("DAU"), ('DAU', 'Appanage of Viennois'))
+        self.assertEqual(self.pick("DAU"), ('DAU', 'Dauphinate of Viennois'))
 
     def test_SZO_saluzzo_flag_tie(self):
         self.assertEqual(self.pick("SZO"), ('SAL', 'County of Saluzzo'))
@@ -419,7 +419,7 @@ class TestConditionalPicks(unittest.TestCase):
 
     def test_NED_republic_seven_stripes_flag(self):
         self.assertEqual(self.pick("NED", gov="republic"),
-                         ('NED_seven_stripes_republic', 'United Republic of the Netherlands'))
+                         ('NED_seven_stripes_republic', 'United Provinces of the Netherlands'))
 
     def test_OLD_dev_over_100_delmenhorst_flag(self):
         # >100 dev steps the virtual EU5 rank up without EU4 kingdom.

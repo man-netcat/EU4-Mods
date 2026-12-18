@@ -978,7 +978,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('DAR', self.defs)
 
     def test_DAU_1444_start(self):
-        self.assertEqual(self.picks.get('DAU'), ('DAU', 'Appanage of Viennois'))
+        self.assertEqual(self.picks.get('DAU'), ('DAU', 'Dauphinate of Viennois'))
         self.assertIn('DAU', self.defs)
 
     def test_DAW_1444_start(self):
@@ -1074,7 +1074,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('EOR', self.defs)
 
     def test_EPI_1444_start(self):
-        self.assertEqual(self.picks.get('EPI'), ('EPI_tocco', 'Princedom of Epirus'))
+        self.assertEqual(self.picks.get('EPI'), ('EPI_tocco', 'Despotate of Epirus'))
         self.assertIn('EPI', self.defs)
 
     def test_ERE_1444_start(self):
@@ -2432,7 +2432,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MOD', self.defs)
 
     def test_MOE_1444_start(self):
-        self.assertEqual(self.picks.get('MOE'), ('MOE', 'Princedom of Morea'))
+        self.assertEqual(self.picks.get('MOE'), ('MOE', 'Despotate of Morea'))
         self.assertIn('MOE', self.defs)
 
     def test_MOH_1444_start(self):
@@ -2914,7 +2914,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('PLB', self.defs)
 
     def test_PLC_1444_start(self):
-        self.assertEqual(self.picks.get('PLC'), ('PLC', 'Polish-Lithuanian Kingdom'))
+        self.assertEqual(self.picks.get('PLC'), ('PLC', 'Polish-Lithuanian Commonwealth'))
         self.assertIn('PLC', self.defs)
 
     def test_PLT_1444_start(self):
@@ -3035,8 +3035,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CQN', self.defs)
 
     def test_QNG_1444_start(self):
-        self.assertEqual(self.picks.get('QNG'), ('QNG', 'Great Qīng'))
-        self.assertIn('QNG', self.defs)
+        self.assertEqual(self.picks.get('QNG'), ('CHI', 'Great Qīng'))
+        self.assertIn('CHI', self.defs)
 
     def test_QOM_1444_start(self):
         # Ajam ties to EU5-1444 TII (Iraq-i Ajam, Qom).
@@ -3213,7 +3213,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ONN', self.defs)
 
     def test_SER_1444_start(self):
-        self.assertEqual(self.picks.get('SER'), ('SER', 'Kingdom of Serbia'))
+        self.assertEqual(self.picks.get('SER'), ('SER', 'Despotate of Serbia'))
         self.assertIn('SER', self.defs)
 
     def test_SFA_1444_start(self):
@@ -3377,8 +3377,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SPA_base', self.defs)
 
     def test_SPI_1444_start(self):
-        self.assertEqual(self.picks.get('SPI'), ('SPI', 'Kingdom of Piedmont'))
-        self.assertIn('SPI', self.defs)
+        self.assertEqual(self.picks.get('SPI'), ('SAR_piedmont', 'Kingdom of Sardinia-Piedmont'))
+        self.assertIn('SAR_piedmont', self.defs)
 
     def test_SPL_1444_start(self):
         self.assertEqual(self.picks.get("SPL"), ('SPL', 'Duchy of Spoleto'))
@@ -3780,7 +3780,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('URB', self.defs)
 
     def test_USA_1444_start(self):
-        self.assertEqual(self.picks.get('USA'), ('USA', 'United Grand Republic of America'))
+        self.assertEqual(self.picks.get('USA'), ('USA', 'United States of America'))
         self.assertIn('USA', self.defs)
 
     def test_UTN_1444_start(self):
@@ -4192,7 +4192,7 @@ class TestCollisionTitles(unittest.TestCase):
             "FAD": "Sheikhdom of Āl Faḍl",       # was Fanad
             "MJO": "Kingdom of Mallorca",      # was Majuro; EU5 setup tier kingdom
             "QAS": "Qasim Horde",            # was Hasarid Khānate
-            "SPI": "Kingdom of Piedmont",        # was Spiti
+            "SPI": "Kingdom of Sardinia-Piedmont", # was Spiti
             "PAT": "Emirate of Pattani",       # was Patras-bound
             "TTI": "Domain of the Tsutsui",        # was Otaheite-bound
         }

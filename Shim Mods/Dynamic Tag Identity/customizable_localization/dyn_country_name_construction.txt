@@ -420,6 +420,15 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = country_name_construction_name_rank
+		trigger = {
+		has_reform = shogunate
+		OR = { primary_culture = japanese primary_culture = togoku primary_culture = kyushuan }
+		NOT = { tag = JAP }
+		}
+	}
+
+	text = {
 		localisation_key = country_name_construction_hsa_league
 		trigger = {
 		tag = HSA

@@ -724,7 +724,7 @@ QAR	Qara Qoyunlu	QAR	QAR	1444-scripted	exact	diff	diff	-	none	OK
 QAS	Qasim	QAS	QAM	template-EU4ctx	diff	diff	diff	-	none	OK-rebound QAS->QAM (geo+name; EU4 Qasim vs EU5code QAS 'Hasarid')
 QIC	Qi	CQI	CQI	1444-scripted	exact	diff	diff	close	none	OK
 QIN	Qin	CQN	CQN	1444-scripted	exact	diff	diff	close	none	OK
-QNG	Qing	QNG	QNG	template-EU5	exact	diff	diff	-	none	OK (EU5 QNG entity verified same people; reclassified template-EU5)
+QNG	Qing	CHI	QNG	EU5-scripted	exact	diff	diff	-	none	OK-flagtie QNG->CHI (EU5 CHI def is 'China - Qing' scripted; QNG has no EU5 def, template art was invented. Name bound QNG unchanged)
 QOM	Ajam	TII	TII	1444-scripted	diff	group	diff	close	none	OK-rebound QOM->TII (EU5-1444 Iraq-i Ajam, Qom; Timurid rite)
 QTO	Quito	QTO	QTO	template-EU5	exact	diff	group	far	none	OK
 QUE	Quebec	QUE		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code QUE 'Kasi' is a different country; EU4 name kept)
@@ -808,7 +808,7 @@ SOO	So	SOU	SOU	1444-scripted	exact	diff	same	close	none	OK
 SOR	Sorbia	SOR	SOR	template-EU5	diff	same	same	close	none	OK (EU5 SOR Lusatia verified; reclassified template-EU5)
 SOS	Sus	SOS	SOS	EU5-scripted	exact	diff	same	close	none	OK
 SPA	Spain	SPA_base	SPA	EU5-scripted	exact	diff	diff	-	entry	OK
-SPI	SardiniaPiedmont	SPI	PIE	template-EU4ctx	diff	diff	diff	-	none	OK-rebound SPI->PIE (geo+name; EU4 Sardinia-Piedmont vs EU5code SPI 'Spiti')
+SPI	SardiniaPiedmont	SAR_piedmont	SAR_piedmont	EU5-scripted	diff	diff	diff	-	none	OK-rebound SPI->SAR_piedmont (EU4 Sardinia-Piedmont = EU5 formable SAR_piedmont, scripted def; PIE Piedmont was wrong entity)
 SPL	Spoleto	SPL	SPL	EU5-scripted	exact	diff	same	-	none	OK
 SRG	Surguja	SRG		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code SRG 'Sarangarh' is a different country; EU4 name kept)
 SRH	Sirhind	SRH	SRH	1444-scripted	exact	diff	diff	-	none	OK

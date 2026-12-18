@@ -2,6 +2,7 @@
 #include "log.h"
 #include <cstdlib>
 #include <cstring>
+#include <cctype>
 
 namespace dynname {
 
@@ -78,6 +79,16 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
         rankText = loc_.resolveNested(loc_.rawLocalize(flavourKey));
     } else if (!govNameOut.empty() && !ranks_.govNameIs(govNameOut, "nogovernmentname") && !ranks_.isExoticGovName(govNameOut)) {
         rankText = govNameOut;
+    }
+    // Generic prefix dedupe: a govname-derived rank word already
+    // starting with the flavour prefix (Grand Republic, United
+    // Provinces) must not double it; EU5 rank words never carry it.
+    if (!prefixText.empty() && !rankText.empty() && rankText.size() > prefixText.size() &&
+        rankText[prefixText.size()] == ' ') {
+        bool iw = true;
+        for (size_t i = 0; i < prefixText.size(); i++)
+            if (tolower((unsigned char)rankText[i]) != tolower((unsigned char)prefixText[i])) { iw = false; break; }
+        if (iw) prefixText.clear();
     }
     auto subst = [&](const char* token, const CString& val) {
         std::string pat = std::string("$") + token + "$";

@@ -33,6 +33,30 @@ try:
 except Exception:
     pass
 
+# Reform slot groups from EU4 governments files: sibling reform ids in
+# one list share a slot - adding one replaces the others (engine
+# behaviour, e.g. daimyo -> shogunate for TKG in 1600).
+REFORM_GROUPS = {}
+try:
+    _reform_names = set(REFORM_RANK)
+    for _rp in sorted(glob.glob(f"{EU4}/common/government_reforms/*.txt")):
+        _reform_names.update(pf.parse_file(_rp).keys())
+    def _walk_groups(node):
+        if isinstance(node, dict):
+            _keys = {k.split("@OP@")[0] for k in node.keys()}
+            if len(_keys) >= 2 and _keys <= _reform_names:
+                for _x in _keys: REFORM_GROUPS.setdefault(_x, set()).update(_keys)
+            for _v in node.values(): _walk_groups(_v)
+        elif isinstance(node, list):
+            if len(node) >= 2 and all(isinstance(x, str) and x in _reform_names for x in node):
+                _grp = frozenset(node)
+                for _x in node: REFORM_GROUPS.setdefault(_x, set()).update(_grp)
+            for _v in node: _walk_groups(_v)
+    for _gp in sorted(glob.glob(f"{EU4}/common/governments/*.txt")):
+        _walk_groups(pf.parse_file(_gp))
+except Exception:
+    pass
+
 # Province ownership at 1444 (EU4 history/provinces first owner = tag),
 # for owns-trigger evaluation in flag/name entries.
 PROVINCE_OWNER = {}
@@ -439,6 +463,67 @@ def history_ctx(tag, _pu_depth=0):
         ctx["overlord_dynasty"] = history_ctx(PU_SENIOR[tag], _pu_depth=1)["dynasty"]
     return ctx
 
+def history_ctx_at(tag, ymd):
+    """history_ctx with EU4 dated history blocks applied up to ymd:
+    govform/culture/religion/rank/reforms/elector/dynasty from dated
+    blocks (1444 base from history_ctx; province ownership/dev keep
+    1444 values - bookmark tests pin attribute-driven name rules)."""
+    ctx = history_ctx(tag)
+    cands = sorted(glob.glob(f"{EU4}/history/countries/{tag}*.txt"))
+    if _TAG_FILES.get(tag):
+        _exact = [c for c in cands
+                  if re.match(rf"^{re.escape(tag)}\s*-\s*{re.escape(_TAG_FILES[tag])}\.txt$",
+                              os.path.basename(c))]
+        if _exact:
+            cands = _exact
+    if not cands:
+        return ctx
+    s = open(cands[0], encoding="latin-1", errors="ignore").read()
+    hdrs = list(re.finditer(r"(?m)^(\d{3,4})\.(\d{1,2})\.(\d{1,2})\s*=", s))
+    segs = []
+    for i, hm in enumerate(hdrs):
+        dt = (int(hm.group(1)), int(hm.group(2)), int(hm.group(3)))
+        if dt <= (1444, 11, 11) or dt > ymd:
+            continue
+        end = hdrs[i + 1].start() if i + 1 < len(hdrs) else len(s)
+        segs.append((dt, s[hm.start():end]))
+    segs.sort(key=lambda x: x[0])
+    for _dt, seg in segs:
+        m = re.search(r"(?m)^\s*government_rank\s*=\s*(\d+)", seg)
+        if m: ctx["rank"] = int(m.group(1))
+        m = re.search(r"(?m)^\s*government\s*=\s*([a-z_]+)", seg)
+        if m: ctx["gov"] = m.group(1)
+        elif re.search(r"(?m)^\s*set_legacy_government\s*=\s*([a-z_]+)", seg):
+            # Govform restorations via legacy switch (ENG 1660 etc.)
+            ctx["gov"] = re.search(r"(?m)^\s*set_legacy_government\s*=\s*([a-z_]+)", seg).group(1)
+        m = re.search(r"(?m)^\s*primary_culture\s*=\s*([a-z_]+)", seg)
+        if m: ctx["culture"] = m.group(1)
+        m = re.search(r"(?m)^\s*religion\s*=\s*([a-z_]+)", seg)
+        if m: ctx["religion"] = m.group(1)
+        if re.search(r"(?m)^\s*elector\s*=\s*yes\b", seg): ctx["is_elector"] = True
+        if re.search(r"(?m)^\s*elector\s*=\s*no\b", seg): ctx["is_elector"] = False
+        for m in re.finditer(r"(?m)^\s*add_government_reform\s*=\s*([a-z_]+)", seg):
+            ctx["reforms"] -= REFORM_GROUPS.get(m.group(1), set())
+            ctx["reforms"].add(m.group(1))
+        for m in re.finditer(r"(?m)^\s*remove_government_reform\s*=\s*([a-z_]+)", seg):
+            ctx["reforms"].discard(m.group(1))
+        mm = re.search(r"(?m)^\s*monarch\s*=\s*\{", seg)
+        if mm:
+            mseg = seg[mm.start():]
+            dm = re.search(r"(?m)^\s*dynasty\s*=\s*\"([^\"]+)\"", mseg)
+            if dm:
+                dyn = dm.group(1)
+                heir_at = mseg.find("heir")
+                mon_part = mseg[:heir_at] if heir_at >= 0 else mseg
+                if re.search(r"\bregent\s*=\s*yes\b", mon_part):
+                    hm2 = re.search(r"(?m)^\s*heir\s*=\s*\{", mseg)
+                    if hm2:
+                        hd = re.search(r"(?m)^\s*dynasty\s*=\s*\"([^\"]+)\"", mseg[hm2.start():])
+                        if hd: dyn = hd.group(1)
+                ctx["dynasty"] = dyn
+    ctx["culture_group"] = CULTURE_GROUP.get(ctx["culture"] or "")
+    return ctx
+
 UNKNOWN = []
 
 def eval_trigger(node, tag, ctx):
@@ -738,6 +823,8 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
                 changed = True
                 i = a + len(sub)
             if not changed: break
+        if prefix_text and rank_text.lower().startswith(prefix_text.lower() + " "):
+            prefix_text = ""
         text = text.replace("$NAME$", base_name).replace("$ADJ$", base_adj) \
                    .replace("$RANK$", rank_text).replace("$PREFIX$", prefix_text) \
                    .replace("$ARTICLE$", article_text or "")
