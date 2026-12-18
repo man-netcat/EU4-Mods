@@ -111,27 +111,44 @@ def _variant_prop(node, key):
                 return q
     return None
 
-def pos_of(node):
-    p = _variant_prop(node, "position")
+def _variant_node(node, key, variant=None):
+    """Property sub-node for a key honouring if_resolution variants.
+
+    variant None: base property, else first variant defining it.
+    variant >=0: the n-th if_resolution child defining the key,
+    falling back to base/first when absent.
+    """
+    base = node.get_node(key)
+    vars_ = [c.get_node(key) for c in node.children
+             if c.type == "if_resolution" and c.get_node(key) is not None]
+    if variant is not None and 0 <= variant < len(vars_):
+        return vars_[variant]
+    if base is not None:
+        return base
+    return vars_[0] if vars_ else None
+
+def pos_of(node, variant=None):
+    p = _variant_node(node, "position", variant)
     return (num_prop(p, "x"), num_prop(p, "y")) if p else (0, 0)
 
-def size_of(node):
-    p = _variant_prop(node, "size")
+def size_of(node, variant=None):
+    p = _variant_node(node, "size", variant)
     return (num_prop(p, "x"), num_prop(p, "y")) if p else (0, 0)
 
-def pos_tok(node, axis):
-    p = _variant_prop(node, "position")
+def pos_tok(node, axis, variant=None):
+    p = _variant_node(node, "position", variant)
     if p is None:
         return None
     v = p.props.get(axis)
     return v[1] if v else None
 
-def size_tok(node, axis):
-    p = _variant_prop(node, "size")
+def size_tok(node, axis, variant=None):
+    p = _variant_node(node, "size", variant)
     if p is None:
         return None
     v = p.props.get(axis)
     return v[1] if v else None
+
 
 def prop_tok(node, key):
     v = node.props.get(key)
@@ -427,6 +444,13 @@ class Editor:
         self.tag_var = tk.StringVar(value="HAB")
         tk.Entry(top, textvariable=self.tag_var, width=6).pack(side="left")
         tk.Button(top, text="Apply tag", command=lambda: self.render()).pack(side="left")
+        tk.Label(top, text="Variant:").pack(side="left")
+        self.variant_var = tk.StringVar(value="auto")
+        vcombo = ttk.Combobox(top, textvariable=self.variant_var, state="readonly", width=9,
+                              values=["auto", "band 0", "band 1", "band 2"])
+        vcombo.pack(side="left")
+        vcombo.bind("<<ComboboxSelected>>", lambda e: self.apply_variant())
+        self.variant = None
         self.file_label = tk.Label(top, text=os.path.basename(path))
         self.file_label.pack(side="left", padx=6)
 
@@ -476,6 +500,12 @@ class Editor:
         self.refresh_window_list()
         self.render()
 
+    def apply_variant(self):
+        v = self.variant_var.get()
+        self.variant = None if v == "auto" else int(v.split()[1])
+        self._img_cache.clear()
+        self.render()
+
     def collect_windows(self, node, depth=0):
         for c in node.children:
             if c.type in WINDOW_TYPES and depth <= 1:
@@ -508,7 +538,7 @@ class Editor:
         self.render()
 
     def widget_dims(self, node):
-        sx, sy = size_of(node)
+        sx, sy = size_of(node, self.variant)
         if node.type == "instantTextBoxType":
             mw = node.get("maxWidth")
             mh = node.get("maxHeight")
@@ -534,7 +564,7 @@ class Editor:
         self.node_abs = {}
         self.node_parent = {}
         def rec(node, ox, oy):
-            x, y = pos_of(node)
+            x, y = pos_of(node, self.variant)
             ax, ay = ox + x, oy + y
             w, h = self.widget_dims(node)
             self.node_abs[id(node)] = (ax, ay, w, h)
@@ -627,6 +657,14 @@ class Editor:
             for c in node.children:
                 if c.type in WIDGET_TYPES or c.type in WINDOW_TYPES:
                     draw(c)
+        bgname = win.get("backGround")
+        if bgname:
+            for cand in (bgname, "GFX_" + bgname):
+                img = render_sprite(cand, max(int(W * self.zoom), 1), max(int(H * self.zoom), 1), 0, self.country)
+                if img is not None:
+                    self.canvas.create_image(0, 0, anchor="nw", image=img)
+                    self._keep(img)
+                    break
         for c in win.children:
             if c.type in WIDGET_TYPES or c.type in WINDOW_TYPES:
                 draw(c)
@@ -700,7 +738,7 @@ class Editor:
         if n is not None:
             self.sel_node = n
             ax, ay, w, h = self.node_abs[id(n)]
-            self._drag = ("move", n, cx - ax * self.zoom, cy - ay * self.zoom, pos_of(n))
+            self._drag = ("move", n, cx - ax * self.zoom, cy - ay * self.zoom, pos_of(n, self.variant))
             self.show_fields(n)
             self.render()
 
@@ -731,10 +769,10 @@ class Editor:
         self._drag = None
 
     def set_pos(self, node, x, y):
-        tx, ty = pos_tok(node, "x"), pos_tok(node, "y")
+        tx, ty = pos_tok(node, "x", self.variant), pos_tok(node, "y", self.variant)
         if tx: self.edits[id(tx)] = (tx, str(int(x)))
         if ty: self.edits[id(ty)] = (ty, str(int(y)))
-        p = _variant_prop(node, "position")
+        p = _variant_node(node, "position", self.variant)
         if p is not None:
             if "x" in p.props: p.props["x"] = (str(int(x)), p.props["x"][1])
             if "y" in p.props: p.props["y"] = (str(int(y)), p.props["y"][1])
@@ -747,10 +785,10 @@ class Editor:
                     self.edits[id(tok)] = (tok, str(int(val)))
                     node.props[key] = (str(int(val)), tok)
             return
-        tx, ty = size_tok(node, "x"), size_tok(node, "y")
+        tx, ty = size_tok(node, "x", self.variant), size_tok(node, "y", self.variant)
         if tx: self.edits[id(tx)] = (tx, str(int(w)))
         if ty: self.edits[id(ty)] = (ty, str(int(h)))
-        p = _variant_prop(node, "size")
+        p = _variant_node(node, "size", self.variant)
         if p is not None:
             if "x" in p.props: p.props["x"] = (str(int(w)), p.props["x"][1])
             if "y" in p.props: p.props["y"] = (str(int(h)), p.props["y"][1])
@@ -758,7 +796,7 @@ class Editor:
     def nudge(self, dx, dy, e):
         if self.sel_node is None:
             return
-        x, y = pos_of(self.sel_node)
+        x, y = pos_of(self.sel_node, self.variant)
         self.set_pos(self.sel_node, x + dx, y + dy)
         self.layout(self.sel_window)
         self.render()
@@ -767,8 +805,8 @@ class Editor:
         def setf(k, v):
             self.fields[k].delete(0, "end")
             self.fields[k].insert(0, "" if v is None else str(v))
-        x, y = pos_of(node)
-        sx, sy = size_of(node)
+        x, y = pos_of(node, self.variant)
+        sx, sy = size_of(node, self.variant)
         setf("name", node.get("name"))
         setf("type", node.type)
         setf("x", x); setf("y", y)
