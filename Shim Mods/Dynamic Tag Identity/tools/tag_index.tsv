@@ -745,7 +745,7 @@ ROM	Roman Empire	ROM	ROM	EU5-scripted	diff	diff	diff	-	none	OK-rebound ROM->ROM 
 ROT	Rothenburg	ROT	ROT	EU5-scripted	exact	diff	same	-	none	OK
 RSO	Rostov	RSO	RSO	EU5-scripted	substr	diff	same	close	none	OK
 RTT	Ratanpur	RTP	RTP	template-EU5	diff	diff	diff	-	none	OK-rebound RTT->RTP (EU5 RTP Ratnapura; loc raipur)
-RUG	Rugen	RUG	RUG	template-EU4ctx	diff	diff	diff	-	none	OK-templateEU4ctx
+RUG	Rugen	RUG	RUG	1444-scripted	diff	diff	diff	-	none	OK (EU5-1444 RUG Rügen releasable, scripted lion def; bound RUG unchanged)
 RUM	Rûm	RUM	RUM	EU5-scripted	exact	diff	diff	-	none	OK
 RUP	Ruppin	RUP	RUP	EU5-scripted	exact	group	same	-	none	OK
 RUS	Russia	RUS	RUS	EU5-scripted	exact	diff	diff	-	entry	OK
