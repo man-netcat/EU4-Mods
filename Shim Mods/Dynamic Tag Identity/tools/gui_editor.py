@@ -469,18 +469,20 @@ class Editor:
         self.refresh_window_list()
         self.render()
 
-    def collect_windows(self, node):
+    def collect_windows(self, node, depth=0):
         for c in node.children:
-            if c.type in WINDOW_TYPES:
+            if c.type in WINDOW_TYPES and depth <= 1:
                 self.windows.append(c)
-            self.collect_windows(c)
+            self.collect_windows(c, depth + 1)
 
     def refresh_window_list(self):
         names = [f"{w.type}:{w.get('name', '?')}" for w in self.windows]
         self.win_combo["values"] = names
         if names:
-            self.win_var.set(names[0])
-            self.sel_window = self.windows[0]
+            best = max(range(len(self.windows)),
+                       key=lambda i: (size_of(self.windows[i])[0] * size_of(self.windows[i])[1]))
+            self.win_var.set(names[best])
+            self.sel_window = self.windows[best]
 
     def open_file(self):
         p = filedialog.askopenfilename(initialdir=os.path.dirname(self.path),
@@ -572,6 +574,9 @@ class Editor:
         bad = self.overlaps(win)
         zw = self.widget_dims(win) if win.type in WIDGET_TYPES else size_of(win)
         W = max(zw[0], 300); H = max(zw[1], 200)
+        if self.node_abs:
+            W = max(W, max(r[2] for r in self.node_abs.values()))
+            H = max(H, max(r[3] for r in self.node_abs.values()))
         self.canvas.config(scrollregion=(0, 0, W * self.zoom + 40, H * self.zoom + 40))
         def draw(node):
             ax, ay, w, h = self.node_abs[id(node)]
