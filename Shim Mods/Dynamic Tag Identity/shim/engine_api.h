@@ -33,6 +33,7 @@ inline constexpr uintptr_t ADDR_HasFlag          = 0x1c4b93a; // CFlagTexturemap
 inline constexpr uintptr_t ADDR_NeedsUpdate      = 0x1c455a8; // CFlagTexturemap::NeedsUpdate(CString const&, CArray<CString> const&)
 inline constexpr uintptr_t ADDR_GetGovernmentName = 0xffdf6c; // CCountry::GetGovernmentName() const
 inline constexpr uintptr_t ADDR_PossibleRivalEntryCtor = 0x1a6ce70; // CPossibleRivalEntry ctor (rival selection list)
+inline constexpr uintptr_t ADDR_LabelNationNameCallRet = 0x1a8c27e; // GetName return in CCountryDiplomacyView::OnDailyUpdate (diplomacy header)
 inline constexpr uintptr_t ADDR_PossibleRivalEntryCtorEnd = 0x1a6db7e; // CPossibleRivalEntry::Disable start
 inline constexpr uintptr_t ADDR_VFSGetLoc2       = 0x2551926; // VFSGetFileLocation2
 inline constexpr uintptr_t ADDR_MapNameModeBegin = 0x1c29bd0; // SetMapNameMode range begin (map-name ctx)

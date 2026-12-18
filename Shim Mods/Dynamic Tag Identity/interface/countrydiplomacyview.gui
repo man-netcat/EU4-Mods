@@ -138,8 +138,8 @@ guiTypes = {
 			borderSize = {x = 4 y = 4}
 			text = "PW_NATION_NAMES"
 			maxWidth = 200
-			maxHeight = 40
-			fixedsize = no
+			maxHeight = 48
+			fixedsize = yes
 			Orientation = "UPPER_LEFT"
 			format = left
 		}

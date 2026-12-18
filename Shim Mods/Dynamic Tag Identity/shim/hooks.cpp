@@ -28,7 +28,10 @@ const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
         // Rival selection list (CPossibleRivalEntry ctor): short plain
         // name only, the list box cannot fit full constructed titles.
         bool isRival = (ra >= ADDR_PossibleRivalEntryCtor && ra < ADDR_PossibleRivalEntryCtorEnd);
-        if (isRival) {
+        bool isHeader = (ra == ADDR_LabelNationNameCallRet);
+        if (isHeader) {
+            if (const CString* dyn = g_names->resolveWrappedName(self)) return dyn;
+        } else if (isRival) {
             if (const CString* dyn = g_names->resolveShortName(self)) return dyn;
         } else if (const CString* dyn = g_names->resolve(self, false, isMap)) return dyn;
     } catch (...) {

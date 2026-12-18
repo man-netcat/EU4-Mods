@@ -23,21 +23,25 @@ public:
                  RankFloors& floors, RankData& ranks, Transliterate& translit, MapFit& mapfit)
         : countries_(countries), loc_(loc), entries_(entries), config_(config), floors_(floors),
           ranks_(ranks), translit_(translit), mapfit_(mapfit) {}
-    const CString* resolve(const TagObj* tag, bool wantAdj, bool mapCtx = false, bool rivalCtx = false);
+    const CString* resolve(const TagObj* tag, bool wantAdj, bool mapCtx = false, bool rivalCtx = false, bool headerCtx = false);
     // Short (plain base) name for tight lists (rival selection etc.)
     // that cannot fit full constructed titles.
     const CString* resolveShortName(const TagObj* tag);
+    // Full constructed name wrapped (newline at word boundary) for the
+    // diplomacy header label, whose box cannot show it on one line.
+    const CString* resolveWrappedName(const TagObj* tag);
 private:
     struct Slot {
         std::string key;
         std::string name;
         std::string mapName;
         std::string plain;
+        std::string header;
         std::string adj;
         uint64_t lastMs = 0;
         bool valid = false;
     };
-    const CString* resolveLocked(const TagObj* tag, bool wantAdj, bool mapCtx, bool rivalCtx);
+    const CString* resolveLocked(const TagObj* tag, bool wantAdj, bool mapCtx, bool rivalCtx, bool headerCtx);
     CString applyConstruction(void* country, const CString& baseName, const CString& baseAdj,
                               bool* rankTemplateUsed, const std::string& tagStr,
                               const std::string& baseKey, std::string& govNameOut);
