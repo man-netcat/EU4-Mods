@@ -3606,7 +3606,7 @@ guiTypes = {
 	{
 		name ="shield_thin_glow"
 		spriteType = "GFX_shield_thin_glow"
-		position = { x= -5 y = -13 }
+		position = { x= -4 y = -19 }
 		Orientation = "UPPER_LEFT"
 	}
 
