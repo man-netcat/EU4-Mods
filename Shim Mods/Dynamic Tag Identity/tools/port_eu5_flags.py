@@ -1608,7 +1608,7 @@ def main():
             # EU4-compatible conditions: keep owns/subject clauses only
             # (drop EU5 culture/absolutist/year gates that EU4 PLC
             # setups - vanilla or CL - cannot satisfy).
-            trig_node = {k: v for k, v in trig_node.items() if "owns" in repr(v) or "any_subject_country" in repr(v)}
+            trig_node = {k: v for k, v in trig_node.items() if "280" in repr(v) or "KIE" in repr(v) or "310" in repr(v)}
         if trig_node:
             text, why = translate_trigger(trig_node)
         else:
