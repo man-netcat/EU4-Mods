@@ -830,7 +830,7 @@ guiTypes = {
 				size = { x = 180 y = 32 }
 				Orientation = "UPPER_LEFT"
 				format = left
-				spacing = 1
+				spacing = 6
 		}
 
 		instantTextBoxType = {
