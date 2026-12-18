@@ -185,7 +185,7 @@ class TestBookmark1792Spots(BookmarkBase):
         ctx = A.history_ctx("PLC")
         ctx["owns"] = {280, 1940, 2961}
         entry = self.flag_entries.get("flag_PLC")
-        self.assertEqual(A.entry_key(entry, "PLC", ctx), "PLC_lithuania_ruthenia_coa")
+        self.assertEqual(A.entry_key(entry, "PLC", ctx), "PLC_lithuania_ruthenia")
 
     def test_hab_archduchy_reform_any_rank(self):
         # Porter strips the EU5 duchy-rank condition from the

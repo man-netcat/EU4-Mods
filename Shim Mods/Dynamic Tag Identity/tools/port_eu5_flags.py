@@ -1604,8 +1604,12 @@ def main():
         try: prio_i = int(str(prio))
         except Exception: prio_i = 0
         trig_node = as_block(fd.get("trigger", []))
-        if coa in ("PLC_lithuania_ruthenia_coa", "PLC_ruthenia_coa", "PLC_lithuania_ruthenia_novgorod", "PLC_lithuania_ruthenia") and isinstance(trig_node, dict):
-            # EU4-compatible conditions: keep owns/subject clauses only
+        if coa in ("PLC_lithuania_ruthenia_coa", "PLC_ruthenia_coa") and isinstance(trig_node, dict):
+            # Coa variants: drop only the culture gate (EU4 PLC culture
+            # is polish in vanilla/CL); absolutist/year gates stay EU5.
+            trig_node = {k: v for k, v in trig_node.items() if "primary_culture" not in repr(v)}
+        elif coa in ("PLC_lithuania_ruthenia_novgorod", "PLC_lithuania_ruthenia") and isinstance(trig_node, dict):
+            # Plain ruthenia variants: EU4-compatible Kiev clause only
             # (drop EU5 culture/absolutist/year gates that EU4 PLC
             # setups - vanilla or CL - cannot satisfy).
             trig_node = {k: v for k, v in trig_node.items() if "280" in repr(v) or "KIE" in repr(v) or "310" in repr(v)}

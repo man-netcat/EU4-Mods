@@ -3581,6 +3581,8 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_coa
 		trigger = {
+		is_year = 1637
+		AND = { government = monarchy OR = { has_reform = absolutist_france_reform has_reform = absolutist_france_reform } }
 		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
 		}
 	}
@@ -3588,6 +3590,8 @@ defined_text = {
 	text = {
 		localisation_key = PLC_ruthenia_coa
 		trigger = {
+		is_year = 1637
+		AND = { government = monarchy OR = { has_reform = absolutist_france_reform has_reform = absolutist_france_reform } }
 		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
 		}
 	}
