@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <unistd.h>
 #include <vector>
 
 namespace consolecmd {
@@ -40,9 +41,8 @@ static std::vector<std::string> tokenize(const std::string& s) {
     return out;
 }
 
-static bool parseAreas(const std::string& path,
+static bool parseAreas(const std::string& raw,
                        std::map<std::string, std::vector<int>>& out) {
-    std::string raw = readWholeFile(path);
     if (raw.empty()) return false;
     auto toks = tokenize(raw);
     size_t i = 0;
@@ -62,9 +62,8 @@ static bool parseAreas(const std::string& path,
     return !out.empty();
 }
 
-static bool parseRegions(const std::string& path,
+static bool parseRegions(const std::string& raw,
                          std::map<std::string, std::vector<std::string>>& out) {
-    std::string raw = readWholeFile(path);
     if (raw.empty()) return false;
     auto toks = tokenize(raw);
     size_t i = 0;
@@ -97,13 +96,52 @@ static bool parseRegions(const std::string& path,
     return !out.empty();
 }
 
+static std::string exeDirOf() {
+    char buf[1024];
+    ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
+    if (n <= 0) return "";
+    buf[n] = 0;
+    std::string p(buf);
+    auto slash = p.rfind('/');
+    return slash == std::string::npos ? std::string() : p.substr(0, slash);
+}
+
+static std::string readFirstOf(const std::vector<std::string>& paths) {
+    for (auto& p : paths) {
+        if (p.empty()) continue;
+        std::string raw = readWholeFile(p);
+        if (!raw.empty()) return raw;
+    }
+    return "";
+}
+
 bool OwnHandler::loadData() {
     if (loaded_) return true;
     CString aloc = ctx_.engine.vfs.vfsGetLoc2(CString("map/area.txt"));
     CString rloc = ctx_.engine.vfs.vfsGetLoc2(CString("map/region.txt"));
-    if (aloc.empty() || rloc.empty()) return false;
-    if (!parseAreas(std::string(aloc.c_str()), areas_)) return false;
-    parseRegions(std::string(rloc.c_str()), regions_);
+    std::string ed = exeDirOf();
+    std::vector<std::string> acands, rcands;
+    if (!aloc.empty()) {
+        acands.push_back(std::string(aloc.c_str()));
+        acands.push_back(std::string(aloc.c_str()) + "/map/area.txt");
+    }
+    if (!rloc.empty()) {
+        rcands.push_back(std::string(rloc.c_str()));
+        rcands.push_back(std::string(rloc.c_str()) + "/map/region.txt");
+    }
+    if (!ed.empty()) {
+        acands.push_back(ed + "/map/area.txt");
+        rcands.push_back(ed + "/map/region.txt");
+    }
+    acands.push_back("map/area.txt");
+    rcands.push_back("map/region.txt");
+    logline("own-commands: area loc='%s' region loc='%s' exeDir='%s'",
+            aloc.c_str(), rloc.c_str(), ed.c_str());
+    std::string araw = readFirstOf(acands);
+    std::string rraw = readFirstOf(rcands);
+    logline("own-commands: area bytes=%zu region bytes=%zu", araw.size(), rraw.size());
+    if (!parseAreas(araw, areas_)) return false;
+    parseRegions(rraw, regions_);
     loaded_ = true;
     logline("own-commands: loaded %zu areas, %zu regions", areas_.size(), regions_.size());
     return true;
