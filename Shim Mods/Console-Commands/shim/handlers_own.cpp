@@ -75,13 +75,17 @@ static bool parseRegions(const std::string& path,
         std::vector<std::string> areas;
         int depth = 1;
         while (i < toks.size() && depth > 0) {
-            if (toks[i] == "areas" && i + 1 < toks.size() && toks[i + 1] == "{") {
-                i += 2;
-                while (i < toks.size() && toks[i] != "}") {
-                    areas.push_back(toLowerStr(toks[i]));
+            if (toks[i] == "areas") {
+                i++;
+                if (i < toks.size() && toks[i] == "=") i++;
+                if (i < toks.size() && toks[i] == "{") {
                     i++;
+                    while (i < toks.size() && toks[i] != "}") {
+                        areas.push_back(toLowerStr(toks[i]));
+                        i++;
+                    }
+                    if (i < toks.size()) i++;
                 }
-                if (i < toks.size()) i++;
                 continue;
             }
             if (toks[i] == "{") depth++;
@@ -99,7 +103,7 @@ bool OwnHandler::loadData() {
     CString rloc = ctx_.engine.vfs.vfsGetLoc2(CString("map/region.txt"));
     if (aloc.empty() || rloc.empty()) return false;
     if (!parseAreas(std::string(aloc.c_str()), areas_)) return false;
-    if (!parseRegions(std::string(rloc.c_str()), regions_)) return false;
+    parseRegions(std::string(rloc.c_str()), regions_);
     loaded_ = true;
     logline("own-commands: loaded %zu areas, %zu regions", areas_.size(), regions_.size());
     return true;
