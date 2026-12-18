@@ -134,12 +134,12 @@ guiTypes = {
 			name = "label_nation"
 			position = { x = 132 y = 123 }
 			textureFile = ""
-			font = "vic_22"
+			font = "vic_18"
 			borderSize = {x = 4 y = 4}
 			text = "PW_NATION_NAMES"
 			maxWidth = 200
-			maxHeight = 32
-			fixedsize = yes
+			maxHeight = 40
+			fixedsize = no
 			Orientation = "UPPER_LEFT"
 			format = left
 		}
@@ -149,7 +149,7 @@ guiTypes = {
 		{
 			name ="member_of_HRE"
 			spriteType = "GFX_hre_member"
-			position = { x=263 y = 134 }
+			position = { x=395 y = 172 }
 			Orientation = "UPPER_LEFT"
 		}
 
@@ -162,6 +162,7 @@ guiTypes = {
 			text = "PW_FOG"
 			maxWidth = 170
 			maxHeight = 24
+			alwaystransparent = yes
 			Orientation = "UPPER_LEFT"
 			format = left
 		}
@@ -559,14 +560,14 @@ guiTypes = {
 		{
 			name ="cultures_icon"
 			spriteType = "GFX_monarch_cultures_icon"
-			position = { x= 362 y = 126 }
+			position = { x= 472 y = 126 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_acceptculture"
 		}
 
 		instantTextBoxType = {
 			name = "cultures_value"
-			position = { x = 382 y = 130 }
+			position = { x = 492 y = 130 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -669,7 +670,7 @@ guiTypes = {
 		{
 			name ="techgroup_icon"
 			spriteType = "GFX_tech_group_strip"
-			position = { x= 322 y = 130 }
+			position = { x= 432 y = 130 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.9
 			hint_tag = "hint_techgroup"
@@ -679,7 +680,7 @@ guiTypes = {
 		{
 			name ="government_rank"
 			spriteType = "GFX_government_rank_strip"
-			position = { x= 285 y = 128 }
+			position = { x= 395 y = 128 }
 			Orientation = "UPPER_LEFT"
 		}
 
@@ -687,7 +688,7 @@ guiTypes = {
 		{
 			name ="adm_icon"
 			spriteType = "GFX_icon_powers_administrative_tech"
-			position = { x= 482 y = 130 }
+			position = { x= 592 y = 130 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_admtech"
 			scale = 0.9
@@ -695,7 +696,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "adm_value"
-			position = { x = 504 y = 130 }
+			position = { x = 614 y = 130 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -709,7 +710,7 @@ guiTypes = {
 		{
 			name ="dip_icon"
 			spriteType = "GFX_icon_powers_diplomatic_tech"
-			position = { x= 482 y = 160 }
+			position = { x= 592 y = 160 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_diptech"
 			scale = 0.9
@@ -717,7 +718,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "dip_value"
-			position = { x = 504 y = 160 }
+			position = { x = 614 y = 160 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -731,7 +732,7 @@ guiTypes = {
 		{
 			name ="mil_icon"
 			spriteType = "GFX_icon_powers_military_tech"
-			position = { x= 482 y = 190 }
+			position = { x= 592 y = 190 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_miltech"
 			scale = 0.9
@@ -739,7 +740,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "mil_value"
-			position = { x = 504 y = 190 }
+			position = { x = 614 y = 190 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
