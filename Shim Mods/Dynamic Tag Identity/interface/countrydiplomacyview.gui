@@ -854,7 +854,7 @@ guiTypes = {
 				size = { x = 200 y = 32 }
 				Orientation = "UPPER_LEFT"
 				format = left
-				spacing = 1
+				spacing = 6
 				hint_tag = "hint_rival"
 		}
 
@@ -1577,7 +1577,7 @@ guiTypes = {
 				size = { x=410 y = 375}
 				Orientation = "UPPER_LEFT"
 				horizontal = 0
-				spacing = 6
+				spacing = 0
 				scrollbartype = "standardlistbox_slider"
 				borderSize = {x = 0 y = 0}
 			}
