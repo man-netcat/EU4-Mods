@@ -1,0 +1,64 @@
+# Sworn Fealty - hidden upkeep events.
+# These replace an on_create_vassal hook: vanilla and other mods already
+# define that on_action, so a third definition could override one of them.
+
+namespace = sworn_fealty
+
+# New vassals swear fealty (vassalised in peace, diplomatically, released,
+# transferred, inherited...). Fires within about a month.
+country_event = {
+	id = sworn_fealty.1
+	title = sworn_fealty.1.t
+	desc = sworn_fealty.1.d
+	picture = DIPLOMACY_eventPicture
+	hidden = yes
+
+	trigger = {
+		has_government_attribute = sworn_fealty
+		any_subject_country = {
+			is_subject_of_type = vassal
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		sworn_fealty_convert_all_vassals = yes
+	}
+
+	option = {
+		name = sworn_fealty.1.a
+	}
+}
+
+# Safety net: an overlord that lost the reform without its removed_effect
+# firing (e.g. a scripted government change) releases its sworn vassals
+# back to plain vassals.
+country_event = {
+	id = sworn_fealty.2
+	title = sworn_fealty.2.t
+	desc = sworn_fealty.2.d
+	picture = DIPLOMACY_eventPicture
+	hidden = yes
+
+	trigger = {
+		NOT = { has_government_attribute = sworn_fealty }
+		any_subject_country = {
+			is_subject_of_type = sworn_vassal
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		sworn_fealty_revert_all_vassals = yes
+	}
+
+	option = {
+		name = sworn_fealty.2.a
+	}
+}

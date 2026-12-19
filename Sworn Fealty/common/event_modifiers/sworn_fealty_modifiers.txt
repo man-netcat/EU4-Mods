@@ -1,0 +1,11 @@
+# Sworn Fealty modifiers
+
+# On every sworn vassal: they field the hosts the crown no longer does.
+sworn_vassal_levies = {
+	land_forcelimit_modifier = 0.25
+}
+
+# On every former sworn vassal for 10 years after the overlord leaves the reform.
+sworn_fealty_oaths_broken = {
+	liberty_desire = 15
+}

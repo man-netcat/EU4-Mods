@@ -1,0 +1,64 @@
+# Sworn Fealty - the Sworn Vassal subject type.
+# A vassal bound by oath to an overlord with the sworn_fealty reform.
+# - takes no diplomatic relation slot   -> near-limitless vassals
+# - ignores relative power (class 0)    -> a crown without an army does not
+#                                          push its vassals into revolt
+# - gives the overlord no force limit   -> the vassals are the army
+# Counts as a vassal for old-style triggers (like daimyo_vassal does).
+
+sworn_vassal = {
+	copy_from = vassal
+	count = vassal
+
+	is_potential_overlord = {
+		has_government_attribute = sworn_fealty
+	}
+
+	# Properties:
+	takes_diplo_slot = no
+	relative_power_class = 0
+	base_liberty_desire = -10.0
+	forcelimit_to_overlord = 0.0
+	military_focus = 1.5
+	annex_cost_per_development = 10.0
+	max_government_rank = 1
+
+	# Modifiers:
+	modifier_overlord = clear	# drops vassal_subject (+1 overlord land force limit) and pirate_subject
+	modifier_subject = clear
+	modifier_subject = {
+		modifier = vassal_nation
+	}
+	modifier_subject = {
+		modifier = sworn_vassal_levies
+	}
+	# Vanilla vassal conditional subject modifiers, kept as-is:
+	modifier_subject = {
+		modifier = subject_tax_modifier
+		trigger = {
+			overlord = {
+				has_government_attribute = subject_tax_modifier_25
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = same_religion_subject_bonus_mod
+		trigger = {
+			overlord = {
+				has_government_attribute = same_religion_subject_bonus
+				religion = PREV
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = GER_extra_prov_trade_power
+		trigger = {
+			overlord = {
+				has_estate_privilege = estate_burghers_GER_customs_union
+			}
+		}
+	}
+
+	overlord_opinion_modifier = is_vassal
+	subject_opinion_modifier = is_vassal
+}

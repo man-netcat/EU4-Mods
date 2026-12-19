@@ -1,0 +1,37 @@
+# Sworn Fealty scripted effects. Scope: the overlord country.
+
+# Every plain vassal becomes a sworn vassal, keeping its liberty desire.
+sworn_fealty_convert_all_vassals = {
+	every_subject_country = {
+		limit = {
+			is_subject_of_type = vassal
+		}
+		ROOT = {
+			create_subject = {
+				subject_type = sworn_vassal
+				subject = PREV
+				keep_liberty_desire = yes
+			}
+		}
+	}
+}
+
+# Every sworn vassal becomes a plain vassal again and resents the broken oath.
+sworn_fealty_revert_all_vassals = {
+	every_subject_country = {
+		limit = {
+			is_subject_of_type = sworn_vassal
+		}
+		ROOT = {
+			create_subject = {
+				subject_type = vassal
+				subject = PREV
+				keep_liberty_desire = yes
+			}
+		}
+		add_country_modifier = {
+			name = sworn_fealty_oaths_broken
+			duration = 3650
+		}
+	}
+}

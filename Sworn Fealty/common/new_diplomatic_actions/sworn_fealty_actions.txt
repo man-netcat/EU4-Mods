@@ -1,0 +1,42 @@
+# Sworn Fealty diplomatic actions.
+# Triggers and effects are in the Actor's scope, with the Recipient as FROM.
+
+# Manual fallback: bind a plain vassal by oath right away
+# (the hidden event sworn_fealty.1 does this automatically within a month).
+bind_by_oath = {
+	category = influence
+
+	require_acceptance = no
+
+	alert_index = 6
+	alert_tooltip = bind_by_oath_alert_tooltip
+
+	is_visible = {
+		has_government_attribute = sworn_fealty
+		FROM = {
+			is_subject_of = ROOT
+			is_subject_of_type = vassal
+		}
+	}
+	is_allowed = {
+		custom_trigger_tooltip = {
+			tooltip = FROM_IS_REBELLIOUS_TT
+			FROM = {
+				NOT = { liberty_desire = 50 }
+			}
+		}
+	}
+	on_accept = {
+		create_subject = {
+			subject_type = sworn_vassal
+			subject = FROM
+			keep_liberty_desire = yes
+		}
+	}
+	on_decline = {
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+}

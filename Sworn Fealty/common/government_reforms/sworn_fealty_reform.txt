@@ -1,0 +1,43 @@
+# Sworn Fealty - tier 1 monarchy reform (monarchy > feudalism_vs_autocracy).
+# The crown gives up its own army and rules through a swarm of sworn vassals.
+# See DESIGN.md for the reasoning behind every value.
+
+sworn_fealty_reform = {
+	icon = "nobleman"
+	allow_normal_conversion = yes
+	legacy_equivalent = feudal_monarchy
+	valid_for_nation_designer = yes
+	nation_designer_cost = 20
+
+	modifiers = {
+		# Loyal vassals
+		reduced_liberty_desire = 20
+		liberty_desire_from_subject_development = -0.10
+		vassal_income = 0.20
+		nobles_influence_modifier = 0.05
+
+		# The crown has (almost) no army of its own
+		land_forcelimit_modifier = -1
+		governing_capacity_modifier = -0.15
+		diplomatic_annexation_cost = 0.5
+		max_absolutism = -10
+	}
+
+	custom_attributes = {
+		sworn_fealty = yes	# unlocks the sworn_vassal subject type
+	}
+
+	# Existing vassals swear fealty when the reform is adopted.
+	effect = {
+		sworn_fealty_convert_all_vassals = yes
+	}
+
+	# Leaving the reform breaks every oath.
+	removed_effect = {
+		sworn_fealty_revert_all_vassals = yes
+	}
+
+	ai = {
+		factor = 0	# never picked by the AI
+	}
+}
