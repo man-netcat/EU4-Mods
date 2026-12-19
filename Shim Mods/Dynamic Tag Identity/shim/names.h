@@ -30,6 +30,10 @@ public:
     // Full constructed name wrapped (newline at word boundary) for the
     // diplomacy header label, whose box cannot show it on one line.
     const CString* resolveWrappedName(const TagObj* tag);
+    // Full UI name for a live CCountry object (tooltip contexts that
+    // compose rank + name themselves; see hooks.cpp). False when the
+    // tag has no dynamic name (vanilla path kept).
+    bool resolveFullForCountry(const void* country, CString& out);
 private:
     struct Slot {
         std::string key;

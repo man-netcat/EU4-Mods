@@ -1,6 +1,7 @@
 #include "hooks.h"
 #include "log.h"
 #include <cstring>
+#include <new>
 #include <limits.h>
 #include <sys/mman.h>
 
@@ -18,6 +19,7 @@ NameResolver* g_names = nullptr;
 FlagResolver* g_flags = nullptr;
 Fn_GetName orig_GetName = nullptr;
 Fn_GetAdjective orig_GetAdjective = nullptr;
+Fn_GetDisplayedNameAndRank orig_GetDisplayedNameAndRank = nullptr;
 Fn_NeedsUpdate orig_NeedsUpdate = nullptr;
 const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
     // Map-name generation lives in CEU3GraphicalMap::SetMapNameMode
@@ -48,6 +50,27 @@ const CString* hook_GetAdjective(const TagObj* self) {
     return orig_GetAdjective(self);
 }
 
+
+// CCountry::GetDisplayedNameAndRank composes "$RANK$ of $COUNTRY$" from
+// GetGovernmentName + CCountryTag::GetName; with our full constructed
+// name from GetName the tooltip reads "County of County of X". Its only
+// callers are tooltip builders (CInGameIdler::GetInterfaceToolTip,
+// CCountryDiplomacyView::GetToolTip), so return the full UI name here
+// and skip the engine composition (which would also lose flavour-title
+// words that differ from the EU4 govname word).
+void hook_GetDisplayedNameAndRank(CString* out, void* self, bool b) {
+    try {
+        CString full;
+        if (g_names->resolveFullForCountry(self, full)) {
+            // sret object is uninitialised storage: construct, don't assign.
+            new (out) CString(full);
+            return;
+        }
+    } catch (...) {
+        // Exception firewall: fall through to the engine original.
+    }
+    orig_GetDisplayedNameAndRank(out, self, b);
+}
 
 bool hook_NeedsUpdate(void* self, const CString& folder, std::vector<CString>* files) {
     try {
@@ -87,6 +110,21 @@ void HookInstaller::installAll(const char* exe) {
     if (okAdj && m2) {
         if (installHook(ADDR_GetAdjective, (void*)&hook_GetAdjective, 5, (void**)&orig_GetAdjective, (unsigned char*)m2))
             logline("hooked CCountryTag::GetAdjective");
+    }
+
+    // --- GetDisplayedNameAndRank hook (tooltip full-name) ---
+    {
+        static const unsigned char expectGDNAR[] = {0x41, 0x57, 0x41, 0x56, 0x53};
+        void* pg = mmap((void*)0x06000000, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
+                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+        if (memcmp((void*)ADDR_GetDisplayedNameAndRank, expectGDNAR, sizeof(expectGDNAR)) != 0) {
+            logline("GetDisplayedNameAndRank: prologue MISMATCH, skipped");
+        } else if (pg == MAP_FAILED || !rel32Fits(ADDR_GetDisplayedNameAndRank, (uintptr_t)pg)) {
+            logline("GetDisplayedNameAndRank: no trampoline page");
+        } else if (installHook(ADDR_GetDisplayedNameAndRank, (void*)&hook_GetDisplayedNameAndRank, 5,
+                               (void**)&orig_GetDisplayedNameAndRank, (unsigned char*)pg)) {
+            logline("hooked CCountry::GetDisplayedNameAndRank");
+        }
     }
 
     // --- dynamic flag hooks (CFlagTexturemap) ---

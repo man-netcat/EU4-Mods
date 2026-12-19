@@ -140,5 +140,16 @@ const CString* NameResolver::resolveWrappedName(const TagObj* tag) {
     return resolve(tag, false, false, false, true);
 }
 
+bool NameResolver::resolveFullForCountry(const void* country, CString& out) {
+    if (!country) return false;
+    // CCountryTag subobject lives at CCountry+0x1c (chars + int16 index).
+    TagObj t;
+    memcpy(&t, (const char*)country + 0x1c, sizeof(t));
+    const CString* dyn = resolve(&t, false);
+    if (!dyn) return false;
+    out = *dyn;
+    return !out.empty();
+}
+
 
 } // namespace dynname

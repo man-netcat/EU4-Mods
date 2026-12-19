@@ -9,6 +9,7 @@ namespace dynname {
 
 // ---- engine addresses (EU4 v1.37.5.0 Linux, verified by nm/objdump) ----
 inline constexpr uintptr_t ADDR_GetName          = 0xf549c0; // CCountryTag::GetName(bool,bool,bool) const
+inline constexpr uintptr_t ADDR_GetDisplayedNameAndRank = 0x1091f7e; // CCountry::GetDisplayedNameAndRank(bool) const -> CString via sret; composes "$RANK$ of $COUNTRY$" (tooltip contexts)
 inline constexpr uintptr_t ADDR_GetAdjective     = 0xf54ab6; // CCountryTag::GetAdjective() const
 inline constexpr uintptr_t ADDR_GetLocKey        = 0x112a298; // CCustomizableLocalisation::GetLocalisationKey(CEventScope&) const
 inline constexpr uintptr_t ADDR_ScopeCtor        = 0xd96534; // CEventScope::CEventScope(CCountryTag,int,int)
@@ -62,6 +63,7 @@ inline constexpr size_t OFF_DB_COUNTRIES         = 0xf8;   // CCountry** array
 inline constexpr size_t OFF_DB_COUNTRYCOUNT      = 0xe0;   // int (compared against sign-extended tag index)
 
 using Fn_GetName      = const CString* (*)(const TagObj*, bool, bool, bool);
+using Fn_GetDisplayedNameAndRank = void (*)(CString*, void*, bool); // sret, CCountry*, bool
 using Fn_GetAdjective = const CString* (*)(const TagObj*);
 using Fn_GetLocKey    = CString (*)(const void* entry, const void* scope);
 using Fn_PdxLocalize  = CString (*)(const char* key, const void* pairs, int);
