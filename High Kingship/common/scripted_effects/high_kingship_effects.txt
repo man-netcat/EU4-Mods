@@ -1,0 +1,124 @@
+# High Kingship of Ireland - scripted effects
+# These run in the scope of the country they are called on.
+
+# --- membership -------------------------------------------------------------
+
+high_kingship_apply_laws_effect = {
+	if = {
+		limit = { has_global_flag = hk_law_brehon }
+		add_country_modifier = { name = high_kingship_law_brehon duration = -1 }
+	}
+	if = {
+		limit = { has_global_flag = hk_law_hosting }
+		add_country_modifier = { name = high_kingship_law_hosting duration = -1 }
+	}
+	if = {
+		limit = { has_global_flag = hk_law_coinage }
+		add_country_modifier = { name = high_kingship_law_coinage duration = -1 }
+	}
+}
+
+# Swear to the High King.
+high_kingship_join_effect = {
+	set_country_flag = high_kingship_member
+	clr_country_flag = hk_claimant
+	clr_country_flag = hk_tier_1
+	clr_country_flag = hk_tier_2
+	clr_country_flag = hk_tier_3
+	add_country_modifier = { name = high_kingship_member duration = -1 }
+	high_kingship_apply_laws_effect = yes
+	add_prestige = 2
+}
+
+# Renounce the oath (or fall away from Ireland).
+high_kingship_leave_effect = {
+	clr_country_flag = high_kingship_member
+	remove_country_modifier = high_kingship_member
+	remove_country_modifier = high_kingship_law_brehon
+	remove_country_modifier = high_kingship_law_hosting
+	remove_country_modifier = high_kingship_law_coinage
+}
+
+# --- the title --------------------------------------------------------------
+
+# Crown the country this runs on. Used by the founding decision and the election.
+high_kingship_crown_effect = {
+	every_country = {
+		limit = { has_country_flag = ard_ri }
+		clr_country_flag = ard_ri
+		remove_country_modifier = high_kingship_high_king
+		remove_country_modifier = high_kingship_law_brehon
+		remove_country_modifier = high_kingship_law_hosting
+		remove_country_modifier = high_kingship_law_coinage
+	}
+	clr_country_flag = high_kingship_member
+	clr_country_flag = high_kingship_feis_due
+	remove_country_modifier = high_kingship_member
+	set_country_flag = ard_ri
+	add_country_modifier = { name = high_kingship_high_king duration = -1 }
+	high_kingship_apply_laws_effect = yes
+	add_prestige = 15
+	add_legitimacy = 15
+	country_event = { id = high_kingship.13 days = 1 }
+	# A Feis is due twelve years after a coronation. If the dynasty falls before
+	# then, the yearly maintenance event re-opens the title anyway.
+	country_event = { id = high_kingship.15 days = 4380 }
+	every_country = {
+		limit = { has_country_flag = high_kingship_member }
+		country_event = { id = high_kingship.12 days = 1 }
+	}
+}
+
+# Tear the organisation down and clear every trace of it.
+high_kingship_dissolve_effect = {
+	every_country = {
+		limit = {
+			OR = {
+				has_country_flag = ard_ri
+				has_country_flag = high_kingship_member
+			}
+		}
+		clr_country_flag = ard_ri
+		clr_country_flag = high_kingship_member
+		clr_country_flag = hk_claimant
+		clr_country_flag = hk_tier_1
+		clr_country_flag = hk_tier_2
+		clr_country_flag = hk_tier_3
+		remove_country_modifier = high_kingship_high_king
+		remove_country_modifier = high_kingship_member
+		remove_country_modifier = high_kingship_law_brehon
+		remove_country_modifier = high_kingship_law_hosting
+		remove_country_modifier = high_kingship_law_coinage
+		country_event = { id = high_kingship.14 days = 1 }
+	}
+	clr_global_flag = high_kingship_founded
+	clr_global_flag = high_kingship_feis_open
+	clr_global_flag = hk_law_brehon
+	clr_global_flag = hk_law_hosting
+	clr_global_flag = hk_law_coinage
+}
+
+# --- elections --------------------------------------------------------------
+
+# Open a Feis: every member is invited to press a claim, and the result is
+# settled 60 days later by whoever called the assembly.
+high_kingship_start_feis_effect = {
+	if = {
+		limit = {
+			has_global_flag = high_kingship_founded
+			NOT = { has_global_flag = high_kingship_feis_open }
+		}
+		clr_country_flag = high_kingship_feis_due
+		set_global_flag = high_kingship_feis_open
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = ard_ri
+					has_country_flag = high_kingship_member
+				}
+			}
+			country_event = { id = high_kingship.10 days = 0 }
+		}
+		country_event = { id = high_kingship.11 days = 60 }
+	}
+}

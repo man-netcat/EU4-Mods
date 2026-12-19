@@ -1,0 +1,8 @@
+# High Kingship of Ireland - on actions
+# on_yearly_pulse_3 is an empty vanilla hook reserved for mods, so nothing
+# vanilla is replaced here. (Pirate Federations uses _2; _3 keeps them apart.)
+on_yearly_pulse_3 = {
+	events = {
+		high_kingship.20
+	}
+}

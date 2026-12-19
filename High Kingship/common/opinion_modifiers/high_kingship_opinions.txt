@@ -1,0 +1,17 @@
+# High Kingship of Ireland - opinion modifiers
+
+high_kingship_sworn_to_high_king = {
+	opinion = 25
+	yearly_decay = 1
+	max = 50
+}
+
+high_kingship_broken_oath = {
+	opinion = -30
+	yearly_decay = 2
+}
+
+high_kingship_refused_oath = {
+	opinion = -10
+	yearly_decay = 1
+}

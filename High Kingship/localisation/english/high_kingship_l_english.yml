@@ -1,0 +1,102 @@
+﻿l_english:
+ # --- decisions ---
+ high_kingship_proclaim:0 "Proclaim the High Kingship"
+ high_kingship_proclaim_desc:0 "Ireland has had no Ard Ri since the Normans came. The Hill of Tara is the seat of the old kings: whoever holds it may call the lords of Ireland to a Feis and be acclaimed High King over them.\n\nFounding the High Kingship creates an assembly of the Irish lords. Members swear to the High King, receive his protection in the form of shared laws, and choose his successor at the Feis. The office is not a throne: the High King rules no land but his own, and his authority lasts only while the lords will it."
+
+ high_kingship_convene_feis:0 "Convene the Feis at Tara"
+ high_kingship_convene_feis_desc:0 "Call the lords of Ireland to Tara and let them press their claims. Whoever the assembly acclaims will wear the title until the next Feis."
+
+ high_kingship_dissolve:0 "Let the High Kingship Lapse"
+ high_kingship_dissolve_desc:0 "The lords have little stomach for a distant High King. Abandon the title and release every member from their oath."
+
+ high_kingship_law_brehon:0 "Uphold the Brehon Law"
+ high_kingship_law_brehon_desc:0 "Publish the old law of the brehons throughout the lordship, so that every sworn lord judges by the same customs and the same fines."
+
+ high_kingship_law_hosting:0 "Proclaim the Law of Hosting"
+ high_kingship_law_hosting_desc:0 "Every lord of Ireland owes the High King a hosting: men, horses and ships at his summons. The obligation is written into the law of the Feis."
+
+ high_kingship_law_coinage:0 "Claim the Right of Coinage"
+ high_kingship_law_coinage_desc:0 "Only the High King may strike silver. The mints of the lords are closed and the profits of the coinage flow to Tara."
+
+ # --- country modifiers ---
+ high_kingship_high_king:0 "Ard Ri of Ireland"
+ high_kingship_member:0 "Sworn to the High King"
+ high_kingship_law_brehon:0 "Brehon Law"
+ high_kingship_law_hosting:0 "Law of Hosting"
+ high_kingship_law_coinage:0 "Right of Coinage"
+
+ # --- opinion modifiers ---
+ high_kingship_sworn_to_high_king:0 "Sworn to the High King"
+ high_kingship_broken_oath:0 "Broke His Oath"
+ high_kingship_refused_oath:0 "Refused the Oath"
+
+ # --- casus belli ---
+ cb_high_kingship_reclamation:0 "Reclaim Ireland"
+ cb_high_kingship_reclamation_desc:0 "Irish land is held by those who owe no oath to Tara. The High King may make war to bring it back under the High Kingship."
+ CB_ALLOWED_cb_high_kingship_reclamation:0 "Reclaim Ireland"
+
+ # --- wargoal ---
+ hk_reclamation_wargoal:0 "Reclaim Irish Land"
+ HK_RECLAMATION_WAR_NAME:0 "War of Irish Reclamation"
+ HK_IRISH_PROVINCES:0 "Irish provinces"
+
+ # --- diplomatic actions ---
+ high_kingship_invite:0 "Invite to the High Kingship"
+ high_kingship_invite_title:0 "Invite to the High Kingship"
+ high_kingship_invite_desc:0 "Invite this lord to swear to you at Tara. He will keep his own land and his own wars, but will be bound to the High Kingship and share in its laws."
+ high_kingship_invite_tooltip:0 "The lord becomes a sworn member of the High Kingship."
+ high_kingship_invite_alert_tooltip:0 "An Irish lord may be invited to the High Kingship."
+
+ high_kingship_join:0 "Petition the High King"
+ high_kingship_join_title:0 "Petition the High King"
+ high_kingship_join_desc:0 "Ask the High King for the oath, and be counted among the lords of Ireland."
+ high_kingship_join_tooltip:0 "Swear to the High King and join the High Kingship."
+ high_kingship_join_alert_tooltip:0 "The High King may accept your oath."
+
+ high_kingship_leave:0 "Renounce the High King"
+ high_kingship_leave_title:0 "Renounce the High King"
+ high_kingship_leave_desc:0 "Withdraw your oath and stand apart from the High Kingship. The High King will not forget it."
+ high_kingship_leave_tooltip:0 "Leave the High Kingship."
+ high_kingship_leave_alert_tooltip:0 "You may renounce your oath to the High King."
+
+ # --- events ---
+ high_kingship.1.t:0 "A High King at Tara"
+ high_kingship.1.d:0 "A lord of Ireland has claimed the old title at Tara and called himself Ard Ri. He asks the lords of the island to swear to him, offering law, protection and a share in the kingship of Ireland."
+ high_kingship.1.a:0 "Let us see whether he can hold it."
+
+ high_kingship.2.t:0 "The Oath at Tara"
+ high_kingship.2.d:0 "Our envoys have sworn the oath at Tara. We are now a member of the High Kingship, bound to its laws and to the other lords who have sworn with us."
+ high_kingship.2.a:0 "Ireland stands together."
+
+ high_kingship.10.t:0 "The Feis at Tara"
+ high_kingship.10.d:0 "The High King is old, or the lords are restless, and the assembly has been called at Tara. Every sworn lord may press his claim to the High Kingship, or stand aside and let a stronger man take it."
+ high_kingship.10.a:0 "I will press my claim."
+ high_kingship.10.b:0 "Let the strongest of us take it."
+
+ high_kingship.11.t:0 "The Feis is judged"
+ high_kingship.11.d:0 "The assembly has spoken."
+ high_kingship.11.a:0 "So be it."
+
+ high_kingship.12.t:0 "A New High King"
+ high_kingship.12.d:0 "The Feis at Tara has chosen a new High King. The lords of Ireland are bound to him by the same oaths they swore to his predecessor, and the laws of the assembly stand."
+ high_kingship.12.a:0 "The kingship endures."
+
+ high_kingship.13.t:0 "Acclaimed at Tara"
+ high_kingship.13.d:0 "The assembly has acclaimed us High King of Ireland. The title brings little land and less revenue, but the lords of the island now look to Tara, and our name outranks our own crown."
+ high_kingship.13.a:0 "Ard Ri of Ireland."
+
+ high_kingship.14.t:0 "The High Kingship Lapses"
+ high_kingship.14.d:0 "No lord would take the title at Tara, and the assembly has broken up. The oaths are void, the laws of the Feis are no longer kept, and every lord of Ireland stands alone again."
+ high_kingship.14.a:0 "The kingship is ended."
+
+ high_kingship.15.t:0 "The Feis is due"
+ high_kingship.15.d:0 "Twelve years have passed since the last assembly."
+ high_kingship.15.a:0 "Call the lords to Tara."
+
+ high_kingship.20.t:0 "The High Kingship"
+ high_kingship.20.d:0 "The duties of the assembly."
+ high_kingship.20.a:0 "Attend to them."
+
+ high_kingship.21.t:0 "Oaths Dissolved"
+ high_kingship.21.d:0 "We are no longer sworn to the High King. Our land is our own again, and the laws of the Feis no longer bind us."
+ high_kingship.21.a:0 "We stand alone."

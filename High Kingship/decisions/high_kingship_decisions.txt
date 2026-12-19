@@ -1,0 +1,162 @@
+# High Kingship of Ireland - decisions
+# These are the player-facing panel of the organisation: the decisions list is
+# the only place EU4 lets a mod put a standing, state-dependent button.
+country_decisions = {
+
+	# --- found the organisation -------------------------------------------
+
+	high_kingship_proclaim = {
+		major = yes
+
+		potential = {
+			NOT = { has_global_flag = high_kingship_founded }
+			is_subject = no
+			religion_group = christian
+			OR = {
+				government = monarchy
+				government = tribal
+			}
+			is_in_ireland_trigger = yes
+			OR = {
+				owns = 373
+				total_development = 60
+			}
+		}
+
+		allow = {
+			is_at_war = no
+			prestige = 25
+		}
+
+		effect = {
+			set_global_flag = high_kingship_founded
+			high_kingship_crown_effect = yes
+			every_country = {
+				limit = {
+					is_in_ireland_trigger = yes
+					NOT = { has_country_flag = ard_ri }
+				}
+				country_event = { id = high_kingship.1 days = 0 }
+			}
+		}
+	}
+
+	# --- convene the assembly ----------------------------------------------
+
+	high_kingship_convene_feis = {
+		potential = {
+			has_global_flag = high_kingship_founded
+			NOT = { has_global_flag = high_kingship_feis_open }
+			OR = {
+				has_country_flag = ard_ri
+				has_country_flag = high_kingship_member
+			}
+		}
+
+		allow = {
+			is_at_war = no
+		}
+
+		effect = {
+			high_kingship_start_feis_effect = yes
+		}
+	}
+
+	# --- laws of the Feis ---------------------------------------------------
+
+	high_kingship_law_brehon = {
+		potential = {
+			has_country_flag = ard_ri
+			NOT = { has_global_flag = hk_law_brehon }
+		}
+
+		allow = {
+			prestige = 25
+			legitimacy = 60
+		}
+
+		effect = {
+			set_global_flag = hk_law_brehon
+			add_prestige = -25
+			every_country = {
+				limit = {
+					OR = {
+						has_country_flag = ard_ri
+						has_country_flag = high_kingship_member
+					}
+				}
+				add_country_modifier = { name = high_kingship_law_brehon duration = -1 }
+			}
+		}
+	}
+
+	high_kingship_law_hosting = {
+		potential = {
+			has_country_flag = ard_ri
+			NOT = { has_global_flag = hk_law_hosting }
+		}
+
+		allow = {
+			prestige = 35
+			legitimacy = 60
+		}
+
+		effect = {
+			set_global_flag = hk_law_hosting
+			add_prestige = -35
+			every_country = {
+				limit = {
+					OR = {
+						has_country_flag = ard_ri
+						has_country_flag = high_kingship_member
+					}
+				}
+				add_country_modifier = { name = high_kingship_law_hosting duration = -1 }
+			}
+		}
+	}
+
+	high_kingship_law_coinage = {
+		potential = {
+			has_country_flag = ard_ri
+			NOT = { has_global_flag = hk_law_coinage }
+		}
+
+		allow = {
+			prestige = 30
+			legitimacy = 60
+		}
+
+		effect = {
+			set_global_flag = hk_law_coinage
+			add_prestige = -30
+			every_country = {
+				limit = {
+					OR = {
+						has_country_flag = ard_ri
+						has_country_flag = high_kingship_member
+					}
+				}
+				add_country_modifier = { name = high_kingship_law_coinage duration = -1 }
+			}
+		}
+	}
+
+	# --- let the organisation lapse ----------------------------------------
+
+	high_kingship_dissolve = {
+		potential = {
+			has_country_flag = ard_ri
+		}
+
+		allow = {
+			is_at_war = no
+			prestige = 10
+		}
+
+		effect = {
+			add_prestige = -10
+			high_kingship_dissolve_effect = yes
+		}
+	}
+}

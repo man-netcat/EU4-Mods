@@ -1,0 +1,27 @@
+# High Kingship of Ireland - casus belli
+# The High King may always go to war to bring Irish land back into the
+# organisation (EU5's "high kingship reclamation" CB).
+
+cb_high_kingship_reclamation = {
+	valid_for_subject = no
+
+	prerequisites_self = {
+		has_country_flag = ard_ri
+	}
+
+	prerequisites = {
+		NOT = { has_country_flag = high_kingship_member }
+		FROM = {
+			any_owned_province = {
+				OR = {
+					area = munster_area
+					area = connacht_area
+					area = leinster_area
+					area = ulster_area
+				}
+			}
+		}
+	}
+
+	war_goal = hk_reclamation_wargoal
+}

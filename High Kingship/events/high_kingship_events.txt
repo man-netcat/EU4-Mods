@@ -1,0 +1,260 @@
+# High Kingship of Ireland - events
+namespace = high_kingship
+
+# --- proclamation -----------------------------------------------------------
+
+# Fired to every Irish country when the High Kingship is founded.
+country_event = {
+	id = high_kingship.1
+	title = high_kingship.1.t
+	desc = high_kingship.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = high_kingship.1.a
+	}
+}
+
+# Fired to a country that has just sworn to the High King.
+country_event = {
+	id = high_kingship.2
+	title = high_kingship.2.t
+	desc = high_kingship.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = high_kingship.2.a
+	}
+}
+
+# --- the Feis ---------------------------------------------------------------
+
+# Invitation to press a claim at Tara.
+country_event = {
+	id = high_kingship.10
+	title = high_kingship.10.t
+	desc = high_kingship.10.d
+	is_triggered_only = yes
+
+	option = {
+		name = high_kingship.10.a
+		set_country_flag = hk_claimant
+		if = {
+			limit = {
+				OR = {
+					total_development = 90
+					prestige = 40
+				}
+			}
+			set_country_flag = hk_tier_3
+		}
+		else_if = {
+			limit = {
+				OR = {
+					total_development = 45
+					prestige = 20
+				}
+			}
+			set_country_flag = hk_tier_2
+		}
+		else = {
+			set_country_flag = hk_tier_1
+		}
+	}
+
+	option = {
+		name = high_kingship.10.b
+	}
+}
+
+# The verdict of the assembly. Hidden: the results are announced by .12 / .13.
+country_event = {
+	id = high_kingship.11
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_global_flag = high_kingship_feis_open
+	}
+
+	option = {
+		name = high_kingship.11.a
+
+		# The strongest claimants contest it; the assembly settles on one of them.
+		if = {
+			limit = {
+				any_country = { has_country_flag = hk_tier_3 }
+			}
+			random_country = {
+				limit = { has_country_flag = hk_tier_3 }
+				high_kingship_crown_effect = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_country = { has_country_flag = hk_tier_2 }
+			}
+			random_country = {
+				limit = { has_country_flag = hk_tier_2 }
+				high_kingship_crown_effect = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_country = { has_country_flag = hk_tier_1 }
+			}
+			random_country = {
+				limit = { has_country_flag = hk_tier_1 }
+				high_kingship_crown_effect = yes
+			}
+		}
+		# Nobody pressed a claim: the sitting High King keeps the title, or the
+		# organisation lapses for want of a candidate.
+		else = {
+			if = {
+				limit = {
+					any_country = { has_country_flag = ard_ri }
+				}
+				random_country = {
+					limit = { has_country_flag = ard_ri }
+					add_prestige = 15
+					add_legitimacy = 10
+					country_event = { id = high_kingship.15 days = 4380 }
+				}
+			}
+			else = {
+				high_kingship_dissolve_effect = yes
+			}
+		}
+
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = hk_claimant
+					has_country_flag = hk_tier_1
+					has_country_flag = hk_tier_2
+					has_country_flag = hk_tier_3
+				}
+			}
+			clr_country_flag = hk_claimant
+			clr_country_flag = hk_tier_1
+			clr_country_flag = hk_tier_2
+			clr_country_flag = hk_tier_3
+		}
+		clr_global_flag = high_kingship_feis_open
+	}
+}
+
+# Announced to the members.
+country_event = {
+	id = high_kingship.12
+	title = high_kingship.12.t
+	desc = high_kingship.12.d
+	is_triggered_only = yes
+
+	option = {
+		name = high_kingship.12.a
+	}
+}
+
+# Announced to the new High King.
+country_event = {
+	id = high_kingship.13
+	title = high_kingship.13.t
+	desc = high_kingship.13.d
+	is_triggered_only = yes
+
+	option = {
+		name = high_kingship.13.a
+	}
+}
+
+# The organisation has lapsed.
+country_event = {
+	id = high_kingship.14
+	title = high_kingship.14.t
+	desc = high_kingship.14.d
+	is_triggered_only = yes
+
+	option = {
+		name = high_kingship.14.a
+	}
+}
+
+# Twelve-year timer started at each coronation. It only marks the assembly as
+# due; the Feis itself opens on the next yearly pulse, so every election starts
+# on the same date and there is no race with the yearly upkeep event.
+country_event = {
+	id = high_kingship.15
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = ard_ri
+	}
+
+	option = {
+		name = high_kingship.15.a
+		set_country_flag = high_kingship_feis_due
+	}
+}
+
+# --- yearly upkeep ----------------------------------------------------------
+
+# Fired for every country once a year from on_yearly_pulse_3.
+country_event = {
+	id = high_kingship.20
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_global_flag = high_kingship_founded
+		OR = {
+			has_country_flag = ard_ri
+			has_country_flag = high_kingship_member
+		}
+	}
+
+	option = {
+		name = high_kingship.20.a
+
+		# The title is vacant (the last High King was annexed, or never crowned):
+		# any member may convene the assembly. The convener of the lost assembly is
+		# gone with the title, so a half-finished Feis is cleared here.
+		if = {
+			limit = {
+				has_country_flag = high_kingship_member
+				NOT = { any_country = { has_country_flag = ard_ri } }
+			}
+			clr_global_flag = high_kingship_feis_open
+			high_kingship_start_feis_effect = yes
+		}
+
+		# Twelve years are up: open the Feis. Any assembly still marked open this
+		# long after a coronation is long over.
+		if = {
+			limit = { has_country_flag = high_kingship_feis_due }
+			clr_global_flag = high_kingship_feis_open
+			high_kingship_start_feis_effect = yes
+		}
+
+		# A lord whose capital has left Ireland falls away from the organisation.
+		if = {
+			limit = {
+				has_country_flag = high_kingship_member
+				NOT = { is_in_ireland_trigger = yes }
+			}
+			high_kingship_leave_effect = yes
+			country_event = { id = high_kingship.21 days = 0 }
+		}
+	}
+}
+
+# A member has left the organisation.
+country_event = {
+	id = high_kingship.21
+	title = high_kingship.21.t
+	desc = high_kingship.21.d
+	is_triggered_only = yes
+
+	option = {
+		name = high_kingship.21.a
+	}
+}

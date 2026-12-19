@@ -1,0 +1,33 @@
+# High Kingship of Ireland - country modifiers
+# Attached with add_country_modifier / duration = -1 and removed explicitly.
+
+# Held by the country that currently wears the title.
+high_kingship_high_king = {
+	prestige = 1.0
+	legitimacy = 0.5
+	diplomatic_reputation = 1
+	land_morale = 0.05
+}
+
+# Held by every sworn member of the organisation.
+high_kingship_member = {
+	unrest = -1
+	land_morale = 0.03
+	global_tax_income = 0.05
+}
+
+# Laws of the Feis. Enacted by the High King, applied to every member.
+high_kingship_law_brehon = {
+	unrest = -1
+	stability_cost_modifier = -0.10
+}
+
+high_kingship_law_hosting = {
+	manpower_recovery_speed = 0.10
+	global_manpower = 0.10
+}
+
+high_kingship_law_coinage = {
+	production_efficiency = 0.10
+	trade_efficiency = 0.05
+}

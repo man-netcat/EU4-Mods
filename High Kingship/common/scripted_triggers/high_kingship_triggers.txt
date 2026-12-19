@@ -1,0 +1,35 @@
+# High Kingship of Ireland - scripted triggers
+# All of these are written for a country scope.
+
+# The capital lies in one of the four Irish areas (13 provinces, Meath included).
+is_in_ireland_trigger = {
+	capital_scope = {
+		OR = {
+			area = munster_area
+			area = connacht_area
+			area = leinster_area
+			area = ulster_area
+		}
+	}
+}
+
+# Somebody currently wears the title.
+high_kingship_has_high_king_trigger = {
+	any_country = {
+		has_country_flag = ard_ri
+	}
+}
+
+# The organisation has been founded (it survives an interregnum).
+high_kingship_exists_trigger = {
+	has_global_flag = high_kingship_founded
+}
+
+# A country that may swear to the High King.
+can_be_high_kingship_member_trigger = {
+	is_subject = no
+	religion_group = christian
+	is_in_ireland_trigger = yes
+	NOT = { has_country_flag = ard_ri }
+	NOT = { has_country_flag = high_kingship_member }
+}

@@ -1,0 +1,158 @@
+# High Kingship of Ireland - diplomatic actions
+# EU4 does not allow new entries in the diplomacy window to be scripted from
+# scratch, but it does load custom actions from this folder (same mechanism the
+# "EU5 Interactions" mod uses). These three give the organisation its buttons.
+#
+# ROOT = the country taking the action, FROM = the other side.
+
+# The High King invites a lord to swear to him.
+high_kingship_invite = {
+	category = influence
+
+	require_acceptance = yes
+
+	is_visible = {
+		has_country_flag = ard_ri
+		FROM = { can_be_high_kingship_member_trigger = yes }
+	}
+
+	is_allowed = {
+		NOT = { war_with = FROM }
+		NOT = { has_global_flag = high_kingship_feis_open }
+	}
+
+	on_accept = {
+		FROM = { high_kingship_join_effect = yes }
+		add_prestige = 5
+		add_opinion = { who = FROM modifier = high_kingship_sworn_to_high_king }
+		reverse_add_opinion = { who = FROM modifier = high_kingship_sworn_to_high_king }
+		FROM = { country_event = { id = high_kingship.2 days = 0 } }
+	}
+
+	on_decline = {
+		FROM = { add_opinion = { who = ROOT modifier = high_kingship_refused_oath } }
+	}
+
+	ai_acceptance = {
+		add_entry = {
+			name = AI_ACCEPT_RELATIONS
+
+			export_to_variable = {
+				variable_name = ai_value
+				value = 0
+			}
+
+			if = {
+				limit = {
+					FROM = { has_opinion = { who = ROOT value = 100 } }
+				}
+				export_to_variable = {
+					variable_name = ai_value
+					value = 50
+				}
+			}
+			else_if = {
+				limit = {
+					FROM = { has_opinion = { who = ROOT value = 50 } }
+				}
+				export_to_variable = {
+					variable_name = ai_value
+					value = 25
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+# A lord petitions the High King to be admitted.
+high_kingship_join = {
+	category = influence
+
+	require_acceptance = yes
+
+	is_visible = {
+		can_be_high_kingship_member_trigger = yes
+		FROM = { has_country_flag = ard_ri }
+	}
+
+	is_allowed = {
+		NOT = { war_with = FROM }
+		NOT = { has_global_flag = high_kingship_feis_open }
+	}
+
+	on_accept = {
+		high_kingship_join_effect = yes
+		FROM = { add_prestige = 5 }
+		FROM = { add_opinion = { who = ROOT modifier = high_kingship_sworn_to_high_king } }
+		reverse_add_opinion = { who = FROM modifier = high_kingship_sworn_to_high_king }
+		country_event = { id = high_kingship.2 days = 0 }
+	}
+
+	on_decline = {
+		add_opinion = { who = FROM modifier = high_kingship_refused_oath }
+	}
+
+	ai_acceptance = {
+		add_entry = {
+			name = AI_ACCEPT_RELATIONS
+
+			export_to_variable = {
+				variable_name = ai_value
+				value = 0
+			}
+
+			if = {
+				limit = {
+					has_opinion = { who = FROM value = 100 }
+				}
+				export_to_variable = {
+					variable_name = ai_value
+					value = 50
+				}
+			}
+			else_if = {
+				limit = {
+					has_opinion = { who = FROM value = 50 }
+				}
+				export_to_variable = {
+					variable_name = ai_value
+					value = 25
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+# A member renounces his oath. Consent is not required.
+high_kingship_leave = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		has_country_flag = high_kingship_member
+		FROM = { has_country_flag = ard_ri }
+	}
+
+	is_allowed = {
+		always = yes
+	}
+
+	on_accept = {
+		high_kingship_leave_effect = yes
+		FROM = { add_opinion = { who = ROOT modifier = high_kingship_broken_oath } }
+		country_event = { id = high_kingship.21 days = 0 }
+	}
+
+	ai_will_do = {
+		factor = 0.1
+	}
+}
