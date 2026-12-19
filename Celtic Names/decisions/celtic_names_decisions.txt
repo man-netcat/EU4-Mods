@@ -1,0 +1,154 @@
+# Celtic Names - one decision, for the human player only.
+
+country_decisions = {
+	celtic_names_decision = {
+		potential = {
+			ai = no
+			OR = {
+				tag = IRE
+				tag = ULS
+				tag = MNS
+				tag = LEI
+				tag = MTH
+				tag = KID
+				tag = ORD
+				tag = DMS
+				tag = TRY
+				tag = TYR
+				tag = CNN
+				tag = MCM
+				tag = FLY
+				tag = SLN
+				tag = HSC
+				tag = LOI
+				tag = KOI
+				tag = SCO
+				tag = WLS
+				tag = CRN
+				tag = BRI
+				tag = GBR
+			}
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = IRE
+						tag = ULS
+						tag = MNS
+						tag = LEI
+						tag = MTH
+						tag = KID
+						tag = ORD
+						tag = DMS
+						tag = TRY
+						tag = TYR
+						tag = CNN
+						tag = MCM
+						tag = FLY
+						tag = SLN
+						tag = HSC
+						tag = LOI
+						tag = KOI
+						tag = SCO
+						tag = WLS
+						tag = CRN
+						tag = BRI
+						tag = GBR
+					}
+				}
+				if = {
+					limit = { tag = IRE }
+					override_country_name = celtic_names_IRE
+				}
+				else_if = {
+					limit = { tag = ULS }
+					override_country_name = celtic_names_ULS
+				}
+				else_if = {
+					limit = { tag = MNS }
+					override_country_name = celtic_names_MNS
+				}
+				else_if = {
+					limit = { tag = LEI }
+					override_country_name = celtic_names_LEI
+				}
+				else_if = {
+					limit = { tag = MTH }
+					override_country_name = celtic_names_MTH
+				}
+				else_if = {
+					limit = { tag = KID }
+					override_country_name = celtic_names_KID
+				}
+				else_if = {
+					limit = { tag = ORD }
+					override_country_name = celtic_names_ORD
+				}
+				else_if = {
+					limit = { tag = DMS }
+					override_country_name = celtic_names_DMS
+				}
+				else_if = {
+					limit = { tag = TRY }
+					override_country_name = celtic_names_TRY
+				}
+				else_if = {
+					limit = { tag = TYR }
+					override_country_name = celtic_names_TYR
+				}
+				else_if = {
+					limit = { tag = CNN }
+					override_country_name = celtic_names_CNN
+				}
+				else_if = {
+					limit = { tag = MCM }
+					override_country_name = celtic_names_MCM
+				}
+				else_if = {
+					limit = { tag = FLY }
+					override_country_name = celtic_names_FLY
+				}
+				else_if = {
+					limit = { tag = SLN }
+					override_country_name = celtic_names_SLN
+				}
+				else_if = {
+					limit = { tag = HSC }
+					override_country_name = celtic_names_HSC
+				}
+				else_if = {
+					limit = { tag = LOI }
+					override_country_name = celtic_names_LOI
+				}
+				else_if = {
+					limit = { tag = KOI }
+					override_country_name = celtic_names_KOI
+				}
+				else_if = {
+					limit = { tag = SCO }
+					override_country_name = celtic_names_SCO
+				}
+				else_if = {
+					limit = { tag = WLS }
+					override_country_name = celtic_names_WLS
+				}
+				else_if = {
+					limit = { tag = CRN }
+					override_country_name = celtic_names_CRN
+				}
+				else_if = {
+					limit = { tag = BRI }
+					override_country_name = celtic_names_BRI
+				}
+				else_if = {
+					limit = { tag = GBR }
+					override_country_name = celtic_names_GBR
+				}
+			}
+		}
+	}
+}
