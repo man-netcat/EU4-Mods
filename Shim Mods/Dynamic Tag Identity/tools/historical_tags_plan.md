@@ -30,6 +30,30 @@ Headline audit result (75 tags):
 (PU under Brabant, duchy), scripted vanilla coat def, HET history
 (releasable duchy, capital 2974 Loon), flag and loc present.
 
+## Final classification (post-grilling, supersedes tier labels above)
+
+Decisions: separate companion mod (HET folder untouched except SXN removal,
+DTi loads after it, descriptor dependency declared); names/flags ported from
+EU5-1444 first, EU5 fallback, only where the EU5 entity is the *same* polity;
+no substitute → list-only; HET EU4 data (history/ideas/decisions/events/
+missions) kept as-is, including formable-only designs and releasable-core
+status — no authored histories.
+
+**Bind and port (27)** — `tools/historical_bound_tags.txt`:
+ALV ARS BRL CIL FRE GOR GRL HOY JMT JUL LIM MRB MTZ NAM ORA OCC ORK RCB STG
+SYE TCK URG VID WRC WRM ZUR ZWE. (OCC binds by EU5 formable def alone.)
+
+**List-only, no porting (47)**: code collisions where EU5's code is a
+different entity (FAE, KAK, KRN, KUY, KZN, NMB, PST, RAV, SKN, STR, TPL, WEI,
+GTN, KTN, SLA, SML), tags with no EU5 entity (30 tier-2 tags incl. VBO), GTY.
+
+**Excluded (1)**: SXN — removed from the companion entirely (tag line,
+country def, decision, missions, flag, loc); base EU4 SAX remains the only
+Saxony.
+
+Map agreement audit: of the 36 tier-1 tags compared, 24 agree geographically
+(mostly HET releasable-core vs EU5 owner), 12 are the code collisions above.
+
 ## Audit methodology
 
 Script: `tools/audit_historical_tags.py`. Per tag it extracts, from HET

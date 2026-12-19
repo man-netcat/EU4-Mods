@@ -36,6 +36,9 @@ def tag_list():
             m = re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', line)
             if m and m.group(1) not in tags:
                 tags.append(m.group(1))
+    for _t in getattr(pf, "HISTORICAL_BOUND", []):
+        if _t not in tags:
+            tags.append(_t)
     return tags
 
 def main():

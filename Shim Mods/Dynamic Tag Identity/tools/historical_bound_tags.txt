@@ -1,0 +1,33 @@
+# Historical European Tags tags bound to EU5-1444/EU5 entities (same polity).
+# DTi ports dynamic names/flags for these tags from EU5-1444 first, EU5
+# fallback. All other HET tags are list-only (no EU5 substitute or code
+# collision with a different EU5 entity) and keep HET art/loc.
+# SXN is excluded entirely (base EU4 SAX remains the only Saxony).
+# See tools/historical_tags_plan.md + tools/historical_tags_audit.tsv.
+ALV
+ARS
+BRL
+CIL
+FRE
+GOR
+GRL
+HOY
+JMT
+JUL
+LIM
+MRB
+MTZ
+NAM
+ORA
+OCC
+ORK
+RCB
+STG
+SYE
+TCK
+URG
+VID
+WRC
+WRM
+ZUR
+ZWE

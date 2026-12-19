@@ -47,6 +47,23 @@ for f in glob.glob(f"{EU4_GAME}/common/country_tags/*.txt"):
     for line in open(f, errors="ignore"):
         m = re.match(r"^\s*([A-Z]{3,})\s*=", line)
         if m: EU4_TAGS.add(m.group(1))
+# Historical European Tags companion mod (separate mod in repo root): bound
+# same-entity tags join the tag universe (tools/historical_bound_tags.txt).
+HET_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "Historical European Tags"))
+try:
+    HISTORICAL_BOUND = [ln.strip() for ln in
+                        open(os.path.join(HERE, "tools", "historical_bound_tags.txt"))
+                        if ln.strip() and not ln.startswith("#")]
+except OSError:
+    HISTORICAL_BOUND = []
+if HISTORICAL_BOUND:
+    _het_tags = set()
+    _het_tf = os.path.join(HET_DIR, "common/country_tags/zzz_historical_european_tags.txt")
+    if os.path.exists(_het_tf):
+        for line in open(_het_tf, errors="ignore"):
+            _m = re.match(r"^\s*([A-Z]{3,})\s*=", line)
+            if _m: _het_tags.add(_m.group(1))
+    EU4_TAGS |= {t for t in HISTORICAL_BOUND if t in _het_tags}
 EU4_CULTURES = eu4_names(f"{EU4_GAME}/common/cultures/*.txt") | eu4_names(f"{EU4_GAME}/common/cultures/**/*.txt")
 EU4_RELIGIONS = eu4_names(f"{EU4_GAME}/common/religions/*.txt")
 EU4_REFORMS = set()

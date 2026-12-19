@@ -499,6 +499,9 @@ def main():
     # EU4 vendored name fallback keys are the tag loc keys themselves.
     eu4_names = {}
     eu4_loc = load_loc(glob.glob(f"{pf.EU4_GAME}/localisation/*_l_english.yml"))
+    _het_dir = getattr(pf, "HET_DIR", "")
+    if _het_dir:
+        eu4_loc.update(load_loc(glob.glob(f"{_het_dir}/localisation/**/*.yml", recursive=True)))
     for line in open(os.path.join(HERE, "tools", "tag_sources.txt")) if os.path.exists(os.path.join(HERE, "tools", "tag_sources.txt")) else []:
         pass
     # EU4 names from loc keys "TAG" + country filename fallback (as in flags gen)
@@ -508,6 +511,16 @@ def main():
             if m:
                 t = m.group(1)
                 eu4_names[t] = eu4_loc.get(t, m.group(2).replace("_", " "))
+    # Historical European Tags companion: bound tags only (see pf.HISTORICAL_BOUND).
+    _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
+    if _bound and _het_dir:
+        _het_tf = os.path.join(_het_dir, "common/country_tags/zzz_historical_european_tags.txt")
+        if os.path.exists(_het_tf):
+            for line in open(_het_tf, errors="ignore"):
+                m = re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', line)
+                if m and m.group(1) in _bound:
+                    t = m.group(1)
+                    eu4_names[t] = eu4_loc.get(t, m.group(2).replace("_", " "))
     eu5_names = {}
     for p in glob.glob(f"{EU5_LOC}/*country_names*_l_english.yml") + glob.glob(f"{MOD_LOC}/*country_names*_l_english.yml"):
         eu5_names.update(load_loc([p]))

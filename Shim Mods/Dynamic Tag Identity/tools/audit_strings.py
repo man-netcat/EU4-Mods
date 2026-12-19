@@ -14,6 +14,13 @@ import port_eu5_flags as pf
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EU4 = pf.EU4_GAME
+HET_DIR = getattr(pf, "HET_DIR", "")
+
+def _hist_cands(tag):
+    cands = sorted(glob.glob(f"{EU4}/history/countries/{tag}*.txt"))
+    if not cands and HET_DIR:
+        cands = sorted(glob.glob(f"{HET_DIR}/history/countries/{tag}*.txt"))
+    return cands
 
 def scalar(v):
     return v[0] if isinstance(v, list) and v else v
@@ -83,7 +90,7 @@ except Exception:
 
 HRE_TAGS = set()
 try:
-    for _pp in glob.glob(f"{EU4}/history/countries/*.txt"):
+    for _pp in glob.glob(f"{EU4}/history/countries/*.txt") + (glob.glob(f"{HET_DIR}/history/countries/*.txt") if HET_DIR else []):
         _tm = re.match(r"([A-Z]{3})\s*-\s*", os.path.basename(_pp))
         if not _tm: continue
         _head = re.split(r"(?m)^\d{3,4}\.\d+\.\d+\s*=",
@@ -374,7 +381,7 @@ def history_ctx(tag, _pu_depth=0):
            "reforms": set(), "found": False, "culture_group": None,
            "owns": _owns0,
            "dev": sum(PROV_DEV.get(_p, 0) for _p in _owns0)}
-    cands = sorted(glob.glob(f"{EU4}/history/countries/{tag}*.txt"))
+    cands = _hist_cands(tag)
     # Disambiguate same-prefix files (LUB - Lubeck vs LUB - Luba) via the
     # country_tags filename for this tag. Filename spacing varies in
     # vanilla ("KER- Keres.txt", "PGS  - Pangasinan.txt"): match loosely.
@@ -469,7 +476,7 @@ def history_ctx_at(tag, ymd):
     blocks (1444 base from history_ctx; province ownership/dev keep
     1444 values - bookmark tests pin attribute-driven name rules)."""
     ctx = history_ctx(tag)
-    cands = sorted(glob.glob(f"{EU4}/history/countries/{tag}*.txt"))
+    cands = _hist_cands(tag)
     if _TAG_FILES.get(tag):
         _exact = [c for c in cands
                   if re.match(rf"^{re.escape(tag)}\s*-\s*{re.escape(_TAG_FILES[tag])}\.txt$",
