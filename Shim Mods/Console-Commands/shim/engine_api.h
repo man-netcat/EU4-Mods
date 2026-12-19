@@ -45,6 +45,7 @@ constexpr size_t OFF_GS_PROVBASE           = 0x1c78;
 constexpr size_t PROVINCE_STRIDE           = 0x2d20;
 constexpr size_t OFF_GS_DATE               = 0x1da0;
 constexpr uintptr_t ADDR_CountryRefreshKnowledge = 0x1578e94; // CCountry::RefreshKnowledge(char const*)
+constexpr uintptr_t ADDR_ProvSetController = 0x1646d92; // CProvince::SetController(CCountryTag, CEU3Date const&, bool, char const*)
 constexpr uintptr_t ADDR_ProvConquer       = 0x1651fce;
 constexpr uintptr_t ADDR_ProvAddAsCore     = 0x1657e66;
 constexpr uintptr_t ADDR_CmdEntryTimerStop = 0x2f9eb38;
@@ -66,7 +67,9 @@ using Fn_CultureAccess = void* (*)();
 using Fn_GetCulture = const void* (*)(const void* db, const CString& name);
 using Fn_SetPrimaryCulture = void (*)(void* country, const void* culture, bool, bool);
 using Fn_ProvSetCulture = void (*)(void* province, const void* culture, bool, bool);
+using Fn_GameState = void* (*)();
 using Fn_CountryRefreshKnowledge = void (*)(void* country, const char* reason);
+using Fn_ProvSetController = void (*)(void* province, uint64_t tag, const void* date, bool, const char* reason);
 using Fn_ProvConquer = void (*)(void* province, uint64_t tag, const void* date, const char* reason, bool, const void* params);
 using Fn_ProvAddAsCore = void (*)(void* province, uint64_t tag, const void* date, bool);
 using Fn_VFSGetLoc2 = CString (*)(const CString&);
@@ -87,6 +90,7 @@ using Fn_SetGovernmentRank = void (*)(void* country, int rank, bool, bool);
 using Fn_CountryByIndex = void* (*)(int, int*);
 
 void* countryByIndexImpl(int idx, int* countOut);
+void* gameStateImpl();
 
 // Anti-corruption layer over the engine ABI, split into domain
 // facades. Every hardcoded address lives here, behind typed
@@ -126,7 +130,9 @@ struct ImperialApi {
     Fn_PapacySetPope papacySetPope = reinterpret_cast<Fn_PapacySetPope>(ADDR_PapacySetPope);
 };
 struct ProvinceApi {
+    Fn_GameState gameState = &gameStateImpl;
     Fn_CountryRefreshKnowledge refreshKnowledge = reinterpret_cast<Fn_CountryRefreshKnowledge>(ADDR_CountryRefreshKnowledge);
+    Fn_ProvSetController setController = reinterpret_cast<Fn_ProvSetController>(ADDR_ProvSetController);
     Fn_ProvConquer conquer = reinterpret_cast<Fn_ProvConquer>(ADDR_ProvConquer);
     Fn_ProvAddAsCore addAsCore = reinterpret_cast<Fn_ProvAddAsCore>(ADDR_ProvAddAsCore);
 };

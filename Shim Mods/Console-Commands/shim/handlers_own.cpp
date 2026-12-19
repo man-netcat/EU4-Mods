@@ -174,7 +174,7 @@ CmdResult OwnHandler::execute(const std::vector<CString>& args) {
     auto tr = ctx_.engine.country.resolveTagCountry(args, 1);
     if (!tr.country) return fail("Unknown country");
 
-    void* gs = *reinterpret_cast<void**>(ADDR_GameStateInst);
+    void* gs = ctx_.engine.province.gameState();
     if (!gs) return fail("No game running");
     void** begin = *reinterpret_cast<void***>((char*)gs + OFF_GS_PROVINCES_BEGIN);
     void** end = *reinterpret_cast<void***>((char*)gs + OFF_GS_PROVINCES_END);
@@ -199,6 +199,10 @@ CmdResult OwnHandler::execute(const std::vector<CString>& args) {
             logline("%s: pid %d -> object id %d (count=%d)", label_, pid, objId, count);
         int16_t ownerBefore = *reinterpret_cast<int16_t*>((char*)prov + 0x44c);
         ctx_.engine.province.conquer(prov, tr.word, datePtr, label_, true, params);
+        // Conquer transfers ownership only; enemy-occupied provinces keep
+        // their old controller (map shows controller colour). A bulk take
+        // must transfer control too, like the vanilla `control` command.
+        ctx_.engine.province.setController(prov, tr.word, datePtr, false, label_);
         if (core_) ctx_.engine.province.addAsCore(prov, tr.word, datePtr, false);
         int16_t ownerAfter = *reinterpret_cast<int16_t*>((char*)prov + 0x44c);
         if (ownerAfter != tr.idx)

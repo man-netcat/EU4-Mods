@@ -3,6 +3,10 @@
 
 namespace consolecmd {
 
+void* gameStateImpl() {
+    return *reinterpret_cast<void**>(ADDR_GameStateInst);
+}
+
 void* countryByIndexImpl(int idx, int* countOut) {
     void* db = *reinterpret_cast<void**>(ADDR_CountryDBInst);
     return shimcommon::countryByIndexAt(db, OFF_DB_COUNTRIES, OFF_DB_COUNTRYCOUNT, idx, countOut);
