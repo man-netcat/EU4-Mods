@@ -17,10 +17,11 @@ EU4 = pf.EU4_GAME
 HET_DIR = getattr(pf, "HET_DIR", "")
 
 def _hist_cands(tag):
-    cands = sorted(glob.glob(f"{EU4}/history/countries/{tag}*.txt"))
-    if not cands and HET_DIR:
-        cands = sorted(glob.glob(f"{HET_DIR}/history/countries/{tag}*.txt"))
-    return cands
+    if HET_DIR:
+        overrides = sorted(glob.glob(f"{HET_DIR}/history/countries/{tag}*.txt"))
+        if overrides:
+            return overrides
+    return sorted(glob.glob(f"{EU4}/history/countries/{tag}*.txt"))
 
 def scalar(v):
     return v[0] if isinstance(v, list) and v else v
@@ -71,13 +72,20 @@ PROV_DEV = {}
 HRE_PROVS = set()
 try:
     for _pp in glob.glob(f"{EU4}/history/provinces/*.txt"):
+        if HET_DIR:
+            _override = os.path.join(HET_DIR, "history/provinces", os.path.basename(_pp))
+            if os.path.isfile(_override):
+                _pp = _override
         _txt = open(_pp, encoding="latin-1", errors="ignore").read()
         _m = re.search(r"(?m)^\s*owner\s*=\s*([A-Z]{3})\b", _txt)
         _pid = re.search(r"(\d+) - ", os.path.basename(_pp))
         if _m and _pid:
             PROVINCE_OWNER[int(_pid.group(1))] = _m.group(1)
         if _pid:
-            _top = re.split(r"(?m)^\s*\d{4}\.\d+\.\d+\s*=", _txt)[0]
+            # Inline ownership changes can precede the province's static
+            # development and HRE fields (Stargard in particular).
+            _static = re.sub(r"(?m)^\s*\d{4}\.\d+\.\d+\s*=\s*\{[^{}\n]*\}", "", _txt)
+            _top = re.split(r"(?m)^\s*\d{4}\.\d+\.\d+\s*=", _static)[0]
             _dev = 0
             for _k in ("base_tax", "base_production", "base_manpower"):
                 _dm = re.search(rf"(?m)^\s*{_k}\s*=\s*(\d+)", _top)
@@ -357,7 +365,10 @@ _OWNED_AT_1444 = set(PROVINCE_OWNER.values())
 PU_SENIOR = {}
 SUBJECT_OF = {}
 try:
-    for _p in glob.glob(f"{EU4}/history/diplomacy/*.txt"):
+    _diplomacy = glob.glob(f"{EU4}/history/diplomacy/*.txt")
+    if HET_DIR:
+        _diplomacy += glob.glob(f"{HET_DIR}/history/diplomacy/*.txt")
+    for _p in _diplomacy:
         _s = open(_p, errors="ignore").read()
         for _m in re.finditer(r"(?m)^(\w+) = \{(.*?)^\}", _s, re.S):
             _kind = _m.group(1)
@@ -644,10 +655,10 @@ def eval_trigger(node, tag, ctx):
                 ok &= (ctx.get("culture_group") == sv)
             elif kk == "has_reform":
                 ok &= (sv in ctx["reforms"])
+            elif kk == "exists" and "existing_tags" in ctx:
+                ok &= sv in ctx["existing_tags"]
             elif kk == "is_year":
-                # EU4 is_year is >= threshold (1444 context); porter sentinel
-                # 9999 is therefore always false (NOT wraps to true).
-                try: ok &= (1444 >= int(sv))
+                try: ok &= (ctx.get("year", 1444) >= int(sv))
                 except Exception: ok = False
             elif kk == "owns":
                 try: ok &= (int(sv) in ctx.get("owns", set()))
@@ -723,6 +734,8 @@ def load_name_simulator():
     if HET_DIR:
         _het_loc = pn.load_loc(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
         _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
+        # Companion history can also override an existing vanilla country.
+        _bound.update(os.path.basename(p)[:3] for p in glob.glob(f"{HET_DIR}/history/countries/*.txt"))
         eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound or k.split("_")[0] not in (set(pf.EU4_TAGS) - _bound)})
     dyn_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
     zz_loc = pn.load_loc([os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")])
@@ -889,6 +902,8 @@ def main():
     if HET_DIR:
         _het_loc = pn.load_loc(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
         _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
+        # Companion history can also override an existing vanilla country.
+        _bound.update(os.path.basename(p)[:3] for p in glob.glob(f"{HET_DIR}/history/countries/*.txt"))
         eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound or k.split("_")[0] not in (set(pf.EU4_TAGS) - _bound)})
     dyn_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
     zz_loc = pn.load_loc([os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")])

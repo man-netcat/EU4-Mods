@@ -13,9 +13,8 @@ generated entries against a ctx built from the tag's EU4 1444 history
 with the case's overrides applied. The shim evaluates the same
 generated entries in-engine against live country state.
 
-Simulator limits: trigger keys needing other-country state (`exists`,
-`any_subject_country`, overlord `tag`) evaluate false offline; cases
-depending on those are deliberately not covered here.
+Provide existing_tags to simulate country existence and year to override
+the default 1444 date.
 
 Run: python3 -m unittest discover -s tests -p test_simulator_cases.py -v
 """
@@ -56,6 +55,43 @@ class TestConditionalPicks(unittest.TestCase):
         if flag.endswith("_template"):
             flag = flag[:-9]
         return (flag, name)
+
+    def test_ANJ_anjou_appanage(self):
+        ctx = A.history_ctx("ANJ")
+        self.assertEqual(ctx["owns"], {178})
+        self.assertEqual(A.SUBJECT_OF["ANJ"], "FRA")
+        self.assertIn("appanage_reform", ctx["reforms"])
+        self.assertEqual(ctx["dynasty"], "de Valois-Anjou")
+        self.assertEqual(ctx["rank"], 1)
+        self.assertEqual(self.pick("ANJ"), ("VLS", "Appanage of Anjou"))
+
+    def test_AVE_formation_uses_default_english_arms(self):
+        self.assertFalse(A.history_ctx("AVE")["owns"])
+        self.assertNotIn("AVE", A.SUBJECT_OF)
+        self.assertNotIn("flag_AVE", self.flag_entries)
+        self.assertEqual(self.pick("AVE"), (self.manifest["ENG"], "Angevin Kingdom"))
+        flags = os.path.join(HERE, "gfx", "flags")
+        with open(os.path.join(flags, "AVE.tga"), "rb") as ave, open(
+                os.path.join(flags, "ENG.tga"), "rb") as eng:
+            self.assertEqual(ave.read(), eng.read())
+
+    def test_ANJ_anjou_flags(self):
+        # Both the renderer and runtime bypass scripted art for EU4ctx tags.
+        with open(os.path.join(HERE, "tools", "eu4ctx_stems.txt")) as stems:
+            self.assertNotIn("ANJ", stems.read().split())
+        self.assertEqual(self.manifest["ANJ"], "ANJ")
+        flags = os.path.join(HERE, "gfx", "flags")
+        self.assertFalse(any(name.startswith("AVE_") for name in os.listdir(flags)))
+        self.assertFalse(any(key.startswith("AVE_") for key in self.manifest))
+        for dynasty in (None, "de Valois", "de Valois-Anjou"):
+            for existing in (set(), {"VLS"}):
+                base = "ANJ" if not dynasty else ("ANJ_valois" if existing else "VLS")
+                for year, suffix in ((1452, ""), (1453, "_three_fleurs")):
+                    with self.subTest(dynasty=dynasty, existing=existing, year=year):
+                        key = A.entry_key(self.flag_entries["flag_ANJ"], "ANJ", {
+                            "dynasty": dynasty, "existing_tags": existing, "year": year})
+                        self.assertEqual(key, base + suffix)
+                        self.assertTrue(os.path.isfile(os.path.join(flags, key + ".tga")))
 
     # --- rank tiers -------------------------------------------------
     def test_BRA_wittelsbach_dynasty_flag(self):

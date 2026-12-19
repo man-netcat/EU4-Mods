@@ -1,5 +1,5 @@
 AAC AAC
-ABB ABB
+ABB DON
 ABE SOK
 ABI MCG
 ACH ACH
@@ -36,10 +36,14 @@ ALV ALV
 AMA AMO
 AMG AMG
 ANH ANH
+ANJ ANJ
+ANJ_three_fleurs ANJ_three_fleurs
+ANJ_valois ANJ_valois
+ANJ_valois_three_fleurs ANJ_valois_three_fleurs
 ANL ANL
 ANN DAI
 ANS ANS
-ANT ANT
+ANT ATM
 ANU ANU
 ANZ ANZ
 AOT AOT
@@ -79,7 +83,7 @@ AUH AUH
 AUS AUS
 AUV AUV
 AVA AVV
-AVE AVE
+AVE ENG_quarterly_france_ancient
 AVI VNS
 AVR AVR
 AWN AWN
@@ -102,7 +106,7 @@ BER BER
 BER_three_fleurs BER_three_fleurs
 BEU TDG
 BGA BGL
-BGL BGL
+BGL BGK
 BHA BHA
 BHT BHT
 BHU LMN
@@ -240,7 +244,7 @@ CHD CHD
 CHE GDW
 CHG CHG
 CHH CHH
-CHI CHI
+CHI CHS
 CHI_Ming CHI_Ming
 CHI_Ming_dragon CHI_Ming_dragon
 CHK CHK
@@ -260,7 +264,7 @@ CIL_rampant CIL_rampant
 CIR CIR
 CJA CJA
 CKW CHO
-CLA CLA
+CLA QUL
 CLB CLB
 CLG CLG
 CLI CLI
@@ -271,7 +275,7 @@ CMP CMP
 CND CND
 CNK CNK
 CNN CLR
-CNP CNP
+CNP CPH
 COB COB
 COC COC
 COF CFQ
@@ -313,7 +317,6 @@ DAI DAI
 DAL DAL
 DAM DAM
 DAN DAN_lions
-DAN_arms DAN_arms
 DAN_lions DAN_lions
 DAN_wittelsbach DAN_wittelsbach
 DAR DAR
@@ -347,7 +350,6 @@ EJZ HUR
 ENA ENN
 ENG ENG_quarterly_france_ancient
 ENG_capetian ENG_capetian
-ENG_commonwealth ENG_commonwealth
 ENG_lancastrian ENG_lancastrian
 ENG_monarchy ENG_monarchy
 ENG_quarterly_france ENG_quarterly_france
@@ -365,7 +367,7 @@ EST EST
 ETH ETH
 ETO ETO
 ETR ETR
-FAD FAD
+FAD FDL
 FCB_emperor FCB_emperor
 FDA FLD
 FEO FEO
@@ -394,7 +396,7 @@ FRC FCB
 FRE FRE
 FRI FRI
 FRI_monarchy FRI_monarchy
-FRM FRM
+FRM CTG
 FRN FRN
 FRS TIF
 FUL FUL
@@ -581,7 +583,7 @@ IRE_revolutionary_republic_protestant IRE_revolutionary_republic_protestant
 IRE_tressure IRE_tressure
 IRO IRO
 IRQ IRQ
-ISF ISF
+ISF TIP
 ISK ISK
 ISL ISL
 ISR ISR
@@ -592,7 +594,6 @@ ITA_florence_ghibelline_verona ITA_florence_ghibelline_verona
 ITA_florence_verona ITA_florence_verona
 ITA_genoa ITA_genoa
 ITA_genoa_ghibelline ITA_genoa_ghibelline
-ITA_genoa_ghibelline_pisa_milano ITA_genoa_ghibelline_pisa_milano
 ITA_guelph ITA_guelph
 ITA_milano ITA_milano
 ITA_milano_ghibelline ITA_milano_ghibelline
@@ -642,7 +643,7 @@ JGD JNG
 JIM JIM
 JIN CJN
 JJI JJI
-JLV JLV
+JLV JLW
 JMB JMB
 JML JUM
 JMN JMN
@@ -653,14 +654,14 @@ JOA JOA
 JOE JOE
 JOH JOH
 JOL JOL
-JPR JPR
+JPR JPO
 JSL JSL
 JUL JUL
 JUL_heimbach JUL_heimbach
 JUL_heimbach_quarterly JUL_heimbach_quarterly
 JUL_late JUL_late
 KAA KAU
-KAC KAC
+KAC DIM
 KAF GAZ
 KAL KAL
 KAM KHP
@@ -709,13 +710,13 @@ KNI KNI
 KNO KOO
 KNS KNS
 KNZ KNZ
-KOC KOC
+KOC PDU
 KOH KOH
 KOI MNN
 KOJ KOJ
 KOJ_eagle KOJ_eagle
 KOJ_lusignan KOJ_lusignan
-KOK KOK
+KOK TIA
 KOL KOL
 KOL_civic KOL_civic
 KOL_cross KOL_cross
@@ -732,7 +733,7 @@ KRM KRM
 KRN CAR
 KRW KRW
 KRY KRY
-KSD KSD
+KSD KHO
 KSH KSH
 KSI TUC
 KSJ KSJ
@@ -745,7 +746,7 @@ KTU KTU
 KUB KUB
 KUL KUL
 KUR KUR
-KUT KUT
+KUT KKG
 KZB LBA
 KZH KAZ
 KZN KTZ
@@ -812,7 +813,7 @@ LVA_republic LVA_republic
 LWA LWA
 LXA MUA
 MAA MAA
-MAB MAB
+MAB ZMR
 MAD MAB
 MAE MAE
 MAG MAG
@@ -826,7 +827,7 @@ MAM MAM
 MAN MAN
 MAN_duchy MAN_duchy
 MAR MHR
-MAS MAS
+MAS MDY
 MAT MLN
 MAU MUI
 MAW MRW
@@ -865,7 +866,7 @@ MIR MIR
 MIS MIS
 MIX MIX
 MJE MJE
-MJO MJO
+MJO MLL_castle
 MJZ JNZ
 MKA MKA
 MKL MKL
@@ -877,7 +878,7 @@ MKL_schwerin MKL_schwerin
 MKL_schwerin_gustrow MKL_schwerin_gustrow
 MKL_tricolor MKL_tricolor
 MKP MKP
-MKS MKS
+MKS GOW
 MKU MKU
 MLB MLB
 MLC MLC
@@ -885,6 +886,8 @@ MLG MLG
 MLH MUL
 MLI MLI
 MLK KCN
+MLL MLL
+MLL_castle MLL_castle
 MLO MLO
 MLO_cross_ambrosian MLO_cross_ambrosian
 MLO_duchy MLO_duchy
@@ -906,7 +909,7 @@ MOL MOL
 MON ZTA
 MOR MOR
 MOS MOS
-MPA MPA
+MPA MGP
 MPC MPC
 MPH MPH
 MRA MRA
@@ -1045,6 +1048,7 @@ OTT ODW
 OUC OUC
 OYO OYO
 PAD PDB
+PAD_ghibellines PAD_ghibellines
 PAH PAH
 PAL PAL
 PAL_emperor PAL_emperor
@@ -1057,12 +1061,12 @@ PAP_white PAP_white
 PAR PAR
 PAR_milanese PAR_milanese
 PAR_revolutionary PAR_revolutionary
-PAT PAT
+PAT PTI
 PAW PAW
 PBH BTH
 PCH PCH
 PCJ PCJ
-PDV PDV
+PDV PAD
 PEG PEG
 PEN PEN
 PEO PEO
@@ -1141,7 +1145,7 @@ PTT PTN
 PUE PUE
 PUN PUN
 QAR QAR
-QAS QAS
+QAS QAM
 QIC CQI
 QIN CQN
 QNG CHI
@@ -1195,7 +1199,6 @@ RUS_mstislavl RUS_mstislavl
 RUS_murom RUS_murom
 RUS_nizhny RUS_nizhny
 RUS_novgorod RUS_novgorod
-RUS_novgorod_seversk RUS_novgorod_seversk
 RUS_novosil RUS_novosil
 RUS_oreshek RUS_oreshek
 RUS_perm RUS_perm
@@ -1247,7 +1250,6 @@ SCA SCA_denmark
 SCA_denmark SCA_denmark
 SCA_erik SCA_erik
 SCA_norway SCA_norway
-SCA_skane SCA_skane
 SCA_sweden SCA_sweden
 SCA_wittelsbach SCA_wittelsbach
 SCO SCO_monarchy
@@ -1623,7 +1625,7 @@ TIR_crown TIR_crown
 TIR_tricolor TIR_tricolor
 TIW TIW
 TKD TKD
-TKG TKG
+TKG MTU
 TKI TKI
 TLA YPZ
 TLC TLE
@@ -1642,7 +1644,7 @@ TOT TOT
 TOU TOU
 TPA TPA
 TPQ TPQ
-TPR TPR
+TPR TWI
 TRA TRA
 TRA_ancient TRA_ancient
 TRA_hungarian TRA_hungarian
@@ -1652,11 +1654,11 @@ TRI TRI
 TRI_cross TRI_cross
 TRP TRP
 TRS TIS
-TRT TRT
+TRT ONW
 TRY TRY
 TSC SKR
 TSR TTE
-TTI TTI
+TTI TSU
 TTL TTL
 TTS TWS
 TTT PUH
@@ -1788,6 +1790,8 @@ VIE VTN
 VIJ VIJ
 VIL VIL
 VIT VIT
+VLS VLS
+VLS_three_fleurs VLS_three_fleurs
 VND VND
 VNL TOV
 VNZ VNZ

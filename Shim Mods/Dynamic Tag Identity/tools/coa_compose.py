@@ -60,6 +60,19 @@ def load_defs():
         for m in re.finditer(r"(?m)^(?:REPLACE:)?([A-Za-z0-9_]+)\s*=\s*\{", s):
             body = _brace_extract(s, s.find("{", m.start()))
             _defs[m.group(1)] = (body, fvars, origin)
+    # EU5 flag lists sometimes differ in case from their scripted arms.
+    # Respect exact matches and never guess between ambiguous spellings.
+    folded = {}
+    for key in _defs:
+        folded.setdefault(key.casefold(), []).append(key)
+    for root in (EU5, EU5MOD):
+        for path in glob.glob(f"{root}/common/flag_definitions/*.txt"):
+            with open(path, encoding="utf-8-sig") as f:
+                refs = re.findall(r'(?m)^\s*coa\s*=\s*"?([A-Za-z0-9_]+)', f.read())
+            for ref in refs:
+                matches = folded.get(ref.casefold(), [])
+                if ref not in _defs and len(matches) == 1:
+                    _defs[ref] = _defs[matches[0]]
     return _defs
 
 def def_origin(name):

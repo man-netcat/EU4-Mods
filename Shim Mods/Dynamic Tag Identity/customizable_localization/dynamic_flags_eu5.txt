@@ -73,6 +73,54 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_ANJ
+
+	text = {
+		localisation_key = VLS_three_fleurs
+		trigger = {
+		OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }
+		is_year = 1453
+		NOT = { exists = VLS }
+		}
+	}
+
+	text = {
+		localisation_key = VLS
+		trigger = {
+		OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }
+		NOT = { exists = VLS }
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_valois_three_fleurs
+		trigger = {
+		OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }
+		is_year = 1453
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_valois
+		trigger = {
+		OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_three_fleurs
+		trigger = {
+		is_year = 1453
+		}
+	}
+
+	text = {
+		localisation_key = ANJ
+	}
+
+}
+
+defined_text = {
 	name = flag_ARA
 
 	text = {
@@ -1043,14 +1091,6 @@ defined_text = {
 	name = flag_DAN
 
 	text = {
-		localisation_key = DAN_arms
-		trigger = {
-		is_year = 1637
-		AND = { government = monarchy OR = { has_reform = absolutist_france_reform has_reform = absolutist_france_reform } }
-		}
-	}
-
-	text = {
 		localisation_key = DAN
 		trigger = {
 		OR = { is_year = 1537 government = republic }
@@ -1140,14 +1180,6 @@ defined_text = {
 		localisation_key = ENG_revolutionary_republic
 		trigger = {
 		has_reform = revolutionary_republic
-		}
-	}
-
-	text = {
-		localisation_key = ENG_commonwealth
-		trigger = {
-		government = republic
-		OR = { any_owned_province = { area = leinster_area } any_owned_province = { area = ulster_area } any_owned_province = { area = munster_area } any_owned_province = { area = connacht_area } }
 		}
 	}
 
@@ -1753,7 +1785,7 @@ defined_text = {
 		localisation_key = KNS
 		trigger = {
 		OR = { primary_culture = kirgiz primary_culture = crimean }
-		OR = { is_year = 9999 primary_culture = crimean primary_culture = kazani primary_culture = astrakhani primary_culture = bashkir is_year = 9999 is_year = 9999 is_year = 9999 primary_culture = kirgiz is_year = 9999 is_year = 9999 is_year = 9999 is_year = 9999 }
+		OR = { is_year = 9999 primary_culture = crimean primary_culture = kazani primary_culture = astrakhani primary_culture = bashkir primary_culture = mishary primary_culture = nogaybak primary_culture = khazak primary_culture = kirgiz is_year = 9999 is_year = 9999 is_year = 9999 is_year = 9999 }
 		}
 	}
 
@@ -2436,16 +2468,6 @@ defined_text = {
 		localisation_key = ITA_florence_ghibelline
 		trigger = {
 		was_tag = FLO
-		is_part_of_hre = yes
-		}
-	}
-
-	text = {
-		localisation_key = ITA_genoa_ghibelline_pisa_milano
-		trigger = {
-		was_tag = GEN
-		OR = { owns = 115 any_subject_country = { owns = 115 } }
-		OR = { owns = 104 any_subject_country = { owns = 104 } }
 		is_part_of_hre = yes
 		}
 	}
@@ -3770,9 +3792,12 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_coa
 		trigger = {
+		OR = { primary_culture = lithuanian primary_culture = prussian }
 		is_year = 1637
 		AND = { government = monarchy OR = { has_reform = absolutist_france_reform has_reform = absolutist_france_reform } }
 		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
+		AND = { OR = { owns = 1940 any_subject_country = { owns = 1940 } } OR = { NOT = { exists = VOL } any_subject_country = { tag = VOL } } }
+		AND = { OR = { owns = 2961 any_subject_country = { owns = 2961 } } OR = { NOT = { exists = HAL } any_subject_country = { tag = HAL } } }
 		}
 	}
 
@@ -3782,6 +3807,8 @@ defined_text = {
 		is_year = 1637
 		AND = { government = monarchy OR = { has_reform = absolutist_france_reform has_reform = absolutist_france_reform } }
 		AND = { OR = { owns = 280 any_subject_country = { owns = 280 } } OR = { NOT = { exists = KIE } any_subject_country = { tag = KIE } } }
+		AND = { OR = { owns = 1940 any_subject_country = { owns = 1940 } } OR = { NOT = { exists = VOL } any_subject_country = { tag = VOL } } }
+		AND = { OR = { owns = 2961 any_subject_country = { owns = 2961 } } OR = { NOT = { exists = HAL } any_subject_country = { tag = HAL } } }
 		}
 	}
 
@@ -3805,8 +3832,8 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod
 		trigger = {
-		AND = { any_subject_country = { owns = 280 } any_subject_country = { tag = KIE } }
-		AND = { OR = { owns = 310 any_subject_country = { owns = 310 } } OR = { NOT = { exists = NOV } any_subject_country = { tag = NOV } } }
+		any_subject_country = { owns = 280 }
+		any_subject_country = { tag = KIE }
 		}
 	}
 
@@ -3863,14 +3890,16 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia
 		trigger = {
-		AND = { any_subject_country = { owns = 280 } any_subject_country = { tag = KIE } }
+		any_subject_country = { owns = 280 }
+		any_subject_country = { tag = KIE }
 		}
 	}
 
 	text = {
 		localisation_key = PLC_ruthenia
 		trigger = {
-		AND = { any_subject_country = { owns = 280 } any_subject_country = { tag = KIE } }
+		any_subject_country = { owns = 280 }
+		any_subject_country = { tag = KIE }
 		}
 	}
 
@@ -4263,13 +4292,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = RUS_novgorod_seversk
-		trigger = {
-		was_tag = NVS
-		}
-	}
-
-	text = {
 		localisation_key = RUS_novosil
 		trigger = {
 		was_tag = NSL
@@ -4538,13 +4560,6 @@ defined_text = {
 		localisation_key = SCA_erik
 		trigger = {
 		OR = { is_year = 9999 is_year = 9999 OR = { dynasty = "Gryf" AND = { has_regency = yes dynasty = "Gryf" } } }
-		}
-	}
-
-	text = {
-		localisation_key = SCA_skane
-		trigger = {
-		AND = { primary_culture = danish any_owned_province = { area = skaneland_area } }
 		}
 	}
 
@@ -8332,6 +8347,38 @@ defined_text = {
 
 	text = {
 		localisation_key = YEM
+	}
+
+}
+
+defined_text = {
+	name = flag_MJO
+
+	text = {
+		localisation_key = MLL
+		trigger = {
+		OR = { OR = { dynasty = "d'Aragó" AND = { has_regency = yes dynasty = "d'Aragó" } } OR = { dynasty = "Fadrique" AND = { has_regency = yes dynasty = "Fadrique" } } OR = { dynasty = "Urgell" AND = { has_regency = yes dynasty = "Urgell" } } OR = { dynasty = "de Trastámara" AND = { has_regency = yes dynasty = "de Trastámara" } } }
+		}
+	}
+
+	text = {
+		localisation_key = MLL_castle
+	}
+
+}
+
+defined_text = {
+	name = flag_PDV
+
+	text = {
+		localisation_key = PAD_ghibellines
+		trigger = {
+		is_part_of_hre = yes
+		}
+	}
+
+	text = {
+		localisation_key = PAD
 	}
 
 }

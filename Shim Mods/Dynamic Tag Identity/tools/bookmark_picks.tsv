@@ -53,7 +53,7 @@ TYR	rise_of_the_ottomans	TYR	Kingdom of Tyrone
 WLS	rise_of_the_ottomans	WLS_glyndwr	Duchy of Cymru
 NOL	rise_of_the_ottomans	NOL_ancient	Kingdom of Northumberland
 GBR	rise_of_the_ottomans	GBR_no_fleurs	Kingdom of Great Britain
-AVE	rise_of_the_ottomans	AVE	Angevin Kingdom
+AVE	rise_of_the_ottomans	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	rise_of_the_ottomans	MTH	Kingdom of Meath
 ULS	rise_of_the_ottomans	ULS_escutcheon	Earldom of Ulster
 DMS	rise_of_the_ottomans	DMS	Earldom of Desmond
@@ -194,7 +194,7 @@ LON	rise_of_the_ottomans	LON	Kingdom of León
 ADU	rise_of_the_ottomans	ADU	Sultanate of Al-'Andalus
 VAL	rise_of_the_ottomans	VAL	Kingdom of Valencia
 ASU	rise_of_the_ottomans	ATS	Kingdom of Asturias
-MJO	rise_of_the_ottomans	MJO	Kingdom of Mallorca
+MJO	rise_of_the_ottomans	MLL_castle	Kingdom of Mallorca
 AQU	rise_of_the_ottomans	AQU	Prince-Archbishopric of Aquileia
 ETR	rise_of_the_ottomans	ETR	Kingdom of Etruria
 FER	rise_of_the_ottomans	FER_quarterly	County of Ferrara
@@ -237,7 +237,7 @@ KAZ	rise_of_the_ottomans	KZN	Khanate of Kazan
 MOS	rise_of_the_ottomans	MOS	Grand Principality of Muscovy
 NOV	rise_of_the_ottomans	NOV	Lord Republic of Novgorod
 PSK	rise_of_the_ottomans	PSK	Republic of Pskov
-QAS	rise_of_the_ottomans	QAS	Qasim Horde
+QAS	rise_of_the_ottomans	QAM	Qasim Horde
 RUS	rise_of_the_ottomans	RUS	Russian Tsardom
 RYA	rise_of_the_ottomans	RYA	Principality of Ryazan
 TVE	rise_of_the_ottomans	TVE	Principality of Tver
@@ -262,7 +262,7 @@ ARD	rise_of_the_ottomans	ARD	Sheikhdom of Ardalan
 BHT	rise_of_the_ottomans	BHT	Sheikhdom of Soran
 DAW	rise_of_the_ottomans	DWS	Emirate of Dawasir
 ERE	rise_of_the_ottomans	ERE	Beylik of the Eretnids
-FAD	rise_of_the_ottomans	FAD	Sheikhdom of Āl Faḍl
+FAD	rise_of_the_ottomans	FDL	Sheikhdom of Āl Faḍl
 GRM	rise_of_the_ottomans	GRM	Beylik of the Germiyanids
 HDR	rise_of_the_ottomans	KTH	Sultanate of Kathiri
 HED	rise_of_the_ottomans	MEC	Sharifate of Hejaz
@@ -320,7 +320,7 @@ MRK	rise_of_the_ottomans	MRK	Emirate of Marrakesh
 KZH	rise_of_the_ottomans	KAZ	Kazakh Khanate
 KHI	rise_of_the_ottomans	KHI	Sultanate of Khiva
 SHY	rise_of_the_ottomans	UZB	Shaybanid Khanate
-KOK	rise_of_the_ottomans	KOK	Sultanate of Fergāna
+KOK	rise_of_the_ottomans	TIA	Sultanate of Fergāna
 BUK	rise_of_the_ottomans	BUK	Sultanate of Bukhara
 AFG	rise_of_the_ottomans	TIK	Timurid Emirate of Kabul
 KHO	rise_of_the_ottomans	TIG	Timurid Emirate of Nīshāpūr
@@ -341,7 +341,7 @@ BPI	rise_of_the_ottomans	BIP	Sheikhdom of Biya-pas
 FRS	rise_of_the_ottomans	TIF	Timurid Emirate of Shīrāz
 KRM	rise_of_the_ottomans	KRM	Sheikhdom of Kerman
 YZD	rise_of_the_ottomans	YZD	Sheikhdom of Yazd
-ISF	rise_of_the_ottomans	ISF	Sheikhdom of Isfahan
+ISF	rise_of_the_ottomans	TIP	Sheikhdom of Isfahān
 TBR	rise_of_the_ottomans	TBR	Sheikhdom of Tabriz
 BSR	rise_of_the_ottomans	BSR	Emirate of Basra
 MGR	rise_of_the_ottomans	MGR	Sheikhdom of Maregheh
@@ -352,7 +352,7 @@ CHM	rise_of_the_ottomans	CHM	Kingdom of Chimu
 CRE	rise_of_the_ottomans	MCG	Creek Tribe
 HUR	rise_of_the_ottomans	HUR	Huron Tribe
 INC	rise_of_the_ottomans	INC	Kingdom of Inca
-IRO	rise_of_the_ottomans	IRO	Iroquois Tribe
+IRO	rise_of_the_ottomans	IRO	Haudenosaunee Tribe
 MAY	rise_of_the_ottomans	MAY	Maya Great League
 SHA	rise_of_the_ottomans	SHA	Shawnee Tribe
 ZAP	rise_of_the_ottomans	ZAP	Altepetl Federation of Zaachila
@@ -385,7 +385,7 @@ GUR	rise_of_the_ottomans	GUR	Tribal Kingdom of Fada N'gourma
 TEN	rise_of_the_ottomans	TEN	Tribal Kingdom of Tenkodogo
 OGD	rise_of_the_ottomans	OGD	Sultanate of Ogaadeen
 ZUL	rise_of_the_ottomans	NGU	Tribal Kingdom of Zulu
-SOM	rise_of_the_ottomans	SOM	Sultanate of Sōma
+SOM	rise_of_the_ottomans	SOM	Sultanate of Somalia
 AKS	rise_of_the_ottomans	AKS	Aksumite Empire
 GZI	rise_of_the_ottomans	ZMW	Tribal Kingdom of Zimbabwe
 NBI	rise_of_the_ottomans	NUB	Tribal Kingdom of Nubia
@@ -412,7 +412,7 @@ DAM	rise_of_the_ottomans	DAM	Princedom of Damot
 HDY	rise_of_the_ottomans	HDY	Emirate of Hadiya
 SOA	rise_of_the_ottomans	SOA	Shewan Empire
 JJI	rise_of_the_ottomans	JJI	Tribal Kingdom of Janjiro
-ABB	rise_of_the_ottomans	ABB	Malikate of Dongola
+ABB	rise_of_the_ottomans	DON	Malikate of Dongola
 TYO	rise_of_the_ottomans	TYO	Tribal Kingdom of Tyo
 SYO	rise_of_the_ottomans	SYO	Tribal Kingdom of Soyo
 KSJ	rise_of_the_ottomans	KSJ	Tribal Kingdom of Kasanje
@@ -441,7 +441,7 @@ MIR	rise_of_the_ottomans	MIR	Chiefdom of Imerina
 SKA	rise_of_the_ottomans	SKA	Chiefdom of Sakalava
 BTS	rise_of_the_ottomans	BTS	Chiefdom of Betsimisaraka
 MFY	rise_of_the_ottomans	MFY	Chiefdom of Mahafaly
-ANT	rise_of_the_ottomans	ANT	Malikate of Antemoro
+ANT	rise_of_the_ottomans	ATM	Malikate of Antemoro
 ANN	rise_of_the_ottomans	DAI	Kingdom of Annam
 ARK	rise_of_the_ottomans	ARK	Sultanate of Mrauk U
 ATJ	rise_of_the_ottomans	ATJ	Emirate of Aceh
@@ -471,7 +471,7 @@ OUC	rise_of_the_ottomans	OUC	Domain of the Ōuchi
 SBA	rise_of_the_ottomans	SBA	Domain of the Shiba
 SMZ	rise_of_the_ottomans	SMZ	Domain of the Shimazu
 TKD	rise_of_the_ottomans	TKD	Domain of the Takeda
-TKG	rise_of_the_ottomans	TKG	Domain of the Tokugawa
+TKG	rise_of_the_ottomans	MTU	Domain of the Matsudaira
 UES	rise_of_the_ottomans	UES	Domain of the Uesugi
 YMN	rise_of_the_ottomans	YMN	Domain of the Yamana
 RFR	rise_of_the_ottomans	NBU	Domain of the Nanbu
@@ -490,7 +490,7 @@ SHN	rise_of_the_ottomans	SHN	Domain of the Shōni
 STK	rise_of_the_ottomans	STK	Domain of the Satake
 TKI	rise_of_the_ottomans	TKI	Domain of the Toki
 UTN	rise_of_the_ottomans	UTN	Domain of the Utsunomiya
-TTI	rise_of_the_ottomans	TTI	Domain of the Tsutsui
+TTI	rise_of_the_ottomans	TSU	Domain of the Tsutsui
 KHA	rise_of_the_ottomans	IMP	Mongol Horde
 KHM	rise_of_the_ottomans	KHM	Kingdom of Khmer
 KOR	rise_of_the_ottomans	JOE	Kingdom of Joseon
@@ -499,12 +499,12 @@ LUA	rise_of_the_ottomans	LUA	Kingdom of Luang Prabang
 LXA	rise_of_the_ottomans	MUA	Kingdom of Lan Xang
 MAJ	rise_of_the_ottomans	MAJ	Kingdom of Majapahit
 MCH	rise_of_the_ottomans	MCH	Manchu Tribe
-MKS	rise_of_the_ottomans	MKS	Duchy of Makassar
+MKS	rise_of_the_ottomans	GOW	Duchy of Gowa
 MLC	rise_of_the_ottomans	MLC	Sultanate of Malacca
 MNG	rise_of_the_ottomans	CHI_Ming_dragon	Great Míng
 MTR	rise_of_the_ottomans	MTR	Sultanate of Mataram
 OIR	rise_of_the_ottomans	OIR	Oirat Khanate
-PAT	rise_of_the_ottomans	PAT	Emirate of Pattani
+PAT	rise_of_the_ottomans	PTI	Emirate of Pattani
 PEG	rise_of_the_ottomans	PEG	Kingdom of Pegu
 QNG	rise_of_the_ottomans	CHI	Great Qīng
 RYU	rise_of_the_ottomans	RYU	Kingdom of Ryūkyū
@@ -519,7 +519,7 @@ CZH	rise_of_the_ottomans	CZH	Kingdom of Zhou
 CSH	rise_of_the_ottomans	CSH	Kingdom of Shùn
 CXI	rise_of_the_ottomans	CXI	Kingdom of Xī
 YUA	rise_of_the_ottomans	YUA	Great Yuan
-FRM	rise_of_the_ottomans	FRM	Kingdom of Tûng-nèn
+FRM	rise_of_the_ottomans	CTG	Kingdom of Tûng-nèn
 ILK	rise_of_the_ottomans	ILK	Sultanate of the Hülegü Ulus
 KLM	rise_of_the_ottomans	KLM	Kalmyk Khanate
 MGE	rise_of_the_ottomans	MGE	Mongol Khāghānate
@@ -537,7 +537,7 @@ HMI	rise_of_the_ottomans	HMI	Kara Del Horde
 ZUN	rise_of_the_ottomans	ZUN	Dzungar Khanate
 KAS	rise_of_the_ottomans	YKD	Yarkand Dughlats
 CHH	rise_of_the_ottomans	CHH	Chahari Khanate
-KSD	rise_of_the_ottomans	KSD	Khoshuud Khanate
+KSD	rise_of_the_ottomans	KHO	Khoshut Khanate
 SYG	rise_of_the_ottomans	SRY	Yugur Khanate
 UTS	rise_of_the_ottomans	RIN	Chiefdom of the Rinpungpa
 KAM	rise_of_the_ottomans	KHP	Chiefdom of Kham
@@ -597,35 +597,35 @@ KLN	rise_of_the_ottomans	KLN	Princedom of Keladi
 KHD	rise_of_the_ottomans	KDH	Nawabate of Khandesh
 ODH	rise_of_the_ottomans	ODH	Sultanate of Oudh
 VND	rise_of_the_ottomans	VND	Princedom of Venad
-MAB	rise_of_the_ottomans	MAB	Princedom of Calicut
+MAB	rise_of_the_ottomans	ZMR	Princedom of Kozhikode
 MEW	rise_of_the_ottomans	MEA	Nawabate of Mewat
-BDA	rise_of_the_ottomans	BDA	Kingdom of Breda
+BDA	rise_of_the_ottomans	BDA	Kingdom of Baroda
 BST	rise_of_the_ottomans	BST	Chiefdom of Bastar
 BHU	rise_of_the_ottomans	LMN	Grand Holy State of Lho Mon
 BND	rise_of_the_ottomans	BND	Princedom of Bundelkhand
 CEY	rise_of_the_ottomans	KTE	Kingdom of Kotte
 JSL	rise_of_the_ottomans	JSL	Princedom of Jaisalmer
-KAC	rise_of_the_ottomans	KAC	Chiefdom of Kachar
+KAC	rise_of_the_ottomans	DIM	Chiefdom of Dimasa
 KMT	rise_of_the_ottomans	KMT	Princedom of Koch
 KGR	rise_of_the_ottomans	KGR	Princedom of Kangra
 KAT	rise_of_the_ottomans	KUT	Chiefdom of Kutch
-KOC	rise_of_the_ottomans	KOC	Princedom of Kochin
+KOC	rise_of_the_ottomans	PDU	Princedom of Cochin
 MLB	rise_of_the_ottomans	MLB	Tribal Kingdom of Kangleipak
 HAD	rise_of_the_ottomans	HAD	Princedom of Hadoti
 NGA	rise_of_the_ottomans	NAU	Sultanate of Nagaur
 RMP	rise_of_the_ottomans	RMP	Sultanate of Rohilkhand
 LDK	rise_of_the_ottomans	MAR	Tribal Kingdom of Ladakh
-BGL	rise_of_the_ottomans	BGL	Princedom of Bagelkhand
+BGL	rise_of_the_ottomans	BGK	Princedom of Bagelkhand
 JFN	rise_of_the_ottomans	JFN	Princedom of Jaffna
 PTA	rise_of_the_ottomans	PTA	Kingdom of Patiala
 GHR	rise_of_the_ottomans	GWL	Princedom of Garhwal
 CHD	rise_of_the_ottomans	CHD	Chiefdom of Chanda
 NGP	rise_of_the_ottomans	NGP	Chiefdom of Jharkhand
 JAJ	rise_of_the_ottomans	JAJ	Nawabate of Habsan
-TRT	rise_of_the_ottomans	TRT	Princedom of Tirhuti
+TRT	rise_of_the_ottomans	ONW	Princedom of Tirhuti
 CMP	rise_of_the_ottomans	CMP	Princedom of Rewa Kantha
 BGA	rise_of_the_ottomans	BGL	Princedom of Baglana
-TPR	rise_of_the_ottomans	TPR	Chiefdom of Tripura
+TPR	rise_of_the_ottomans	TWI	Chiefdom of Twipra
 SDY	rise_of_the_ottomans	CUT	Chiefdom of Sadiya
 BHA	rise_of_the_ottomans	BHA	Bharathi Empire
 YOR	rise_of_the_ottomans	RDY	Princedom of Andhra
@@ -633,7 +633,7 @@ DGL	rise_of_the_ottomans	DGL	Sultanate of the Maldives
 MBL	rise_of_the_ottomans	BHP	Chiefdom of Bishnupur
 SKK	rise_of_the_ottomans	SKK	Kingdom of Sikkim
 IDR	rise_of_the_ottomans	IDR	Princedom of Idar
-JLV	rise_of_the_ottomans	JLV	Chiefdom of Jhalavad
+JLV	rise_of_the_ottomans	JLW	Chiefdom of Jhalawad
 PTL	rise_of_the_ottomans	PLT	Princedom of Palitana
 NVR	rise_of_the_ottomans	NVR	Chiefdom of Navanagar
 RJK	rise_of_the_ottomans	RJK	Chiefdom of Rajkot
@@ -647,7 +647,7 @@ RTT	rise_of_the_ottomans	RTP	Chiefdom of Ratanpur
 KLH	rise_of_the_ottomans	KLH	Chiefdom of Kalahandi
 KJH	rise_of_the_ottomans	KJH	Chiefdom of Keonhjar
 PRD	rise_of_the_ottomans	PRD	Chiefdom of Parlakhimidi
-JPR	rise_of_the_ottomans	JPR	Chiefdom of Jeypore
+JPR	rise_of_the_ottomans	JPO	Chiefdom of Nandapur
 SRG	rise_of_the_ottomans	SRG	Chiefdom of Surguja
 KND	rise_of_the_ottomans	KAY	Princedom of Kandy
 TLG	rise_of_the_ottomans	TLG	Princedom of Telingana
@@ -670,14 +670,14 @@ HSA	rise_of_the_ottomans	HSA	Hanseatic League
 SMO	rise_of_the_ottomans	SMO	Principality of Smolensk
 NZH	rise_of_the_ottomans	NZH	Principality of Nizhny Novgorod
 KOJ	rise_of_the_ottomans	KOJ	Kingdom of Jerusalem
-MSA	rise_of_the_ottomans	MSA	Sultanate of Malacca
+MSA	rise_of_the_ottomans	MSA	Sultanate of Malaya
 HIN	rise_of_the_ottomans	HIN	Hindustani Empire
 ABE	rise_of_the_ottomans	SOK	Abenaki Tribe
 APA	rise_of_the_ottomans	APA	Apache Tribe
 ASI	rise_of_the_ottomans	ASI	Assiniboine Tribe
 BLA	rise_of_the_ottomans	BLA	Blackfoot Tribe
 CAD	rise_of_the_ottomans	KDW	Kadawdaachuh Tribe
-CHI	rise_of_the_ottomans	CHI	Chickasha Tribe
+CHI	rise_of_the_ottomans	CHS	Chickasha Tribe
 CHO	rise_of_the_ottomans	CHC	Chahta Tribe
 CHY	rise_of_the_ottomans	TTS	Cheyenne Tribe
 COM	rise_of_the_ottomans	COM	Comanche Tribe
@@ -729,7 +729,7 @@ MYA	rise_of_the_ottomans	MYA	Möng Yang
 PRK	rise_of_the_ottomans	PRK	Sultanate of Perak
 MMA	rise_of_the_ottomans	MMA	Möng Mao
 MKA	rise_of_the_ottomans	MKA	Möng Kawng
-MPA	rise_of_the_ottomans	MPA	Möng Pai
+MPA	rise_of_the_ottomans	MGP	Möng Pai
 MNI	rise_of_the_ottomans	MNI_buddhist	Möng Nai
 KAL	rise_of_the_ottomans	KAL	State of Kale
 HSI	rise_of_the_ottomans	HSI	Hsipaw State
@@ -764,7 +764,7 @@ PLB	rise_of_the_ottomans	PLB	Kingdom of Palembang
 PSA	rise_of_the_ottomans	PSA	Sultanate of Pasai
 SAK	rise_of_the_ottomans	SAK	Sultanate of Siak
 SUN	rise_of_the_ottomans	SUN	Kingdom of Sunda
-KUT	rise_of_the_ottomans	KUT	Kingdom of Kutai
+KUT	rise_of_the_ottomans	KKG	Kingdom of Kutai Kartanegara
 BNJ	rise_of_the_ottomans	BNJ	Kingdom of Banjar
 LFA	rise_of_the_ottomans	LFA	Grand Republic of Lanfang
 LNO	rise_of_the_ottomans	LNO	Grand Barangay of Lanao
@@ -772,7 +772,7 @@ LUW	rise_of_the_ottomans	LUW	Duchy of Luwu
 MGD	rise_of_the_ottomans	MGD	Duchy of Wenduling
 TER	rise_of_the_ottomans	TER	Duchy of Ternate
 TID	rise_of_the_ottomans	TID	Duchy of Tidore
-MAS	rise_of_the_ottomans	MAS	Barangay of Madya-as
+MAS	rise_of_the_ottomans	MDY	Barangay of Madya-as
 PGS	rise_of_the_ottomans	PGS	Grand Barangay of Pangasinan
 TDO	rise_of_the_ottomans	TDO	Grand Barangay of Tondo
 MNA	rise_of_the_ottomans	MNA	Barangay of Maynila
@@ -793,7 +793,7 @@ GUA	rise_of_the_ottomans	NDV	Guarani Tribe
 CUA	rise_of_the_ottomans	CUA	Charrua Tribe
 WKA	rise_of_the_ottomans	WAN	Kingdom of Wanka
 CYA	rise_of_the_ottomans	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	rise_of_the_ottomans	CLA	Kingdom of Qulla
+CLA	rise_of_the_ottomans	QUL	Kingdom of Qulla
 CRA	rise_of_the_ottomans	CRA	Kingdom of Charka
 PCJ	rise_of_the_ottomans	PCJ	Kingdom of Paka Jaqis
 ARW	rise_of_the_ottomans	ARW	Arawak Tribe
@@ -818,7 +818,7 @@ LIP	rise_of_the_ottomans	LIP	Lipan Tribe
 CHT	rise_of_the_ottomans	CHT	Kuchkabal of Chorti
 MIS	rise_of_the_ottomans	MIS	Miskito Tribe
 TAI	rise_of_the_ottomans	TAI	Tairona Tribe
-CNP	rise_of_the_ottomans	CNP	Kuchkabal of Can Pech
+CNP	rise_of_the_ottomans	CPH	Kuchkabal of Can Pech
 TON	rise_of_the_ottomans	TPN	Altepetl Federation of Tecpatitlan
 YAQ	rise_of_the_ottomans	YAQ	Yaqui Tribe
 YKT	rise_of_the_ottomans	YKT	Yokuts Tribe
@@ -840,7 +840,7 @@ TTL	rise_of_the_ottomans	TTL	Republic of the Three Leagues
 OPL	rise_of_the_ottomans	OPL	County of Opole
 GLG	rise_of_the_ottomans	GLO	County of Głogów
 BLG	rise_of_the_ottomans	BLG	Republic of Bologna
-PDV	rise_of_the_ottomans	PDV	Republic of Padua
+PDV	rise_of_the_ottomans	PAD	Republic of Padua
 SZO	rise_of_the_ottomans	SAL	County of Saluzzo
 SPL	rise_of_the_ottomans	SPL	Duchy of Spoleto
 WOL	rise_of_the_ottomans	WOL	County of Pomerania-Wolgast
@@ -910,7 +910,7 @@ KAA	rise_of_the_ottomans	KAU	Tribal Kingdom of Kaua'i
 TOG	rise_of_the_ottomans	TOG	Tribal Kingdom of Tonga
 SAM	rise_of_the_ottomans	SAM	Tribal Kingdom of Samoa
 VIT	rise_of_the_ottomans	VIT	Tribal Kingdom of Viti
-VIL	rise_of_the_ottomans	VIL	Chiefdom of Vili
+VIL	rise_of_the_ottomans	VIL	Chiefdom of Viti Levu
 VNL	rise_of_the_ottomans	TOV	Chiefdom of Vanua Levu
 LAI	rise_of_the_ottomans	LAI	Chiefdom of Lau
 ALT	rise_of_the_ottomans	YMS	Yamasee Tribe
@@ -967,13 +967,14 @@ MSG	rise_of_the_ottomans	MSG	Missisage Tribe
 WCY	rise_of_the_ottomans	WCY	Wichiyena Tribe
 LAK	rise_of_the_ottomans	LKT	Lakota Tribe
 INN	rise_of_the_ottomans	INN	Innu Tribe
-WAM	rise_of_the_ottomans	WAM	Waima Tribe
+WAM	rise_of_the_ottomans	WAM	Wampanoag Tribe
 AGQ	rise_of_the_ottomans	WSK	Algonquin Tribe
 JMN	rise_of_the_ottomans	JMN	Kingdom of Jan Mayen
 ROM	rise_of_the_ottomans	ROM	Roman Empire
 SYN	rise_of_the_ottomans	SYN	Imperial Synthetic Machine Intelligence
 ISR	rise_of_the_ottomans	ISR	Kingdom of Israel
 ALV	rise_of_the_ottomans	ALV	Kingdom of the Algarve
+ANJ	rise_of_the_ottomans	VLS	Appanage of Anjou
 ARS	rise_of_the_ottomans	ARS_ancient	Duchy of Arles
 BRL	rise_of_the_ottomans	BRL	Duchy of Brunswick-Lüneburg
 CIL	rise_of_the_ottomans	CIL_rampant	Kingdom of Cilicia
@@ -1081,7 +1082,7 @@ TYR	fall_of_byzantium	TYR	Kingdom of Tyrone
 WLS	fall_of_byzantium	WLS_glyndwr	Duchy of Cymru
 NOL	fall_of_byzantium	NOL_ancient	Kingdom of Northumberland
 GBR	fall_of_byzantium	GBR_no_fleurs	Kingdom of Great Britain
-AVE	fall_of_byzantium	AVE	Angevin Kingdom
+AVE	fall_of_byzantium	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	fall_of_byzantium	MTH	Kingdom of Meath
 ULS	fall_of_byzantium	ULS_escutcheon	Earldom of Ulster
 DMS	fall_of_byzantium	DMS	Earldom of Desmond
@@ -1222,7 +1223,7 @@ LON	fall_of_byzantium	LON	Kingdom of León
 ADU	fall_of_byzantium	ADU	Sultanate of Al-'Andalus
 VAL	fall_of_byzantium	VAL	Kingdom of Valencia
 ASU	fall_of_byzantium	ATS	Kingdom of Asturias
-MJO	fall_of_byzantium	MJO	Kingdom of Mallorca
+MJO	fall_of_byzantium	MLL_castle	Kingdom of Mallorca
 AQU	fall_of_byzantium	AQU	Prince-Archbishopric of Aquileia
 ETR	fall_of_byzantium	ETR	Kingdom of Etruria
 FER	fall_of_byzantium	FER_quarterly	County of Ferrara
@@ -1265,7 +1266,7 @@ KAZ	fall_of_byzantium	KZN	Khanate of Kazan
 MOS	fall_of_byzantium	MOS	Grand Principality of Muscovy
 NOV	fall_of_byzantium	NOV	Lord Republic of Novgorod
 PSK	fall_of_byzantium	PSK	Republic of Pskov
-QAS	fall_of_byzantium	QAS	Qasim Horde
+QAS	fall_of_byzantium	QAM	Qasim Horde
 RUS	fall_of_byzantium	RUS	Russian Tsardom
 RYA	fall_of_byzantium	RYA	Principality of Ryazan
 TVE	fall_of_byzantium	TVE	Principality of Tver
@@ -1290,7 +1291,7 @@ ARD	fall_of_byzantium	ARD	Sheikhdom of Ardalan
 BHT	fall_of_byzantium	BHT	Sheikhdom of Soran
 DAW	fall_of_byzantium	DWS	Emirate of Dawasir
 ERE	fall_of_byzantium	ERE	Beylik of the Eretnids
-FAD	fall_of_byzantium	FAD	Sheikhdom of Āl Faḍl
+FAD	fall_of_byzantium	FDL	Sheikhdom of Āl Faḍl
 GRM	fall_of_byzantium	GRM	Beylik of the Germiyanids
 HDR	fall_of_byzantium	KTH	Sultanate of Kathiri
 HED	fall_of_byzantium	MEC	Sharifate of Hejaz
@@ -1348,7 +1349,7 @@ MRK	fall_of_byzantium	MRK	Emirate of Marrakesh
 KZH	fall_of_byzantium	KAZ	Kazakh Khanate
 KHI	fall_of_byzantium	KHI	Sultanate of Khiva
 SHY	fall_of_byzantium	UZB	Shaybanid Khanate
-KOK	fall_of_byzantium	KOK	Sultanate of Fergāna
+KOK	fall_of_byzantium	TIA	Sultanate of Fergāna
 BUK	fall_of_byzantium	BUK	Sultanate of Bukhara
 AFG	fall_of_byzantium	TIK	Timurid Emirate of Kabul
 KHO	fall_of_byzantium	TIG	Timurid Emirate of Nīshāpūr
@@ -1369,7 +1370,7 @@ BPI	fall_of_byzantium	BIP	Sheikhdom of Biya-pas
 FRS	fall_of_byzantium	TIF	Timurid Emirate of Shīrāz
 KRM	fall_of_byzantium	KRM	Sheikhdom of Kerman
 YZD	fall_of_byzantium	YZD	Sheikhdom of Yazd
-ISF	fall_of_byzantium	ISF	Sheikhdom of Isfahan
+ISF	fall_of_byzantium	TIP	Sheikhdom of Isfahān
 TBR	fall_of_byzantium	TBR	Sheikhdom of Tabriz
 BSR	fall_of_byzantium	BSR	Emirate of Basra
 MGR	fall_of_byzantium	MGR	Sheikhdom of Maregheh
@@ -1380,7 +1381,7 @@ CHM	fall_of_byzantium	CHM	Kingdom of Chimu
 CRE	fall_of_byzantium	MCG	Creek Tribe
 HUR	fall_of_byzantium	HUR	Huron Tribe
 INC	fall_of_byzantium	INC	Kingdom of Inca
-IRO	fall_of_byzantium	IRO	Iroquois Tribe
+IRO	fall_of_byzantium	IRO	Haudenosaunee Tribe
 MAY	fall_of_byzantium	MAY	Maya Great League
 SHA	fall_of_byzantium	SHA	Shawnee Tribe
 ZAP	fall_of_byzantium	ZAP	Altepetl Federation of Zaachila
@@ -1413,7 +1414,7 @@ GUR	fall_of_byzantium	GUR	Tribal Kingdom of Fada N'gourma
 TEN	fall_of_byzantium	TEN	Tribal Kingdom of Tenkodogo
 OGD	fall_of_byzantium	OGD	Sultanate of Ogaadeen
 ZUL	fall_of_byzantium	NGU	Tribal Kingdom of Zulu
-SOM	fall_of_byzantium	SOM	Sultanate of Sōma
+SOM	fall_of_byzantium	SOM	Sultanate of Somalia
 AKS	fall_of_byzantium	AKS	Aksumite Empire
 GZI	fall_of_byzantium	ZMW	Tribal Kingdom of Zimbabwe
 NBI	fall_of_byzantium	NUB	Tribal Kingdom of Nubia
@@ -1440,7 +1441,7 @@ DAM	fall_of_byzantium	DAM	Princedom of Damot
 HDY	fall_of_byzantium	HDY	Emirate of Hadiya
 SOA	fall_of_byzantium	SOA	Shewan Empire
 JJI	fall_of_byzantium	JJI	Tribal Kingdom of Janjiro
-ABB	fall_of_byzantium	ABB	Malikate of Dongola
+ABB	fall_of_byzantium	DON	Malikate of Dongola
 TYO	fall_of_byzantium	TYO	Tribal Kingdom of Tyo
 SYO	fall_of_byzantium	SYO	Tribal Kingdom of Soyo
 KSJ	fall_of_byzantium	KSJ	Tribal Kingdom of Kasanje
@@ -1469,7 +1470,7 @@ MIR	fall_of_byzantium	MIR	Chiefdom of Imerina
 SKA	fall_of_byzantium	SKA	Chiefdom of Sakalava
 BTS	fall_of_byzantium	BTS	Chiefdom of Betsimisaraka
 MFY	fall_of_byzantium	MFY	Chiefdom of Mahafaly
-ANT	fall_of_byzantium	ANT	Malikate of Antemoro
+ANT	fall_of_byzantium	ATM	Malikate of Antemoro
 ANN	fall_of_byzantium	DAI	Kingdom of Annam
 ARK	fall_of_byzantium	ARK	Sultanate of Mrauk U
 ATJ	fall_of_byzantium	ATJ	Emirate of Aceh
@@ -1499,7 +1500,7 @@ OUC	fall_of_byzantium	OUC	Domain of the Ōuchi
 SBA	fall_of_byzantium	SBA	Domain of the Shiba
 SMZ	fall_of_byzantium	SMZ	Domain of the Shimazu
 TKD	fall_of_byzantium	TKD	Domain of the Takeda
-TKG	fall_of_byzantium	TKG	Domain of the Tokugawa
+TKG	fall_of_byzantium	MTU	Domain of the Matsudaira
 UES	fall_of_byzantium	UES	Domain of the Uesugi
 YMN	fall_of_byzantium	YMN	Domain of the Yamana
 RFR	fall_of_byzantium	NBU	Domain of the Nanbu
@@ -1518,7 +1519,7 @@ SHN	fall_of_byzantium	SHN	Domain of the Shōni
 STK	fall_of_byzantium	STK	Domain of the Satake
 TKI	fall_of_byzantium	TKI	Domain of the Toki
 UTN	fall_of_byzantium	UTN	Domain of the Utsunomiya
-TTI	fall_of_byzantium	TTI	Domain of the Tsutsui
+TTI	fall_of_byzantium	TSU	Domain of the Tsutsui
 KHA	fall_of_byzantium	IMP	Mongol Horde
 KHM	fall_of_byzantium	KHM	Kingdom of Khmer
 KOR	fall_of_byzantium	JOE	Kingdom of Joseon
@@ -1527,12 +1528,12 @@ LUA	fall_of_byzantium	LUA	Kingdom of Luang Prabang
 LXA	fall_of_byzantium	MUA	Kingdom of Lan Xang
 MAJ	fall_of_byzantium	MAJ	Kingdom of Majapahit
 MCH	fall_of_byzantium	MCH	Manchu Tribe
-MKS	fall_of_byzantium	MKS	Duchy of Makassar
+MKS	fall_of_byzantium	GOW	Duchy of Gowa
 MLC	fall_of_byzantium	MLC	Sultanate of Malacca
 MNG	fall_of_byzantium	CHI_Ming_dragon	Great Míng
 MTR	fall_of_byzantium	MTR	Sultanate of Mataram
 OIR	fall_of_byzantium	OIR	Oirat Khanate
-PAT	fall_of_byzantium	PAT	Emirate of Pattani
+PAT	fall_of_byzantium	PTI	Emirate of Pattani
 PEG	fall_of_byzantium	PEG	Kingdom of Pegu
 QNG	fall_of_byzantium	CHI	Great Qīng
 RYU	fall_of_byzantium	RYU	Kingdom of Ryūkyū
@@ -1547,7 +1548,7 @@ CZH	fall_of_byzantium	CZH	Kingdom of Zhou
 CSH	fall_of_byzantium	CSH	Kingdom of Shùn
 CXI	fall_of_byzantium	CXI	Kingdom of Xī
 YUA	fall_of_byzantium	YUA	Great Yuan
-FRM	fall_of_byzantium	FRM	Kingdom of Tûng-nèn
+FRM	fall_of_byzantium	CTG	Kingdom of Tûng-nèn
 ILK	fall_of_byzantium	ILK	Sultanate of the Hülegü Ulus
 KLM	fall_of_byzantium	KLM	Kalmyk Khanate
 MGE	fall_of_byzantium	MGE	Mongol Khāghānate
@@ -1565,7 +1566,7 @@ HMI	fall_of_byzantium	HMI	Kara Del Horde
 ZUN	fall_of_byzantium	ZUN	Dzungar Khanate
 KAS	fall_of_byzantium	YKD	Yarkand Dughlats
 CHH	fall_of_byzantium	CHH	Chahari Khanate
-KSD	fall_of_byzantium	KSD	Khoshuud Khanate
+KSD	fall_of_byzantium	KHO	Khoshut Khanate
 SYG	fall_of_byzantium	SRY	Yugur Khanate
 UTS	fall_of_byzantium	RIN	Chiefdom of the Rinpungpa
 KAM	fall_of_byzantium	KHP	Chiefdom of Kham
@@ -1625,35 +1626,35 @@ KLN	fall_of_byzantium	KLN	Princedom of Keladi
 KHD	fall_of_byzantium	KDH	Nawabate of Khandesh
 ODH	fall_of_byzantium	ODH	Sultanate of Oudh
 VND	fall_of_byzantium	VND	Princedom of Venad
-MAB	fall_of_byzantium	MAB	Princedom of Calicut
+MAB	fall_of_byzantium	ZMR	Princedom of Kozhikode
 MEW	fall_of_byzantium	MEA	Nawabate of Mewat
-BDA	fall_of_byzantium	BDA	Kingdom of Breda
+BDA	fall_of_byzantium	BDA	Kingdom of Baroda
 BST	fall_of_byzantium	BST	Chiefdom of Bastar
 BHU	fall_of_byzantium	LMN	Grand Holy State of Lho Mon
 BND	fall_of_byzantium	BND	Princedom of Bundelkhand
 CEY	fall_of_byzantium	KTE	Kingdom of Kotte
 JSL	fall_of_byzantium	JSL	Princedom of Jaisalmer
-KAC	fall_of_byzantium	KAC	Chiefdom of Kachar
+KAC	fall_of_byzantium	DIM	Chiefdom of Dimasa
 KMT	fall_of_byzantium	KMT	Princedom of Koch
 KGR	fall_of_byzantium	KGR	Princedom of Kangra
 KAT	fall_of_byzantium	KUT	Chiefdom of Kutch
-KOC	fall_of_byzantium	KOC	Princedom of Kochin
+KOC	fall_of_byzantium	PDU	Princedom of Cochin
 MLB	fall_of_byzantium	MLB	Tribal Kingdom of Kangleipak
 HAD	fall_of_byzantium	HAD	Princedom of Hadoti
 NGA	fall_of_byzantium	NAU	Sultanate of Nagaur
 RMP	fall_of_byzantium	RMP	Sultanate of Rohilkhand
 LDK	fall_of_byzantium	MAR	Tribal Kingdom of Ladakh
-BGL	fall_of_byzantium	BGL	Princedom of Bagelkhand
+BGL	fall_of_byzantium	BGK	Princedom of Bagelkhand
 JFN	fall_of_byzantium	JFN	Princedom of Jaffna
 PTA	fall_of_byzantium	PTA	Kingdom of Patiala
 GHR	fall_of_byzantium	GWL	Princedom of Garhwal
 CHD	fall_of_byzantium	CHD	Chiefdom of Chanda
 NGP	fall_of_byzantium	NGP	Chiefdom of Jharkhand
 JAJ	fall_of_byzantium	JAJ	Nawabate of Habsan
-TRT	fall_of_byzantium	TRT	Princedom of Tirhuti
+TRT	fall_of_byzantium	ONW	Princedom of Tirhuti
 CMP	fall_of_byzantium	CMP	Princedom of Rewa Kantha
 BGA	fall_of_byzantium	BGL	Princedom of Baglana
-TPR	fall_of_byzantium	TPR	Chiefdom of Tripura
+TPR	fall_of_byzantium	TWI	Chiefdom of Twipra
 SDY	fall_of_byzantium	CUT	Chiefdom of Sadiya
 BHA	fall_of_byzantium	BHA	Bharathi Empire
 YOR	fall_of_byzantium	RDY	Princedom of Andhra
@@ -1661,7 +1662,7 @@ DGL	fall_of_byzantium	DGL	Sultanate of the Maldives
 MBL	fall_of_byzantium	BHP	Chiefdom of Bishnupur
 SKK	fall_of_byzantium	SKK	Kingdom of Sikkim
 IDR	fall_of_byzantium	IDR	Princedom of Idar
-JLV	fall_of_byzantium	JLV	Chiefdom of Jhalavad
+JLV	fall_of_byzantium	JLW	Chiefdom of Jhalawad
 PTL	fall_of_byzantium	PLT	Princedom of Palitana
 NVR	fall_of_byzantium	NVR	Chiefdom of Navanagar
 RJK	fall_of_byzantium	RJK	Chiefdom of Rajkot
@@ -1675,7 +1676,7 @@ RTT	fall_of_byzantium	RTP	Chiefdom of Ratanpur
 KLH	fall_of_byzantium	KLH	Chiefdom of Kalahandi
 KJH	fall_of_byzantium	KJH	Chiefdom of Keonhjar
 PRD	fall_of_byzantium	PRD	Chiefdom of Parlakhimidi
-JPR	fall_of_byzantium	JPR	Chiefdom of Jeypore
+JPR	fall_of_byzantium	JPO	Chiefdom of Nandapur
 SRG	fall_of_byzantium	SRG	Chiefdom of Surguja
 KND	fall_of_byzantium	KAY	Princedom of Kandy
 TLG	fall_of_byzantium	TLG	Princedom of Telingana
@@ -1698,14 +1699,14 @@ HSA	fall_of_byzantium	HSA	Hanseatic League
 SMO	fall_of_byzantium	SMO	Principality of Smolensk
 NZH	fall_of_byzantium	NZH	Principality of Nizhny Novgorod
 KOJ	fall_of_byzantium	KOJ	Kingdom of Jerusalem
-MSA	fall_of_byzantium	MSA	Sultanate of Malacca
+MSA	fall_of_byzantium	MSA	Sultanate of Malaya
 HIN	fall_of_byzantium	HIN	Hindustani Empire
 ABE	fall_of_byzantium	SOK	Abenaki Tribe
 APA	fall_of_byzantium	APA	Apache Tribe
 ASI	fall_of_byzantium	ASI	Assiniboine Tribe
 BLA	fall_of_byzantium	BLA	Blackfoot Tribe
 CAD	fall_of_byzantium	KDW	Kadawdaachuh Tribe
-CHI	fall_of_byzantium	CHI	Chickasha Tribe
+CHI	fall_of_byzantium	CHS	Chickasha Tribe
 CHO	fall_of_byzantium	CHC	Chahta Tribe
 CHY	fall_of_byzantium	TTS	Cheyenne Tribe
 COM	fall_of_byzantium	COM	Comanche Tribe
@@ -1757,7 +1758,7 @@ MYA	fall_of_byzantium	MYA	Möng Yang
 PRK	fall_of_byzantium	PRK	Sultanate of Perak
 MMA	fall_of_byzantium	MMA	Möng Mao
 MKA	fall_of_byzantium	MKA	Möng Kawng
-MPA	fall_of_byzantium	MPA	Möng Pai
+MPA	fall_of_byzantium	MGP	Möng Pai
 MNI	fall_of_byzantium	MNI_buddhist	Möng Nai
 KAL	fall_of_byzantium	KAL	State of Kale
 HSI	fall_of_byzantium	HSI	Hsipaw State
@@ -1792,7 +1793,7 @@ PLB	fall_of_byzantium	PLB	Kingdom of Palembang
 PSA	fall_of_byzantium	PSA	Sultanate of Pasai
 SAK	fall_of_byzantium	SAK	Emirate of Siak
 SUN	fall_of_byzantium	SUN	Kingdom of Sunda
-KUT	fall_of_byzantium	KUT	Kingdom of Kutai
+KUT	fall_of_byzantium	KKG	Kingdom of Kutai Kartanegara
 BNJ	fall_of_byzantium	BNJ	Kingdom of Banjar
 LFA	fall_of_byzantium	LFA	Grand Republic of Lanfang
 LNO	fall_of_byzantium	LNO	Grand Barangay of Lanao
@@ -1800,7 +1801,7 @@ LUW	fall_of_byzantium	LUW	Duchy of Luwu
 MGD	fall_of_byzantium	MGD	Duchy of Wenduling
 TER	fall_of_byzantium	TER	Duchy of Ternate
 TID	fall_of_byzantium	TID	Duchy of Tidore
-MAS	fall_of_byzantium	MAS	Barangay of Madya-as
+MAS	fall_of_byzantium	MDY	Barangay of Madya-as
 PGS	fall_of_byzantium	PGS	Grand Barangay of Pangasinan
 TDO	fall_of_byzantium	TDO	Grand Barangay of Tondo
 MNA	fall_of_byzantium	MNA	Barangay of Maynila
@@ -1821,7 +1822,7 @@ GUA	fall_of_byzantium	NDV	Guarani Tribe
 CUA	fall_of_byzantium	CUA	Charrua Tribe
 WKA	fall_of_byzantium	WAN	Kingdom of Wanka
 CYA	fall_of_byzantium	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	fall_of_byzantium	CLA	Kingdom of Qulla
+CLA	fall_of_byzantium	QUL	Kingdom of Qulla
 CRA	fall_of_byzantium	CRA	Kingdom of Charka
 PCJ	fall_of_byzantium	PCJ	Kingdom of Paka Jaqis
 ARW	fall_of_byzantium	ARW	Arawak Tribe
@@ -1846,7 +1847,7 @@ LIP	fall_of_byzantium	LIP	Lipan Tribe
 CHT	fall_of_byzantium	CHT	Kuchkabal of Chorti
 MIS	fall_of_byzantium	MIS	Miskito Tribe
 TAI	fall_of_byzantium	TAI	Tairona Tribe
-CNP	fall_of_byzantium	CNP	Kuchkabal of Can Pech
+CNP	fall_of_byzantium	CPH	Kuchkabal of Can Pech
 TON	fall_of_byzantium	TPN	Altepetl Federation of Tecpatitlan
 YAQ	fall_of_byzantium	YAQ	Yaqui Tribe
 YKT	fall_of_byzantium	YKT	Yokuts Tribe
@@ -1868,7 +1869,7 @@ TTL	fall_of_byzantium	TTL	Republic of the Three Leagues
 OPL	fall_of_byzantium	OPL	County of Opole
 GLG	fall_of_byzantium	GLO	County of Głogów
 BLG	fall_of_byzantium	BLG	Republic of Bologna
-PDV	fall_of_byzantium	PDV	Republic of Padua
+PDV	fall_of_byzantium	PAD	Republic of Padua
 SZO	fall_of_byzantium	SAL	County of Saluzzo
 SPL	fall_of_byzantium	SPL	Duchy of Spoleto
 WOL	fall_of_byzantium	WOL	County of Pomerania-Wolgast
@@ -1938,7 +1939,7 @@ KAA	fall_of_byzantium	KAU	Tribal Kingdom of Kaua'i
 TOG	fall_of_byzantium	TOG	Tribal Kingdom of Tonga
 SAM	fall_of_byzantium	SAM	Tribal Kingdom of Samoa
 VIT	fall_of_byzantium	VIT	Tribal Kingdom of Viti
-VIL	fall_of_byzantium	VIL	Chiefdom of Vili
+VIL	fall_of_byzantium	VIL	Chiefdom of Viti Levu
 VNL	fall_of_byzantium	TOV	Chiefdom of Vanua Levu
 LAI	fall_of_byzantium	LAI	Chiefdom of Lau
 ALT	fall_of_byzantium	YMS	Yamasee Tribe
@@ -1995,13 +1996,14 @@ MSG	fall_of_byzantium	MSG	Missisage Tribe
 WCY	fall_of_byzantium	WCY	Wichiyena Tribe
 LAK	fall_of_byzantium	LKT	Lakota Tribe
 INN	fall_of_byzantium	INN	Innu Tribe
-WAM	fall_of_byzantium	WAM	Waima Tribe
+WAM	fall_of_byzantium	WAM	Wampanoag Tribe
 AGQ	fall_of_byzantium	WSK	Algonquin Tribe
 JMN	fall_of_byzantium	JMN	Kingdom of Jan Mayen
 ROM	fall_of_byzantium	ROM	Roman Empire
 SYN	fall_of_byzantium	SYN	Imperial Synthetic Machine Intelligence
 ISR	fall_of_byzantium	ISR	Kingdom of Israel
 ALV	fall_of_byzantium	ALV	Kingdom of the Algarve
+ANJ	fall_of_byzantium	VLS	Appanage of Anjou
 ARS	fall_of_byzantium	ARS_ancient	Duchy of Arles
 BRL	fall_of_byzantium	BRL	Duchy of Brunswick-Lüneburg
 CIL	fall_of_byzantium	CIL_rampant	Kingdom of Cilicia
@@ -2109,7 +2111,7 @@ TYR	a_new_world	TYR	Kingdom of Tyrone
 WLS	a_new_world	WLS_glyndwr	Duchy of Cymru
 NOL	a_new_world	NOL_ancient	Kingdom of Northumberland
 GBR	a_new_world	GBR_no_fleurs	Kingdom of Great Britain
-AVE	a_new_world	AVE	Angevin Kingdom
+AVE	a_new_world	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	a_new_world	MTH	Kingdom of Meath
 ULS	a_new_world	ULS_escutcheon	Earldom of Ulster
 DMS	a_new_world	DMS	Earldom of Desmond
@@ -2250,7 +2252,7 @@ LON	a_new_world	LON	Kingdom of León
 ADU	a_new_world	ADU	Sultanate of Al-'Andalus
 VAL	a_new_world	VAL	Kingdom of Valencia
 ASU	a_new_world	ATS	Kingdom of Asturias
-MJO	a_new_world	MJO	Kingdom of Mallorca
+MJO	a_new_world	MLL_castle	Kingdom of Mallorca
 AQU	a_new_world	AQU	Prince-Archbishopric of Aquileia
 ETR	a_new_world	ETR	Kingdom of Etruria
 FER	a_new_world	FER_quarterly	County of Ferrara
@@ -2293,7 +2295,7 @@ KAZ	a_new_world	KZN	Khanate of Kazan
 MOS	a_new_world	MOS	Grand Principality of Muscovy
 NOV	a_new_world	NOV	Lord Republic of Novgorod
 PSK	a_new_world	PSK	Republic of Pskov
-QAS	a_new_world	QAS	Qasim Horde
+QAS	a_new_world	QAM	Qasim Horde
 RUS	a_new_world	RUS	Russian Tsardom
 RYA	a_new_world	RYA	Principality of Ryazan
 TVE	a_new_world	TVE	Principality of Tver
@@ -2318,7 +2320,7 @@ ARD	a_new_world	ARD	Sheikhdom of Ardalan
 BHT	a_new_world	BHT	Sheikhdom of Soran
 DAW	a_new_world	DWS	Emirate of Dawasir
 ERE	a_new_world	ERE	Beylik of the Eretnids
-FAD	a_new_world	FAD	Sheikhdom of Āl Faḍl
+FAD	a_new_world	FDL	Sheikhdom of Āl Faḍl
 GRM	a_new_world	GRM	Beylik of the Germiyanids
 HDR	a_new_world	KTH	Sultanate of Kathiri
 HED	a_new_world	MEC	Sharifate of Hejaz
@@ -2376,7 +2378,7 @@ MRK	a_new_world	MRK	Emirate of Marrakesh
 KZH	a_new_world	KAZ	Kazakh Khanate
 KHI	a_new_world	KHI	Sultanate of Khiva
 SHY	a_new_world	UZB	Shaybanid Khanate
-KOK	a_new_world	KOK	Sultanate of Fergāna
+KOK	a_new_world	TIA	Sultanate of Fergāna
 BUK	a_new_world	BUK	Sultanate of Bukhara
 AFG	a_new_world	TIK	Timurid Emirate of Kabul
 KHO	a_new_world	TIG	Timurid Emirate of Nīshāpūr
@@ -2397,7 +2399,7 @@ BPI	a_new_world	BIP	Sheikhdom of Biya-pas
 FRS	a_new_world	TIF	Timurid Emirate of Shīrāz
 KRM	a_new_world	KRM	Sheikhdom of Kerman
 YZD	a_new_world	YZD	Sheikhdom of Yazd
-ISF	a_new_world	ISF	Sheikhdom of Isfahan
+ISF	a_new_world	TIP	Sheikhdom of Isfahān
 TBR	a_new_world	TBR	Sheikhdom of Tabriz
 BSR	a_new_world	BSR	Emirate of Basra
 MGR	a_new_world	MGR	Sheikhdom of Maregheh
@@ -2408,7 +2410,7 @@ CHM	a_new_world	CHM	Kingdom of Chimu
 CRE	a_new_world	MCG	Creek Tribe
 HUR	a_new_world	HUR	Huron Tribe
 INC	a_new_world	INC	Kingdom of Inca
-IRO	a_new_world	IRO	Iroquois Tribe
+IRO	a_new_world	IRO	Haudenosaunee Tribe
 MAY	a_new_world	MAY	Maya Great League
 SHA	a_new_world	SHA	Shawnee Tribe
 ZAP	a_new_world	ZAP	Altepetl Federation of Zaachila
@@ -2441,7 +2443,7 @@ GUR	a_new_world	GUR	Tribal Kingdom of Fada N'gourma
 TEN	a_new_world	TEN	Tribal Kingdom of Tenkodogo
 OGD	a_new_world	OGD	Sultanate of Ogaadeen
 ZUL	a_new_world	NGU	Tribal Kingdom of Zulu
-SOM	a_new_world	SOM	Sultanate of Sōma
+SOM	a_new_world	SOM	Sultanate of Somalia
 AKS	a_new_world	AKS	Aksumite Empire
 GZI	a_new_world	ZMW	Tribal Kingdom of Zimbabwe
 NBI	a_new_world	NUB	Tribal Kingdom of Nubia
@@ -2468,7 +2470,7 @@ DAM	a_new_world	DAM	Princedom of Damot
 HDY	a_new_world	HDY	Emirate of Hadiya
 SOA	a_new_world	SOA	Shewan Empire
 JJI	a_new_world	JJI	Tribal Kingdom of Janjiro
-ABB	a_new_world	ABB	Malikate of Dongola
+ABB	a_new_world	DON	Malikate of Dongola
 TYO	a_new_world	TYO	Tribal Kingdom of Tyo
 SYO	a_new_world	SYO	Tribal Kingdom of Soyo
 KSJ	a_new_world	KSJ	Tribal Kingdom of Kasanje
@@ -2497,7 +2499,7 @@ MIR	a_new_world	MIR	Chiefdom of Imerina
 SKA	a_new_world	SKA	Chiefdom of Sakalava
 BTS	a_new_world	BTS	Chiefdom of Betsimisaraka
 MFY	a_new_world	MFY	Chiefdom of Mahafaly
-ANT	a_new_world	ANT	Malikate of Antemoro
+ANT	a_new_world	ATM	Malikate of Antemoro
 ANN	a_new_world	DAI	Kingdom of Annam
 ARK	a_new_world	ARK	Sultanate of Mrauk U
 ATJ	a_new_world	ATJ	Emirate of Aceh
@@ -2527,7 +2529,7 @@ OUC	a_new_world	OUC	Domain of the Ōuchi
 SBA	a_new_world	SBA	Domain of the Shiba
 SMZ	a_new_world	SMZ	Domain of the Shimazu
 TKD	a_new_world	TKD	Domain of the Takeda
-TKG	a_new_world	TKG	Domain of the Tokugawa
+TKG	a_new_world	MTU	Domain of the Matsudaira
 UES	a_new_world	UES	Domain of the Uesugi
 YMN	a_new_world	YMN	Domain of the Yamana
 RFR	a_new_world	NBU	Domain of the Nanbu
@@ -2546,7 +2548,7 @@ SHN	a_new_world	SHN	Domain of the Shōni
 STK	a_new_world	STK	Domain of the Satake
 TKI	a_new_world	TKI	Domain of the Toki
 UTN	a_new_world	UTN	Domain of the Utsunomiya
-TTI	a_new_world	TTI	Domain of the Tsutsui
+TTI	a_new_world	TSU	Domain of the Tsutsui
 KHA	a_new_world	IMP	Mongol Horde
 KHM	a_new_world	KHM	Kingdom of Khmer
 KOR	a_new_world	JOE	Kingdom of Joseon
@@ -2555,12 +2557,12 @@ LUA	a_new_world	LUA	Kingdom of Luang Prabang
 LXA	a_new_world	MUA	Kingdom of Lan Xang
 MAJ	a_new_world	MAJ	Kingdom of Majapahit
 MCH	a_new_world	MCH	Manchu Tribe
-MKS	a_new_world	MKS	Duchy of Makassar
+MKS	a_new_world	GOW	Duchy of Gowa
 MLC	a_new_world	MLC	Sultanate of Malacca
 MNG	a_new_world	CHI_Ming_dragon	Great Míng
 MTR	a_new_world	MTR	Sultanate of Mataram
 OIR	a_new_world	OIR	Oirat Khanate
-PAT	a_new_world	PAT	Emirate of Pattani
+PAT	a_new_world	PTI	Emirate of Pattani
 PEG	a_new_world	PEG	Kingdom of Pegu
 QNG	a_new_world	CHI	Great Qīng
 RYU	a_new_world	RYU	Kingdom of Ryūkyū
@@ -2575,7 +2577,7 @@ CZH	a_new_world	CZH	Kingdom of Zhou
 CSH	a_new_world	CSH	Kingdom of Shùn
 CXI	a_new_world	CXI	Kingdom of Xī
 YUA	a_new_world	YUA	Great Yuan
-FRM	a_new_world	FRM	Kingdom of Tûng-nèn
+FRM	a_new_world	CTG	Kingdom of Tûng-nèn
 ILK	a_new_world	ILK	Sultanate of the Hülegü Ulus
 KLM	a_new_world	KLM	Kalmyk Khanate
 MGE	a_new_world	MGE	Mongol Khāghānate
@@ -2593,7 +2595,7 @@ HMI	a_new_world	HMI	Kara Del Horde
 ZUN	a_new_world	ZUN	Dzungar Khanate
 KAS	a_new_world	YKD	Yarkand Dughlats
 CHH	a_new_world	CHH	Chahari Khanate
-KSD	a_new_world	KSD	Khoshuud Khanate
+KSD	a_new_world	KHO	Khoshut Khanate
 SYG	a_new_world	SRY	Yugur Khanate
 UTS	a_new_world	RIN	Chiefdom of the Rinpungpa
 KAM	a_new_world	KHP	Chiefdom of Kham
@@ -2653,35 +2655,35 @@ KLN	a_new_world	KLN	Princedom of Keladi
 KHD	a_new_world	KDH	Nawabate of Khandesh
 ODH	a_new_world	ODH	Sultanate of Oudh
 VND	a_new_world	VND	Princedom of Venad
-MAB	a_new_world	MAB	Princedom of Calicut
+MAB	a_new_world	ZMR	Princedom of Kozhikode
 MEW	a_new_world	MEA	Nawabate of Mewat
-BDA	a_new_world	BDA	Kingdom of Breda
+BDA	a_new_world	BDA	Kingdom of Baroda
 BST	a_new_world	BST	Chiefdom of Bastar
 BHU	a_new_world	LMN	Grand Holy State of Lho Mon
 BND	a_new_world	BND	Princedom of Bundelkhand
 CEY	a_new_world	KTE	Kingdom of Kotte
 JSL	a_new_world	JSL	Princedom of Jaisalmer
-KAC	a_new_world	KAC	Chiefdom of Kachar
+KAC	a_new_world	DIM	Chiefdom of Dimasa
 KMT	a_new_world	KMT	Princedom of Koch
 KGR	a_new_world	KGR	Princedom of Kangra
 KAT	a_new_world	KUT	Chiefdom of Kutch
-KOC	a_new_world	KOC	Princedom of Kochin
+KOC	a_new_world	PDU	Princedom of Cochin
 MLB	a_new_world	MLB	Tribal Kingdom of Kangleipak
 HAD	a_new_world	HAD	Princedom of Hadoti
 NGA	a_new_world	NAU	Nawabate of Nagaur
 RMP	a_new_world	RMP	Sultanate of Rohilkhand
 LDK	a_new_world	MAR	Tribal Kingdom of Ladakh
-BGL	a_new_world	BGL	Princedom of Bagelkhand
+BGL	a_new_world	BGK	Princedom of Bagelkhand
 JFN	a_new_world	JFN	Princedom of Jaffna
 PTA	a_new_world	PTA	Kingdom of Patiala
 GHR	a_new_world	GWL	Princedom of Garhwal
 CHD	a_new_world	CHD	Chiefdom of Chanda
 NGP	a_new_world	NGP	Chiefdom of Jharkhand
 JAJ	a_new_world	JAJ	Nawabate of Habsan
-TRT	a_new_world	TRT	Princedom of Tirhuti
+TRT	a_new_world	ONW	Princedom of Tirhuti
 CMP	a_new_world	CMP	Princedom of Rewa Kantha
 BGA	a_new_world	BGL	Princedom of Baglana
-TPR	a_new_world	TPR	Chiefdom of Tripura
+TPR	a_new_world	TWI	Chiefdom of Twipra
 SDY	a_new_world	CUT	Chiefdom of Sadiya
 BHA	a_new_world	BHA	Bharathi Empire
 YOR	a_new_world	RDY	Princedom of Andhra
@@ -2689,7 +2691,7 @@ DGL	a_new_world	DGL	Sultanate of the Maldives
 MBL	a_new_world	BHP	Chiefdom of Bishnupur
 SKK	a_new_world	SKK	Kingdom of Sikkim
 IDR	a_new_world	IDR	Princedom of Idar
-JLV	a_new_world	JLV	Chiefdom of Jhalavad
+JLV	a_new_world	JLW	Chiefdom of Jhalawad
 PTL	a_new_world	PLT	Princedom of Palitana
 NVR	a_new_world	NVR	Chiefdom of Navanagar
 RJK	a_new_world	RJK	Chiefdom of Rajkot
@@ -2703,7 +2705,7 @@ RTT	a_new_world	RTP	Chiefdom of Ratanpur
 KLH	a_new_world	KLH	Chiefdom of Kalahandi
 KJH	a_new_world	KJH	Chiefdom of Keonhjar
 PRD	a_new_world	PRD	Chiefdom of Parlakhimidi
-JPR	a_new_world	JPR	Chiefdom of Jeypore
+JPR	a_new_world	JPO	Chiefdom of Nandapur
 SRG	a_new_world	SRG	Chiefdom of Surguja
 KND	a_new_world	KAY	Princedom of Kandy
 TLG	a_new_world	TLG	Princedom of Telingana
@@ -2726,14 +2728,14 @@ HSA	a_new_world	HSA	Hanseatic League
 SMO	a_new_world	SMO	Principality of Smolensk
 NZH	a_new_world	NZH	Principality of Nizhny Novgorod
 KOJ	a_new_world	KOJ	Kingdom of Jerusalem
-MSA	a_new_world	MSA	Sultanate of Malacca
+MSA	a_new_world	MSA	Sultanate of Malaya
 HIN	a_new_world	HIN	Hindustani Empire
 ABE	a_new_world	SOK	Abenaki Tribe
 APA	a_new_world	APA	Apache Tribe
 ASI	a_new_world	ASI	Assiniboine Tribe
 BLA	a_new_world	BLA	Blackfoot Tribe
 CAD	a_new_world	KDW	Kadawdaachuh Tribe
-CHI	a_new_world	CHI	Chickasha Tribe
+CHI	a_new_world	CHS	Chickasha Tribe
 CHO	a_new_world	CHC	Chahta Tribe
 CHY	a_new_world	TTS	Cheyenne Tribe
 COM	a_new_world	COM	Comanche Tribe
@@ -2785,7 +2787,7 @@ MYA	a_new_world	MYA	Möng Yang
 PRK	a_new_world	PRK	Sultanate of Perak
 MMA	a_new_world	MMA	Möng Mao
 MKA	a_new_world	MKA	Möng Kawng
-MPA	a_new_world	MPA	Möng Pai
+MPA	a_new_world	MGP	Möng Pai
 MNI	a_new_world	MNI_buddhist	Möng Nai
 KAL	a_new_world	KAL	State of Kale
 HSI	a_new_world	HSI	Hsipaw State
@@ -2820,7 +2822,7 @@ PLB	a_new_world	PLB	Kingdom of Palembang
 PSA	a_new_world	PSA	Sultanate of Pasai
 SAK	a_new_world	SAK	Sultanate of Siak
 SUN	a_new_world	SUN	Kingdom of Sunda
-KUT	a_new_world	KUT	Kingdom of Kutai
+KUT	a_new_world	KKG	Kingdom of Kutai Kartanegara
 BNJ	a_new_world	BNJ	Kingdom of Banjar
 LFA	a_new_world	LFA	Grand Republic of Lanfang
 LNO	a_new_world	LNO	Grand Barangay of Lanao
@@ -2828,7 +2830,7 @@ LUW	a_new_world	LUW	Duchy of Luwu
 MGD	a_new_world	MGD	Duchy of Wenduling
 TER	a_new_world	TER	Emirate of Ternate
 TID	a_new_world	TID	Emirate of Tidore
-MAS	a_new_world	MAS	Barangay of Madya-as
+MAS	a_new_world	MDY	Barangay of Madya-as
 PGS	a_new_world	PGS	Grand Barangay of Pangasinan
 TDO	a_new_world	TDO	Grand Barangay of Tondo
 MNA	a_new_world	MNA	Barangay of Maynila
@@ -2849,7 +2851,7 @@ GUA	a_new_world	NDV	Guarani Tribe
 CUA	a_new_world	CUA	Charrua Tribe
 WKA	a_new_world	WAN	Kingdom of Wanka
 CYA	a_new_world	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	a_new_world	CLA	Kingdom of Qulla
+CLA	a_new_world	QUL	Kingdom of Qulla
 CRA	a_new_world	CRA	Kingdom of Charka
 PCJ	a_new_world	PCJ	Kingdom of Paka Jaqis
 ARW	a_new_world	ARW	Arawak Tribe
@@ -2874,7 +2876,7 @@ LIP	a_new_world	LIP	Lipan Tribe
 CHT	a_new_world	CHT	Kuchkabal of Chorti
 MIS	a_new_world	MIS	Miskito Tribe
 TAI	a_new_world	TAI	Tairona Tribe
-CNP	a_new_world	CNP	Kuchkabal of Can Pech
+CNP	a_new_world	CPH	Kuchkabal of Can Pech
 TON	a_new_world	TPN	Altepetl Federation of Tecpatitlan
 YAQ	a_new_world	YAQ	Yaqui Tribe
 YKT	a_new_world	YKT	Yokuts Tribe
@@ -2896,7 +2898,7 @@ TTL	a_new_world	TTL	Republic of the Three Leagues
 OPL	a_new_world	OPL	County of Opole
 GLG	a_new_world	GLO	County of Głogów
 BLG	a_new_world	BLG	Republic of Bologna
-PDV	a_new_world	PDV	Republic of Padua
+PDV	a_new_world	PAD	Republic of Padua
 SZO	a_new_world	SAL	County of Saluzzo
 SPL	a_new_world	SPL	Duchy of Spoleto
 WOL	a_new_world	WOL	County of Pomerania-Wolgast
@@ -2966,7 +2968,7 @@ KAA	a_new_world	KAU	Tribal Kingdom of Kaua'i
 TOG	a_new_world	TOG	Tribal Kingdom of Tonga
 SAM	a_new_world	SAM	Tribal Kingdom of Samoa
 VIT	a_new_world	VIT	Tribal Kingdom of Viti
-VIL	a_new_world	VIL	Chiefdom of Vili
+VIL	a_new_world	VIL	Chiefdom of Viti Levu
 VNL	a_new_world	TOV	Chiefdom of Vanua Levu
 LAI	a_new_world	LAI	Chiefdom of Lau
 ALT	a_new_world	YMS	Yamasee Tribe
@@ -3023,13 +3025,14 @@ MSG	a_new_world	MSG	Missisage Tribe
 WCY	a_new_world	WCY	Wichiyena Tribe
 LAK	a_new_world	LKT	Lakota Tribe
 INN	a_new_world	INN	Innu Tribe
-WAM	a_new_world	WAM	Waima Tribe
+WAM	a_new_world	WAM	Wampanoag Tribe
 AGQ	a_new_world	WSK	Algonquin Tribe
 JMN	a_new_world	JMN	Kingdom of Jan Mayen
 ROM	a_new_world	ROM	Roman Empire
 SYN	a_new_world	SYN	Imperial Synthetic Machine Intelligence
 ISR	a_new_world	ISR	Kingdom of Israel
 ALV	a_new_world	ALV	Kingdom of the Algarve
+ANJ	a_new_world	VLS	Appanage of Anjou
 ARS	a_new_world	ARS_ancient	Duchy of Arles
 BRL	a_new_world	BRL	Duchy of Brunswick-Lüneburg
 CIL	a_new_world	CIL_rampant	Kingdom of Cilicia
@@ -3137,7 +3140,7 @@ TYR	league_of_cambrai	TYR	Kingdom of Tyrone
 WLS	league_of_cambrai	WLS_glyndwr	Duchy of Cymru
 NOL	league_of_cambrai	NOL_ancient	Kingdom of Northumberland
 GBR	league_of_cambrai	GBR_no_fleurs	Kingdom of Great Britain
-AVE	league_of_cambrai	AVE	Angevin Kingdom
+AVE	league_of_cambrai	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	league_of_cambrai	MTH	Kingdom of Meath
 ULS	league_of_cambrai	ULS_escutcheon	Earldom of Ulster
 DMS	league_of_cambrai	DMS	Earldom of Desmond
@@ -3278,7 +3281,7 @@ LON	league_of_cambrai	LON	Kingdom of León
 ADU	league_of_cambrai	ADU	Sultanate of Al-'Andalus
 VAL	league_of_cambrai	VAL	Kingdom of Valencia
 ASU	league_of_cambrai	ATS	Kingdom of Asturias
-MJO	league_of_cambrai	MJO	Kingdom of Mallorca
+MJO	league_of_cambrai	MLL_castle	Kingdom of Mallorca
 AQU	league_of_cambrai	AQU	Prince-Archbishopric of Aquileia
 ETR	league_of_cambrai	ETR	Kingdom of Etruria
 FER	league_of_cambrai	FER_quarterly	County of Ferrara
@@ -3321,7 +3324,7 @@ KAZ	league_of_cambrai	KZN	Horde of Kazan
 MOS	league_of_cambrai	MOS	Grand Principality of Muscovy
 NOV	league_of_cambrai	NOV	Lord Republic of Novgorod
 PSK	league_of_cambrai	PSK	Republic of Pskov
-QAS	league_of_cambrai	QAS	Qasim Horde
+QAS	league_of_cambrai	QAM	Qasim Horde
 RUS	league_of_cambrai	RUS	Russian Tsardom
 RYA	league_of_cambrai	RYA	Principality of Ryazan
 TVE	league_of_cambrai	TVE	Principality of Tver
@@ -3346,7 +3349,7 @@ ARD	league_of_cambrai	ARD	Sheikhdom of Ardalan
 BHT	league_of_cambrai	BHT	Sheikhdom of Soran
 DAW	league_of_cambrai	DWS	Emirate of Dawasir
 ERE	league_of_cambrai	ERE	Beylik of the Eretnids
-FAD	league_of_cambrai	FAD	Sheikhdom of Āl Faḍl
+FAD	league_of_cambrai	FDL	Sheikhdom of Āl Faḍl
 GRM	league_of_cambrai	GRM	Beylik of the Germiyanids
 HDR	league_of_cambrai	KTH	Sultanate of Kathiri
 HED	league_of_cambrai	MEC	Sharifate of Hejaz
@@ -3404,7 +3407,7 @@ MRK	league_of_cambrai	MRK	Emirate of Marrakesh
 KZH	league_of_cambrai	KAZ	Kazakh Khanate
 KHI	league_of_cambrai	KHI	Sultanate of Khiva
 SHY	league_of_cambrai	UZB	Shaybanid Khanate
-KOK	league_of_cambrai	KOK	Sultanate of Fergāna
+KOK	league_of_cambrai	TIA	Sultanate of Fergāna
 BUK	league_of_cambrai	BUK	Sultanate of Bukhara
 AFG	league_of_cambrai	TIK	Timurid Emirate of Kabul
 KHO	league_of_cambrai	TIG	Timurid Emirate of Nīshāpūr
@@ -3425,7 +3428,7 @@ BPI	league_of_cambrai	BIP	Sheikhdom of Biya-pas
 FRS	league_of_cambrai	TIF	Timurid Emirate of Shīrāz
 KRM	league_of_cambrai	KRM	Sheikhdom of Kerman
 YZD	league_of_cambrai	YZD	Sheikhdom of Yazd
-ISF	league_of_cambrai	ISF	Sheikhdom of Isfahan
+ISF	league_of_cambrai	TIP	Sheikhdom of Isfahān
 TBR	league_of_cambrai	TBR	Sheikhdom of Tabriz
 BSR	league_of_cambrai	BSR	Emirate of Basra
 MGR	league_of_cambrai	MGR	Sheikhdom of Maregheh
@@ -3436,7 +3439,7 @@ CHM	league_of_cambrai	CHM	Kingdom of Chimu
 CRE	league_of_cambrai	MCG	Creek Tribe
 HUR	league_of_cambrai	HUR	Huron Tribe
 INC	league_of_cambrai	INC	Kingdom of Inca
-IRO	league_of_cambrai	IRO	Iroquois Tribe
+IRO	league_of_cambrai	IRO	Haudenosaunee Tribe
 MAY	league_of_cambrai	MAY	Maya Great League
 SHA	league_of_cambrai	SHA	Shawnee Tribe
 ZAP	league_of_cambrai	ZAP	Altepetl Federation of Zaachila
@@ -3469,7 +3472,7 @@ GUR	league_of_cambrai	GUR	Tribal Kingdom of Fada N'gourma
 TEN	league_of_cambrai	TEN	Tribal Kingdom of Tenkodogo
 OGD	league_of_cambrai	OGD	Sultanate of Ogaadeen
 ZUL	league_of_cambrai	NGU	Tribal Kingdom of Zulu
-SOM	league_of_cambrai	SOM	Sultanate of Sōma
+SOM	league_of_cambrai	SOM	Sultanate of Somalia
 AKS	league_of_cambrai	AKS	Aksumite Empire
 GZI	league_of_cambrai	ZMW	Tribal Kingdom of Zimbabwe
 NBI	league_of_cambrai	NUB	Tribal Kingdom of Nubia
@@ -3496,7 +3499,7 @@ DAM	league_of_cambrai	DAM	Princedom of Damot
 HDY	league_of_cambrai	HDY	Emirate of Hadiya
 SOA	league_of_cambrai	SOA	Shewan Empire
 JJI	league_of_cambrai	JJI	Tribal Kingdom of Janjiro
-ABB	league_of_cambrai	ABB	Malikate of Dongola
+ABB	league_of_cambrai	DON	Malikate of Dongola
 TYO	league_of_cambrai	TYO	Tribal Kingdom of Tyo
 SYO	league_of_cambrai	SYO	Tribal Kingdom of Soyo
 KSJ	league_of_cambrai	KSJ	Tribal Kingdom of Kasanje
@@ -3525,7 +3528,7 @@ MIR	league_of_cambrai	MIR	Chiefdom of Imerina
 SKA	league_of_cambrai	SKA	Chiefdom of Sakalava
 BTS	league_of_cambrai	BTS	Chiefdom of Betsimisaraka
 MFY	league_of_cambrai	MFY	Chiefdom of Mahafaly
-ANT	league_of_cambrai	ANT	Malikate of Antemoro
+ANT	league_of_cambrai	ATM	Malikate of Antemoro
 ANN	league_of_cambrai	DAI	Kingdom of Annam
 ARK	league_of_cambrai	ARK	Sultanate of Mrauk U
 ATJ	league_of_cambrai	ATJ	Emirate of Aceh
@@ -3555,7 +3558,7 @@ OUC	league_of_cambrai	OUC	Domain of the Ōuchi
 SBA	league_of_cambrai	SBA	Domain of the Shiba
 SMZ	league_of_cambrai	SMZ	Domain of the Shimazu
 TKD	league_of_cambrai	TKD	Domain of the Takeda
-TKG	league_of_cambrai	TKG	Domain of the Tokugawa
+TKG	league_of_cambrai	MTU	Domain of the Matsudaira
 UES	league_of_cambrai	UES	Domain of the Uesugi
 YMN	league_of_cambrai	YMN	Domain of the Yamana
 RFR	league_of_cambrai	NBU	Domain of the Nanbu
@@ -3574,7 +3577,7 @@ SHN	league_of_cambrai	SHN	Domain of the Shōni
 STK	league_of_cambrai	STK	Domain of the Satake
 TKI	league_of_cambrai	TKI	Domain of the Toki
 UTN	league_of_cambrai	UTN	Domain of the Utsunomiya
-TTI	league_of_cambrai	TTI	Domain of the Tsutsui
+TTI	league_of_cambrai	TSU	Domain of the Tsutsui
 KHA	league_of_cambrai	IMP	Mongol Horde
 KHM	league_of_cambrai	KHM	Kingdom of Khmer
 KOR	league_of_cambrai	JOE	Kingdom of Joseon
@@ -3583,12 +3586,12 @@ LUA	league_of_cambrai	LUA	Kingdom of Luang Prabang
 LXA	league_of_cambrai	MUA	Kingdom of Lan Xang
 MAJ	league_of_cambrai	MAJ	Kingdom of Majapahit
 MCH	league_of_cambrai	MCH	Manchu Tribe
-MKS	league_of_cambrai	MKS	Duchy of Makassar
+MKS	league_of_cambrai	GOW	Duchy of Gowa
 MLC	league_of_cambrai	MLC	Sultanate of Malacca
 MNG	league_of_cambrai	CHI_Ming_dragon	Great Míng
 MTR	league_of_cambrai	MTR	Sultanate of Mataram
 OIR	league_of_cambrai	OIR	Oirat Khanate
-PAT	league_of_cambrai	PAT	Emirate of Pattani
+PAT	league_of_cambrai	PTI	Emirate of Pattani
 PEG	league_of_cambrai	PEG	Kingdom of Pegu
 QNG	league_of_cambrai	CHI	Great Qīng
 RYU	league_of_cambrai	RYU	Kingdom of Ryūkyū
@@ -3603,7 +3606,7 @@ CZH	league_of_cambrai	CZH	Kingdom of Zhou
 CSH	league_of_cambrai	CSH	Kingdom of Shùn
 CXI	league_of_cambrai	CXI	Kingdom of Xī
 YUA	league_of_cambrai	YUA	Great Yuan
-FRM	league_of_cambrai	FRM	Kingdom of Tûng-nèn
+FRM	league_of_cambrai	CTG	Kingdom of Tûng-nèn
 ILK	league_of_cambrai	ILK	Sultanate of the Hülegü Ulus
 KLM	league_of_cambrai	KLM	Kalmyk Khanate
 MGE	league_of_cambrai	MGE	Mongol Khāghānate
@@ -3621,7 +3624,7 @@ HMI	league_of_cambrai	HMI	Kara Del Horde
 ZUN	league_of_cambrai	ZUN	Dzungar Khanate
 KAS	league_of_cambrai	YKD	Yarkand Dughlats
 CHH	league_of_cambrai	CHH	Chahari Khanate
-KSD	league_of_cambrai	KSD	Khoshuud Khanate
+KSD	league_of_cambrai	KHO	Khoshut Khanate
 SYG	league_of_cambrai	SRY	Yugur Khanate
 UTS	league_of_cambrai	RIN	Chiefdom of the Rinpungpa
 KAM	league_of_cambrai	KHP	Chiefdom of Kham
@@ -3681,35 +3684,35 @@ KLN	league_of_cambrai	KLN	Princedom of Keladi
 KHD	league_of_cambrai	KDH	Nawabate of Khandesh
 ODH	league_of_cambrai	ODH	Sultanate of Oudh
 VND	league_of_cambrai	VND	Princedom of Venad
-MAB	league_of_cambrai	MAB	Princedom of Calicut
+MAB	league_of_cambrai	ZMR	Princedom of Kozhikode
 MEW	league_of_cambrai	MEA	Nawabate of Mewat
-BDA	league_of_cambrai	BDA	Kingdom of Breda
+BDA	league_of_cambrai	BDA	Kingdom of Baroda
 BST	league_of_cambrai	BST	Chiefdom of Bastar
 BHU	league_of_cambrai	LMN	Grand Holy State of Lho Mon
 BND	league_of_cambrai	BND	Princedom of Bundelkhand
 CEY	league_of_cambrai	KTE	Kingdom of Kotte
 JSL	league_of_cambrai	JSL	Princedom of Jaisalmer
-KAC	league_of_cambrai	KAC	Chiefdom of Kachar
+KAC	league_of_cambrai	DIM	Chiefdom of Dimasa
 KMT	league_of_cambrai	KMT	Princedom of Koch
 KGR	league_of_cambrai	KGR	Princedom of Kangra
 KAT	league_of_cambrai	KUT	Chiefdom of Kutch
-KOC	league_of_cambrai	KOC	Princedom of Kochin
+KOC	league_of_cambrai	PDU	Princedom of Cochin
 MLB	league_of_cambrai	MLB	Tribal Kingdom of Kangleipak
 HAD	league_of_cambrai	HAD	Princedom of Hadoti
 NGA	league_of_cambrai	NAU	Nawabate of Nagaur
 RMP	league_of_cambrai	RMP	Sultanate of Rohilkhand
 LDK	league_of_cambrai	MAR	Tribal Kingdom of Ladakh
-BGL	league_of_cambrai	BGL	Princedom of Bagelkhand
+BGL	league_of_cambrai	BGK	Princedom of Bagelkhand
 JFN	league_of_cambrai	JFN	Princedom of Jaffna
 PTA	league_of_cambrai	PTA	Kingdom of Patiala
 GHR	league_of_cambrai	GWL	Princedom of Garhwal
 CHD	league_of_cambrai	CHD	Chiefdom of Chanda
 NGP	league_of_cambrai	NGP	Chiefdom of Jharkhand
 JAJ	league_of_cambrai	JAJ	Nawabate of Habsan
-TRT	league_of_cambrai	TRT	Princedom of Tirhuti
+TRT	league_of_cambrai	ONW	Princedom of Tirhuti
 CMP	league_of_cambrai	CMP	Princedom of Rewa Kantha
 BGA	league_of_cambrai	BGL	Princedom of Baglana
-TPR	league_of_cambrai	TPR	Chiefdom of Tripura
+TPR	league_of_cambrai	TWI	Chiefdom of Twipra
 SDY	league_of_cambrai	CUT	Chiefdom of Sadiya
 BHA	league_of_cambrai	BHA	Bharathi Empire
 YOR	league_of_cambrai	RDY	Princedom of Andhra
@@ -3717,7 +3720,7 @@ DGL	league_of_cambrai	DGL	Sultanate of the Maldives
 MBL	league_of_cambrai	BHP	Chiefdom of Bishnupur
 SKK	league_of_cambrai	SKK	Kingdom of Sikkim
 IDR	league_of_cambrai	IDR	Princedom of Idar
-JLV	league_of_cambrai	JLV	Chiefdom of Jhalavad
+JLV	league_of_cambrai	JLW	Chiefdom of Jhalawad
 PTL	league_of_cambrai	PLT	Princedom of Palitana
 NVR	league_of_cambrai	NVR	Chiefdom of Navanagar
 RJK	league_of_cambrai	RJK	Chiefdom of Rajkot
@@ -3731,7 +3734,7 @@ RTT	league_of_cambrai	RTP	Chiefdom of Ratanpur
 KLH	league_of_cambrai	KLH	Chiefdom of Kalahandi
 KJH	league_of_cambrai	KJH	Chiefdom of Keonhjar
 PRD	league_of_cambrai	PRD	Chiefdom of Parlakhimidi
-JPR	league_of_cambrai	JPR	Chiefdom of Jeypore
+JPR	league_of_cambrai	JPO	Chiefdom of Nandapur
 SRG	league_of_cambrai	SRG	Chiefdom of Surguja
 KND	league_of_cambrai	KAY	Princedom of Kandy
 TLG	league_of_cambrai	TLG	Princedom of Telingana
@@ -3754,14 +3757,14 @@ HSA	league_of_cambrai	HSA	Hanseatic League
 SMO	league_of_cambrai	SMO	Principality of Smolensk
 NZH	league_of_cambrai	NZH	Principality of Nizhny Novgorod
 KOJ	league_of_cambrai	KOJ	Kingdom of Jerusalem
-MSA	league_of_cambrai	MSA	Sultanate of Malacca
+MSA	league_of_cambrai	MSA	Sultanate of Malaya
 HIN	league_of_cambrai	HIN	Hindustani Empire
 ABE	league_of_cambrai	SOK	Abenaki Tribe
 APA	league_of_cambrai	APA	Apache Tribe
 ASI	league_of_cambrai	ASI	Assiniboine Tribe
 BLA	league_of_cambrai	BLA	Blackfoot Tribe
 CAD	league_of_cambrai	KDW	Kadawdaachuh Tribe
-CHI	league_of_cambrai	CHI	Chickasha Tribe
+CHI	league_of_cambrai	CHS	Chickasha Tribe
 CHO	league_of_cambrai	CHC	Chahta Tribe
 CHY	league_of_cambrai	TTS	Cheyenne Tribe
 COM	league_of_cambrai	COM	Comanche Tribe
@@ -3813,7 +3816,7 @@ MYA	league_of_cambrai	MYA	Möng Yang
 PRK	league_of_cambrai	PRK	Sultanate of Perak
 MMA	league_of_cambrai	MMA	Möng Mao
 MKA	league_of_cambrai	MKA	Möng Kawng
-MPA	league_of_cambrai	MPA	Möng Pai
+MPA	league_of_cambrai	MGP	Möng Pai
 MNI	league_of_cambrai	MNI_buddhist	Möng Nai
 KAL	league_of_cambrai	KAL	State of Kale
 HSI	league_of_cambrai	HSI	Hsipaw State
@@ -3848,7 +3851,7 @@ PLB	league_of_cambrai	PLB	Kingdom of Palembang
 PSA	league_of_cambrai	PSA	Sultanate of Pasai
 SAK	league_of_cambrai	SAK	Sultanate of Siak
 SUN	league_of_cambrai	SUN	Kingdom of Sunda
-KUT	league_of_cambrai	KUT	Kingdom of Kutai
+KUT	league_of_cambrai	KKG	Kingdom of Kutai Kartanegara
 BNJ	league_of_cambrai	BNJ	Kingdom of Banjar
 LFA	league_of_cambrai	LFA	Grand Republic of Lanfang
 LNO	league_of_cambrai	LNO	Grand Barangay of Lanao
@@ -3856,7 +3859,7 @@ LUW	league_of_cambrai	LUW	Duchy of Luwu
 MGD	league_of_cambrai	MGD	Duchy of Wenduling
 TER	league_of_cambrai	TER	Emirate of Ternate
 TID	league_of_cambrai	TID	Emirate of Tidore
-MAS	league_of_cambrai	MAS	Barangay of Madya-as
+MAS	league_of_cambrai	MDY	Barangay of Madya-as
 PGS	league_of_cambrai	PGS	Grand Barangay of Pangasinan
 TDO	league_of_cambrai	TDO	Grand Barangay of Tondo
 MNA	league_of_cambrai	MNA	Barangay of Maynila
@@ -3877,7 +3880,7 @@ GUA	league_of_cambrai	NDV	Guarani Tribe
 CUA	league_of_cambrai	CUA	Charrua Tribe
 WKA	league_of_cambrai	WAN	Kingdom of Wanka
 CYA	league_of_cambrai	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	league_of_cambrai	CLA	Kingdom of Qulla
+CLA	league_of_cambrai	QUL	Kingdom of Qulla
 CRA	league_of_cambrai	CRA	Kingdom of Charka
 PCJ	league_of_cambrai	PCJ	Kingdom of Paka Jaqis
 ARW	league_of_cambrai	ARW	Arawak Tribe
@@ -3902,7 +3905,7 @@ LIP	league_of_cambrai	LIP	Lipan Tribe
 CHT	league_of_cambrai	CHT	Kuchkabal of Chorti
 MIS	league_of_cambrai	MIS	Miskito Tribe
 TAI	league_of_cambrai	TAI	Tairona Tribe
-CNP	league_of_cambrai	CNP	Kuchkabal of Can Pech
+CNP	league_of_cambrai	CPH	Kuchkabal of Can Pech
 TON	league_of_cambrai	TPN	Altepetl Federation of Tecpatitlan
 YAQ	league_of_cambrai	YAQ	Yaqui Tribe
 YKT	league_of_cambrai	YKT	Yokuts Tribe
@@ -3924,7 +3927,7 @@ TTL	league_of_cambrai	TTL	Republic of the Three Leagues
 OPL	league_of_cambrai	OPL	County of Opole
 GLG	league_of_cambrai	GLO	County of Głogów
 BLG	league_of_cambrai	BLG	Republic of Bologna
-PDV	league_of_cambrai	PDV	Republic of Padua
+PDV	league_of_cambrai	PAD	Republic of Padua
 SZO	league_of_cambrai	SAL	County of Saluzzo
 SPL	league_of_cambrai	SPL	Duchy of Spoleto
 WOL	league_of_cambrai	WOL	County of Pomerania-Wolgast
@@ -3994,7 +3997,7 @@ KAA	league_of_cambrai	KAU	Tribal Kingdom of Kaua'i
 TOG	league_of_cambrai	TOG	Tribal Kingdom of Tonga
 SAM	league_of_cambrai	SAM	Tribal Kingdom of Samoa
 VIT	league_of_cambrai	VIT	Tribal Kingdom of Viti
-VIL	league_of_cambrai	VIL	Chiefdom of Vili
+VIL	league_of_cambrai	VIL	Chiefdom of Viti Levu
 VNL	league_of_cambrai	TOV	Chiefdom of Vanua Levu
 LAI	league_of_cambrai	LAI	Chiefdom of Lau
 ALT	league_of_cambrai	YMS	Yamasee Tribe
@@ -4051,13 +4054,14 @@ MSG	league_of_cambrai	MSG	Missisage Tribe
 WCY	league_of_cambrai	WCY	Wichiyena Tribe
 LAK	league_of_cambrai	LKT	Lakota Tribe
 INN	league_of_cambrai	INN	Innu Tribe
-WAM	league_of_cambrai	WAM	Waima Tribe
+WAM	league_of_cambrai	WAM	Wampanoag Tribe
 AGQ	league_of_cambrai	WSK	Algonquin Tribe
 JMN	league_of_cambrai	JMN	Kingdom of Jan Mayen
 ROM	league_of_cambrai	ROM	Roman Empire
 SYN	league_of_cambrai	SYN	Imperial Synthetic Machine Intelligence
 ISR	league_of_cambrai	ISR	Kingdom of Israel
 ALV	league_of_cambrai	ALV	Kingdom of the Algarve
+ANJ	league_of_cambrai	VLS	Appanage of Anjou
 ARS	league_of_cambrai	ARS_ancient	Duchy of Arles
 BRL	league_of_cambrai	BRL	Duchy of Brunswick-Lüneburg
 CIL	league_of_cambrai	CIL_rampant	Kingdom of Cilicia
@@ -4165,7 +4169,7 @@ TYR	eighty_years_war	TYR	Kingdom of Tyrone
 WLS	eighty_years_war	WLS_glyndwr	Duchy of Cymru
 NOL	eighty_years_war	NOL_ancient	Kingdom of Northumberland
 GBR	eighty_years_war	GBR_no_fleurs	Kingdom of Great Britain
-AVE	eighty_years_war	AVE	Angevin Kingdom
+AVE	eighty_years_war	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	eighty_years_war	MTH	Kingdom of Meath
 ULS	eighty_years_war	ULS_escutcheon	Earldom of Ulster
 DMS	eighty_years_war	DMS	Earldom of Desmond
@@ -4306,7 +4310,7 @@ LON	eighty_years_war	LON	Kingdom of León
 ADU	eighty_years_war	ADU	Sultanate of Al-'Andalus
 VAL	eighty_years_war	VAL	Kingdom of Valencia
 ASU	eighty_years_war	ATS	Kingdom of Asturias
-MJO	eighty_years_war	MJO	Kingdom of Mallorca
+MJO	eighty_years_war	MLL_castle	Kingdom of Mallorca
 AQU	eighty_years_war	AQU	Prince-Archbishopric of Aquileia
 ETR	eighty_years_war	ETR	Kingdom of Etruria
 FER	eighty_years_war	FER_quarterly	County of Ferrara
@@ -4349,7 +4353,7 @@ KAZ	eighty_years_war	KZN	Horde of Kazan
 MOS	eighty_years_war	MOS	Grand Principality of Muscovy
 NOV	eighty_years_war	NOV	Lord Republic of Novgorod
 PSK	eighty_years_war	PSK	Republic of Pskov
-QAS	eighty_years_war	QAS	Qasim Horde
+QAS	eighty_years_war	QAM	Qasim Horde
 RUS	eighty_years_war	RUS	Russian Tsardom
 RYA	eighty_years_war	RYA	Principality of Ryazan
 TVE	eighty_years_war	TVE	Principality of Tver
@@ -4374,7 +4378,7 @@ ARD	eighty_years_war	ARD	Sheikhdom of Ardalan
 BHT	eighty_years_war	BHT	Sheikhdom of Soran
 DAW	eighty_years_war	DWS	Emirate of Dawasir
 ERE	eighty_years_war	ERE	Beylik of the Eretnids
-FAD	eighty_years_war	FAD	Sheikhdom of Āl Faḍl
+FAD	eighty_years_war	FDL	Sheikhdom of Āl Faḍl
 GRM	eighty_years_war	GRM	Beylik of the Germiyanids
 HDR	eighty_years_war	KTH	Sultanate of Kathiri
 HED	eighty_years_war	MEC	Sharifate of Hejaz
@@ -4432,7 +4436,7 @@ MRK	eighty_years_war	MRK	Emirate of Marrakesh
 KZH	eighty_years_war	KAZ	Kazakh Khanate
 KHI	eighty_years_war	KHI	Sultanate of Khiva
 SHY	eighty_years_war	UZB	Shaybanid Khanate
-KOK	eighty_years_war	KOK	Sultanate of Fergāna
+KOK	eighty_years_war	TIA	Sultanate of Fergāna
 BUK	eighty_years_war	BUK	Sultanate of Bukhara
 AFG	eighty_years_war	TIK	Timurid Emirate of Kabul
 KHO	eighty_years_war	TIG	Timurid Emirate of Nīshāpūr
@@ -4453,7 +4457,7 @@ BPI	eighty_years_war	BIP	Sheikhdom of Biya-pas
 FRS	eighty_years_war	TIF	Timurid Emirate of Shīrāz
 KRM	eighty_years_war	KRM	Sheikhdom of Kerman
 YZD	eighty_years_war	YZD	Sheikhdom of Yazd
-ISF	eighty_years_war	ISF	Sheikhdom of Isfahan
+ISF	eighty_years_war	TIP	Sheikhdom of Isfahān
 TBR	eighty_years_war	TBR	Sheikhdom of Tabriz
 BSR	eighty_years_war	BSR	Emirate of Basra
 MGR	eighty_years_war	MGR	Sheikhdom of Maregheh
@@ -4464,7 +4468,7 @@ CHM	eighty_years_war	CHM	Kingdom of Chimu
 CRE	eighty_years_war	MCG	Creek Tribe
 HUR	eighty_years_war	HUR	Huron Tribe
 INC	eighty_years_war	INC	Kingdom of Inca
-IRO	eighty_years_war	IRO	Iroquois Tribe
+IRO	eighty_years_war	IRO	Haudenosaunee Tribe
 MAY	eighty_years_war	MAY	Maya Great League
 SHA	eighty_years_war	SHA	Shawnee Tribe
 ZAP	eighty_years_war	ZAP	Altepetl Federation of Zaachila
@@ -4497,7 +4501,7 @@ GUR	eighty_years_war	GUR	Tribal Kingdom of Fada N'gourma
 TEN	eighty_years_war	TEN	Tribal Kingdom of Tenkodogo
 OGD	eighty_years_war	OGD	Sultanate of Ogaadeen
 ZUL	eighty_years_war	NGU	Tribal Kingdom of Zulu
-SOM	eighty_years_war	SOM	Sultanate of Sōma
+SOM	eighty_years_war	SOM	Sultanate of Somalia
 AKS	eighty_years_war	AKS	Aksumite Empire
 GZI	eighty_years_war	ZMW	Tribal Kingdom of Zimbabwe
 NBI	eighty_years_war	NUB	Tribal Kingdom of Nubia
@@ -4524,7 +4528,7 @@ DAM	eighty_years_war	DAM	Princedom of Damot
 HDY	eighty_years_war	HDY	Emirate of Hadiya
 SOA	eighty_years_war	SOA	Shewan Empire
 JJI	eighty_years_war	JJI	Tribal Kingdom of Janjiro
-ABB	eighty_years_war	ABB	Malikate of Dongola
+ABB	eighty_years_war	DON	Malikate of Dongola
 TYO	eighty_years_war	TYO	Tribal Kingdom of Tyo
 SYO	eighty_years_war	SYO	Tribal Kingdom of Soyo
 KSJ	eighty_years_war	KSJ	Tribal Kingdom of Kasanje
@@ -4553,7 +4557,7 @@ MIR	eighty_years_war	MIR	Chiefdom of Imerina
 SKA	eighty_years_war	SKA	Chiefdom of Sakalava
 BTS	eighty_years_war	BTS	Chiefdom of Betsimisaraka
 MFY	eighty_years_war	MFY	Chiefdom of Mahafaly
-ANT	eighty_years_war	ANT	Malikate of Antemoro
+ANT	eighty_years_war	ATM	Malikate of Antemoro
 ANN	eighty_years_war	DAI	Kingdom of Annam
 ARK	eighty_years_war	ARK	Sultanate of Mrauk U
 ATJ	eighty_years_war	ATJ	Emirate of Aceh
@@ -4583,7 +4587,7 @@ OUC	eighty_years_war	OUC	Domain of the Ōuchi
 SBA	eighty_years_war	SBA	Domain of the Shiba
 SMZ	eighty_years_war	SMZ	Domain of the Shimazu
 TKD	eighty_years_war	TKD	Domain of the Takeda
-TKG	eighty_years_war	TKG	Domain of the Tokugawa
+TKG	eighty_years_war	MTU	Domain of the Matsudaira
 UES	eighty_years_war	UES	Domain of the Uesugi
 YMN	eighty_years_war	YMN	Domain of the Yamana
 RFR	eighty_years_war	NBU	Domain of the Nanbu
@@ -4602,7 +4606,7 @@ SHN	eighty_years_war	SHN	Domain of the Shōni
 STK	eighty_years_war	STK	Domain of the Satake
 TKI	eighty_years_war	TKI	Domain of the Toki
 UTN	eighty_years_war	UTN	Domain of the Utsunomiya
-TTI	eighty_years_war	TTI	Domain of the Tsutsui
+TTI	eighty_years_war	TSU	Domain of the Tsutsui
 KHA	eighty_years_war	IMP	Mongol Horde
 KHM	eighty_years_war	KHM	Kingdom of Khmer
 KOR	eighty_years_war	JOE	Kingdom of Joseon
@@ -4611,12 +4615,12 @@ LUA	eighty_years_war	LUA	Kingdom of Luang Prabang
 LXA	eighty_years_war	MUA	Kingdom of Lan Xang
 MAJ	eighty_years_war	MAJ	Kingdom of Majapahit
 MCH	eighty_years_war	MCH	Manchu Tribe
-MKS	eighty_years_war	MKS	Duchy of Makassar
+MKS	eighty_years_war	GOW	Duchy of Gowa
 MLC	eighty_years_war	MLC	Sultanate of Malacca
 MNG	eighty_years_war	CHI_Ming_dragon	Great Míng
 MTR	eighty_years_war	MTR	Sultanate of Mataram
 OIR	eighty_years_war	OIR	Oirat Khanate
-PAT	eighty_years_war	PAT	Emirate of Pattani
+PAT	eighty_years_war	PTI	Emirate of Pattani
 PEG	eighty_years_war	PEG	Kingdom of Pegu
 QNG	eighty_years_war	CHI	Great Qīng
 RYU	eighty_years_war	RYU	Kingdom of Ryūkyū
@@ -4631,7 +4635,7 @@ CZH	eighty_years_war	CZH	Kingdom of Zhou
 CSH	eighty_years_war	CSH	Kingdom of Shùn
 CXI	eighty_years_war	CXI	Kingdom of Xī
 YUA	eighty_years_war	YUA	Great Yuan
-FRM	eighty_years_war	FRM	Kingdom of Tûng-nèn
+FRM	eighty_years_war	CTG	Kingdom of Tûng-nèn
 ILK	eighty_years_war	ILK	Sultanate of the Hülegü Ulus
 KLM	eighty_years_war	KLM	Kalmyk Khanate
 MGE	eighty_years_war	MGE	Mongol Khāghānate
@@ -4649,7 +4653,7 @@ HMI	eighty_years_war	HMI	Kara Del Horde
 ZUN	eighty_years_war	ZUN	Dzungar Khanate
 KAS	eighty_years_war	YKD	Emirate of Yarkand
 CHH	eighty_years_war	CHH	Chahari Khanate
-KSD	eighty_years_war	KSD	Khoshuud Khanate
+KSD	eighty_years_war	KHO	Khoshut Khanate
 SYG	eighty_years_war	SRY	Yugur Khanate
 UTS	eighty_years_war	RIN	Chiefdom of Tsang
 KAM	eighty_years_war	KHP	Chiefdom of Kham
@@ -4709,35 +4713,35 @@ KLN	eighty_years_war	KLN	Princedom of Keladi
 KHD	eighty_years_war	KDH	Nawabate of Khandesh
 ODH	eighty_years_war	ODH	Sultanate of Oudh
 VND	eighty_years_war	VND	Princedom of Venad
-MAB	eighty_years_war	MAB	Princedom of Calicut
+MAB	eighty_years_war	ZMR	Princedom of Kozhikode
 MEW	eighty_years_war	MEA	Nawabate of Mewat
-BDA	eighty_years_war	BDA	Kingdom of Breda
+BDA	eighty_years_war	BDA	Kingdom of Baroda
 BST	eighty_years_war	BST	Chiefdom of Bastar
 BHU	eighty_years_war	LMN	Grand Holy State of Lho Mon
 BND	eighty_years_war	BND	Princedom of Bundelkhand
 CEY	eighty_years_war	KTE	Kingdom of Kotte
 JSL	eighty_years_war	JSL	Princedom of Jaisalmer
-KAC	eighty_years_war	KAC	Chiefdom of Kachar
+KAC	eighty_years_war	DIM	Chiefdom of Dimasa
 KMT	eighty_years_war	KMT	Princedom of Koch
 KGR	eighty_years_war	KGR	Princedom of Kangra
 KAT	eighty_years_war	KUT	Chiefdom of Kutch
-KOC	eighty_years_war	KOC	Princedom of Kochin
+KOC	eighty_years_war	PDU	Princedom of Cochin
 MLB	eighty_years_war	MLB	Chiefdom of Kangleipak
 HAD	eighty_years_war	HAD	Princedom of Hadoti
 NGA	eighty_years_war	NAU	Nawabate of Nagaur
 RMP	eighty_years_war	RMP	Sultanate of Rohilkhand
 LDK	eighty_years_war	MAR	Tribal Kingdom of Ladakh
-BGL	eighty_years_war	BGL	Princedom of Bagelkhand
+BGL	eighty_years_war	BGK	Princedom of Bagelkhand
 JFN	eighty_years_war	JFN	Princedom of Jaffna
 PTA	eighty_years_war	PTA	Kingdom of Patiala
 GHR	eighty_years_war	GWL	Princedom of Garhwal
 CHD	eighty_years_war	CHD	Chiefdom of Chanda
 NGP	eighty_years_war	NGP	Chiefdom of Jharkhand
 JAJ	eighty_years_war	JAJ	Nawabate of Habsan
-TRT	eighty_years_war	TRT	Princedom of Tirhuti
+TRT	eighty_years_war	ONW	Princedom of Tirhuti
 CMP	eighty_years_war	CMP	Princedom of Rewa Kantha
 BGA	eighty_years_war	BGL	Princedom of Baglana
-TPR	eighty_years_war	TPR	Chiefdom of Tripura
+TPR	eighty_years_war	TWI	Chiefdom of Twipra
 SDY	eighty_years_war	CUT	Chiefdom of Sadiya
 BHA	eighty_years_war	BHA	Bharathi Empire
 YOR	eighty_years_war	RDY	Princedom of Andhra
@@ -4745,7 +4749,7 @@ DGL	eighty_years_war	DGL	Sultanate of the Maldives
 MBL	eighty_years_war	BHP	Chiefdom of Bishnupur
 SKK	eighty_years_war	SKK	Kingdom of Sikkim
 IDR	eighty_years_war	IDR	Princedom of Idar
-JLV	eighty_years_war	JLV	Chiefdom of Jhalavad
+JLV	eighty_years_war	JLW	Chiefdom of Jhalawad
 PTL	eighty_years_war	PLT	Princedom of Palitana
 NVR	eighty_years_war	NVR	Chiefdom of Navanagar
 RJK	eighty_years_war	RJK	Chiefdom of Rajkot
@@ -4759,7 +4763,7 @@ RTT	eighty_years_war	RTP	Chiefdom of Ratanpur
 KLH	eighty_years_war	KLH	Chiefdom of Kalahandi
 KJH	eighty_years_war	KJH	Chiefdom of Keonhjar
 PRD	eighty_years_war	PRD	Chiefdom of Parlakhimidi
-JPR	eighty_years_war	JPR	Chiefdom of Jeypore
+JPR	eighty_years_war	JPO	Chiefdom of Nandapur
 SRG	eighty_years_war	SRG	Chiefdom of Surguja
 KND	eighty_years_war	KAY	Princedom of Kandy
 TLG	eighty_years_war	TLG	Princedom of Telingana
@@ -4782,14 +4786,14 @@ HSA	eighty_years_war	HSA	Hanseatic League
 SMO	eighty_years_war	SMO	Principality of Smolensk
 NZH	eighty_years_war	NZH	Principality of Nizhny Novgorod
 KOJ	eighty_years_war	KOJ	Kingdom of Jerusalem
-MSA	eighty_years_war	MSA	Sultanate of Malacca
+MSA	eighty_years_war	MSA	Sultanate of Malaya
 HIN	eighty_years_war	HIN	Hindustani Empire
 ABE	eighty_years_war	SOK	Abenaki Tribe
 APA	eighty_years_war	APA	Apache Tribe
 ASI	eighty_years_war	ASI	Assiniboine Tribe
 BLA	eighty_years_war	BLA	Blackfoot Tribe
 CAD	eighty_years_war	KDW	Kadawdaachuh Tribe
-CHI	eighty_years_war	CHI	Chickasha Tribe
+CHI	eighty_years_war	CHS	Chickasha Tribe
 CHO	eighty_years_war	CHC	Chahta Tribe
 CHY	eighty_years_war	TTS	Cheyenne Tribe
 COM	eighty_years_war	COM	Comanche Tribe
@@ -4841,7 +4845,7 @@ MYA	eighty_years_war	MYA	Möng Yang
 PRK	eighty_years_war	PRK	Sultanate of Perak
 MMA	eighty_years_war	MMA	Möng Mao
 MKA	eighty_years_war	MKA	Möng Kawng
-MPA	eighty_years_war	MPA	Möng Pai
+MPA	eighty_years_war	MGP	Möng Pai
 MNI	eighty_years_war	MNI_buddhist	Möng Nai
 KAL	eighty_years_war	KAL	State of Kale
 HSI	eighty_years_war	HSI	Hsipaw State
@@ -4876,7 +4880,7 @@ PLB	eighty_years_war	PLB	Kingdom of Palembang
 PSA	eighty_years_war	PSA	Sultanate of Pasai
 SAK	eighty_years_war	SAK	Sultanate of Siak
 SUN	eighty_years_war	SUN	Kingdom of Sunda
-KUT	eighty_years_war	KUT	Kingdom of Kutai
+KUT	eighty_years_war	KKG	Kingdom of Kutai Kartanegara
 BNJ	eighty_years_war	BNJ	Sultanate of Banjar
 LFA	eighty_years_war	LFA	Grand Republic of Lanfang
 LNO	eighty_years_war	LNO	Grand Barangay of Lanao
@@ -4884,7 +4888,7 @@ LUW	eighty_years_war	LUW	Duchy of Luwu
 MGD	eighty_years_war	MGD	Emirate of Wenduling
 TER	eighty_years_war	TER	Emirate of Ternate
 TID	eighty_years_war	TID	Emirate of Tidore
-MAS	eighty_years_war	MAS	Barangay of Madya-as
+MAS	eighty_years_war	MDY	Barangay of Madya-as
 PGS	eighty_years_war	PGS	Grand Barangay of Pangasinan
 TDO	eighty_years_war	TDO	Grand Barangay of Tondo
 MNA	eighty_years_war	MNA	Barangay of Maynila
@@ -4905,7 +4909,7 @@ GUA	eighty_years_war	NDV	Guarani Tribe
 CUA	eighty_years_war	CUA	Charrua Tribe
 WKA	eighty_years_war	WAN	Kingdom of Wanka
 CYA	eighty_years_war	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	eighty_years_war	CLA	Kingdom of Qulla
+CLA	eighty_years_war	QUL	Kingdom of Qulla
 CRA	eighty_years_war	CRA	Kingdom of Charka
 PCJ	eighty_years_war	PCJ	Kingdom of Paka Jaqis
 ARW	eighty_years_war	ARW	Arawak Tribe
@@ -4930,7 +4934,7 @@ LIP	eighty_years_war	LIP	Lipan Tribe
 CHT	eighty_years_war	CHT	Kuchkabal of Chorti
 MIS	eighty_years_war	MIS	Miskito Tribe
 TAI	eighty_years_war	TAI	Tairona Tribe
-CNP	eighty_years_war	CNP	Kuchkabal of Can Pech
+CNP	eighty_years_war	CPH	Kuchkabal of Can Pech
 TON	eighty_years_war	TPN	Altepetl Federation of Tecpatitlan
 YAQ	eighty_years_war	YAQ	Yaqui Tribe
 YKT	eighty_years_war	YKT	Yokuts Tribe
@@ -4952,7 +4956,7 @@ TTL	eighty_years_war	TTL	Republic of the Three Leagues
 OPL	eighty_years_war	OPL	County of Opole
 GLG	eighty_years_war	GLO	County of Głogów
 BLG	eighty_years_war	BLG	Republic of Bologna
-PDV	eighty_years_war	PDV	Republic of Padua
+PDV	eighty_years_war	PAD	Republic of Padua
 SZO	eighty_years_war	SAL	County of Saluzzo
 SPL	eighty_years_war	SPL	Duchy of Spoleto
 WOL	eighty_years_war	WOL	County of Pomerania-Wolgast
@@ -5022,7 +5026,7 @@ KAA	eighty_years_war	KAU	Tribal Kingdom of Kaua'i
 TOG	eighty_years_war	TOG	Tribal Kingdom of Tonga
 SAM	eighty_years_war	SAM	Tribal Kingdom of Samoa
 VIT	eighty_years_war	VIT	Tribal Kingdom of Viti
-VIL	eighty_years_war	VIL	Chiefdom of Vili
+VIL	eighty_years_war	VIL	Chiefdom of Viti Levu
 VNL	eighty_years_war	TOV	Chiefdom of Vanua Levu
 LAI	eighty_years_war	LAI	Chiefdom of Lau
 ALT	eighty_years_war	YMS	Yamasee Tribe
@@ -5079,13 +5083,14 @@ MSG	eighty_years_war	MSG	Missisage Tribe
 WCY	eighty_years_war	WCY	Wichiyena Tribe
 LAK	eighty_years_war	LKT	Lakota Tribe
 INN	eighty_years_war	INN	Innu Tribe
-WAM	eighty_years_war	WAM	Waima Tribe
+WAM	eighty_years_war	WAM	Wampanoag Tribe
 AGQ	eighty_years_war	WSK	Algonquin Tribe
 JMN	eighty_years_war	JMN	Kingdom of Jan Mayen
 ROM	eighty_years_war	ROM	Roman Empire
 SYN	eighty_years_war	SYN	Imperial Synthetic Machine Intelligence
 ISR	eighty_years_war	ISR	Kingdom of Israel
 ALV	eighty_years_war	ALV	Kingdom of the Algarve
+ANJ	eighty_years_war	VLS	Appanage of Anjou
 ARS	eighty_years_war	ARS_ancient	Duchy of Arles
 BRL	eighty_years_war	BRL	Duchy of Brunswick-Lüneburg
 CIL	eighty_years_war	CIL_rampant	Kingdom of Cilicia
@@ -5193,7 +5198,7 @@ TYR	thirty_years_war	TYR	Kingdom of Tyrone
 WLS	thirty_years_war	WLS_glyndwr	Duchy of Cymru
 NOL	thirty_years_war	NOL_ancient	Kingdom of Northumberland
 GBR	thirty_years_war	GBR_no_fleurs	Kingdom of Great Britain
-AVE	thirty_years_war	AVE	Angevin Kingdom
+AVE	thirty_years_war	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	thirty_years_war	MTH	Kingdom of Meath
 ULS	thirty_years_war	ULS_escutcheon	Earldom of Ulster
 DMS	thirty_years_war	DMS	Earldom of Desmond
@@ -5334,7 +5339,7 @@ LON	thirty_years_war	LON	Kingdom of León
 ADU	thirty_years_war	ADU	Sultanate of Al-'Andalus
 VAL	thirty_years_war	VAL	Kingdom of Valencia
 ASU	thirty_years_war	ATS	Kingdom of Asturias
-MJO	thirty_years_war	MJO	Kingdom of Mallorca
+MJO	thirty_years_war	MLL_castle	Kingdom of Mallorca
 AQU	thirty_years_war	AQU	Prince-Archbishopric of Aquileia
 ETR	thirty_years_war	ETR	Kingdom of Etruria
 FER	thirty_years_war	FER_quarterly	County of Ferrara
@@ -5377,7 +5382,7 @@ KAZ	thirty_years_war	KZN	Horde of Kazan
 MOS	thirty_years_war	MOS	Grand Principality of Muscovy
 NOV	thirty_years_war	NOV	Lord Republic of Novgorod
 PSK	thirty_years_war	PSK	Republic of Pskov
-QAS	thirty_years_war	QAS	Qasim Horde
+QAS	thirty_years_war	QAM	Qasim Horde
 RUS	thirty_years_war	RUS	Russian Tsardom
 RYA	thirty_years_war	RYA	Principality of Ryazan
 TVE	thirty_years_war	TVE	Principality of Tver
@@ -5402,7 +5407,7 @@ ARD	thirty_years_war	ARD	Sheikhdom of Ardalan
 BHT	thirty_years_war	BHT	Sheikhdom of Soran
 DAW	thirty_years_war	DWS	Emirate of Dawasir
 ERE	thirty_years_war	ERE	Beylik of the Eretnids
-FAD	thirty_years_war	FAD	Sheikhdom of Āl Faḍl
+FAD	thirty_years_war	FDL	Sheikhdom of Āl Faḍl
 GRM	thirty_years_war	GRM	Beylik of the Germiyanids
 HDR	thirty_years_war	KTH	Sultanate of Kathiri
 HED	thirty_years_war	MEC	Sharifate of Hejaz
@@ -5460,7 +5465,7 @@ MRK	thirty_years_war	MRK	Emirate of Marrakesh
 KZH	thirty_years_war	KAZ	Kazakh Khanate
 KHI	thirty_years_war	KHI	Sultanate of Khiva
 SHY	thirty_years_war	UZB	Shaybanid Khanate
-KOK	thirty_years_war	KOK	Sultanate of Fergāna
+KOK	thirty_years_war	TIA	Sultanate of Fergāna
 BUK	thirty_years_war	BUK	Sultanate of Bukhara
 AFG	thirty_years_war	TIK	Timurid Emirate of Kabul
 KHO	thirty_years_war	TIG	Timurid Emirate of Nīshāpūr
@@ -5481,7 +5486,7 @@ BPI	thirty_years_war	BIP	Sheikhdom of Biya-pas
 FRS	thirty_years_war	TIF	Timurid Emirate of Shīrāz
 KRM	thirty_years_war	KRM	Sheikhdom of Kerman
 YZD	thirty_years_war	YZD	Sheikhdom of Yazd
-ISF	thirty_years_war	ISF	Sheikhdom of Isfahan
+ISF	thirty_years_war	TIP	Sheikhdom of Isfahān
 TBR	thirty_years_war	TBR	Sheikhdom of Tabriz
 BSR	thirty_years_war	BSR	Emirate of Basra
 MGR	thirty_years_war	MGR	Sheikhdom of Maregheh
@@ -5492,7 +5497,7 @@ CHM	thirty_years_war	CHM	Kingdom of Chimu
 CRE	thirty_years_war	MCG	Creek Tribe
 HUR	thirty_years_war	HUR	Huron Tribe
 INC	thirty_years_war	INC	Kingdom of Inca
-IRO	thirty_years_war	IRO	Iroquois Tribe
+IRO	thirty_years_war	IRO	Haudenosaunee Tribe
 MAY	thirty_years_war	MAY	Maya Great League
 SHA	thirty_years_war	SHA	Shawnee Tribe
 ZAP	thirty_years_war	ZAP	Altepetl Federation of Zaachila
@@ -5525,7 +5530,7 @@ GUR	thirty_years_war	GUR	Tribal Kingdom of Fada N'gourma
 TEN	thirty_years_war	TEN	Tribal Kingdom of Tenkodogo
 OGD	thirty_years_war	OGD	Sultanate of Ogaadeen
 ZUL	thirty_years_war	NGU	Tribal Kingdom of Zulu
-SOM	thirty_years_war	SOM	Sultanate of Sōma
+SOM	thirty_years_war	SOM	Sultanate of Somalia
 AKS	thirty_years_war	AKS	Aksumite Empire
 GZI	thirty_years_war	ZMW	Tribal Kingdom of Zimbabwe
 NBI	thirty_years_war	NUB	Tribal Kingdom of Nubia
@@ -5552,7 +5557,7 @@ DAM	thirty_years_war	DAM	Princedom of Damot
 HDY	thirty_years_war	HDY	Emirate of Hadiya
 SOA	thirty_years_war	SOA	Shewan Empire
 JJI	thirty_years_war	JJI	Tribal Kingdom of Janjiro
-ABB	thirty_years_war	ABB	Malikate of Dongola
+ABB	thirty_years_war	DON	Malikate of Dongola
 TYO	thirty_years_war	TYO	Tribal Kingdom of Tyo
 SYO	thirty_years_war	SYO	Tribal Kingdom of Soyo
 KSJ	thirty_years_war	KSJ	Tribal Kingdom of Kasanje
@@ -5581,7 +5586,7 @@ MIR	thirty_years_war	MIR	Chiefdom of Imerina
 SKA	thirty_years_war	SKA	Chiefdom of Sakalava
 BTS	thirty_years_war	BTS	Chiefdom of Betsimisaraka
 MFY	thirty_years_war	MFY	Chiefdom of Mahafaly
-ANT	thirty_years_war	ANT	Malikate of Antemoro
+ANT	thirty_years_war	ATM	Malikate of Antemoro
 ANN	thirty_years_war	DAI	Kingdom of Annam
 ARK	thirty_years_war	ARK	Sultanate of Mrauk U
 ATJ	thirty_years_war	ATJ	Emirate of Aceh
@@ -5611,7 +5616,7 @@ OUC	thirty_years_war	OUC	Domain of the Ōuchi
 SBA	thirty_years_war	SBA	Domain of the Shiba
 SMZ	thirty_years_war	SMZ	Domain of the Shimazu
 TKD	thirty_years_war	TKD	Domain of the Takeda
-TKG	thirty_years_war	TKG	Tokugawa Shogunate
+TKG	thirty_years_war	MTU	Matsudaira Shogunate
 UES	thirty_years_war	UES	Domain of the Uesugi
 YMN	thirty_years_war	YMN	Domain of the Yamana
 RFR	thirty_years_war	NBU	Domain of the Nanbu
@@ -5630,7 +5635,7 @@ SHN	thirty_years_war	SHN	Domain of the Shōni
 STK	thirty_years_war	STK	Domain of the Satake
 TKI	thirty_years_war	TKI	Domain of the Toki
 UTN	thirty_years_war	UTN	Domain of the Utsunomiya
-TTI	thirty_years_war	TTI	Domain of the Tsutsui
+TTI	thirty_years_war	TSU	Domain of the Tsutsui
 KHA	thirty_years_war	IMP	Mongol Horde
 KHM	thirty_years_war	KHM	Kingdom of Khmer
 KOR	thirty_years_war	JOE	Kingdom of Joseon
@@ -5639,12 +5644,12 @@ LUA	thirty_years_war	LUA	Kingdom of Luang Prabang
 LXA	thirty_years_war	MUA	Kingdom of Lan Xang
 MAJ	thirty_years_war	MAJ	Kingdom of Majapahit
 MCH	thirty_years_war	MCH	Manchu Tribe
-MKS	thirty_years_war	MKS	Emirate of Makassar
+MKS	thirty_years_war	GOW	Emirate of Gowa
 MLC	thirty_years_war	MLC	Sultanate of Malacca
 MNG	thirty_years_war	CHI_Ming_dragon	Great Míng
 MTR	thirty_years_war	MTR	Sultanate of Mataram
 OIR	thirty_years_war	OIR	Oirat Khanate
-PAT	thirty_years_war	PAT	Emirate of Pattani
+PAT	thirty_years_war	PTI	Emirate of Pattani
 PEG	thirty_years_war	PEG	Kingdom of Pegu
 QNG	thirty_years_war	CHI	Great Qīng
 RYU	thirty_years_war	RYU	Duchy of Ryūkyū
@@ -5659,7 +5664,7 @@ CZH	thirty_years_war	CZH	Kingdom of Zhou
 CSH	thirty_years_war	CSH	Kingdom of Shùn
 CXI	thirty_years_war	CXI	Kingdom of Xī
 YUA	thirty_years_war	YUA	Great Yuan
-FRM	thirty_years_war	FRM	Kingdom of Tûng-nèn
+FRM	thirty_years_war	CTG	Kingdom of Tûng-nèn
 ILK	thirty_years_war	ILK	Sultanate of the Hülegü Ulus
 KLM	thirty_years_war	KLM	Kalmyk Khanate
 MGE	thirty_years_war	MGE	Mongol Khāghānate
@@ -5677,7 +5682,7 @@ HMI	thirty_years_war	HMI	Kara Del Horde
 ZUN	thirty_years_war	ZUN	Dzungar Khanate
 KAS	thirty_years_war	YKD	Emirate of Yarkand
 CHH	thirty_years_war	CHH	Chahari Khanate
-KSD	thirty_years_war	KSD	Khoshuud Khanate
+KSD	thirty_years_war	KHO	Khoshut Khanate
 SYG	thirty_years_war	SRY	Yugur Khanate
 UTS	thirty_years_war	RIN	Chiefdom of Tsang
 KAM	thirty_years_war	KHP	Chiefdom of Kham
@@ -5737,35 +5742,35 @@ KLN	thirty_years_war	KLN	Princedom of Keladi
 KHD	thirty_years_war	KDH	Nawabate of Khandesh
 ODH	thirty_years_war	ODH	Sultanate of Oudh
 VND	thirty_years_war	VND	Princedom of Venad
-MAB	thirty_years_war	MAB	Princedom of Calicut
+MAB	thirty_years_war	ZMR	Princedom of Kozhikode
 MEW	thirty_years_war	MEA	Nawabate of Mewat
-BDA	thirty_years_war	BDA	Kingdom of Breda
+BDA	thirty_years_war	BDA	Kingdom of Baroda
 BST	thirty_years_war	BST	Chiefdom of Bastar
 BHU	thirty_years_war	LMN	Grand Holy State of Lho Mon
 BND	thirty_years_war	BND	Princedom of Bundelkhand
 CEY	thirty_years_war	KTE	Kingdom of Kotte
 JSL	thirty_years_war	JSL	Princedom of Jaisalmer
-KAC	thirty_years_war	KAC	Chiefdom of Kachar
+KAC	thirty_years_war	DIM	Chiefdom of Dimasa
 KMT	thirty_years_war	KMT	Princedom of Koch
 KGR	thirty_years_war	KGR	Princedom of Kangra
 KAT	thirty_years_war	KUT	Chiefdom of Kutch
-KOC	thirty_years_war	KOC	Princedom of Kochin
+KOC	thirty_years_war	PDU	Princedom of Cochin
 MLB	thirty_years_war	MLB	Tribal Kingdom of Kangleipak
 HAD	thirty_years_war	HAD	Princedom of Hadoti
 NGA	thirty_years_war	NAU	Nawabate of Nagaur
 RMP	thirty_years_war	RMP	Sultanate of Rohilkhand
 LDK	thirty_years_war	MAR	Tribal Kingdom of Ladakh
-BGL	thirty_years_war	BGL	Princedom of Bagelkhand
+BGL	thirty_years_war	BGK	Princedom of Bagelkhand
 JFN	thirty_years_war	JFN	Princedom of Jaffna
 PTA	thirty_years_war	PTA	Kingdom of Patiala
 GHR	thirty_years_war	GWL	Princedom of Garhwal
 CHD	thirty_years_war	CHD	Chiefdom of Chanda
 NGP	thirty_years_war	NGP	Chiefdom of Jharkhand
 JAJ	thirty_years_war	JAJ	Nawabate of Habsan
-TRT	thirty_years_war	TRT	Princedom of Tirhuti
+TRT	thirty_years_war	ONW	Princedom of Tirhuti
 CMP	thirty_years_war	CMP	Princedom of Rewa Kantha
 BGA	thirty_years_war	BGL	Princedom of Baglana
-TPR	thirty_years_war	TPR	Chiefdom of Tripura
+TPR	thirty_years_war	TWI	Chiefdom of Twipra
 SDY	thirty_years_war	CUT	Chiefdom of Sadiya
 BHA	thirty_years_war	BHA	Bharathi Empire
 YOR	thirty_years_war	RDY	Princedom of Andhra
@@ -5773,7 +5778,7 @@ DGL	thirty_years_war	DGL	Sultanate of the Maldives
 MBL	thirty_years_war	BHP	Chiefdom of Bishnupur
 SKK	thirty_years_war	SKK	Kingdom of Sikkim
 IDR	thirty_years_war	IDR	Princedom of Idar
-JLV	thirty_years_war	JLV	Chiefdom of Jhalavad
+JLV	thirty_years_war	JLW	Chiefdom of Jhalawad
 PTL	thirty_years_war	PLT	Princedom of Palitana
 NVR	thirty_years_war	NVR	Chiefdom of Navanagar
 RJK	thirty_years_war	RJK	Chiefdom of Rajkot
@@ -5787,7 +5792,7 @@ RTT	thirty_years_war	RTP	Chiefdom of Ratanpur
 KLH	thirty_years_war	KLH	Chiefdom of Kalahandi
 KJH	thirty_years_war	KJH	Chiefdom of Keonhjar
 PRD	thirty_years_war	PRD	Chiefdom of Parlakhimidi
-JPR	thirty_years_war	JPR	Chiefdom of Jeypore
+JPR	thirty_years_war	JPO	Chiefdom of Nandapur
 SRG	thirty_years_war	SRG	Chiefdom of Surguja
 KND	thirty_years_war	KAY	Princedom of Kandy
 TLG	thirty_years_war	TLG	Princedom of Telingana
@@ -5810,14 +5815,14 @@ HSA	thirty_years_war	HSA	Hanseatic League
 SMO	thirty_years_war	SMO	Principality of Smolensk
 NZH	thirty_years_war	NZH	Principality of Nizhny Novgorod
 KOJ	thirty_years_war	KOJ	Kingdom of Jerusalem
-MSA	thirty_years_war	MSA	Sultanate of Malacca
+MSA	thirty_years_war	MSA	Sultanate of Malaya
 HIN	thirty_years_war	HIN	Hindustani Empire
 ABE	thirty_years_war	SOK	Abenaki Tribe
 APA	thirty_years_war	APA	Apache Tribe
 ASI	thirty_years_war	ASI	Assiniboine Tribe
 BLA	thirty_years_war	BLA	Blackfoot Tribe
 CAD	thirty_years_war	KDW	Kadawdaachuh Tribe
-CHI	thirty_years_war	CHI	Chickasha Tribe
+CHI	thirty_years_war	CHS	Chickasha Tribe
 CHO	thirty_years_war	CHC	Chahta Tribe
 CHY	thirty_years_war	TTS	Cheyenne Tribe
 COM	thirty_years_war	COM	Comanche Tribe
@@ -5869,7 +5874,7 @@ MYA	thirty_years_war	MYA	Möng Yang
 PRK	thirty_years_war	PRK	Sultanate of Perak
 MMA	thirty_years_war	MMA	Möng Mao
 MKA	thirty_years_war	MKA	Möng Kawng
-MPA	thirty_years_war	MPA	Möng Pai
+MPA	thirty_years_war	MGP	Möng Pai
 MNI	thirty_years_war	MNI_buddhist	Möng Nai
 KAL	thirty_years_war	KAL	State of Kale
 HSI	thirty_years_war	HSI	Hsipaw State
@@ -5904,7 +5909,7 @@ PLB	thirty_years_war	PLB	Kingdom of Palembang
 PSA	thirty_years_war	PSA	Sultanate of Pasai
 SAK	thirty_years_war	SAK	Sultanate of Siak
 SUN	thirty_years_war	SUN	Kingdom of Sunda
-KUT	thirty_years_war	KUT	Kingdom of Kutai
+KUT	thirty_years_war	KKG	Kingdom of Kutai Kartanegara
 BNJ	thirty_years_war	BNJ	Sultanate of Banjar
 LFA	thirty_years_war	LFA	Grand Republic of Lanfang
 LNO	thirty_years_war	LNO	Grand Barangay of Lanao
@@ -5912,7 +5917,7 @@ LUW	thirty_years_war	LUW	Emirate of Luwu
 MGD	thirty_years_war	MGD	Emirate of Wenduling
 TER	thirty_years_war	TER	Emirate of Ternate
 TID	thirty_years_war	TID	Emirate of Tidore
-MAS	thirty_years_war	MAS	Barangay of Madya-as
+MAS	thirty_years_war	MDY	Barangay of Madya-as
 PGS	thirty_years_war	PGS	Grand Barangay of Pangasinan
 TDO	thirty_years_war	TDO	Grand Barangay of Tondo
 MNA	thirty_years_war	MNA	Barangay of Maynila
@@ -5933,7 +5938,7 @@ GUA	thirty_years_war	NDV	Guarani Tribe
 CUA	thirty_years_war	CUA	Charrua Tribe
 WKA	thirty_years_war	WAN	Kingdom of Wanka
 CYA	thirty_years_war	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	thirty_years_war	CLA	Kingdom of Qulla
+CLA	thirty_years_war	QUL	Kingdom of Qulla
 CRA	thirty_years_war	CRA	Kingdom of Charka
 PCJ	thirty_years_war	PCJ	Kingdom of Paka Jaqis
 ARW	thirty_years_war	ARW	Arawak Tribe
@@ -5958,7 +5963,7 @@ LIP	thirty_years_war	LIP	Lipan Tribe
 CHT	thirty_years_war	CHT	Kuchkabal of Chorti
 MIS	thirty_years_war	MIS	Miskito Tribe
 TAI	thirty_years_war	TAI	Tairona Tribe
-CNP	thirty_years_war	CNP	Kuchkabal of Can Pech
+CNP	thirty_years_war	CPH	Kuchkabal of Can Pech
 TON	thirty_years_war	TPN	Altepetl Federation of Tecpatitlan
 YAQ	thirty_years_war	YAQ	Yaqui Tribe
 YKT	thirty_years_war	YKT	Yokuts Tribe
@@ -5980,7 +5985,7 @@ TTL	thirty_years_war	TTL	Republic of the Three Leagues
 OPL	thirty_years_war	OPL	County of Opole
 GLG	thirty_years_war	GLO	County of Głogów
 BLG	thirty_years_war	BLG	Republic of Bologna
-PDV	thirty_years_war	PDV	Republic of Padua
+PDV	thirty_years_war	PAD	Republic of Padua
 SZO	thirty_years_war	SAL	County of Saluzzo
 SPL	thirty_years_war	SPL	Duchy of Spoleto
 WOL	thirty_years_war	WOL	County of Pomerania-Wolgast
@@ -6050,7 +6055,7 @@ KAA	thirty_years_war	KAU	Tribal Kingdom of Kaua'i
 TOG	thirty_years_war	TOG	Tribal Kingdom of Tonga
 SAM	thirty_years_war	SAM	Tribal Kingdom of Samoa
 VIT	thirty_years_war	VIT	Tribal Kingdom of Viti
-VIL	thirty_years_war	VIL	Chiefdom of Vili
+VIL	thirty_years_war	VIL	Chiefdom of Viti Levu
 VNL	thirty_years_war	TOV	Chiefdom of Vanua Levu
 LAI	thirty_years_war	LAI	Chiefdom of Lau
 ALT	thirty_years_war	YMS	Yamasee Tribe
@@ -6107,13 +6112,14 @@ MSG	thirty_years_war	MSG	Missisage Tribe
 WCY	thirty_years_war	WCY	Wichiyena Tribe
 LAK	thirty_years_war	LKT	Lakota Tribe
 INN	thirty_years_war	INN	Innu Tribe
-WAM	thirty_years_war	WAM	Waima Tribe
+WAM	thirty_years_war	WAM	Wampanoag Tribe
 AGQ	thirty_years_war	WSK	Algonquin Tribe
 JMN	thirty_years_war	JMN	Kingdom of Jan Mayen
 ROM	thirty_years_war	ROM	Roman Empire
 SYN	thirty_years_war	SYN	Imperial Synthetic Machine Intelligence
 ISR	thirty_years_war	ISR	Kingdom of Israel
 ALV	thirty_years_war	ALV	Kingdom of the Algarve
+ANJ	thirty_years_war	VLS	Appanage of Anjou
 ARS	thirty_years_war	ARS_ancient	Duchy of Arles
 BRL	thirty_years_war	BRL	Duchy of Brunswick-Lüneburg
 CIL	thirty_years_war	CIL_rampant	Kingdom of Cilicia
@@ -6221,7 +6227,7 @@ TYR	spanish_succession	TYR	Kingdom of Tyrone
 WLS	spanish_succession	WLS_glyndwr	Duchy of Cymru
 NOL	spanish_succession	NOL_ancient	Kingdom of Northumberland
 GBR	spanish_succession	GBR_no_fleurs	Kingdom of Great Britain
-AVE	spanish_succession	AVE	Angevin Kingdom
+AVE	spanish_succession	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	spanish_succession	MTH	Kingdom of Meath
 ULS	spanish_succession	ULS_escutcheon	Earldom of Ulster
 DMS	spanish_succession	DMS	Earldom of Desmond
@@ -6362,7 +6368,7 @@ LON	spanish_succession	LON	Kingdom of León
 ADU	spanish_succession	ADU	Sultanate of Al-'Andalus
 VAL	spanish_succession	VAL	Kingdom of Valencia
 ASU	spanish_succession	ATS	Kingdom of Asturias
-MJO	spanish_succession	MJO	Kingdom of Mallorca
+MJO	spanish_succession	MLL_castle	Kingdom of Mallorca
 AQU	spanish_succession	AQU	Prince-Archbishopric of Aquileia
 ETR	spanish_succession	ETR	Kingdom of Etruria
 FER	spanish_succession	FER_quarterly	County of Ferrara
@@ -6405,7 +6411,7 @@ KAZ	spanish_succession	KZN	Horde of Kazan
 MOS	spanish_succession	MOS	Grand Principality of Muscovy
 NOV	spanish_succession	NOV	Lord Republic of Novgorod
 PSK	spanish_succession	PSK	Republic of Pskov
-QAS	spanish_succession	QAS	Qasim Horde
+QAS	spanish_succession	QAM	Qasim Horde
 RUS	spanish_succession	RUS	Russian Tsardom
 RYA	spanish_succession	RYA	Principality of Ryazan
 TVE	spanish_succession	TVE	Principality of Tver
@@ -6430,7 +6436,7 @@ ARD	spanish_succession	ARD	Sheikhdom of Ardalan
 BHT	spanish_succession	BHT	Sheikhdom of Soran
 DAW	spanish_succession	DWS	Emirate of Dawasir
 ERE	spanish_succession	ERE	Beylik of the Eretnids
-FAD	spanish_succession	FAD	Sheikhdom of Āl Faḍl
+FAD	spanish_succession	FDL	Sheikhdom of Āl Faḍl
 GRM	spanish_succession	GRM	Beylik of the Germiyanids
 HDR	spanish_succession	KTH	Sultanate of Kathiri
 HED	spanish_succession	MEC	Sharifate of Hejaz
@@ -6488,7 +6494,7 @@ MRK	spanish_succession	MRK	Emirate of Marrakesh
 KZH	spanish_succession	KAZ	Kazakh Khanate
 KHI	spanish_succession	KHI	Sultanate of Khiva
 SHY	spanish_succession	UZB	Shaybanid Khanate
-KOK	spanish_succession	KOK	Sultanate of Fergāna
+KOK	spanish_succession	TIA	Sultanate of Fergāna
 BUK	spanish_succession	BUK	Sultanate of Bukhara
 AFG	spanish_succession	TIK	Timurid Emirate of Kabul
 KHO	spanish_succession	TIG	Timurid Emirate of Nīshāpūr
@@ -6509,7 +6515,7 @@ BPI	spanish_succession	BIP	Sheikhdom of Biya-pas
 FRS	spanish_succession	TIF	Timurid Emirate of Shīrāz
 KRM	spanish_succession	KRM	Sheikhdom of Kerman
 YZD	spanish_succession	YZD	Sheikhdom of Yazd
-ISF	spanish_succession	ISF	Sheikhdom of Isfahan
+ISF	spanish_succession	TIP	Sheikhdom of Isfahān
 TBR	spanish_succession	TBR	Sheikhdom of Tabriz
 BSR	spanish_succession	BSR	Emirate of Basra
 MGR	spanish_succession	MGR	Sheikhdom of Maregheh
@@ -6520,7 +6526,7 @@ CHM	spanish_succession	CHM	Kingdom of Chimu
 CRE	spanish_succession	MCG	Creek Tribe
 HUR	spanish_succession	HUR	Huron Tribe
 INC	spanish_succession	INC	Kingdom of Inca
-IRO	spanish_succession	IRO	Iroquois Tribe
+IRO	spanish_succession	IRO	Haudenosaunee Tribe
 MAY	spanish_succession	MAY	Maya Great League
 SHA	spanish_succession	SHA	Shawnee Tribe
 ZAP	spanish_succession	ZAP	Altepetl Federation of Zaachila
@@ -6553,7 +6559,7 @@ GUR	spanish_succession	GUR	Tribal Kingdom of Fada N'gourma
 TEN	spanish_succession	TEN	Tribal Kingdom of Tenkodogo
 OGD	spanish_succession	OGD	Sultanate of Ogaadeen
 ZUL	spanish_succession	NGU	Tribal Kingdom of Zulu
-SOM	spanish_succession	SOM	Sultanate of Sōma
+SOM	spanish_succession	SOM	Sultanate of Somalia
 AKS	spanish_succession	AKS	Aksumite Empire
 GZI	spanish_succession	ZMW	Tribal Kingdom of Zimbabwe
 NBI	spanish_succession	NUB	Tribal Kingdom of Nubia
@@ -6580,7 +6586,7 @@ DAM	spanish_succession	DAM	Princedom of Damot
 HDY	spanish_succession	HDY	Emirate of Hadiya
 SOA	spanish_succession	SOA	Shewan Empire
 JJI	spanish_succession	JJI	Tribal Kingdom of Janjiro
-ABB	spanish_succession	ABB	Malikate of Dongola
+ABB	spanish_succession	DON	Malikate of Dongola
 TYO	spanish_succession	TYO	Tribal Kingdom of Tyo
 SYO	spanish_succession	SYO	Tribal Kingdom of Soyo
 KSJ	spanish_succession	KSJ	Tribal Kingdom of Kasanje
@@ -6609,7 +6615,7 @@ MIR	spanish_succession	MIR	Chiefdom of Imerina
 SKA	spanish_succession	SKA	Chiefdom of Sakalava
 BTS	spanish_succession	BTS	Chiefdom of Betsimisaraka
 MFY	spanish_succession	MFY	Chiefdom of Mahafaly
-ANT	spanish_succession	ANT	Malikate of Antemoro
+ANT	spanish_succession	ATM	Malikate of Antemoro
 ANN	spanish_succession	DAI	Kingdom of Annam
 ARK	spanish_succession	ARK	Sultanate of Mrauk U
 ATJ	spanish_succession	ATJ	Emirate of Aceh
@@ -6639,7 +6645,7 @@ OUC	spanish_succession	OUC	Domain of the Ōuchi
 SBA	spanish_succession	SBA	Domain of the Shiba
 SMZ	spanish_succession	SMZ	Domain of the Shimazu
 TKD	spanish_succession	TKD	Domain of the Takeda
-TKG	spanish_succession	TKG	Tokugawa Shogunate
+TKG	spanish_succession	MTU	Matsudaira Shogunate
 UES	spanish_succession	UES	Domain of the Uesugi
 YMN	spanish_succession	YMN	Domain of the Yamana
 RFR	spanish_succession	NBU	Domain of the Nanbu
@@ -6658,7 +6664,7 @@ SHN	spanish_succession	SHN	Domain of the Shōni
 STK	spanish_succession	STK	Domain of the Satake
 TKI	spanish_succession	TKI	Domain of the Toki
 UTN	spanish_succession	UTN	Domain of the Utsunomiya
-TTI	spanish_succession	TTI	Domain of the Tsutsui
+TTI	spanish_succession	TSU	Domain of the Tsutsui
 KHA	spanish_succession	IMP	Mongol Horde
 KHM	spanish_succession	KHM	Kingdom of Khmer
 KOR	spanish_succession	JOE	Duchy of Joseon
@@ -6667,12 +6673,12 @@ LUA	spanish_succession	LUA	Kingdom of Luang Prabang
 LXA	spanish_succession	MUA	Kingdom of Lan Xang
 MAJ	spanish_succession	MAJ	Kingdom of Majapahit
 MCH	spanish_succession	MCH	Manchu Tribe
-MKS	spanish_succession	MKS	Emirate of Makassar
+MKS	spanish_succession	GOW	Emirate of Gowa
 MLC	spanish_succession	MLC	Sultanate of Malacca
 MNG	spanish_succession	CHI_Ming_dragon	Great Míng
 MTR	spanish_succession	MTR	Sultanate of Mataram
 OIR	spanish_succession	OIR	Oirat Khanate
-PAT	spanish_succession	PAT	Emirate of Pattani
+PAT	spanish_succession	PTI	Emirate of Pattani
 PEG	spanish_succession	PEG	Kingdom of Pegu
 QNG	spanish_succession	CHI	Great Qīng
 RYU	spanish_succession	RYU	Duchy of Ryūkyū
@@ -6687,7 +6693,7 @@ CZH	spanish_succession	CZH	Kingdom of Zhou
 CSH	spanish_succession	CSH	Kingdom of Shùn
 CXI	spanish_succession	CXI	Kingdom of Xī
 YUA	spanish_succession	YUA	Great Yuan
-FRM	spanish_succession	FRM	Kingdom of Tûng-nèn
+FRM	spanish_succession	CTG	Kingdom of Tûng-nèn
 ILK	spanish_succession	ILK	Sultanate of the Hülegü Ulus
 KLM	spanish_succession	KLM	Kalmyk Khanate
 MGE	spanish_succession	MGE	Mongol Khāghānate
@@ -6705,7 +6711,7 @@ HMI	spanish_succession	HMI	Kara Del Horde
 ZUN	spanish_succession	ZUN	Dzungar Khanate
 KAS	spanish_succession	YKD	Emirate of Yarkand
 CHH	spanish_succession	CHH	Chahari Khanate
-KSD	spanish_succession	KSD	Khoshuud Khanate
+KSD	spanish_succession	KHO	Khoshut Khanate
 SYG	spanish_succession	SRY	Yugur Khanate
 UTS	spanish_succession	RIN	High Theocracy of Tsang
 KAM	spanish_succession	KHP	Chiefdom of Kham
@@ -6765,35 +6771,35 @@ KLN	spanish_succession	KLN	Princedom of Keladi
 KHD	spanish_succession	KDH	Nawabate of Khandesh
 ODH	spanish_succession	ODH	Sultanate of Oudh
 VND	spanish_succession	VND	Princedom of Venad
-MAB	spanish_succession	MAB	Princedom of Calicut
+MAB	spanish_succession	ZMR	Princedom of Kozhikode
 MEW	spanish_succession	MEA	Princedom of Mewat
-BDA	spanish_succession	BDA	Kingdom of Breda
+BDA	spanish_succession	BDA	Kingdom of Baroda
 BST	spanish_succession	BST	Chiefdom of Bastar
 BHU	spanish_succession	LMN	Grand Holy State of Lho Mon
 BND	spanish_succession	BND	Princedom of Bundelkhand
 CEY	spanish_succession	KTE	Kingdom of Kotte
 JSL	spanish_succession	JSL	Princedom of Jaisalmer
-KAC	spanish_succession	KAC	Chiefdom of Kachar
+KAC	spanish_succession	DIM	Chiefdom of Dimasa
 KMT	spanish_succession	KMT	Princedom of Koch
 KGR	spanish_succession	KGR	Princedom of Kangra
 KAT	spanish_succession	KUT	Chiefdom of Kutch
-KOC	spanish_succession	KOC	Princedom of Kochin
+KOC	spanish_succession	PDU	Princedom of Cochin
 MLB	spanish_succession	MLB	Tribal Kingdom of Kangleipak
 HAD	spanish_succession	HAD	Princedom of Hadoti
 NGA	spanish_succession	NAU	Nawabate of Nagaur
 RMP	spanish_succession	RMP	Sultanate of Rohilkhand
 LDK	spanish_succession	MAR	Tribal Kingdom of Ladakh
-BGL	spanish_succession	BGL	Princedom of Bagelkhand
+BGL	spanish_succession	BGK	Princedom of Bagelkhand
 JFN	spanish_succession	JFN	Princedom of Jaffna
 PTA	spanish_succession	PTA	Kingdom of Patiala
 GHR	spanish_succession	GWL	Princedom of Garhwal
 CHD	spanish_succession	CHD	Chiefdom of Chanda
 NGP	spanish_succession	NGP	Chiefdom of Jharkhand
 JAJ	spanish_succession	JAJ	Nawabate of Habsan
-TRT	spanish_succession	TRT	Princedom of Tirhuti
+TRT	spanish_succession	ONW	Princedom of Tirhuti
 CMP	spanish_succession	CMP	Princedom of Rewa Kantha
 BGA	spanish_succession	BGL	Princedom of Baglana
-TPR	spanish_succession	TPR	Chiefdom of Tripura
+TPR	spanish_succession	TWI	Chiefdom of Twipra
 SDY	spanish_succession	CUT	Chiefdom of Sadiya
 BHA	spanish_succession	BHA	Bharathi Empire
 YOR	spanish_succession	RDY	Princedom of Andhra
@@ -6801,7 +6807,7 @@ DGL	spanish_succession	DGL	Sultanate of the Maldives
 MBL	spanish_succession	BHP	Chiefdom of Bishnupur
 SKK	spanish_succession	SKK	Kingdom of Sikkim
 IDR	spanish_succession	IDR	Princedom of Idar
-JLV	spanish_succession	JLV	Chiefdom of Jhalavad
+JLV	spanish_succession	JLW	Chiefdom of Jhalawad
 PTL	spanish_succession	PLT	Princedom of Palitana
 NVR	spanish_succession	NVR	Chiefdom of Navanagar
 RJK	spanish_succession	RJK	Chiefdom of Rajkot
@@ -6815,7 +6821,7 @@ RTT	spanish_succession	RTP	Chiefdom of Ratanpur
 KLH	spanish_succession	KLH	Chiefdom of Kalahandi
 KJH	spanish_succession	KJH	Chiefdom of Keonhjar
 PRD	spanish_succession	PRD	Chiefdom of Parlakhimidi
-JPR	spanish_succession	JPR	Chiefdom of Jeypore
+JPR	spanish_succession	JPO	Chiefdom of Nandapur
 SRG	spanish_succession	SRG	Chiefdom of Surguja
 KND	spanish_succession	KAY	Princedom of Kandy
 TLG	spanish_succession	TLG	Princedom of Telingana
@@ -6838,14 +6844,14 @@ HSA	spanish_succession	HSA	Hanseatic League
 SMO	spanish_succession	SMO	Principality of Smolensk
 NZH	spanish_succession	NZH	Principality of Nizhny Novgorod
 KOJ	spanish_succession	KOJ	Kingdom of Jerusalem
-MSA	spanish_succession	MSA	Sultanate of Malacca
+MSA	spanish_succession	MSA	Sultanate of Malaya
 HIN	spanish_succession	HIN	Hindustani Empire
 ABE	spanish_succession	SOK	Abenaki Tribe
 APA	spanish_succession	APA	Apache Tribe
 ASI	spanish_succession	ASI	Assiniboine Tribe
 BLA	spanish_succession	BLA	Blackfoot Tribe
 CAD	spanish_succession	KDW	Kadawdaachuh Tribe
-CHI	spanish_succession	CHI	Chickasha Tribe
+CHI	spanish_succession	CHS	Chickasha Tribe
 CHO	spanish_succession	CHC	Chahta Tribe
 CHY	spanish_succession	TTS	Cheyenne Tribe
 COM	spanish_succession	COM	Comanche Tribe
@@ -6897,7 +6903,7 @@ MYA	spanish_succession	MYA	Möng Yang
 PRK	spanish_succession	PRK	Sultanate of Perak
 MMA	spanish_succession	MMA	Möng Mao
 MKA	spanish_succession	MKA	Möng Kawng
-MPA	spanish_succession	MPA	Möng Pai
+MPA	spanish_succession	MGP	Möng Pai
 MNI	spanish_succession	MNI_buddhist	Möng Nai
 KAL	spanish_succession	KAL	State of Kale
 HSI	spanish_succession	HSI	Hsipaw State
@@ -6932,7 +6938,7 @@ PLB	spanish_succession	PLB	Sultanate of Palembang
 PSA	spanish_succession	PSA	Sultanate of Pasai
 SAK	spanish_succession	SAK	Sultanate of Siak
 SUN	spanish_succession	SUN	Kingdom of Sunda
-KUT	spanish_succession	KUT	Kingdom of Kutai
+KUT	spanish_succession	KKG	Kingdom of Kutai Kartanegara
 BNJ	spanish_succession	BNJ	Sultanate of Banjar
 LFA	spanish_succession	LFA	Grand Republic of Lanfang
 LNO	spanish_succession	LNO	Grand Barangay of Lanao
@@ -6940,7 +6946,7 @@ LUW	spanish_succession	LUW	Emirate of Luwu
 MGD	spanish_succession	MGD	Emirate of Wenduling
 TER	spanish_succession	TER	Emirate of Ternate
 TID	spanish_succession	TID	Emirate of Tidore
-MAS	spanish_succession	MAS	Barangay of Madya-as
+MAS	spanish_succession	MDY	Barangay of Madya-as
 PGS	spanish_succession	PGS	Grand Barangay of Pangasinan
 TDO	spanish_succession	TDO	Grand Barangay of Tondo
 MNA	spanish_succession	MNA	Barangay of Maynila
@@ -6961,7 +6967,7 @@ GUA	spanish_succession	NDV	Guarani Tribe
 CUA	spanish_succession	CUA	Charrua Tribe
 WKA	spanish_succession	WAN	Kingdom of Wanka
 CYA	spanish_succession	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	spanish_succession	CLA	Kingdom of Qulla
+CLA	spanish_succession	QUL	Kingdom of Qulla
 CRA	spanish_succession	CRA	Kingdom of Charka
 PCJ	spanish_succession	PCJ	Kingdom of Paka Jaqis
 ARW	spanish_succession	ARW	Arawak Tribe
@@ -6986,7 +6992,7 @@ LIP	spanish_succession	LIP	Lipan Tribe
 CHT	spanish_succession	CHT	Kuchkabal of Chorti
 MIS	spanish_succession	MIS	Miskito Tribe
 TAI	spanish_succession	TAI	Tairona Tribe
-CNP	spanish_succession	CNP	Kuchkabal of Can Pech
+CNP	spanish_succession	CPH	Kuchkabal of Can Pech
 TON	spanish_succession	TPN	Altepetl Federation of Tecpatitlan
 YAQ	spanish_succession	YAQ	Yaqui Tribe
 YKT	spanish_succession	YKT	Yokuts Tribe
@@ -7008,7 +7014,7 @@ TTL	spanish_succession	TTL	Republic of the Three Leagues
 OPL	spanish_succession	OPL	County of Opole
 GLG	spanish_succession	GLO	County of Głogów
 BLG	spanish_succession	BLG	Republic of Bologna
-PDV	spanish_succession	PDV	Republic of Padua
+PDV	spanish_succession	PAD	Republic of Padua
 SZO	spanish_succession	SAL	County of Saluzzo
 SPL	spanish_succession	SPL	Duchy of Spoleto
 WOL	spanish_succession	WOL	County of Pomerania-Wolgast
@@ -7078,7 +7084,7 @@ KAA	spanish_succession	KAU	Tribal Kingdom of Kaua'i
 TOG	spanish_succession	TOG	Tribal Kingdom of Tonga
 SAM	spanish_succession	SAM	Tribal Kingdom of Samoa
 VIT	spanish_succession	VIT	Tribal Kingdom of Viti
-VIL	spanish_succession	VIL	Chiefdom of Vili
+VIL	spanish_succession	VIL	Chiefdom of Viti Levu
 VNL	spanish_succession	TOV	Chiefdom of Vanua Levu
 LAI	spanish_succession	LAI	Chiefdom of Lau
 ALT	spanish_succession	YMS	Yamasee Tribe
@@ -7135,13 +7141,14 @@ MSG	spanish_succession	MSG	Missisage Tribe
 WCY	spanish_succession	WCY	Wichiyena Tribe
 LAK	spanish_succession	LKT	Lakota Tribe
 INN	spanish_succession	INN	Innu Tribe
-WAM	spanish_succession	WAM	Waima Tribe
+WAM	spanish_succession	WAM	Wampanoag Tribe
 AGQ	spanish_succession	WSK	Algonquin Tribe
 JMN	spanish_succession	JMN	Kingdom of Jan Mayen
 ROM	spanish_succession	ROM	Roman Empire
 SYN	spanish_succession	SYN	Imperial Synthetic Machine Intelligence
 ISR	spanish_succession	ISR	Kingdom of Israel
 ALV	spanish_succession	ALV	Kingdom of the Algarve
+ANJ	spanish_succession	VLS	Appanage of Anjou
 ARS	spanish_succession	ARS_ancient	Duchy of Arles
 BRL	spanish_succession	BRL	Duchy of Brunswick-Lüneburg
 CIL	spanish_succession	CIL_rampant	Kingdom of Cilicia
@@ -7249,7 +7256,7 @@ TYR	quadruple_alliance	TYR	Kingdom of Tyrone
 WLS	quadruple_alliance	WLS_glyndwr	Duchy of Cymru
 NOL	quadruple_alliance	NOL_ancient	Kingdom of Northumberland
 GBR	quadruple_alliance	GBR_no_fleurs	Kingdom of Great Britain
-AVE	quadruple_alliance	AVE	Angevin Kingdom
+AVE	quadruple_alliance	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	quadruple_alliance	MTH	Kingdom of Meath
 ULS	quadruple_alliance	ULS_escutcheon	Earldom of Ulster
 DMS	quadruple_alliance	DMS	Earldom of Desmond
@@ -7390,7 +7397,7 @@ LON	quadruple_alliance	LON	Kingdom of León
 ADU	quadruple_alliance	ADU	Sultanate of Al-'Andalus
 VAL	quadruple_alliance	VAL	Kingdom of Valencia
 ASU	quadruple_alliance	ATS	Kingdom of Asturias
-MJO	quadruple_alliance	MJO	Kingdom of Mallorca
+MJO	quadruple_alliance	MLL_castle	Kingdom of Mallorca
 AQU	quadruple_alliance	AQU	Prince-Archbishopric of Aquileia
 ETR	quadruple_alliance	ETR	Kingdom of Etruria
 FER	quadruple_alliance	FER_quarterly	County of Ferrara
@@ -7433,7 +7440,7 @@ KAZ	quadruple_alliance	KZN	Horde of Kazan
 MOS	quadruple_alliance	MOS	Grand Principality of Muscovy
 NOV	quadruple_alliance	NOV	Lord Republic of Novgorod
 PSK	quadruple_alliance	PSK	Republic of Pskov
-QAS	quadruple_alliance	QAS	Qasim Horde
+QAS	quadruple_alliance	QAM	Qasim Horde
 RUS	quadruple_alliance	RUS	Russian Tsardom
 RYA	quadruple_alliance	RYA	Principality of Ryazan
 TVE	quadruple_alliance	TVE	Principality of Tver
@@ -7458,7 +7465,7 @@ ARD	quadruple_alliance	ARD	Sheikhdom of Ardalan
 BHT	quadruple_alliance	BHT	Sheikhdom of Soran
 DAW	quadruple_alliance	DWS	Emirate of Dawasir
 ERE	quadruple_alliance	ERE	Beylik of the Eretnids
-FAD	quadruple_alliance	FAD	Sheikhdom of Āl Faḍl
+FAD	quadruple_alliance	FDL	Sheikhdom of Āl Faḍl
 GRM	quadruple_alliance	GRM	Beylik of the Germiyanids
 HDR	quadruple_alliance	KTH	Sultanate of Kathiri
 HED	quadruple_alliance	MEC	Sharifate of Hejaz
@@ -7516,7 +7523,7 @@ MRK	quadruple_alliance	MRK	Emirate of Marrakesh
 KZH	quadruple_alliance	KAZ	Kazakh Khanate
 KHI	quadruple_alliance	KHI	Sultanate of Khiva
 SHY	quadruple_alliance	UZB	Shaybanid Khanate
-KOK	quadruple_alliance	KOK	Sultanate of Fergāna
+KOK	quadruple_alliance	TIA	Sultanate of Fergāna
 BUK	quadruple_alliance	BUK	Sultanate of Bukhara
 AFG	quadruple_alliance	TIK	Sheikhdom of Kabul
 KHO	quadruple_alliance	TIG	Timurid Emirate of Nīshāpūr
@@ -7537,7 +7544,7 @@ BPI	quadruple_alliance	BIP	Sheikhdom of Biya-pas
 FRS	quadruple_alliance	TIF	Timurid Emirate of Shīrāz
 KRM	quadruple_alliance	KRM	Sheikhdom of Kerman
 YZD	quadruple_alliance	YZD	Sheikhdom of Yazd
-ISF	quadruple_alliance	ISF	Sheikhdom of Isfahan
+ISF	quadruple_alliance	TIP	Sheikhdom of Isfahān
 TBR	quadruple_alliance	TBR	Sheikhdom of Tabriz
 BSR	quadruple_alliance	BSR	Emirate of Basra
 MGR	quadruple_alliance	MGR	Sheikhdom of Maregheh
@@ -7548,7 +7555,7 @@ CHM	quadruple_alliance	CHM	Kingdom of Chimu
 CRE	quadruple_alliance	MCG	Creek Tribe
 HUR	quadruple_alliance	HUR	Huron Tribe
 INC	quadruple_alliance	INC	Kingdom of Inca
-IRO	quadruple_alliance	IRO	Iroquois Tribe
+IRO	quadruple_alliance	IRO	Haudenosaunee Tribe
 MAY	quadruple_alliance	MAY	Maya Great League
 SHA	quadruple_alliance	SHA	Shawnee Tribe
 ZAP	quadruple_alliance	ZAP	Altepetl Federation of Zaachila
@@ -7581,7 +7588,7 @@ GUR	quadruple_alliance	GUR	Tribal Kingdom of Fada N'gourma
 TEN	quadruple_alliance	TEN	Tribal Kingdom of Tenkodogo
 OGD	quadruple_alliance	OGD	Sultanate of Ogaadeen
 ZUL	quadruple_alliance	NGU	Tribal Kingdom of Zulu
-SOM	quadruple_alliance	SOM	Sultanate of Sōma
+SOM	quadruple_alliance	SOM	Sultanate of Somalia
 AKS	quadruple_alliance	AKS	Aksumite Empire
 GZI	quadruple_alliance	ZMW	Tribal Kingdom of Zimbabwe
 NBI	quadruple_alliance	NUB	Tribal Kingdom of Nubia
@@ -7608,7 +7615,7 @@ DAM	quadruple_alliance	DAM	Princedom of Damot
 HDY	quadruple_alliance	HDY	Emirate of Hadiya
 SOA	quadruple_alliance	SOA	Shewan Empire
 JJI	quadruple_alliance	JJI	Tribal Kingdom of Janjiro
-ABB	quadruple_alliance	ABB	Malikate of Dongola
+ABB	quadruple_alliance	DON	Malikate of Dongola
 TYO	quadruple_alliance	TYO	Tribal Kingdom of Tyo
 SYO	quadruple_alliance	SYO	Tribal Kingdom of Soyo
 KSJ	quadruple_alliance	KSJ	Tribal Kingdom of Kasanje
@@ -7637,7 +7644,7 @@ MIR	quadruple_alliance	MIR	Chiefdom of Imerina
 SKA	quadruple_alliance	SKA	Chiefdom of Sakalava
 BTS	quadruple_alliance	BTS	Chiefdom of Betsimisaraka
 MFY	quadruple_alliance	MFY	Chiefdom of Mahafaly
-ANT	quadruple_alliance	ANT	Malikate of Antemoro
+ANT	quadruple_alliance	ATM	Malikate of Antemoro
 ANN	quadruple_alliance	DAI	Kingdom of Annam
 ARK	quadruple_alliance	ARK	Sultanate of Mrauk U
 ATJ	quadruple_alliance	ATJ	Emirate of Aceh
@@ -7667,7 +7674,7 @@ OUC	quadruple_alliance	OUC	Domain of the Ōuchi
 SBA	quadruple_alliance	SBA	Domain of the Shiba
 SMZ	quadruple_alliance	SMZ	Domain of the Shimazu
 TKD	quadruple_alliance	TKD	Domain of the Takeda
-TKG	quadruple_alliance	TKG	Tokugawa Shogunate
+TKG	quadruple_alliance	MTU	Matsudaira Shogunate
 UES	quadruple_alliance	UES	Domain of the Uesugi
 YMN	quadruple_alliance	YMN	Domain of the Yamana
 RFR	quadruple_alliance	NBU	Domain of the Nanbu
@@ -7686,7 +7693,7 @@ SHN	quadruple_alliance	SHN	Domain of the Shōni
 STK	quadruple_alliance	STK	Domain of the Satake
 TKI	quadruple_alliance	TKI	Domain of the Toki
 UTN	quadruple_alliance	UTN	Domain of the Utsunomiya
-TTI	quadruple_alliance	TTI	Domain of the Tsutsui
+TTI	quadruple_alliance	TSU	Domain of the Tsutsui
 KHA	quadruple_alliance	IMP	Mongol Horde
 KHM	quadruple_alliance	KHM	Kingdom of Khmer
 KOR	quadruple_alliance	JOE	Duchy of Joseon
@@ -7695,12 +7702,12 @@ LUA	quadruple_alliance	LUA	Kingdom of Luang Prabang
 LXA	quadruple_alliance	MUA	Kingdom of Lan Xang
 MAJ	quadruple_alliance	MAJ	Kingdom of Majapahit
 MCH	quadruple_alliance	MCH	Manchu Tribe
-MKS	quadruple_alliance	MKS	Emirate of Makassar
+MKS	quadruple_alliance	GOW	Emirate of Gowa
 MLC	quadruple_alliance	MLC	Sultanate of Malacca
 MNG	quadruple_alliance	CHI_Ming_dragon	Great Míng
 MTR	quadruple_alliance	MTR	Sultanate of Mataram
 OIR	quadruple_alliance	OIR	Oirat Khanate
-PAT	quadruple_alliance	PAT	Emirate of Pattani
+PAT	quadruple_alliance	PTI	Emirate of Pattani
 PEG	quadruple_alliance	PEG	Kingdom of Pegu
 QNG	quadruple_alliance	CHI	Great Qīng
 RYU	quadruple_alliance	RYU	Duchy of Ryūkyū
@@ -7715,7 +7722,7 @@ CZH	quadruple_alliance	CZH	Kingdom of Zhou
 CSH	quadruple_alliance	CSH	Kingdom of Shùn
 CXI	quadruple_alliance	CXI	Kingdom of Xī
 YUA	quadruple_alliance	YUA	Great Yuan
-FRM	quadruple_alliance	FRM	Kingdom of Tûng-nèn
+FRM	quadruple_alliance	CTG	Kingdom of Tûng-nèn
 ILK	quadruple_alliance	ILK	Sultanate of the Hülegü Ulus
 KLM	quadruple_alliance	KLM	Kalmyk Khanate
 MGE	quadruple_alliance	MGE	Mongol Khāghānate
@@ -7733,7 +7740,7 @@ HMI	quadruple_alliance	HMI	Kara Del Horde
 ZUN	quadruple_alliance	ZUN	Dzungar Khanate
 KAS	quadruple_alliance	YKD	Emirate of Yarkand
 CHH	quadruple_alliance	CHH	Chahari Khanate
-KSD	quadruple_alliance	KSD	Khoshuud Khanate
+KSD	quadruple_alliance	KHO	Khoshut Khanate
 SYG	quadruple_alliance	SRY	Yugur Khanate
 UTS	quadruple_alliance	RIN	High Theocracy of Tsang
 KAM	quadruple_alliance	KHP	Chiefdom of Kham
@@ -7793,35 +7800,35 @@ KLN	quadruple_alliance	KLN	Princedom of Keladi
 KHD	quadruple_alliance	KDH	Nawabate of Khandesh
 ODH	quadruple_alliance	ODH	Sultanate of Oudh
 VND	quadruple_alliance	VND	Princedom of Venad
-MAB	quadruple_alliance	MAB	Princedom of Calicut
+MAB	quadruple_alliance	ZMR	Princedom of Kozhikode
 MEW	quadruple_alliance	MEA	Princedom of Mewat
-BDA	quadruple_alliance	BDA	Kingdom of Breda
+BDA	quadruple_alliance	BDA	Kingdom of Baroda
 BST	quadruple_alliance	BST	Chiefdom of Bastar
 BHU	quadruple_alliance	LMN	Grand Holy State of Lho Mon
 BND	quadruple_alliance	BND	Princedom of Bundelkhand
 CEY	quadruple_alliance	KTE	Kingdom of Kotte
 JSL	quadruple_alliance	JSL	Kingdom of Jaisalmer
-KAC	quadruple_alliance	KAC	Chiefdom of Kachar
+KAC	quadruple_alliance	DIM	Chiefdom of Dimasa
 KMT	quadruple_alliance	KMT	Princedom of Koch
 KGR	quadruple_alliance	KGR	Princedom of Kangra
 KAT	quadruple_alliance	KUT	Chiefdom of Kutch
-KOC	quadruple_alliance	KOC	Princedom of Kochin
+KOC	quadruple_alliance	PDU	Princedom of Cochin
 MLB	quadruple_alliance	MLB	Tribal Kingdom of Kangleipak
 HAD	quadruple_alliance	HAD	Princedom of Hadoti
 NGA	quadruple_alliance	NAU	Nawabate of Nagaur
 RMP	quadruple_alliance	RMP	Sultanate of Rohilkhand
 LDK	quadruple_alliance	MAR	Tribal Kingdom of Ladakh
-BGL	quadruple_alliance	BGL	Princedom of Bagelkhand
+BGL	quadruple_alliance	BGK	Princedom of Bagelkhand
 JFN	quadruple_alliance	JFN	Princedom of Jaffna
 PTA	quadruple_alliance	PTA	Kingdom of Patiala
 GHR	quadruple_alliance	GWL	Princedom of Garhwal
 CHD	quadruple_alliance	CHD	Chiefdom of Chanda
 NGP	quadruple_alliance	NGP	Chiefdom of Jharkhand
 JAJ	quadruple_alliance	JAJ	Nawabate of Habsan
-TRT	quadruple_alliance	TRT	Princedom of Tirhuti
+TRT	quadruple_alliance	ONW	Princedom of Tirhuti
 CMP	quadruple_alliance	CMP	Princedom of Rewa Kantha
 BGA	quadruple_alliance	BGL	Princedom of Baglana
-TPR	quadruple_alliance	TPR	Chiefdom of Tripura
+TPR	quadruple_alliance	TWI	Chiefdom of Twipra
 SDY	quadruple_alliance	CUT	Chiefdom of Sadiya
 BHA	quadruple_alliance	BHA	Bharathi Empire
 YOR	quadruple_alliance	RDY	Princedom of Andhra
@@ -7829,7 +7836,7 @@ DGL	quadruple_alliance	DGL	Sultanate of the Maldives
 MBL	quadruple_alliance	BHP	Chiefdom of Bishnupur
 SKK	quadruple_alliance	SKK	Kingdom of Sikkim
 IDR	quadruple_alliance	IDR	Princedom of Idar
-JLV	quadruple_alliance	JLV	Chiefdom of Jhalavad
+JLV	quadruple_alliance	JLW	Chiefdom of Jhalawad
 PTL	quadruple_alliance	PLT	Princedom of Palitana
 NVR	quadruple_alliance	NVR	Chiefdom of Navanagar
 RJK	quadruple_alliance	RJK	Chiefdom of Rajkot
@@ -7843,7 +7850,7 @@ RTT	quadruple_alliance	RTP	Chiefdom of Ratanpur
 KLH	quadruple_alliance	KLH	Chiefdom of Kalahandi
 KJH	quadruple_alliance	KJH	Chiefdom of Keonhjar
 PRD	quadruple_alliance	PRD	Chiefdom of Parlakhimidi
-JPR	quadruple_alliance	JPR	Chiefdom of Jeypore
+JPR	quadruple_alliance	JPO	Chiefdom of Nandapur
 SRG	quadruple_alliance	SRG	Chiefdom of Surguja
 KND	quadruple_alliance	KAY	Princedom of Kandy
 TLG	quadruple_alliance	TLG	Princedom of Telingana
@@ -7866,14 +7873,14 @@ HSA	quadruple_alliance	HSA	Hanseatic League
 SMO	quadruple_alliance	SMO	Principality of Smolensk
 NZH	quadruple_alliance	NZH	Principality of Nizhny Novgorod
 KOJ	quadruple_alliance	KOJ	Kingdom of Jerusalem
-MSA	quadruple_alliance	MSA	Sultanate of Malacca
+MSA	quadruple_alliance	MSA	Sultanate of Malaya
 HIN	quadruple_alliance	HIN	Hindustani Empire
 ABE	quadruple_alliance	SOK	Abenaki Tribe
 APA	quadruple_alliance	APA	Apache Tribe
 ASI	quadruple_alliance	ASI	Assiniboine Tribe
 BLA	quadruple_alliance	BLA	Blackfoot Tribe
 CAD	quadruple_alliance	KDW	Kadawdaachuh Tribe
-CHI	quadruple_alliance	CHI	Chickasha Tribe
+CHI	quadruple_alliance	CHS	Chickasha Tribe
 CHO	quadruple_alliance	CHC	Chahta Tribe
 CHY	quadruple_alliance	TTS	Cheyenne Tribe
 COM	quadruple_alliance	COM	Comanche Tribe
@@ -7925,7 +7932,7 @@ MYA	quadruple_alliance	MYA	Möng Yang
 PRK	quadruple_alliance	PRK	Sultanate of Perak
 MMA	quadruple_alliance	MMA	Möng Mao
 MKA	quadruple_alliance	MKA	Möng Kawng
-MPA	quadruple_alliance	MPA	Möng Pai
+MPA	quadruple_alliance	MGP	Möng Pai
 MNI	quadruple_alliance	MNI_buddhist	Möng Nai
 KAL	quadruple_alliance	KAL	State of Kale
 HSI	quadruple_alliance	HSI	Hsipaw State
@@ -7960,7 +7967,7 @@ PLB	quadruple_alliance	PLB	Sultanate of Palembang
 PSA	quadruple_alliance	PSA	Sultanate of Pasai
 SAK	quadruple_alliance	SAK	Sultanate of Siak
 SUN	quadruple_alliance	SUN	Kingdom of Sunda
-KUT	quadruple_alliance	KUT	Kingdom of Kutai
+KUT	quadruple_alliance	KKG	Kingdom of Kutai Kartanegara
 BNJ	quadruple_alliance	BNJ	Sultanate of Banjar
 LFA	quadruple_alliance	LFA	Grand Republic of Lanfang
 LNO	quadruple_alliance	LNO	Grand Barangay of Lanao
@@ -7968,7 +7975,7 @@ LUW	quadruple_alliance	LUW	Emirate of Luwu
 MGD	quadruple_alliance	MGD	Emirate of Wenduling
 TER	quadruple_alliance	TER	Emirate of Ternate
 TID	quadruple_alliance	TID	Emirate of Tidore
-MAS	quadruple_alliance	MAS	Barangay of Madya-as
+MAS	quadruple_alliance	MDY	Barangay of Madya-as
 PGS	quadruple_alliance	PGS	Grand Barangay of Pangasinan
 TDO	quadruple_alliance	TDO	Grand Barangay of Tondo
 MNA	quadruple_alliance	MNA	Barangay of Maynila
@@ -7989,7 +7996,7 @@ GUA	quadruple_alliance	NDV	Guarani Tribe
 CUA	quadruple_alliance	CUA	Charrua Tribe
 WKA	quadruple_alliance	WAN	Kingdom of Wanka
 CYA	quadruple_alliance	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	quadruple_alliance	CLA	Kingdom of Qulla
+CLA	quadruple_alliance	QUL	Kingdom of Qulla
 CRA	quadruple_alliance	CRA	Kingdom of Charka
 PCJ	quadruple_alliance	PCJ	Kingdom of Paka Jaqis
 ARW	quadruple_alliance	ARW	Arawak Tribe
@@ -8014,7 +8021,7 @@ LIP	quadruple_alliance	LIP	Lipan Tribe
 CHT	quadruple_alliance	CHT	Kuchkabal of Chorti
 MIS	quadruple_alliance	MIS	Miskito Tribe
 TAI	quadruple_alliance	TAI	Tairona Tribe
-CNP	quadruple_alliance	CNP	Kuchkabal of Can Pech
+CNP	quadruple_alliance	CPH	Kuchkabal of Can Pech
 TON	quadruple_alliance	TPN	Altepetl Federation of Tecpatitlan
 YAQ	quadruple_alliance	YAQ	Yaqui Tribe
 YKT	quadruple_alliance	YKT	Yokuts Tribe
@@ -8036,7 +8043,7 @@ TTL	quadruple_alliance	TTL	Republic of the Three Leagues
 OPL	quadruple_alliance	OPL	County of Opole
 GLG	quadruple_alliance	GLO	County of Głogów
 BLG	quadruple_alliance	BLG	Republic of Bologna
-PDV	quadruple_alliance	PDV	Republic of Padua
+PDV	quadruple_alliance	PAD	Republic of Padua
 SZO	quadruple_alliance	SAL	County of Saluzzo
 SPL	quadruple_alliance	SPL	Duchy of Spoleto
 WOL	quadruple_alliance	WOL	County of Pomerania-Wolgast
@@ -8106,7 +8113,7 @@ KAA	quadruple_alliance	KAU	Tribal Kingdom of Kaua'i
 TOG	quadruple_alliance	TOG	Tribal Kingdom of Tonga
 SAM	quadruple_alliance	SAM	Tribal Kingdom of Samoa
 VIT	quadruple_alliance	VIT	Tribal Kingdom of Viti
-VIL	quadruple_alliance	VIL	Chiefdom of Vili
+VIL	quadruple_alliance	VIL	Chiefdom of Viti Levu
 VNL	quadruple_alliance	TOV	Chiefdom of Vanua Levu
 LAI	quadruple_alliance	LAI	Chiefdom of Lau
 ALT	quadruple_alliance	YMS	Yamasee Tribe
@@ -8163,13 +8170,14 @@ MSG	quadruple_alliance	MSG	Missisage Tribe
 WCY	quadruple_alliance	WCY	Wichiyena Tribe
 LAK	quadruple_alliance	LKT	Lakota Tribe
 INN	quadruple_alliance	INN	Innu Tribe
-WAM	quadruple_alliance	WAM	Waima Tribe
+WAM	quadruple_alliance	WAM	Wampanoag Tribe
 AGQ	quadruple_alliance	WSK	Algonquin Tribe
 JMN	quadruple_alliance	JMN	Kingdom of Jan Mayen
 ROM	quadruple_alliance	ROM	Roman Empire
 SYN	quadruple_alliance	SYN	Imperial Synthetic Machine Intelligence
 ISR	quadruple_alliance	ISR	Kingdom of Israel
 ALV	quadruple_alliance	ALV	Kingdom of the Algarve
+ANJ	quadruple_alliance	VLS	Appanage of Anjou
 ARS	quadruple_alliance	ARS_ancient	Duchy of Arles
 BRL	quadruple_alliance	BRL	Duchy of Brunswick-Lüneburg
 CIL	quadruple_alliance	CIL_rampant	Kingdom of Cilicia
@@ -8277,7 +8285,7 @@ TYR	seven_years_war	TYR	Kingdom of Tyrone
 WLS	seven_years_war	WLS_glyndwr	Duchy of Cymru
 NOL	seven_years_war	NOL_ancient	Kingdom of Northumberland
 GBR	seven_years_war	GBR_no_fleurs	Kingdom of Great Britain
-AVE	seven_years_war	AVE	Angevin Kingdom
+AVE	seven_years_war	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	seven_years_war	MTH	Kingdom of Meath
 ULS	seven_years_war	ULS_escutcheon	Earldom of Ulster
 DMS	seven_years_war	DMS	Earldom of Desmond
@@ -8418,7 +8426,7 @@ LON	seven_years_war	LON	Kingdom of León
 ADU	seven_years_war	ADU	Sultanate of Al-'Andalus
 VAL	seven_years_war	VAL	Kingdom of Valencia
 ASU	seven_years_war	ATS	Kingdom of Asturias
-MJO	seven_years_war	MJO	Kingdom of Mallorca
+MJO	seven_years_war	MLL_castle	Kingdom of Mallorca
 AQU	seven_years_war	AQU	Prince-Archbishopric of Aquileia
 ETR	seven_years_war	ETR	Kingdom of Etruria
 FER	seven_years_war	FER_quarterly	County of Ferrara
@@ -8461,7 +8469,7 @@ KAZ	seven_years_war	KZN	Horde of Kazan
 MOS	seven_years_war	MOS	Grand Principality of Muscovy
 NOV	seven_years_war	NOV	Lord Republic of Novgorod
 PSK	seven_years_war	PSK	Republic of Pskov
-QAS	seven_years_war	QAS	Qasim Horde
+QAS	seven_years_war	QAM	Qasim Horde
 RUS	seven_years_war	RUS	Russian Tsardom
 RYA	seven_years_war	RYA	Principality of Ryazan
 TVE	seven_years_war	TVE	Principality of Tver
@@ -8486,7 +8494,7 @@ ARD	seven_years_war	ARD	Sheikhdom of Ardalan
 BHT	seven_years_war	BHT	Sheikhdom of Soran
 DAW	seven_years_war	DWS	Emirate of Dawasir
 ERE	seven_years_war	ERE	Beylik of the Eretnids
-FAD	seven_years_war	FAD	Sheikhdom of Āl Faḍl
+FAD	seven_years_war	FDL	Sheikhdom of Āl Faḍl
 GRM	seven_years_war	GRM	Beylik of the Germiyanids
 HDR	seven_years_war	KTH	Sultanate of Kathiri
 HED	seven_years_war	MEC	Sharifate of Hejaz
@@ -8544,7 +8552,7 @@ MRK	seven_years_war	MRK	Emirate of Marrakesh
 KZH	seven_years_war	KAZ	Kazakh Horde
 KHI	seven_years_war	KHI	Sultanate of Khiva
 SHY	seven_years_war	UZB	Shaybanid Khanate
-KOK	seven_years_war	KOK	Sultanate of Fergāna
+KOK	seven_years_war	TIA	Sultanate of Fergāna
 BUK	seven_years_war	BUK	Sultanate of Bukhara
 AFG	seven_years_war	TIK	Sheikhdom of Kabul
 KHO	seven_years_war	TIG	Sheikhdom of Nīshāpūr
@@ -8565,7 +8573,7 @@ BPI	seven_years_war	BIP	Sheikhdom of Biya-pas
 FRS	seven_years_war	TIF	Timurid Emirate of Shīrāz
 KRM	seven_years_war	KRM	Sheikhdom of Kerman
 YZD	seven_years_war	YZD	Sheikhdom of Yazd
-ISF	seven_years_war	ISF	Sheikhdom of Isfahan
+ISF	seven_years_war	TIP	Sheikhdom of Isfahān
 TBR	seven_years_war	TBR	Sheikhdom of Tabriz
 BSR	seven_years_war	BSR	Emirate of Basra
 MGR	seven_years_war	MGR	Sheikhdom of Maregheh
@@ -8576,7 +8584,7 @@ CHM	seven_years_war	CHM	Kingdom of Chimu
 CRE	seven_years_war	MCG	Creek Tribe
 HUR	seven_years_war	HUR	Huron Tribe
 INC	seven_years_war	INC	Kingdom of Inca
-IRO	seven_years_war	IRO	Iroquois Tribe
+IRO	seven_years_war	IRO	Haudenosaunee Tribe
 MAY	seven_years_war	MAY	Maya Great League
 SHA	seven_years_war	SHA	Shawnee Tribe
 ZAP	seven_years_war	ZAP	Altepetl Federation of Zaachila
@@ -8609,7 +8617,7 @@ GUR	seven_years_war	GUR	Tribal Kingdom of Fada N'gourma
 TEN	seven_years_war	TEN	Tribal Kingdom of Tenkodogo
 OGD	seven_years_war	OGD	Sultanate of Ogaadeen
 ZUL	seven_years_war	NGU	Tribal Kingdom of Zulu
-SOM	seven_years_war	SOM	Sultanate of Sōma
+SOM	seven_years_war	SOM	Sultanate of Somalia
 AKS	seven_years_war	AKS	Aksumite Empire
 GZI	seven_years_war	ZMW	Tribal Kingdom of Zimbabwe
 NBI	seven_years_war	NUB	Tribal Kingdom of Nubia
@@ -8636,7 +8644,7 @@ DAM	seven_years_war	DAM	Princedom of Damot
 HDY	seven_years_war	HDY	Emirate of Hadiya
 SOA	seven_years_war	SOA	Shewan Empire
 JJI	seven_years_war	JJI	Tribal Kingdom of Janjiro
-ABB	seven_years_war	ABB	Malikate of Dongola
+ABB	seven_years_war	DON	Malikate of Dongola
 TYO	seven_years_war	TYO	Tribal Kingdom of Tyo
 SYO	seven_years_war	SYO	Tribal Kingdom of Soyo
 KSJ	seven_years_war	KSJ	Tribal Kingdom of Kasanje
@@ -8665,7 +8673,7 @@ MIR	seven_years_war	MIR	Chiefdom of Imerina
 SKA	seven_years_war	SKA	Chiefdom of Sakalava
 BTS	seven_years_war	BTS	Chiefdom of Betsimisaraka
 MFY	seven_years_war	MFY	Chiefdom of Mahafaly
-ANT	seven_years_war	ANT	Malikate of Antemoro
+ANT	seven_years_war	ATM	Malikate of Antemoro
 ANN	seven_years_war	DAI	Kingdom of Annam
 ARK	seven_years_war	ARK	Sultanate of Mrauk U
 ATJ	seven_years_war	ATJ	Emirate of Aceh
@@ -8695,7 +8703,7 @@ OUC	seven_years_war	OUC	Domain of the Ōuchi
 SBA	seven_years_war	SBA	Domain of the Shiba
 SMZ	seven_years_war	SMZ	Domain of the Shimazu
 TKD	seven_years_war	TKD	Domain of the Takeda
-TKG	seven_years_war	TKG	Tokugawa Shogunate
+TKG	seven_years_war	MTU	Matsudaira Shogunate
 UES	seven_years_war	UES	Domain of the Uesugi
 YMN	seven_years_war	YMN	Domain of the Yamana
 RFR	seven_years_war	NBU	Domain of the Nanbu
@@ -8714,7 +8722,7 @@ SHN	seven_years_war	SHN	Domain of the Shōni
 STK	seven_years_war	STK	Domain of the Satake
 TKI	seven_years_war	TKI	Domain of the Toki
 UTN	seven_years_war	UTN	Domain of the Utsunomiya
-TTI	seven_years_war	TTI	Domain of the Tsutsui
+TTI	seven_years_war	TSU	Domain of the Tsutsui
 KHA	seven_years_war	IMP	Mongol Horde
 KHM	seven_years_war	KHM	Kingdom of Khmer
 KOR	seven_years_war	JOE	Duchy of Joseon
@@ -8723,12 +8731,12 @@ LUA	seven_years_war	LUA	Kingdom of Luang Prabang
 LXA	seven_years_war	MUA	Kingdom of Lan Xang
 MAJ	seven_years_war	MAJ	Kingdom of Majapahit
 MCH	seven_years_war	MCH	Manchu Tribe
-MKS	seven_years_war	MKS	Emirate of Makassar
+MKS	seven_years_war	GOW	Emirate of Gowa
 MLC	seven_years_war	MLC	Sultanate of Malacca
 MNG	seven_years_war	CHI_Ming_dragon	Great Míng
 MTR	seven_years_war	MTR	Sultanate of Mataram
 OIR	seven_years_war	OIR	Oirat Khanate
-PAT	seven_years_war	PAT	Emirate of Pattani
+PAT	seven_years_war	PTI	Emirate of Pattani
 PEG	seven_years_war	PEG	Kingdom of Pegu
 QNG	seven_years_war	CHI	Great Qīng
 RYU	seven_years_war	RYU	Duchy of Ryūkyū
@@ -8743,7 +8751,7 @@ CZH	seven_years_war	CZH	Kingdom of Zhou
 CSH	seven_years_war	CSH	Kingdom of Shùn
 CXI	seven_years_war	CXI	Kingdom of Xī
 YUA	seven_years_war	YUA	Great Yuan
-FRM	seven_years_war	FRM	Kingdom of Tûng-nèn
+FRM	seven_years_war	CTG	Kingdom of Tûng-nèn
 ILK	seven_years_war	ILK	Sultanate of the Hülegü Ulus
 KLM	seven_years_war	KLM	Kalmyk Khanate
 MGE	seven_years_war	MGE	Mongol Khāghānate
@@ -8761,7 +8769,7 @@ HMI	seven_years_war	HMI	Kara Del Horde
 ZUN	seven_years_war	ZUN	Dzungar Khanate
 KAS	seven_years_war	YKD	Emirate of Yarkand
 CHH	seven_years_war	CHH	Chahari Khanate
-KSD	seven_years_war	KSD	Khoshuud Khanate
+KSD	seven_years_war	KHO	Khoshut Khanate
 SYG	seven_years_war	SRY	Yugur Khanate
 UTS	seven_years_war	RIN	High Theocracy of Tsang
 KAM	seven_years_war	KHP	Chiefdom of Kham
@@ -8821,35 +8829,35 @@ KLN	seven_years_war	KLN	Princedom of Keladi
 KHD	seven_years_war	KDH	Nawabate of Khandesh
 ODH	seven_years_war	ODH	Nawabate of Oudh
 VND	seven_years_war	VND	Kingdom of Venad
-MAB	seven_years_war	MAB	Princedom of Calicut
+MAB	seven_years_war	ZMR	Princedom of Kozhikode
 MEW	seven_years_war	MEA	Princedom of Mewat
-BDA	seven_years_war	BDA	Kingdom of Breda
+BDA	seven_years_war	BDA	Kingdom of Baroda
 BST	seven_years_war	BST	Chiefdom of Bastar
 BHU	seven_years_war	LMN	Grand Holy State of Lho Mon
 BND	seven_years_war	BND	Princedom of Bundelkhand
 CEY	seven_years_war	KTE	Kingdom of Kotte
 JSL	seven_years_war	JSL	Kingdom of Jaisalmer
-KAC	seven_years_war	KAC	Chiefdom of Kachar
+KAC	seven_years_war	DIM	Chiefdom of Dimasa
 KMT	seven_years_war	KMT	Princedom of Koch
 KGR	seven_years_war	KGR	Princedom of Kangra
 KAT	seven_years_war	KUT	Chiefdom of Kutch
-KOC	seven_years_war	KOC	Princedom of Kochin
+KOC	seven_years_war	PDU	Princedom of Cochin
 MLB	seven_years_war	MLB	Tribal Kingdom of Kangleipak
 HAD	seven_years_war	HAD	Princedom of Hadoti
 NGA	seven_years_war	NAU	Nawabate of Nagaur
 RMP	seven_years_war	RMP	Sultanate of Rohilkhand
 LDK	seven_years_war	MAR	Chiefdom of Ladakh
-BGL	seven_years_war	BGL	Princedom of Bagelkhand
+BGL	seven_years_war	BGK	Princedom of Bagelkhand
 JFN	seven_years_war	JFN	Princedom of Jaffna
 PTA	seven_years_war	PTA	Kingdom of Patiala
 GHR	seven_years_war	GWL	Princedom of Garhwal
 CHD	seven_years_war	CHD	Chiefdom of Chanda
 NGP	seven_years_war	NGP	Chiefdom of Jharkhand
 JAJ	seven_years_war	JAJ	Nawabate of Habsan
-TRT	seven_years_war	TRT	Princedom of Tirhuti
+TRT	seven_years_war	ONW	Princedom of Tirhuti
 CMP	seven_years_war	CMP	Princedom of Rewa Kantha
 BGA	seven_years_war	BGL	Princedom of Baglana
-TPR	seven_years_war	TPR	Chiefdom of Tripura
+TPR	seven_years_war	TWI	Chiefdom of Twipra
 SDY	seven_years_war	CUT	Chiefdom of Sadiya
 BHA	seven_years_war	BHA	Bharathi Empire
 YOR	seven_years_war	RDY	Princedom of Andhra
@@ -8857,7 +8865,7 @@ DGL	seven_years_war	DGL	Sultanate of the Maldives
 MBL	seven_years_war	BHP	Chiefdom of Bishnupur
 SKK	seven_years_war	SKK	Kingdom of Sikkim
 IDR	seven_years_war	IDR	Princedom of Idar
-JLV	seven_years_war	JLV	Chiefdom of Jhalavad
+JLV	seven_years_war	JLW	Chiefdom of Jhalawad
 PTL	seven_years_war	PLT	Princedom of Palitana
 NVR	seven_years_war	NVR	Chiefdom of Navanagar
 RJK	seven_years_war	RJK	Chiefdom of Rajkot
@@ -8871,7 +8879,7 @@ RTT	seven_years_war	RTP	Chiefdom of Ratanpur
 KLH	seven_years_war	KLH	Chiefdom of Kalahandi
 KJH	seven_years_war	KJH	Chiefdom of Keonhjar
 PRD	seven_years_war	PRD	Chiefdom of Parlakhimidi
-JPR	seven_years_war	JPR	Chiefdom of Jeypore
+JPR	seven_years_war	JPO	Chiefdom of Nandapur
 SRG	seven_years_war	SRG	Chiefdom of Surguja
 KND	seven_years_war	KAY	Princedom of Kandy
 TLG	seven_years_war	TLG	Princedom of Telingana
@@ -8894,14 +8902,14 @@ HSA	seven_years_war	HSA	Hanseatic League
 SMO	seven_years_war	SMO	Principality of Smolensk
 NZH	seven_years_war	NZH	Principality of Nizhny Novgorod
 KOJ	seven_years_war	KOJ	Kingdom of Jerusalem
-MSA	seven_years_war	MSA	Sultanate of Malacca
+MSA	seven_years_war	MSA	Sultanate of Malaya
 HIN	seven_years_war	HIN	Hindustani Empire
 ABE	seven_years_war	SOK	Abenaki Tribe
 APA	seven_years_war	APA	Apache Tribe
 ASI	seven_years_war	ASI	Assiniboine Tribe
 BLA	seven_years_war	BLA	Blackfoot Tribe
 CAD	seven_years_war	KDW	Kadawdaachuh Tribe
-CHI	seven_years_war	CHI	Chickasha Tribe
+CHI	seven_years_war	CHS	Chickasha Tribe
 CHO	seven_years_war	CHC	Chahta Tribe
 CHY	seven_years_war	TTS	Cheyenne Tribe
 COM	seven_years_war	COM	Comanche Tribe
@@ -8953,7 +8961,7 @@ MYA	seven_years_war	MYA	Möng Yang
 PRK	seven_years_war	PRK	Sultanate of Perak
 MMA	seven_years_war	MMA	Möng Mao
 MKA	seven_years_war	MKA	Möng Kawng
-MPA	seven_years_war	MPA	Möng Pai
+MPA	seven_years_war	MGP	Möng Pai
 MNI	seven_years_war	MNI_buddhist	Möng Nai
 KAL	seven_years_war	KAL	State of Kale
 HSI	seven_years_war	HSI	Hsipaw State
@@ -8988,7 +8996,7 @@ PLB	seven_years_war	PLB	Sultanate of Palembang
 PSA	seven_years_war	PSA	Sultanate of Pasai
 SAK	seven_years_war	SAK	Sultanate of Siak
 SUN	seven_years_war	SUN	Kingdom of Sunda
-KUT	seven_years_war	KUT	Sultanate of Kutai
+KUT	seven_years_war	KKG	Sultanate of Kutai Kartanegara
 BNJ	seven_years_war	BNJ	Sultanate of Banjar
 LFA	seven_years_war	LFA	Grand Republic of Lanfang
 LNO	seven_years_war	LNO	Grand Barangay of Lanao
@@ -8996,7 +9004,7 @@ LUW	seven_years_war	LUW	Emirate of Luwu
 MGD	seven_years_war	MGD	Emirate of Wenduling
 TER	seven_years_war	TER	Emirate of Ternate
 TID	seven_years_war	TID	Emirate of Tidore
-MAS	seven_years_war	MAS	Barangay of Madya-as
+MAS	seven_years_war	MDY	Barangay of Madya-as
 PGS	seven_years_war	PGS	Grand Barangay of Pangasinan
 TDO	seven_years_war	TDO	Grand Barangay of Tondo
 MNA	seven_years_war	MNA	Barangay of Maynila
@@ -9017,7 +9025,7 @@ GUA	seven_years_war	NDV	Guarani Tribe
 CUA	seven_years_war	CUA	Charrua Tribe
 WKA	seven_years_war	WAN	Kingdom of Wanka
 CYA	seven_years_war	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	seven_years_war	CLA	Kingdom of Qulla
+CLA	seven_years_war	QUL	Kingdom of Qulla
 CRA	seven_years_war	CRA	Kingdom of Charka
 PCJ	seven_years_war	PCJ	Kingdom of Paka Jaqis
 ARW	seven_years_war	ARW	Arawak Tribe
@@ -9042,7 +9050,7 @@ LIP	seven_years_war	LIP	Lipan Tribe
 CHT	seven_years_war	CHT	Kuchkabal of Chorti
 MIS	seven_years_war	MIS	Miskito Tribe
 TAI	seven_years_war	TAI	Tairona Tribe
-CNP	seven_years_war	CNP	Kuchkabal of Can Pech
+CNP	seven_years_war	CPH	Kuchkabal of Can Pech
 TON	seven_years_war	TPN	Altepetl Federation of Tecpatitlan
 YAQ	seven_years_war	YAQ	Yaqui Tribe
 YKT	seven_years_war	YKT	Yokuts Tribe
@@ -9064,7 +9072,7 @@ TTL	seven_years_war	TTL	Republic of the Three Leagues
 OPL	seven_years_war	OPL	County of Opole
 GLG	seven_years_war	GLO	County of Głogów
 BLG	seven_years_war	BLG	Republic of Bologna
-PDV	seven_years_war	PDV	Republic of Padua
+PDV	seven_years_war	PAD	Republic of Padua
 SZO	seven_years_war	SAL	County of Saluzzo
 SPL	seven_years_war	SPL	Duchy of Spoleto
 WOL	seven_years_war	WOL	County of Pomerania-Wolgast
@@ -9134,7 +9142,7 @@ KAA	seven_years_war	KAU	Tribal Kingdom of Kaua'i
 TOG	seven_years_war	TOG	Tribal Kingdom of Tonga
 SAM	seven_years_war	SAM	Tribal Kingdom of Samoa
 VIT	seven_years_war	VIT	Tribal Kingdom of Viti
-VIL	seven_years_war	VIL	Chiefdom of Vili
+VIL	seven_years_war	VIL	Chiefdom of Viti Levu
 VNL	seven_years_war	TOV	Chiefdom of Vanua Levu
 LAI	seven_years_war	LAI	Chiefdom of Lau
 ALT	seven_years_war	YMS	Yamasee Tribe
@@ -9191,13 +9199,14 @@ MSG	seven_years_war	MSG	Missisage Tribe
 WCY	seven_years_war	WCY	Wichiyena Tribe
 LAK	seven_years_war	LKT	Lakota Tribe
 INN	seven_years_war	INN	Innu Tribe
-WAM	seven_years_war	WAM	Waima Tribe
+WAM	seven_years_war	WAM	Wampanoag Tribe
 AGQ	seven_years_war	WSK	Algonquin Tribe
 JMN	seven_years_war	JMN	Kingdom of Jan Mayen
 ROM	seven_years_war	ROM	Roman Empire
 SYN	seven_years_war	SYN	Imperial Synthetic Machine Intelligence
 ISR	seven_years_war	ISR	Kingdom of Israel
 ALV	seven_years_war	ALV	Kingdom of the Algarve
+ANJ	seven_years_war	VLS	Appanage of Anjou
 ARS	seven_years_war	ARS_ancient	Duchy of Arles
 BRL	seven_years_war	BRL	Duchy of Brunswick-Lüneburg
 CIL	seven_years_war	CIL_rampant	Kingdom of Cilicia
@@ -9305,7 +9314,7 @@ TYR	american_independence	TYR	Kingdom of Tyrone
 WLS	american_independence	WLS_glyndwr	Duchy of Cymru
 NOL	american_independence	NOL_ancient	Kingdom of Northumberland
 GBR	american_independence	GBR_no_fleurs	Kingdom of Great Britain
-AVE	american_independence	AVE	Angevin Kingdom
+AVE	american_independence	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	american_independence	MTH	Kingdom of Meath
 ULS	american_independence	ULS_escutcheon	Earldom of Ulster
 DMS	american_independence	DMS	Earldom of Desmond
@@ -9446,7 +9455,7 @@ LON	american_independence	LON	Kingdom of León
 ADU	american_independence	ADU	Sultanate of Al-'Andalus
 VAL	american_independence	VAL	Kingdom of Valencia
 ASU	american_independence	ATS	Kingdom of Asturias
-MJO	american_independence	MJO	Kingdom of Mallorca
+MJO	american_independence	MLL_castle	Kingdom of Mallorca
 AQU	american_independence	AQU	Prince-Archbishopric of Aquileia
 ETR	american_independence	ETR	Kingdom of Etruria
 FER	american_independence	FER_quarterly	County of Ferrara
@@ -9489,7 +9498,7 @@ KAZ	american_independence	KZN	Horde of Kazan
 MOS	american_independence	MOS	Grand Principality of Muscovy
 NOV	american_independence	NOV	Lord Republic of Novgorod
 PSK	american_independence	PSK	Republic of Pskov
-QAS	american_independence	QAS	Qasim Horde
+QAS	american_independence	QAM	Qasim Horde
 RUS	american_independence	RUS	Russian Tsardom
 RYA	american_independence	RYA	Principality of Ryazan
 TVE	american_independence	TVE	Principality of Tver
@@ -9514,7 +9523,7 @@ ARD	american_independence	ARD	Sheikhdom of Ardalan
 BHT	american_independence	BHT	Sheikhdom of Soran
 DAW	american_independence	DWS	Emirate of Dawasir
 ERE	american_independence	ERE	Beylik of the Eretnids
-FAD	american_independence	FAD	Sheikhdom of Āl Faḍl
+FAD	american_independence	FDL	Sheikhdom of Āl Faḍl
 GRM	american_independence	GRM	Beylik of the Germiyanids
 HDR	american_independence	KTH	Sultanate of Kathiri
 HED	american_independence	MEC	Sharifate of Hejaz
@@ -9572,7 +9581,7 @@ MRK	american_independence	MRK	Emirate of Marrakesh
 KZH	american_independence	KAZ	Kazakh Horde
 KHI	american_independence	KHI	Sultanate of Khiva
 SHY	american_independence	UZB	Shaybanid Khanate
-KOK	american_independence	KOK	Sultanate of Fergāna
+KOK	american_independence	TIA	Sultanate of Fergāna
 BUK	american_independence	BUK	Sultanate of Bukhara
 AFG	american_independence	TIK	Sheikhdom of Kabul
 KHO	american_independence	TIG	Sheikhdom of Nīshāpūr
@@ -9593,7 +9602,7 @@ BPI	american_independence	BIP	Sheikhdom of Biya-pas
 FRS	american_independence	TIF	Timurid Emirate of Shīrāz
 KRM	american_independence	KRM	Sheikhdom of Kerman
 YZD	american_independence	YZD	Sheikhdom of Yazd
-ISF	american_independence	ISF	Sheikhdom of Isfahan
+ISF	american_independence	TIP	Sheikhdom of Isfahān
 TBR	american_independence	TBR	Sheikhdom of Tabriz
 BSR	american_independence	BSR	Emirate of Basra
 MGR	american_independence	MGR	Sheikhdom of Maregheh
@@ -9604,7 +9613,7 @@ CHM	american_independence	CHM	Kingdom of Chimu
 CRE	american_independence	MCG	Creek Tribe
 HUR	american_independence	HUR	Huron Tribe
 INC	american_independence	INC	Kingdom of Inca
-IRO	american_independence	IRO	Iroquois Tribe
+IRO	american_independence	IRO	Haudenosaunee Tribe
 MAY	american_independence	MAY	Maya Great League
 SHA	american_independence	SHA	Shawnee Tribe
 ZAP	american_independence	ZAP	Altepetl Federation of Zaachila
@@ -9637,7 +9646,7 @@ GUR	american_independence	GUR	Tribal Kingdom of Fada N'gourma
 TEN	american_independence	TEN	Tribal Kingdom of Tenkodogo
 OGD	american_independence	OGD	Sultanate of Ogaadeen
 ZUL	american_independence	NGU	Tribal Kingdom of Zulu
-SOM	american_independence	SOM	Sultanate of Sōma
+SOM	american_independence	SOM	Sultanate of Somalia
 AKS	american_independence	AKS	Aksumite Empire
 GZI	american_independence	ZMW	Tribal Kingdom of Zimbabwe
 NBI	american_independence	NUB	Tribal Kingdom of Nubia
@@ -9664,7 +9673,7 @@ DAM	american_independence	DAM	Princedom of Damot
 HDY	american_independence	HDY	Emirate of Hadiya
 SOA	american_independence	SOA	Shewan Empire
 JJI	american_independence	JJI	Tribal Kingdom of Janjiro
-ABB	american_independence	ABB	Malikate of Dongola
+ABB	american_independence	DON	Malikate of Dongola
 TYO	american_independence	TYO	Tribal Kingdom of Tyo
 SYO	american_independence	SYO	Tribal Kingdom of Soyo
 KSJ	american_independence	KSJ	Tribal Kingdom of Kasanje
@@ -9693,7 +9702,7 @@ MIR	american_independence	MIR	Chiefdom of Imerina
 SKA	american_independence	SKA	Chiefdom of Sakalava
 BTS	american_independence	BTS	Chiefdom of Betsimisaraka
 MFY	american_independence	MFY	Chiefdom of Mahafaly
-ANT	american_independence	ANT	Malikate of Antemoro
+ANT	american_independence	ATM	Malikate of Antemoro
 ANN	american_independence	DAI	Kingdom of Annam
 ARK	american_independence	ARK	Sultanate of Mrauk U
 ATJ	american_independence	ATJ	Emirate of Aceh
@@ -9723,7 +9732,7 @@ OUC	american_independence	OUC	Domain of the Ōuchi
 SBA	american_independence	SBA	Domain of the Shiba
 SMZ	american_independence	SMZ	Domain of the Shimazu
 TKD	american_independence	TKD	Domain of the Takeda
-TKG	american_independence	TKG	Tokugawa Shogunate
+TKG	american_independence	MTU	Matsudaira Shogunate
 UES	american_independence	UES	Domain of the Uesugi
 YMN	american_independence	YMN	Domain of the Yamana
 RFR	american_independence	NBU	Domain of the Nanbu
@@ -9742,7 +9751,7 @@ SHN	american_independence	SHN	Domain of the Shōni
 STK	american_independence	STK	Domain of the Satake
 TKI	american_independence	TKI	Domain of the Toki
 UTN	american_independence	UTN	Domain of the Utsunomiya
-TTI	american_independence	TTI	Domain of the Tsutsui
+TTI	american_independence	TSU	Domain of the Tsutsui
 KHA	american_independence	IMP	Mongol Horde
 KHM	american_independence	KHM	Kingdom of Khmer
 KOR	american_independence	JOE	Duchy of Joseon
@@ -9751,12 +9760,12 @@ LUA	american_independence	LUA	Princedom of Luang Prabang
 LXA	american_independence	MUA	Kingdom of Lan Xang
 MAJ	american_independence	MAJ	Kingdom of Majapahit
 MCH	american_independence	MCH	Manchu Tribe
-MKS	american_independence	MKS	Emirate of Makassar
+MKS	american_independence	GOW	Emirate of Gowa
 MLC	american_independence	MLC	Sultanate of Malacca
 MNG	american_independence	CHI_Ming_dragon	Great Míng
 MTR	american_independence	MTR	Sultanate of Mataram
 OIR	american_independence	OIR	Oirat Khanate
-PAT	american_independence	PAT	Emirate of Pattani
+PAT	american_independence	PTI	Emirate of Pattani
 PEG	american_independence	PEG	Kingdom of Pegu
 QNG	american_independence	CHI	Great Qīng
 RYU	american_independence	RYU	Duchy of Ryūkyū
@@ -9771,7 +9780,7 @@ CZH	american_independence	CZH	Kingdom of Zhou
 CSH	american_independence	CSH	Kingdom of Shùn
 CXI	american_independence	CXI	Kingdom of Xī
 YUA	american_independence	YUA	Great Yuan
-FRM	american_independence	FRM	Kingdom of Tûng-nèn
+FRM	american_independence	CTG	Kingdom of Tûng-nèn
 ILK	american_independence	ILK	Sultanate of the Hülegü Ulus
 KLM	american_independence	KLM	Kalmyk Khanate
 MGE	american_independence	MGE	Mongol Khāghānate
@@ -9789,7 +9798,7 @@ HMI	american_independence	HMI	Kara Del Horde
 ZUN	american_independence	ZUN	Dzungar Khanate
 KAS	american_independence	YKD	Emirate of Yarkand
 CHH	american_independence	CHH	Chahari Khanate
-KSD	american_independence	KSD	Khoshuud Khanate
+KSD	american_independence	KHO	Khoshut Khanate
 SYG	american_independence	SRY	Yugur Khanate
 UTS	american_independence	RIN	High Theocracy of Tsang
 KAM	american_independence	KHP	Chiefdom of Kham
@@ -9849,35 +9858,35 @@ KLN	american_independence	KLN	Princedom of Keladi
 KHD	american_independence	KDH	Nawabate of Khandesh
 ODH	american_independence	ODH	Nawabate of Oudh
 VND	american_independence	VND	Kingdom of Venad
-MAB	american_independence	MAB	Princedom of Calicut
+MAB	american_independence	ZMR	Princedom of Kozhikode
 MEW	american_independence	MEA	Princedom of Mewat
-BDA	american_independence	BDA	Kingdom of Breda
+BDA	american_independence	BDA	Kingdom of Baroda
 BST	american_independence	BST	Chiefdom of Bastar
 BHU	american_independence	LMN	Grand Holy State of Lho Mon
 BND	american_independence	BND	Princedom of Bundelkhand
 CEY	american_independence	KTE	Kingdom of Kotte
 JSL	american_independence	JSL	Kingdom of Jaisalmer
-KAC	american_independence	KAC	Chiefdom of Kachar
+KAC	american_independence	DIM	Chiefdom of Dimasa
 KMT	american_independence	KMT	Princedom of Koch
 KGR	american_independence	KGR	Princedom of Kangra
 KAT	american_independence	KUT	Chiefdom of Kutch
-KOC	american_independence	KOC	Princedom of Kochin
+KOC	american_independence	PDU	Princedom of Cochin
 MLB	american_independence	MLB	Tribal Kingdom of Kangleipak
 HAD	american_independence	HAD	Princedom of Hadoti
 NGA	american_independence	NAU	Nawabate of Nagaur
 RMP	american_independence	RMP	Sultanate of Rohilkhand
 LDK	american_independence	MAR	Chiefdom of Ladakh
-BGL	american_independence	BGL	Princedom of Bagelkhand
+BGL	american_independence	BGK	Princedom of Bagelkhand
 JFN	american_independence	JFN	Princedom of Jaffna
 PTA	american_independence	PTA	Kingdom of Patiala
 GHR	american_independence	GWL	Princedom of Garhwal
 CHD	american_independence	CHD	Chiefdom of Chanda
 NGP	american_independence	NGP	Chiefdom of Jharkhand
 JAJ	american_independence	JAJ	Nawabate of Habsan
-TRT	american_independence	TRT	Princedom of Tirhuti
+TRT	american_independence	ONW	Princedom of Tirhuti
 CMP	american_independence	CMP	Princedom of Rewa Kantha
 BGA	american_independence	BGL	Princedom of Baglana
-TPR	american_independence	TPR	Chiefdom of Tripura
+TPR	american_independence	TWI	Chiefdom of Twipra
 SDY	american_independence	CUT	Chiefdom of Sadiya
 BHA	american_independence	BHA	Bharathi Empire
 YOR	american_independence	RDY	Princedom of Andhra
@@ -9885,7 +9894,7 @@ DGL	american_independence	DGL	Sultanate of the Maldives
 MBL	american_independence	BHP	Chiefdom of Bishnupur
 SKK	american_independence	SKK	Kingdom of Sikkim
 IDR	american_independence	IDR	Princedom of Idar
-JLV	american_independence	JLV	Chiefdom of Jhalavad
+JLV	american_independence	JLW	Chiefdom of Jhalawad
 PTL	american_independence	PLT	Princedom of Palitana
 NVR	american_independence	NVR	Chiefdom of Navanagar
 RJK	american_independence	RJK	Chiefdom of Rajkot
@@ -9899,7 +9908,7 @@ RTT	american_independence	RTP	Chiefdom of Ratanpur
 KLH	american_independence	KLH	Chiefdom of Kalahandi
 KJH	american_independence	KJH	Chiefdom of Keonhjar
 PRD	american_independence	PRD	Chiefdom of Parlakhimidi
-JPR	american_independence	JPR	Chiefdom of Jeypore
+JPR	american_independence	JPO	Chiefdom of Nandapur
 SRG	american_independence	SRG	Chiefdom of Surguja
 KND	american_independence	KAY	Princedom of Kandy
 TLG	american_independence	TLG	Princedom of Telingana
@@ -9922,14 +9931,14 @@ HSA	american_independence	HSA	Hanseatic League
 SMO	american_independence	SMO	Principality of Smolensk
 NZH	american_independence	NZH	Principality of Nizhny Novgorod
 KOJ	american_independence	KOJ	Kingdom of Jerusalem
-MSA	american_independence	MSA	Sultanate of Malacca
+MSA	american_independence	MSA	Sultanate of Malaya
 HIN	american_independence	HIN	Hindustani Empire
 ABE	american_independence	SOK	Abenaki Tribe
 APA	american_independence	APA	Apache Tribe
 ASI	american_independence	ASI	Assiniboine Tribe
 BLA	american_independence	BLA	Blackfoot Tribe
 CAD	american_independence	KDW	Kadawdaachuh Tribe
-CHI	american_independence	CHI	Chickasha Tribe
+CHI	american_independence	CHS	Chickasha Tribe
 CHO	american_independence	CHC	Chahta Tribe
 CHY	american_independence	TTS	Cheyenne Tribe
 COM	american_independence	COM	Comanche Tribe
@@ -9981,7 +9990,7 @@ MYA	american_independence	MYA	Möng Yang
 PRK	american_independence	PRK	Sultanate of Perak
 MMA	american_independence	MMA	Möng Mao
 MKA	american_independence	MKA	Möng Kawng
-MPA	american_independence	MPA	Möng Pai
+MPA	american_independence	MGP	Möng Pai
 MNI	american_independence	MNI_buddhist	Möng Nai
 KAL	american_independence	KAL	State of Kale
 HSI	american_independence	HSI	Hsipaw State
@@ -10016,7 +10025,7 @@ PLB	american_independence	PLB	Sultanate of Palembang
 PSA	american_independence	PSA	Sultanate of Pasai
 SAK	american_independence	SAK	Sultanate of Siak
 SUN	american_independence	SUN	Kingdom of Sunda
-KUT	american_independence	KUT	Sultanate of Kutai
+KUT	american_independence	KKG	Sultanate of Kutai Kartanegara
 BNJ	american_independence	BNJ	Sultanate of Banjar
 LFA	american_independence	LFA	Grand Republic of Lanfang
 LNO	american_independence	LNO	Grand Barangay of Lanao
@@ -10024,7 +10033,7 @@ LUW	american_independence	LUW	Emirate of Luwu
 MGD	american_independence	MGD	Emirate of Wenduling
 TER	american_independence	TER	Emirate of Ternate
 TID	american_independence	TID	Emirate of Tidore
-MAS	american_independence	MAS	Barangay of Madya-as
+MAS	american_independence	MDY	Barangay of Madya-as
 PGS	american_independence	PGS	Grand Barangay of Pangasinan
 TDO	american_independence	TDO	Grand Barangay of Tondo
 MNA	american_independence	MNA	Barangay of Maynila
@@ -10045,7 +10054,7 @@ GUA	american_independence	NDV	Guarani Tribe
 CUA	american_independence	CUA	Charrua Tribe
 WKA	american_independence	WAN	Kingdom of Wanka
 CYA	american_independence	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	american_independence	CLA	Kingdom of Qulla
+CLA	american_independence	QUL	Kingdom of Qulla
 CRA	american_independence	CRA	Kingdom of Charka
 PCJ	american_independence	PCJ	Kingdom of Paka Jaqis
 ARW	american_independence	ARW	Arawak Tribe
@@ -10070,7 +10079,7 @@ LIP	american_independence	LIP	Lipan Tribe
 CHT	american_independence	CHT	Kuchkabal of Chorti
 MIS	american_independence	MIS	Miskito Tribe
 TAI	american_independence	TAI	Tairona Tribe
-CNP	american_independence	CNP	Kuchkabal of Can Pech
+CNP	american_independence	CPH	Kuchkabal of Can Pech
 TON	american_independence	TPN	Altepetl Federation of Tecpatitlan
 YAQ	american_independence	YAQ	Yaqui Tribe
 YKT	american_independence	YKT	Yokuts Tribe
@@ -10092,7 +10101,7 @@ TTL	american_independence	TTL	Republic of the Three Leagues
 OPL	american_independence	OPL	County of Opole
 GLG	american_independence	GLO	County of Głogów
 BLG	american_independence	BLG	Republic of Bologna
-PDV	american_independence	PDV	Republic of Padua
+PDV	american_independence	PAD	Republic of Padua
 SZO	american_independence	SAL	County of Saluzzo
 SPL	american_independence	SPL	Duchy of Spoleto
 WOL	american_independence	WOL	County of Pomerania-Wolgast
@@ -10162,7 +10171,7 @@ KAA	american_independence	KAU	Tribal Kingdom of Kaua'i
 TOG	american_independence	TOG	Tribal Kingdom of Tonga
 SAM	american_independence	SAM	Tribal Kingdom of Samoa
 VIT	american_independence	VIT	Tribal Kingdom of Viti
-VIL	american_independence	VIL	Chiefdom of Vili
+VIL	american_independence	VIL	Chiefdom of Viti Levu
 VNL	american_independence	TOV	Chiefdom of Vanua Levu
 LAI	american_independence	LAI	Chiefdom of Lau
 ALT	american_independence	YMS	Yamasee Tribe
@@ -10219,13 +10228,14 @@ MSG	american_independence	MSG	Missisage Tribe
 WCY	american_independence	WCY	Wichiyena Tribe
 LAK	american_independence	LKT	Lakota Tribe
 INN	american_independence	INN	Innu Tribe
-WAM	american_independence	WAM	Waima Tribe
+WAM	american_independence	WAM	Wampanoag Tribe
 AGQ	american_independence	WSK	Algonquin Tribe
 JMN	american_independence	JMN	Kingdom of Jan Mayen
 ROM	american_independence	ROM	Roman Empire
 SYN	american_independence	SYN	Imperial Synthetic Machine Intelligence
 ISR	american_independence	ISR	Kingdom of Israel
 ALV	american_independence	ALV	Kingdom of the Algarve
+ANJ	american_independence	VLS	Appanage of Anjou
 ARS	american_independence	ARS_ancient	Duchy of Arles
 BRL	american_independence	BRL	Duchy of Brunswick-Lüneburg
 CIL	american_independence	CIL_rampant	Kingdom of Cilicia
@@ -10333,7 +10343,7 @@ TYR	french_revolution	TYR	Kingdom of Tyrone
 WLS	french_revolution	WLS_glyndwr	Duchy of Cymru
 NOL	french_revolution	NOL_ancient	Kingdom of Northumberland
 GBR	french_revolution	GBR_no_fleurs	Kingdom of Great Britain
-AVE	french_revolution	AVE	Angevin Kingdom
+AVE	french_revolution	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	french_revolution	MTH	Kingdom of Meath
 ULS	french_revolution	ULS_escutcheon	Earldom of Ulster
 DMS	french_revolution	DMS	Earldom of Desmond
@@ -10474,7 +10484,7 @@ LON	french_revolution	LON	Kingdom of León
 ADU	french_revolution	ADU	Sultanate of Al-'Andalus
 VAL	french_revolution	VAL	Kingdom of Valencia
 ASU	french_revolution	ATS	Kingdom of Asturias
-MJO	french_revolution	MJO	Kingdom of Mallorca
+MJO	french_revolution	MLL_castle	Kingdom of Mallorca
 AQU	french_revolution	AQU	Prince-Archbishopric of Aquileia
 ETR	french_revolution	ETR	Kingdom of Etruria
 FER	french_revolution	FER_quarterly	County of Ferrara
@@ -10517,7 +10527,7 @@ KAZ	french_revolution	KZN	Horde of Kazan
 MOS	french_revolution	MOS	Grand Principality of Muscovy
 NOV	french_revolution	NOV	Lord Republic of Novgorod
 PSK	french_revolution	PSK	Republic of Pskov
-QAS	french_revolution	QAS	Qasim Horde
+QAS	french_revolution	QAM	Qasim Horde
 RUS	french_revolution	RUS	Russian Tsardom
 RYA	french_revolution	RYA	Principality of Ryazan
 TVE	french_revolution	TVE	Principality of Tver
@@ -10542,7 +10552,7 @@ ARD	french_revolution	ARD	Sheikhdom of Ardalan
 BHT	french_revolution	BHT	Sheikhdom of Soran
 DAW	french_revolution	DWS	Emirate of Dawasir
 ERE	french_revolution	ERE	Beylik of the Eretnids
-FAD	french_revolution	FAD	Sheikhdom of Āl Faḍl
+FAD	french_revolution	FDL	Sheikhdom of Āl Faḍl
 GRM	french_revolution	GRM	Beylik of the Germiyanids
 HDR	french_revolution	KTH	Sultanate of Kathiri
 HED	french_revolution	MEC	Sharifate of Hejaz
@@ -10600,7 +10610,7 @@ MRK	french_revolution	MRK	Emirate of Marrakesh
 KZH	french_revolution	KAZ	Kazakh Horde
 KHI	french_revolution	KHI	Sultanate of Khiva
 SHY	french_revolution	UZB	Shaybanid Khanate
-KOK	french_revolution	KOK	Sultanate of Fergāna
+KOK	french_revolution	TIA	Sultanate of Fergāna
 BUK	french_revolution	BUK	Sultanate of Bukhara
 AFG	french_revolution	TIK	Sheikhdom of Kabul
 KHO	french_revolution	TIG	Sheikhdom of Nīshāpūr
@@ -10621,7 +10631,7 @@ BPI	french_revolution	BIP	Sheikhdom of Biya-pas
 FRS	french_revolution	TIF	Timurid Emirate of Shīrāz
 KRM	french_revolution	KRM	Sheikhdom of Kerman
 YZD	french_revolution	YZD	Sheikhdom of Yazd
-ISF	french_revolution	ISF	Sheikhdom of Isfahan
+ISF	french_revolution	TIP	Sheikhdom of Isfahān
 TBR	french_revolution	TBR	Sheikhdom of Tabriz
 BSR	french_revolution	BSR	Emirate of Basra
 MGR	french_revolution	MGR	Sheikhdom of Maregheh
@@ -10632,7 +10642,7 @@ CHM	french_revolution	CHM	Kingdom of Chimu
 CRE	french_revolution	MCG	Creek Tribe
 HUR	french_revolution	HUR	Huron Tribe
 INC	french_revolution	INC	Kingdom of Inca
-IRO	french_revolution	IRO	Iroquois Tribe
+IRO	french_revolution	IRO	Haudenosaunee Tribe
 MAY	french_revolution	MAY	Maya Great League
 SHA	french_revolution	SHA	Shawnee Tribe
 ZAP	french_revolution	ZAP	Altepetl Federation of Zaachila
@@ -10665,7 +10675,7 @@ GUR	french_revolution	GUR	Tribal Kingdom of Fada N'gourma
 TEN	french_revolution	TEN	Tribal Kingdom of Tenkodogo
 OGD	french_revolution	OGD	Sultanate of Ogaadeen
 ZUL	french_revolution	NGU	Tribal Kingdom of Zulu
-SOM	french_revolution	SOM	Sultanate of Sōma
+SOM	french_revolution	SOM	Sultanate of Somalia
 AKS	french_revolution	AKS	Aksumite Empire
 GZI	french_revolution	ZMW	Tribal Kingdom of Zimbabwe
 NBI	french_revolution	NUB	Tribal Kingdom of Nubia
@@ -10692,7 +10702,7 @@ DAM	french_revolution	DAM	Princedom of Damot
 HDY	french_revolution	HDY	Emirate of Hadiya
 SOA	french_revolution	SOA	Shewan Empire
 JJI	french_revolution	JJI	Tribal Kingdom of Janjiro
-ABB	french_revolution	ABB	Malikate of Dongola
+ABB	french_revolution	DON	Malikate of Dongola
 TYO	french_revolution	TYO	Tribal Kingdom of Tyo
 SYO	french_revolution	SYO	Tribal Kingdom of Soyo
 KSJ	french_revolution	KSJ	Tribal Kingdom of Kasanje
@@ -10721,7 +10731,7 @@ MIR	french_revolution	MIR	Chiefdom of Imerina
 SKA	french_revolution	SKA	Chiefdom of Sakalava
 BTS	french_revolution	BTS	Chiefdom of Betsimisaraka
 MFY	french_revolution	MFY	Chiefdom of Mahafaly
-ANT	french_revolution	ANT	Malikate of Antemoro
+ANT	french_revolution	ATM	Malikate of Antemoro
 ANN	french_revolution	DAI	Kingdom of Annam
 ARK	french_revolution	ARK	Sultanate of Mrauk U
 ATJ	french_revolution	ATJ	Emirate of Aceh
@@ -10751,7 +10761,7 @@ OUC	french_revolution	OUC	Domain of the Ōuchi
 SBA	french_revolution	SBA	Domain of the Shiba
 SMZ	french_revolution	SMZ	Domain of the Shimazu
 TKD	french_revolution	TKD	Domain of the Takeda
-TKG	french_revolution	TKG	Tokugawa Shogunate
+TKG	french_revolution	MTU	Matsudaira Shogunate
 UES	french_revolution	UES	Domain of the Uesugi
 YMN	french_revolution	YMN	Domain of the Yamana
 RFR	french_revolution	NBU	Domain of the Nanbu
@@ -10770,7 +10780,7 @@ SHN	french_revolution	SHN	Domain of the Shōni
 STK	french_revolution	STK	Domain of the Satake
 TKI	french_revolution	TKI	Domain of the Toki
 UTN	french_revolution	UTN	Domain of the Utsunomiya
-TTI	french_revolution	TTI	Domain of the Tsutsui
+TTI	french_revolution	TSU	Domain of the Tsutsui
 KHA	french_revolution	IMP	Mongol Horde
 KHM	french_revolution	KHM	Princedom of Khmer
 KOR	french_revolution	JOE	Duchy of Joseon
@@ -10779,12 +10789,12 @@ LUA	french_revolution	LUA	Princedom of Luang Prabang
 LXA	french_revolution	MUA	Kingdom of Lan Xang
 MAJ	french_revolution	MAJ	Kingdom of Majapahit
 MCH	french_revolution	MCH	Manchu Tribe
-MKS	french_revolution	MKS	Emirate of Makassar
+MKS	french_revolution	GOW	Emirate of Gowa
 MLC	french_revolution	MLC	Sultanate of Malacca
 MNG	french_revolution	CHI_Ming_dragon	Great Míng
 MTR	french_revolution	MTR	Sultanate of Mataram
 OIR	french_revolution	OIR	Oirat Khanate
-PAT	french_revolution	PAT	Emirate of Pattani
+PAT	french_revolution	PTI	Emirate of Pattani
 PEG	french_revolution	PEG	Kingdom of Pegu
 QNG	french_revolution	CHI	Great Qīng
 RYU	french_revolution	RYU	Duchy of Ryūkyū
@@ -10799,7 +10809,7 @@ CZH	french_revolution	CZH	Kingdom of Zhou
 CSH	french_revolution	CSH	Kingdom of Shùn
 CXI	french_revolution	CXI	Kingdom of Xī
 YUA	french_revolution	YUA	Great Yuan
-FRM	french_revolution	FRM	Kingdom of Tûng-nèn
+FRM	french_revolution	CTG	Kingdom of Tûng-nèn
 ILK	french_revolution	ILK	Sultanate of the Hülegü Ulus
 KLM	french_revolution	KLM	Kalmyk Khanate
 MGE	french_revolution	MGE	Mongol Khāghānate
@@ -10817,7 +10827,7 @@ HMI	french_revolution	HMI	Kara Del Horde
 ZUN	french_revolution	ZUN	Dzungar Khanate
 KAS	french_revolution	YKD	Emirate of Yarkand
 CHH	french_revolution	CHH	Chahari Khanate
-KSD	french_revolution	KSD	Khoshuud Khanate
+KSD	french_revolution	KHO	Khoshut Khanate
 SYG	french_revolution	SRY	Yugur Khanate
 UTS	french_revolution	RIN	High Theocracy of Tsang
 KAM	french_revolution	KHP	Chiefdom of Kham
@@ -10877,35 +10887,35 @@ KLN	french_revolution	KLN	Princedom of Keladi
 KHD	french_revolution	KDH	Nawabate of Khandesh
 ODH	french_revolution	ODH	Nawabate of Oudh
 VND	french_revolution	VND	Kingdom of Venad
-MAB	french_revolution	MAB	Princedom of Calicut
+MAB	french_revolution	ZMR	Princedom of Kozhikode
 MEW	french_revolution	MEA	Princedom of Mewat
-BDA	french_revolution	BDA	Kingdom of Breda
+BDA	french_revolution	BDA	Kingdom of Baroda
 BST	french_revolution	BST	Chiefdom of Bastar
 BHU	french_revolution	LMN	Grand Holy State of Lho Mon
 BND	french_revolution	BND	Princedom of Bundelkhand
 CEY	french_revolution	KTE	Kingdom of Kotte
 JSL	french_revolution	JSL	Kingdom of Jaisalmer
-KAC	french_revolution	KAC	Chiefdom of Kachar
+KAC	french_revolution	DIM	Chiefdom of Dimasa
 KMT	french_revolution	KMT	Princedom of Koch
 KGR	french_revolution	KGR	Princedom of Kangra
 KAT	french_revolution	KUT	Chiefdom of Kutch
-KOC	french_revolution	KOC	Princedom of Kochin
+KOC	french_revolution	PDU	Princedom of Cochin
 MLB	french_revolution	MLB	Tribal Kingdom of Kangleipak
 HAD	french_revolution	HAD	Princedom of Hadoti
 NGA	french_revolution	NAU	Nawabate of Nagaur
 RMP	french_revolution	RMP	Sultanate of Rohilkhand
 LDK	french_revolution	MAR	Chiefdom of Ladakh
-BGL	french_revolution	BGL	Princedom of Bagelkhand
+BGL	french_revolution	BGK	Princedom of Bagelkhand
 JFN	french_revolution	JFN	Princedom of Jaffna
 PTA	french_revolution	PTA	Kingdom of Patiala
 GHR	french_revolution	GWL	Princedom of Garhwal
 CHD	french_revolution	CHD	Chiefdom of Chanda
 NGP	french_revolution	NGP	Chiefdom of Jharkhand
 JAJ	french_revolution	JAJ	Nawabate of Habsan
-TRT	french_revolution	TRT	Princedom of Tirhuti
+TRT	french_revolution	ONW	Princedom of Tirhuti
 CMP	french_revolution	CMP	Princedom of Rewa Kantha
 BGA	french_revolution	BGL	Princedom of Baglana
-TPR	french_revolution	TPR	Chiefdom of Tripura
+TPR	french_revolution	TWI	Chiefdom of Twipra
 SDY	french_revolution	CUT	Chiefdom of Sadiya
 BHA	french_revolution	BHA	Bharathi Empire
 YOR	french_revolution	RDY	Princedom of Andhra
@@ -10913,7 +10923,7 @@ DGL	french_revolution	DGL	Sultanate of the Maldives
 MBL	french_revolution	BHP	Chiefdom of Bishnupur
 SKK	french_revolution	SKK	Kingdom of Sikkim
 IDR	french_revolution	IDR	Princedom of Idar
-JLV	french_revolution	JLV	Chiefdom of Jhalavad
+JLV	french_revolution	JLW	Chiefdom of Jhalawad
 PTL	french_revolution	PLT	Princedom of Palitana
 NVR	french_revolution	NVR	Chiefdom of Navanagar
 RJK	french_revolution	RJK	Chiefdom of Rajkot
@@ -10927,7 +10937,7 @@ RTT	french_revolution	RTP	Chiefdom of Ratanpur
 KLH	french_revolution	KLH	Chiefdom of Kalahandi
 KJH	french_revolution	KJH	Chiefdom of Keonhjar
 PRD	french_revolution	PRD	Chiefdom of Parlakhimidi
-JPR	french_revolution	JPR	Chiefdom of Jeypore
+JPR	french_revolution	JPO	Chiefdom of Nandapur
 SRG	french_revolution	SRG	Chiefdom of Surguja
 KND	french_revolution	KAY	Princedom of Kandy
 TLG	french_revolution	TLG	Princedom of Telingana
@@ -10950,14 +10960,14 @@ HSA	french_revolution	HSA	Hanseatic League
 SMO	french_revolution	SMO	Principality of Smolensk
 NZH	french_revolution	NZH	Principality of Nizhny Novgorod
 KOJ	french_revolution	KOJ	Kingdom of Jerusalem
-MSA	french_revolution	MSA	Sultanate of Malacca
+MSA	french_revolution	MSA	Sultanate of Malaya
 HIN	french_revolution	HIN	Hindustani Empire
 ABE	french_revolution	SOK	Abenaki Tribe
 APA	french_revolution	APA	Apache Tribe
 ASI	french_revolution	ASI	Assiniboine Tribe
 BLA	french_revolution	BLA	Blackfoot Tribe
 CAD	french_revolution	KDW	Kadawdaachuh Tribe
-CHI	french_revolution	CHI	Chickasha Tribe
+CHI	french_revolution	CHS	Chickasha Tribe
 CHO	french_revolution	CHC	Chahta Tribe
 CHY	french_revolution	TTS	Cheyenne Tribe
 COM	french_revolution	COM	Comanche Tribe
@@ -11009,7 +11019,7 @@ MYA	french_revolution	MYA	Möng Yang
 PRK	french_revolution	PRK	Sultanate of Perak
 MMA	french_revolution	MMA	Möng Mao
 MKA	french_revolution	MKA	Möng Kawng
-MPA	french_revolution	MPA	Möng Pai
+MPA	french_revolution	MGP	Möng Pai
 MNI	french_revolution	MNI_buddhist	Möng Nai
 KAL	french_revolution	KAL	State of Kale
 HSI	french_revolution	HSI	Hsipaw State
@@ -11044,7 +11054,7 @@ PLB	french_revolution	PLB	Sultanate of Palembang
 PSA	french_revolution	PSA	Sultanate of Pasai
 SAK	french_revolution	SAK	Sultanate of Siak
 SUN	french_revolution	SUN	Kingdom of Sunda
-KUT	french_revolution	KUT	Sultanate of Kutai
+KUT	french_revolution	KKG	Sultanate of Kutai Kartanegara
 BNJ	french_revolution	BNJ	Sultanate of Banjar
 LFA	french_revolution	LFA	Grand Republic of Lanfang
 LNO	french_revolution	LNO	Grand Barangay of Lanao
@@ -11052,7 +11062,7 @@ LUW	french_revolution	LUW	Emirate of Luwu
 MGD	french_revolution	MGD	Emirate of Wenduling
 TER	french_revolution	TER	Emirate of Ternate
 TID	french_revolution	TID	Emirate of Tidore
-MAS	french_revolution	MAS	Barangay of Madya-as
+MAS	french_revolution	MDY	Barangay of Madya-as
 PGS	french_revolution	PGS	Grand Barangay of Pangasinan
 TDO	french_revolution	TDO	Grand Barangay of Tondo
 MNA	french_revolution	MNA	Barangay of Maynila
@@ -11073,7 +11083,7 @@ GUA	french_revolution	NDV	Guarani Tribe
 CUA	french_revolution	CUA	Charrua Tribe
 WKA	french_revolution	WAN	Kingdom of Wanka
 CYA	french_revolution	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	french_revolution	CLA	Kingdom of Qulla
+CLA	french_revolution	QUL	Kingdom of Qulla
 CRA	french_revolution	CRA	Kingdom of Charka
 PCJ	french_revolution	PCJ	Kingdom of Paka Jaqis
 ARW	french_revolution	ARW	Arawak Tribe
@@ -11098,7 +11108,7 @@ LIP	french_revolution	LIP	Lipan Tribe
 CHT	french_revolution	CHT	Kuchkabal of Chorti
 MIS	french_revolution	MIS	Miskito Tribe
 TAI	french_revolution	TAI	Tairona Tribe
-CNP	french_revolution	CNP	Kuchkabal of Can Pech
+CNP	french_revolution	CPH	Kuchkabal of Can Pech
 TON	french_revolution	TPN	Altepetl Federation of Tecpatitlan
 YAQ	french_revolution	YAQ	Yaqui Tribe
 YKT	french_revolution	YKT	Yokuts Tribe
@@ -11120,7 +11130,7 @@ TTL	french_revolution	TTL	Republic of the Three Leagues
 OPL	french_revolution	OPL	County of Opole
 GLG	french_revolution	GLO	County of Głogów
 BLG	french_revolution	BLG	Republic of Bologna
-PDV	french_revolution	PDV	Republic of Padua
+PDV	french_revolution	PAD	Republic of Padua
 SZO	french_revolution	SAL	County of Saluzzo
 SPL	french_revolution	SPL	Duchy of Spoleto
 WOL	french_revolution	WOL	County of Pomerania-Wolgast
@@ -11190,7 +11200,7 @@ KAA	french_revolution	KAU	Tribal Kingdom of Kaua'i
 TOG	french_revolution	TOG	Tribal Kingdom of Tonga
 SAM	french_revolution	SAM	Tribal Kingdom of Samoa
 VIT	french_revolution	VIT	Tribal Kingdom of Viti
-VIL	french_revolution	VIL	Chiefdom of Vili
+VIL	french_revolution	VIL	Chiefdom of Viti Levu
 VNL	french_revolution	TOV	Chiefdom of Vanua Levu
 LAI	french_revolution	LAI	Chiefdom of Lau
 ALT	french_revolution	YMS	Yamasee Tribe
@@ -11247,13 +11257,14 @@ MSG	french_revolution	MSG	Missisage Tribe
 WCY	french_revolution	WCY	Wichiyena Tribe
 LAK	french_revolution	LKT	Lakota Tribe
 INN	french_revolution	INN	Innu Tribe
-WAM	french_revolution	WAM	Waima Tribe
+WAM	french_revolution	WAM	Wampanoag Tribe
 AGQ	french_revolution	WSK	Algonquin Tribe
 JMN	french_revolution	JMN	Kingdom of Jan Mayen
 ROM	french_revolution	ROM	Roman Empire
 SYN	french_revolution	SYN	Imperial Synthetic Machine Intelligence
 ISR	french_revolution	ISR	Kingdom of Israel
 ALV	french_revolution	ALV	Kingdom of the Algarve
+ANJ	french_revolution	VLS	Appanage of Anjou
 ARS	french_revolution	ARS_ancient	Duchy of Arles
 BRL	french_revolution	BRL	Duchy of Brunswick-Lüneburg
 CIL	french_revolution	CIL_rampant	Kingdom of Cilicia
@@ -11361,7 +11372,7 @@ TYR	revolutionary_france	TYR	Kingdom of Tyrone
 WLS	revolutionary_france	WLS_glyndwr	Duchy of Cymru
 NOL	revolutionary_france	NOL_ancient	Kingdom of Northumberland
 GBR	revolutionary_france	GBR_no_fleurs	Kingdom of Great Britain
-AVE	revolutionary_france	AVE	Angevin Kingdom
+AVE	revolutionary_france	ENG_quarterly_france_ancient	Angevin Kingdom
 MTH	revolutionary_france	MTH	Kingdom of Meath
 ULS	revolutionary_france	ULS_escutcheon	Earldom of Ulster
 DMS	revolutionary_france	DMS	Earldom of Desmond
@@ -11502,7 +11513,7 @@ LON	revolutionary_france	LON	Kingdom of León
 ADU	revolutionary_france	ADU	Sultanate of Al-'Andalus
 VAL	revolutionary_france	VAL	Kingdom of Valencia
 ASU	revolutionary_france	ATS	Kingdom of Asturias
-MJO	revolutionary_france	MJO	Kingdom of Mallorca
+MJO	revolutionary_france	MLL_castle	Kingdom of Mallorca
 AQU	revolutionary_france	AQU	Prince-Archbishopric of Aquileia
 ETR	revolutionary_france	ETR	Kingdom of Etruria
 FER	revolutionary_france	FER_quarterly	County of Ferrara
@@ -11545,7 +11556,7 @@ KAZ	revolutionary_france	KZN	Horde of Kazan
 MOS	revolutionary_france	MOS	Grand Principality of Muscovy
 NOV	revolutionary_france	NOV	Lord Republic of Novgorod
 PSK	revolutionary_france	PSK	Republic of Pskov
-QAS	revolutionary_france	QAS	Qasim Horde
+QAS	revolutionary_france	QAM	Qasim Horde
 RUS	revolutionary_france	RUS	Russian Tsardom
 RYA	revolutionary_france	RYA	Principality of Ryazan
 TVE	revolutionary_france	TVE	Principality of Tver
@@ -11570,7 +11581,7 @@ ARD	revolutionary_france	ARD	Sheikhdom of Ardalan
 BHT	revolutionary_france	BHT	Sheikhdom of Soran
 DAW	revolutionary_france	DWS	Emirate of Dawasir
 ERE	revolutionary_france	ERE	Beylik of the Eretnids
-FAD	revolutionary_france	FAD	Sheikhdom of Āl Faḍl
+FAD	revolutionary_france	FDL	Sheikhdom of Āl Faḍl
 GRM	revolutionary_france	GRM	Beylik of the Germiyanids
 HDR	revolutionary_france	KTH	Sultanate of Kathiri
 HED	revolutionary_france	MEC	Sharifate of Hejaz
@@ -11628,7 +11639,7 @@ MRK	revolutionary_france	MRK	Emirate of Marrakesh
 KZH	revolutionary_france	KAZ	Kazakh Horde
 KHI	revolutionary_france	KHI	Sultanate of Khiva
 SHY	revolutionary_france	UZB	Shaybanid Khanate
-KOK	revolutionary_france	KOK	Sultanate of Fergāna
+KOK	revolutionary_france	TIA	Sultanate of Fergāna
 BUK	revolutionary_france	BUK	Sultanate of Bukhara
 AFG	revolutionary_france	TIK	Sheikhdom of Kabul
 KHO	revolutionary_france	TIG	Sheikhdom of Nīshāpūr
@@ -11649,7 +11660,7 @@ BPI	revolutionary_france	BIP	Sheikhdom of Biya-pas
 FRS	revolutionary_france	TIF	Timurid Emirate of Shīrāz
 KRM	revolutionary_france	KRM	Sheikhdom of Kerman
 YZD	revolutionary_france	YZD	Sheikhdom of Yazd
-ISF	revolutionary_france	ISF	Sheikhdom of Isfahan
+ISF	revolutionary_france	TIP	Sheikhdom of Isfahān
 TBR	revolutionary_france	TBR	Sheikhdom of Tabriz
 BSR	revolutionary_france	BSR	Emirate of Basra
 MGR	revolutionary_france	MGR	Sheikhdom of Maregheh
@@ -11660,7 +11671,7 @@ CHM	revolutionary_france	CHM	Kingdom of Chimu
 CRE	revolutionary_france	MCG	Creek Tribe
 HUR	revolutionary_france	HUR	Huron Tribe
 INC	revolutionary_france	INC	Kingdom of Inca
-IRO	revolutionary_france	IRO	Iroquois Tribe
+IRO	revolutionary_france	IRO	Haudenosaunee Tribe
 MAY	revolutionary_france	MAY	Maya Great League
 SHA	revolutionary_france	SHA	Shawnee Tribe
 ZAP	revolutionary_france	ZAP	Altepetl Federation of Zaachila
@@ -11693,7 +11704,7 @@ GUR	revolutionary_france	GUR	Tribal Kingdom of Fada N'gourma
 TEN	revolutionary_france	TEN	Tribal Kingdom of Tenkodogo
 OGD	revolutionary_france	OGD	Sultanate of Ogaadeen
 ZUL	revolutionary_france	NGU	Tribal Kingdom of Zulu
-SOM	revolutionary_france	SOM	Sultanate of Sōma
+SOM	revolutionary_france	SOM	Sultanate of Somalia
 AKS	revolutionary_france	AKS	Aksumite Empire
 GZI	revolutionary_france	ZMW	Tribal Kingdom of Zimbabwe
 NBI	revolutionary_france	NUB	Tribal Kingdom of Nubia
@@ -11720,7 +11731,7 @@ DAM	revolutionary_france	DAM	Princedom of Damot
 HDY	revolutionary_france	HDY	Emirate of Hadiya
 SOA	revolutionary_france	SOA	Shewan Empire
 JJI	revolutionary_france	JJI	Tribal Kingdom of Janjiro
-ABB	revolutionary_france	ABB	Malikate of Dongola
+ABB	revolutionary_france	DON	Malikate of Dongola
 TYO	revolutionary_france	TYO	Tribal Kingdom of Tyo
 SYO	revolutionary_france	SYO	Tribal Kingdom of Soyo
 KSJ	revolutionary_france	KSJ	Tribal Kingdom of Kasanje
@@ -11749,7 +11760,7 @@ MIR	revolutionary_france	MIR	Chiefdom of Imerina
 SKA	revolutionary_france	SKA	Chiefdom of Sakalava
 BTS	revolutionary_france	BTS	Chiefdom of Betsimisaraka
 MFY	revolutionary_france	MFY	Chiefdom of Mahafaly
-ANT	revolutionary_france	ANT	Malikate of Antemoro
+ANT	revolutionary_france	ATM	Malikate of Antemoro
 ANN	revolutionary_france	DAI	Kingdom of Annam
 ARK	revolutionary_france	ARK	Sultanate of Mrauk U
 ATJ	revolutionary_france	ATJ	Emirate of Aceh
@@ -11779,7 +11790,7 @@ OUC	revolutionary_france	OUC	Domain of the Ōuchi
 SBA	revolutionary_france	SBA	Domain of the Shiba
 SMZ	revolutionary_france	SMZ	Domain of the Shimazu
 TKD	revolutionary_france	TKD	Domain of the Takeda
-TKG	revolutionary_france	TKG	Tokugawa Shogunate
+TKG	revolutionary_france	MTU	Matsudaira Shogunate
 UES	revolutionary_france	UES	Domain of the Uesugi
 YMN	revolutionary_france	YMN	Domain of the Yamana
 RFR	revolutionary_france	NBU	Domain of the Nanbu
@@ -11798,7 +11809,7 @@ SHN	revolutionary_france	SHN	Domain of the Shōni
 STK	revolutionary_france	STK	Domain of the Satake
 TKI	revolutionary_france	TKI	Domain of the Toki
 UTN	revolutionary_france	UTN	Domain of the Utsunomiya
-TTI	revolutionary_france	TTI	Domain of the Tsutsui
+TTI	revolutionary_france	TSU	Domain of the Tsutsui
 KHA	revolutionary_france	IMP	Mongol Horde
 KHM	revolutionary_france	KHM	Princedom of Khmer
 KOR	revolutionary_france	JOE	Duchy of Joseon
@@ -11807,12 +11818,12 @@ LUA	revolutionary_france	LUA	Princedom of Luang Prabang
 LXA	revolutionary_france	MUA	Kingdom of Lan Xang
 MAJ	revolutionary_france	MAJ	Kingdom of Majapahit
 MCH	revolutionary_france	MCH	Manchu Tribe
-MKS	revolutionary_france	MKS	Emirate of Makassar
+MKS	revolutionary_france	GOW	Emirate of Gowa
 MLC	revolutionary_france	MLC	Sultanate of Malacca
 MNG	revolutionary_france	CHI_Ming_dragon	Great Míng
 MTR	revolutionary_france	MTR	Sultanate of Mataram
 OIR	revolutionary_france	OIR	Oirat Khanate
-PAT	revolutionary_france	PAT	Emirate of Pattani
+PAT	revolutionary_france	PTI	Emirate of Pattani
 PEG	revolutionary_france	PEG	Kingdom of Pegu
 QNG	revolutionary_france	CHI	Great Qīng
 RYU	revolutionary_france	RYU	Duchy of Ryūkyū
@@ -11827,7 +11838,7 @@ CZH	revolutionary_france	CZH	Kingdom of Zhou
 CSH	revolutionary_france	CSH	Kingdom of Shùn
 CXI	revolutionary_france	CXI	Kingdom of Xī
 YUA	revolutionary_france	YUA	Great Yuan
-FRM	revolutionary_france	FRM	Kingdom of Tûng-nèn
+FRM	revolutionary_france	CTG	Kingdom of Tûng-nèn
 ILK	revolutionary_france	ILK	Sultanate of the Hülegü Ulus
 KLM	revolutionary_france	KLM	Kalmyk Khanate
 MGE	revolutionary_france	MGE	Mongol Khāghānate
@@ -11845,7 +11856,7 @@ HMI	revolutionary_france	HMI	Kara Del Horde
 ZUN	revolutionary_france	ZUN	Dzungar Khanate
 KAS	revolutionary_france	YKD	Emirate of Yarkand
 CHH	revolutionary_france	CHH	Chahari Khanate
-KSD	revolutionary_france	KSD	Khoshuud Khanate
+KSD	revolutionary_france	KHO	Khoshut Khanate
 SYG	revolutionary_france	SRY	Yugur Khanate
 UTS	revolutionary_france	RIN	High Theocracy of Tsang
 KAM	revolutionary_france	KHP	Chiefdom of Kham
@@ -11905,35 +11916,35 @@ KLN	revolutionary_france	KLN	Princedom of Keladi
 KHD	revolutionary_france	KDH	Nawabate of Khandesh
 ODH	revolutionary_france	ODH	Nawabate of Oudh
 VND	revolutionary_france	VND	Kingdom of Venad
-MAB	revolutionary_france	MAB	Princedom of Calicut
+MAB	revolutionary_france	ZMR	Princedom of Kozhikode
 MEW	revolutionary_france	MEA	Princedom of Mewat
-BDA	revolutionary_france	BDA	Kingdom of Breda
+BDA	revolutionary_france	BDA	Kingdom of Baroda
 BST	revolutionary_france	BST	Chiefdom of Bastar
 BHU	revolutionary_france	LMN	Grand Holy State of Lho Mon
 BND	revolutionary_france	BND	Princedom of Bundelkhand
 CEY	revolutionary_france	KTE	Kingdom of Kotte
 JSL	revolutionary_france	JSL	Kingdom of Jaisalmer
-KAC	revolutionary_france	KAC	Chiefdom of Kachar
+KAC	revolutionary_france	DIM	Chiefdom of Dimasa
 KMT	revolutionary_france	KMT	Princedom of Koch
 KGR	revolutionary_france	KGR	Princedom of Kangra
 KAT	revolutionary_france	KUT	Chiefdom of Kutch
-KOC	revolutionary_france	KOC	Princedom of Kochin
+KOC	revolutionary_france	PDU	Princedom of Cochin
 MLB	revolutionary_france	MLB	Tribal Kingdom of Kangleipak
 HAD	revolutionary_france	HAD	Princedom of Hadoti
 NGA	revolutionary_france	NAU	Nawabate of Nagaur
 RMP	revolutionary_france	RMP	Sultanate of Rohilkhand
 LDK	revolutionary_france	MAR	Chiefdom of Ladakh
-BGL	revolutionary_france	BGL	Princedom of Bagelkhand
+BGL	revolutionary_france	BGK	Princedom of Bagelkhand
 JFN	revolutionary_france	JFN	Princedom of Jaffna
 PTA	revolutionary_france	PTA	Kingdom of Patiala
 GHR	revolutionary_france	GWL	Princedom of Garhwal
 CHD	revolutionary_france	CHD	Chiefdom of Chanda
 NGP	revolutionary_france	NGP	Chiefdom of Jharkhand
 JAJ	revolutionary_france	JAJ	Nawabate of Habsan
-TRT	revolutionary_france	TRT	Princedom of Tirhuti
+TRT	revolutionary_france	ONW	Princedom of Tirhuti
 CMP	revolutionary_france	CMP	Princedom of Rewa Kantha
 BGA	revolutionary_france	BGL	Princedom of Baglana
-TPR	revolutionary_france	TPR	Chiefdom of Tripura
+TPR	revolutionary_france	TWI	Chiefdom of Twipra
 SDY	revolutionary_france	CUT	Chiefdom of Sadiya
 BHA	revolutionary_france	BHA	Bharathi Empire
 YOR	revolutionary_france	RDY	Princedom of Andhra
@@ -11941,7 +11952,7 @@ DGL	revolutionary_france	DGL	Sultanate of the Maldives
 MBL	revolutionary_france	BHP	Chiefdom of Bishnupur
 SKK	revolutionary_france	SKK	Kingdom of Sikkim
 IDR	revolutionary_france	IDR	Princedom of Idar
-JLV	revolutionary_france	JLV	Chiefdom of Jhalavad
+JLV	revolutionary_france	JLW	Chiefdom of Jhalawad
 PTL	revolutionary_france	PLT	Princedom of Palitana
 NVR	revolutionary_france	NVR	Chiefdom of Navanagar
 RJK	revolutionary_france	RJK	Chiefdom of Rajkot
@@ -11955,7 +11966,7 @@ RTT	revolutionary_france	RTP	Chiefdom of Ratanpur
 KLH	revolutionary_france	KLH	Chiefdom of Kalahandi
 KJH	revolutionary_france	KJH	Chiefdom of Keonhjar
 PRD	revolutionary_france	PRD	Chiefdom of Parlakhimidi
-JPR	revolutionary_france	JPR	Chiefdom of Jeypore
+JPR	revolutionary_france	JPO	Chiefdom of Nandapur
 SRG	revolutionary_france	SRG	Chiefdom of Surguja
 KND	revolutionary_france	KAY	Princedom of Kandy
 TLG	revolutionary_france	TLG	Princedom of Telingana
@@ -11978,14 +11989,14 @@ HSA	revolutionary_france	HSA	Hanseatic League
 SMO	revolutionary_france	SMO	Principality of Smolensk
 NZH	revolutionary_france	NZH	Principality of Nizhny Novgorod
 KOJ	revolutionary_france	KOJ	Kingdom of Jerusalem
-MSA	revolutionary_france	MSA	Sultanate of Malacca
+MSA	revolutionary_france	MSA	Sultanate of Malaya
 HIN	revolutionary_france	HIN	Hindustani Empire
 ABE	revolutionary_france	SOK	Abenaki Tribe
 APA	revolutionary_france	APA	Apache Tribe
 ASI	revolutionary_france	ASI	Assiniboine Tribe
 BLA	revolutionary_france	BLA	Blackfoot Tribe
 CAD	revolutionary_france	KDW	Kadawdaachuh Tribe
-CHI	revolutionary_france	CHI	Chickasha Tribe
+CHI	revolutionary_france	CHS	Chickasha Tribe
 CHO	revolutionary_france	CHC	Chahta Tribe
 CHY	revolutionary_france	TTS	Cheyenne Tribe
 COM	revolutionary_france	COM	Comanche Tribe
@@ -12037,7 +12048,7 @@ MYA	revolutionary_france	MYA	Möng Yang
 PRK	revolutionary_france	PRK	Sultanate of Perak
 MMA	revolutionary_france	MMA	Möng Mao
 MKA	revolutionary_france	MKA	Möng Kawng
-MPA	revolutionary_france	MPA	Möng Pai
+MPA	revolutionary_france	MGP	Möng Pai
 MNI	revolutionary_france	MNI_buddhist	Möng Nai
 KAL	revolutionary_france	KAL	State of Kale
 HSI	revolutionary_france	HSI	Hsipaw State
@@ -12072,7 +12083,7 @@ PLB	revolutionary_france	PLB	Sultanate of Palembang
 PSA	revolutionary_france	PSA	Sultanate of Pasai
 SAK	revolutionary_france	SAK	Sultanate of Siak
 SUN	revolutionary_france	SUN	Kingdom of Sunda
-KUT	revolutionary_france	KUT	Sultanate of Kutai
+KUT	revolutionary_france	KKG	Sultanate of Kutai Kartanegara
 BNJ	revolutionary_france	BNJ	Sultanate of Banjar
 LFA	revolutionary_france	LFA	Grand Republic of Lanfang
 LNO	revolutionary_france	LNO	Grand Barangay of Lanao
@@ -12080,7 +12091,7 @@ LUW	revolutionary_france	LUW	Emirate of Luwu
 MGD	revolutionary_france	MGD	Emirate of Wenduling
 TER	revolutionary_france	TER	Emirate of Ternate
 TID	revolutionary_france	TID	Emirate of Tidore
-MAS	revolutionary_france	MAS	Barangay of Madya-as
+MAS	revolutionary_france	MDY	Barangay of Madya-as
 PGS	revolutionary_france	PGS	Grand Barangay of Pangasinan
 TDO	revolutionary_france	TDO	Grand Barangay of Tondo
 MNA	revolutionary_france	MNA	Barangay of Maynila
@@ -12101,7 +12112,7 @@ GUA	revolutionary_france	NDV	Guarani Tribe
 CUA	revolutionary_france	CUA	Charrua Tribe
 WKA	revolutionary_france	WAN	Kingdom of Wanka
 CYA	revolutionary_france	CYA	Tribal Kingdom of Sacha-p-qulla
-CLA	revolutionary_france	CLA	Kingdom of Qulla
+CLA	revolutionary_france	QUL	Kingdom of Qulla
 CRA	revolutionary_france	CRA	Kingdom of Charka
 PCJ	revolutionary_france	PCJ	Kingdom of Paka Jaqis
 ARW	revolutionary_france	ARW	Arawak Tribe
@@ -12126,7 +12137,7 @@ LIP	revolutionary_france	LIP	Lipan Tribe
 CHT	revolutionary_france	CHT	Kuchkabal of Chorti
 MIS	revolutionary_france	MIS	Miskito Tribe
 TAI	revolutionary_france	TAI	Tairona Tribe
-CNP	revolutionary_france	CNP	Kuchkabal of Can Pech
+CNP	revolutionary_france	CPH	Kuchkabal of Can Pech
 TON	revolutionary_france	TPN	Altepetl Federation of Tecpatitlan
 YAQ	revolutionary_france	YAQ	Yaqui Tribe
 YKT	revolutionary_france	YKT	Yokuts Tribe
@@ -12148,7 +12159,7 @@ TTL	revolutionary_france	TTL	Republic of the Three Leagues
 OPL	revolutionary_france	OPL	County of Opole
 GLG	revolutionary_france	GLO	County of Głogów
 BLG	revolutionary_france	BLG	Republic of Bologna
-PDV	revolutionary_france	PDV	Republic of Padua
+PDV	revolutionary_france	PAD	Republic of Padua
 SZO	revolutionary_france	SAL	County of Saluzzo
 SPL	revolutionary_france	SPL	Duchy of Spoleto
 WOL	revolutionary_france	WOL	County of Pomerania-Wolgast
@@ -12218,7 +12229,7 @@ KAA	revolutionary_france	KAU	Tribal Kingdom of Kaua'i
 TOG	revolutionary_france	TOG	Tribal Kingdom of Tonga
 SAM	revolutionary_france	SAM	Tribal Kingdom of Samoa
 VIT	revolutionary_france	VIT	Tribal Kingdom of Viti
-VIL	revolutionary_france	VIL	Chiefdom of Vili
+VIL	revolutionary_france	VIL	Chiefdom of Viti Levu
 VNL	revolutionary_france	TOV	Chiefdom of Vanua Levu
 LAI	revolutionary_france	LAI	Chiefdom of Lau
 ALT	revolutionary_france	YMS	Yamasee Tribe
@@ -12275,13 +12286,14 @@ MSG	revolutionary_france	MSG	Missisage Tribe
 WCY	revolutionary_france	WCY	Wichiyena Tribe
 LAK	revolutionary_france	LKT	Lakota Tribe
 INN	revolutionary_france	INN	Innu Tribe
-WAM	revolutionary_france	WAM	Waima Tribe
+WAM	revolutionary_france	WAM	Wampanoag Tribe
 AGQ	revolutionary_france	WSK	Algonquin Tribe
 JMN	revolutionary_france	JMN	Kingdom of Jan Mayen
 ROM	revolutionary_france	ROM	Roman Empire
 SYN	revolutionary_france	SYN	Imperial Synthetic Machine Intelligence
 ISR	revolutionary_france	ISR	Kingdom of Israel
 ALV	revolutionary_france	ALV	Kingdom of the Algarve
+ANJ	revolutionary_france	VLS	Appanage of Anjou
 ARS	revolutionary_france	ARS_ancient	Duchy of Arles
 BRL	revolutionary_france	BRL	Duchy of Brunswick-Lüneburg
 CIL	revolutionary_france	CIL_rampant	Kingdom of Cilicia

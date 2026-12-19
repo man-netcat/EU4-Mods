@@ -17,7 +17,7 @@ paths come from paths.ini / env vars via tools/modpaths.py.
 
 Run from the mod root:  python3 tools/port_eu5_flags.py [--dry-run]
 """
-import re, sys, os, glob, json, collections
+import csv, re, sys, os, glob, json, collections
 sys.path.insert(0, os.path.join(os.path.dirname(__file__)))
 from parse_eu5 import parse_file, flag_defs_from
 
@@ -114,7 +114,7 @@ if os.path.exists(LOC2PROV):
             for loc in entry.get("locations", []):
                 LOC2PROV_REV.setdefault(loc, int(pid))
 
-LOC_ALIASES = {"limbourg": 1742, "schwerin": 46, "sis": 327, "sitges": 213}
+LOC_ALIASES = {"duren": 4768, "limbourg": 1742, "schwerin": 46, "sis": 327, "sitges": 213}
 
 _AREA_PROVS_CACHE = None
 def _area_provinces():
@@ -237,7 +237,8 @@ RANK_MAP = {"rank_empire": 3, "rank_kingdom": 2, "rank_duchy": 1, "rank_county":
 SKIP_TAGS = {"ACH", "ARB", "BIJ", "BRR", "CEP", "CHE", "CHI", "CHL", "CNN", "FLO", "FRM",
              "GAZ", "HAN", "HDA", "LUB", "MGE", "MIS", "NSS", "PAD", "SAL", "SHO", "SLO", "SOM", "TRS", "VER", "YUA"}
 # EU5 flag-list name -> EU4 tag (verified identities).
-TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR"}
+# PAD is Padua in EU5 and Paderborn in EU4.
+TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR", "MLL": "MJO", "PAD": "PDV"}
 # EU4 tag -> EU5 def key for base flags (verified identities).
 ACCOUNT_REMAP = {"GLG": "GLO", "TRS": "TIS", "SHY": "UZB", "GOL": "GTH", "MYR": "YER",
                  "ALT": "YMS", "CAB": "KGN", "CHE": "GDW",
@@ -328,7 +329,9 @@ FLAG_TIE = {"KHA": "IMP", "KHO": "TIG", "LDK": "MAR",
             # LAE (EU4 Latin Empire) -> EU5 LAT scripted cross def;
             # EU5 has no LAE code (LAT is the formable Latin Empire).
             # Flag-only tie; name bound LAE in index.
-            "LAE": "LAT"}
+            "LAE": "LAT",
+            # AVE shares England's default artwork, never its dynamic list.
+            "AVE": "ENG_quarterly_france_ancient"}
 
 def verify_tie_uniqueness():
     """Fail generation if a FLAG_TIE target EU5 code is already bound to a
@@ -705,23 +708,26 @@ def _inv_bound():
 
 INV_BOUND = _inv_bound()
 
-def _forward_bound():
-    """EU4 tag -> bound EU5 code (tag_index bound column)."""
-    out = {}
-    try:
-        with open(os.path.join(HERE, "tools", "tag_index.tsv"), encoding="utf-8") as f:
-            hdr = f.readline().rstrip("\n").split("\t")
-            for line in f:
-                p = line.rstrip("\n").split("\t")
-                if len(p) == len(hdr):
-                    row = dict(zip(hdr, p))
-                    if row.get("bound"):
-                        out[row["tag"]] = row["bound"]
-    except Exception:
-        pass
-    return out
+def _load_tag_index():
+    with open(os.path.join(HERE, "tools", "tag_index.tsv"), encoding="utf-8") as f:
+        return {r["tag"]: r for r in csv.DictReader(f, delimiter="\t")}
 
-INDEX_BOUND = _forward_bound()
+TAG_INDEX = _load_tag_index()
+INDEX_BOUND = {tag: row["bound"] for tag, row in TAG_INDEX.items() if row["bound"]}
+
+def indexed_flag(tag, defs, setup_tags):
+    """Use verified base arms before guessing from same-code or name matches."""
+    row = TAG_INDEX.get(tag)
+    if not row or not row["verdict"].startswith("OK"):
+        return None
+    key = row["defkey"]
+    if row["source"].endswith("-scripted"):
+        if key not in defs:
+            raise ValueError(f"{tag}: indexed flag {key} missing from EU5 and EU5-1444")
+        return key
+    if row["source"] in ("template-EU5", "template-1444") and (key in defs or key in setup_tags):
+        return key
+    return None
 
 _EU4_CULT_BY_NAME = None
 _EU5_CULT_NAMES = None
@@ -811,6 +817,11 @@ def group_and(conds):
 def translate_cond(key, op, val, depth, seen):
     # logic blocks
     if key in ("AND", "OR", "NAND", "NOR", "NOT") and isinstance(val, dict):
+        # ANJ distinguishes both houses. The general dynasty mapping
+        # collapses Valois-Anjou into Valois for vanilla countries.
+        if key == "OR" and val == {"coa_def_valois_dynasty_trigger": ["yes"],
+                                  "coa_def_valois_anjou_dynasty_trigger": ["yes"]}:
+            return ['OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }']
         if key == "OR" and OR_SENTINEL:
             # Per-branch sentinel: an unmapped OR child becomes always-false
             # (is_year>=9999) instead of dropping the whole text (e.g.
@@ -1642,6 +1653,10 @@ def main():
         prio = get_scalar(fd, "priority", "0")
         try: prio_i = int(str(prio))
         except Exception: prio_i = 0
+        # EU5-1444 raises the broad Valois rule above its dated variant.
+        # Keep EU5's ordering so the three-fleurs rule can match first.
+        if coa == "ANJ_valois":
+            prio_i = 3
         trig_node = as_block(fd.get("trigger", []))
         if coa in ("PLC_lithuania_ruthenia_coa", "PLC_ruthenia_coa") and isinstance(trig_node, dict):
             # Coa variants: drop only the culture gate (EU4 PLC culture
@@ -1679,7 +1694,10 @@ def main():
     base_map = {}  # EU4 tag -> EU5 default coa key (for <TAG>.tga base flags)
     for eu5_tag in sorted(lists.keys()):
         tag = TAG_REMAP.get(eu5_tag, eu5_tag)
-        if eu5_tag == "DEFAULT" or tag not in EU4_TAGS or eu5_tag in SKIP_TAGS:
+        if eu5_tag == "DEFAULT" or tag not in EU4_TAGS or (eu5_tag in SKIP_TAGS and eu5_tag not in TAG_REMAP):
+            continue
+        row = TAG_INDEX.get(tag)
+        if row and not row["bound"]:
             continue
         if eu5_tag in HISTORICAL_BOUND and INDEX_BOUND.get(eu5_tag) not in (None, eu5_tag):
             # Cross-code HET bind: this EU5 list is a different country
@@ -1734,7 +1752,7 @@ def main():
         if body[-1][1] != "always = yes":
             unc = [r for r in tag_rows if r[2] == "always = yes"]
             fb_coa = max(unc, key=lambda r: r[0])[1] if unc else tag
-            if os.path.exists(os.path.join(EU5FLAGS_DIR, fb_coa + ".png")):
+            if fb_coa in _renderable_defs or os.path.exists(os.path.join(EU5FLAGS_DIR, fb_coa + ".png")):
                 needed_coa.add(fb_coa)
                 body.append((fb_coa, "always = yes"))
             else:
@@ -1827,6 +1845,24 @@ def main():
                 force_template.add(tag)
             continue
         if tag in base_map:
+            continue
+        row = TAG_INDEX.get(tag)
+        if row and not row["bound"]:
+            # An empty binding records a reviewed absence. PNG filenames
+            # and name heuristics must not override it.
+            base_map[tag] = tag
+            force_template.add(tag)
+            n_template_eu4 += 1
+            continue
+        # Scripted arms are renderable directly. A missing optional PNG
+        # must not demote a reviewed mapping (e.g. MLH -> MUL) to a template.
+        indexed = indexed_flag(tag, _renderable_defs, setup_tags)
+        if indexed:
+            base_map[tag] = indexed
+            if indexed in _renderable_defs:
+                n_identity += 1
+            else:
+                n_template += 1
             continue
         src = None
         eu4n = norm_name(eu4_names.get(tag, ""))

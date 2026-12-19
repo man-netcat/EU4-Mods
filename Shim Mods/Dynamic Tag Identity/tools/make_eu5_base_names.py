@@ -91,6 +91,8 @@ def main():
         if "order" in re.findall(r"[a-z]+", (eu4_loc.get(tag) or "").lower()):
             continue
         bound = index[tag]["bound"]
+        if not bound:
+            continue
         # EU5-1444-first name source selection:
         # - bound code has a 1444 loc AND is a 1444 setup country: use it,
         #   unless its name is a different country (norm mismatch) and an
