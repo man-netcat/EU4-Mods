@@ -95,26 +95,6 @@ __attribute__((constructor)) static void init() {
             ctx.config.desc("change_rank", "Change country government rank (county/duchy/kingdom/empire)"),
             std::make_unique<consolecmd::ChangeRankHandler>(ctx), 2,
             kArgRank, kArgTag, "change_rank");
-        reg.registerHandler(ADDR_CmdEntryTimerStop, "timer_stop",
-            ctx.config.name("own_area", "own_area"),
-            ctx.config.desc("own_area", "Take ownership of all provinces in an area"),
-            std::make_unique<consolecmd::OwnHandler>(ctx, false, false, "own_area"), 2,
-            "<area>", kArgTag, "own_area");
-        reg.registerHandler(ADDR_CmdEntryCt, "ct",
-            ctx.config.name("own_core_area", "own_core_area"),
-            ctx.config.desc("own_core_area", "Take ownership of all provinces in an area and add cores"),
-            std::make_unique<consolecmd::OwnHandler>(ctx, true, false, "own_core_area"), 2,
-            "<area>", kArgTag, "own_core_area");
-        reg.registerHandler(ADDR_CmdEntryPopupPauseAll, "popup_pause_all",
-            ctx.config.name("own_region", "own_region"),
-            ctx.config.desc("own_region", "Take ownership of all provinces in a region"),
-            std::make_unique<consolecmd::OwnHandler>(ctx, false, true, "own_region"), 2,
-            "<region>", kArgTag, "own_region");
-        reg.registerHandler(ADDR_CmdEntryGuibounds, "guibounds",
-            ctx.config.name("own_core_region", "own_core_region"),
-            ctx.config.desc("own_core_region", "Take ownership of all provinces in a region and add cores"),
-            std::make_unique<consolecmd::OwnHandler>(ctx, true, true, "own_core_region"), 2,
-            "<region>", kArgTag, "own_core_region");
     } catch (...) {
         consolecmd::logline("init: exception during command install (shim inactive)");
     }
