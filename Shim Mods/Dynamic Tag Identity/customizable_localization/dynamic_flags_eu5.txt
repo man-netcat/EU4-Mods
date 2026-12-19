@@ -1121,9 +1121,9 @@ defined_text = {
 	name = flag_EFR
 
 	text = {
-		localisation_key = EFR_monarchy
+		localisation_key = EFR_tricolor
 		trigger = {
-		government = monarchy
+		has_reform = revolutionary_republic
 		}
 	}
 
