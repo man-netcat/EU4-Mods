@@ -79,14 +79,14 @@ guiTypes = {
 			text = "HEADER_DIPLOMACY"
 			maxWidth = 512
 			maxHeight = 32
-			format = centre
+			format = right
 		}
 
 		guiButtonType =
 		{
 			name ="countryshield"
 			quadTextureSprite = "GFX_shield_thin_big"
-			position = { x= 86 y = 82 }
+			position = { x= 86 y = 41 }
 			Orientation = "UPPER_LEFT"
 			clicksound = click
 		}
@@ -95,7 +95,7 @@ guiTypes = {
 		{
 			name ="countryshield_glow"
 			quadTextureSprite = "GFX_shield_thin_great_power_glow"
-			position = { x= 86 y = 82 }
+			position = { x= 86 y = 41 }
 			scale = 1.25
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
