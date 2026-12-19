@@ -1,0 +1,18 @@
+government = tribal
+add_government_reform = siberian_tribe
+technology_group = chinese
+primary_culture = evenk
+religion = tengri_pagan_reformed
+capital = 1043
+government_rank = 1
+
+
+1444.11.11 = {
+	monarch = {
+		name = "Aiaan"
+		dynasty = "Badarhan"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}

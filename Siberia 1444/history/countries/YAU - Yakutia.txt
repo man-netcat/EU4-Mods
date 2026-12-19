@@ -1,0 +1,18 @@
+government = tribal
+add_government_reform = siberian_tribe
+technology_group = chinese
+primary_culture = yakut
+religion = tengri_pagan_reformed
+capital = 1045
+government_rank = 1
+
+
+1444.11.11 = {
+	monarch = {
+		name = "Tygyn"
+		dynasty = "Tabangut"
+		adm = 2
+		dip = 2
+		mil = 3
+	}
+}

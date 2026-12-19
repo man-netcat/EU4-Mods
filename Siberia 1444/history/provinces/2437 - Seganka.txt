@@ -1,0 +1,33 @@
+#2437 - Seganka
+
+owner = YAU
+controller = YAU
+add_core = YAU
+
+culture = tungus
+religion = tengri_pagan_reformed
+capital = "Seganka"
+trade_goods = fur
+is_city = yes
+discovered_by = YAU
+hre = no
+base_tax = 1 
+base_production = 1
+base_manpower = 1
+native_size = 2
+native_ferocity = 1
+native_hostileness = 3
+
+
+
+
+1631.1.1 = { discovered_by = RUS }
+
+1632.5.1 = {
+	owner = RUS
+	controller = RUS
+	religion = orthodox
+	culture = russian
+	is_city = yes
+	trade_goods = fur
+}

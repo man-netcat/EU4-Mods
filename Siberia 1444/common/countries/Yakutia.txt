@@ -1,0 +1,68 @@
+#Country Name: Please see filename.
+
+graphical_culture = asiangfx
+
+color = { 46 139 87 }
+
+revolutionary_colors = { 30 40 15 }
+
+historical_idea_groups = {
+	administrative_ideas
+	religious_ideas
+	trade_ideas
+	quantity_ideas
+	offensive_ideas
+	expansion_ideas
+	economic_ideas
+	defensive_ideas
+}
+
+historical_units = {
+	steppe_riders
+	steppe_lancers
+	steppe_mounted_raiders
+	steppe_cavalry
+	steppe_uhlans
+	steppe_raiders
+	steppe_footmen
+	steppe_musketeers
+	steppe_infantry
+	steppe_rifles
+	reformed_steppe_rifles
+}
+
+monarch_names = {
+	"Tygyn #0" = 20
+	"Darkhan #0" = 20
+	"Dokhsun #0" = 20
+	"Duolan #0" = 20
+	"Dygyn #0" = 20
+	"Kencheeri #0" = 20
+	"Keskil #0" = 20
+	"Manchaary #0" = 20
+	"Michil #0" = 20
+	"Modun #0" = 20
+	"Nurgun #0" = 20
+	"Nuolan #0" = 20
+	"Sulustaan #0" = 20
+	"Tolluman #0" = 20
+	"Timir #0" = 20
+	"Tuskul #0" = 20
+	"Uolan #0" = 20
+	"Ergis #0" = 20
+	"Erchim #0" = 20
+	"Erkin #0" = 20
+	"Yrgel #0" = 20
+	"Kharyskhan #0" = 20
+}
+
+leader_names = {
+	Badarhan Tabangut Tygyn Darkhan Dokhsun Duolan Dygyn
+	Kencheeri Keskil Manchaary Michil Modun Nurgun Nuolan
+	Sulustaan Tolluman Timir Tuskul Uolan Ergis Erchim
+}
+
+ship_names = {
+	Lena Aldan Vilyuy Olenyok Anabar Yana Indigirka Kolyma
+	Amga Olyokma
+}

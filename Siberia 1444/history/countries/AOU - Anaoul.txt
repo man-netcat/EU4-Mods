@@ -1,0 +1,18 @@
+government = tribal
+add_government_reform = siberian_tribe
+technology_group = chinese
+primary_culture = yukagyr
+religion = tengri_pagan_reformed
+capital = 1036
+government_rank = 1
+
+
+1444.11.11 = {
+	monarch = {
+		name = "Giv-ynkeev"
+		dynasty = "Uygulaan"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
