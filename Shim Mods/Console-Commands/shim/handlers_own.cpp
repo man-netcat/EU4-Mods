@@ -1,5 +1,6 @@
 #include "context.h"
 #include "handlers.h"
+#include <algorithm>
 #include <cctype>
 #include <cstdint>
 #include <cstdio>
@@ -186,17 +187,29 @@ CmdResult OwnHandler::execute(const std::vector<CString>& args) {
     alignas(8) unsigned char params[32] = {};
     *reinterpret_cast<uint32_t*>(params) = 0x010101u;
 
+    // Resolve a province id to its CProvince object through the
+    // engine's own province pointer vector (GS+0x1c60 begin[]), the
+    // same array the engine uses for id lookups — never assume the
+    // object-array stride indexing matches the id. The resolved
+    // object's id field (+0x1c, CProvince::GetProvinceID) must equal
+    // the requested id; a mismatch means the mapping is off and the
+    // take would hit the wrong province, so it is logged and skipped.
+    auto resolveProvince = [&](int pid) -> void* {
+        if (pid <= 0 || pid >= count || !begin) return nullptr;
+        void* p = begin[pid];
+        if (!p) return nullptr;
+        int objId = *reinterpret_cast<int*>((char*)p + 0x1c);
+        if (objId != pid) {
+            logline("%s: pid %d resolved object id %d (vector mapping off)", label_, pid, objId);
+            return nullptr;
+        }
+        return p;
+    };
+
     int n = 0, mismatches = 0;
     for (int pid : pids) {
-        // Vanilla own_core bounds check is pid > count (count = province
-        // pointer-vector size); pid == count still indexes provBase.
-        if (pid <= 0 || pid > count) continue;
-        void* prov = provBase + (size_t)pid * PROVINCE_STRIDE;
-        // Diagnostic: CProvince::GetProvinceID reads +0x1c; verify the
-        // object-array index really is the province id.
-        int objId = *reinterpret_cast<int*>((char*)prov + 0x1c);
-        if (objId != pid && mismatches++ < 20)
-            logline("%s: pid %d -> object id %d (count=%d)", label_, pid, objId, count);
+        void* prov = resolveProvince(pid);
+        if (!prov) { mismatches++; continue; }
         int16_t ownerBefore = *reinterpret_cast<int16_t*>((char*)prov + 0x44c);
         ctx_.engine.province.conquer(prov, tr.word, datePtr, label_, true, params);
         // Conquer transfers ownership only; enemy-occupied provinces keep
@@ -214,6 +227,31 @@ CmdResult OwnHandler::execute(const std::vector<CString>& args) {
     // country; without it the taken provinces stay stale in the
     // target's knowledge (map colours/fog do not update).
     if (tr.country) ctx_.engine.province.refreshKnowledge(tr.country, label_);
+
+    // Post-scan via the same pointer vector: every requested id must
+    // now be owned by the target, and no other province may have
+    // changed owner to the target as a side effect.
+    {
+        std::string missingList, extraList;
+        int ownedCount = 0;
+        for (int pid = 1; pid < count; pid++) {
+            void* p = begin ? begin[pid] : nullptr;
+            if (!p) continue;
+            int objId = *reinterpret_cast<int*>((char*)p + 0x1c);
+            if (objId != pid) continue; // vector slot not id-keyed; skip
+            int16_t ow = *reinterpret_cast<int16_t*>((char*)p + 0x44c);
+            bool wanted = std::find(pids.begin(), pids.end(), pid) != pids.end();
+            if (ow == tr.idx) {
+                ownedCount++;
+                if (!wanted)
+                    extraList += (extraList.empty() ? "" : ",") + std::to_string(pid);
+            } else if (wanted) {
+                missingList += (missingList.empty() ? "" : ",") + std::to_string(pid);
+            }
+        }
+        logline("%s: post-scan target idx=%d owned-total=%d missing=[%s] extra-owned=[%s]",
+                label_, (int)tr.idx, ownedCount, missingList.c_str(), extraList.c_str());
+    }
     res.ok = true;
     res.msg = std::string(core_ ? "Took cores on " : "Took ") + std::to_string(n) +
               " provinces in " + std::string(args[0].c_str());
