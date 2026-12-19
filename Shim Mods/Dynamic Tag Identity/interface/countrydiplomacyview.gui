@@ -72,14 +72,14 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "window_title"
-			position = { x = 15 y = 78 }
+			position = { x = 104 y = 78 }
 			textureFile = ""
 			font = "vic_29s"
 			borderSize = {x = 4 y = 4}
 			text = "HEADER_DIPLOMACY"
 			maxWidth = 512
 			maxHeight = 32
-			format = right
+			format = centre
 		}
 
 		guiButtonType =
