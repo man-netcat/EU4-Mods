@@ -86,7 +86,7 @@ guiTypes = {
 		{
 			name ="countryshield"
 			quadTextureSprite = "GFX_shield_thin_big"
-			position = { x= 86 y = 41 }
+			position = { x= 12 y = 31 }
 			Orientation = "UPPER_LEFT"
 			clicksound = click
 		}
@@ -95,8 +95,8 @@ guiTypes = {
 		{
 			name ="countryshield_glow"
 			quadTextureSprite = "GFX_shield_thin_great_power_glow"
-			position = { x= 86 y = 41 }
-			scale = 1.25
+			position = { x= 12 y = 31 }
+			scale = 1.565
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -105,7 +105,7 @@ guiTypes = {
 		{
 			name ="religion_icon"
 			spriteType = "GFX_country_icon_religion"
-			position = { x= 212 y = 126 }
+			position = { x= 198 y = 126 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.7
 			hint_tag = "hint_religion"
@@ -115,7 +115,7 @@ guiTypes = {
 		{
 			name ="secondary_religion_icon"
 			spriteType = "GFX_icon_religion_small"
-			position = { x= 248 y = 148 }
+			position = { x= 234 y = 148 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.8
 			hint_tag = "hint_religion"
@@ -124,7 +124,7 @@ guiTypes = {
 		{
 			name ="religious_school_icon"
 			spriteType = "GFX_icon_religion_small"
-			position = { x= 248 y = 148 }
+			position = { x= 234 y = 148 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.5
 			hint_tag = "hint_religion"
@@ -150,7 +150,7 @@ guiTypes = {
 		{
 			name ="member_of_HRE"
 			spriteType = "GFX_hre_member"
-			position = { x=263 y = 168 }
+			position = { x=263 y = 127 }
 			Orientation = "UPPER_LEFT"
 		}
 
@@ -318,12 +318,12 @@ guiTypes = {
 		{
 			name ="personality_icons_strip"
 			spriteType = "GFX_personality_icons_strip"
-			position = { x = 77  y = 197 }
+			position = { x = 14  y = 189 }
 		}
 
 		instantTextBoxType = {
 			name = "label_ruler"
-			position = { x =95  y = 197 }
+			position = { x =32  y = 189 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -340,7 +340,7 @@ guiTypes = {
 		{
 			name ="monarch_gender"
 			spriteType = "GFX_gender_icon"
-			position = { x=58 y = 223 }
+			position = { x=15 y = 215 }
 			Orientation = "UPPER_LEFT"
 		}
 
@@ -348,14 +348,14 @@ guiTypes = {
 		{
 			name ="ruler_adm_icon"
 			spriteType = "GFX_icon_powers_administrative"
-			position = { x= 75 y = 216 }
+			position = { x= 32 y = 208 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_ruler"
 		}
 
 		instantTextBoxType = {
 			name = "ruler_adm_value"
-			position = { x = 90 y = 221 }
+			position = { x = 47 y = 213 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -369,14 +369,14 @@ guiTypes = {
 		{
 			name ="ruler_dip_icon"
 			spriteType = "GFX_icon_powers_diplomatic"
-			position = { x= 125 y = 216 }
+			position = { x= 82 y = 208 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_ruler"
 		}
 
 		instantTextBoxType = {
 			name = "ruler_dip_value"
-			position = { x = 140 y = 221 }
+			position = { x = 97 y = 213 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
@@ -390,14 +390,14 @@ guiTypes = {
 		{
 			name ="ruler_mil_icon"
 			spriteType = "GFX_icon_powers_military"
-			position = { x= 175 y = 216 }
+			position = { x= 132 y = 208 }
 			Orientation = "UPPER_LEFT"
 			hint_tag = "hint_ruler"
 		}
 
 		instantTextBoxType = {
 			name = "ruler_mil_value"
-			position = { x = 190 y = 221 }
+			position = { x = 147 y = 213 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}
