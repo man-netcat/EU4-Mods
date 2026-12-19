@@ -1,37 +1,5 @@
-# Historical European Tags - prince-bishoprics existing at the 1444 start as vassals of their secular holders
+﻿# Historical European Tags - prince-bishoprics existing at the 1444 start as vassals of their secular holders
 # The overlords keep the provinces; the bishops rule them in the overlord's name until released.
-
-# Dorpat under Livonian Order
-vassal = {
-	first = LIV
-	second = DOR
-	start_date = 1444.1.1
-	end_date = 1821.1.1
-}
-
-# Osel-Wiek under Livonian Order
-vassal = {
-	first = LIV
-	second = OSL
-	start_date = 1444.1.1
-	end_date = 1821.1.1
-}
-
-# Courland under Livonian Order
-vassal = {
-	first = LIV
-	second = KRB
-	start_date = 1444.1.1
-	end_date = 1821.1.1
-}
-
-# Reval under Livonian Order
-vassal = {
-	first = LIV
-	second = REV
-	start_date = 1444.1.1
-	end_date = 1821.1.1
-}
 
 # Orkney under Norway
 vassal = {
@@ -81,22 +49,10 @@ vassal = {
 	end_date = 1821.1.1
 }
 
-# Silesian duchies under Bohemia
+# Silesia under Bohemia (vassal, per EU5-1444 BOH->SIL duchies consolidated; ends at Habsburg succession 1526)
 vassal = {
 	first = BOH
-	second = RCB
-	start_date = 1444.1.1
-	end_date = 1526.8.29
-}
-vassal = {
-	first = BOH
-	second = LGN
-	start_date = 1444.1.1
-	end_date = 1526.8.29
-}
-vassal = {
-	first = BOH
-	second = WRC
+	second = SIL
 	start_date = 1444.1.1
 	end_date = 1526.8.29
 }
