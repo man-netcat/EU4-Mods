@@ -1,0 +1,18 @@
+### DTi: enlarged thin-shield masked sprite for the diplomacy view
+### countryshield (144x144 frame; matches the glow sprite displayed
+### at scale 1.25 on the 115x115 great-power frame). Other views keep
+### using vanilla GFX_shield_thin at its native size.
+spriteTypes = {
+
+	maskedShieldType = {
+		name = "GFX_shield_thin_big"
+		textureFile1 = "gfx/interface/shield_frame_big.dds"
+		textureFile2 = "gfx/interface/shield_mask_big.tga"
+		effectFile = "gfx/FX/maskedflag.lua"
+		textureFile3 = "gfx//interface//client_state_symbols_medium.dds"
+		noOfFrames = 121
+		overlay_frames_per_row = 32
+		overlay_rows = 4
+	}
+
+}

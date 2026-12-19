@@ -85,8 +85,8 @@ guiTypes = {
 		guiButtonType =
 		{
 			name ="countryshield"
-			quadTextureSprite = "GFX_shield_thin"
-			position = { x= 2 y = 100 }
+			quadTextureSprite = "GFX_shield_thin_big"
+			position = { x= 86 y = 82 }
 			Orientation = "UPPER_LEFT"
 			clicksound = click
 		}
@@ -95,7 +95,8 @@ guiTypes = {
 		{
 			name ="countryshield_glow"
 			quadTextureSprite = "GFX_shield_thin_great_power_glow"
-			position = { x= 2 y = 100 }
+			position = { x= 86 y = 82 }
+			scale = 1.25
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -104,7 +105,7 @@ guiTypes = {
 		{
 			name ="religion_icon"
 			spriteType = "GFX_country_icon_religion"
-			position = { x= 102 y = 125 }
+			position = { x= 212 y = 126 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.7
 			hint_tag = "hint_religion"
@@ -114,7 +115,7 @@ guiTypes = {
 		{
 			name ="secondary_religion_icon"
 			spriteType = "GFX_icon_religion_small"
-			position = { x= 138 y = 142 }
+			position = { x= 248 y = 148 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.8
 			hint_tag = "hint_religion"
@@ -123,7 +124,7 @@ guiTypes = {
 		{
 			name ="religious_school_icon"
 			spriteType = "GFX_icon_religion_small"
-			position = { x= 138 y = 142 }
+			position = { x= 248 y = 148 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.5
 			hint_tag = "hint_religion"
@@ -132,7 +133,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "label_nation"
-			position = { x = 156 y = 123 }
+			position = { x = 156 y = -500 }
 			textureFile = ""
 			font = "vic_18"
 			borderSize = {x = 4 y = 4}

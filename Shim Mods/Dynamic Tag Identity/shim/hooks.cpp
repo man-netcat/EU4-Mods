@@ -20,6 +20,7 @@ FlagResolver* g_flags = nullptr;
 Fn_GetName orig_GetName = nullptr;
 Fn_GetAdjective orig_GetAdjective = nullptr;
 Fn_GetDisplayedNameAndRank orig_GetDisplayedNameAndRank = nullptr;
+Fn_OnDailyUpdate orig_OnDailyUpdate = nullptr;
 Fn_NeedsUpdate orig_NeedsUpdate = nullptr;
 const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
     // Map-name generation lives in CEU3GraphicalMap::SetMapNameMode
@@ -70,6 +71,19 @@ void hook_GetDisplayedNameAndRank(CString* out, void* self, bool b) {
         // Exception firewall: fall through to the engine original.
     }
     orig_GetDisplayedNameAndRank(out, self, b);
+}
+
+// After the engine updates the diplomacy view, replace the
+// window_title text ("Diplomacy") with the full country name; the
+// redundant label_nation beside the flag is parked offscreen in the
+// mod gui, so the name lives only in the title banner.
+void hook_OnDailyUpdate(void* self) {
+    orig_OnDailyUpdate(self);
+    try {
+        g_names->applyDiplomacyTitle(self, orig_GetDisplayedNameAndRank);
+    } catch (...) {
+        // Exception firewall: vanilla title kept.
+    }
 }
 
 bool hook_NeedsUpdate(void* self, const CString& folder, std::vector<CString>* files) {
@@ -124,6 +138,21 @@ void HookInstaller::installAll(const char* exe) {
         } else if (installHook(ADDR_GetDisplayedNameAndRank, (void*)&hook_GetDisplayedNameAndRank, 5,
                                (void**)&orig_GetDisplayedNameAndRank, (unsigned char*)pg)) {
             logline("hooked CCountry::GetDisplayedNameAndRank");
+        }
+    }
+
+    // --- diplomacy title hook (OnDailyUpdate wrapper) ---
+    {
+        static const unsigned char expectODU[] = {0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55};
+        void* pg = mmap((void*)0x07000000, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
+                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+        if (memcmp((void*)ADDR_DiploView_OnDailyUpdate, expectODU, sizeof(expectODU)) != 0) {
+            logline("OnDailyUpdate: prologue MISMATCH, skipped");
+        } else if (pg == MAP_FAILED || !rel32Fits(ADDR_DiploView_OnDailyUpdate, (uintptr_t)pg)) {
+            logline("OnDailyUpdate: no trampoline page");
+        } else if (installHook(ADDR_DiploView_OnDailyUpdate, (void*)&hook_OnDailyUpdate, 7,
+                               (void**)&orig_OnDailyUpdate, (unsigned char*)pg)) {
+            logline("hooked CCountryDiplomacyView::OnDailyUpdate");
         }
     }
 

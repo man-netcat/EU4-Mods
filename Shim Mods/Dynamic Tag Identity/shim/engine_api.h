@@ -10,6 +10,14 @@ namespace dynname {
 // ---- engine addresses (EU4 v1.37.5.0 Linux, verified by nm/objdump) ----
 inline constexpr uintptr_t ADDR_GetName          = 0xf549c0; // CCountryTag::GetName(bool,bool,bool) const
 inline constexpr uintptr_t ADDR_GetDisplayedNameAndRank = 0x1091f7e; // CCountry::GetDisplayedNameAndRank(bool) const -> CString via sret; composes "$RANK$ of $COUNTRY$" (tooltip contexts)
+inline constexpr uintptr_t ADDR_DiploView_OnDailyUpdate = 0x1a8c142; // CCountryDiplomacyView::OnDailyUpdate()
+inline constexpr uintptr_t ADDR_InstantTextBox_ChangeString = 0x208b442; // CInstantTextBox::ChangeString(CString const&, bool)
+// CCountryDiplomacyView layout (verified in OnDailyUpdate disassembly):
+// window object ptr at +0x108 (GetObjectByName is vcall slot +0xc0),
+// displayed country index (int16) at +0x20c.
+inline constexpr size_t OFF_DIPLOVIEW_WINDOW = 0x108;
+inline constexpr size_t OFF_DIPLOVIEW_COUNTRYIDX = 0x20c;
+inline constexpr size_t VTABLE_GETOBJECTBYNAME_OFF = 0xc0;
 inline constexpr uintptr_t ADDR_GetAdjective     = 0xf54ab6; // CCountryTag::GetAdjective() const
 inline constexpr uintptr_t ADDR_GetLocKey        = 0x112a298; // CCustomizableLocalisation::GetLocalisationKey(CEventScope&) const
 inline constexpr uintptr_t ADDR_ScopeCtor        = 0xd96534; // CEventScope::CEventScope(CCountryTag,int,int)
@@ -64,6 +72,9 @@ inline constexpr size_t OFF_DB_COUNTRYCOUNT      = 0xe0;   // int (compared agai
 
 using Fn_GetName      = const CString* (*)(const TagObj*, bool, bool, bool);
 using Fn_GetDisplayedNameAndRank = void (*)(CString*, void*, bool); // sret, CCountry*, bool
+using Fn_OnDailyUpdate = void (*)(void*);
+using Fn_ChangeString = void (*)(void*, const CString&, bool);
+using Fn_GetObjectByName = void* (*)(void*, const char*);
 using Fn_GetAdjective = const CString* (*)(const TagObj*);
 using Fn_GetLocKey    = CString (*)(const void* entry, const void* scope);
 using Fn_PdxLocalize  = CString (*)(const char* key, const void* pairs, int);

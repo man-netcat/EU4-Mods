@@ -151,5 +151,28 @@ bool NameResolver::resolveFullForCountry(const void* country, CString& out) {
     return !out.empty();
 }
 
+bool NameResolver::applyDiplomacyTitle(void* view, Fn_GetDisplayedNameAndRank origGDNAR) {
+    if (!view) return false;
+    int16_t idx = *reinterpret_cast<const int16_t*>((const char*)view + OFF_DIPLOVIEW_COUNTRYIDX);
+    void* country = countries_.countryByIndex(idx, nullptr);
+    if (!country) return false;
+    CString full;
+    if (!resolveFullForCountry(country, full)) {
+        if (!origGDNAR) return false;
+        origGDNAR(&full, country, false); // engine constructs the sret string
+    }
+    if (full.empty()) return false;
+    void* window = *reinterpret_cast<void**>((char*)view + OFF_DIPLOVIEW_WINDOW);
+    if (!window) return false;
+    auto getObj = reinterpret_cast<Fn_GetObjectByName>(
+        (*reinterpret_cast<uintptr_t**>(window))[VTABLE_GETOBJECTBYNAME_OFF / sizeof(void*)]);
+    void* obj = getObj(window, "window_title");
+    if (!obj) return false;
+    auto changeString = reinterpret_cast<Fn_ChangeString>(ADDR_InstantTextBox_ChangeString);
+    changeString(obj, full, false);
+    logline("diplomacy title -> '%s'", full.c_str());
+    return true;
+}
+
 
 } // namespace dynname

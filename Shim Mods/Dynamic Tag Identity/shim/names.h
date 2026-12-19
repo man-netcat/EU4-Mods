@@ -34,6 +34,11 @@ public:
     // compose rank + name themselves; see hooks.cpp). False when the
     // tag has no dynamic name (vanilla path kept).
     bool resolveFullForCountry(const void* country, CString& out);
+    // Diplomacy view title: put the full country name in the
+    // window_title object (vanilla shows HEADER_DIPLOMACY there).
+    // Falls back to the engine's own GetDisplayedNameAndRank
+    // composition for tags without a dynamic name.
+    bool applyDiplomacyTitle(void* view, Fn_GetDisplayedNameAndRank origGDNAR);
 private:
     struct Slot {
         std::string key;
