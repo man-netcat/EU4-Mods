@@ -128,6 +128,30 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_ARS
+
+	text = {
+		localisation_key = ARS_three_fleurs
+		trigger = {
+		OR = { OR = { OR = { dynasty = "de Bourgogne" AND = { has_regency = yes dynasty = "de Bourgogne" } } OR = { dynasty = "de Dreux" AND = { has_regency = yes dynasty = "de Dreux" } } OR = { dynasty = "d'Anjou" AND = { has_regency = yes dynasty = "d'Anjou" } } OR = { dynasty = "Artois" AND = { has_regency = yes dynasty = "Artois" } } OR = { dynasty = "de Bourbon" AND = { has_regency = yes dynasty = "de Bourbon" } } OR = { dynasty = "Capetian" AND = { has_regency = yes dynasty = "Capetian" } } OR = { dynasty = "d'Evreux" AND = { has_regency = yes dynasty = "d'Evreux" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Bourgogne" AND = { has_regency = yes dynasty = "de Bourgogne" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } } AND = { exists = FRA exists = FRA overlord = { tag = FRA } } }
+		is_year = 1453
+		}
+	}
+
+	text = {
+		localisation_key = ARS
+		trigger = {
+		OR = { OR = { OR = { dynasty = "de Bourgogne" AND = { has_regency = yes dynasty = "de Bourgogne" } } OR = { dynasty = "de Dreux" AND = { has_regency = yes dynasty = "de Dreux" } } OR = { dynasty = "d'Anjou" AND = { has_regency = yes dynasty = "d'Anjou" } } OR = { dynasty = "Artois" AND = { has_regency = yes dynasty = "Artois" } } OR = { dynasty = "de Bourbon" AND = { has_regency = yes dynasty = "de Bourbon" } } OR = { dynasty = "Capetian" AND = { has_regency = yes dynasty = "Capetian" } } OR = { dynasty = "d'Evreux" AND = { has_regency = yes dynasty = "d'Evreux" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Bourgogne" AND = { has_regency = yes dynasty = "de Bourgogne" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } } AND = { exists = FRA exists = FRA overlord = { tag = FRA } } }
+		}
+	}
+
+	text = {
+		localisation_key = ARS_ancient
+	}
+
+}
+
+defined_text = {
 	name = flag_BAV
 
 	text = {
@@ -869,6 +893,30 @@ defined_text = {
 
 	text = {
 		localisation_key = CHP
+	}
+
+}
+
+defined_text = {
+	name = flag_CIL
+
+	text = {
+		localisation_key = CIL
+		trigger = {
+		OR = { dynasty = "Het'umids" AND = { has_regency = yes dynasty = "Het'umids" } }
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = CIL_early
+		trigger = {
+		OR = { dynasty = "Het'umids" AND = { has_regency = yes dynasty = "Het'umids" } }
+		}
+	}
+
+	text = {
+		localisation_key = CIL_rampant
 	}
 
 }
@@ -1788,6 +1836,23 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_GRL
+
+	text = {
+		localisation_key = GRL_cross
+		trigger = {
+		religion_group = christian
+		government = republic
+		}
+	}
+
+	text = {
+		localisation_key = GRL
+	}
+
+}
+
+defined_text = {
 	name = flag_HAB
 
 	text = {
@@ -2528,6 +2593,38 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_JUL
+
+	text = {
+		localisation_key = JUL_late
+		trigger = {
+		is_year = 1637
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = JUL_heimbach_quarterly
+		trigger = {
+		government = monarchy
+		is_year = 1453
+		}
+	}
+
+	text = {
+		localisation_key = JUL_heimbach
+		trigger = {
+		government = monarchy
+		}
+	}
+
+	text = {
+		localisation_key = JUL
+	}
+
+}
+
+defined_text = {
 	name = flag_KIE
 
 	text = {
@@ -3147,6 +3244,36 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_NAM
+
+	text = {
+		localisation_key = NAM_tricolor
+		trigger = {
+		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = NAM_bend
+		trigger = {
+		government = republic
+		}
+	}
+
+	text = {
+		localisation_key = NAM_no_bend
+		trigger = {
+		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = NAM
+	}
+
+}
+
+defined_text = {
 	name = flag_NAP
 
 	text = {
@@ -3504,6 +3631,15 @@ defined_text = {
 
 	text = {
 		localisation_key = OLD
+	}
+
+}
+
+defined_text = {
+	name = flag_ORA
+
+	text = {
+		localisation_key = ORA
 	}
 
 }

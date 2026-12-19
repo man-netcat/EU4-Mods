@@ -25,11 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HET = os.path.normpath(os.path.join(HERE, "..", "..", "..", "Historical European Tags"))
 EU5_GAME = cc.EU5
 EU5_MOD = cc.EU5MOD
-try:
-    import modpaths
-    EU4_GAME = modpaths.eu4_game()
-except Exception:
-    EU4_GAME = "/mnt/data/SteamLibrary/steamapps/common/Europa Universalis IV"
+import modpaths
+EU4_GAME = modpaths.eu4_game()
 
 def read(p):
     try:

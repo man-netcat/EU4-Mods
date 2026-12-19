@@ -32,6 +32,7 @@ ALH JRW
 ALO ALO
 ALS SFC
 ALT YMS
+ALV ALV
 AMA AMO
 AMG AMG
 ANH ANH
@@ -57,6 +58,9 @@ ARM ARM
 ARM_kingdom ARM_kingdom
 ARN ARN
 ARP ARP
+ARS ARS_ancient
+ARS_ancient ARS_ancient
+ARS_three_fleurs ARS_three_fleurs
 ARW ARW
 ASA ASA
 ASH ASH
@@ -150,6 +154,7 @@ BRI BRI
 BRI_border_castles BRI_border_castles
 BRI_border_england BRI_border_england
 BRI_cross BRI_cross
+BRL BRL
 BRR BRR
 BRS BUS
 BRT BRT
@@ -249,6 +254,9 @@ CHU CKC
 CHV CKC
 CHY TTS
 CIA OTL
+CIL CIL_rampant
+CIL_early CIL_early
+CIL_rampant CIL_rampant
 CIR CIR
 CJA CJA
 CKW CHO
@@ -378,6 +386,7 @@ FRA_renaissance FRA_renaissance
 FRA_republic FRA_republic
 FRA_revolutionary_republic FRA_revolutionary_republic
 FRA_white FRA_white
+FRE FRE
 FRI FRI
 FRI_monarchy FRI_monarchy
 FRM FRM
@@ -450,6 +459,7 @@ GNV GNV
 GNV_savoy GNV_savoy
 GOC RCH
 GOL GTH
+GOR GOR
 GOS GOS
 GOT GOT
 GOT_SWE GOT_SWE
@@ -461,6 +471,8 @@ GRA_spanish_border_castles GRA_spanish_border_castles
 GRE GRE
 GRJ GRJ
 GRK GRK
+GRL GRL
+GRL_cross GRL_cross
 GRM GRM
 GUA NDV
 GUG GUG
@@ -500,6 +512,7 @@ HOB HOB
 HOD HOD
 HOL HOL
 HOL_wittelsbach HOL_wittelsbach
+HOY HOY
 HRZ HUM
 HSA HSA
 HSC MOY
@@ -625,6 +638,7 @@ JLV JLV
 JMB JMB
 JML JUM
 JMN JMN
+JMT JMT
 JNN JNN
 JNP JNP
 JOA JOA
@@ -633,6 +647,10 @@ JOH JOH
 JOL JOL
 JPR JPR
 JSL JSL
+JUL JUL
+JUL_heimbach JUL_heimbach
+JUL_heimbach_quarterly JUL_heimbach_quarterly
+JUL_late JUL_late
 KAA KAU
 KAC KAC
 KAF GAZ
@@ -741,6 +759,7 @@ LIB LIB
 LIE LIE
 LIE_bicolor LIE_bicolor
 LIG LIG
+LIM LIM
 LIP LIP
 LIT LIT
 LIT_jagiellon LIT_jagiellon
@@ -878,6 +897,7 @@ MPA MPA
 MPC MPC
 MPH MPH
 MRA MRA
+MRB MRB
 MRE MRE
 MRI MRI
 MRK MRK
@@ -888,6 +908,7 @@ MSI MSI
 MSY MSS
 MTH MTH
 MTR MTR
+MTZ MTZ
 MUG MUG
 MUL MLA
 MUN MUN
@@ -905,6 +926,10 @@ NAG NAG
 NAH DNE
 NAJ NAJ
 NAK NKW
+NAM NAM
+NAM_bend NAM_bend
+NAM_no_bend NAM_no_bend
+NAM_tricolor NAM_tricolor
 NAP NAP_civic
 NAP_anjou_hungary NAP_anjou_hungary
 NAP_aragonese_quarterly NAP_aragonese_quarterly
@@ -971,6 +996,7 @@ NVR NVR
 NZH NZH
 NZL NZL
 OAH OAH
+OCC OCC
 ODA ODA
 ODH ODH
 OEO OEO
@@ -988,8 +1014,10 @@ OMA OMA
 ONE ONY
 ONO ONO
 OPL OPL
+ORA ORA
 ORD ORD
 ORI ORI
+ORK ORK
 ORL ORL
 ORL_three_fleurs ORL_three_fleurs
 ORM ORM
@@ -1106,6 +1134,7 @@ QUI QUZ
 RAG RAG
 RAM RAM
 RAS RAS
+RCB RCB
 REB REB
 REG REG
 REG_principality REG_principality
@@ -1516,6 +1545,7 @@ SST SHA
 STA STD
 STE STE
 STE_hansa STE_hansa
+STG STG
 STK STK
 STY STY
 SUK SUK
@@ -1528,6 +1558,7 @@ SWE_cross SWE_cross
 SWE_quarterly_mecklenburg SWE_quarterly_mecklenburg
 SWE_wittelsbach SWE_wittelsbach
 SWI SWI
+SYE SYE
 SYG SRY
 SYN SYN
 SYO SYO
@@ -1542,6 +1573,7 @@ TAR TAR
 TAU TNG
 TBK TBK
 TBR TBR
+TCK TCK
 TDO TDO
 TEA ARW
 TEN TEN
@@ -1626,6 +1658,7 @@ ULM ULM
 ULS ULS
 ULS_escutcheon ULS_escutcheon
 URB URB
+URG URG
 USA USA
 USA_100 USA_100
 USA_14 USA_14
@@ -1726,6 +1759,7 @@ VEN_eagle VEN_eagle
 VEN_eagle_sword VEN_eagle_sword
 VEN_peace VEN_peace
 VER VRD
+VID VID
 VIE VTN
 VIJ VIJ
 VIL VIL
@@ -1767,6 +1801,8 @@ WLS_tricolor WLS_tricolor
 WLY WLY
 WOL WOL
 WOL_republic WOL_republic
+WRC WRC
+WRM WRM
 WRU WRU
 WSI WSI
 WUR WUR
@@ -1805,5 +1841,7 @@ ZND ZND
 ZNI ZNI
 ZUL NGU
 ZUN ZUN
+ZUR ZUR
+ZWE ZWE
 ZZZ ZZZ
 sub_IRE_saltire sub_IRE_saltire

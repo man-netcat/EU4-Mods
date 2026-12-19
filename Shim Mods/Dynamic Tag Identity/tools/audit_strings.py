@@ -706,6 +706,10 @@ def load_name_simulator():
                     else:
                         entries[name] = v
     eu4_loc = pn.load_loc(glob.glob(f"{EU4}/localisation/*_l_english.yml"))
+    if HET_DIR:
+        _het_loc = pn.load_loc(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
+        _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
+        eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound})
     dyn_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
     zz_loc = pn.load_loc([os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")])
     def loc_of(key):
@@ -868,6 +872,10 @@ def main():
                     else:
                         entries[name] = v
     eu4_loc = pn.load_loc(glob.glob(f"{EU4}/localisation/*_l_english.yml"))
+    if HET_DIR:
+        _het_loc = pn.load_loc(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
+        _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
+        eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound})
     dyn_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
     zz_loc = pn.load_loc([os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")])
     def loc_of(key):
@@ -882,6 +890,7 @@ def main():
         for line in open(f, errors="ignore"):
             m = re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', line)
             if m: tags.append(m.group(1))
+    tags += [t for t in getattr(pf, "HISTORICAL_BOUND", []) if t not in tags]
     constr_entry = entries.get("country_name_construction")
     rank_entry = entries.get("country_rank_name")
     rows = []

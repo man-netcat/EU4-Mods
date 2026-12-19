@@ -27,6 +27,7 @@ ALH	JRW	Emirate of the Haasa
 ALO	ALO	Tribal Kingdom of Alodia
 ALS	SFC	Prince-Bishopric of Strasbourg
 ALT	YMS	Yamasee Tribe
+ALV	ALV	Kingdom of the Algarve
 AMA	AMO	Domain of the Amago
 AMG	AMG	Appanage of Armagnac
 ANH	ANH	County of Anhalt
@@ -47,6 +48,7 @@ ARL	ABL	Sheikhdom of Ardabil
 ARM	ARM_kingdom	Kingdom of Armenia
 ARN	ARN	Arendaronon Tribe
 ARP	ARP	Arapaho Tribe
+ARS	ARS_ancient	Duchy of Arles
 ARW	ARW	Arawak Tribe
 ASA	ASA	Domain of the Asakura
 ASH	ASH	Tribal Kingdom of Ashanti
@@ -112,6 +114,7 @@ BRB	BRB	Duchy of Brabant
 BRE	BRM	Free City of Bremen
 BRG	BRG_julich	County of Berg
 BRI	BRI	Duchy of Brittany
+BRL	BRL	Duchy of Brunswick-Lüneburg
 BRR	BRR	Sultanate of Berar
 BRS	BUS	Princedom of Barus
 BRT	BRT	Tribe of the Buryats
@@ -170,6 +173,7 @@ CHU	CKC	Tribe of Chukchi
 CHV	CKC	Tribe of Chavchuveny
 CHY	TTS	Cheyenne Tribe
 CIA	OTL	Chiaha Tribe
+CIL	CIL_rampant	Kingdom of Cilicia
 CIR	CIR	Chiefdom of Circassia
 CJA	CJA	Tribal Kingdom of Cajamarca
 CKW	CHO	Tribal Kingdom of Chokwe
@@ -262,6 +266,7 @@ FLY	FLY	Kingdom of Offaly
 FOI	FOI	Appanage of Foix
 FOX	FOX	Fox Tribe
 FRA	FRA_renaissance	Kingdom of France
+FRE	FRE	Prince-Archbishopric of Freising
 FRI	FRI	Republic of Frisia
 FRM	FRM	Kingdom of Tûng-nèn
 FRN	FRN	Free City of Frankfurt
@@ -288,12 +293,14 @@ GNG	GNG	Kingdom of Gingee
 GNV	GNV	Republic of Genève
 GOC	RCH	Sultanate of Golkonda
 GOL	GTH	Great Horde
+GOR	GOR	Princedom of Görz
 GOS	GOS	Free City of Goslar
 GOT	GOT	Duchy of Gotland
 GRA	GRA	Nasrid Emirate of Granada
 GRE	GRE	Kingdom of Greece
 GRJ	GRJ	Chiefdom of Garjat
 GRK	GRK	Kingdom of Gorkha
+GRL	GRL	Duchy of Greenland
 GRM	GRM	Beylik of the Germiyanids
 GUA	NDV	Guarani Tribe
 GUG	GUG	Tribal Kingdom of Guge
@@ -325,6 +332,7 @@ HNI	CAD	Hasinai Tribe
 HOB	HOB	Sultanate of Hobyo
 HOD	HOD	Tribe of Khodynt
 HOL	HOL_wittelsbach	County of Holland
+HOY	HOY	County of Hoya
 HRZ	HUM	Duchy of Hum
 HSA	HSA	Hanseatic League
 HSC	MOY	Kingdom of Moray
@@ -376,6 +384,7 @@ JLV	JLV	Chiefdom of Jhalavad
 JMB	JMB	Emirate of Jambi
 JML	JUM	Kingdom of Jumla
 JMN	JMN	Kingdom of Jan Mayen
+JMT	JMT	Duchy of Jämtland
 JNN	JNN	Sultanate of Jenné
 JNP	JNP	Sultanate of Jaunpur
 JOA	JOA	Joara Tribe
@@ -383,6 +392,7 @@ JOH	JOH	Sultanate of Johor
 JOL	JOL	Sultanate of Jolof
 JPR	JPR	Chiefdom of Jeypore
 JSL	JSL	Princedom of Jaisalmer
+JUL	JUL_heimbach	County of Jülich
 KAA	KAU	Tribal Kingdom of Kaua'i
 KAC	KAC	Chiefdom of Kachar
 KAF	GAZ	Kingdom of Kaffa
@@ -479,6 +489,7 @@ LFA	LFA	Grand Republic of Lanfang
 LIB	LIB	Pirate Republic of Libertalia
 LIE	LIE	Prince-Archbishopric of Liege
 LIG	LIG	Princedom of Ligor
+LIM	LIM	County of Limburg
 LIP	LIP	Lipan Tribe
 LIT	LIT	Grand Duchy of Lithuania
 LIV	LIV	Livonian Order
@@ -586,6 +597,7 @@ MPA	MPA	Möng Pai
 MPC	MPC	Mapuche Tribe
 MPH	MPH	Muang Phuan
 MRA	MRA	Tribal Kingdom of Maravi
+MRB	MRB	Prince-Archbishopric of Merseburg
 MRE	MRE	Sultanate of Marehan
 MRI	MRI	Domain of the Mōri
 MRK	MRK	Emirate of Marrakesh
@@ -596,6 +608,7 @@ MSI	MSI	Tribal Kingdom of Mossi
 MSY	MSS	Sheikhdom of Musha'sha'
 MTH	MTH	Kingdom of Meath
 MTR	MTR	Sultanate of Mataram
+MTZ	MTZ	Prince-Archbishopric of Metz
 MUG	MUG	Mughal Empire
 MUL	MLA	Sultanate of Langah
 MUN	MUN	Prince-Bishopric of Münster
@@ -608,6 +621,7 @@ NAG	NAG	Kingdom of Nagpur
 NAH	DNE	Navajo Tribe
 NAJ	NAJ	Emirate of Najd
 NAK	NKW	Nakajo Tribe
+NAM	NAM	County of Namur
 NAP	NAP_valois	Kingdom of Naples
 NAT	NAT	Kingdom of Natives
 NAV	NAV_aragon	Kingdom of Navarre
@@ -642,6 +656,7 @@ NVR	NVR	Chiefdom of Navanagar
 NZH	NZH	Principality of Nizhny Novgorod
 NZL	NZL	Commonwealth of New Zealand
 OAH	OAH	Tribal Kingdom of Oʻahu
+OCC	OCC	Duchy of Occitania
 ODA	ODA	Domain of the Oda
 ODH	ODH	Sultanate of Oudh
 OEO	OEO	Oneota Tribe
@@ -656,8 +671,10 @@ OMA	OMA	Emirate of Oman
 ONE	ONY	Oneida Tribe
 ONO	ONO	Ononda'gega' Tribe
 OPL	OPL	County of Opole
+ORA	ORA	Duchy of Orange
 ORD	ORD	Earldom of Ormond
 ORI	ORI	Kingdom of Orissa
+ORK	ORK	Duchy of Orkney
 ORL	ORL	Appanage of Orleans
 ORM	ORM	Sultanate of Hormuz
 OSA	WZZ	Osaki Tribe
@@ -732,6 +749,7 @@ QUI	QUZ	Quizquiz Tribe
 RAG	RAG	Republic of Ragusa
 RAM	RAM	Beylik of the Ramazanids
 RAS	RAS	Imamate of the Rassids
+RCB	RCB	County of Racibórz
 REB	REB	Kingdom of Rebels
 REG	REG	Free City of Regensburg
 RFR	NBU	Domain of the Nanbu
@@ -818,6 +836,7 @@ SRV	SRV	Shahdom of Shirvan
 SST	SHA	Shan States
 STA	STD	Stadacona Tribe
 STE	STE	County of Pomerania-Stettin
+STG	STG	Prince-Archbishopric of St. Gallen
 STK	STK	Domain of the Satake
 STY	STY	County of Styria
 SUK	SUK	Princedom of Sukhothai
@@ -827,6 +846,7 @@ SUS	AKY	Susquehannock Tribe
 SWA	SWA	Kingdom of Swabia
 SWE	SWE_wittelsbach	Kingdom of Sweden
 SWI	SWI	Republic of Switzerland
+SYE	SYE	Prince-Archbishopric of Speyer
 SYG	SRY	Yugur Khanate
 SYN	SYN	Imperial Synthetic Machine Intelligence
 SYO	SYO	Tribal Kingdom of Soyo
@@ -841,6 +861,7 @@ TAR	TAR	Altepetl Federation of Purépecha
 TAU	TNG	Kingdom of Taungu
 TBK	TBK	Tribal Kingdom of Tumbuka
 TBR	TBR	Sheikhdom of Tabriz
+TCK	TCK	County of Tecklenburg
 TDO	TDO	Grand Barangay of Tondo
 TEA	ARW	Chiefdom of Te Arawa
 TEN	TEN	Tribal Kingdom of Tenkodogo
@@ -906,6 +927,7 @@ UKR	UKR	Ruthenian Empire
 ULM	ULM	Free City of Ulm
 ULS	ULS_escutcheon	Earldom of Ulster
 URB	URB	Duchy of Urbino
+URG	URG	Duchy of Urgell
 USA	USA	United States of America
 UTN	UTN	Domain of the Utsunomiya
 UTR	UTR_bishopric	Prince-Archbishopric of Utrecht
@@ -913,6 +935,7 @@ UTS	RIN	Chiefdom of the Rinpungpa
 VAL	VAL	Kingdom of Valencia
 VEN	VEN_peace	Serene Republic of Venice
 VER	VRD	Prince-Bishopric of Verden
+VID	VID	Princedom of Vidin
 VIE	VTN	Kingdom of Vientiane
 VIJ	VIJ	Kingdom of Vijayanagar
 VIL	VIL	Chiefdom of Vili
@@ -940,6 +963,8 @@ WKA	WAN	Kingdom of Wanka
 WLS	WLS_glyndwr	Duchy of Cymru
 WLY	WLY	Kingdom of Welayta
 WOL	WOL	County of Pomerania-Wolgast
+WRC	WRC	County of Wrocław
+WRM	WRM	Prince-Archbishopric of Worms
 WRU	WRU	Wurundjeri Tribe
 WSI	WSI	Commonwealth of West Indies
 WUR	WUR	County of Württemberg
@@ -972,4 +997,6 @@ ZND	ZND	Tribal Kingdom of Zandoma
 ZNI	ZNI	Zuni Tribe
 ZUL	NGU	Tribal Kingdom of Zulu
 ZUN	ZUN	Dzungar Khanate
+ZUR	ZUR	Free City of Zürich
+ZWE	ZWE	County of Zweibrücken
 ZZZ	ZZZ	Tribal Kingdom of Zazzau

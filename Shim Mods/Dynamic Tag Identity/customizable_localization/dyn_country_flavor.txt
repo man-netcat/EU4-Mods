@@ -4417,6 +4417,14 @@ text = {
 	text = {
 		localisation_key = METROPOLIS
 		trigger = {
+		tag = CIL
+		government_rank = 1
+		government = theocracy
+		}
+	}
+	text = {
+		localisation_key = METROPOLIS
+		trigger = {
 		tag = CRT
 		government_rank = 1
 		government = theocracy
@@ -4610,6 +4618,14 @@ text = {
 		localisation_key = METROPOLIS
 		trigger = {
 		tag = UKR
+		government_rank = 1
+		government = theocracy
+		}
+	}
+	text = {
+		localisation_key = METROPOLIS
+		trigger = {
+		tag = VID
 		government_rank = 1
 		government = theocracy
 		}

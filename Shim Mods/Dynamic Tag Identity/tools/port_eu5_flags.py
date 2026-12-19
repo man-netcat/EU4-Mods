@@ -1760,6 +1760,9 @@ def main():
             m = re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', line)
             if m and m.group(1) not in eu4_names:
                 eu4_names[m.group(1)] = m.group(2).replace("_", " ")
+    if HET_DIR:
+        _het_loc = load_names(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
+        eu4_names.update({k: v for k, v in _het_loc.items() if k in HISTORICAL_BOUND})
     eu5_names = load_names(
         glob.glob(f"{EU5_GAME}/main_menu/localization/english/*country_names*_l_english.yml") +
         glob.glob(f"{EU5_MOD}/main_menu/localization/english/*country_names*_l_english.yml"))
@@ -1794,7 +1797,7 @@ def main():
         has_png = os.path.exists(os.path.join(EU5FLAGS_DIR, tag + ".png"))
         if tag in ACCOUNT_REMAP:
             src = ACCOUNT_REMAP[tag]; n_identity += 1
-        elif tag in IDENTITY_OK and tag in defs_keys:
+        elif (tag in IDENTITY_OK or tag in HISTORICAL_BOUND) and tag in defs_keys:
             src = tag; n_identity += 1
         elif tag in inv_remap and os.path.exists(os.path.join(EU5FLAGS_DIR, inv_remap[tag] + ".png")):
             src = inv_remap[tag]; n_remap += 1
