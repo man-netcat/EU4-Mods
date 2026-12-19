@@ -17,6 +17,15 @@ inline constexpr uintptr_t ADDR_SI_Link = 0x1698d68ULL;       // stolen 11
 inline constexpr uintptr_t ADDR_SI_OnEnable = 0x1698deeULL;   // stolen 9
 inline constexpr uintptr_t ADDR_SI_D0 = 0x16ad8ecULL;         // stolen 9 (deleting dtor)
 
+// _ZTV20CSupportIndependence slots (verified by dumping the vtable:
+// D1@+0x10, D0@+0x18, Link@+0x68, OnEnable@+0x70, OnDisable@+0x78 from
+// the symbol base, which includes the 2 header qwords).
+inline constexpr uintptr_t VTABLE_SI_BASE = 0x2692120ULL;
+inline constexpr uintptr_t VTABLE_SI_D0 = VTABLE_SI_BASE + 0x18;
+inline constexpr uintptr_t VTABLE_SI_LINK = VTABLE_SI_BASE + 0x68;
+inline constexpr uintptr_t VTABLE_SI_ONENABLE = VTABLE_SI_BASE + 0x70;
+inline constexpr uintptr_t VTABLE_SI_ONDISABLE = VTABLE_SI_BASE + 0x78;
+
 // CCountryDataBase::_pInstance slot; instance layout (shared with other
 // collection shims): countries array at +0xf8, count at +0xe0.
 inline constexpr uintptr_t ADDR_CountryDataBasePtr = 0x2fc52f8ULL;
