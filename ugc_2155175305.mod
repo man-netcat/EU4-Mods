@@ -1,0 +1,15 @@
+name="Theatrum Orbis Terrarum for 1.30+  (Add-On: Dark Borders)"
+version="1.30"
+tags={
+	"Map"
+	"Graphics"
+	"Theatrum Orbis Terrarum"
+}
+dependencies={
+	"Theatrum Orbis Terrarum for 1.30+"
+	"Theatrum Orbis Terrarum (Addon: Extended Timeline Patch)"
+}
+picture="thumbnail.png"
+supported_version="1.36.*.*"
+path="/mnt/data/SteamLibrary/steamapps/workshop/content/236850/2155175305"
+remote_file_id="2155175305"

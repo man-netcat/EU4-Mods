@@ -1,0 +1,5 @@
+version="1.0.2"
+name="Third Odyssey: Elysian Units"
+supported_version="v1.37.*"
+path="/mnt/data/SteamLibrary/steamapps/workshop/content/236850/2793871810"
+remote_file_id="2793871810"

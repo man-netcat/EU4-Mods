@@ -1,0 +1,16 @@
+version="1.3.11"
+tags={
+	"Alternative History"
+	"Balance"
+	"Events"
+	"Expansion"
+	"Gameplay"
+	"Historical"
+	"Missions And Decisions"
+	"National Ideas"
+	"New Nations"
+}
+name="Yamato Jidai - Sengoku Japan Expansion"
+supported_version="v1.37.5.0"
+path="/mnt/data/SteamLibrary/steamapps/workshop/content/236850/2935379532"
+remote_file_id="2935379532"

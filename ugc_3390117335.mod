@@ -1,0 +1,5 @@
+name="Colored Mapmodes"
+picture="thumbnail.jpg"
+supported_version="v1.37.*"
+path="/mnt/data/SteamLibrary/steamapps/workshop/content/236850/3390117335"
+remote_file_id="3390117335"

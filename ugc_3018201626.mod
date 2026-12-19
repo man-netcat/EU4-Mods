@@ -1,0 +1,17 @@
+name="Arctics Expanded"
+picture="thumbnail.png"
+tags={
+	"Events"
+	"Expansion"
+	"Gameplay"
+	"Historical"
+	"Map"
+	"Missions And Decisions"
+	"National Ideas"
+	"New Nations"
+	"Religion"
+	"Trade"
+}
+supported_version="1.35.*"
+path="/mnt/data/SteamLibrary/steamapps/workshop/content/236850/3018201626"
+remote_file_id="3018201626"

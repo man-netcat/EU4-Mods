@@ -1,0 +1,18 @@
+version="1.453"
+tags={
+	"Alternative History"
+	"Balance"
+	"Map"
+	"Missions And Decisions"
+	"National Ideas"
+	"Events"
+	"Fixes"
+	"Gameplay"
+	"New Nations"
+	"Historical"
+}
+name="The Collapse of the Ming - Chinese Event pack & Bookmark"
+picture="mingsploded.jpg"
+supported_version="1.30.3"
+path="/mnt/data/SteamLibrary/steamapps/workshop/content/236850/2185504712"
+remote_file_id="2185504712"
