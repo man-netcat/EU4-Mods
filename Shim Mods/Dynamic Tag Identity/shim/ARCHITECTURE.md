@@ -100,7 +100,10 @@ engine original.
 - `shim/test.sh` — native unit tests for pure logic (config parsing,
   transliteration, rank translation incl. the Q14 pin, texmap guards,
   country walk) with fake facades. Zero dependencies.
-- Python suite in `../tests/` (1082 tests) mirrors resolution over the
-  same generated data files; golden picks must not drift under refactors.
+- Python suite in `../tests/` (1110 tests at 2026-12-18: 24 bookmark, 75
+  simulator, 1011 tag-verification) mirrors resolution over the same
+  generated data files; golden picks must not drift under refactors.
+  Current uncommitted HAI/HOL/PAL Wittelsbach expectations fail until the
+  flag porter and golden files are reconciled.
 - Live verification is by launch-log inspection (never screenshots);
   the user operates the game manually.

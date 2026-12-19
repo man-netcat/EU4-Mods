@@ -124,6 +124,22 @@ return the wanted pre-rendered file loaded through the engine texture
 handler (`AddTexture` + `GetTexture`); failures fall back to the disc
 atlas cell. Regenerate flags after CoA/porter changes:
 `python3 tools/port_eu5_flags.py && python3 tools/build_flag_tgas.py`.
+Notes on the generator:
+- `port_eu5_flags.py` reads the EU5 vanilla and EU5-1444 `flag_definitions`,
+  writes `customizable_localization/dynamic_flags_eu5.txt`, `tools/flag_keys.txt`,
+  `tools/force_template.txt`, `tools/tag_sources.txt`, and `tools/port_report.txt`.
+  Its end-of-file comments about runtime composition and
+  `export_coa_blocks.py` are old: the renderer is `build_flag_tgas.py` /
+  `coa_compose.py`.
+- `build_flag_tgas.py` renders every stem in `tools/flag_keys.txt` to
+  `gfx/flags/<stem>.tga` (192x128, 24-bit) and writes `tools/flag_manifest.txt`.
+  Pass stems to rebuild only those files, or `--force` to ignore the cache.
+  A full `--force` rebuild is slow (roughly a few stems per second; run it in
+  the background and check the log).
+- `EU5FLAGS_DIR` (`paths.ini` `eu5flags_dir`, default `/tmp/opencode/eu5flags`)
+  is optional in code but currently absent. Entries that need an EU5 PNG and
+  have no scripted CoA def are logged as `MISSING-RENDER skipped` in
+  `tools/port_report.txt`.
 
 ## Known limits
 
@@ -144,9 +160,68 @@ atlas cell. Regenerate flags after CoA/porter changes:
 - `shim/dynname_core.cpp` — hooks, resolvers, variant registration.
 - `shim/stubs.S` — register-preserving asm stubs for flag remapping.
 - `shim/build.sh` — build (`g++ -shared`).
-- `customizable_localization/dynamic_names_core.txt` — name + flag entries.
-- `localisation/dynamic_names_core_l_english.yml` — `WLS_welsh` keys.
+- `customizable_localization/` — `dynamic_names_core.txt` (generated names),
+  `dyn_country_name_construction.txt`, `dyn_country_flavor.txt`,
+  `dynamic_flags_eu5.txt` (generated flag entries).
+- `localisation/` — `dynamic_names_core_l_english.yml` (`WLS_welsh` keys) and
+  `zz_eu5_base_names_l_english.yml` (EU5 base-name overrides).
 - `gfx/flags/` — pre-rendered flag TGAs (generated at build time by
   `tools/build_flag_tgas.py`; the only flag assets the game loads).
+- `gfx/interface/` — wide masked-flag/shield sprites (see `tools/wide_masks.py`
+  and `tools/apply_flag_frame.py`), plus `gfx/fonts/Mapfont.{dds,fnt}` (a
+  copy used by `MapFit` for map-label measurement).
+- `interface/` — 39 `.gui` overrides (country select, diplomacy header, rival
+  list, main menu, etc.).
+- `tests/` — Python simulator/regression suite; `shim/tests/test_main.cpp` —
+  native unit tests (`shim/test.sh`, 53 pass).
 
 Logs go to stderr and `~/dynname_core.log` (hook installs, name/flag changes).
+Useful debug env vars: `DYN_VERIFY_ALL=1` (sweep all tags),
+`DYN_DEBUG_MAP=1`, `DYN_DEBUG_RANK=1`, `DYN_RANK_DUMP=1`,
+`DYN_MAP_UPPER=1` (keep vanilla map uppercase), `DYNFLAGS_WIDE=0` (vanilla
+square flag cells).
+
+## Tooling overview
+
+- Porters: `port_eu5_flags.py`, `port_eu5_names.py` (write generated data
+  from EU5 + EU5-1444), `make_eu5_base_names.py`, `make_setup_ranks.py`,
+  `make_eu4_ranks.py` (from `DYN_RANK_DUMP` log), `make_eu4ctx_list.py`,
+  `build_tag_index.py`.
+- Renderers: `build_flag_tgas.py` + `coa_compose.py` (flags),
+  `build_mapfont.py`, `wide_masks.py`, `apply_flag_frame.py`,
+  `gen_vic18_table.py` (header font widths).
+- Audits/verifiers: `audit_all_tags.py`, `audit_strings.py`,
+  `audit_dynasties.py`, `audit_atlas.py`, `verify_all_tags.py`,
+  `verify_dynamic.py`, `verify_mappings.py`, `verify_names.py`.
+- Golden/report generators: `gen_bookmark_picks.py`, `gen_test_report.py`.
+
+Paths for EU5 / EU5-1444 / EU4 / lexicography map live in `paths.ini`
+(env vars override, see `tools/modpaths.py`). The mod directory in this
+workspace is a symlink to `~/.local/share/Paradox Interactive/Europa
+Universalis IV/mod`; git root is that mod directory.
+
+## Current state and open issues (2026-12-18)
+
+- Python suite: `python3 -m unittest discover -s tests -q` runs 1110 tests.
+  Current result: 42 failures, all caused by uncommitted golden/test edits
+  that expect `HAI_wittelsbach`, `HOL_wittelsbach`, and `PAL_wittelsbach`
+  flags for HAI/HOL/PAL (1444 and bookmark golden picks). The EU5-1444 flag
+  definitions for these now exist (edited 23:21) and `coa_compose.py` loads
+  their defs, but generated `dynamic_flags_eu5.txt`, `flag_keys.txt`, and
+  `flag_manifest.txt` still contain only `HAI`/`HOL`/`PAL` (no Wittelsbach
+  texts). Re-run `port_eu5_flags.py` then `build_flag_tgas.py` for these
+  stems (and regenerate the goldens/report only after review).
+- `gfx/flags/` has 1809 TGAs while `tools/flag_manifest.txt` has 1806 stems.
+  Extras: `HAI_wittelsbach.tga`, `HOL_wittelsbach.tga` (untracked),
+  `PAL_wittelsbach.tga` (tracked, added with `BRA_wittelsbach` in commit
+  `e64d1914f`).
+- An interrupted `build_flag_tgas.py --force` rewrote about 1254 TGAs and left
+  `gfx/flags/EFR_monarchy.tga` modified against HEAD; `.flag_cache.json` was
+  not updated (the tool writes it only at the end). Re-run the build before
+  committing flag output.
+- The cache key hashes def bodies, transitive sub-defs, template lists and the
+  composer/tool sources, but not CoA block texture files or EU5 def file
+  mtimes; clear `.flag_cache.json` or use `--force` after asset changes.
+- `EU5-1444` is at `/home/rick/Paradox/EU5-1444-Start-Date`; EU5 at
+  `/mnt/data/SteamLibrary/steamapps/common/Europa Universalis V/game`; EU4 at
+  `/mnt/data/SteamLibrary/steamapps/common/Europa Universalis IV`.

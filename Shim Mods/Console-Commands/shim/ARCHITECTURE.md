@@ -18,6 +18,7 @@ console_commands.cpp  composition root: ConsoleContext ownership + explicit regi
   handlers_government.cpp ChangeGovernmentHandler / FreeCountryHandler
   handlers_imperial.cpp   EmperorHandler / PapalControllerHandler
   handlers_rank.cpp       ChangeRankHandler::execute
+  handlers_own.cpp        OwnHandler (own_area/own_core_area/own_region/own_core_region)
   console_config.cpp  ConsoleConfig: TSV metadata (names/descs/gov aliases), lazy load
   context.h           ConsoleContext { EngineApi; ConsoleConfig; CommandRegistry; } + g_ctx
   engine_api.h        ALL engine addresses/offsets + domain facades (see below)
@@ -82,13 +83,13 @@ anywhere by design.
    string at that address in the binary).
 4. Add one `registerHandler(...)` line to the explicit table in
    `console_commands.cpp` — that's the only registration site.
-   Slot count limit: trampolines are instantiated for indices 0–9 in
-   `CommandRegistry::trampolineFor`; extend the switch when adding
-   an 11th command.
+   Slot count limit: trampolines are instantiated for indices 0–13 in
+   `CommandRegistry::trampolineFor` (14 commands today); add case 14
+   when adding a 15th command.
 
 ## Tests
 
-`shim/test.sh` — native unit tests (config TSV parsing incl. lazy-load
+`shim/test.sh` — 18 native unit tests (config TSV parsing incl. lazy-load
 triggering, string helpers, registry dispatch/trampoline forwarding to
-an empty registry). Zero dependencies. Live verification of actual
-command behaviour is manual (user operates the game console).
+an empty registry). Currently pass. Zero dependencies. Live verification
+of actual command behaviour is manual (user operates the game console).
