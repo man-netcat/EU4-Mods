@@ -1,4 +1,4 @@
-# Historical European Tags - prince-bishoprics existing at the 1444 start as vassals of their secular holders
+﻿# Historical European Tags - prince-bishoprics existing at the 1444 start as vassals of their secular holders
 # The overlords keep the provinces; the bishops rule them in the overlord's name until released.
 
 # Dorpat under Livonian Order
@@ -144,4 +144,20 @@ union = {
 	second = ALV
 	start_date = 1444.1.1
 	end_date = 1779.1.1
+}
+
+# Moravia under Bohemia (vassal, per EU5-1444/EU5 MVA vassalage since 1333)
+vassal = {
+	first = BOH
+	second = MVA
+	start_date = 1444.1.1
+	end_date = 1821.1.1
+}
+
+# Lusatia under Bohemia (vassal, per EU5-1444 SOR fiefdom)
+vassal = {
+	first = BOH
+	second = SOR
+	start_date = 1444.1.1
+	end_date = 1821.1.1
 }
