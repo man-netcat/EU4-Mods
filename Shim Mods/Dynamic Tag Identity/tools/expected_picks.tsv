@@ -234,6 +234,8 @@ DMK	DEM	Sultanate of Demak
 DMS	DMS	Earldom of Desmond
 DNG	DAG	Kingdom of Dang
 DNZ	DZG	Republic of Danzig
+DOB	DBJ	Despotate of Dobruja
+DOR	BID	Prince-Archbishopric of Dorpat
 DTE	DTE	Domain of the Date
 DTI	DTI	Kingdom of Doti
 DTT	DIT	Peasant Republic of Dithmarschen
@@ -255,6 +257,7 @@ ETH	ETH	Ethiopian Empire
 ETO	ETO	Etowah Tribe
 ETR	ETR	Kingdom of Etruria
 FAD	FAD	Sheikhdom of Āl Faḍl
+FDA	FLD	Prince-Archbishopric of Fulda
 FEO	FEO	Princedom of Theodoro
 FER	FER_quarterly	County of Ferrara
 FEZ	FEZ	Sultanate of Fez
@@ -266,6 +269,8 @@ FLY	FLY	Kingdom of Offaly
 FOI	FOI	Appanage of Foix
 FOX	FOX	Fox Tribe
 FRA	FRA_renaissance	Kingdom of France
+FRB	FBG	County of Freiburg
+FRC	FCB	County of Franche-Comté
 FRE	FRE	Prince-Archbishopric of Freising
 FRI	FRI	Republic of Frisia
 FRM	FRM	Kingdom of Tûng-nèn
@@ -302,6 +307,8 @@ GRJ	GRJ	Chiefdom of Garjat
 GRK	GRK	Kingdom of Gorkha
 GRL	GRL	Duchy of Greenland
 GRM	GRM	Beylik of the Germiyanids
+GRN	GRO	County of Groningen
+GTN	GGN	County of Göttingen
 GUA	NDV	Guarani Tribe
 GUG	GUG	Tribal Kingdom of Guge
 GUJ	GUJ	Sultanate of Gujarat
@@ -309,6 +316,7 @@ GUR	GUR	Tribal Kingdom of Fada N'gourma
 GUY	GUY	Appanage of Gascony
 GWA	GWA	Princedom of Gwalior
 GZI	ZMW	Tribal Kingdom of Zimbabwe
+GZR	GAZ	Republic of Gazaria
 HAB	HAB	Archduchy of Austria
 HAD	HAD	Princedom of Hadoti
 HAI	HAI_wittelsbach	County of Hainaut
@@ -450,10 +458,12 @@ KOL	KOL	Prince-Archbishopric of Cologne
 KON	KON	Tribal Kingdom of Kongo
 KOR	JOE	Kingdom of Joseon
 KRA	KRA	Kingdom of Krakow
+KRB	KUR	Prince-Archbishopric of Courland
 KRC	SNC	Korchin Khanate
 KRK	SMV	Nawabate of Carnatic
 KRL	KRL	Chiefdom of Karelia
 KRM	KRM	Sheikhdom of Kerman
+KRN	CAR	Princedom of Carniola
 KRW	KRW	Tribal Kingdom of Karagwe
 KRY	KRY	Shahdom of Biya-pish
 KSD	KSD	Khoshuud Khanate
@@ -463,6 +473,7 @@ KSJ	KSJ	Tribal Kingdom of Kasanje
 KSK	KKH	Kaskaskia Tribe
 KSP	KPK	Kispoko Tribe
 KTB	KTB	Domain of the Kitabatake
+KTN	CRH	County of Carinthia
 KTS	KTS	Sultanate of Katsina
 KTU	KTU	Kingdom of Kathmandu
 KUB	KUB	Tribal Kingdom of Kuba
@@ -471,6 +482,7 @@ KUR	KUR	Duchy of Courland
 KUT	KUT	Kingdom of Kutai
 KZB	LBA	Tribal Kingdom of Kazembe
 KZH	KAZ	Kazakh Khanate
+KZN	KTZ	County of Katzenelnbogen
 LAC	LAC	Kuchkabal of Tzotzil
 LAE	LAT	Latin Empire
 LAI	LAI	Chiefdom of Lau
@@ -486,6 +498,7 @@ LEB	LEB	Sultanate of Lebanon
 LEI	LEI	Kingdom of Leinster
 LEN	LEN	Lenape Tribe
 LFA	LFA	Grand Republic of Lanfang
+LGN	LGC	County of Liegnitz
 LIB	LIB	Pirate Republic of Libertalia
 LIE	LIE	Prince-Archbishopric of Liege
 LIG	LIG	Princedom of Ligor
@@ -605,6 +618,7 @@ MSA	MSA	Sultanate of Malacca
 MSC	XUM	Xumanos Tribe
 MSG	MSG	Missisage Tribe
 MSI	MSI	Tribal Kingdom of Mossi
+MST	SAD	County of Mecklenburg-Stargard
 MSY	MSS	Sheikhdom of Musha'sha'
 MTH	MTH	Kingdom of Meath
 MTR	MTR	Sultanate of Mataram
@@ -679,6 +693,7 @@ ORL	ORL	Appanage of Orleans
 ORM	ORM	Sultanate of Hormuz
 OSA	WZZ	Osaki Tribe
 OSH	OSG	Osheaga Tribe
+OSL	BIO	Prince-Archbishopric of Ösel-Wiek
 OSN	OSN	Prince-Bishopric of Osnabrück
 OTM	OTM	Domain of the Ōtomo
 OTO	XIL	Altepetl Federation of Xilotepec
@@ -693,6 +708,7 @@ PAP	PAP	Papal States
 PAR	PAR	County of Parma
 PAT	PAT	Emirate of Pattani
 PAW	PAW	Pawnee Tribe
+PBH	BTH	County of Pomerania-Barth
 PCH	PCH	Pacaha Tribe
 PCJ	PCJ	Kingdom of Paka Jaqis
 PDV	PDV	Republic of Padua
@@ -728,8 +744,10 @@ PRO	PRO	Duchy of Provence
 PRU	PRU	Kingdom of Prussia
 PRY	PRY	Pirate Republic of Port Royal
 PSA	PSA	Sultanate of Pasai
+PSG	SGD	County of Pomerania-Stargard
 PSK	PSK	Republic of Pskov
 PSS	PSS	Prince-Bishopric of Passau
+PST	SOP	County of Pomerania-Stolp
 PTA	PTA	Kingdom of Patiala
 PTE	PTE	Sultanate of Pate
 PTG	POT	Potiguara Tribe
@@ -749,6 +767,7 @@ QUI	QUZ	Quizquiz Tribe
 RAG	RAG	Republic of Ragusa
 RAM	RAM	Beylik of the Ramazanids
 RAS	RAS	Imamate of the Rassids
+RAV	RVB	County of Ravensberg
 RCB	RCB	County of Racibórz
 REB	REB	Kingdom of Rebels
 REG	REG	Free City of Regensburg
@@ -805,6 +824,8 @@ SIO	SIO	Sioux Tribe
 SIS	MIH	Malikate of the Sistan
 SKA	SKA	Chiefdom of Sakalava
 SKK	SKK	Kingdom of Sikkim
+SKN	SKE	Duchy of Scania
+SLA	SVN	Princedom of Slavonia
 SLE	SLE	Sultanate of Salé
 SLN	SLN	Kingdom of Sligo
 SLO	SLO	Duchy of Slovakia
@@ -908,6 +929,7 @@ TRS	TIS	Timurid Emirate of Samarqand
 TRT	TRT	Princedom of Tirhuti
 TRY	TRY	Kingdom of Tyrconnell
 TSC	SKR	Tuscarora Tribe
+TSR	TTE	County of Trieste
 TTI	TTI	Domain of the Tsutsui
 TTL	TTL	Republic of the Three Leagues
 TTS	TWS	Kingdom of the Two Sicilies
@@ -927,11 +949,14 @@ UKR	UKR	Ruthenian Empire
 ULM	ULM	Free City of Ulm
 ULS	ULS_escutcheon	Earldom of Ulster
 URB	URB	Duchy of Urbino
+URW	URA	County of Urach
 USA	USA	United States of America
 UTN	UTN	Domain of the Utsunomiya
 UTR	UTR_bishopric	Prince-Archbishopric of Utrecht
 UTS	RIN	Chiefdom of the Rinpungpa
 VAL	VAL	Kingdom of Valencia
+VBO	VYB	Grand Duchy of Viborg
+VDN	VDU	Prince-Archbishopric of Verdun
 VEN	VEN_peace	Serene Republic of Venice
 VER	VRD	Prince-Bishopric of Verden
 VID	VID	Princedom of Vidin
@@ -954,6 +979,7 @@ WAR	WAR	Malikate of Warsangali
 WBG	WBG	Prince-Bishopric of Würzburg
 WCR	WCR	Cree Tribe
 WCY	WCY	Wichiyena Tribe
+WEI	WMA	County of Saxe-Weimar
 WEN	WRO	Wenro Tribe
 WES	WES	Grand Republic of Westphalia
 WGD	OUA	Tribal Kingdom of Wagadugu
@@ -991,6 +1017,8 @@ ZAF	ZAF	Sultanate of Macina
 ZAN	ZAN	Sultanate of Kilwa
 ZAP	ZAP	Altepetl Federation of Zaachila
 ZAZ	ZAZ	Grand Hetmanate of Zaporizhia
+ZEA	ZEE	County of Zeeland
+ZEM	SXM	Duchy of Samogitia
 ZIM	MUP	Tribal Kingdom of Mutapa
 ZND	ZND	Tribal Kingdom of Zandoma
 ZNI	ZNI	Zuni Tribe

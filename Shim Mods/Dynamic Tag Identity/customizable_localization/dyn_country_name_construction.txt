@@ -283,6 +283,14 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
+		tag = FDA
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
 		tag = FRE
 		government_rank = 3
 		}
@@ -388,6 +396,14 @@ defined_text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
 		tag = TRI
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = VDN
 		government_rank = 3
 		}
 	}

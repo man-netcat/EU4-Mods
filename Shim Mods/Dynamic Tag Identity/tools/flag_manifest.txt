@@ -332,6 +332,8 @@ DMK DEM
 DMS DMS
 DNG DAG
 DNZ DZG
+DOB DBJ
+DOR BID
 DTE DTE
 DTI DTI
 DTT DIT
@@ -365,6 +367,7 @@ ETO ETO_template
 ETR ETR_template
 FAD FAD_template
 FCB_emperor FCB_emperor
+FDA FLD
 FEO FEO
 FER FER
 FER_este FER_este
@@ -386,6 +389,8 @@ FRA_renaissance FRA_renaissance
 FRA_republic FRA_republic
 FRA_revolutionary_republic FRA_revolutionary_republic
 FRA_white FRA_white
+FRB FBG
+FRC FCB
 FRE FRE
 FRI FRI
 FRI_monarchy FRI_monarchy
@@ -474,6 +479,8 @@ GRK GRK_template
 GRL GRL
 GRL_cross GRL_cross
 GRM GRM
+GRN GRO
+GTN GGN
 GUA NDV
 GUG GUG
 GUJ GUJ
@@ -481,6 +488,7 @@ GUR GUR
 GUY GUY
 GWA GWA
 GZI ZMW
+GZR GAZ
 HAB HAB
 HAB_IMPERIAL HAB_IMPERIAL
 HAB_emperor HAB_emperor
@@ -716,10 +724,12 @@ KON KON
 KOR JOE
 KOR_generic KOR_generic
 KRA KRA_template
+KRB KUR
 KRC SNC
 KRK SMV
 KRL KRL
 KRM KRM
+KRN CAR
 KRW KRW
 KRY KRY
 KSD KSD_template
@@ -729,6 +739,7 @@ KSJ KSJ_template
 KSK KKH
 KSP KPK
 KTB KTB
+KTN CRH
 KTS KTS
 KTU KTU
 KUB KUB
@@ -737,6 +748,7 @@ KUR KUR
 KUT KUT_template
 KZB LBA
 KZH KAZ
+KZN KTZ
 LAC LAC
 LAE LAT
 LAI LAI_template
@@ -755,6 +767,7 @@ LEB LEB_template
 LEI LEI
 LEN LEN_template
 LFA LFA_template
+LGN LGC
 LIB LIB
 LIE LIE
 LIE_bicolor LIE_bicolor
@@ -905,6 +918,7 @@ MSA MSA_template
 MSC XUM
 MSG MSG_template
 MSI MSI_template
+MST SAD
 MSY MSS
 MTH MTH
 MTR MTR_template
@@ -1023,6 +1037,7 @@ ORL_three_fleurs ORL_three_fleurs
 ORM ORM
 OSA WZZ
 OSH OSG
+OSL BIO
 OSN OSN
 OTM OTM
 OTO XIL
@@ -1044,6 +1059,7 @@ PAR_milanese PAR_milanese
 PAR_revolutionary PAR_revolutionary
 PAT PAT_template
 PAW PAW_template
+PBH BTH
 PCH PCH
 PCJ PCJ
 PDV PDV_template
@@ -1113,8 +1129,10 @@ PRU_merchant PRU_merchant
 PRU_tricolor PRU_tricolor
 PRY PRY
 PSA PSA
+PSG SGD
 PSK PSK
 PSS PSS
+PST SOP
 PTA PTA_template
 PTE PTE
 PTG POT
@@ -1134,6 +1152,7 @@ QUI QUZ
 RAG RAG
 RAM RAM
 RAS RAS
+RAV RVB
 RCB RCB
 REB REB_template
 REG REG
@@ -1267,6 +1286,8 @@ SIO SIO_template
 SIS MIH
 SKA SKA
 SKK SKK
+SKN SKE
+SLA SVN
 SLE SLE
 SLN SLN
 SLO SLO
@@ -1634,6 +1655,7 @@ TRS TIS
 TRT TRT_template
 TRY TRY
 TSC SKR
+TSR TTE
 TTI TTI_template
 TTL TTL
 TTS TWS
@@ -1658,6 +1680,7 @@ ULM ULM
 ULS ULS
 ULS_escutcheon ULS_escutcheon
 URB URB
+URW URA
 USA USA
 USA_100 USA_100
 USA_14 USA_14
@@ -1753,6 +1776,8 @@ UTR_civic UTR_civic
 UTR_holland UTR_holland
 UTS RIN
 VAL VAL
+VBO VYB
+VDN VDU
 VEN VEN_peace
 VEN_eagle VEN_eagle
 VEN_eagle_sword VEN_eagle_sword
@@ -1780,6 +1805,7 @@ WBG WBG
 WBG_grand_duchy WBG_grand_duchy
 WCR WCR_template
 WCY WCY_template
+WEI WMA
 WEN WRO
 WES WES
 WES_bicolor WES_bicolor
@@ -1835,6 +1861,8 @@ ZAF ZAF_template
 ZAN ZAN
 ZAP ZAP
 ZAZ ZAZ
+ZEA ZEE
+ZEM SXM
 ZIM MUP
 ZND ZND_template
 ZNI ZNI

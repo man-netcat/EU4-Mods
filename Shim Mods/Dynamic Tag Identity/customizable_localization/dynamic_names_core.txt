@@ -427,6 +427,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = GTN
+
+	text = {
+		localisation_key = GTN_ancient
+		trigger = {
+		OR = { culture_group = latin culture_group = french culture_group = iberian }
+		}
+	}
+
+	text = {
+		localisation_key = GTN_local
+	}
+
+}
+
+defined_text = {
 	name = HIN
 
 	text = {
@@ -1216,6 +1232,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = URW
+
+	text = {
+		localisation_key = URW_ancient
+		trigger = {
+		OR = { culture_group = latin culture_group = french culture_group = iberian }
+		}
+	}
+
+	text = {
+		localisation_key = URW_local
+	}
+
+}
+
+defined_text = {
 	name = UTS
 
 	text = {
@@ -1227,6 +1259,22 @@ defined_text = {
 
 	text = {
 		localisation_key = RIN
+	}
+
+}
+
+defined_text = {
+	name = VBO
+
+	text = {
+		localisation_key = VBO_ancient
+		trigger = {
+		OR = { culture_group = latin culture_group = french culture_group = iberian }
+		}
+	}
+
+	text = {
+		localisation_key = VBO_local
 	}
 
 }
@@ -1845,7 +1893,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_despotate
 		trigger = {
-		OR = { tag = SER tag = EPI tag = MOE tag = LOV tag = DBJ }
+		OR = { tag = SER tag = EPI tag = MOE tag = LOV tag = DOB }
 		OR = { government_rank = 2 government_rank = 1 }
 		}
 	}
@@ -2502,7 +2550,7 @@ defined_text = {
 		localisation_key = rank_county_margraviate
 		trigger = {
 		NOT = { government_rank = 1 }
-		OR = { tag = BAD tag = BRA tag = LDB tag = MEI tag = MFA tag = MVA tag = SZO tag = SAX tag = SOR tag = VYB }
+		OR = { tag = BAD tag = BRA tag = LDB tag = MEI tag = MFA tag = MVA tag = SZO tag = SAX tag = SOR tag = VBO }
 		}
 	}
 
@@ -4929,6 +4977,16 @@ defined_text = {
 	text = {
 		localisation_key = rank_prefix_none
 		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = DOB
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
 		AND = { government_rank = 1 government = theocracy religion_group = eastern }
 		tag = DTE
 		government_rank = 1
@@ -5088,6 +5146,16 @@ defined_text = {
 		localisation_key = rank_prefix_none
 		trigger = {
 		AND = { government_rank = 2 government = republic }
+		tag = FDA
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
 		tag = FEZ
 		government_rank = 2
 		NOT = { government_rank = 3 }
@@ -5121,6 +5189,16 @@ defined_text = {
 		tag = FOX
 		government_rank = 1
 		NOT = { government_rank = 2 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = FRB
+		government_rank = 2
+		NOT = { government_rank = 3 }
 		}
 	}
 
@@ -5524,6 +5602,26 @@ defined_text = {
 		trigger = {
 		AND = { government_rank = 2 government = republic }
 		tag = GRM
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = GRN
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = GTN
 		government_rank = 2
 		NOT = { government_rank = 3 }
 		}
@@ -7300,6 +7398,16 @@ defined_text = {
 	text = {
 		localisation_key = rank_prefix_none
 		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = KRN
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
 		AND = { government_rank = 1 government = theocracy }
 		tag = KRW
 		government_rank = 1
@@ -7400,6 +7508,16 @@ defined_text = {
 		localisation_key = rank_prefix_none
 		trigger = {
 		AND = { government_rank = 2 government = republic }
+		tag = KTN
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
 		tag = KTS
 		government_rank = 2
 		NOT = { government_rank = 3 }
@@ -7491,6 +7609,16 @@ defined_text = {
 		trigger = {
 		AND = { government_rank = 2 government = republic }
 		tag = KZH
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = KZN
 		government_rank = 2
 		NOT = { government_rank = 3 }
 		}
@@ -8870,6 +8998,16 @@ defined_text = {
 		localisation_key = rank_prefix_none
 		trigger = {
 		AND = { government_rank = 2 government = republic }
+		tag = MST
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
 		tag = MSY
 		government_rank = 2
 		NOT = { government_rank = 3 }
@@ -9650,6 +9788,16 @@ defined_text = {
 	text = {
 		localisation_key = rank_prefix_none
 		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = PBH
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
 		AND = { government_rank = 1 government = theocracy }
 		tag = PCH
 		government_rank = 1
@@ -9986,6 +10134,16 @@ defined_text = {
 		localisation_key = rank_prefix_none
 		trigger = {
 		AND = { government_rank = 2 government = republic }
+		tag = PSG
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
 		tag = PSK
 		government_rank = 2
 		NOT = { government_rank = 3 }
@@ -9997,6 +10155,16 @@ defined_text = {
 		trigger = {
 		AND = { government_rank = 2 government = republic }
 		tag = PSS
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = PST
 		government_rank = 2
 		NOT = { government_rank = 3 }
 		}
@@ -10214,6 +10382,16 @@ defined_text = {
 		trigger = {
 		AND = { government_rank = 2 government = republic }
 		tag = RAS
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = RAV
 		government_rank = 2
 		NOT = { government_rank = 3 }
 		}
@@ -10896,6 +11074,16 @@ defined_text = {
 		AND = { government_rank = 3 government = theocracy religion_group = eastern }
 		tag = SKK
 		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = SLA
+		government_rank = 2
+		NOT = { government_rank = 3 }
 		}
 	}
 
@@ -12137,6 +12325,16 @@ defined_text = {
 	text = {
 		localisation_key = rank_prefix_none
 		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = URW
+		government_rank = 2
+		NOT = { government_rank = 3 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
 		AND = { government_rank = 1 government = theocracy religion_group = eastern }
 		tag = UTN
 		government_rank = 1
@@ -12396,6 +12594,16 @@ defined_text = {
 		tag = WCY
 		government_rank = 1
 		NOT = { government_rank = 2 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 2 government = republic }
+		tag = WEI
+		government_rank = 2
+		NOT = { government_rank = 3 }
 		}
 	}
 
@@ -13436,7 +13644,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_despotate_prefix
 		trigger = {
-		OR = { tag = SER tag = EPI tag = MOE tag = LOV tag = DBJ }
+		OR = { tag = SER tag = EPI tag = MOE tag = LOV tag = DOB }
 		OR = { government_rank = 2 government_rank = 1 }
 		}
 	}
@@ -14092,7 +14300,7 @@ defined_text = {
 		localisation_key = rank_county_margraviate_prefix
 		trigger = {
 		NOT = { government_rank = 1 }
-		OR = { tag = BAD tag = BRA tag = LDB tag = MEI tag = MFA tag = MVA tag = SZO tag = SAX tag = SOR tag = VYB }
+		OR = { tag = BAD tag = BRA tag = LDB tag = MEI tag = MFA tag = MVA tag = SZO tag = SAX tag = SOR tag = VBO }
 		}
 	}
 
