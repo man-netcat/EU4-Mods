@@ -186,19 +186,35 @@ CmdResult OwnHandler::execute(const std::vector<CString>& args) {
     alignas(8) unsigned char params[32] = {};
     *reinterpret_cast<uint32_t*>(params) = 0x010101u;
 
-    int n = 0;
+    int n = 0, mismatches = 0;
     for (int pid : pids) {
-        if (pid <= 0 || pid >= count) continue;
+        // Vanilla own_core bounds check is pid > count (count = province
+        // pointer-vector size); pid == count still indexes provBase.
+        if (pid <= 0 || pid > count) continue;
         void* prov = provBase + (size_t)pid * PROVINCE_STRIDE;
+        // Diagnostic: CProvince::GetProvinceID reads +0x1c; verify the
+        // object-array index really is the province id.
+        int objId = *reinterpret_cast<int*>((char*)prov + 0x1c);
+        if (objId != pid && mismatches++ < 20)
+            logline("%s: pid %d -> object id %d (count=%d)", label_, pid, objId, count);
+        int16_t ownerBefore = *reinterpret_cast<int16_t*>((char*)prov + 0x44c);
         ctx_.engine.province.conquer(prov, tr.word, datePtr, label_, true, params);
         if (core_) ctx_.engine.province.addAsCore(prov, tr.word, datePtr, false);
+        int16_t ownerAfter = *reinterpret_cast<int16_t*>((char*)prov + 0x44c);
+        if (ownerAfter != tr.idx)
+            logline("%s: pid %d owner %d->%d target %d (take FAILED)", label_, pid,
+                    (int)ownerBefore, (int)ownerAfter, (int)tr.idx);
         n++;
     }
+    // Vanilla own_core finishes with RefreshKnowledge on the target
+    // country; without it the taken provinces stay stale in the
+    // target's knowledge (map colours/fog do not update).
+    if (tr.country) ctx_.engine.province.refreshKnowledge(tr.country, label_);
     res.ok = true;
     res.msg = std::string(core_ ? "Took cores on " : "Took ") + std::to_string(n) +
               " provinces in " + std::string(args[0].c_str());
-    logline("%s: country tr.idx %d, %d provinces in %s (core=%d, region=%d)",
-            label_, (int)tr.idx, n, args[0].c_str(), core_ ? 1 : 0, region_ ? 1 : 0);
+    logline("%s: country tr.idx %d, %d provinces in %s (core=%d, region=%d, id-mismatches=%d, count=%d)",
+            label_, (int)tr.idx, n, args[0].c_str(), core_ ? 1 : 0, region_ ? 1 : 0, mismatches, count);
     return res;
 }
 
