@@ -172,9 +172,14 @@ SETUP_RANKS = {}
 try:
     _si = pf.setup_country_info()
     for _t, _b in BOUND.items():
-        _r = _si.get(_b, {}).get("rank")
-        if _r is None:
-            _r = _si.get(_b.split("_")[0], {}).get("rank")
+        _info = _si.get(_b) or _si.get(_b.split("_")[0]) or {}
+        _r = _info.get("rank")
+        if _r is None and any("bishopric" in _inc for _inc in _info.get("includes", [])):
+            # Bishopric-template setups without an explicit country_rank
+            # (e.g. EU5-1444's BID/BIO/KUR) sit at the EU5 default tier,
+            # county: generic duchy-tier evaluation would otherwise
+            # inflate them to Prince-Archbishopric at EU4 rank 1.
+            _r = 0
         if _r is not None:
             SETUP_RANKS[_t] = _r
 except Exception:
@@ -469,6 +474,15 @@ def history_ctx(tag, _pu_depth=0):
     if _pu_depth == 0 and tag in PU_SENIOR:
         ctx["overlord_dynasty"] = history_ctx(PU_SENIOR[tag], _pu_depth=1)["dynasty"]
     return ctx
+
+# The eu4_ranks.txt sweep predates the HET binding, so bound companion
+# tags are absent from it. Fill those from their EU4 history heads
+# (history_ctx above: government_rank with the simulator's defaults) —
+# every country carries a rank in engine/history data, no per-tag
+# table entries needed.
+for _t in list(BOUND):
+    if _t not in EU4_RANKS:
+        EU4_RANKS[_t] = history_ctx(_t)["rank"]
 
 def history_ctx_at(tag, ymd):
     """history_ctx with EU4 dated history blocks applied up to ymd:

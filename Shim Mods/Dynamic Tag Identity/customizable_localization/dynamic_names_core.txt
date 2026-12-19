@@ -4977,16 +4977,6 @@ defined_text = {
 	text = {
 		localisation_key = rank_prefix_none
 		trigger = {
-		AND = { government_rank = 2 government = republic }
-		tag = DOB
-		government_rank = 2
-		NOT = { government_rank = 3 }
-		}
-	}
-
-	text = {
-		localisation_key = rank_prefix_none
-		trigger = {
 		AND = { government_rank = 1 government = theocracy religion_group = eastern }
 		tag = DTE
 		government_rank = 1
@@ -13067,8 +13057,27 @@ defined_text = {
 		trigger = {
 		has_reform = free_city
 		tag = ZUR
+		NOT = { government_rank = 1 }
+		NOT = { government_rank = 1 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		has_reform = free_city
+		tag = ZUR
 		government_rank = 1
 		NOT = { government_rank = 2 }
+		}
+	}
+
+	text = {
+		localisation_key = rank_prefix_none
+		trigger = {
+		AND = { government_rank = 3 government = republic }
+		tag = ZUR
+		government_rank = 3
 		}
 	}
 

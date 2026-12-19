@@ -283,6 +283,14 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
+		tag = DOR
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
 		tag = FDA
 		government_rank = 3
 		}
@@ -300,6 +308,14 @@ defined_text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
 		tag = KOL
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = KRB
 		government_rank = 3
 		}
 	}
@@ -332,6 +348,14 @@ defined_text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
 		tag = MUN
+		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		tag = OSL
 		government_rank = 3
 		}
 	}

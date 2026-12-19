@@ -4695,6 +4695,14 @@ text = {
 		}
 	}
 	text = {
+		localisation_key = rank_kingdom_despotate
+		trigger = {
+		OR = { tag = SER tag = EPI tag = MOE tag = LOV tag = DOB }
+		OR = { government_rank = 2 government_rank = 1 }
+		NOT = { government_rank = 3 }
+		}
+	}
+	text = {
 		localisation_key = rank_kingdom_republic_genoa
 		trigger = {
 		government_rank = 2
@@ -4940,6 +4948,99 @@ text = {
 	text = {
 		localisation_key = rank_kingdom_bishopric
 		trigger = {
+		tag = DOR
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = DOR
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = DOR
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
+		tag = FDA
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = FDA
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = FDA
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
+		tag = FRE
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = FRE
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = FRE
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
 		tag = KOL
 		government_rank = 3
 		government = theocracy
@@ -4962,6 +5063,37 @@ text = {
 		localisation_key = rank_county_bishopric
 		trigger = {
 		tag = KOL
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
+		tag = KRB
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = KRB
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = KRB
 		government_rank = 1
 		government = theocracy
 		religion_group = christian
@@ -5084,6 +5216,68 @@ text = {
 	text = {
 		localisation_key = rank_kingdom_bishopric
 		trigger = {
+		tag = MRB
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = MRB
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = MRB
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
+		tag = MTZ
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = MTZ
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = MTZ
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
 		tag = MUN
 		government_rank = 3
 		government = theocracy
@@ -5106,6 +5300,37 @@ text = {
 		localisation_key = rank_county_bishopric
 		trigger = {
 		tag = MUN
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
+		tag = OSL
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = OSL
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = OSL
 		government_rank = 1
 		government = theocracy
 		religion_group = christian
@@ -5269,6 +5494,68 @@ text = {
 	text = {
 		localisation_key = rank_kingdom_bishopric
 		trigger = {
+		tag = STG
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = STG
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = STG
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
+		tag = SYE
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = SYE
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = SYE
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
 		tag = TNT
 		government_rank = 3
 		government = theocracy
@@ -5372,6 +5659,37 @@ text = {
 	text = {
 		localisation_key = rank_kingdom_bishopric
 		trigger = {
+		tag = VDN
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = VDN
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = VDN
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
 		tag = VER
 		government_rank = 3
 		government = theocracy
@@ -5425,6 +5743,37 @@ text = {
 		localisation_key = rank_county_bishopric
 		trigger = {
 		tag = WBG
+		government_rank = 1
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_bishopric
+		trigger = {
+		tag = WRM
+		government_rank = 3
+		government = theocracy
+		religion_group = christian
+		NOT = { tag = PAP }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_bishopric
+		trigger = {
+		tag = WRM
+		government_rank = 2
+		government = theocracy
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_bishopric
+		trigger = {
+		tag = WRM
 		government_rank = 1
 		government = theocracy
 		religion_group = christian

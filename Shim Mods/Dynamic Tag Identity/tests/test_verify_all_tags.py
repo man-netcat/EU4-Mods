@@ -1047,7 +1047,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('DBJ', self.defs)
 
     def test_DOR_1444_start(self):
-        self.assertEqual(self.picks.get('DOR'), ('BID', 'Prince-Archbishopric of Dorpat'))
+        self.assertEqual(self.picks.get('DOR'), ('BID', 'Prince-Bishopric of Dorpat'))
         self.assertIn('BID', self.defs)
 
     def test_DTE_1444_start(self):
@@ -1135,7 +1135,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('FAD', self.defs)
 
     def test_FDA_1444_start(self):
-        self.assertEqual(self.picks.get('FDA'), ('FLD', 'Prince-Archbishopric of Fulda'))
+        self.assertEqual(self.picks.get('FDA'), ('FLD', 'Prince-Bishopric of Fulda'))
         self.assertIn('FLD', self.defs)
 
     def test_FEO_1444_start(self):
@@ -1191,7 +1191,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('FCB', self.defs)
 
     def test_FRE_1444_start(self):
-        self.assertEqual(self.picks.get('FRE'), ('FRE', 'Prince-Archbishopric of Freising'))
+        self.assertEqual(self.picks.get('FRE'), ('FRE', 'Prince-Bishopric of Freising'))
         self.assertIn('FRE', self.defs)
 
     def test_FRI_1444_start(self):
@@ -1951,7 +1951,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('KRA', self.defs)
 
     def test_KRB_1444_start(self):
-        self.assertEqual(self.picks.get('KRB'), ('KUR', 'Prince-Archbishopric of Courland'))
+        self.assertEqual(self.picks.get('KRB'), ('KUR', 'Prince-Bishopric of Courland'))
         self.assertIn('KUR', self.defs)
 
     def test_KRC_1444_start(self):
@@ -2569,7 +2569,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MRA', self.defs)
 
     def test_MRB_1444_start(self):
-        self.assertEqual(self.picks.get('MRB'), ('MRB', 'Prince-Archbishopric of Merseburg'))
+        self.assertEqual(self.picks.get('MRB'), ('MRB', 'Prince-Bishopric of Merseburg'))
         self.assertIn('MRB', self.defs)
 
     def test_MRE_1444_start(self):
@@ -2618,7 +2618,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MTR', self.defs)
 
     def test_MTZ_1444_start(self):
-        self.assertEqual(self.picks.get('MTZ'), ('MTZ', 'Prince-Archbishopric of Metz'))
+        self.assertEqual(self.picks.get('MTZ'), ('MTZ', 'Prince-Bishopric of Metz'))
         self.assertIn('MTZ', self.defs)
 
     def test_MUG_1444_start(self):
@@ -2909,7 +2909,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('OSG', self.defs)
 
     def test_OSL_1444_start(self):
-        self.assertEqual(self.picks.get('OSL'), ('BIO', 'Prince-Archbishopric of Ösel-Wiek'))
+        self.assertEqual(self.picks.get('OSL'), ('BIO', 'Prince-Bishopric of Ösel-Wiek'))
         self.assertIn('BIO', self.defs)
 
     def test_OSN_1444_start(self):
@@ -3575,7 +3575,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('STE', self.defs)
 
     def test_STG_1444_start(self):
-        self.assertEqual(self.picks.get('STG'), ('STG', 'Prince-Archbishopric of St. Gallen'))
+        self.assertEqual(self.picks.get('STG'), ('STG', 'Prince-Bishopric of St. Gallen'))
         self.assertIn('STG', self.defs)
 
     def test_STK_1444_start(self):
@@ -3616,7 +3616,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SWI', self.defs)
 
     def test_SYE_1444_start(self):
-        self.assertEqual(self.picks.get('SYE'), ('SYE', 'Prince-Archbishopric of Speyer'))
+        self.assertEqual(self.picks.get('SYE'), ('SYE', 'Prince-Bishopric of Speyer'))
         self.assertIn('SYE', self.defs)
 
     def test_SYG_1444_start(self):
@@ -3981,7 +3981,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('VYB', self.defs)
 
     def test_VDN_1444_start(self):
-        self.assertEqual(self.picks.get('VDN'), ('VDU', 'Prince-Archbishopric of Verdun'))
+        self.assertEqual(self.picks.get('VDN'), ('VDU', 'Prince-Bishopric of Verdun'))
         self.assertIn('VDU', self.defs)
 
     def test_VEN_1444_start(self):
@@ -4114,7 +4114,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('WRC', self.defs)
 
     def test_WRM_1444_start(self):
-        self.assertEqual(self.picks.get('WRM'), ('WRM', 'Prince-Archbishopric of Worms'))
+        self.assertEqual(self.picks.get('WRM'), ('WRM', 'Prince-Bishopric of Worms'))
         self.assertIn('WRM', self.defs)
 
     def test_WRU_1444_start(self):
