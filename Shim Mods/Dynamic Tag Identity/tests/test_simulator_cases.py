@@ -65,6 +65,12 @@ class TestConditionalPicks(unittest.TestCase):
                          "BRA_wittelsbach")
         self.assertEqual(self.pick("BRA")[0], "BRA_crown")
 
+    def test_FRI_monarchy_west_frisia_flag(self):
+        # User-directed: monarchy Friesland takes the EU5-1444 WFR
+        # (West Frisia) flag; republic keeps plain FRI.
+        self.assertEqual(self.pick("FRI", gov="monarchy")[0], "FRI_monarchy")
+        self.assertEqual(self.pick("FRI")[0], "FRI")
+
     def test_TUR_empire_rank_ottoman_empire(self):
         # rank_empire (Ottoman) replaces Sublime at empire rank.
         self.assertEqual(self.pick("TUR", rank=3), ('TUR', 'Ottoman Empire'))

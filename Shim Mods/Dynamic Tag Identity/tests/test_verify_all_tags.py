@@ -1326,8 +1326,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('HAD', self.defs)
 
     def test_HAI_1444_start(self):
-        self.assertEqual(self.picks.get("HAI"), ('HAI', 'County of Hainaut'))
-        self.assertIn('HAI', self.defs)
+        self.assertEqual(self.picks.get("HAI"), ('HAI_wittelsbach', 'County of Hainaut'))
+        self.assertIn('HAI_wittelsbach', self.defs)
 
     def test_HAM_1444_start(self):
         self.assertEqual(self.picks.get('HAM'), ('HAM', 'Free City of Hamburg'))
@@ -1407,8 +1407,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('HOD', self.defs)
 
     def test_HOL_1444_start(self):
-        self.assertEqual(self.picks.get("HOL"), ('HOL', 'County of Holland'))
-        self.assertIn('HOL', self.defs)
+        self.assertEqual(self.picks.get("HOL"), ('HOL_wittelsbach', 'County of Holland'))
+        self.assertIn('HOL_wittelsbach', self.defs)
 
     def test_HRZ_1444_start(self):
         # Herzegovina ties to EU5-1444 HUM (Hum at Trebinje).
@@ -2817,8 +2817,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('PAH', self.defs)
 
     def test_PAL_1444_start(self):
-        self.assertEqual(self.picks.get('PAL'), ('PAL', 'Electoral Palatinate of the Rhine'))
-        self.assertIn('PAL', self.defs)
+        self.assertEqual(self.picks.get('PAL'), ('PAL_wittelsbach', 'Electoral Palatinate of the Rhine'))
+        self.assertIn('PAL_wittelsbach', self.defs)
 
     def test_PAN_1444_start(self):
         self.assertEqual(self.picks.get('PAN'), ('JJK', 'Princedom of Kalinjar'))

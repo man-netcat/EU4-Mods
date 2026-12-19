@@ -21,7 +21,7 @@ ATH	rise_of_the_ottomans	ATH	Duchy of Athens
 BOS	rise_of_the_ottomans	BOS_late	Kingdom of Bosnia
 BUL	rise_of_the_ottomans	BUL	Kingdom of Bulgaria
 BYZ	rise_of_the_ottomans	BYZ	Byzantine Empire
-LAE	rise_of_the_ottomans	LAE	Latin Empire
+LAE	rise_of_the_ottomans	LAT	Latin Empire
 CEP	rise_of_the_ottomans	CFU	Duchy of Corfu
 CRO	rise_of_the_ottomans	CRO	Kingdom of Croatia
 CRT	rise_of_the_ottomans	CRT	Duchy of Candia
@@ -160,7 +160,7 @@ MKL	rise_of_the_ottomans	MKL	County of Mecklenburg
 MUN	rise_of_the_ottomans	MUN	Prince-Bishopric of Münster
 MVA	rise_of_the_ottomans	MVA	Duchy of Moravia
 OLD	rise_of_the_ottomans	OLD	County of Oldenburg
-PAL	rise_of_the_ottomans	PAL	Electoral Palatinate of the Rhine
+PAL	rise_of_the_ottomans	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	rise_of_the_ottomans	POM	County of Pomerania
 SAX	rise_of_the_ottomans	SAX	Electorate of Saxony
 SIL	rise_of_the_ottomans	SIL	County of Silesia
@@ -222,8 +222,8 @@ BRB	rise_of_the_ottomans	BRB	Duchy of Brabant
 FLA	rise_of_the_ottomans	FLA	Duchy of Flanders
 FRI	rise_of_the_ottomans	FRI	Republic of Frisia
 GEL	rise_of_the_ottomans	GEL	County of Guelders
-HAI	rise_of_the_ottomans	HAI	County of Hainaut
-HOL	rise_of_the_ottomans	HOL	County of Holland
+HAI	rise_of_the_ottomans	HAI_wittelsbach	County of Hainaut
+HOL	rise_of_the_ottomans	HOL_wittelsbach	County of Holland
 LIE	rise_of_the_ottomans	LIE	Prince-Archbishopric of Liege
 LUX	rise_of_the_ottomans	LUX	County of Luxembourg
 NED	rise_of_the_ottomans	NED_lion	Duchy of the Netherlands
@@ -995,7 +995,7 @@ ATH	fall_of_byzantium	ATH	Duchy of Athens
 BOS	fall_of_byzantium	BOS_late	Kingdom of Bosnia
 BUL	fall_of_byzantium	BUL	Kingdom of Bulgaria
 BYZ	fall_of_byzantium	BYZ	Byzantine Empire
-LAE	fall_of_byzantium	LAE	Latin Empire
+LAE	fall_of_byzantium	LAT	Latin Empire
 CEP	fall_of_byzantium	CFU	Duchy of Corfu
 CRO	fall_of_byzantium	CRO	Kingdom of Croatia
 CRT	fall_of_byzantium	CRT	Duchy of Candia
@@ -1134,7 +1134,7 @@ MKL	fall_of_byzantium	MKL	County of Mecklenburg
 MUN	fall_of_byzantium	MUN	Prince-Bishopric of Münster
 MVA	fall_of_byzantium	MVA	Duchy of Moravia
 OLD	fall_of_byzantium	OLD	County of Oldenburg
-PAL	fall_of_byzantium	PAL	Electoral Palatinate of the Rhine
+PAL	fall_of_byzantium	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	fall_of_byzantium	POM	County of Pomerania
 SAX	fall_of_byzantium	SAX	Electorate of Saxony
 SIL	fall_of_byzantium	SIL	County of Silesia
@@ -1196,8 +1196,8 @@ BRB	fall_of_byzantium	BRB	Duchy of Brabant
 FLA	fall_of_byzantium	FLA	Duchy of Flanders
 FRI	fall_of_byzantium	FRI	Republic of Frisia
 GEL	fall_of_byzantium	GEL	County of Guelders
-HAI	fall_of_byzantium	HAI	County of Hainaut
-HOL	fall_of_byzantium	HOL	County of Holland
+HAI	fall_of_byzantium	HAI_wittelsbach	County of Hainaut
+HOL	fall_of_byzantium	HOL_wittelsbach	County of Holland
 LIE	fall_of_byzantium	LIE	Prince-Archbishopric of Liege
 LUX	fall_of_byzantium	LUX	County of Luxembourg
 NED	fall_of_byzantium	NED_lion	Duchy of the Netherlands
@@ -1969,7 +1969,7 @@ ATH	a_new_world	ATH	Duchy of Athens
 BOS	a_new_world	BOS_late	Kingdom of Bosnia
 BUL	a_new_world	BUL	Kingdom of Bulgaria
 BYZ	a_new_world	BYZ	Byzantine Empire
-LAE	a_new_world	LAE	Latin Empire
+LAE	a_new_world	LAT	Latin Empire
 CEP	a_new_world	CFU	Duchy of Corfu
 CRO	a_new_world	CRO	Kingdom of Croatia
 CRT	a_new_world	CRT	Duchy of Candia
@@ -2108,7 +2108,7 @@ MKL	a_new_world	MKL	County of Mecklenburg
 MUN	a_new_world	MUN	Prince-Bishopric of Münster
 MVA	a_new_world	MVA	Duchy of Moravia
 OLD	a_new_world	OLD	County of Oldenburg
-PAL	a_new_world	PAL	Electoral Palatinate of the Rhine
+PAL	a_new_world	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	a_new_world	POM	County of Pomerania
 SAX	a_new_world	SAX	Electorate of Saxony
 SIL	a_new_world	SIL	County of Silesia
@@ -2170,8 +2170,8 @@ BRB	a_new_world	BRB	Duchy of Brabant
 FLA	a_new_world	FLA	Duchy of Flanders
 FRI	a_new_world	FRI	Republic of Frisia
 GEL	a_new_world	GEL	County of Guelders
-HAI	a_new_world	HAI	County of Hainaut
-HOL	a_new_world	HOL	County of Holland
+HAI	a_new_world	HAI_wittelsbach	County of Hainaut
+HOL	a_new_world	HOL_wittelsbach	County of Holland
 LIE	a_new_world	LIE	Prince-Archbishopric of Liege
 LUX	a_new_world	LUX	County of Luxembourg
 NED	a_new_world	NED_lion	Duchy of the Netherlands
@@ -2943,7 +2943,7 @@ ATH	league_of_cambrai	ATH	Duchy of Athens
 BOS	league_of_cambrai	BOS_late	Kingdom of Bosnia
 BUL	league_of_cambrai	BUL	Kingdom of Bulgaria
 BYZ	league_of_cambrai	BYZ	Byzantine Empire
-LAE	league_of_cambrai	LAE	Latin Empire
+LAE	league_of_cambrai	LAT	Latin Empire
 CEP	league_of_cambrai	CFU	Duchy of Corfu
 CRO	league_of_cambrai	CRO	Kingdom of Croatia
 CRT	league_of_cambrai	CRT	Duchy of Candia
@@ -3082,7 +3082,7 @@ MKL	league_of_cambrai	MKL	County of Mecklenburg
 MUN	league_of_cambrai	MUN	Prince-Bishopric of Münster
 MVA	league_of_cambrai	MVA	Duchy of Moravia
 OLD	league_of_cambrai	OLD	County of Oldenburg
-PAL	league_of_cambrai	PAL	Electoral Palatinate of the Rhine
+PAL	league_of_cambrai	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	league_of_cambrai	POM	County of Pomerania
 SAX	league_of_cambrai	SAX	Electorate of Saxony
 SIL	league_of_cambrai	SIL	County of Silesia
@@ -3144,8 +3144,8 @@ BRB	league_of_cambrai	BRB	Duchy of Brabant
 FLA	league_of_cambrai	FLA	Duchy of Flanders
 FRI	league_of_cambrai	FRI	Republic of Frisia
 GEL	league_of_cambrai	GEL	County of Guelders
-HAI	league_of_cambrai	HAI	County of Hainaut
-HOL	league_of_cambrai	HOL	County of Holland
+HAI	league_of_cambrai	HAI_wittelsbach	County of Hainaut
+HOL	league_of_cambrai	HOL_wittelsbach	County of Holland
 LIE	league_of_cambrai	LIE	Prince-Archbishopric of Liege
 LUX	league_of_cambrai	LUX	County of Luxembourg
 NED	league_of_cambrai	NED_lion	Duchy of the Netherlands
@@ -3917,7 +3917,7 @@ ATH	eighty_years_war	ATH	Duchy of Athens
 BOS	eighty_years_war	BOS_late	Kingdom of Bosnia
 BUL	eighty_years_war	BUL	Kingdom of Bulgaria
 BYZ	eighty_years_war	BYZ	Byzantine Empire
-LAE	eighty_years_war	LAE	Latin Empire
+LAE	eighty_years_war	LAT	Latin Empire
 CEP	eighty_years_war	CFU	Duchy of Corfu
 CRO	eighty_years_war	CRO	Kingdom of Croatia
 CRT	eighty_years_war	CRT	Duchy of Candia
@@ -4056,7 +4056,7 @@ MKL	eighty_years_war	MKL	County of Mecklenburg
 MUN	eighty_years_war	MUN	Prince-Bishopric of Münster
 MVA	eighty_years_war	MVA	Duchy of Moravia
 OLD	eighty_years_war	OLD	County of Oldenburg
-PAL	eighty_years_war	PAL	Electoral Palatinate of the Rhine
+PAL	eighty_years_war	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	eighty_years_war	POM	County of Pomerania
 SAX	eighty_years_war	SAX	Electorate of Saxony
 SIL	eighty_years_war	SIL	County of Silesia
@@ -4118,8 +4118,8 @@ BRB	eighty_years_war	BRB	Duchy of Brabant
 FLA	eighty_years_war	FLA	Duchy of Flanders
 FRI	eighty_years_war	FRI	Republic of Frisia
 GEL	eighty_years_war	GEL	County of Guelders
-HAI	eighty_years_war	HAI	County of Hainaut
-HOL	eighty_years_war	HOL	County of Holland
+HAI	eighty_years_war	HAI_wittelsbach	County of Hainaut
+HOL	eighty_years_war	HOL_wittelsbach	County of Holland
 LIE	eighty_years_war	LIE	Prince-Archbishopric of Liege
 LUX	eighty_years_war	LUX	County of Luxembourg
 NED	eighty_years_war	NED_lion	Kingdom of the Netherlands
@@ -4891,7 +4891,7 @@ ATH	thirty_years_war	ATH	Duchy of Athens
 BOS	thirty_years_war	BOS_late	Kingdom of Bosnia
 BUL	thirty_years_war	BUL	Kingdom of Bulgaria
 BYZ	thirty_years_war	BYZ	Byzantine Empire
-LAE	thirty_years_war	LAE	Latin Empire
+LAE	thirty_years_war	LAT	Latin Empire
 CEP	thirty_years_war	CFU	Duchy of Corfu
 CRO	thirty_years_war	CRO	Kingdom of Croatia
 CRT	thirty_years_war	CRT	Duchy of Candia
@@ -5030,7 +5030,7 @@ MKL	thirty_years_war	MKL	County of Mecklenburg
 MUN	thirty_years_war	MUN	Prince-Bishopric of Münster
 MVA	thirty_years_war	MVA	Duchy of Moravia
 OLD	thirty_years_war	OLD	County of Oldenburg
-PAL	thirty_years_war	PAL	Electoral Palatinate of the Rhine
+PAL	thirty_years_war	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	thirty_years_war	POM	County of Pomerania
 SAX	thirty_years_war	SAX	Electorate of Saxony
 SIL	thirty_years_war	SIL	County of Silesia
@@ -5092,8 +5092,8 @@ BRB	thirty_years_war	BRB	Duchy of Brabant
 FLA	thirty_years_war	FLA	Duchy of Flanders
 FRI	thirty_years_war	FRI	Republic of Frisia
 GEL	thirty_years_war	GEL	County of Guelders
-HAI	thirty_years_war	HAI	County of Hainaut
-HOL	thirty_years_war	HOL	County of Holland
+HAI	thirty_years_war	HAI_wittelsbach	County of Hainaut
+HOL	thirty_years_war	HOL_wittelsbach	County of Holland
 LIE	thirty_years_war	LIE	Prince-Archbishopric of Liege
 LUX	thirty_years_war	LUX	County of Luxembourg
 NED	thirty_years_war	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -5865,7 +5865,7 @@ ATH	spanish_succession	ATH	Duchy of Athens
 BOS	spanish_succession	BOS_late	Kingdom of Bosnia
 BUL	spanish_succession	BUL	Kingdom of Bulgaria
 BYZ	spanish_succession	BYZ	Byzantine Empire
-LAE	spanish_succession	LAE	Latin Empire
+LAE	spanish_succession	LAT	Latin Empire
 CEP	spanish_succession	CFU	Duchy of Corfu
 CRO	spanish_succession	CRO	Kingdom of Croatia
 CRT	spanish_succession	CRT	Duchy of Candia
@@ -6004,7 +6004,7 @@ MKL	spanish_succession	MKL	County of Mecklenburg
 MUN	spanish_succession	MUN	Prince-Bishopric of Münster
 MVA	spanish_succession	MVA	Duchy of Moravia
 OLD	spanish_succession	OLD	County of Oldenburg
-PAL	spanish_succession	PAL	Electoral Palatinate of the Rhine
+PAL	spanish_succession	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	spanish_succession	POM	County of Pomerania
 SAX	spanish_succession	SAX	Electorate of Saxony
 SIL	spanish_succession	SIL	County of Silesia
@@ -6066,8 +6066,8 @@ BRB	spanish_succession	BRB	Duchy of Brabant
 FLA	spanish_succession	FLA	Duchy of Flanders
 FRI	spanish_succession	FRI	Republic of Frisia
 GEL	spanish_succession	GEL	County of Guelders
-HAI	spanish_succession	HAI	County of Hainaut
-HOL	spanish_succession	HOL	County of Holland
+HAI	spanish_succession	HAI_wittelsbach	County of Hainaut
+HOL	spanish_succession	HOL_wittelsbach	County of Holland
 LIE	spanish_succession	LIE	Prince-Archbishopric of Liege
 LUX	spanish_succession	LUX	County of Luxembourg
 NED	spanish_succession	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -6839,7 +6839,7 @@ ATH	quadruple_alliance	ATH	Duchy of Athens
 BOS	quadruple_alliance	BOS_late	Kingdom of Bosnia
 BUL	quadruple_alliance	BUL	Kingdom of Bulgaria
 BYZ	quadruple_alliance	BYZ	Byzantine Empire
-LAE	quadruple_alliance	LAE	Latin Empire
+LAE	quadruple_alliance	LAT	Latin Empire
 CEP	quadruple_alliance	CFU	Duchy of Corfu
 CRO	quadruple_alliance	CRO	Kingdom of Croatia
 CRT	quadruple_alliance	CRT	Duchy of Candia
@@ -6978,7 +6978,7 @@ MKL	quadruple_alliance	MKL	County of Mecklenburg
 MUN	quadruple_alliance	MUN	Prince-Bishopric of Münster
 MVA	quadruple_alliance	MVA	Duchy of Moravia
 OLD	quadruple_alliance	OLD	County of Oldenburg
-PAL	quadruple_alliance	PAL	Electoral Palatinate of the Rhine
+PAL	quadruple_alliance	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	quadruple_alliance	POM	County of Pomerania
 SAX	quadruple_alliance	SAX	Electorate of Saxony
 SIL	quadruple_alliance	SIL	County of Silesia
@@ -7040,8 +7040,8 @@ BRB	quadruple_alliance	BRB	Duchy of Brabant
 FLA	quadruple_alliance	FLA	Duchy of Flanders
 FRI	quadruple_alliance	FRI	Republic of Frisia
 GEL	quadruple_alliance	GEL	County of Guelders
-HAI	quadruple_alliance	HAI	County of Hainaut
-HOL	quadruple_alliance	HOL	County of Holland
+HAI	quadruple_alliance	HAI_wittelsbach	County of Hainaut
+HOL	quadruple_alliance	HOL_wittelsbach	County of Holland
 LIE	quadruple_alliance	LIE	Prince-Archbishopric of Liege
 LUX	quadruple_alliance	LUX	County of Luxembourg
 NED	quadruple_alliance	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -7813,7 +7813,7 @@ ATH	seven_years_war	ATH	Duchy of Athens
 BOS	seven_years_war	BOS_late	Kingdom of Bosnia
 BUL	seven_years_war	BUL	Kingdom of Bulgaria
 BYZ	seven_years_war	BYZ	Byzantine Empire
-LAE	seven_years_war	LAE	Latin Empire
+LAE	seven_years_war	LAT	Latin Empire
 CEP	seven_years_war	CFU	Duchy of Corfu
 CRO	seven_years_war	CRO	Kingdom of Croatia
 CRT	seven_years_war	CRT	Duchy of Candia
@@ -7952,7 +7952,7 @@ MKL	seven_years_war	MKL	County of Mecklenburg
 MUN	seven_years_war	MUN	Prince-Bishopric of Münster
 MVA	seven_years_war	MVA	Duchy of Moravia
 OLD	seven_years_war	OLD	County of Oldenburg
-PAL	seven_years_war	PAL	Electoral Palatinate of the Rhine
+PAL	seven_years_war	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	seven_years_war	POM	County of Pomerania
 SAX	seven_years_war	SAX	Electorate of Saxony
 SIL	seven_years_war	SIL	County of Silesia
@@ -8014,8 +8014,8 @@ BRB	seven_years_war	BRB	Duchy of Brabant
 FLA	seven_years_war	FLA	Duchy of Flanders
 FRI	seven_years_war	FRI	Republic of Frisia
 GEL	seven_years_war	GEL	County of Guelders
-HAI	seven_years_war	HAI	County of Hainaut
-HOL	seven_years_war	HOL	County of Holland
+HAI	seven_years_war	HAI_wittelsbach	County of Hainaut
+HOL	seven_years_war	HOL_wittelsbach	County of Holland
 LIE	seven_years_war	LIE	Prince-Archbishopric of Liege
 LUX	seven_years_war	LUX	County of Luxembourg
 NED	seven_years_war	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -8787,7 +8787,7 @@ ATH	american_independence	ATH	Duchy of Athens
 BOS	american_independence	BOS_late	Kingdom of Bosnia
 BUL	american_independence	BUL	Kingdom of Bulgaria
 BYZ	american_independence	BYZ	Byzantine Empire
-LAE	american_independence	LAE	Latin Empire
+LAE	american_independence	LAT	Latin Empire
 CEP	american_independence	CFU	Duchy of Corfu
 CRO	american_independence	CRO	Kingdom of Croatia
 CRT	american_independence	CRT	Duchy of Candia
@@ -8926,7 +8926,7 @@ MKL	american_independence	MKL	County of Mecklenburg
 MUN	american_independence	MUN	Prince-Bishopric of Münster
 MVA	american_independence	MVA	Duchy of Moravia
 OLD	american_independence	OLD	County of Oldenburg
-PAL	american_independence	PAL	Electoral Palatinate of the Rhine
+PAL	american_independence	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	american_independence	POM	County of Pomerania
 SAX	american_independence	SAX	Electorate of Saxony
 SIL	american_independence	SIL	County of Silesia
@@ -8988,8 +8988,8 @@ BRB	american_independence	BRB	Duchy of Brabant
 FLA	american_independence	FLA	Duchy of Flanders
 FRI	american_independence	FRI	Republic of Frisia
 GEL	american_independence	GEL	County of Guelders
-HAI	american_independence	HAI	County of Hainaut
-HOL	american_independence	HOL	County of Holland
+HAI	american_independence	HAI_wittelsbach	County of Hainaut
+HOL	american_independence	HOL_wittelsbach	County of Holland
 LIE	american_independence	LIE	Prince-Archbishopric of Liege
 LUX	american_independence	LUX	County of Luxembourg
 NED	american_independence	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -9761,7 +9761,7 @@ ATH	french_revolution	ATH	Duchy of Athens
 BOS	french_revolution	BOS_late	Kingdom of Bosnia
 BUL	french_revolution	BUL	Kingdom of Bulgaria
 BYZ	french_revolution	BYZ	Byzantine Empire
-LAE	french_revolution	LAE	Latin Empire
+LAE	french_revolution	LAT	Latin Empire
 CEP	french_revolution	CFU	Duchy of Corfu
 CRO	french_revolution	CRO	Kingdom of Croatia
 CRT	french_revolution	CRT	Duchy of Candia
@@ -9900,7 +9900,7 @@ MKL	french_revolution	MKL	County of Mecklenburg
 MUN	french_revolution	MUN	Prince-Bishopric of Münster
 MVA	french_revolution	MVA	Duchy of Moravia
 OLD	french_revolution	OLD	County of Oldenburg
-PAL	french_revolution	PAL	Electoral Palatinate of the Rhine
+PAL	french_revolution	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	french_revolution	POM	County of Pomerania
 SAX	french_revolution	SAX	Electorate of Saxony
 SIL	french_revolution	SIL	County of Silesia
@@ -9962,8 +9962,8 @@ BRB	french_revolution	BRB	Duchy of Brabant
 FLA	french_revolution	FLA	Duchy of Flanders
 FRI	french_revolution	FRI	Republic of Frisia
 GEL	french_revolution	GEL	County of Guelders
-HAI	french_revolution	HAI	County of Hainaut
-HOL	french_revolution	HOL	County of Holland
+HAI	french_revolution	HAI_wittelsbach	County of Hainaut
+HOL	french_revolution	HOL_wittelsbach	County of Holland
 LIE	french_revolution	LIE	Prince-Archbishopric of Liege
 LUX	french_revolution	LUX	County of Luxembourg
 NED	french_revolution	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -10735,7 +10735,7 @@ ATH	revolutionary_france	ATH	Duchy of Athens
 BOS	revolutionary_france	BOS_late	Kingdom of Bosnia
 BUL	revolutionary_france	BUL	Kingdom of Bulgaria
 BYZ	revolutionary_france	BYZ	Byzantine Empire
-LAE	revolutionary_france	LAE	Latin Empire
+LAE	revolutionary_france	LAT	Latin Empire
 CEP	revolutionary_france	CFU	Duchy of Corfu
 CRO	revolutionary_france	CRO	Kingdom of Croatia
 CRT	revolutionary_france	CRT	Duchy of Candia
@@ -10874,7 +10874,7 @@ MKL	revolutionary_france	MKL	County of Mecklenburg
 MUN	revolutionary_france	MUN	Prince-Bishopric of Münster
 MVA	revolutionary_france	MVA	Duchy of Moravia
 OLD	revolutionary_france	OLD	County of Oldenburg
-PAL	revolutionary_france	PAL	Electoral Palatinate of the Rhine
+PAL	revolutionary_france	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	revolutionary_france	POM	County of Pomerania
 SAX	revolutionary_france	SAX	Electorate of Saxony
 SIL	revolutionary_france	SIL	County of Silesia
@@ -10936,8 +10936,8 @@ BRB	revolutionary_france	BRB	Duchy of Brabant
 FLA	revolutionary_france	FLA	Duchy of Flanders
 FRI	revolutionary_france	FRI	Republic of Frisia
 GEL	revolutionary_france	GEL	County of Guelders
-HAI	revolutionary_france	HAI	County of Hainaut
-HOL	revolutionary_france	HOL	County of Holland
+HAI	revolutionary_france	HAI_wittelsbach	County of Hainaut
+HOL	revolutionary_france	HOL_wittelsbach	County of Holland
 LIE	revolutionary_france	LIE	Prince-Archbishopric of Liege
 LUX	revolutionary_france	LUX	County of Luxembourg
 NED	revolutionary_france	NED_seven_stripes_republic	United Provinces of the Netherlands
