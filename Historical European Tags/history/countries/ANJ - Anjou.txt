@@ -1,0 +1,37 @@
+#Country Name: Anjou
+
+government = monarchy
+add_government_reform = appanage_reform
+government_rank = 1
+primary_culture = cosmopolitan_french
+religion = catholic
+technology_group = western
+capital = 178	# Anjou (Angers)
+fixed_capital = 178 # Cannot move capital away from this province & no power cost to move to it
+historical_friend = FRA
+
+1434.11.12 = {
+	monarch = {
+		name = "Rene"
+		monarch_name = "Rene I"
+		dynasty = "de Valois-Anjou"
+		birth_date = 1409.1.16
+		death_date = 1480.7.10
+		adm = 3
+		dip = 4
+		mil = 2
+	}
+}
+
+1480.7.10 = {
+	monarch = {
+		name = "Charles"
+		monarch_name = "Charles V"
+		dynasty = "de Valois-Anjou"
+		birth_date = 1446.1.1
+		death_date = 1481.12.24
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}

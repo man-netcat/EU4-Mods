@@ -137,3 +137,12 @@ vassal = {
 	start_date = 1444.1.1
 	end_date = 1821.1.1
 }
+
+# Anjou under France until the French succession in province 178
+dependency = {
+	subject_type = appanage
+	first = FRA
+	second = ANJ
+	start_date = 1444.1.1
+	end_date = 1480.1.1
+}
