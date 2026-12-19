@@ -25,7 +25,7 @@ class TestGoldenPicks(unittest.TestCase):
         cls.golden = V.load_golden()
 
     def test_all_tags_present(self):
-        self.assertEqual(len(self.picks), 1001)
+        self.assertEqual(len(self.picks), 1000)
         self.assertEqual(set(self.picks), set(self.golden))
 
     def test_picks_match_golden(self):
@@ -3864,10 +3864,6 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertEqual(self.picks.get("URB"), ('URB', 'Duchy of Urbino'))
         self.assertIn('URB', self.defs)
 
-    def test_URG_1444_start(self):
-        self.assertEqual(self.picks.get('URG'), ('URG', 'Duchy of Urgell'))
-        self.assertIn('URG', self.defs)
-
     def test_USA_1444_start(self):
         self.assertEqual(self.picks.get('USA'), ('USA', 'United States of America'))
         self.assertIn('USA', self.defs)
@@ -4371,7 +4367,7 @@ class TestTagIndexIntegrity(unittest.TestCase):
     def test_index_rows_and_verdicts(self):
         import csv as _csv
         rows = list(_csv.DictReader(open(os.path.join(HERE, "tools", "tag_index.tsv")), delimiter="\t"))
-        self.assertEqual(len(rows), 1001)
+        self.assertEqual(len(rows), 1000)
         nobound = [r for r in rows if r["bound"] == ""]
         # adjudicated same-code collisions: no EU5 bound, must not also
         # carry a scripted source (scripted = EU5 def bound on purpose)

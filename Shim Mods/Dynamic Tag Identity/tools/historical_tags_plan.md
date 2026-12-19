@@ -41,9 +41,9 @@ status — no authored histories.
 
 **Bind and port (27)** — `tools/historical_bound_tags.txt`:
 ALV ARS BRL CIL FRE GOR GRL HOY JMT JUL LIM MRB MTZ NAM ORA OCC ORK RCB STG
-SYE TCK URG VID WRC WRM ZUR ZWE. (OCC binds by EU5 formable def alone.)
+SYE TCK VID WRC WRM ZUR ZWE. (OCC binds by EU5 formable def alone.)
 
-**List-only, no porting (47)**: code collisions where EU5's code is a
+**List-only, no porting (48, incl. URG unbound per user 2026-12-19)**: code collisions where EU5's code is a
 different entity (FAE, KAK, KRN, KUY, KZN, NMB, PST, RAV, SKN, STR, TPL, WEI,
 GTN, KTN, SLA, SML), tags with no EU5 entity (30 tier-2 tags incl. VBO), GTY.
 

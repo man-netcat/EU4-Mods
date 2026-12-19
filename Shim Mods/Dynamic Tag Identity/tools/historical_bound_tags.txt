@@ -3,6 +3,7 @@
 # fallback. All other HET tags are list-only (no EU5 substitute or code
 # collision with a different EU5 entity) and keep HET art/loc.
 # SXN is excluded entirely (base EU4 SAX remains the only Saxony).
+# URG unbound per user: simple HET releasable kept (EU5 bishopric def not ported).
 # See tools/historical_tags_plan.md + tools/historical_tags_audit.tsv.
 ALV
 ARS
@@ -25,7 +26,6 @@ RCB
 STG
 SYE
 TCK
-URG
 VID
 WRC
 WRM

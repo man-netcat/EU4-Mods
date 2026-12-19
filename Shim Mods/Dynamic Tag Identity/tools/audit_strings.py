@@ -709,7 +709,7 @@ def load_name_simulator():
     if HET_DIR:
         _het_loc = pn.load_loc(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
         _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
-        eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound})
+        eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound or k.split("_")[0] not in (set(pf.EU4_TAGS) - _bound)})
     dyn_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
     zz_loc = pn.load_loc([os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")])
     def loc_of(key):
@@ -875,7 +875,7 @@ def main():
     if HET_DIR:
         _het_loc = pn.load_loc(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
         _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
-        eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound})
+        eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound or k.split("_")[0] not in (set(pf.EU4_TAGS) - _bound)})
     dyn_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
     zz_loc = pn.load_loc([os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")])
     def loc_of(key):
