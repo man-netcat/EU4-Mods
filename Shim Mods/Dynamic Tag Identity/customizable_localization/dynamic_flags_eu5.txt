@@ -384,7 +384,7 @@ defined_text = {
 	text = {
 		localisation_key = BRA_wittelsbach
 		trigger = {
-		OR = { dynasty = "von Wittelsbach" AND = { has_heir = yes dynasty = "von Wittelsbach" } }
+		dynasty = "von Wittelsbach"
 		}
 	}
 
@@ -1924,7 +1924,7 @@ defined_text = {
 	text = {
 		localisation_key = HAI_wittelsbach
 		trigger = {
-		OR = { dynasty = "von Wittelsbach" AND = { has_heir = yes dynasty = "von Wittelsbach" } }
+		dynasty = "von Wittelsbach"
 		}
 	}
 
@@ -1983,7 +1983,7 @@ defined_text = {
 	text = {
 		localisation_key = HOL_wittelsbach
 		trigger = {
-		OR = { dynasty = "von Wittelsbach" AND = { has_heir = yes dynasty = "von Wittelsbach" } }
+		dynasty = "von Wittelsbach"
 		}
 	}
 
@@ -3688,7 +3688,7 @@ defined_text = {
 	text = {
 		localisation_key = PAL_wittelsbach
 		trigger = {
-		OR = { dynasty = "von Wittelsbach" AND = { has_heir = yes dynasty = "von Wittelsbach" } }
+		dynasty = "von Wittelsbach"
 		}
 	}
 

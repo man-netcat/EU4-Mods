@@ -1674,7 +1674,20 @@ def main():
                         _subj["AND"].append(_v if isinstance(_v, dict) else {_k: _v})
                         break
             trig_node = _subj
-        if trig_node:
+        wittelsbach = "dynasty:wittelsbach_dynasty"
+        # EU4's dynasty already uses the heir during a regency. Translating
+        # the two EU5 branches separately repeats the same country check,
+        # and has_heir would check for a successor to the child in regency.
+        if trig_node == {
+            "exists": [wittelsbach],
+            "OR": [{"AND": [
+                {"has_ruler": ["yes"], "ruler.dynasty@OP@?=": [wittelsbach]},
+                {"has_ruler": ["no"], "has_heir": ["yes"],
+                 "heir.dynasty@OP@?=": [wittelsbach]},
+            ]}],
+        }:
+            text, why = f'dynasty = "{DYNASTY_MAP["wittelsbach_dynasty"]}"', ""
+        elif trig_node:
             text, why = translate_trigger(trig_node)
         else:
             text, why = "always = yes", ""

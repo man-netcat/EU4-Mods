@@ -94,6 +94,17 @@ class TestConditionalPicks(unittest.TestCase):
                         self.assertTrue(os.path.isfile(os.path.join(flags, key + ".tga")))
 
     # --- rank tiers -------------------------------------------------
+    def test_wittelsbach_flags_follow_the_effective_dynasty(self):
+        for tag in ("HAI", "HOL", "PAL"):
+            for regency in (False, True):
+                with self.subTest(tag=tag, regency=regency):
+                    wittelsbach = self.pick(tag, dynasty="von Wittelsbach",
+                                            has_regency=regency, has_heir=False)
+                    other = self.pick(tag, dynasty="de Valois",
+                                      has_regency=regency, has_heir=True)
+                    self.assertEqual(wittelsbach[0], tag + "_wittelsbach")
+                    self.assertEqual(other[0], tag)
+
     def test_BRA_wittelsbach_dynasty_flag(self):
         # EU5-1444 REPLACE:BRA prio-10 variant: Wittelsbach ruler/heir
         # dynasty takes the quarterly Wittelsbach-Brandenburg flag.
