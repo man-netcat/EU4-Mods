@@ -416,6 +416,8 @@ def history_ctx(tag, _pu_depth=0):
     if m: ctx["rank"] = int(m.group(1))
     m = re.search(r"(?m)^\s*government\s*=\s*([a-z_]+)", head)
     if m: ctx["gov"] = m.group(1)
+    m = re.search(r"(?m)^\s*capital\s*=\s*(\d+)", head)
+    if m: ctx["capital"] = int(m.group(1))
     m = re.search(r"(?m)^\s*primary_culture\s*=\s*([a-z_]+)", head)
     if m: ctx["culture"] = m.group(1)
     m = re.search(r"(?m)^\s*religion\s*=\s*([a-z_]+)", head)
@@ -523,6 +525,8 @@ def history_ctx_at(tag, ymd):
     for _dt, seg in segs:
         m = re.search(r"(?m)^\s*government_rank\s*=\s*(\d+)", seg)
         if m: ctx["rank"] = int(m.group(1))
+        m = re.search(r"(?m)(?:^\s*|^\d{3,4}\.\d+\.\d+\s*=\s*\{\s*)capital\s*=\s*(\d+)", seg)
+        if m: ctx["capital"] = int(m.group(1))
         m = re.search(r"(?m)^\s*government\s*=\s*([a-z_]+)", seg)
         if m: ctx["gov"] = m.group(1)
         elif re.search(r"(?m)^\s*set_legacy_government\s*=\s*([a-z_]+)", seg):
@@ -643,6 +647,8 @@ def eval_trigger(node, tag, ctx):
                 except Exception: ok = False
             elif kk == "government":
                 ok &= (ctx["gov"] == sv)
+            elif kk == "capital":
+                ok &= (sv == str(ctx.get("capital")))
             elif kk == "dynasty":
                 ok &= (ctx["dynasty"] == sv)
             elif kk == "primary_culture":

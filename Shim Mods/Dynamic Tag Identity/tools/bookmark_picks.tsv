@@ -147,7 +147,7 @@ HAB	rise_of_the_ottomans	HAB	Archduchy of Austria
 HAM	rise_of_the_ottomans	HAM	Free City of Hamburg
 HAN	rise_of_the_ottomans	HAN	Kingdom of Hanover
 HES	rise_of_the_ottomans	HES	County of Hesse
-HLR	rise_of_the_ottomans	HLR	Holy Roman Empire
+HLR	rise_of_the_ottomans	HRE	Holy Rome
 KLE	rise_of_the_ottomans	KLE	County of Cleves
 KOL	rise_of_the_ottomans	KOL	Prince-Archbishopric of Cologne
 LAU	rise_of_the_ottomans	SAX	County of Saxe-Lauenburg
@@ -184,7 +184,7 @@ AUH	rise_of_the_ottomans	AUH	Austro-Hungarian Empire
 GMA	rise_of_the_ottomans	GMA	Kingdom of Great Moravia
 ARA	rise_of_the_ottomans	ARA	Kingdom of Aragon
 CAS	rise_of_the_ottomans	CAS_castile_leon	Kingdom of Castile
-CAT	rise_of_the_ottomans	ARA	Kingdom of Catalonia
+CAT	rise_of_the_ottomans	CAT_sitges	Kingdom of Catalonia
 GRA	rise_of_the_ottomans	GRA	Nasrid Emirate of Granada
 NAV	rise_of_the_ottomans	NAV_aragon	Kingdom of Navarre
 POR	rise_of_the_ottomans	POR_renaissance	Kingdom of Portugal
@@ -217,7 +217,7 @@ VEN	rise_of_the_ottomans	VEN_peace	Serene Republic of Venice
 MFA	rise_of_the_ottomans	MFA_paleologos	County of Montferrat
 LUC	rise_of_the_ottomans	LUC	Republic of Lucca
 LAN	rise_of_the_ottomans	FLO	Republic of Florence
-JAI	rise_of_the_ottomans	JAI	Duchy of Malta
+JAI	rise_of_the_ottomans	MTX	Duchy of Malta
 BRB	rise_of_the_ottomans	BRB	Duchy of Brabant
 FLA	rise_of_the_ottomans	FLA	Duchy of Flanders
 FRI	rise_of_the_ottomans	FRI	Republic of Frisia
@@ -306,7 +306,7 @@ MOR	rise_of_the_ottomans	MOR	Marinid Sultanate of Morocco
 TRP	rise_of_the_ottomans	TRP	Sultanate of Tripoli
 TUN	rise_of_the_ottomans	TUN	Hafsid Sultanate of Tunis
 EGY	rise_of_the_ottomans	EGY	Sultanate of Egypt
-KBA	rise_of_the_ottomans	KBA	Malikate of Kabylia
+KBA	rise_of_the_ottomans	AIT	Malikate of Ait Abbas
 TFL	rise_of_the_ottomans	TFL	Malikate of Tafilalt
 SOS	rise_of_the_ottomans	SOS	High Sheikhdom of Sus
 TLC	rise_of_the_ottomans	TLE	Zayyanid Sultanate of Tlemcen
@@ -325,7 +325,7 @@ BUK	rise_of_the_ottomans	BUK	Sultanate of Bukhara
 AFG	rise_of_the_ottomans	TIK	Timurid Emirate of Kabul
 KHO	rise_of_the_ottomans	TIG	Timurid Emirate of Nīshāpūr
 PER	rise_of_the_ottomans	IRA	Persian Empire
-ERS	rise_of_the_ottomans	ERS	Shahdom of Eranshahr
+ERS	rise_of_the_ottomans	ERA	Shahdom of Ērānšahr
 QAR	rise_of_the_ottomans	QAR	Sultanate of Qara Qoyunlu
 TIM	rise_of_the_ottomans	TIM	Timurid Empire
 TRS	rise_of_the_ottomans	TIS	Timurid Emirate of Samarqand
@@ -340,7 +340,7 @@ SIS	rise_of_the_ottomans	MIH	Malikate of the Sistan
 BPI	rise_of_the_ottomans	BIP	Sheikhdom of Biya-pas
 FRS	rise_of_the_ottomans	TIF	Timurid Emirate of Shīrāz
 KRM	rise_of_the_ottomans	KRM	Sheikhdom of Kerman
-YZD	rise_of_the_ottomans	YZD	Sheikhdom of Yazd
+YZD	rise_of_the_ottomans	MZF	Sheikhdom of the Yazd
 ISF	rise_of_the_ottomans	TIP	Sheikhdom of Isfahān
 TBR	rise_of_the_ottomans	TBR	Sheikhdom of Tabriz
 BSR	rise_of_the_ottomans	BSR	Emirate of Basra
@@ -606,7 +606,7 @@ BND	rise_of_the_ottomans	BND	Princedom of Bundelkhand
 CEY	rise_of_the_ottomans	KTE	Kingdom of Kotte
 JSL	rise_of_the_ottomans	JSL	Princedom of Jaisalmer
 KAC	rise_of_the_ottomans	DIM	Chiefdom of Dimasa
-KMT	rise_of_the_ottomans	KMT	Princedom of Koch
+KMT	rise_of_the_ottomans	KMA	Princedom of Kamata
 KGR	rise_of_the_ottomans	KGR	Princedom of Kangra
 KAT	rise_of_the_ottomans	KUT	Chiefdom of Kutch
 KOC	rise_of_the_ottomans	PDU	Princedom of Cochin
@@ -620,7 +620,7 @@ JFN	rise_of_the_ottomans	JFN	Princedom of Jaffna
 PTA	rise_of_the_ottomans	PTA	Kingdom of Patiala
 GHR	rise_of_the_ottomans	GWL	Princedom of Garhwal
 CHD	rise_of_the_ottomans	CHD	Chiefdom of Chanda
-NGP	rise_of_the_ottomans	NGP	Chiefdom of Jharkhand
+NGP	rise_of_the_ottomans	KKR	Chiefdom of Khokhra
 JAJ	rise_of_the_ottomans	JAJ	Nawabate of Habsan
 TRT	rise_of_the_ottomans	ONW	Princedom of Tirhuti
 CMP	rise_of_the_ottomans	CMP	Princedom of Rewa Kantha
@@ -645,7 +645,7 @@ SBP	rise_of_the_ottomans	SBP	Chiefdom of Sambalpur
 PTT	rise_of_the_ottomans	PTN	Chiefdom of Patna
 RTT	rise_of_the_ottomans	RTP	Chiefdom of Ratanpur
 KLH	rise_of_the_ottomans	KLH	Chiefdom of Kalahandi
-KJH	rise_of_the_ottomans	KJH	Chiefdom of Keonhjar
+KJH	rise_of_the_ottomans	KJA	Chiefdom of Keonjhar
 PRD	rise_of_the_ottomans	PRD	Chiefdom of Parlakhimidi
 JPR	rise_of_the_ottomans	JPO	Chiefdom of Nandapur
 SRG	rise_of_the_ottomans	SRG	Chiefdom of Surguja
@@ -674,14 +674,14 @@ MSA	rise_of_the_ottomans	MSA	Sultanate of Malaya
 HIN	rise_of_the_ottomans	HIN	Hindustani Empire
 ABE	rise_of_the_ottomans	SOK	Abenaki Tribe
 APA	rise_of_the_ottomans	APA	Apache Tribe
-ASI	rise_of_the_ottomans	ASI	Assiniboine Tribe
+ASI	rise_of_the_ottomans	NDA	Nakoda Tribe
 BLA	rise_of_the_ottomans	BLA	Blackfoot Tribe
 CAD	rise_of_the_ottomans	KDW	Kadawdaachuh Tribe
 CHI	rise_of_the_ottomans	CHS	Chickasha Tribe
 CHO	rise_of_the_ottomans	CHC	Chahta Tribe
 CHY	rise_of_the_ottomans	TTS	Cheyenne Tribe
 COM	rise_of_the_ottomans	COM	Comanche Tribe
-FOX	rise_of_the_ottomans	FOX	Fox Tribe
+FOX	rise_of_the_ottomans	MSK	Meskawki Tribe
 ILL	rise_of_the_ottomans	ILL	Illiniwek Tribe
 LEN	rise_of_the_ottomans	LEN	Lenape Tribe
 MAH	rise_of_the_ottomans	MCN	Mahiyan Tribe
@@ -694,7 +694,7 @@ OTT	rise_of_the_ottomans	ODW	Ottawa Tribe
 PAW	rise_of_the_ottomans	PAW	Pawnee Tribe
 PEQ	rise_of_the_ottomans	PQT	Pequot Tribe
 PIM	rise_of_the_ottomans	PIM	Akimel O'odham Tribe
-POT	rise_of_the_ottomans	POT	Potawatomi Tribe
+POT	rise_of_the_ottomans	BDK	Bodewadomik Tribe
 POW	rise_of_the_ottomans	TSN	Powhatan Tribe
 PUE	rise_of_the_ottomans	PUE	Pueblo Tribe
 SHO	rise_of_the_ottomans	SHO	Shoshone Tribe
@@ -706,7 +706,7 @@ BON	rise_of_the_ottomans	BON	Tribal Kingdom of Bonoman
 DAH	rise_of_the_ottomans	DAH	Tribal Kingdom of Dahomey
 DGB	rise_of_the_ottomans	DGB	Tribal Kingdom of Dagbon
 FUL	rise_of_the_ottomans	FUL	Tribal Kingdom of Great Fulo
-JNN	rise_of_the_ottomans	JNN	Sultanate of Jenné
+JNN	rise_of_the_ottomans	DJN	Sultanate of D'Jenné
 KAN	rise_of_the_ottomans	KAN	Tribal Kingdom of Kano
 KBU	rise_of_the_ottomans	KAB	Sultanate of Kaabu
 KNG	rise_of_the_ottomans	KNG	Sultanate of Kong
@@ -716,7 +716,7 @@ NUP	rise_of_the_ottomans	NUP	Sultanate of Nupe
 TMB	rise_of_the_ottomans	TMB	Sultanate of Timbuktu
 YAO	rise_of_the_ottomans	MNE	Sultanate of Yao
 YAT	rise_of_the_ottomans	YAT	Tribal Kingdom of Yatenga
-ZAF	rise_of_the_ottomans	ZAF	Sultanate of Macina
+ZAF	rise_of_the_ottomans	MSQ	Sultanate of Macina
 ZZZ	rise_of_the_ottomans	ZZZ	Tribal Kingdom of Zazzau
 NDO	rise_of_the_ottomans	NDO	Chiefdom of Ndongo
 AVA	rise_of_the_ottomans	AVV	Kingdom of Ava
@@ -784,7 +784,7 @@ MPC	rise_of_the_ottomans	MPC	Mapuche Tribe
 MCA	rise_of_the_ottomans	ZIP	Tribal Kingdom of Muisca
 QTO	rise_of_the_ottomans	QTO	Tribal Kingdom of Quito
 CJA	rise_of_the_ottomans	CJA	Tribal Kingdom of Cajamarca
-HJA	rise_of_the_ottomans	HJA	Tribal Kingdom of Huyla
+HJA	rise_of_the_ottomans	HUA	Tribal Kingdom of Huaylas
 PTG	rise_of_the_ottomans	POT	Potiguara Tribe
 TPQ	rise_of_the_ottomans	TPQ	Tupiniquim Tribe
 TPA	rise_of_the_ottomans	TPA	Tupinamba Tribe
@@ -857,11 +857,11 @@ BAM	rise_of_the_ottomans	BAM	Prince-Bishopric of Bamberg
 RUP	rise_of_the_ottomans	RUP	County of Ruppin
 LPP	rise_of_the_ottomans	LPP	County of Lippe
 PAD	rise_of_the_ottomans	PDB	Prince-Bishopric of Paderborn
-CLB	rise_of_the_ottomans	CLB	County of Calenberg
+CLB	rise_of_the_ottomans	CBG	County of Brunswick-Calenberg
 DWT	rise_of_the_ottomans	DWT	Republic of Donauwörth
 OSN	rise_of_the_ottomans	OSN	Prince-Bishopric of Osnabrück
 VRN	rise_of_the_ottomans	VER	Republic of Verona
-COB	rise_of_the_ottomans	COB	County of Coburg
+COB	rise_of_the_ottomans	CBR	County of Coburg
 LOT	rise_of_the_ottomans	LOT	Kingdom of Lotharingia
 PGA	rise_of_the_ottomans	PEA	Republic of Perugia
 TTS	rise_of_the_ottomans	TWS	Kingdom of the Two Sicilies
@@ -967,7 +967,7 @@ MSG	rise_of_the_ottomans	MSG	Missisage Tribe
 WCY	rise_of_the_ottomans	WCY	Wichiyena Tribe
 LAK	rise_of_the_ottomans	LKT	Lakota Tribe
 INN	rise_of_the_ottomans	INN	Innu Tribe
-WAM	rise_of_the_ottomans	WAM	Wampanoag Tribe
+WAM	rise_of_the_ottomans	WMG	Wopanaak Tribe
 AGQ	rise_of_the_ottomans	WSK	Algonquin Tribe
 JMN	rise_of_the_ottomans	JMN	Kingdom of Jan Mayen
 ROM	rise_of_the_ottomans	ROM	Roman Empire
@@ -1176,7 +1176,7 @@ HAB	fall_of_byzantium	HAB	Archduchy of Austria
 HAM	fall_of_byzantium	HAM	Free City of Hamburg
 HAN	fall_of_byzantium	HAN	Kingdom of Hanover
 HES	fall_of_byzantium	HES	County of Hesse
-HLR	fall_of_byzantium	HLR	Holy Roman Empire
+HLR	fall_of_byzantium	HRE	Holy Rome
 KLE	fall_of_byzantium	KLE	County of Cleves
 KOL	fall_of_byzantium	KOL	Prince-Archbishopric of Cologne
 LAU	fall_of_byzantium	SAX	County of Saxe-Lauenburg
@@ -1213,7 +1213,7 @@ AUH	fall_of_byzantium	AUH	Austro-Hungarian Empire
 GMA	fall_of_byzantium	GMA	Kingdom of Great Moravia
 ARA	fall_of_byzantium	ARA	Kingdom of Aragon
 CAS	fall_of_byzantium	CAS_castile_leon	Kingdom of Castile
-CAT	fall_of_byzantium	ARA	Kingdom of Catalonia
+CAT	fall_of_byzantium	CAT_sitges	Kingdom of Catalonia
 GRA	fall_of_byzantium	GRA	Nasrid Emirate of Granada
 NAV	fall_of_byzantium	NAV_aragon	Kingdom of Navarre
 POR	fall_of_byzantium	POR_renaissance	Kingdom of Portugal
@@ -1246,7 +1246,7 @@ VEN	fall_of_byzantium	VEN_peace	Serene Republic of Venice
 MFA	fall_of_byzantium	MFA_paleologos	County of Montferrat
 LUC	fall_of_byzantium	LUC	Republic of Lucca
 LAN	fall_of_byzantium	FLO	Republic of Florence
-JAI	fall_of_byzantium	JAI	Duchy of Malta
+JAI	fall_of_byzantium	MTX	Duchy of Malta
 BRB	fall_of_byzantium	BRB	Duchy of Brabant
 FLA	fall_of_byzantium	FLA	Duchy of Flanders
 FRI	fall_of_byzantium	FRI	Republic of Frisia
@@ -1335,7 +1335,7 @@ MOR	fall_of_byzantium	MOR	Marinid Sultanate of Morocco
 TRP	fall_of_byzantium	TRP	Sultanate of Tripoli
 TUN	fall_of_byzantium	TUN	Hafsid Sultanate of Tunis
 EGY	fall_of_byzantium	EGY	Sultanate of Egypt
-KBA	fall_of_byzantium	KBA	Malikate of Kabylia
+KBA	fall_of_byzantium	AIT	Malikate of Ait Abbas
 TFL	fall_of_byzantium	TFL	Malikate of Tafilalt
 SOS	fall_of_byzantium	SOS	High Sheikhdom of Sus
 TLC	fall_of_byzantium	TLE	Zayyanid Sultanate of Tlemcen
@@ -1354,7 +1354,7 @@ BUK	fall_of_byzantium	BUK	Sultanate of Bukhara
 AFG	fall_of_byzantium	TIK	Timurid Emirate of Kabul
 KHO	fall_of_byzantium	TIG	Timurid Emirate of Nīshāpūr
 PER	fall_of_byzantium	IRA	Persian Empire
-ERS	fall_of_byzantium	ERS	Shahdom of Eranshahr
+ERS	fall_of_byzantium	ERA	Shahdom of Ērānšahr
 QAR	fall_of_byzantium	QAR	Sultanate of Qara Qoyunlu
 TIM	fall_of_byzantium	TIM	Timurid Empire
 TRS	fall_of_byzantium	TIS	Timurid Emirate of Samarqand
@@ -1369,7 +1369,7 @@ SIS	fall_of_byzantium	MIH	Malikate of the Sistan
 BPI	fall_of_byzantium	BIP	Sheikhdom of Biya-pas
 FRS	fall_of_byzantium	TIF	Timurid Emirate of Shīrāz
 KRM	fall_of_byzantium	KRM	Sheikhdom of Kerman
-YZD	fall_of_byzantium	YZD	Sheikhdom of Yazd
+YZD	fall_of_byzantium	MZF	Sheikhdom of the Yazd
 ISF	fall_of_byzantium	TIP	Sheikhdom of Isfahān
 TBR	fall_of_byzantium	TBR	Sheikhdom of Tabriz
 BSR	fall_of_byzantium	BSR	Emirate of Basra
@@ -1635,7 +1635,7 @@ BND	fall_of_byzantium	BND	Princedom of Bundelkhand
 CEY	fall_of_byzantium	KTE	Kingdom of Kotte
 JSL	fall_of_byzantium	JSL	Princedom of Jaisalmer
 KAC	fall_of_byzantium	DIM	Chiefdom of Dimasa
-KMT	fall_of_byzantium	KMT	Princedom of Koch
+KMT	fall_of_byzantium	KMA	Princedom of Kamata
 KGR	fall_of_byzantium	KGR	Princedom of Kangra
 KAT	fall_of_byzantium	KUT	Chiefdom of Kutch
 KOC	fall_of_byzantium	PDU	Princedom of Cochin
@@ -1649,7 +1649,7 @@ JFN	fall_of_byzantium	JFN	Princedom of Jaffna
 PTA	fall_of_byzantium	PTA	Kingdom of Patiala
 GHR	fall_of_byzantium	GWL	Princedom of Garhwal
 CHD	fall_of_byzantium	CHD	Chiefdom of Chanda
-NGP	fall_of_byzantium	NGP	Chiefdom of Jharkhand
+NGP	fall_of_byzantium	KKR	Chiefdom of Khokhra
 JAJ	fall_of_byzantium	JAJ	Nawabate of Habsan
 TRT	fall_of_byzantium	ONW	Princedom of Tirhuti
 CMP	fall_of_byzantium	CMP	Princedom of Rewa Kantha
@@ -1674,7 +1674,7 @@ SBP	fall_of_byzantium	SBP	Chiefdom of Sambalpur
 PTT	fall_of_byzantium	PTN	Chiefdom of Patna
 RTT	fall_of_byzantium	RTP	Chiefdom of Ratanpur
 KLH	fall_of_byzantium	KLH	Chiefdom of Kalahandi
-KJH	fall_of_byzantium	KJH	Chiefdom of Keonhjar
+KJH	fall_of_byzantium	KJA	Chiefdom of Keonjhar
 PRD	fall_of_byzantium	PRD	Chiefdom of Parlakhimidi
 JPR	fall_of_byzantium	JPO	Chiefdom of Nandapur
 SRG	fall_of_byzantium	SRG	Chiefdom of Surguja
@@ -1703,14 +1703,14 @@ MSA	fall_of_byzantium	MSA	Sultanate of Malaya
 HIN	fall_of_byzantium	HIN	Hindustani Empire
 ABE	fall_of_byzantium	SOK	Abenaki Tribe
 APA	fall_of_byzantium	APA	Apache Tribe
-ASI	fall_of_byzantium	ASI	Assiniboine Tribe
+ASI	fall_of_byzantium	NDA	Nakoda Tribe
 BLA	fall_of_byzantium	BLA	Blackfoot Tribe
 CAD	fall_of_byzantium	KDW	Kadawdaachuh Tribe
 CHI	fall_of_byzantium	CHS	Chickasha Tribe
 CHO	fall_of_byzantium	CHC	Chahta Tribe
 CHY	fall_of_byzantium	TTS	Cheyenne Tribe
 COM	fall_of_byzantium	COM	Comanche Tribe
-FOX	fall_of_byzantium	FOX	Fox Tribe
+FOX	fall_of_byzantium	MSK	Meskawki Tribe
 ILL	fall_of_byzantium	ILL	Illiniwek Tribe
 LEN	fall_of_byzantium	LEN	Lenape Tribe
 MAH	fall_of_byzantium	MCN	Mahiyan Tribe
@@ -1723,7 +1723,7 @@ OTT	fall_of_byzantium	ODW	Ottawa Tribe
 PAW	fall_of_byzantium	PAW	Pawnee Tribe
 PEQ	fall_of_byzantium	PQT	Pequot Tribe
 PIM	fall_of_byzantium	PIM	Akimel O'odham Tribe
-POT	fall_of_byzantium	POT	Potawatomi Tribe
+POT	fall_of_byzantium	BDK	Bodewadomik Tribe
 POW	fall_of_byzantium	TSN	Powhatan Tribe
 PUE	fall_of_byzantium	PUE	Pueblo Tribe
 SHO	fall_of_byzantium	SHO	Shoshone Tribe
@@ -1735,7 +1735,7 @@ BON	fall_of_byzantium	BON	Tribal Kingdom of Bonoman
 DAH	fall_of_byzantium	DAH	Tribal Kingdom of Dahomey
 DGB	fall_of_byzantium	DGB	Tribal Kingdom of Dagbon
 FUL	fall_of_byzantium	FUL	Tribal Kingdom of Great Fulo
-JNN	fall_of_byzantium	JNN	Sultanate of Jenné
+JNN	fall_of_byzantium	DJN	Sultanate of D'Jenné
 KAN	fall_of_byzantium	KAN	Tribal Kingdom of Kano
 KBU	fall_of_byzantium	KAB	Sultanate of Kaabu
 KNG	fall_of_byzantium	KNG	Sultanate of Kong
@@ -1745,7 +1745,7 @@ NUP	fall_of_byzantium	NUP	Sultanate of Nupe
 TMB	fall_of_byzantium	TMB	Sultanate of Timbuktu
 YAO	fall_of_byzantium	MNE	Sultanate of Yao
 YAT	fall_of_byzantium	YAT	Tribal Kingdom of Yatenga
-ZAF	fall_of_byzantium	ZAF	Sultanate of Macina
+ZAF	fall_of_byzantium	MSQ	Sultanate of Macina
 ZZZ	fall_of_byzantium	ZZZ	Tribal Kingdom of Zazzau
 NDO	fall_of_byzantium	NDO	Chiefdom of Ndongo
 AVA	fall_of_byzantium	AVV	Kingdom of Ava
@@ -1813,7 +1813,7 @@ MPC	fall_of_byzantium	MPC	Mapuche Tribe
 MCA	fall_of_byzantium	ZIP	Tribal Kingdom of Muisca
 QTO	fall_of_byzantium	QTO	Tribal Kingdom of Quito
 CJA	fall_of_byzantium	CJA	Tribal Kingdom of Cajamarca
-HJA	fall_of_byzantium	HJA	Tribal Kingdom of Huyla
+HJA	fall_of_byzantium	HUA	Tribal Kingdom of Huaylas
 PTG	fall_of_byzantium	POT	Potiguara Tribe
 TPQ	fall_of_byzantium	TPQ	Tupiniquim Tribe
 TPA	fall_of_byzantium	TPA	Tupinamba Tribe
@@ -1886,11 +1886,11 @@ BAM	fall_of_byzantium	BAM	Prince-Bishopric of Bamberg
 RUP	fall_of_byzantium	RUP	County of Ruppin
 LPP	fall_of_byzantium	LPP	County of Lippe
 PAD	fall_of_byzantium	PDB	Prince-Bishopric of Paderborn
-CLB	fall_of_byzantium	CLB	County of Calenberg
+CLB	fall_of_byzantium	CBG	County of Brunswick-Calenberg
 DWT	fall_of_byzantium	DWT	Republic of Donauwörth
 OSN	fall_of_byzantium	OSN	Prince-Bishopric of Osnabrück
 VRN	fall_of_byzantium	VER	Republic of Verona
-COB	fall_of_byzantium	COB	County of Coburg
+COB	fall_of_byzantium	CBR	County of Coburg
 LOT	fall_of_byzantium	LOT	Kingdom of Lotharingia
 PGA	fall_of_byzantium	PEA	Republic of Perugia
 TTS	fall_of_byzantium	TWS	Kingdom of the Two Sicilies
@@ -1996,7 +1996,7 @@ MSG	fall_of_byzantium	MSG	Missisage Tribe
 WCY	fall_of_byzantium	WCY	Wichiyena Tribe
 LAK	fall_of_byzantium	LKT	Lakota Tribe
 INN	fall_of_byzantium	INN	Innu Tribe
-WAM	fall_of_byzantium	WAM	Wampanoag Tribe
+WAM	fall_of_byzantium	WMG	Wopanaak Tribe
 AGQ	fall_of_byzantium	WSK	Algonquin Tribe
 JMN	fall_of_byzantium	JMN	Kingdom of Jan Mayen
 ROM	fall_of_byzantium	ROM	Roman Empire
@@ -2205,7 +2205,7 @@ HAB	a_new_world	HAB	Archduchy of Austria
 HAM	a_new_world	HAM	Free City of Hamburg
 HAN	a_new_world	HAN	Kingdom of Hanover
 HES	a_new_world	HES	County of Hesse
-HLR	a_new_world	HLR	Holy Roman Empire
+HLR	a_new_world	HRE	Holy Rome
 KLE	a_new_world	KLE	County of Cleves
 KOL	a_new_world	KOL	Prince-Archbishopric of Cologne
 LAU	a_new_world	SAX	County of Saxe-Lauenburg
@@ -2242,7 +2242,7 @@ AUH	a_new_world	AUH	Austro-Hungarian Empire
 GMA	a_new_world	GMA	Kingdom of Great Moravia
 ARA	a_new_world	ARA	Kingdom of Aragon
 CAS	a_new_world	CAS_castile_leon	Kingdom of Castile
-CAT	a_new_world	ARA	Kingdom of Catalonia
+CAT	a_new_world	CAT_sitges	Kingdom of Catalonia
 GRA	a_new_world	GRA	Nasrid Emirate of Granada
 NAV	a_new_world	NAV	Kingdom of Navarre
 POR	a_new_world	POR_renaissance	Kingdom of Portugal
@@ -2275,7 +2275,7 @@ VEN	a_new_world	VEN_peace	Serene Republic of Venice
 MFA	a_new_world	MFA_paleologos	County of Montferrat
 LUC	a_new_world	LUC	Republic of Lucca
 LAN	a_new_world	FLO	Republic of Florence
-JAI	a_new_world	JAI	Duchy of Malta
+JAI	a_new_world	MTX	Duchy of Malta
 BRB	a_new_world	BRB	Duchy of Brabant
 FLA	a_new_world	FLA	Duchy of Flanders
 FRI	a_new_world	FRI	Republic of Frisia
@@ -2364,7 +2364,7 @@ MOR	a_new_world	MOR	Sultanate of Morocco
 TRP	a_new_world	TRP	Sultanate of Tripoli
 TUN	a_new_world	TUN	Hafsid Sultanate of Tunis
 EGY	a_new_world	EGY	Sultanate of Egypt
-KBA	a_new_world	KBA	Malikate of Kabylia
+KBA	a_new_world	AIT	Malikate of Ait Abbas
 TFL	a_new_world	TFL	Malikate of Tafilalt
 SOS	a_new_world	SOS	Emirate of Sus
 TLC	a_new_world	TLE	Zayyanid Emirate of Tlemcen
@@ -2383,7 +2383,7 @@ BUK	a_new_world	BUK	Sultanate of Bukhara
 AFG	a_new_world	TIK	Timurid Emirate of Kabul
 KHO	a_new_world	TIG	Timurid Emirate of Nīshāpūr
 PER	a_new_world	IRA	Persian Empire
-ERS	a_new_world	ERS	Shahdom of Eranshahr
+ERS	a_new_world	ERA	Shahdom of Ērānšahr
 QAR	a_new_world	QAR	Sultanate of Qara Qoyunlu
 TIM	a_new_world	TIM	Timurid Empire
 TRS	a_new_world	TIS	Timurid Emirate of Samarqand
@@ -2398,7 +2398,7 @@ SIS	a_new_world	MIH	Malikate of the Sistan
 BPI	a_new_world	BIP	Sheikhdom of Biya-pas
 FRS	a_new_world	TIF	Timurid Emirate of Shīrāz
 KRM	a_new_world	KRM	Sheikhdom of Kerman
-YZD	a_new_world	YZD	Sheikhdom of Yazd
+YZD	a_new_world	MZF	Sheikhdom of the Yazd
 ISF	a_new_world	TIP	Sheikhdom of Isfahān
 TBR	a_new_world	TBR	Sheikhdom of Tabriz
 BSR	a_new_world	BSR	Emirate of Basra
@@ -2664,7 +2664,7 @@ BND	a_new_world	BND	Princedom of Bundelkhand
 CEY	a_new_world	KTE	Kingdom of Kotte
 JSL	a_new_world	JSL	Princedom of Jaisalmer
 KAC	a_new_world	DIM	Chiefdom of Dimasa
-KMT	a_new_world	KMT	Princedom of Koch
+KMT	a_new_world	KMA	Princedom of Kamata
 KGR	a_new_world	KGR	Princedom of Kangra
 KAT	a_new_world	KUT	Chiefdom of Kutch
 KOC	a_new_world	PDU	Princedom of Cochin
@@ -2678,7 +2678,7 @@ JFN	a_new_world	JFN	Princedom of Jaffna
 PTA	a_new_world	PTA	Kingdom of Patiala
 GHR	a_new_world	GWL	Princedom of Garhwal
 CHD	a_new_world	CHD	Chiefdom of Chanda
-NGP	a_new_world	NGP	Chiefdom of Jharkhand
+NGP	a_new_world	KKR	Chiefdom of Khokhra
 JAJ	a_new_world	JAJ	Nawabate of Habsan
 TRT	a_new_world	ONW	Princedom of Tirhuti
 CMP	a_new_world	CMP	Princedom of Rewa Kantha
@@ -2703,7 +2703,7 @@ SBP	a_new_world	SBP	Chiefdom of Sambalpur
 PTT	a_new_world	PTN	Chiefdom of Patna
 RTT	a_new_world	RTP	Chiefdom of Ratanpur
 KLH	a_new_world	KLH	Chiefdom of Kalahandi
-KJH	a_new_world	KJH	Chiefdom of Keonhjar
+KJH	a_new_world	KJA	Chiefdom of Keonjhar
 PRD	a_new_world	PRD	Chiefdom of Parlakhimidi
 JPR	a_new_world	JPO	Chiefdom of Nandapur
 SRG	a_new_world	SRG	Chiefdom of Surguja
@@ -2732,14 +2732,14 @@ MSA	a_new_world	MSA	Sultanate of Malaya
 HIN	a_new_world	HIN	Hindustani Empire
 ABE	a_new_world	SOK	Abenaki Tribe
 APA	a_new_world	APA	Apache Tribe
-ASI	a_new_world	ASI	Assiniboine Tribe
+ASI	a_new_world	NDA	Nakoda Tribe
 BLA	a_new_world	BLA	Blackfoot Tribe
 CAD	a_new_world	KDW	Kadawdaachuh Tribe
 CHI	a_new_world	CHS	Chickasha Tribe
 CHO	a_new_world	CHC	Chahta Tribe
 CHY	a_new_world	TTS	Cheyenne Tribe
 COM	a_new_world	COM	Comanche Tribe
-FOX	a_new_world	FOX	Fox Tribe
+FOX	a_new_world	MSK	Meskawki Tribe
 ILL	a_new_world	ILL	Illiniwek Tribe
 LEN	a_new_world	LEN	Lenape Tribe
 MAH	a_new_world	MCN	Mahiyan Tribe
@@ -2752,7 +2752,7 @@ OTT	a_new_world	ODW	Ottawa Tribe
 PAW	a_new_world	PAW	Pawnee Tribe
 PEQ	a_new_world	PQT	Pequot Tribe
 PIM	a_new_world	PIM	Akimel O'odham Tribe
-POT	a_new_world	POT	Potawatomi Tribe
+POT	a_new_world	BDK	Bodewadomik Tribe
 POW	a_new_world	TSN	Powhatan Tribe
 PUE	a_new_world	PUE	Pueblo Tribe
 SHO	a_new_world	SHO	Shoshone Tribe
@@ -2764,7 +2764,7 @@ BON	a_new_world	BON	Tribal Kingdom of Bonoman
 DAH	a_new_world	DAH	Tribal Kingdom of Dahomey
 DGB	a_new_world	DGB	Tribal Kingdom of Dagbon
 FUL	a_new_world	FUL	Tribal Kingdom of Great Fulo
-JNN	a_new_world	JNN	Sultanate of Jenné
+JNN	a_new_world	DJN	Sultanate of D'Jenné
 KAN	a_new_world	KAN	Tribal Kingdom of Kano
 KBU	a_new_world	KAB	Sultanate of Kaabu
 KNG	a_new_world	KNG	Sultanate of Kong
@@ -2774,7 +2774,7 @@ NUP	a_new_world	NUP	Sultanate of Nupe
 TMB	a_new_world	TMB	Sultanate of Timbuktu
 YAO	a_new_world	MNE	Sultanate of Yao
 YAT	a_new_world	YAT	Tribal Kingdom of Yatenga
-ZAF	a_new_world	ZAF	Sultanate of Macina
+ZAF	a_new_world	MSQ	Sultanate of Macina
 ZZZ	a_new_world	ZZZ	Tribal Kingdom of Zazzau
 NDO	a_new_world	NDO	Chiefdom of Ndongo
 AVA	a_new_world	AVV	Kingdom of Ava
@@ -2842,7 +2842,7 @@ MPC	a_new_world	MPC	Mapuche Tribe
 MCA	a_new_world	ZIP	Tribal Kingdom of Muisca
 QTO	a_new_world	QTO	Tribal Kingdom of Quito
 CJA	a_new_world	CJA	Tribal Kingdom of Cajamarca
-HJA	a_new_world	HJA	Tribal Kingdom of Huyla
+HJA	a_new_world	HUA	Tribal Kingdom of Huaylas
 PTG	a_new_world	POT	Potiguara Tribe
 TPQ	a_new_world	TPQ	Tupiniquim Tribe
 TPA	a_new_world	TPA	Tupinamba Tribe
@@ -2915,11 +2915,11 @@ BAM	a_new_world	BAM	Prince-Bishopric of Bamberg
 RUP	a_new_world	RUP	County of Ruppin
 LPP	a_new_world	LPP	County of Lippe
 PAD	a_new_world	PDB	Prince-Bishopric of Paderborn
-CLB	a_new_world	CLB	County of Calenberg
+CLB	a_new_world	CBG	County of Brunswick-Calenberg
 DWT	a_new_world	DWT	Republic of Donauwörth
 OSN	a_new_world	OSN	Prince-Bishopric of Osnabrück
 VRN	a_new_world	VER	Republic of Verona
-COB	a_new_world	COB	County of Coburg
+COB	a_new_world	CBR	County of Coburg
 LOT	a_new_world	LOT	Kingdom of Lotharingia
 PGA	a_new_world	PEA	Republic of Perugia
 TTS	a_new_world	TWS	Kingdom of the Two Sicilies
@@ -3025,7 +3025,7 @@ MSG	a_new_world	MSG	Missisage Tribe
 WCY	a_new_world	WCY	Wichiyena Tribe
 LAK	a_new_world	LKT	Lakota Tribe
 INN	a_new_world	INN	Innu Tribe
-WAM	a_new_world	WAM	Wampanoag Tribe
+WAM	a_new_world	WMG	Wopanaak Tribe
 AGQ	a_new_world	WSK	Algonquin Tribe
 JMN	a_new_world	JMN	Kingdom of Jan Mayen
 ROM	a_new_world	ROM	Roman Empire
@@ -3234,7 +3234,7 @@ HAB	league_of_cambrai	HAB	Archduchy of Austria
 HAM	league_of_cambrai	HAM	Free City of Hamburg
 HAN	league_of_cambrai	HAN	Kingdom of Hanover
 HES	league_of_cambrai	HES	County of Hesse
-HLR	league_of_cambrai	HLR	Holy Roman Empire
+HLR	league_of_cambrai	HRE	Holy Rome
 KLE	league_of_cambrai	KLE	County of Cleves
 KOL	league_of_cambrai	KOL	Prince-Archbishopric of Cologne
 LAU	league_of_cambrai	SAX	County of Saxe-Lauenburg
@@ -3271,7 +3271,7 @@ AUH	league_of_cambrai	AUH	Austro-Hungarian Empire
 GMA	league_of_cambrai	GMA	Kingdom of Great Moravia
 ARA	league_of_cambrai	ARA	Kingdom of Aragon
 CAS	league_of_cambrai	CAS_castile_leon	Kingdom of Castile
-CAT	league_of_cambrai	ARA	Kingdom of Catalonia
+CAT	league_of_cambrai	CAT_sitges	Kingdom of Catalonia
 GRA	league_of_cambrai	GRA	Nasrid Emirate of Granada
 NAV	league_of_cambrai	NAV	Kingdom of Navarre
 POR	league_of_cambrai	POR_renaissance	Kingdom of Portugal
@@ -3304,7 +3304,7 @@ VEN	league_of_cambrai	VEN_peace	Serene Republic of Venice
 MFA	league_of_cambrai	MFA_paleologos	County of Montferrat
 LUC	league_of_cambrai	LUC	Republic of Lucca
 LAN	league_of_cambrai	FLO	Republic of Florence
-JAI	league_of_cambrai	JAI	Duchy of Malta
+JAI	league_of_cambrai	MTX	Duchy of Malta
 BRB	league_of_cambrai	BRB	Duchy of Brabant
 FLA	league_of_cambrai	FLA	Duchy of Flanders
 FRI	league_of_cambrai	FRI	Republic of Frisia
@@ -3393,7 +3393,7 @@ MOR	league_of_cambrai	MOR	Sultanate of Morocco
 TRP	league_of_cambrai	TRP	Sultanate of Tripoli
 TUN	league_of_cambrai	TUN	Hafsid Sultanate of Tunis
 EGY	league_of_cambrai	EGY	Sultanate of Egypt
-KBA	league_of_cambrai	KBA	Malikate of Kabylia
+KBA	league_of_cambrai	AIT	Malikate of Ait Abbas
 TFL	league_of_cambrai	TFL	Malikate of Tafilalt
 SOS	league_of_cambrai	SOS	Emirate of Sus
 TLC	league_of_cambrai	TLE	Zayyanid Emirate of Tlemcen
@@ -3412,7 +3412,7 @@ BUK	league_of_cambrai	BUK	Sultanate of Bukhara
 AFG	league_of_cambrai	TIK	Timurid Emirate of Kabul
 KHO	league_of_cambrai	TIG	Timurid Emirate of Nīshāpūr
 PER	league_of_cambrai	IRA	Persian Empire
-ERS	league_of_cambrai	ERS	Shahdom of Eranshahr
+ERS	league_of_cambrai	ERA	Shahdom of Ērānšahr
 QAR	league_of_cambrai	QAR	Sultanate of Qara Qoyunlu
 TIM	league_of_cambrai	TIM	Timurid Empire
 TRS	league_of_cambrai	TIS	Timurid Emirate of Samarqand
@@ -3427,7 +3427,7 @@ SIS	league_of_cambrai	MIH	Malikate of the Sistan
 BPI	league_of_cambrai	BIP	Sheikhdom of Biya-pas
 FRS	league_of_cambrai	TIF	Timurid Emirate of Shīrāz
 KRM	league_of_cambrai	KRM	Sheikhdom of Kerman
-YZD	league_of_cambrai	YZD	Sheikhdom of Yazd
+YZD	league_of_cambrai	MZF	Sheikhdom of the Yazd
 ISF	league_of_cambrai	TIP	Sheikhdom of Isfahān
 TBR	league_of_cambrai	TBR	Sheikhdom of Tabriz
 BSR	league_of_cambrai	BSR	Emirate of Basra
@@ -3693,7 +3693,7 @@ BND	league_of_cambrai	BND	Princedom of Bundelkhand
 CEY	league_of_cambrai	KTE	Kingdom of Kotte
 JSL	league_of_cambrai	JSL	Princedom of Jaisalmer
 KAC	league_of_cambrai	DIM	Chiefdom of Dimasa
-KMT	league_of_cambrai	KMT	Princedom of Koch
+KMT	league_of_cambrai	KMA	Princedom of Kamata
 KGR	league_of_cambrai	KGR	Princedom of Kangra
 KAT	league_of_cambrai	KUT	Chiefdom of Kutch
 KOC	league_of_cambrai	PDU	Princedom of Cochin
@@ -3707,7 +3707,7 @@ JFN	league_of_cambrai	JFN	Princedom of Jaffna
 PTA	league_of_cambrai	PTA	Kingdom of Patiala
 GHR	league_of_cambrai	GWL	Princedom of Garhwal
 CHD	league_of_cambrai	CHD	Chiefdom of Chanda
-NGP	league_of_cambrai	NGP	Chiefdom of Jharkhand
+NGP	league_of_cambrai	KKR	Chiefdom of Khokhra
 JAJ	league_of_cambrai	JAJ	Nawabate of Habsan
 TRT	league_of_cambrai	ONW	Princedom of Tirhuti
 CMP	league_of_cambrai	CMP	Princedom of Rewa Kantha
@@ -3732,7 +3732,7 @@ SBP	league_of_cambrai	SBP	Chiefdom of Sambalpur
 PTT	league_of_cambrai	PTN	Chiefdom of Patna
 RTT	league_of_cambrai	RTP	Chiefdom of Ratanpur
 KLH	league_of_cambrai	KLH	Chiefdom of Kalahandi
-KJH	league_of_cambrai	KJH	Chiefdom of Keonhjar
+KJH	league_of_cambrai	KJA	Chiefdom of Keonjhar
 PRD	league_of_cambrai	PRD	Chiefdom of Parlakhimidi
 JPR	league_of_cambrai	JPO	Chiefdom of Nandapur
 SRG	league_of_cambrai	SRG	Chiefdom of Surguja
@@ -3761,14 +3761,14 @@ MSA	league_of_cambrai	MSA	Sultanate of Malaya
 HIN	league_of_cambrai	HIN	Hindustani Empire
 ABE	league_of_cambrai	SOK	Abenaki Tribe
 APA	league_of_cambrai	APA	Apache Tribe
-ASI	league_of_cambrai	ASI	Assiniboine Tribe
+ASI	league_of_cambrai	NDA	Nakoda Tribe
 BLA	league_of_cambrai	BLA	Blackfoot Tribe
 CAD	league_of_cambrai	KDW	Kadawdaachuh Tribe
 CHI	league_of_cambrai	CHS	Chickasha Tribe
 CHO	league_of_cambrai	CHC	Chahta Tribe
 CHY	league_of_cambrai	TTS	Cheyenne Tribe
 COM	league_of_cambrai	COM	Comanche Tribe
-FOX	league_of_cambrai	FOX	Fox Tribe
+FOX	league_of_cambrai	MSK	Meskawki Tribe
 ILL	league_of_cambrai	ILL	Illiniwek Tribe
 LEN	league_of_cambrai	LEN	Lenape Tribe
 MAH	league_of_cambrai	MCN	Mahiyan Tribe
@@ -3781,7 +3781,7 @@ OTT	league_of_cambrai	ODW	Ottawa Tribe
 PAW	league_of_cambrai	PAW	Pawnee Tribe
 PEQ	league_of_cambrai	PQT	Pequot Tribe
 PIM	league_of_cambrai	PIM	Akimel O'odham Tribe
-POT	league_of_cambrai	POT	Potawatomi Tribe
+POT	league_of_cambrai	BDK	Bodewadomik Tribe
 POW	league_of_cambrai	TSN	Powhatan Tribe
 PUE	league_of_cambrai	PUE	Pueblo Tribe
 SHO	league_of_cambrai	SHO	Shoshone Tribe
@@ -3793,7 +3793,7 @@ BON	league_of_cambrai	BON	Tribal Kingdom of Bonoman
 DAH	league_of_cambrai	DAH	Tribal Kingdom of Dahomey
 DGB	league_of_cambrai	DGB	Tribal Kingdom of Dagbon
 FUL	league_of_cambrai	FUL	Tribal Kingdom of Great Fulo
-JNN	league_of_cambrai	JNN	Sultanate of Jenné
+JNN	league_of_cambrai	DJN	Sultanate of D'Jenné
 KAN	league_of_cambrai	KAN	Tribal Kingdom of Kano
 KBU	league_of_cambrai	KAB	Sultanate of Kaabu
 KNG	league_of_cambrai	KNG	Sultanate of Kong
@@ -3803,7 +3803,7 @@ NUP	league_of_cambrai	NUP	Sultanate of Nupe
 TMB	league_of_cambrai	TMB	Sultanate of Timbuktu
 YAO	league_of_cambrai	MNE	Sultanate of Yao
 YAT	league_of_cambrai	YAT	Tribal Kingdom of Yatenga
-ZAF	league_of_cambrai	ZAF	Sultanate of Macina
+ZAF	league_of_cambrai	MSQ	Sultanate of Macina
 ZZZ	league_of_cambrai	ZZZ	Tribal Kingdom of Zazzau
 NDO	league_of_cambrai	NDO	Chiefdom of Ndongo
 AVA	league_of_cambrai	AVV	Kingdom of Ava
@@ -3871,7 +3871,7 @@ MPC	league_of_cambrai	MPC	Mapuche Tribe
 MCA	league_of_cambrai	ZIP	Tribal Kingdom of Muisca
 QTO	league_of_cambrai	QTO	Tribal Kingdom of Quito
 CJA	league_of_cambrai	CJA	Tribal Kingdom of Cajamarca
-HJA	league_of_cambrai	HJA	Tribal Kingdom of Huyla
+HJA	league_of_cambrai	HUA	Tribal Kingdom of Huaylas
 PTG	league_of_cambrai	POT	Potiguara Tribe
 TPQ	league_of_cambrai	TPQ	Tupiniquim Tribe
 TPA	league_of_cambrai	TPA	Tupinamba Tribe
@@ -3944,11 +3944,11 @@ BAM	league_of_cambrai	BAM	Prince-Bishopric of Bamberg
 RUP	league_of_cambrai	RUP	County of Ruppin
 LPP	league_of_cambrai	LPP	County of Lippe
 PAD	league_of_cambrai	PDB	Prince-Bishopric of Paderborn
-CLB	league_of_cambrai	CLB	County of Calenberg
+CLB	league_of_cambrai	CBG	County of Brunswick-Calenberg
 DWT	league_of_cambrai	DWT	Republic of Donauwörth
 OSN	league_of_cambrai	OSN	Prince-Bishopric of Osnabrück
 VRN	league_of_cambrai	VER	Republic of Verona
-COB	league_of_cambrai	COB	County of Coburg
+COB	league_of_cambrai	CBR	County of Coburg
 LOT	league_of_cambrai	LOT	Kingdom of Lotharingia
 PGA	league_of_cambrai	PEA	Republic of Perugia
 TTS	league_of_cambrai	TWS	Kingdom of the Two Sicilies
@@ -4054,7 +4054,7 @@ MSG	league_of_cambrai	MSG	Missisage Tribe
 WCY	league_of_cambrai	WCY	Wichiyena Tribe
 LAK	league_of_cambrai	LKT	Lakota Tribe
 INN	league_of_cambrai	INN	Innu Tribe
-WAM	league_of_cambrai	WAM	Wampanoag Tribe
+WAM	league_of_cambrai	WMG	Wopanaak Tribe
 AGQ	league_of_cambrai	WSK	Algonquin Tribe
 JMN	league_of_cambrai	JMN	Kingdom of Jan Mayen
 ROM	league_of_cambrai	ROM	Roman Empire
@@ -4263,7 +4263,7 @@ HAB	eighty_years_war	HAB	Austrian Empire
 HAM	eighty_years_war	HAM	Free City of Hamburg
 HAN	eighty_years_war	HAN	Kingdom of Hanover
 HES	eighty_years_war	HES	County of Hesse
-HLR	eighty_years_war	HLR	Holy Roman Empire
+HLR	eighty_years_war	HRE	Holy Rome
 KLE	eighty_years_war	KLE	County of Cleves
 KOL	eighty_years_war	KOL	Prince-Archbishopric of Cologne
 LAU	eighty_years_war	SAX	County of Saxe-Lauenburg
@@ -4300,7 +4300,7 @@ AUH	eighty_years_war	AUH	Austro-Hungarian Empire
 GMA	eighty_years_war	GMA	Kingdom of Great Moravia
 ARA	eighty_years_war	ARA	Kingdom of Aragon
 CAS	eighty_years_war	CAS_castile_leon	Kingdom of Castile
-CAT	eighty_years_war	ARA	Kingdom of Catalonia
+CAT	eighty_years_war	CAT_sitges	Kingdom of Catalonia
 GRA	eighty_years_war	GRA	Nasrid Emirate of Granada
 NAV	eighty_years_war	NAV	Kingdom of Navarre
 POR	eighty_years_war	POR_renaissance	Kingdom of Portugal
@@ -4333,7 +4333,7 @@ VEN	eighty_years_war	VEN_peace	Serene Republic of Venice
 MFA	eighty_years_war	MFA	County of Montferrat
 LUC	eighty_years_war	LUC	Republic of Lucca
 LAN	eighty_years_war	FLO	Republic of Florence
-JAI	eighty_years_war	JAI	Duchy of Malta
+JAI	eighty_years_war	MTX	Duchy of Malta
 BRB	eighty_years_war	BRB	Duchy of Brabant
 FLA	eighty_years_war	FLA	Duchy of Flanders
 FRI	eighty_years_war	FRI	Republic of Frisia
@@ -4422,7 +4422,7 @@ MOR	eighty_years_war	MOR	Saadi Sultanate of Morocco
 TRP	eighty_years_war	TRP	Sultanate of Tripoli
 TUN	eighty_years_war	TUN	Hafsid Sultanate of Tunis
 EGY	eighty_years_war	EGY	Sultanate of Egypt
-KBA	eighty_years_war	KBA	Malikate of Kabylia
+KBA	eighty_years_war	AIT	Malikate of Ait Abbas
 TFL	eighty_years_war	TFL	Malikate of Tafilalt
 SOS	eighty_years_war	SOS	Emirate of Sus
 TLC	eighty_years_war	TLE	Zayyanid Emirate of Tlemcen
@@ -4441,7 +4441,7 @@ BUK	eighty_years_war	BUK	Sultanate of Bukhara
 AFG	eighty_years_war	TIK	Timurid Emirate of Kabul
 KHO	eighty_years_war	TIG	Timurid Emirate of Nīshāpūr
 PER	eighty_years_war	IRA	Persian Empire
-ERS	eighty_years_war	ERS	Shahdom of Eranshahr
+ERS	eighty_years_war	ERA	Shahdom of Ērānšahr
 QAR	eighty_years_war	QAR	Sultanate of Qara Qoyunlu
 TIM	eighty_years_war	TIM	Timurid Empire
 TRS	eighty_years_war	TIS	Timurid Emirate of Samarqand
@@ -4456,7 +4456,7 @@ SIS	eighty_years_war	MIH	Malikate of the Sistan
 BPI	eighty_years_war	BIP	Sheikhdom of Biya-pas
 FRS	eighty_years_war	TIF	Timurid Emirate of Shīrāz
 KRM	eighty_years_war	KRM	Sheikhdom of Kerman
-YZD	eighty_years_war	YZD	Sheikhdom of Yazd
+YZD	eighty_years_war	MZF	Sheikhdom of the Yazd
 ISF	eighty_years_war	TIP	Sheikhdom of Isfahān
 TBR	eighty_years_war	TBR	Sheikhdom of Tabriz
 BSR	eighty_years_war	BSR	Emirate of Basra
@@ -4722,7 +4722,7 @@ BND	eighty_years_war	BND	Princedom of Bundelkhand
 CEY	eighty_years_war	KTE	Kingdom of Kotte
 JSL	eighty_years_war	JSL	Princedom of Jaisalmer
 KAC	eighty_years_war	DIM	Chiefdom of Dimasa
-KMT	eighty_years_war	KMT	Princedom of Koch
+KMT	eighty_years_war	KMA	Princedom of Kamata
 KGR	eighty_years_war	KGR	Princedom of Kangra
 KAT	eighty_years_war	KUT	Chiefdom of Kutch
 KOC	eighty_years_war	PDU	Princedom of Cochin
@@ -4736,7 +4736,7 @@ JFN	eighty_years_war	JFN	Princedom of Jaffna
 PTA	eighty_years_war	PTA	Kingdom of Patiala
 GHR	eighty_years_war	GWL	Princedom of Garhwal
 CHD	eighty_years_war	CHD	Chiefdom of Chanda
-NGP	eighty_years_war	NGP	Chiefdom of Jharkhand
+NGP	eighty_years_war	KKR	Chiefdom of Khokhra
 JAJ	eighty_years_war	JAJ	Nawabate of Habsan
 TRT	eighty_years_war	ONW	Princedom of Tirhuti
 CMP	eighty_years_war	CMP	Princedom of Rewa Kantha
@@ -4761,7 +4761,7 @@ SBP	eighty_years_war	SBP	Chiefdom of Sambalpur
 PTT	eighty_years_war	PTN	Chiefdom of Patna
 RTT	eighty_years_war	RTP	Chiefdom of Ratanpur
 KLH	eighty_years_war	KLH	Chiefdom of Kalahandi
-KJH	eighty_years_war	KJH	Chiefdom of Keonhjar
+KJH	eighty_years_war	KJA	Chiefdom of Keonjhar
 PRD	eighty_years_war	PRD	Chiefdom of Parlakhimidi
 JPR	eighty_years_war	JPO	Chiefdom of Nandapur
 SRG	eighty_years_war	SRG	Chiefdom of Surguja
@@ -4790,14 +4790,14 @@ MSA	eighty_years_war	MSA	Sultanate of Malaya
 HIN	eighty_years_war	HIN	Hindustani Empire
 ABE	eighty_years_war	SOK	Abenaki Tribe
 APA	eighty_years_war	APA	Apache Tribe
-ASI	eighty_years_war	ASI	Assiniboine Tribe
+ASI	eighty_years_war	NDA	Nakoda Tribe
 BLA	eighty_years_war	BLA	Blackfoot Tribe
 CAD	eighty_years_war	KDW	Kadawdaachuh Tribe
 CHI	eighty_years_war	CHS	Chickasha Tribe
 CHO	eighty_years_war	CHC	Chahta Tribe
 CHY	eighty_years_war	TTS	Cheyenne Tribe
 COM	eighty_years_war	COM	Comanche Tribe
-FOX	eighty_years_war	FOX	Fox Tribe
+FOX	eighty_years_war	MSK	Meskawki Tribe
 ILL	eighty_years_war	ILL	Illiniwek Tribe
 LEN	eighty_years_war	LEN	Lenape Tribe
 MAH	eighty_years_war	MCN	Mahiyan Tribe
@@ -4810,7 +4810,7 @@ OTT	eighty_years_war	ODW	Ottawa Tribe
 PAW	eighty_years_war	PAW	Pawnee Tribe
 PEQ	eighty_years_war	PQT	Pequot Tribe
 PIM	eighty_years_war	PIM	Akimel O'odham Tribe
-POT	eighty_years_war	POT	Potawatomi Tribe
+POT	eighty_years_war	BDK	Bodewadomik Tribe
 POW	eighty_years_war	TSN	Powhatan Tribe
 PUE	eighty_years_war	PUE	Pueblo Tribe
 SHO	eighty_years_war	SHO	Shoshone Tribe
@@ -4822,7 +4822,7 @@ BON	eighty_years_war	BON	Tribal Kingdom of Bonoman
 DAH	eighty_years_war	DAH	Tribal Kingdom of Dahomey
 DGB	eighty_years_war	DGB	Tribal Kingdom of Dagbon
 FUL	eighty_years_war	FUL	Tribal Kingdom of Great Fulo
-JNN	eighty_years_war	JNN	Sultanate of Jenné
+JNN	eighty_years_war	DJN	Sultanate of D'Jenné
 KAN	eighty_years_war	KAN	Tribal Kingdom of Kano
 KBU	eighty_years_war	KAB	Sultanate of Kaabu
 KNG	eighty_years_war	KNG	Sultanate of Kong
@@ -4832,7 +4832,7 @@ NUP	eighty_years_war	NUP	Sultanate of Nupe
 TMB	eighty_years_war	TMB	Sultanate of Timbuktu
 YAO	eighty_years_war	MNE	Sultanate of Yao
 YAT	eighty_years_war	YAT	Tribal Kingdom of Yatenga
-ZAF	eighty_years_war	ZAF	Sultanate of Macina
+ZAF	eighty_years_war	MSQ	Sultanate of Macina
 ZZZ	eighty_years_war	ZZZ	Tribal Kingdom of Zazzau
 NDO	eighty_years_war	NDO	Chiefdom of Ndongo
 AVA	eighty_years_war	AVV	Kingdom of Ava
@@ -4900,7 +4900,7 @@ MPC	eighty_years_war	MPC	Mapuche Tribe
 MCA	eighty_years_war	ZIP	Tribal Kingdom of Muisca
 QTO	eighty_years_war	QTO	Tribal Kingdom of Quito
 CJA	eighty_years_war	CJA	Tribal Kingdom of Cajamarca
-HJA	eighty_years_war	HJA	Tribal Kingdom of Huyla
+HJA	eighty_years_war	HUA	Tribal Kingdom of Huaylas
 PTG	eighty_years_war	POT	Potiguara Tribe
 TPQ	eighty_years_war	TPQ	Tupiniquim Tribe
 TPA	eighty_years_war	TPA	Tupinamba Tribe
@@ -4973,11 +4973,11 @@ BAM	eighty_years_war	BAM	Prince-Bishopric of Bamberg
 RUP	eighty_years_war	RUP	County of Ruppin
 LPP	eighty_years_war	LPP	County of Lippe
 PAD	eighty_years_war	PDB	Prince-Bishopric of Paderborn
-CLB	eighty_years_war	CLB	County of Calenberg
+CLB	eighty_years_war	CBG	County of Brunswick-Calenberg
 DWT	eighty_years_war	DWT	Republic of Donauwörth
 OSN	eighty_years_war	OSN	Prince-Bishopric of Osnabrück
 VRN	eighty_years_war	VER	Republic of Verona
-COB	eighty_years_war	COB	County of Coburg
+COB	eighty_years_war	CBR	County of Coburg
 LOT	eighty_years_war	LOT	Kingdom of Lotharingia
 PGA	eighty_years_war	PEA	Republic of Perugia
 TTS	eighty_years_war	TWS	Kingdom of the Two Sicilies
@@ -5083,7 +5083,7 @@ MSG	eighty_years_war	MSG	Missisage Tribe
 WCY	eighty_years_war	WCY	Wichiyena Tribe
 LAK	eighty_years_war	LKT	Lakota Tribe
 INN	eighty_years_war	INN	Innu Tribe
-WAM	eighty_years_war	WAM	Wampanoag Tribe
+WAM	eighty_years_war	WMG	Wopanaak Tribe
 AGQ	eighty_years_war	WSK	Algonquin Tribe
 JMN	eighty_years_war	JMN	Kingdom of Jan Mayen
 ROM	eighty_years_war	ROM	Roman Empire
@@ -5292,7 +5292,7 @@ HAB	thirty_years_war	HAB	Austrian Empire
 HAM	thirty_years_war	HAM	Free City of Hamburg
 HAN	thirty_years_war	HAN	Kingdom of Hanover
 HES	thirty_years_war	HES	County of Hesse
-HLR	thirty_years_war	HLR	Holy Roman Empire
+HLR	thirty_years_war	HRE	Holy Rome
 KLE	thirty_years_war	KLE	County of Cleves
 KOL	thirty_years_war	KOL	Prince-Archbishopric of Cologne
 LAU	thirty_years_war	SAX	County of Saxe-Lauenburg
@@ -5329,7 +5329,7 @@ AUH	thirty_years_war	AUH	Austro-Hungarian Empire
 GMA	thirty_years_war	GMA	Kingdom of Great Moravia
 ARA	thirty_years_war	ARA	Kingdom of Aragon
 CAS	thirty_years_war	CAS_castile_leon	Kingdom of Castile
-CAT	thirty_years_war	ARA	Kingdom of Catalonia
+CAT	thirty_years_war	CAT_sitges	Kingdom of Catalonia
 GRA	thirty_years_war	GRA	Nasrid Emirate of Granada
 NAV	thirty_years_war	NAV	Kingdom of Navarre
 POR	thirty_years_war	POR_renaissance	Kingdom of Portugal
@@ -5362,7 +5362,7 @@ VEN	thirty_years_war	VEN_peace	Serene Republic of Venice
 MFA	thirty_years_war	MFA	County of Montferrat
 LUC	thirty_years_war	LUC	Republic of Lucca
 LAN	thirty_years_war	FLO	Republic of Florence
-JAI	thirty_years_war	JAI	Duchy of Malta
+JAI	thirty_years_war	MTX	Duchy of Malta
 BRB	thirty_years_war	BRB	Duchy of Brabant
 FLA	thirty_years_war	FLA	Duchy of Flanders
 FRI	thirty_years_war	FRI	Republic of Frisia
@@ -5451,7 +5451,7 @@ MOR	thirty_years_war	MOR	Saadi Sultanate of Morocco
 TRP	thirty_years_war	TRP	Grand Republic of Tripoli
 TUN	thirty_years_war	TUN	Republic of Tunis
 EGY	thirty_years_war	EGY	Sultanate of Egypt
-KBA	thirty_years_war	KBA	Malikate of Kabylia
+KBA	thirty_years_war	AIT	Malikate of Ait Abbas
 TFL	thirty_years_war	TFL	Malikate of Tafilalt
 SOS	thirty_years_war	SOS	Emirate of Sus
 TLC	thirty_years_war	TLE	Zayyanid Emirate of Tlemcen
@@ -5470,7 +5470,7 @@ BUK	thirty_years_war	BUK	Sultanate of Bukhara
 AFG	thirty_years_war	TIK	Timurid Emirate of Kabul
 KHO	thirty_years_war	TIG	Timurid Emirate of Nīshāpūr
 PER	thirty_years_war	IRA	Persian Empire
-ERS	thirty_years_war	ERS	Shahdom of Eranshahr
+ERS	thirty_years_war	ERA	Shahdom of Ērānšahr
 QAR	thirty_years_war	QAR	Sultanate of Qara Qoyunlu
 TIM	thirty_years_war	TIM	Timurid Empire
 TRS	thirty_years_war	TIS	Timurid Emirate of Samarqand
@@ -5485,7 +5485,7 @@ SIS	thirty_years_war	MIH	Malikate of the Sistan
 BPI	thirty_years_war	BIP	Sheikhdom of Biya-pas
 FRS	thirty_years_war	TIF	Timurid Emirate of Shīrāz
 KRM	thirty_years_war	KRM	Sheikhdom of Kerman
-YZD	thirty_years_war	YZD	Sheikhdom of Yazd
+YZD	thirty_years_war	MZF	Sheikhdom of the Yazd
 ISF	thirty_years_war	TIP	Sheikhdom of Isfahān
 TBR	thirty_years_war	TBR	Sheikhdom of Tabriz
 BSR	thirty_years_war	BSR	Emirate of Basra
@@ -5751,7 +5751,7 @@ BND	thirty_years_war	BND	Princedom of Bundelkhand
 CEY	thirty_years_war	KTE	Kingdom of Kotte
 JSL	thirty_years_war	JSL	Princedom of Jaisalmer
 KAC	thirty_years_war	DIM	Chiefdom of Dimasa
-KMT	thirty_years_war	KMT	Princedom of Koch
+KMT	thirty_years_war	KMA	Princedom of Kamata
 KGR	thirty_years_war	KGR	Princedom of Kangra
 KAT	thirty_years_war	KUT	Chiefdom of Kutch
 KOC	thirty_years_war	PDU	Princedom of Cochin
@@ -5765,7 +5765,7 @@ JFN	thirty_years_war	JFN	Princedom of Jaffna
 PTA	thirty_years_war	PTA	Kingdom of Patiala
 GHR	thirty_years_war	GWL	Princedom of Garhwal
 CHD	thirty_years_war	CHD	Chiefdom of Chanda
-NGP	thirty_years_war	NGP	Chiefdom of Jharkhand
+NGP	thirty_years_war	KKR	Chiefdom of Khokhra
 JAJ	thirty_years_war	JAJ	Nawabate of Habsan
 TRT	thirty_years_war	ONW	Princedom of Tirhuti
 CMP	thirty_years_war	CMP	Princedom of Rewa Kantha
@@ -5790,7 +5790,7 @@ SBP	thirty_years_war	SBP	Chiefdom of Sambalpur
 PTT	thirty_years_war	PTN	Chiefdom of Patna
 RTT	thirty_years_war	RTP	Chiefdom of Ratanpur
 KLH	thirty_years_war	KLH	Chiefdom of Kalahandi
-KJH	thirty_years_war	KJH	Chiefdom of Keonhjar
+KJH	thirty_years_war	KJA	Chiefdom of Keonjhar
 PRD	thirty_years_war	PRD	Chiefdom of Parlakhimidi
 JPR	thirty_years_war	JPO	Chiefdom of Nandapur
 SRG	thirty_years_war	SRG	Chiefdom of Surguja
@@ -5819,14 +5819,14 @@ MSA	thirty_years_war	MSA	Sultanate of Malaya
 HIN	thirty_years_war	HIN	Hindustani Empire
 ABE	thirty_years_war	SOK	Abenaki Tribe
 APA	thirty_years_war	APA	Apache Tribe
-ASI	thirty_years_war	ASI	Assiniboine Tribe
+ASI	thirty_years_war	NDA	Nakoda Tribe
 BLA	thirty_years_war	BLA	Blackfoot Tribe
 CAD	thirty_years_war	KDW	Kadawdaachuh Tribe
 CHI	thirty_years_war	CHS	Chickasha Tribe
 CHO	thirty_years_war	CHC	Chahta Tribe
 CHY	thirty_years_war	TTS	Cheyenne Tribe
 COM	thirty_years_war	COM	Comanche Tribe
-FOX	thirty_years_war	FOX	Fox Tribe
+FOX	thirty_years_war	MSK	Meskawki Tribe
 ILL	thirty_years_war	ILL	Illiniwek Tribe
 LEN	thirty_years_war	LEN	Lenape Tribe
 MAH	thirty_years_war	MCN	Mahiyan Tribe
@@ -5839,7 +5839,7 @@ OTT	thirty_years_war	ODW	Ottawa Tribe
 PAW	thirty_years_war	PAW	Pawnee Tribe
 PEQ	thirty_years_war	PQT	Pequot Tribe
 PIM	thirty_years_war	PIM	Akimel O'odham Tribe
-POT	thirty_years_war	POT	Potawatomi Tribe
+POT	thirty_years_war	BDK	Bodewadomik Tribe
 POW	thirty_years_war	TSN	Powhatan Tribe
 PUE	thirty_years_war	PUE	Pueblo Tribe
 SHO	thirty_years_war	SHO	Shoshone Tribe
@@ -5851,7 +5851,7 @@ BON	thirty_years_war	BON	Tribal Kingdom of Bonoman
 DAH	thirty_years_war	DAH	Tribal Kingdom of Dahomey
 DGB	thirty_years_war	DGB	Tribal Kingdom of Dagbon
 FUL	thirty_years_war	FUL	Tribal Kingdom of Great Fulo
-JNN	thirty_years_war	JNN	Sultanate of Jenné
+JNN	thirty_years_war	DJN	Sultanate of D'Jenné
 KAN	thirty_years_war	KAN	Tribal Kingdom of Kano
 KBU	thirty_years_war	KAB	Sultanate of Kaabu
 KNG	thirty_years_war	KNG	Sultanate of Kong
@@ -5861,7 +5861,7 @@ NUP	thirty_years_war	NUP	Sultanate of Nupe
 TMB	thirty_years_war	TMB	Grand Republic of Timbuktu
 YAO	thirty_years_war	MNE	Sultanate of Yao
 YAT	thirty_years_war	YAT	Tribal Kingdom of Yatenga
-ZAF	thirty_years_war	ZAF	Sultanate of Macina
+ZAF	thirty_years_war	MSQ	Sultanate of Macina
 ZZZ	thirty_years_war	ZZZ	Tribal Kingdom of Zazzau
 NDO	thirty_years_war	NDO	Chiefdom of Ndongo
 AVA	thirty_years_war	AVV	Kingdom of Ava
@@ -5929,7 +5929,7 @@ MPC	thirty_years_war	MPC	Mapuche Tribe
 MCA	thirty_years_war	ZIP	Tribal Kingdom of Muisca
 QTO	thirty_years_war	QTO	Tribal Kingdom of Quito
 CJA	thirty_years_war	CJA	Tribal Kingdom of Cajamarca
-HJA	thirty_years_war	HJA	Tribal Kingdom of Huyla
+HJA	thirty_years_war	HUA	Tribal Kingdom of Huaylas
 PTG	thirty_years_war	POT	Potiguara Tribe
 TPQ	thirty_years_war	TPQ	Tupiniquim Tribe
 TPA	thirty_years_war	TPA	Tupinamba Tribe
@@ -6002,11 +6002,11 @@ BAM	thirty_years_war	BAM	Prince-Bishopric of Bamberg
 RUP	thirty_years_war	RUP	County of Ruppin
 LPP	thirty_years_war	LPP	County of Lippe
 PAD	thirty_years_war	PDB	Prince-Bishopric of Paderborn
-CLB	thirty_years_war	CLB	County of Calenberg
+CLB	thirty_years_war	CBG	County of Brunswick-Calenberg
 DWT	thirty_years_war	DWT	Republic of Donauwörth
 OSN	thirty_years_war	OSN	Prince-Bishopric of Osnabrück
 VRN	thirty_years_war	VER	Republic of Verona
-COB	thirty_years_war	COB	County of Coburg
+COB	thirty_years_war	CBR	County of Coburg
 LOT	thirty_years_war	LOT	Kingdom of Lotharingia
 PGA	thirty_years_war	PEA	Republic of Perugia
 TTS	thirty_years_war	TWS	Kingdom of the Two Sicilies
@@ -6112,7 +6112,7 @@ MSG	thirty_years_war	MSG	Missisage Tribe
 WCY	thirty_years_war	WCY	Wichiyena Tribe
 LAK	thirty_years_war	LKT	Lakota Tribe
 INN	thirty_years_war	INN	Innu Tribe
-WAM	thirty_years_war	WAM	Wampanoag Tribe
+WAM	thirty_years_war	WMG	Wopanaak Tribe
 AGQ	thirty_years_war	WSK	Algonquin Tribe
 JMN	thirty_years_war	JMN	Kingdom of Jan Mayen
 ROM	thirty_years_war	ROM	Roman Empire
@@ -6321,7 +6321,7 @@ HAB	spanish_succession	HAB	Austrian Empire
 HAM	spanish_succession	HAM	Free City of Hamburg
 HAN	spanish_succession	HAN	Kingdom of Hanover
 HES	spanish_succession	HES	County of Hesse
-HLR	spanish_succession	HLR	Holy Roman Empire
+HLR	spanish_succession	HRE	Holy Rome
 KLE	spanish_succession	KLE	County of Cleves
 KOL	spanish_succession	KOL	Prince-Archbishopric of Cologne
 LAU	spanish_succession	SAX	County of Saxe-Lauenburg
@@ -6358,7 +6358,7 @@ AUH	spanish_succession	AUH	Austro-Hungarian Empire
 GMA	spanish_succession	GMA	Kingdom of Great Moravia
 ARA	spanish_succession	ARA	Kingdom of Aragon
 CAS	spanish_succession	CAS_castile_leon	Kingdom of Castile
-CAT	spanish_succession	ARA	Kingdom of Catalonia
+CAT	spanish_succession	CAT_sitges	Kingdom of Catalonia
 GRA	spanish_succession	GRA	Nasrid Emirate of Granada
 NAV	spanish_succession	NAV	Kingdom of Navarre
 POR	spanish_succession	POR	Kingdom of Portugal
@@ -6391,7 +6391,7 @@ VEN	spanish_succession	VEN_peace	Serene Republic of Venice
 MFA	spanish_succession	MFA	County of Montferrat
 LUC	spanish_succession	LUC	Republic of Lucca
 LAN	spanish_succession	FLO	Republic of Florence
-JAI	spanish_succession	JAI	Duchy of Malta
+JAI	spanish_succession	MTX	Duchy of Malta
 BRB	spanish_succession	BRB	Duchy of Brabant
 FLA	spanish_succession	FLA	Duchy of Flanders
 FRI	spanish_succession	FRI	Republic of Frisia
@@ -6480,7 +6480,7 @@ MOR	spanish_succession	MOR	Sultanate of Morocco
 TRP	spanish_succession	TRP	Grand Republic of Tripoli
 TUN	spanish_succession	TUN	Emirate of Tunis
 EGY	spanish_succession	EGY	Sultanate of Egypt
-KBA	spanish_succession	KBA	Malikate of Kabylia
+KBA	spanish_succession	AIT	Malikate of Ait Abbas
 TFL	spanish_succession	TFL	Malikate of Tafilalt
 SOS	spanish_succession	SOS	Emirate of Sus
 TLC	spanish_succession	TLE	Zayyanid Emirate of Tlemcen
@@ -6499,7 +6499,7 @@ BUK	spanish_succession	BUK	Sultanate of Bukhara
 AFG	spanish_succession	TIK	Timurid Emirate of Kabul
 KHO	spanish_succession	TIG	Timurid Emirate of Nīshāpūr
 PER	spanish_succession	IRA	Persian Empire
-ERS	spanish_succession	ERS	Shahdom of Eranshahr
+ERS	spanish_succession	ERA	Shahdom of Ērānšahr
 QAR	spanish_succession	QAR	Sultanate of Qara Qoyunlu
 TIM	spanish_succession	TIM	Timurid Empire
 TRS	spanish_succession	TIS	Timurid Emirate of Samarqand
@@ -6514,7 +6514,7 @@ SIS	spanish_succession	MIH	Malikate of the Sistan
 BPI	spanish_succession	BIP	Sheikhdom of Biya-pas
 FRS	spanish_succession	TIF	Timurid Emirate of Shīrāz
 KRM	spanish_succession	KRM	Sheikhdom of Kerman
-YZD	spanish_succession	YZD	Sheikhdom of Yazd
+YZD	spanish_succession	MZF	Sheikhdom of the Yazd
 ISF	spanish_succession	TIP	Sheikhdom of Isfahān
 TBR	spanish_succession	TBR	Sheikhdom of Tabriz
 BSR	spanish_succession	BSR	Emirate of Basra
@@ -6780,7 +6780,7 @@ BND	spanish_succession	BND	Princedom of Bundelkhand
 CEY	spanish_succession	KTE	Kingdom of Kotte
 JSL	spanish_succession	JSL	Princedom of Jaisalmer
 KAC	spanish_succession	DIM	Chiefdom of Dimasa
-KMT	spanish_succession	KMT	Princedom of Koch
+KMT	spanish_succession	KMA	Princedom of Kamata
 KGR	spanish_succession	KGR	Princedom of Kangra
 KAT	spanish_succession	KUT	Chiefdom of Kutch
 KOC	spanish_succession	PDU	Princedom of Cochin
@@ -6794,7 +6794,7 @@ JFN	spanish_succession	JFN	Princedom of Jaffna
 PTA	spanish_succession	PTA	Kingdom of Patiala
 GHR	spanish_succession	GWL	Princedom of Garhwal
 CHD	spanish_succession	CHD	Chiefdom of Chanda
-NGP	spanish_succession	NGP	Chiefdom of Jharkhand
+NGP	spanish_succession	KKR	Chiefdom of Khokhra
 JAJ	spanish_succession	JAJ	Nawabate of Habsan
 TRT	spanish_succession	ONW	Princedom of Tirhuti
 CMP	spanish_succession	CMP	Princedom of Rewa Kantha
@@ -6819,7 +6819,7 @@ SBP	spanish_succession	SBP	Chiefdom of Sambalpur
 PTT	spanish_succession	PTN	Chiefdom of Patna
 RTT	spanish_succession	RTP	Chiefdom of Ratanpur
 KLH	spanish_succession	KLH	Chiefdom of Kalahandi
-KJH	spanish_succession	KJH	Chiefdom of Keonhjar
+KJH	spanish_succession	KJA	Chiefdom of Keonjhar
 PRD	spanish_succession	PRD	Chiefdom of Parlakhimidi
 JPR	spanish_succession	JPO	Chiefdom of Nandapur
 SRG	spanish_succession	SRG	Chiefdom of Surguja
@@ -6848,14 +6848,14 @@ MSA	spanish_succession	MSA	Sultanate of Malaya
 HIN	spanish_succession	HIN	Hindustani Empire
 ABE	spanish_succession	SOK	Abenaki Tribe
 APA	spanish_succession	APA	Apache Tribe
-ASI	spanish_succession	ASI	Assiniboine Tribe
+ASI	spanish_succession	NDA	Nakoda Tribe
 BLA	spanish_succession	BLA	Blackfoot Tribe
 CAD	spanish_succession	KDW	Kadawdaachuh Tribe
 CHI	spanish_succession	CHS	Chickasha Tribe
 CHO	spanish_succession	CHC	Chahta Tribe
 CHY	spanish_succession	TTS	Cheyenne Tribe
 COM	spanish_succession	COM	Comanche Tribe
-FOX	spanish_succession	FOX	Fox Tribe
+FOX	spanish_succession	MSK	Meskawki Tribe
 ILL	spanish_succession	ILL	Illiniwek Tribe
 LEN	spanish_succession	LEN	Lenape Tribe
 MAH	spanish_succession	MCN	Mahiyan Tribe
@@ -6868,7 +6868,7 @@ OTT	spanish_succession	ODW	Ottawa Tribe
 PAW	spanish_succession	PAW	Pawnee Tribe
 PEQ	spanish_succession	PQT	Pequot Tribe
 PIM	spanish_succession	PIM	Akimel O'odham Tribe
-POT	spanish_succession	POT	Potawatomi Tribe
+POT	spanish_succession	BDK	Bodewadomik Tribe
 POW	spanish_succession	TSN	Powhatan Tribe
 PUE	spanish_succession	PUE	Pueblo Tribe
 SHO	spanish_succession	SHO	Shoshone Tribe
@@ -6880,7 +6880,7 @@ BON	spanish_succession	BON	Tribal Kingdom of Bonoman
 DAH	spanish_succession	DAH	Tribal Kingdom of Dahomey
 DGB	spanish_succession	DGB	Tribal Kingdom of Dagbon
 FUL	spanish_succession	FUL	Tribal Kingdom of Great Fulo
-JNN	spanish_succession	JNN	Sultanate of Jenné
+JNN	spanish_succession	DJN	Sultanate of D'Jenné
 KAN	spanish_succession	KAN	Tribal Kingdom of Kano
 KBU	spanish_succession	KAB	Sultanate of Kaabu
 KNG	spanish_succession	KNG	Sultanate of Kong
@@ -6890,7 +6890,7 @@ NUP	spanish_succession	NUP	Sultanate of Nupe
 TMB	spanish_succession	TMB	Grand Republic of Timbuktu
 YAO	spanish_succession	MNE	Sultanate of Yao
 YAT	spanish_succession	YAT	Tribal Kingdom of Yatenga
-ZAF	spanish_succession	ZAF	Sultanate of Macina
+ZAF	spanish_succession	MSQ	Sultanate of Macina
 ZZZ	spanish_succession	ZZZ	Tribal Kingdom of Zazzau
 NDO	spanish_succession	NDO	Chiefdom of Ndongo
 AVA	spanish_succession	AVV	Kingdom of Ava
@@ -6958,7 +6958,7 @@ MPC	spanish_succession	MPC	Mapuche Tribe
 MCA	spanish_succession	ZIP	Tribal Kingdom of Muisca
 QTO	spanish_succession	QTO	Tribal Kingdom of Quito
 CJA	spanish_succession	CJA	Tribal Kingdom of Cajamarca
-HJA	spanish_succession	HJA	Tribal Kingdom of Huyla
+HJA	spanish_succession	HUA	Tribal Kingdom of Huaylas
 PTG	spanish_succession	POT	Potiguara Tribe
 TPQ	spanish_succession	TPQ	Tupiniquim Tribe
 TPA	spanish_succession	TPA	Tupinamba Tribe
@@ -7031,11 +7031,11 @@ BAM	spanish_succession	BAM	Prince-Bishopric of Bamberg
 RUP	spanish_succession	RUP	County of Ruppin
 LPP	spanish_succession	LPP	County of Lippe
 PAD	spanish_succession	PDB	Prince-Bishopric of Paderborn
-CLB	spanish_succession	CLB	County of Calenberg
+CLB	spanish_succession	CBG	County of Brunswick-Calenberg
 DWT	spanish_succession	DWT	Republic of Donauwörth
 OSN	spanish_succession	OSN	Prince-Bishopric of Osnabrück
 VRN	spanish_succession	VER	Republic of Verona
-COB	spanish_succession	COB	County of Coburg
+COB	spanish_succession	CBR	County of Coburg
 LOT	spanish_succession	LOT	Kingdom of Lotharingia
 PGA	spanish_succession	PEA	Republic of Perugia
 TTS	spanish_succession	TWS	Kingdom of the Two Sicilies
@@ -7141,7 +7141,7 @@ MSG	spanish_succession	MSG	Missisage Tribe
 WCY	spanish_succession	WCY	Wichiyena Tribe
 LAK	spanish_succession	LKT	Lakota Tribe
 INN	spanish_succession	INN	Innu Tribe
-WAM	spanish_succession	WAM	Wampanoag Tribe
+WAM	spanish_succession	WMG	Wopanaak Tribe
 AGQ	spanish_succession	WSK	Algonquin Tribe
 JMN	spanish_succession	JMN	Kingdom of Jan Mayen
 ROM	spanish_succession	ROM	Roman Empire
@@ -7350,7 +7350,7 @@ HAB	quadruple_alliance	HAB	Austrian Empire
 HAM	quadruple_alliance	HAM	Free City of Hamburg
 HAN	quadruple_alliance	HAN	Kingdom of Hanover
 HES	quadruple_alliance	HES	County of Hesse
-HLR	quadruple_alliance	HLR	Holy Roman Empire
+HLR	quadruple_alliance	HRE	Holy Rome
 KLE	quadruple_alliance	KLE	County of Cleves
 KOL	quadruple_alliance	KOL	Prince-Archbishopric of Cologne
 LAU	quadruple_alliance	SAX	County of Saxe-Lauenburg
@@ -7387,7 +7387,7 @@ AUH	quadruple_alliance	AUH	Austro-Hungarian Empire
 GMA	quadruple_alliance	GMA	Kingdom of Great Moravia
 ARA	quadruple_alliance	ARA	Kingdom of Aragon
 CAS	quadruple_alliance	CAS_castile_leon	Kingdom of Castile
-CAT	quadruple_alliance	ARA	Kingdom of Catalonia
+CAT	quadruple_alliance	CAT_sitges	Kingdom of Catalonia
 GRA	quadruple_alliance	GRA	Nasrid Emirate of Granada
 NAV	quadruple_alliance	NAV	Kingdom of Navarre
 POR	quadruple_alliance	POR	Kingdom of Portugal
@@ -7420,7 +7420,7 @@ VEN	quadruple_alliance	VEN_peace	Serene Republic of Venice
 MFA	quadruple_alliance	MFA	County of Montferrat
 LUC	quadruple_alliance	LUC	Republic of Lucca
 LAN	quadruple_alliance	FLO	Republic of Florence
-JAI	quadruple_alliance	JAI	Duchy of Malta
+JAI	quadruple_alliance	MTX	Duchy of Malta
 BRB	quadruple_alliance	BRB	Duchy of Brabant
 FLA	quadruple_alliance	FLA	Duchy of Flanders
 FRI	quadruple_alliance	FRI	Republic of Frisia
@@ -7509,7 +7509,7 @@ MOR	quadruple_alliance	MOR	Sultanate of Morocco
 TRP	quadruple_alliance	TRP	Sultanate of Tripoli
 TUN	quadruple_alliance	TUN	Emirate of Tunis
 EGY	quadruple_alliance	EGY	Sultanate of Egypt
-KBA	quadruple_alliance	KBA	Malikate of Kabylia
+KBA	quadruple_alliance	AIT	Malikate of Ait Abbas
 TFL	quadruple_alliance	TFL	Malikate of Tafilalt
 SOS	quadruple_alliance	SOS	Emirate of Sus
 TLC	quadruple_alliance	TLE	Zayyanid Emirate of Tlemcen
@@ -7528,7 +7528,7 @@ BUK	quadruple_alliance	BUK	Sultanate of Bukhara
 AFG	quadruple_alliance	TIK	Sheikhdom of Kabul
 KHO	quadruple_alliance	TIG	Timurid Emirate of Nīshāpūr
 PER	quadruple_alliance	IRA	Persian Empire
-ERS	quadruple_alliance	ERS	Shahdom of Eranshahr
+ERS	quadruple_alliance	ERA	Shahdom of Ērānšahr
 QAR	quadruple_alliance	QAR	Sultanate of Qara Qoyunlu
 TIM	quadruple_alliance	TIM	Timurid Empire
 TRS	quadruple_alliance	TIS	Timurid Emirate of Samarqand
@@ -7543,7 +7543,7 @@ SIS	quadruple_alliance	MIH	Malikate of the Sistan
 BPI	quadruple_alliance	BIP	Sheikhdom of Biya-pas
 FRS	quadruple_alliance	TIF	Timurid Emirate of Shīrāz
 KRM	quadruple_alliance	KRM	Sheikhdom of Kerman
-YZD	quadruple_alliance	YZD	Sheikhdom of Yazd
+YZD	quadruple_alliance	MZF	Sheikhdom of the Yazd
 ISF	quadruple_alliance	TIP	Sheikhdom of Isfahān
 TBR	quadruple_alliance	TBR	Sheikhdom of Tabriz
 BSR	quadruple_alliance	BSR	Emirate of Basra
@@ -7809,7 +7809,7 @@ BND	quadruple_alliance	BND	Princedom of Bundelkhand
 CEY	quadruple_alliance	KTE	Kingdom of Kotte
 JSL	quadruple_alliance	JSL	Kingdom of Jaisalmer
 KAC	quadruple_alliance	DIM	Chiefdom of Dimasa
-KMT	quadruple_alliance	KMT	Princedom of Koch
+KMT	quadruple_alliance	KMA	Princedom of Kamata
 KGR	quadruple_alliance	KGR	Princedom of Kangra
 KAT	quadruple_alliance	KUT	Chiefdom of Kutch
 KOC	quadruple_alliance	PDU	Princedom of Cochin
@@ -7823,7 +7823,7 @@ JFN	quadruple_alliance	JFN	Princedom of Jaffna
 PTA	quadruple_alliance	PTA	Kingdom of Patiala
 GHR	quadruple_alliance	GWL	Princedom of Garhwal
 CHD	quadruple_alliance	CHD	Chiefdom of Chanda
-NGP	quadruple_alliance	NGP	Chiefdom of Jharkhand
+NGP	quadruple_alliance	KKR	Chiefdom of Khokhra
 JAJ	quadruple_alliance	JAJ	Nawabate of Habsan
 TRT	quadruple_alliance	ONW	Princedom of Tirhuti
 CMP	quadruple_alliance	CMP	Princedom of Rewa Kantha
@@ -7848,7 +7848,7 @@ SBP	quadruple_alliance	SBP	Chiefdom of Sambalpur
 PTT	quadruple_alliance	PTN	Chiefdom of Patna
 RTT	quadruple_alliance	RTP	Chiefdom of Ratanpur
 KLH	quadruple_alliance	KLH	Chiefdom of Kalahandi
-KJH	quadruple_alliance	KJH	Chiefdom of Keonhjar
+KJH	quadruple_alliance	KJA	Chiefdom of Keonjhar
 PRD	quadruple_alliance	PRD	Chiefdom of Parlakhimidi
 JPR	quadruple_alliance	JPO	Chiefdom of Nandapur
 SRG	quadruple_alliance	SRG	Chiefdom of Surguja
@@ -7877,14 +7877,14 @@ MSA	quadruple_alliance	MSA	Sultanate of Malaya
 HIN	quadruple_alliance	HIN	Hindustani Empire
 ABE	quadruple_alliance	SOK	Abenaki Tribe
 APA	quadruple_alliance	APA	Apache Tribe
-ASI	quadruple_alliance	ASI	Assiniboine Tribe
+ASI	quadruple_alliance	NDA	Nakoda Tribe
 BLA	quadruple_alliance	BLA	Blackfoot Tribe
 CAD	quadruple_alliance	KDW	Kadawdaachuh Tribe
 CHI	quadruple_alliance	CHS	Chickasha Tribe
 CHO	quadruple_alliance	CHC	Chahta Tribe
 CHY	quadruple_alliance	TTS	Cheyenne Tribe
 COM	quadruple_alliance	COM	Comanche Tribe
-FOX	quadruple_alliance	FOX	Fox Tribe
+FOX	quadruple_alliance	MSK	Meskawki Tribe
 ILL	quadruple_alliance	ILL	Illiniwek Tribe
 LEN	quadruple_alliance	LEN	Lenape Tribe
 MAH	quadruple_alliance	MCN	Mahiyan Tribe
@@ -7897,7 +7897,7 @@ OTT	quadruple_alliance	ODW	Ottawa Tribe
 PAW	quadruple_alliance	PAW	Pawnee Tribe
 PEQ	quadruple_alliance	PQT	Pequot Tribe
 PIM	quadruple_alliance	PIM	Akimel O'odham Tribe
-POT	quadruple_alliance	POT	Potawatomi Tribe
+POT	quadruple_alliance	BDK	Bodewadomik Tribe
 POW	quadruple_alliance	TSN	Powhatan Tribe
 PUE	quadruple_alliance	PUE	Pueblo Tribe
 SHO	quadruple_alliance	SHO	Shoshone Tribe
@@ -7909,7 +7909,7 @@ BON	quadruple_alliance	BON	Tribal Kingdom of Bonoman
 DAH	quadruple_alliance	DAH	Tribal Kingdom of Dahomey
 DGB	quadruple_alliance	DGB	Tribal Kingdom of Dagbon
 FUL	quadruple_alliance	FUL	Tribal Kingdom of Great Fulo
-JNN	quadruple_alliance	JNN	Sultanate of Jenné
+JNN	quadruple_alliance	DJN	Sultanate of D'Jenné
 KAN	quadruple_alliance	KAN	Tribal Kingdom of Kano
 KBU	quadruple_alliance	KAB	Sultanate of Kaabu
 KNG	quadruple_alliance	KNG	Sultanate of Kong
@@ -7919,7 +7919,7 @@ NUP	quadruple_alliance	NUP	Sultanate of Nupe
 TMB	quadruple_alliance	TMB	Grand Republic of Timbuktu
 YAO	quadruple_alliance	MNE	Sultanate of Yao
 YAT	quadruple_alliance	YAT	Tribal Kingdom of Yatenga
-ZAF	quadruple_alliance	ZAF	Sultanate of Macina
+ZAF	quadruple_alliance	MSQ	Sultanate of Macina
 ZZZ	quadruple_alliance	ZZZ	Tribal Kingdom of Zazzau
 NDO	quadruple_alliance	NDO	Chiefdom of Ndongo
 AVA	quadruple_alliance	AVV	Kingdom of Ava
@@ -7987,7 +7987,7 @@ MPC	quadruple_alliance	MPC	Mapuche Tribe
 MCA	quadruple_alliance	ZIP	Tribal Kingdom of Muisca
 QTO	quadruple_alliance	QTO	Tribal Kingdom of Quito
 CJA	quadruple_alliance	CJA	Tribal Kingdom of Cajamarca
-HJA	quadruple_alliance	HJA	Tribal Kingdom of Huyla
+HJA	quadruple_alliance	HUA	Tribal Kingdom of Huaylas
 PTG	quadruple_alliance	POT	Potiguara Tribe
 TPQ	quadruple_alliance	TPQ	Tupiniquim Tribe
 TPA	quadruple_alliance	TPA	Tupinamba Tribe
@@ -8060,11 +8060,11 @@ BAM	quadruple_alliance	BAM	Prince-Bishopric of Bamberg
 RUP	quadruple_alliance	RUP	County of Ruppin
 LPP	quadruple_alliance	LPP	County of Lippe
 PAD	quadruple_alliance	PDB	Prince-Bishopric of Paderborn
-CLB	quadruple_alliance	CLB	County of Calenberg
+CLB	quadruple_alliance	CBG	County of Brunswick-Calenberg
 DWT	quadruple_alliance	DWT	Republic of Donauwörth
 OSN	quadruple_alliance	OSN	Prince-Bishopric of Osnabrück
 VRN	quadruple_alliance	VER	Republic of Verona
-COB	quadruple_alliance	COB	County of Coburg
+COB	quadruple_alliance	CBR	County of Coburg
 LOT	quadruple_alliance	LOT	Kingdom of Lotharingia
 PGA	quadruple_alliance	PEA	Republic of Perugia
 TTS	quadruple_alliance	TWS	Kingdom of the Two Sicilies
@@ -8170,7 +8170,7 @@ MSG	quadruple_alliance	MSG	Missisage Tribe
 WCY	quadruple_alliance	WCY	Wichiyena Tribe
 LAK	quadruple_alliance	LKT	Lakota Tribe
 INN	quadruple_alliance	INN	Innu Tribe
-WAM	quadruple_alliance	WAM	Wampanoag Tribe
+WAM	quadruple_alliance	WMG	Wopanaak Tribe
 AGQ	quadruple_alliance	WSK	Algonquin Tribe
 JMN	quadruple_alliance	JMN	Kingdom of Jan Mayen
 ROM	quadruple_alliance	ROM	Roman Empire
@@ -8379,7 +8379,7 @@ HAB	seven_years_war	HAB	Austrian Empire
 HAM	seven_years_war	HAM	Free City of Hamburg
 HAN	seven_years_war	HAN	Kingdom of Hanover
 HES	seven_years_war	HES	County of Hesse
-HLR	seven_years_war	HLR	Holy Roman Empire
+HLR	seven_years_war	HRE	Holy Rome
 KLE	seven_years_war	KLE	County of Cleves
 KOL	seven_years_war	KOL	Prince-Archbishopric of Cologne
 LAU	seven_years_war	SAX	County of Saxe-Lauenburg
@@ -8416,7 +8416,7 @@ AUH	seven_years_war	AUH	Austro-Hungarian Empire
 GMA	seven_years_war	GMA	Kingdom of Great Moravia
 ARA	seven_years_war	ARA	Kingdom of Aragon
 CAS	seven_years_war	CAS_castile_leon	Kingdom of Castile
-CAT	seven_years_war	ARA	Kingdom of Catalonia
+CAT	seven_years_war	CAT_sitges	Kingdom of Catalonia
 GRA	seven_years_war	GRA	Nasrid Emirate of Granada
 NAV	seven_years_war	NAV	Kingdom of Navarre
 POR	seven_years_war	POR	Kingdom of Portugal
@@ -8449,7 +8449,7 @@ VEN	seven_years_war	VEN_peace	Serene Republic of Venice
 MFA	seven_years_war	MFA	County of Montferrat
 LUC	seven_years_war	LUC	Republic of Lucca
 LAN	seven_years_war	FLO	Republic of Florence
-JAI	seven_years_war	JAI	Duchy of Malta
+JAI	seven_years_war	MTX	Duchy of Malta
 BRB	seven_years_war	BRB	Duchy of Brabant
 FLA	seven_years_war	FLA	Duchy of Flanders
 FRI	seven_years_war	FRI	Republic of Frisia
@@ -8538,7 +8538,7 @@ MOR	seven_years_war	MOR	Sultanate of Morocco
 TRP	seven_years_war	TRP	Sultanate of Tripoli
 TUN	seven_years_war	TUN	Emirate of Tunis
 EGY	seven_years_war	EGY	Sultanate of Egypt
-KBA	seven_years_war	KBA	Malikate of Kabylia
+KBA	seven_years_war	AIT	Malikate of Ait Abbas
 TFL	seven_years_war	TFL	Malikate of Tafilalt
 SOS	seven_years_war	SOS	Emirate of Sus
 TLC	seven_years_war	TLE	Zayyanid Emirate of Tlemcen
@@ -8557,7 +8557,7 @@ BUK	seven_years_war	BUK	Sultanate of Bukhara
 AFG	seven_years_war	TIK	Sheikhdom of Kabul
 KHO	seven_years_war	TIG	Sheikhdom of Nīshāpūr
 PER	seven_years_war	IRA	Persian Empire
-ERS	seven_years_war	ERS	Shahdom of Eranshahr
+ERS	seven_years_war	ERA	Shahdom of Ērānšahr
 QAR	seven_years_war	QAR	Sultanate of Qara Qoyunlu
 TIM	seven_years_war	TIM	Timurid Empire
 TRS	seven_years_war	TIS	Timurid Emirate of Samarqand
@@ -8572,7 +8572,7 @@ SIS	seven_years_war	MIH	Malikate of the Sistan
 BPI	seven_years_war	BIP	Sheikhdom of Biya-pas
 FRS	seven_years_war	TIF	Timurid Emirate of Shīrāz
 KRM	seven_years_war	KRM	Sheikhdom of Kerman
-YZD	seven_years_war	YZD	Sheikhdom of Yazd
+YZD	seven_years_war	MZF	Sheikhdom of the Yazd
 ISF	seven_years_war	TIP	Sheikhdom of Isfahān
 TBR	seven_years_war	TBR	Sheikhdom of Tabriz
 BSR	seven_years_war	BSR	Emirate of Basra
@@ -8838,7 +8838,7 @@ BND	seven_years_war	BND	Princedom of Bundelkhand
 CEY	seven_years_war	KTE	Kingdom of Kotte
 JSL	seven_years_war	JSL	Kingdom of Jaisalmer
 KAC	seven_years_war	DIM	Chiefdom of Dimasa
-KMT	seven_years_war	KMT	Princedom of Koch
+KMT	seven_years_war	KMA	Princedom of Kamata
 KGR	seven_years_war	KGR	Princedom of Kangra
 KAT	seven_years_war	KUT	Chiefdom of Kutch
 KOC	seven_years_war	PDU	Princedom of Cochin
@@ -8852,7 +8852,7 @@ JFN	seven_years_war	JFN	Princedom of Jaffna
 PTA	seven_years_war	PTA	Kingdom of Patiala
 GHR	seven_years_war	GWL	Princedom of Garhwal
 CHD	seven_years_war	CHD	Chiefdom of Chanda
-NGP	seven_years_war	NGP	Chiefdom of Jharkhand
+NGP	seven_years_war	KKR	Chiefdom of Khokhra
 JAJ	seven_years_war	JAJ	Nawabate of Habsan
 TRT	seven_years_war	ONW	Princedom of Tirhuti
 CMP	seven_years_war	CMP	Princedom of Rewa Kantha
@@ -8877,7 +8877,7 @@ SBP	seven_years_war	SBP	Chiefdom of Sambalpur
 PTT	seven_years_war	PTN	Chiefdom of Patna
 RTT	seven_years_war	RTP	Chiefdom of Ratanpur
 KLH	seven_years_war	KLH	Chiefdom of Kalahandi
-KJH	seven_years_war	KJH	Chiefdom of Keonhjar
+KJH	seven_years_war	KJA	Chiefdom of Keonjhar
 PRD	seven_years_war	PRD	Chiefdom of Parlakhimidi
 JPR	seven_years_war	JPO	Chiefdom of Nandapur
 SRG	seven_years_war	SRG	Chiefdom of Surguja
@@ -8906,14 +8906,14 @@ MSA	seven_years_war	MSA	Sultanate of Malaya
 HIN	seven_years_war	HIN	Hindustani Empire
 ABE	seven_years_war	SOK	Abenaki Tribe
 APA	seven_years_war	APA	Apache Tribe
-ASI	seven_years_war	ASI	Assiniboine Tribe
+ASI	seven_years_war	NDA	Nakoda Tribe
 BLA	seven_years_war	BLA	Blackfoot Tribe
 CAD	seven_years_war	KDW	Kadawdaachuh Tribe
 CHI	seven_years_war	CHS	Chickasha Tribe
 CHO	seven_years_war	CHC	Chahta Tribe
 CHY	seven_years_war	TTS	Cheyenne Tribe
 COM	seven_years_war	COM	Comanche Tribe
-FOX	seven_years_war	FOX	Fox Tribe
+FOX	seven_years_war	MSK	Meskawki Tribe
 ILL	seven_years_war	ILL	Illiniwek Tribe
 LEN	seven_years_war	LEN	Lenape Tribe
 MAH	seven_years_war	MCN	Mahiyan Tribe
@@ -8926,7 +8926,7 @@ OTT	seven_years_war	ODW	Ottawa Tribe
 PAW	seven_years_war	PAW	Pawnee Tribe
 PEQ	seven_years_war	PQT	Pequot Tribe
 PIM	seven_years_war	PIM	Akimel O'odham Tribe
-POT	seven_years_war	POT	Potawatomi Tribe
+POT	seven_years_war	BDK	Bodewadomik Tribe
 POW	seven_years_war	TSN	Powhatan Tribe
 PUE	seven_years_war	PUE	Pueblo Tribe
 SHO	seven_years_war	SHO	Shoshone Tribe
@@ -8938,7 +8938,7 @@ BON	seven_years_war	BON	Tribal Kingdom of Bonoman
 DAH	seven_years_war	DAH	Tribal Kingdom of Dahomey
 DGB	seven_years_war	DGB	Tribal Kingdom of Dagbon
 FUL	seven_years_war	FUL	Tribal Kingdom of Great Fulo
-JNN	seven_years_war	JNN	Sultanate of Jenné
+JNN	seven_years_war	DJN	Sultanate of D'Jenné
 KAN	seven_years_war	KAN	Tribal Kingdom of Kano
 KBU	seven_years_war	KAB	Sultanate of Kaabu
 KNG	seven_years_war	KNG	Sultanate of Kong
@@ -8948,7 +8948,7 @@ NUP	seven_years_war	NUP	Sultanate of Nupe
 TMB	seven_years_war	TMB	Grand Republic of Timbuktu
 YAO	seven_years_war	MNE	Sultanate of Yao
 YAT	seven_years_war	YAT	Tribal Kingdom of Yatenga
-ZAF	seven_years_war	ZAF	Sultanate of Macina
+ZAF	seven_years_war	MSQ	Sultanate of Macina
 ZZZ	seven_years_war	ZZZ	Tribal Kingdom of Zazzau
 NDO	seven_years_war	NDO	Chiefdom of Ndongo
 AVA	seven_years_war	AVV	Kingdom of Ava
@@ -9016,7 +9016,7 @@ MPC	seven_years_war	MPC	Mapuche Tribe
 MCA	seven_years_war	ZIP	Tribal Kingdom of Muisca
 QTO	seven_years_war	QTO	Tribal Kingdom of Quito
 CJA	seven_years_war	CJA	Tribal Kingdom of Cajamarca
-HJA	seven_years_war	HJA	Tribal Kingdom of Huyla
+HJA	seven_years_war	HUA	Tribal Kingdom of Huaylas
 PTG	seven_years_war	POT	Potiguara Tribe
 TPQ	seven_years_war	TPQ	Tupiniquim Tribe
 TPA	seven_years_war	TPA	Tupinamba Tribe
@@ -9089,11 +9089,11 @@ BAM	seven_years_war	BAM	Prince-Bishopric of Bamberg
 RUP	seven_years_war	RUP	County of Ruppin
 LPP	seven_years_war	LPP	County of Lippe
 PAD	seven_years_war	PDB	Prince-Bishopric of Paderborn
-CLB	seven_years_war	CLB	County of Calenberg
+CLB	seven_years_war	CBG	County of Brunswick-Calenberg
 DWT	seven_years_war	DWT	Republic of Donauwörth
 OSN	seven_years_war	OSN	Prince-Bishopric of Osnabrück
 VRN	seven_years_war	VER	Republic of Verona
-COB	seven_years_war	COB	County of Coburg
+COB	seven_years_war	CBR	County of Coburg
 LOT	seven_years_war	LOT	Kingdom of Lotharingia
 PGA	seven_years_war	PEA	Republic of Perugia
 TTS	seven_years_war	TWS	Kingdom of the Two Sicilies
@@ -9199,7 +9199,7 @@ MSG	seven_years_war	MSG	Missisage Tribe
 WCY	seven_years_war	WCY	Wichiyena Tribe
 LAK	seven_years_war	LKT	Lakota Tribe
 INN	seven_years_war	INN	Innu Tribe
-WAM	seven_years_war	WAM	Wampanoag Tribe
+WAM	seven_years_war	WMG	Wopanaak Tribe
 AGQ	seven_years_war	WSK	Algonquin Tribe
 JMN	seven_years_war	JMN	Kingdom of Jan Mayen
 ROM	seven_years_war	ROM	Roman Empire
@@ -9408,7 +9408,7 @@ HAB	american_independence	HAB	Austrian Empire
 HAM	american_independence	HAM	Free City of Hamburg
 HAN	american_independence	HAN	Kingdom of Hanover
 HES	american_independence	HES	County of Hesse
-HLR	american_independence	HLR	Holy Roman Empire
+HLR	american_independence	HRE	Holy Rome
 KLE	american_independence	KLE	County of Cleves
 KOL	american_independence	KOL	Prince-Archbishopric of Cologne
 LAU	american_independence	SAX	County of Saxe-Lauenburg
@@ -9445,7 +9445,7 @@ AUH	american_independence	AUH	Austro-Hungarian Empire
 GMA	american_independence	GMA	Kingdom of Great Moravia
 ARA	american_independence	ARA	Kingdom of Aragon
 CAS	american_independence	CAS_castile_leon	Kingdom of Castile
-CAT	american_independence	ARA	Kingdom of Catalonia
+CAT	american_independence	CAT_sitges	Kingdom of Catalonia
 GRA	american_independence	GRA	Nasrid Emirate of Granada
 NAV	american_independence	NAV	Kingdom of Navarre
 POR	american_independence	POR	Kingdom of Portugal
@@ -9478,7 +9478,7 @@ VEN	american_independence	VEN_peace	Serene Republic of Venice
 MFA	american_independence	MFA	County of Montferrat
 LUC	american_independence	LUC	Republic of Lucca
 LAN	american_independence	FLO	Republic of Florence
-JAI	american_independence	JAI	Duchy of Malta
+JAI	american_independence	MTX	Duchy of Malta
 BRB	american_independence	BRB	Duchy of Brabant
 FLA	american_independence	FLA	Duchy of Flanders
 FRI	american_independence	FRI	Republic of Frisia
@@ -9567,7 +9567,7 @@ MOR	american_independence	MOR	Sultanate of Morocco
 TRP	american_independence	TRP	Sultanate of Tripoli
 TUN	american_independence	TUN	Emirate of Tunis
 EGY	american_independence	EGY	Sultanate of Egypt
-KBA	american_independence	KBA	Malikate of Kabylia
+KBA	american_independence	AIT	Malikate of Ait Abbas
 TFL	american_independence	TFL	Malikate of Tafilalt
 SOS	american_independence	SOS	Emirate of Sus
 TLC	american_independence	TLE	Zayyanid Emirate of Tlemcen
@@ -9586,7 +9586,7 @@ BUK	american_independence	BUK	Sultanate of Bukhara
 AFG	american_independence	TIK	Sheikhdom of Kabul
 KHO	american_independence	TIG	Sheikhdom of Nīshāpūr
 PER	american_independence	IRA	Persian Empire
-ERS	american_independence	ERS	Shahdom of Eranshahr
+ERS	american_independence	ERA	Shahdom of Ērānšahr
 QAR	american_independence	QAR	Sultanate of Qara Qoyunlu
 TIM	american_independence	TIM	Timurid Empire
 TRS	american_independence	TIS	Timurid Emirate of Samarqand
@@ -9601,7 +9601,7 @@ SIS	american_independence	MIH	Malikate of the Sistan
 BPI	american_independence	BIP	Sheikhdom of Biya-pas
 FRS	american_independence	TIF	Timurid Emirate of Shīrāz
 KRM	american_independence	KRM	Sheikhdom of Kerman
-YZD	american_independence	YZD	Sheikhdom of Yazd
+YZD	american_independence	MZF	Sheikhdom of the Yazd
 ISF	american_independence	TIP	Sheikhdom of Isfahān
 TBR	american_independence	TBR	Sheikhdom of Tabriz
 BSR	american_independence	BSR	Emirate of Basra
@@ -9867,7 +9867,7 @@ BND	american_independence	BND	Princedom of Bundelkhand
 CEY	american_independence	KTE	Kingdom of Kotte
 JSL	american_independence	JSL	Kingdom of Jaisalmer
 KAC	american_independence	DIM	Chiefdom of Dimasa
-KMT	american_independence	KMT	Princedom of Koch
+KMT	american_independence	KMA	Princedom of Kamata
 KGR	american_independence	KGR	Princedom of Kangra
 KAT	american_independence	KUT	Chiefdom of Kutch
 KOC	american_independence	PDU	Princedom of Cochin
@@ -9881,7 +9881,7 @@ JFN	american_independence	JFN	Princedom of Jaffna
 PTA	american_independence	PTA	Kingdom of Patiala
 GHR	american_independence	GWL	Princedom of Garhwal
 CHD	american_independence	CHD	Chiefdom of Chanda
-NGP	american_independence	NGP	Chiefdom of Jharkhand
+NGP	american_independence	KKR	Chiefdom of Khokhra
 JAJ	american_independence	JAJ	Nawabate of Habsan
 TRT	american_independence	ONW	Princedom of Tirhuti
 CMP	american_independence	CMP	Princedom of Rewa Kantha
@@ -9906,7 +9906,7 @@ SBP	american_independence	SBP	Chiefdom of Sambalpur
 PTT	american_independence	PTN	Chiefdom of Patna
 RTT	american_independence	RTP	Chiefdom of Ratanpur
 KLH	american_independence	KLH	Chiefdom of Kalahandi
-KJH	american_independence	KJH	Chiefdom of Keonhjar
+KJH	american_independence	KJA	Chiefdom of Keonjhar
 PRD	american_independence	PRD	Chiefdom of Parlakhimidi
 JPR	american_independence	JPO	Chiefdom of Nandapur
 SRG	american_independence	SRG	Chiefdom of Surguja
@@ -9935,14 +9935,14 @@ MSA	american_independence	MSA	Sultanate of Malaya
 HIN	american_independence	HIN	Hindustani Empire
 ABE	american_independence	SOK	Abenaki Tribe
 APA	american_independence	APA	Apache Tribe
-ASI	american_independence	ASI	Assiniboine Tribe
+ASI	american_independence	NDA	Nakoda Tribe
 BLA	american_independence	BLA	Blackfoot Tribe
 CAD	american_independence	KDW	Kadawdaachuh Tribe
 CHI	american_independence	CHS	Chickasha Tribe
 CHO	american_independence	CHC	Chahta Tribe
 CHY	american_independence	TTS	Cheyenne Tribe
 COM	american_independence	COM	Comanche Tribe
-FOX	american_independence	FOX	Fox Tribe
+FOX	american_independence	MSK	Meskawki Tribe
 ILL	american_independence	ILL	Illiniwek Tribe
 LEN	american_independence	LEN	Lenape Tribe
 MAH	american_independence	MCN	Mahiyan Tribe
@@ -9955,7 +9955,7 @@ OTT	american_independence	ODW	Ottawa Tribe
 PAW	american_independence	PAW	Pawnee Tribe
 PEQ	american_independence	PQT	Pequot Tribe
 PIM	american_independence	PIM	Akimel O'odham Tribe
-POT	american_independence	POT	Potawatomi Tribe
+POT	american_independence	BDK	Bodewadomik Tribe
 POW	american_independence	TSN	Powhatan Tribe
 PUE	american_independence	PUE	Pueblo Tribe
 SHO	american_independence	SHO	Shoshone Tribe
@@ -9967,7 +9967,7 @@ BON	american_independence	BON	Tribal Kingdom of Bonoman
 DAH	american_independence	DAH	Tribal Kingdom of Dahomey
 DGB	american_independence	DGB	Tribal Kingdom of Dagbon
 FUL	american_independence	FUL	Sultanate of Great Fulo
-JNN	american_independence	JNN	Sultanate of Jenné
+JNN	american_independence	DJN	Sultanate of D'Jenné
 KAN	american_independence	KAN	Tribal Kingdom of Kano
 KBU	american_independence	KAB	Sultanate of Kaabu
 KNG	american_independence	KNG	Sultanate of Kong
@@ -9977,7 +9977,7 @@ NUP	american_independence	NUP	Sultanate of Nupe
 TMB	american_independence	TMB	Grand Republic of Timbuktu
 YAO	american_independence	MNE	Sultanate of Yao
 YAT	american_independence	YAT	Tribal Kingdom of Yatenga
-ZAF	american_independence	ZAF	Sultanate of Macina
+ZAF	american_independence	MSQ	Sultanate of Macina
 ZZZ	american_independence	ZZZ	Tribal Kingdom of Zazzau
 NDO	american_independence	NDO	Chiefdom of Ndongo
 AVA	american_independence	AVV	Kingdom of Ava
@@ -10045,7 +10045,7 @@ MPC	american_independence	MPC	Mapuche Tribe
 MCA	american_independence	ZIP	Tribal Kingdom of Muisca
 QTO	american_independence	QTO	Tribal Kingdom of Quito
 CJA	american_independence	CJA	Tribal Kingdom of Cajamarca
-HJA	american_independence	HJA	Tribal Kingdom of Huyla
+HJA	american_independence	HUA	Tribal Kingdom of Huaylas
 PTG	american_independence	POT	Potiguara Tribe
 TPQ	american_independence	TPQ	Tupiniquim Tribe
 TPA	american_independence	TPA	Tupinamba Tribe
@@ -10118,11 +10118,11 @@ BAM	american_independence	BAM	Prince-Bishopric of Bamberg
 RUP	american_independence	RUP	County of Ruppin
 LPP	american_independence	LPP	County of Lippe
 PAD	american_independence	PDB	Prince-Bishopric of Paderborn
-CLB	american_independence	CLB	County of Calenberg
+CLB	american_independence	CBG	County of Brunswick-Calenberg
 DWT	american_independence	DWT	Republic of Donauwörth
 OSN	american_independence	OSN	Prince-Bishopric of Osnabrück
 VRN	american_independence	VER	Republic of Verona
-COB	american_independence	COB	County of Coburg
+COB	american_independence	CBR	County of Coburg
 LOT	american_independence	LOT	Kingdom of Lotharingia
 PGA	american_independence	PEA	Republic of Perugia
 TTS	american_independence	TWS	Kingdom of the Two Sicilies
@@ -10228,7 +10228,7 @@ MSG	american_independence	MSG	Missisage Tribe
 WCY	american_independence	WCY	Wichiyena Tribe
 LAK	american_independence	LKT	Lakota Tribe
 INN	american_independence	INN	Innu Tribe
-WAM	american_independence	WAM	Wampanoag Tribe
+WAM	american_independence	WMG	Wopanaak Tribe
 AGQ	american_independence	WSK	Algonquin Tribe
 JMN	american_independence	JMN	Kingdom of Jan Mayen
 ROM	american_independence	ROM	Roman Empire
@@ -10437,7 +10437,7 @@ HAB	french_revolution	HAB	Austrian Empire
 HAM	french_revolution	HAM	Free City of Hamburg
 HAN	french_revolution	HAN	Kingdom of Hanover
 HES	french_revolution	HES	County of Hesse
-HLR	french_revolution	HLR	Holy Roman Empire
+HLR	french_revolution	HRE	Holy Rome
 KLE	french_revolution	KLE	County of Cleves
 KOL	french_revolution	KOL	Prince-Archbishopric of Cologne
 LAU	french_revolution	SAX	County of Saxe-Lauenburg
@@ -10474,7 +10474,7 @@ AUH	french_revolution	AUH	Austro-Hungarian Empire
 GMA	french_revolution	GMA	Kingdom of Great Moravia
 ARA	french_revolution	ARA	Kingdom of Aragon
 CAS	french_revolution	CAS_castile_leon	Kingdom of Castile
-CAT	french_revolution	ARA	Kingdom of Catalonia
+CAT	french_revolution	CAT_sitges	Kingdom of Catalonia
 GRA	french_revolution	GRA	Nasrid Emirate of Granada
 NAV	french_revolution	NAV	Kingdom of Navarre
 POR	french_revolution	POR	Kingdom of Portugal
@@ -10507,7 +10507,7 @@ VEN	french_revolution	VEN_peace	Serene Republic of Venice
 MFA	french_revolution	MFA	County of Montferrat
 LUC	french_revolution	LUC	Republic of Lucca
 LAN	french_revolution	FLO	Republic of Florence
-JAI	french_revolution	JAI	Duchy of Malta
+JAI	french_revolution	MTX	Duchy of Malta
 BRB	french_revolution	BRB	Duchy of Brabant
 FLA	french_revolution	FLA	Duchy of Flanders
 FRI	french_revolution	FRI	Republic of Frisia
@@ -10596,7 +10596,7 @@ MOR	french_revolution	MOR	Sultanate of Morocco
 TRP	french_revolution	TRP	Sultanate of Tripoli
 TUN	french_revolution	TUN	Emirate of Tunis
 EGY	french_revolution	EGY	Sultanate of Egypt
-KBA	french_revolution	KBA	Malikate of Kabylia
+KBA	french_revolution	AIT	Malikate of Ait Abbas
 TFL	french_revolution	TFL	Malikate of Tafilalt
 SOS	french_revolution	SOS	Emirate of Sus
 TLC	french_revolution	TLE	Zayyanid Emirate of Tlemcen
@@ -10615,7 +10615,7 @@ BUK	french_revolution	BUK	Sultanate of Bukhara
 AFG	french_revolution	TIK	Sheikhdom of Kabul
 KHO	french_revolution	TIG	Sheikhdom of Nīshāpūr
 PER	french_revolution	IRA	Persian Empire
-ERS	french_revolution	ERS	Shahdom of Eranshahr
+ERS	french_revolution	ERA	Shahdom of Ērānšahr
 QAR	french_revolution	QAR	Sultanate of Qara Qoyunlu
 TIM	french_revolution	TIM	Timurid Empire
 TRS	french_revolution	TIS	Timurid Emirate of Samarqand
@@ -10630,7 +10630,7 @@ SIS	french_revolution	MIH	Malikate of the Sistan
 BPI	french_revolution	BIP	Sheikhdom of Biya-pas
 FRS	french_revolution	TIF	Timurid Emirate of Shīrāz
 KRM	french_revolution	KRM	Sheikhdom of Kerman
-YZD	french_revolution	YZD	Sheikhdom of Yazd
+YZD	french_revolution	MZF	Sheikhdom of the Yazd
 ISF	french_revolution	TIP	Sheikhdom of Isfahān
 TBR	french_revolution	TBR	Sheikhdom of Tabriz
 BSR	french_revolution	BSR	Emirate of Basra
@@ -10896,7 +10896,7 @@ BND	french_revolution	BND	Princedom of Bundelkhand
 CEY	french_revolution	KTE	Kingdom of Kotte
 JSL	french_revolution	JSL	Kingdom of Jaisalmer
 KAC	french_revolution	DIM	Chiefdom of Dimasa
-KMT	french_revolution	KMT	Princedom of Koch
+KMT	french_revolution	KMA	Princedom of Kamata
 KGR	french_revolution	KGR	Princedom of Kangra
 KAT	french_revolution	KUT	Chiefdom of Kutch
 KOC	french_revolution	PDU	Princedom of Cochin
@@ -10910,7 +10910,7 @@ JFN	french_revolution	JFN	Princedom of Jaffna
 PTA	french_revolution	PTA	Kingdom of Patiala
 GHR	french_revolution	GWL	Princedom of Garhwal
 CHD	french_revolution	CHD	Chiefdom of Chanda
-NGP	french_revolution	NGP	Chiefdom of Jharkhand
+NGP	french_revolution	KKR	Chiefdom of Khokhra
 JAJ	french_revolution	JAJ	Nawabate of Habsan
 TRT	french_revolution	ONW	Princedom of Tirhuti
 CMP	french_revolution	CMP	Princedom of Rewa Kantha
@@ -10935,7 +10935,7 @@ SBP	french_revolution	SBP	Chiefdom of Sambalpur
 PTT	french_revolution	PTN	Chiefdom of Patna
 RTT	french_revolution	RTP	Chiefdom of Ratanpur
 KLH	french_revolution	KLH	Chiefdom of Kalahandi
-KJH	french_revolution	KJH	Chiefdom of Keonhjar
+KJH	french_revolution	KJA	Chiefdom of Keonjhar
 PRD	french_revolution	PRD	Chiefdom of Parlakhimidi
 JPR	french_revolution	JPO	Chiefdom of Nandapur
 SRG	french_revolution	SRG	Chiefdom of Surguja
@@ -10964,14 +10964,14 @@ MSA	french_revolution	MSA	Sultanate of Malaya
 HIN	french_revolution	HIN	Hindustani Empire
 ABE	french_revolution	SOK	Abenaki Tribe
 APA	french_revolution	APA	Apache Tribe
-ASI	french_revolution	ASI	Assiniboine Tribe
+ASI	french_revolution	NDA	Nakoda Tribe
 BLA	french_revolution	BLA	Blackfoot Tribe
 CAD	french_revolution	KDW	Kadawdaachuh Tribe
 CHI	french_revolution	CHS	Chickasha Tribe
 CHO	french_revolution	CHC	Chahta Tribe
 CHY	french_revolution	TTS	Cheyenne Tribe
 COM	french_revolution	COM	Comanche Tribe
-FOX	french_revolution	FOX	Fox Tribe
+FOX	french_revolution	MSK	Meskawki Tribe
 ILL	french_revolution	ILL	Illiniwek Tribe
 LEN	french_revolution	LEN	Lenape Tribe
 MAH	french_revolution	MCN	Mahiyan Tribe
@@ -10984,7 +10984,7 @@ OTT	french_revolution	ODW	Ottawa Tribe
 PAW	french_revolution	PAW	Pawnee Tribe
 PEQ	french_revolution	PQT	Pequot Tribe
 PIM	french_revolution	PIM	Akimel O'odham Tribe
-POT	french_revolution	POT	Potawatomi Tribe
+POT	french_revolution	BDK	Bodewadomik Tribe
 POW	french_revolution	TSN	Powhatan Tribe
 PUE	french_revolution	PUE	Pueblo Tribe
 SHO	french_revolution	SHO	Shoshone Tribe
@@ -10996,7 +10996,7 @@ BON	french_revolution	BON	Tribal Kingdom of Bonoman
 DAH	french_revolution	DAH	Tribal Kingdom of Dahomey
 DGB	french_revolution	DGB	Tribal Kingdom of Dagbon
 FUL	french_revolution	FUL	Sultanate of Great Fulo
-JNN	french_revolution	JNN	Sultanate of Jenné
+JNN	french_revolution	DJN	Sultanate of D'Jenné
 KAN	french_revolution	KAN	Tribal Kingdom of Kano
 KBU	french_revolution	KAB	Sultanate of Kaabu
 KNG	french_revolution	KNG	Sultanate of Kong
@@ -11006,7 +11006,7 @@ NUP	french_revolution	NUP	Sultanate of Nupe
 TMB	french_revolution	TMB	Grand Republic of Timbuktu
 YAO	french_revolution	MNE	Sultanate of Yao
 YAT	french_revolution	YAT	Tribal Kingdom of Yatenga
-ZAF	french_revolution	ZAF	Sultanate of Macina
+ZAF	french_revolution	MSQ	Sultanate of Macina
 ZZZ	french_revolution	ZZZ	Tribal Kingdom of Zazzau
 NDO	french_revolution	NDO	Chiefdom of Ndongo
 AVA	french_revolution	AVV	Kingdom of Ava
@@ -11074,7 +11074,7 @@ MPC	french_revolution	MPC	Mapuche Tribe
 MCA	french_revolution	ZIP	Tribal Kingdom of Muisca
 QTO	french_revolution	QTO	Tribal Kingdom of Quito
 CJA	french_revolution	CJA	Tribal Kingdom of Cajamarca
-HJA	french_revolution	HJA	Tribal Kingdom of Huyla
+HJA	french_revolution	HUA	Tribal Kingdom of Huaylas
 PTG	french_revolution	POT	Potiguara Tribe
 TPQ	french_revolution	TPQ	Tupiniquim Tribe
 TPA	french_revolution	TPA	Tupinamba Tribe
@@ -11147,11 +11147,11 @@ BAM	french_revolution	BAM	Prince-Bishopric of Bamberg
 RUP	french_revolution	RUP	County of Ruppin
 LPP	french_revolution	LPP	County of Lippe
 PAD	french_revolution	PDB	Prince-Bishopric of Paderborn
-CLB	french_revolution	CLB	County of Calenberg
+CLB	french_revolution	CBG	County of Brunswick-Calenberg
 DWT	french_revolution	DWT	Republic of Donauwörth
 OSN	french_revolution	OSN	Prince-Bishopric of Osnabrück
 VRN	french_revolution	VER	Republic of Verona
-COB	french_revolution	COB	County of Coburg
+COB	french_revolution	CBR	County of Coburg
 LOT	french_revolution	LOT	Kingdom of Lotharingia
 PGA	french_revolution	PEA	Republic of Perugia
 TTS	french_revolution	TWS	Kingdom of the Two Sicilies
@@ -11257,7 +11257,7 @@ MSG	french_revolution	MSG	Missisage Tribe
 WCY	french_revolution	WCY	Wichiyena Tribe
 LAK	french_revolution	LKT	Lakota Tribe
 INN	french_revolution	INN	Innu Tribe
-WAM	french_revolution	WAM	Wampanoag Tribe
+WAM	french_revolution	WMG	Wopanaak Tribe
 AGQ	french_revolution	WSK	Algonquin Tribe
 JMN	french_revolution	JMN	Kingdom of Jan Mayen
 ROM	french_revolution	ROM	Roman Empire
@@ -11466,7 +11466,7 @@ HAB	revolutionary_france	HAB	Austrian Empire
 HAM	revolutionary_france	HAM	Free City of Hamburg
 HAN	revolutionary_france	HAN	Kingdom of Hanover
 HES	revolutionary_france	HES	County of Hesse
-HLR	revolutionary_france	HLR	Holy Roman Empire
+HLR	revolutionary_france	HRE	Holy Rome
 KLE	revolutionary_france	KLE	County of Cleves
 KOL	revolutionary_france	KOL	Prince-Archbishopric of Cologne
 LAU	revolutionary_france	SAX	County of Saxe-Lauenburg
@@ -11503,7 +11503,7 @@ AUH	revolutionary_france	AUH	Austro-Hungarian Empire
 GMA	revolutionary_france	GMA	Kingdom of Great Moravia
 ARA	revolutionary_france	ARA	Kingdom of Aragon
 CAS	revolutionary_france	CAS_castile_leon	Kingdom of Castile
-CAT	revolutionary_france	ARA	Kingdom of Catalonia
+CAT	revolutionary_france	CAT_sitges	Kingdom of Catalonia
 GRA	revolutionary_france	GRA	Nasrid Emirate of Granada
 NAV	revolutionary_france	NAV	Kingdom of Navarre
 POR	revolutionary_france	POR	Kingdom of Portugal
@@ -11536,7 +11536,7 @@ VEN	revolutionary_france	VEN_peace	Serene Republic of Venice
 MFA	revolutionary_france	MFA	County of Montferrat
 LUC	revolutionary_france	LUC	Republic of Lucca
 LAN	revolutionary_france	FLO	Republic of Florence
-JAI	revolutionary_france	JAI	Duchy of Malta
+JAI	revolutionary_france	MTX	Duchy of Malta
 BRB	revolutionary_france	BRB	Duchy of Brabant
 FLA	revolutionary_france	FLA	Duchy of Flanders
 FRI	revolutionary_france	FRI	Republic of Frisia
@@ -11625,7 +11625,7 @@ MOR	revolutionary_france	MOR	Sultanate of Morocco
 TRP	revolutionary_france	TRP	Sultanate of Tripoli
 TUN	revolutionary_france	TUN	Emirate of Tunis
 EGY	revolutionary_france	EGY	Sultanate of Egypt
-KBA	revolutionary_france	KBA	Malikate of Kabylia
+KBA	revolutionary_france	AIT	Malikate of Ait Abbas
 TFL	revolutionary_france	TFL	Malikate of Tafilalt
 SOS	revolutionary_france	SOS	Emirate of Sus
 TLC	revolutionary_france	TLE	Zayyanid Emirate of Tlemcen
@@ -11644,7 +11644,7 @@ BUK	revolutionary_france	BUK	Sultanate of Bukhara
 AFG	revolutionary_france	TIK	Sheikhdom of Kabul
 KHO	revolutionary_france	TIG	Sheikhdom of Nīshāpūr
 PER	revolutionary_france	IRA	Persian Empire
-ERS	revolutionary_france	ERS	Shahdom of Eranshahr
+ERS	revolutionary_france	ERA	Shahdom of Ērānšahr
 QAR	revolutionary_france	QAR	Sultanate of Qara Qoyunlu
 TIM	revolutionary_france	TIM	Timurid Empire
 TRS	revolutionary_france	TIS	Timurid Emirate of Samarqand
@@ -11659,7 +11659,7 @@ SIS	revolutionary_france	MIH	Malikate of the Sistan
 BPI	revolutionary_france	BIP	Sheikhdom of Biya-pas
 FRS	revolutionary_france	TIF	Timurid Emirate of Shīrāz
 KRM	revolutionary_france	KRM	Sheikhdom of Kerman
-YZD	revolutionary_france	YZD	Sheikhdom of Yazd
+YZD	revolutionary_france	MZF	Sheikhdom of the Yazd
 ISF	revolutionary_france	TIP	Sheikhdom of Isfahān
 TBR	revolutionary_france	TBR	Sheikhdom of Tabriz
 BSR	revolutionary_france	BSR	Emirate of Basra
@@ -11925,7 +11925,7 @@ BND	revolutionary_france	BND	Princedom of Bundelkhand
 CEY	revolutionary_france	KTE	Kingdom of Kotte
 JSL	revolutionary_france	JSL	Kingdom of Jaisalmer
 KAC	revolutionary_france	DIM	Chiefdom of Dimasa
-KMT	revolutionary_france	KMT	Princedom of Koch
+KMT	revolutionary_france	KMA	Princedom of Kamata
 KGR	revolutionary_france	KGR	Princedom of Kangra
 KAT	revolutionary_france	KUT	Chiefdom of Kutch
 KOC	revolutionary_france	PDU	Princedom of Cochin
@@ -11939,7 +11939,7 @@ JFN	revolutionary_france	JFN	Princedom of Jaffna
 PTA	revolutionary_france	PTA	Kingdom of Patiala
 GHR	revolutionary_france	GWL	Princedom of Garhwal
 CHD	revolutionary_france	CHD	Chiefdom of Chanda
-NGP	revolutionary_france	NGP	Chiefdom of Jharkhand
+NGP	revolutionary_france	KKR	Chiefdom of Khokhra
 JAJ	revolutionary_france	JAJ	Nawabate of Habsan
 TRT	revolutionary_france	ONW	Princedom of Tirhuti
 CMP	revolutionary_france	CMP	Princedom of Rewa Kantha
@@ -11964,7 +11964,7 @@ SBP	revolutionary_france	SBP	Chiefdom of Sambalpur
 PTT	revolutionary_france	PTN	Chiefdom of Patna
 RTT	revolutionary_france	RTP	Chiefdom of Ratanpur
 KLH	revolutionary_france	KLH	Chiefdom of Kalahandi
-KJH	revolutionary_france	KJH	Chiefdom of Keonhjar
+KJH	revolutionary_france	KJA	Chiefdom of Keonjhar
 PRD	revolutionary_france	PRD	Chiefdom of Parlakhimidi
 JPR	revolutionary_france	JPO	Chiefdom of Nandapur
 SRG	revolutionary_france	SRG	Chiefdom of Surguja
@@ -11993,14 +11993,14 @@ MSA	revolutionary_france	MSA	Sultanate of Malaya
 HIN	revolutionary_france	HIN	Hindustani Empire
 ABE	revolutionary_france	SOK	Abenaki Tribe
 APA	revolutionary_france	APA	Apache Tribe
-ASI	revolutionary_france	ASI	Assiniboine Tribe
+ASI	revolutionary_france	NDA	Nakoda Tribe
 BLA	revolutionary_france	BLA	Blackfoot Tribe
 CAD	revolutionary_france	KDW	Kadawdaachuh Tribe
 CHI	revolutionary_france	CHS	Chickasha Tribe
 CHO	revolutionary_france	CHC	Chahta Tribe
 CHY	revolutionary_france	TTS	Cheyenne Tribe
 COM	revolutionary_france	COM	Comanche Tribe
-FOX	revolutionary_france	FOX	Fox Tribe
+FOX	revolutionary_france	MSK	Meskawki Tribe
 ILL	revolutionary_france	ILL	Illiniwek Tribe
 LEN	revolutionary_france	LEN	Lenape Tribe
 MAH	revolutionary_france	MCN	Mahiyan Tribe
@@ -12013,7 +12013,7 @@ OTT	revolutionary_france	ODW	Ottawa Tribe
 PAW	revolutionary_france	PAW	Pawnee Tribe
 PEQ	revolutionary_france	PQT	Pequot Tribe
 PIM	revolutionary_france	PIM	Akimel O'odham Tribe
-POT	revolutionary_france	POT	Potawatomi Tribe
+POT	revolutionary_france	BDK	Bodewadomik Tribe
 POW	revolutionary_france	TSN	Powhatan Tribe
 PUE	revolutionary_france	PUE	Pueblo Tribe
 SHO	revolutionary_france	SHO	Shoshone Tribe
@@ -12025,7 +12025,7 @@ BON	revolutionary_france	BON	Tribal Kingdom of Bonoman
 DAH	revolutionary_france	DAH	Tribal Kingdom of Dahomey
 DGB	revolutionary_france	DGB	Tribal Kingdom of Dagbon
 FUL	revolutionary_france	FUL	Sultanate of Great Fulo
-JNN	revolutionary_france	JNN	Sultanate of Jenné
+JNN	revolutionary_france	DJN	Sultanate of D'Jenné
 KAN	revolutionary_france	KAN	Tribal Kingdom of Kano
 KBU	revolutionary_france	KAB	Sultanate of Kaabu
 KNG	revolutionary_france	KNG	Sultanate of Kong
@@ -12035,7 +12035,7 @@ NUP	revolutionary_france	NUP	Sultanate of Nupe
 TMB	revolutionary_france	TMB	Grand Republic of Timbuktu
 YAO	revolutionary_france	MNE	Sultanate of Yao
 YAT	revolutionary_france	YAT	Tribal Kingdom of Yatenga
-ZAF	revolutionary_france	ZAF	Sultanate of Macina
+ZAF	revolutionary_france	MSQ	Sultanate of Macina
 ZZZ	revolutionary_france	ZZZ	Tribal Kingdom of Zazzau
 NDO	revolutionary_france	NDO	Chiefdom of Ndongo
 AVA	revolutionary_france	AVV	Kingdom of Ava
@@ -12103,7 +12103,7 @@ MPC	revolutionary_france	MPC	Mapuche Tribe
 MCA	revolutionary_france	ZIP	Tribal Kingdom of Muisca
 QTO	revolutionary_france	QTO	Tribal Kingdom of Quito
 CJA	revolutionary_france	CJA	Tribal Kingdom of Cajamarca
-HJA	revolutionary_france	HJA	Tribal Kingdom of Huyla
+HJA	revolutionary_france	HUA	Tribal Kingdom of Huaylas
 PTG	revolutionary_france	POT	Potiguara Tribe
 TPQ	revolutionary_france	TPQ	Tupiniquim Tribe
 TPA	revolutionary_france	TPA	Tupinamba Tribe
@@ -12176,11 +12176,11 @@ BAM	revolutionary_france	BAM	Prince-Bishopric of Bamberg
 RUP	revolutionary_france	RUP	County of Ruppin
 LPP	revolutionary_france	LPP	County of Lippe
 PAD	revolutionary_france	PDB	Prince-Bishopric of Paderborn
-CLB	revolutionary_france	CLB	County of Calenberg
+CLB	revolutionary_france	CBG	County of Brunswick-Calenberg
 DWT	revolutionary_france	DWT	Republic of Donauwörth
 OSN	revolutionary_france	OSN	Prince-Bishopric of Osnabrück
 VRN	revolutionary_france	VER	Republic of Verona
-COB	revolutionary_france	COB	County of Coburg
+COB	revolutionary_france	CBR	County of Coburg
 LOT	revolutionary_france	LOT	Kingdom of Lotharingia
 PGA	revolutionary_france	PEA	Republic of Perugia
 TTS	revolutionary_france	TWS	Kingdom of the Two Sicilies
@@ -12286,7 +12286,7 @@ MSG	revolutionary_france	MSG	Missisage Tribe
 WCY	revolutionary_france	WCY	Wichiyena Tribe
 LAK	revolutionary_france	LKT	Lakota Tribe
 INN	revolutionary_france	INN	Innu Tribe
-WAM	revolutionary_france	WAM	Wampanoag Tribe
+WAM	revolutionary_france	WMG	Wopanaak Tribe
 AGQ	revolutionary_france	WSK	Algonquin Tribe
 JMN	revolutionary_france	JMN	Kingdom of Jan Mayen
 ROM	revolutionary_france	ROM	Roman Empire

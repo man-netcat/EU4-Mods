@@ -1935,6 +1935,30 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_HAN
+
+	text = {
+		localisation_key = HAN_bicolor
+		trigger = {
+		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = HAN_bicolor_escutcheon
+		trigger = {
+		is_year = 1637
+		AND = { government = monarchy OR = { has_reform = absolutist_france_reform has_reform = absolutist_france_reform } }
+		}
+	}
+
+	text = {
+		localisation_key = HAN
+	}
+
+}
+
+defined_text = {
 	name = flag_HES
 
 	text = {

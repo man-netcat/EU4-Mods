@@ -1351,6 +1351,81 @@ defined_text = {
 }
 
 defined_text = {
+	name = KLM
+
+	text = {
+		localisation_key = KLM_ancient
+		trigger = {
+		OR = { culture_group = latin culture_group = french culture_group = iberian }
+		}
+	}
+
+	text = {
+		localisation_key = KLM_local
+	}
+
+}
+
+defined_text = {
+	name = ZAF
+
+	text = {
+		localisation_key = ZAF_ancient
+		trigger = {
+		OR = { culture_group = latin culture_group = french culture_group = iberian }
+		}
+	}
+
+	text = {
+		localisation_key = ZAF_local
+	}
+
+}
+
+defined_text = {
+	name = KHI
+
+	text = {
+		localisation_key = KHI_ancient
+		trigger = {
+		OR = { culture_group = latin culture_group = french culture_group = iberian }
+		}
+	}
+
+	text = {
+		localisation_key = khiva_khanate
+		trigger = {
+		primary_culture = uzbehk
+		}
+	}
+
+	text = {
+		localisation_key = KHI_local
+	}
+
+	text = {
+		localisation_key = KRO
+	}
+
+}
+
+defined_text = {
+	name = YZD
+
+	text = {
+		localisation_key = YZD_ancient
+		trigger = {
+		OR = { culture_group = latin culture_group = french culture_group = iberian }
+		}
+	}
+
+	text = {
+		localisation_key = YZD_local
+	}
+
+}
+
+defined_text = {
 	name = country_rank_name
 
 	text = {

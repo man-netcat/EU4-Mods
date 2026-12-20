@@ -53,7 +53,7 @@ ARS	ARS_ancient	Duchy of Arles
 ARW	ARW	Arawak Tribe
 ASA	ASA	Domain of the Asakura
 ASH	ASH	Tribal Kingdom of Ashanti
-ASI	ASI	Assiniboine Tribe
+ASI	NDA	Nakoda Tribe
 ASK	ASK	Ashikaga Shogunate
 ASS	ASS	Kingdom of Assam
 AST	ATR	Astrakhani Khanate
@@ -145,7 +145,7 @@ CAN	CAN	Commonwealth of Canada
 CAO	CHK	Cahokia Tribe
 CAQ	CSQ	Casqui Tribe
 CAS	CAS_castile_leon	Kingdom of Castile
-CAT	ARA	Kingdom of Catalonia
+CAT	CAT_sitges	Kingdom of Catalonia
 CAY	GYO	Cayuga Tribe
 CBA	CBA	Domain of the Chiba
 CCA	TSO	Chisca Tribe
@@ -179,7 +179,7 @@ CIR	CIR	Chiefdom of Circassia
 CJA	CJA	Tribal Kingdom of Cajamarca
 CKW	CHO	Tribal Kingdom of Chokwe
 CLA	QUL	Kingdom of Qulla
-CLB	CLB	County of Calenberg
+CLB	CBG	County of Brunswick-Calenberg
 CLG	CLG	Chalahgawtha Tribe
 CLI	CLI	County of Cilli
 CLM	CLM	Altepetl Federation of Coliman
@@ -189,7 +189,7 @@ CND	CND	Beylik of the Candarids
 CNK	CNK	Chinook Tribe
 CNN	CLR	Kingdom of Clanricarde
 CNP	CPH	Kuchkabal of Can Pech
-COB	COB	County of Coburg
+COB	CBR	County of Coburg
 COC	COC	Kuchkabal of Cocom
 COF	CFQ	Cofitachequi Tribe
 COI	COI	Altepetl Federation of Yodzo Coo
@@ -252,7 +252,7 @@ EOR	EOR	Eora Tribe
 EPI	EPI_tocco	Despotate of Epirus
 ERE	ERE	Beylik of the Eretnids
 ERI	ERI	Erie Tribe
-ERS	ERS	Shahdom of Eranshahr
+ERS	ERA	Shahdom of Ērānšahr
 EST	EST	Duchy of Estonia
 ETH	ETH	Ethiopian Empire
 ETO	ETO	Etowah Tribe
@@ -268,7 +268,7 @@ FLA	FLA	Duchy of Flanders
 FLO	FLO	Grand Republic of Florida
 FLY	FLY	Kingdom of Offaly
 FOI	FOI	Appanage of Foix
-FOX	FOX	Fox Tribe
+FOX	MSK	Meskawki Tribe
 FRA	FRA_renaissance	Kingdom of France
 FRB	FBG	County of Freiburg
 FRC	FCB	County of Franche-Comté
@@ -333,9 +333,9 @@ HDY	HDY	Emirate of Hadiya
 HED	MEC	Sharifate of Hejaz
 HES	HES	County of Hesse
 HIN	HIN	Hindustani Empire
-HJA	HJA	Tribal Kingdom of Huyla
+HJA	HUA	Tribal Kingdom of Huaylas
 HJO	HJO	Domain of the Hojo
-HLR	HLR	Holy Roman Empire
+HLR	HRE	Holy Rome
 HMI	HMI	Kara Del Horde
 HNI	CAD	Hasinai Tribe
 HOB	HOB	Sultanate of Hobyo
@@ -379,7 +379,7 @@ ISR	ISR	Kingdom of Israel
 ITA	ITA_guelph	Kingdom of Italy
 ITO	ITO	Domain of the Itō
 ITZ	ITZ	Kuchkabal of Itza
-JAI	JAI	Duchy of Malta
+JAI	MTX	Duchy of Malta
 JAJ	JAJ	Nawabate of Habsan
 JAN	SHR	Chiefdom of Jangladesh
 JAP	JAP	Empire of Japan
@@ -394,7 +394,7 @@ JMB	JMB	Emirate of Jambi
 JML	JUM	Kingdom of Jumla
 JMN	JMN	Kingdom of Jan Mayen
 JMT	JMT	Duchy of Jämtland
-JNN	JNN	Sultanate of Jenné
+JNN	DJN	Sultanate of D'Jenné
 JNP	JNP	Sultanate of Jaunpur
 JOA	JOA	Joara Tribe
 JOH	JOH	Sultanate of Johor
@@ -414,7 +414,7 @@ KAS	YKD	Yarkand Dughlats
 KAT	KUT	Chiefdom of Kutch
 KAU	KAU	Kaurna Tribe
 KAZ	KZN	Khanate of Kazan
-KBA	KBA	Malikate of Kabylia
+KBA	AIT	Malikate of Ait Abbas
 KBO	KBO	Sultanate of Kanem
 KBU	KAB	Sultanate of Kaabu
 KED	KED	Sultanate of Kedah
@@ -432,7 +432,7 @@ KIE	KIE	Principality of Kyiv
 KIK	LBA	Tribal Kingdom of Kikondja
 KIO	KIO	Kaiowá Tribe
 KIT	KIT	Tribal Kingdom of Kitara
-KJH	KJH	Chiefdom of Keonhjar
+KJH	KJA	Chiefdom of Keonjhar
 KKC	KKC	Domain of the Kikuchi
 KLD	LBA	Tribal Kingdom of Kalundwe
 KLE	KLE	County of Cleves
@@ -444,7 +444,7 @@ KLP	KAP	Nawabate of Kalpi
 KLT	KLT	Princedom of Kolathunadu
 KMC	ITM	Tribe of Kamchadals
 KMN	KMN	Kingdom of Kumaon
-KMT	KMT	Princedom of Koch
+KMT	KMA	Princedom of Kamata
 KND	KAY	Princedom of Kandy
 KNG	KNG	Sultanate of Kong
 KNI	KNI	Knights Hospitaller
@@ -647,7 +647,7 @@ NED	NED_lion	Duchy of the Netherlands
 NEH	NEH	Nehiyaw Tribe
 NEV	NEV	Duchy of Nevers
 NGA	NAU	Sultanate of Nagaur
-NGP	NGP	Chiefdom of Jharkhand
+NGP	KKR	Chiefdom of Khokhra
 NHX	ORC	Orochoni Khanate
 NJR	YAM	Emirate of Najran
 NKO	NKO	Tribal Kingdom of Nkore
@@ -734,7 +734,7 @@ PLW	PLW	Palawa Tribe
 POL	POL	Kingdom of Poland
 POM	POM	County of Pomerania
 POR	POR_renaissance	Kingdom of Portugal
-POT	POT	Potawatomi Tribe
+POT	BDK	Bodewadomik Tribe
 POW	TSN	Powhatan Tribe
 PRB	PRB	Chiefdom of Porbandar
 PRD	PRD	Chiefdom of Parlakhimidi
@@ -975,7 +975,7 @@ VRN	VER	Republic of Verona
 WAD	WAD	Sultanate of Wadai
 WAI	WAI	Chiefdom of Waitaha
 WAL	WAL	Principality of Wallachia
-WAM	WAM	Wampanoag Tribe
+WAM	WMG	Wopanaak Tribe
 WAR	WAR	Malikate of Warsangali
 WBG	WBG	Prince-Bishopric of Würzburg
 WCR	WCR	Cree Tribe
@@ -1013,8 +1013,8 @@ YOL	YOL	Yolngu Tribe
 YOR	RDY	Princedom of Andhra
 YUA	YUA	Great Yuan
 YUE	CYU	Kingdom of Yuè
-YZD	YZD	Sheikhdom of Yazd
-ZAF	ZAF	Sultanate of Macina
+YZD	MZF	Sheikhdom of the Yazd
+ZAF	MSQ	Sultanate of Macina
 ZAN	ZAN	Sultanate of Kilwa
 ZAP	ZAP	Altepetl Federation of Zaachila
 ZAZ	ZAZ	Grand Hetmanate of Zaporizhia

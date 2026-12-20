@@ -653,6 +653,10 @@ def main():
             if _c and _c not in _cands: _cands.append(_c)
         for _candk in _cands:
             if not _candk: continue
+            # A known same-code collision cannot supply an ancient name for
+            # the EU4 country after it binds to its real EU5 counterpart.
+            if _candk == _tag and _tag in pf.SKIP_TAGS and _candk != _idx_bound0.get(_tag):
+                continue
             if _candk != _idx_bound0.get(_tag) and _candk not in _mod_loc_keys and _candk not in _eu5_1444_setup_codes: continue
             _av = _eu5_loc_all.get(_candk) or _eu5_loc_all.get(_candk.split("_")[0])
             if _av and _norm_nm(_av) != _norm_nm(eu4_loc.get(_tag, "")) and _norm_nm(_av) not in _locnames_norm:

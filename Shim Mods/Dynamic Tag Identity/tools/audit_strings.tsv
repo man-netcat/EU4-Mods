@@ -147,7 +147,7 @@ HAB	Austria	Austrian	rank_duchy_archduchy	Archduchy	country_name_construction_pr
 HAM	Hamburg	Hamburgian	rank_duchy_free_city	Free City	country_name_construction_prefix_rank_of_name	Free City of Hamburg	hist
 HAN	Hanover	Hanoverian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Hanover	hist
 HES	Hesse	Hessian	rank_county_landgraviate	County	country_name_construction_prefix_rank_of_name	County of Hesse	hist
-HLR	Holy Roman Empire	Imperial	rank_empire	Kaiserreich	country_name_construction_name	Holy Roman Empire	hist
+HLR	Holy Rome	Holy Roman	rank_empire	Kaiserreich	country_name_construction_name	Holy Rome	hist
 KLE	Cleves	Clevian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Cleves	hist
 KOL	Cologne	Colognian	rank_kingdom_bishopric	Prince-Archbishopric	country_name_construction_prefix_rank_of_name	Prince-Archbishopric of Cologne	hist
 LAU	Saxe-Lauenburg	Saxe-Lauenburgian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Saxe-Lauenburg	hist
@@ -306,7 +306,7 @@ MOR	Morocco	Moroccan	rank_kingdom_muslim_marinids	Sultanate	country_name_constru
 TRP	Tripoli	Tripolitanian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Tripoli	hist
 TUN	Tunis	Tunisian	rank_kingdom_muslim_hafsids	Sultanate	country_name_construction_sultanate	Hafsid Sultanate of Tunis	hist
 EGY	Egypt	Egyptian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Egypt	hist
-KBA	Kabylia	Kabyle	rank_duchy_muslim	Malikate	country_name_construction_sultanate	Malikate of Kabylia	hist
+KBA	Ait Abbas	Abbas	rank_duchy_muslim	Malikate	country_name_construction_sultanate	Malikate of Ait Abbas	hist
 TFL	Tafilalt	Tafilaltian	rank_duchy_muslim	Malikate	country_name_construction_sultanate	Malikate of Tafilalt	hist
 SOS	Sus	Susian	rank_duchy_theocracy	Sheikhdom	country_name_construction_sultanate	High Sheikhdom of Sus	hist
 TLC	Tlemcen	Tlemceni	rank_kingdom_muslim_zayyanids	Sultanate	country_name_construction_sultanate	Zayyanid Sultanate of Tlemcen	hist
@@ -325,7 +325,7 @@ BUK	Bukhara	Bukharan	rank_kingdom_muslim	Sultanate	country_name_construction_sul
 AFG	Kabul	Kabuli	rank_duchy_timurid_prince	Timurid Emirate	country_name_construction_sultanate	Timurid Emirate of Kabul	hist
 KHO	Nīshāpūr	Nīshāpūri	rank_duchy_timurid_prince	Timurid Emirate	country_name_construction_sultanate	Timurid Emirate of Nīshāpūr	hist
 PER	Persia	Persian	rank_empire_persian	Empire	country_name_construction_prefix_adjective_rank	Persian Empire	hist
-ERS	Eranshahr	Eranian	rank_kingdom	Shahdom	country_name_construction_prefix_rank_of_name	Shahdom of Eranshahr	hist
+ERS	Ērānšahr	Ērānian	rank_kingdom	Shahdom	country_name_construction_prefix_rank_of_name	Shahdom of Ērānšahr	hist
 QAR	Qara Qoyunlu	Qara Qoyunlu	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Qara Qoyunlu	hist
 TIM	Timurid	Timurid	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Timurid Empire	hist
 TRS	Samarqand	Samarqandi	rank_duchy_timurid_prince	Timurid Emirate	country_name_construction_sultanate	Timurid Emirate of Samarqand	hist
@@ -340,7 +340,7 @@ SIS	Sistan	Sistani	rank_duchy_muslim	Malikate	country_name_construction_sultanat
 BPI	Biya-pas	Biya-pasi	rank_duchy_muslim	Sheikhdom	country_name_construction_sultanate	Sheikhdom of Biya-pas	hist
 FRS	Shīrāz	Fārsi	rank_duchy_timurid_prince	Timurid Emirate	country_name_construction_sultanate	Timurid Emirate of Shīrāz	hist
 KRM	Kerman	Kerman	rank_duchy_persian	Sheikhdom	country_name_construction_sultanate	Sheikhdom of Kerman	hist
-YZD	Yazd	Yazdi	rank_duchy_persian	Sheikhdom	country_name_construction_sultanate	Sheikhdom of Yazd	hist
+YZD	Yazd	Yazdi	rank_duchy_persian	Sheikhdom	country_name_construction_sultanate	Sheikhdom of the Yazd	hist
 ISF	Isfahān	Isfahāni	rank_duchy_persian	Sheikhdom	country_name_construction_sultanate	Sheikhdom of Isfahān	hist
 TBR	Tabriz	Tabrizi	rank_duchy_muslim	Sheikhdom	country_name_construction_sultanate	Sheikhdom of Tabriz	hist
 BSR	Basra	Basran	rank_duchy_muslim	Emirate	country_name_construction_sultanate	Emirate of Basra	hist
@@ -606,7 +606,7 @@ BND	Bundelkhand	Bundelkhandi	rank_duchy	Princedom	country_name_construction_pref
 CEY	Kotte	Kotti	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Kotte	hist
 JSL	Jaisalmer	Jaisalmeri	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Jaisalmer	hist
 KAC	Dimasa	Dimasa	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Dimasa	hist
-KMT	Koch	Kochi	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Koch	hist
+KMT	Kamata	Kamata	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Kamata	hist
 KGR	Kangra	Kangri	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Kangra	hist
 KAT	Kutch	Kutchi	rank_duchy_principality	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Kutch	hist
 KOC	Cochin	Cochi	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Cochin	hist
@@ -620,7 +620,7 @@ JFN	Jaffna	Jaffnan	rank_duchy	Princedom	country_name_construction_prefix_rank_of
 PTA	Patiala	Patialan	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Patiala	hist
 GHR	Garhwal	Garhwal	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Garhwal	hist
 CHD	Chanda	Chandan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Chanda	hist
-NGP	Jharkhand	Jharkhandi	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Jharkhand	hist
+NGP	Khokhra	Khokhra	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Khokhra	hist
 JAJ	Habsan	Habsani	rank_duchy_muslim	Nawabate	country_name_construction_sultanate	Nawabate of Habsan	hist
 TRT	Tirhuti	Oiniwar	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Tirhuti	hist
 CMP	Rewa Kantha	Rewa Kanthi	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Rewa Kantha	hist
@@ -645,7 +645,7 @@ SBP	Sambalpur	Sambalpuri	rank_duchy	Chiefdom	country_name_construction_prefix_ra
 PTT	Patna	Patnan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Patna	hist
 RTT	Ratanpur	Ratanpuri	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ratanpur	hist
 KLH	Kalahandi	Kalahandian	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Kalahandi	hist
-KJH	Keonhjar	Keonhjari	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Keonhjar	hist
+KJH	Keonjhar	Keonjhari	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Keonjhar	hist
 PRD	Parlakhimidi	Parlakhimidi	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Parlakhimidi	hist
 JPR	Nandapur	Nandapuri	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Nandapur	hist
 SRG	Surguja	Surgujan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Surguja	hist
@@ -670,18 +670,18 @@ HSA	Lübeck	Lübeckian	country_rank_league	Republic	country_name_construction_hs
 SMO	Smolensk	Smolenskian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Smolensk	hist
 NZH	Nizhny Novgorod	Nizhny Novgorodian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Nizhny Novgorod	hist
 KOJ	Jerusalem	Jerusalemite	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Jerusalem	hist
-MSA	Malaya	Malayan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Malaya	hist
+MSA	Malaya	Malay	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Malaya	hist
 HIN	Hindustan	Hindustani	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Hindustani Empire	hist
 ABE	Abenaki	Abenaki	rank_duchy	Tribe	country_name_construction_name_tribe	Abenaki Tribe	hist
 APA	Apache	Apache	rank_duchy	Tribe	country_name_construction_name_tribe	Apache Tribe	hist
-ASI	Assiniboine	Assiniboine	rank_duchy	Tribe	country_name_construction_name_tribe	Assiniboine Tribe	hist
+ASI	Nakoda	Nakoda	rank_duchy	Tribe	country_name_construction_name_tribe	Nakoda Tribe	hist
 BLA	Blackfoot	Blackfoot	rank_duchy	Tribe	country_name_construction_name_tribe	Blackfoot Tribe	hist
 CAD	Kadawdaachuh	Kadawdaachuh	rank_duchy	Tribe	country_name_construction_name_tribe	Kadawdaachuh Tribe	hist
 CHI	Chickasha	Chickasha	rank_duchy	Tribe	country_name_construction_name_tribe	Chickasha Tribe	hist
 CHO	Chahta	Chahta	rank_duchy	Tribe	country_name_construction_name_tribe	Chahta Tribe	hist
 CHY	Cheyenne	Cheyenne	rank_duchy	Tribe	country_name_construction_name_tribe	Cheyenne Tribe	hist
 COM	Comanche	Comanche	rank_duchy	Tribe	country_name_construction_name_tribe	Comanche Tribe	hist
-FOX	Fox	Fox	rank_duchy	Tribe	country_name_construction_name_tribe	Fox Tribe	hist
+FOX	Meskawki	Meskawki	rank_duchy	Tribe	country_name_construction_name_tribe	Meskawki Tribe	hist
 ILL	Illiniwek	Illiniwek	rank_duchy	Tribe	country_name_construction_name_tribe	Illiniwek Tribe	hist
 LEN	Lenape	Lenape	rank_duchy	Tribe	country_name_construction_name_tribe	Lenape Tribe	hist
 MAH	Mahiyan	Mahiyan	rank_duchy	Tribe	country_name_construction_name_tribe	Mahiyan Tribe	hist
@@ -694,7 +694,7 @@ OTT	Ottawa	Ottawa	rank_duchy	Tribe	country_name_construction_name_tribe	Ottawa T
 PAW	Pawnee	Pawnee	rank_duchy	Tribe	country_name_construction_name_tribe	Pawnee Tribe	hist
 PEQ	Pequot	Pequot	rank_duchy	Tribe	country_name_construction_name_tribe	Pequot Tribe	hist
 PIM	Akimel O'odham	Akimel O'odham	rank_duchy	Tribe	country_name_construction_name_tribe	Akimel O'odham Tribe	hist
-POT	Potawatomi	Potawatomi	rank_duchy	Tribe	country_name_construction_name_tribe	Potawatomi Tribe	hist
+POT	Bodewadomik	Bodewadomik	rank_duchy	Tribe	country_name_construction_name_tribe	Bodewadomik Tribe	hist
 POW	Powhatan	Powhatan	rank_duchy	Tribe	country_name_construction_name_tribe	Powhatan Tribe	hist
 PUE	Pueblo	Puebloans	rank_duchy	Tribe	country_name_construction_name_tribe	Pueblo Tribe	hist
 SHO	Shoshone	Shoshone	rank_duchy	Tribe	country_name_construction_name_tribe	Shoshone Tribe	hist
@@ -706,7 +706,7 @@ BON	Bonoman	Bonoman	rank_kingdom	Tribal Kingdom	country_name_construction_prefix
 DAH	Dahomey	Dahomeyan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Dahomey	hist
 DGB	Dagbon	Dagbon	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Dagbon	hist
 FUL	Great Fulo	Great Fulo	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Great Fulo	hist
-JNN	Jenné	Jennéan	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Jenné	hist
+JNN	D'Jenné	D'Jenné	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of D'Jenné	hist
 KAN	Kano	Kano	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Kano	hist
 KBU	Kaabu	Kaabu	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kaabu	hist
 KNG	Kong	Kong	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kong	hist
@@ -784,7 +784,7 @@ MPC	Mapuche	Mapuche	rank_duchy	Tribe	country_name_construction_name_tribe	Mapuch
 MCA	Muisca	Muiscan	rank_kingdom_psihipqua	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Muisca	hist
 QTO	Quito	Quitean	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Quito	hist
 CJA	Cajamarca	Cajamarcan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Cajamarca	hist
-HJA	Huyla	Huylan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Huyla	hist
+HJA	Huaylas	Huaylas	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Huaylas	hist
 PTG	Potiguara	Potiguara	rank_duchy	Tribe	country_name_construction_name_tribe	Potiguara Tribe	hist
 TPQ	Tupiniquim	Tupiniquim	rank_duchy	Tribe	country_name_construction_name_tribe	Tupiniquim Tribe	hist
 TPA	Tupinamba	Tupinamba	rank_duchy	Tribe	country_name_construction_name_tribe	Tupinamba Tribe	hist
@@ -857,7 +857,7 @@ BAM	Bamberg	Bamberger	rank_duchy_bishopric	Prince-Bishopric	country_name_constru
 RUP	Ruppin	Ruppi	rank_county	County	country_name_construction_prefix_rank_of_name	County of Ruppin	hist
 LPP	Lippe	Lippian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Lippe	hist
 PAD	Paderborn	Paderborner	rank_kingdom_bishopric	Prince-Bishopric	country_name_construction_prefix_rank_of_name	Prince-Bishopric of Paderborn	hist
-CLB	Calenberg	Calenberger	rank_county	County	country_name_construction_prefix_rank_of_name	County of Calenberg	hist
+CLB	Brunswick-Calenberg	Calenberg	rank_county	County	country_name_construction_prefix_rank_of_name	County of Brunswick-Calenberg	hist
 DWT	Donauwörth	Donauwörthish	rank_duchy_republic	Republic	country_name_construction_prefix_rank_of_name	Republic of Donauwörth	hist
 OSN	Osnabrück	Osnabrücker	rank_duchy_bishopric	Prince-Bishopric	country_name_construction_prefix_rank_of_name	Prince-Bishopric of Osnabrück	hist
 VRN	Verona	Veronese	rank_duchy_republic	Republic	country_name_construction_prefix_rank_of_name	Republic of Verona	hist
@@ -967,7 +967,7 @@ MSG	Missisage	Missisage	rank_duchy	Tribe	country_name_construction_name_tribe	Mi
 WCY	Wichiyena	Wichiyena	rank_duchy	Tribe	country_name_construction_name_tribe	Wichiyena Tribe	hist
 LAK	Lakota	Lakota	rank_duchy	Tribe	country_name_construction_name_tribe	Lakota Tribe	hist
 INN	Innu	Innu	rank_duchy	Tribe	country_name_construction_name_tribe	Innu Tribe	hist
-WAM	Wampanoag	Wampanoag	rank_duchy	Tribe	country_name_construction_name_tribe	Wampanoag Tribe	hist
+WAM	Wopanaak	Wopanaak	rank_duchy	Tribe	country_name_construction_name_tribe	Wopanaak Tribe	hist
 AGQ	Algonquin	Algonquin	rank_duchy	Tribe	country_name_construction_name_tribe	Algonquin Tribe	hist
 JMN	Jan Mayen	Jan Mayen	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Jan Mayen	hist
 ROM	Rome	Roman	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Roman Empire	hist

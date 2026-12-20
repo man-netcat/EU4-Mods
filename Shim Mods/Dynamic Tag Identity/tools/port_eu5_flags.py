@@ -234,8 +234,8 @@ GOV_TYPE_MAP = {
 # EU5 ranks are one higher than EU4's (EU5 county=1 ~ EU4 local=0).
 RANK_MAP = {"rank_empire": 3, "rank_kingdom": 2, "rank_duchy": 1, "rank_county": 0, "rank_principality": 0}
 # Same code, different country in EU4 vs EU5 (verified by name/setup checks).
-SKIP_TAGS = {"ACH", "ARB", "BIJ", "BRR", "CEP", "CHE", "CHI", "CHL", "CNN", "FLO", "FRM",
-             "GAZ", "HAN", "HDA", "LUB", "MGE", "MIS", "NSS", "PAD", "SAL", "SHO", "SLO", "SOM", "TRS", "VER", "YUA"}
+SKIP_TAGS = {"ACH", "ARB", "BIJ", "BRR", "CEP", "CHE", "CHI", "CHL", "CNN", "COB", "FLO", "FRM",
+             "GAZ", "HDA", "JAI", "LUB", "MGE", "MIS", "NSS", "PAD", "SAL", "SHO", "SLO", "SOM", "TRS", "VER", "YUA"}
 # EU5 flag-list name -> EU4 tag (verified identities).
 # PAD is Padua in EU5 and Paderborn in EU4.
 TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR", "MLL": "MJO", "PAD": "PDV"}

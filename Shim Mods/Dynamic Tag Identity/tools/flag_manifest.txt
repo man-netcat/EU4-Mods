@@ -68,7 +68,7 @@ ARS_three_fleurs ARS_three_fleurs
 ARW ARW_template
 ASA ASA
 ASH ASH_template
-ASI ASI_template
+ASI NDA
 ASK ASK
 ASS ASS_template
 AST ATR
@@ -265,7 +265,7 @@ CIR CIR
 CJA CJA_template
 CKW CHO
 CLA QUL
-CLB CLB_template
+CLB CBG
 CLG CLG
 CLI CLI
 CLI_late CLI_late
@@ -276,7 +276,7 @@ CND CND
 CNK CNK
 CNN CLR
 CNP CPH
-COB COB_template
+COB CBR
 COC COC
 COF CFQ
 COI COI
@@ -362,7 +362,7 @@ EPI EPI
 EPI_tocco EPI_tocco
 ERE ERE
 ERI ERI
-ERS ERS_template
+ERS ERA
 EST EST
 ETH ETH
 ETO ETO_template
@@ -383,7 +383,7 @@ FLA FLA
 FLO FLO_template
 FLY FLY
 FOI FOI
-FOX FOX_template
+FOX MSK
 FRA FRA
 FRA_absolute_monarchy FRA_absolute_monarchy
 FRA_merchant FRA_merchant
@@ -499,7 +499,9 @@ HAI HAI
 HAI_ancient HAI_ancient
 HAI_wittelsbach HAI_wittelsbach
 HAM HAM
-HAN HAN_template
+HAN HAN
+HAN_bicolor HAN_bicolor
+HAN_bicolor_escutcheon HAN_bicolor_escutcheon
 HAR HAR_template
 HAT HAT_template
 HAU HAU
@@ -513,9 +515,9 @@ HES_emperor HES_emperor
 HES_grand_duchy HES_grand_duchy
 HIN HIN
 HIN_bharat HIN_bharat
-HJA HJA_template
+HJA HUA
 HJO HJO_template
-HLR HLR_template
+HLR HRE
 HMI HMI
 HNI CAD
 HOB HOB_template
@@ -632,7 +634,7 @@ ITA_verona ITA_verona
 ITA_verona_ghibelline ITA_verona_ghibelline
 ITO ITO
 ITZ ITZ
-JAI JAI_template
+JAI MTX
 JAJ JAJ_template
 JAN SHR
 JAP JAP
@@ -648,7 +650,7 @@ JMB JMB
 JML JUM
 JMN JMN_template
 JMT JMT
-JNN JNN_template
+JNN DJN
 JNP JNP
 JOA JOA
 JOE JOE
@@ -672,7 +674,7 @@ KAS YKD
 KAT KUT
 KAU KAU_template
 KAZ KZN
-KBA KBA_template
+KBA AIT
 KBO KBO
 KBU KAB
 KED KED
@@ -691,7 +693,7 @@ KIE_PLC KIE_PLC
 KIK LBA
 KIO KIO
 KIT KIT
-KJH KJH_template
+KJH KJA
 KKC KKC
 KLD LBA
 KLE KLE
@@ -703,7 +705,7 @@ KLP KAP
 KLT KLT
 KMC ITM
 KMN KMN
-KMT KMT_template
+KMT KMA
 KND KAY
 KNG KNG
 KNI KNI
@@ -917,7 +919,7 @@ MRB MRB
 MRE MRE_template
 MRI MRI
 MRK MRK
-MSA MSA_template
+MSA MSA
 MSC XUM
 MSG MSG
 MSI MSI_template
@@ -977,7 +979,7 @@ NEV NEV
 NEV_Valois NEV_Valois
 NEV_flanders NEV_flanders
 NGA NAU
-NGP NGP_template
+NGP KKR
 NHX ORC
 NJR YAM
 NKO NKO
@@ -1116,7 +1118,7 @@ POR_republic POR_republic
 POR_white POR_white
 POR_white_blue POR_white_blue
 POR_white_late POR_white_late
-POT POT_template
+POT BDK
 POW TSN
 PRB PRB_template
 PRD PRD_template
@@ -1803,7 +1805,7 @@ WAD WAD
 WAI WAI
 WAL WAL
 WAL_BYZ WAL_BYZ
-WAM WAM_template
+WAM WMG
 WAR WAR
 WBG WBG
 WBG_grand_duchy WBG_grand_duchy
@@ -1860,8 +1862,8 @@ YOL YOL_template
 YOR RDY
 YUA YUA
 YUE CYU
-YZD YZD_template
-ZAF ZAF_template
+YZD MZF
+ZAF MSQ
 ZAN ZAN
 ZAP ZAP
 ZAZ ZAZ
