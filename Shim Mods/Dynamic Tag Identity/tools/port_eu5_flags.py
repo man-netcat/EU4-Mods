@@ -114,7 +114,8 @@ if os.path.exists(LOC2PROV):
             for loc in entry.get("locations", []):
                 LOC2PROV_REV.setdefault(loc, int(pid))
 
-LOC_ALIASES = {"duren": 4768, "limbourg": 1742, "schwerin": 46, "sis": 327, "sitges": 213}
+# Historical European Tags uses Loon (2974) as the capital and core of LIM.
+LOC_ALIASES = {"duren": 4768, "limbourg": 2974, "schwerin": 46, "sis": 327, "sitges": 213}
 
 _AREA_PROVS_CACHE = None
 def _area_provinces():
@@ -558,6 +559,7 @@ DYNASTY_MAP = {
     "dughlat_dynasty": "Dughlat", "frankopan_dynasty": "Frankopan",
 }
 SUBJECT_TYPE_MAP = {
+    "vassal": "is_subject_of_type = vassal",
     "colonial_nation": "is_colonial_nation = yes",
     "conquistador": "is_colonial_nation = yes",
     "trade_company": "has_reform = trade_company_government",

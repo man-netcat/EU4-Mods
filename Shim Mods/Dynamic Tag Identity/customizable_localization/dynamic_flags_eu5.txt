@@ -73,6 +73,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_ANH
+
+	text = {
+		localisation_key = ANH_ascanian
+		trigger = {
+		is_year = 1459
+		}
+	}
+
+	text = {
+		localisation_key = ANH
+	}
+
+}
+
+defined_text = {
 	name = flag_ANJ
 
 	text = {
@@ -425,7 +441,7 @@ defined_text = {
 	text = {
 		localisation_key = BRB_lower_lorraine
 		trigger = {
-		AND = { OR = { owns = 1742 any_subject_country = { owns = 1742 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
+		AND = { OR = { owns = 2974 any_subject_country = { owns = 2974 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
 		AND = { OR = { owns = 90 any_subject_country = { owns = 90 } } OR = { NOT = { exists = FLA } any_subject_country = { tag = FLA } } }
 		OR = { AND = { OR = { owns = 91 any_subject_country = { owns = 91 } } OR = { NOT = { exists = HAI } any_subject_country = { tag = HAI } } } AND = { OR = { owns = 4383 any_subject_country = { owns = 4383 } } OR = { NOT = { exists = HOL } any_subject_country = { tag = HOL } } } }
 		government_rank = 2
@@ -433,9 +449,42 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = BRB_low_countries
+		trigger = {
+		AND = { OR = { owns = 90 any_subject_country = { owns = 90 } } OR = { NOT = { exists = FLA } any_subject_country = { tag = FLA } } }
+		AND = { OR = { owns = 4383 any_subject_country = { owns = 4383 } } OR = { NOT = { exists = HOL } any_subject_country = { tag = HOL } } }
+		AND = { OR = { owns = 2974 any_subject_country = { owns = 2974 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
+		}
+	}
+
+	text = {
+		localisation_key = BRB_holland_limburg
+		trigger = {
+		AND = { OR = { owns = 4383 any_subject_country = { owns = 4383 } } OR = { NOT = { exists = HOL } any_subject_country = { tag = HOL } } }
+		AND = { OR = { owns = 2974 any_subject_country = { owns = 2974 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
+		}
+	}
+
+	text = {
+		localisation_key = BRB_flanders_limburg
+		trigger = {
+		AND = { OR = { owns = 90 any_subject_country = { owns = 90 } } OR = { NOT = { exists = FLA } any_subject_country = { tag = FLA } } }
+		AND = { OR = { owns = 2974 any_subject_country = { owns = 2974 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
+		}
+	}
+
+	text = {
+		localisation_key = BRB_flanders_holland
+		trigger = {
+		AND = { OR = { owns = 90 any_subject_country = { owns = 90 } } OR = { NOT = { exists = FLA } any_subject_country = { tag = FLA } } }
+		AND = { OR = { owns = 4383 any_subject_country = { owns = 4383 } } OR = { NOT = { exists = HOL } any_subject_country = { tag = HOL } } }
+		}
+	}
+
+	text = {
 		localisation_key = BRB_limburg
 		trigger = {
-		AND = { OR = { owns = 1742 any_subject_country = { owns = 1742 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
+		AND = { OR = { owns = 2974 any_subject_country = { owns = 2974 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
 		}
 	}
 
@@ -635,7 +684,7 @@ defined_text = {
 		trigger = {
 		OR = { OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Bourgogne" AND = { has_regency = yes dynasty = "de Bourgogne" } } }
 		AND = { OR = { owns = 90 any_subject_country = { owns = 90 } } OR = { NOT = { exists = FLA } any_subject_country = { tag = FLA } } }
-		AND = { OR = { owns = 1742 any_subject_country = { owns = 1742 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
+		AND = { OR = { owns = 2974 any_subject_country = { owns = 2974 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
 		AND = { OR = { owns = 92 any_subject_country = { owns = 92 } } OR = { NOT = { exists = BRB } any_subject_country = { tag = BRB } } }
 		}
 	}
@@ -660,7 +709,7 @@ defined_text = {
 		trigger = {
 		OR = { dynasty = "von Habsburg" AND = { has_regency = yes dynasty = "von Habsburg" } }
 		AND = { OR = { owns = 90 any_subject_country = { owns = 90 } } OR = { NOT = { exists = FLA } any_subject_country = { tag = FLA } } }
-		AND = { OR = { owns = 1742 any_subject_country = { owns = 1742 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
+		AND = { OR = { owns = 2974 any_subject_country = { owns = 2974 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
 		AND = { OR = { owns = 92 any_subject_country = { owns = 92 } } OR = { NOT = { exists = BRB } any_subject_country = { tag = BRB } } }
 		}
 	}
@@ -684,7 +733,7 @@ defined_text = {
 		localisation_key = BUR_BRB_LIM
 		trigger = {
 		AND = { OR = { owns = 90 any_subject_country = { owns = 90 } } OR = { NOT = { exists = FLA } any_subject_country = { tag = FLA } } }
-		AND = { OR = { owns = 1742 any_subject_country = { owns = 1742 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
+		AND = { OR = { owns = 2974 any_subject_country = { owns = 2974 } } OR = { NOT = { exists = LIM } any_subject_country = { tag = LIM } } }
 		AND = { OR = { owns = 92 any_subject_country = { owns = 92 } } OR = { NOT = { exists = BRB } any_subject_country = { tag = BRB } } }
 		}
 	}
@@ -2981,6 +3030,13 @@ defined_text = {
 		localisation_key = LUX_tricolor
 		trigger = {
 		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = LUX_brandenburg
+		trigger = {
+		any_subject_country = { tag = BRA is_subject_of_type = vassal }
 		}
 	}
 

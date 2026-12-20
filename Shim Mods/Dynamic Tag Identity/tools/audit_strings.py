@@ -364,6 +364,7 @@ _OWNED_AT_1444 = set(PROVINCE_OWNER.values())
 # evaluate in the offline simulator as they do in-engine.
 PU_SENIOR = {}
 SUBJECT_OF = {}
+SUBJECT_TYPE = {}
 try:
     _diplomacy = glob.glob(f"{EU4}/history/diplomacy/*.txt")
     if HET_DIR:
@@ -382,17 +383,25 @@ try:
             def _dt(mm): return (int(mm.group(1)), int(mm.group(2)), int(mm.group(3))) if mm else None
             if _sd and _dt(_sd) > (1444, 11, 11): continue
             if _ed and _dt(_ed) <= (1444, 11, 11): continue
-            SUBJECT_OF[_sec.group(1)] = _f.group(1)
+            junior = _sec.group(1)
+            SUBJECT_OF[junior] = _f.group(1)
+            if _kind == "dependency":
+                dependency_type = re.search(r"\bsubject_type\s*=\s*(\w+)", _b)
+                SUBJECT_TYPE[junior] = dependency_type.group(1) if dependency_type else None
+            else:
+                SUBJECT_TYPE[junior] = "personal_union" if _kind == "union" else _kind
             if _kind == "union":
-                PU_SENIOR[_sec.group(1)] = _f.group(1)
+                PU_SENIOR[junior] = _f.group(1)
 except Exception:
     PU_SENIOR = {}
     SUBJECT_OF = {}
+    SUBJECT_TYPE = {}
 
 def history_ctx(tag, _pu_depth=0):
     _owns0 = {pid for pid, t in PROVINCE_OWNER.items() if t == tag}
     ctx = {"rank": 1, "gov": "monarchy", "culture": None, "religion": None,
            "dynasty": None, "overlord_dynasty": None, "is_subject": tag in SUBJECT_OF,
+           "subject_type": SUBJECT_TYPE.get(tag),
            "is_elector": False,
            "reforms": set(), "found": False, "culture_group": None,
            "owns": _owns0,
@@ -607,6 +616,7 @@ def eval_trigger(node, tag, ctx):
         if kk in ("any_subject_country", "any_owned_subject_country"):
             _sub = dict(ctx); _sub["owns"] = ctx.get("subject_owns", set())
             _stag = ctx.get("subject_tag", tag)
+            _sub["subject_type"] = ctx.get("subject_country_type", SUBJECT_TYPE.get(_stag))
             for v in vals:
                 if not eval_trigger(scalar(v) if not isinstance(v, dict) else v, _stag, _sub):
                     return False
@@ -673,6 +683,8 @@ def eval_trigger(node, tag, ctx):
                 ok &= (bool(ctx.get("has_regency")) == (sv in ("yes", True, "true")))
             elif kk == "is_subject":
                 ok &= (bool(ctx.get("is_subject")) == (sv in ("yes", True, "true")))
+            elif kk == "is_subject_of_type":
+                ok &= (ctx.get("subject_type") == sv)
             elif kk == "is_emperor":
                 ok &= (bool(ctx.get("is_emperor")) == (sv in ("yes", True, "true")))
             elif kk == "is_elector":

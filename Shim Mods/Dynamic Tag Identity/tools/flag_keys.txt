@@ -36,6 +36,7 @@ ALV ALV
 AMA AMO
 AMG AMG
 ANH ANH
+ANH_ascanian ANH_ascanian
 ANJ ANJ
 ANJ_three_fleurs ANJ_three_fleurs
 ANJ_valois ANJ_valois
@@ -147,8 +148,12 @@ BRA_wittelsbach BRA_wittelsbach
 BRB BRB
 BRB_emperor BRB_emperor
 BRB_flanders BRB_flanders
+BRB_flanders_holland BRB_flanders_holland
+BRB_flanders_limburg BRB_flanders_limburg
 BRB_holland BRB_holland
+BRB_holland_limburg BRB_holland_limburg
 BRB_limburg BRB_limburg
+BRB_low_countries BRB_low_countries
 BRB_lower_lorraine BRB_lower_lorraine
 BRE BRM
 BRG BRG
@@ -805,6 +810,7 @@ LUN LUN
 LUN_quarterly LUN_quarterly
 LUW LUW
 LUX LUX
+LUX_brandenburg LUX_brandenburg
 LUX_emperor LUX_emperor
 LUX_moravia LUX_moravia
 LUX_tricolor LUX_tricolor

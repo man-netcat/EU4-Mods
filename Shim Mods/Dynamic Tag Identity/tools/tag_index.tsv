@@ -30,7 +30,7 @@ ALT	Altamaha	YMS	YMS	template-EU5	diff	diff	diff	far	none	OK-rebound ALT->YMS (E
 ALV	Algarve	ALV	ALV	EU5-scripted	diff	diff	same	-	none	OK
 AMA	Amago	AMO	AMO	template-EU5	diff	diff	diff	-	none	OK-rebound AMA->AMO (EU5 AMO Amago, loc izumo)
 AMG	Armagnac	AMG	AMG	EU5-scripted	exact	same	same	-	none	OK
-ANH	Anhalt	ANH	ANH	EU5-scripted	exact	same	same	close	none	OK
+ANH	Anhalt	ANH	ANH	EU5-scripted	exact	same	same	close	entry	OK
 ANJ	Anjou	ANJ	ANJ	EU5-scripted	exact	group	same	close	entry	OK
 ANL	Anilco	ANL	ANL	template-EU5	exact	diff	group	far	none	OK
 ANN	Annam	DAI	DAI	template-EU5	diff	diff	diff	-	none	OK-rebound ANN->DAI (EU5 DAI Dai Viet; Annam=same country; EU5 ANN is Annaly)
@@ -113,7 +113,7 @@ BPR	Prome	BPR	BPR	EU5-scripted	exact	diff	diff	close	none	OK
 BRA	Brandenburg	BRA	BRA	EU5-scripted	exact	group	same	close	entry	OK
 BRB	Brabant	BRB	BRB	EU5-scripted	exact	group	same	close	entry	OK
 BRE	Bremen	BRM	BRM	EU5-scripted	exact	same	same	-	none	OK
-BRG	Berg	BRG	BRG	EU5-scripted	exact	diff	same	-	entry	OK
+BRG	Berg	BRG	BRG	1444-scripted	exact	diff	same	-	entry	OK
 BRI	Brittany	BRI	BRI	EU5-scripted	exact	group	same	close	entry	OK
 BRL	Brunswick-Lüneburg	BRL	BRL	EU5-scripted	diff	diff	diff	-	none	OK
 BRR	Berar	BRR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code BRR 'Bearn' is France; EU4 Berar kept)
@@ -503,7 +503,7 @@ LGN	Liegnitz	LGC	LGC	EU5-scripted	diff	diff	same	-	none	OK
 LIB	Libertatia	LIB	LIB	EU5-scripted	diff	diff	diff	-	none	OK-accepted
 LIE	Liege	LIE	LIE	EU5-scripted	exact	diff	same	close	entry	OK
 LIG	Ligor	LIG	LIG	EU5-scripted	exact	diff	diff	close	none	OK
-LIM	Limburg	LIM	LIM	EU5-scripted	diff	diff	same	-	none	OK
+LIM	Limburg	LIM	LIM	1444-scripted	diff	diff	same	-	none	OK
 LIP	Lipan	LIP		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code LIP 'Liptako' is a different country; EU4 name kept)
 LIT	Lithuania	LIT	LIT	EU5-scripted	exact	diff	same	close	entry	OK
 LIV	LivonianOrder	LIV	LIV	EU5-scripted	substr	group	same	close	entry	OK-rebound LIV->LIV (EU5 LIV = Livonian Order; stem holds LIV theocracy arms, LVA def is fallback variant)

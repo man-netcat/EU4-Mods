@@ -94,6 +94,10 @@ class TestConditionalPicks(unittest.TestCase):
                         self.assertTrue(os.path.isfile(os.path.join(flags, key + ".tga")))
 
     # --- rank tiers -------------------------------------------------
+    def test_ANH_ascanian_flag_after_1458(self):
+        self.assertEqual(self.pick("ANH", year=1458)[0], "ANH")
+        self.assertEqual(self.pick("ANH", year=1459)[0], "ANH_ascanian")
+
     def test_wittelsbach_flags_follow_the_effective_dynasty(self):
         for tag in ("HAI", "HOL", "PAL"):
             for regency in (False, True):
@@ -111,6 +115,18 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("BRA", dynasty="von Wittelsbach")[0],
                          "BRA_wittelsbach")
         self.assertEqual(self.pick("BRA")[0], "BRA_crown")
+
+    def test_LUX_brandenburg_flag_requires_brandenburg_as_vassal(self):
+        for subject, subject_type, expected in (
+            ("BRA", "vassal", "LUX_brandenburg"),
+            ("BRA", "personal_union", "LUX"),
+            ("BRA", "march", "LUX"),
+            ("BOH", "vassal", "LUX"),
+            (None, None, "LUX"),
+        ):
+            with self.subTest(subject=subject, subject_type=subject_type):
+                self.assertEqual(self.pick("LUX", subject_tag=subject,
+                                           subject_country_type=subject_type)[0], expected)
 
     def test_FRI_monarchy_west_frisia_flag(self):
         # User-directed: monarchy Friesland takes the EU5-1444 WFR
@@ -450,23 +466,40 @@ class TestConditionalPicks(unittest.TestCase):
 
     # --- Low Countries ownership/government variants ---
     def test_BRB_owns_limburg_flag(self):
-        # BRB_limburg: owns Limburg (1742) directly or via subject.
-        self.assertEqual(self.pick("BRB", owns={1742}),
+        # Loon (2974) represents Limburg in the EU4 companion mod.
+        self.assertEqual(self.pick("BRB", owns={2974}),
                          ('BRB_limburg', 'Duchy of Brabant'))
+        self.assertEqual(self.pick("BRB", owns={1742})[0], "BRB")
+        self.assertEqual(self.pick("BRB", owns={2974}, existing_tags={"LIM"})[0], "BRB")
+        self.assertEqual(self.pick("BRB", owns=set(), subject_owns={2974},
+                                   subject_tag="LIM", existing_tags={"LIM"})[0], "BRB_limburg")
 
     def test_BRB_owns_flanders_flag(self):
         # BRB_flanders: owns Bruges/Flanders (90).
         self.assertEqual(self.pick("BRB", owns={90}),
                          ('BRB_flanders', 'Duchy of Brabant'))
 
-    def test_BRB_lower_lorraine_all_owns_kingdom(self):
-        # BRB_lower_lorraine: Limburg+Flanders+Hainaut(91)+Holland(4383) at kingdom+.
-        self.assertEqual(self.pick("BRB", owns={1742, 90, 91, 4383}, rank=2),
-                         ('BRB_lower_lorraine', 'Kingdom of Brabant'))
+    def test_BRB_quartered_ownership_flags(self):
+        for holdings, expected in (
+            ({90, 4383}, "BRB_flanders_holland"),
+            ({90, 2974}, "BRB_flanders_limburg"),
+            ({4383, 2974}, "BRB_holland_limburg"),
+            ({90, 2974, 4383}, "BRB_low_countries"),
+        ):
+            with self.subTest(holdings=holdings):
+                self.assertEqual(self.pick("BRB", owns=holdings, rank=1)[0], expected)
+        self.assertEqual(self.pick("BRB", owns={90}, subject_owns={2974},
+                                   subject_tag="LIM", existing_tags={"LIM"})[0], "BRB_flanders_limburg")
+
+    def test_BRB_lower_lorraine_keeps_priority(self):
+        for other_holding in (91, 4383):
+            with self.subTest(other_holding=other_holding):
+                self.assertEqual(self.pick("BRB", owns={2974, 90, other_holding}, rank=2),
+                                 ('BRB_lower_lorraine', 'Kingdom of Brabant'))
 
     def test_BUR_valois_brb_lim_flag(self):
         # Valois dynasty (history) + Flanders+Limburg+Brabant owns.
-        self.assertEqual(self.pick("BUR", owns={90, 1742, 92}),
+        self.assertEqual(self.pick("BUR", owns={90, 2974, 92}),
                          ('BUR_valois_BRB_LIM', 'Duchy of Burgundy'))
 
     def test_BUR_valois_flander_flag(self):
