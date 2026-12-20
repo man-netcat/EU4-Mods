@@ -43,9 +43,13 @@ status — no authored histories.
 ALV ARS BRL CIL FRE GOR GRL HOY JMT JUL LIM MRB MTZ NAM ORA OCC ORK RCB STG
 SYE TCK VID WRC WRM ZUR ZWE. (OCC binds by EU5 formable def alone.)
 
-**List-only, no porting (48, incl. URG unbound per user 2026-12-19)**: code collisions where EU5's code is a
+**Original list-only recommendation (48, incl. URG unbound per user 2026-12-19)**: code collisions where EU5's code is a
 different entity (FAE, KAK, KRN, KUY, KZN, NMB, PST, RAV, SKN, STR, TPL, WEI,
 GTN, KTN, SLA, SML), tags with no EU5 entity (30 tier-2 tags incl. VBO), GTY.
+
+HET `NMB` (Upper Palatinate) now binds to EU5-1444 `NMK` (Neumarkt).
+Burglengenfeld in the Neumarkt setup maps to HET's Oberpfalz province (1757).
+The audit below records EU5's same-code `NMB` (Naumburg).
 
 **Excluded (1)**: SXN — removed from the companion entirely (tag line,
 country def, decision, missions, flag, loc); base EU4 SAX remains the only

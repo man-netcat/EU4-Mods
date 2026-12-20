@@ -25,7 +25,7 @@ class TestGoldenPicks(unittest.TestCase):
         cls.golden = V.load_golden()
 
     def test_all_tags_present(self):
-        self.assertEqual(len(self.picks), 1029)
+        self.assertEqual(len(self.picks), 1030)
         self.assertEqual(set(self.picks), set(self.golden))
 
     def test_picks_match_golden(self):
@@ -542,8 +542,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BRA_crown', self.defs)
 
     def test_BRB_1444_start(self):
-        self.assertEqual(self.picks.get("BRB"), ('BRB', 'Duchy of Brabant'))
-        self.assertIn('BRB', self.defs)
+        self.assertEqual(self.picks.get("BRB"), ('BRB_valois', 'Duchy of Brabant'))
+        self.assertIn('BRB_valois', self.defs)
 
     def test_BRE_1444_start(self):
         self.assertEqual(self.picks.get('BRE'), ('BRM', 'Free City of Bremen'))
@@ -2084,8 +2084,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('LAR', self.defs)
 
     def test_LAU_1444_start(self):
-        self.assertEqual(self.picks.get('LAU'), ('SAX', 'County of Saxe-Lauenburg'))
-        self.assertIn('SAX', self.defs)
+        self.assertEqual(self.picks.get('LAU'), ('LAU_askanier', 'County of Saxe-Lauenburg'))
+        self.assertIn('LAU_askanier', self.defs)
 
     def test_LBV_1444_start(self):
         self.assertEqual(self.picks.get('LBV'), ('LBV', 'County of Bavaria-Landshut'))
@@ -2733,6 +2733,10 @@ class TestEveryTag1444Start(unittest.TestCase):
     def test_NKO_1444_start(self):
         self.assertEqual(self.picks.get('NKO'), ('NKO', 'Tribal Kingdom of Nkore'))
         self.assertIn('NKO', self.defs)
+
+    def test_NMB_1444_start(self):
+        self.assertEqual(self.picks.get('NMB'), ('NMK', 'County of Neumarkt'))
+        self.assertIn('NMK', self.defs)
 
     def test_NNG_1444_start(self):
         self.assertEqual(self.picks.get("NNG"), ('CNG', 'Kingdom of Níng'))
@@ -4527,7 +4531,7 @@ class TestTagIndexIntegrity(unittest.TestCase):
     def test_index_rows_and_verdicts(self):
         import csv as _csv
         rows = list(_csv.DictReader(open(os.path.join(HERE, "tools", "tag_index.tsv")), delimiter="\t"))
-        self.assertEqual(len(rows), 1029)
+        self.assertEqual(len(rows), 1030)
         nobound = [r for r in rows if r["bound"] == ""]
         # adjudicated same-code collisions: no EU5 bound, must not also
         # carry a scripted source (scripted = EU5 def bound on purpose)

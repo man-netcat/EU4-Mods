@@ -449,6 +449,20 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = BRB_luxembourg
+		trigger = {
+		OR = { dynasty = "von Luxemburg" AND = { has_regency = yes dynasty = "von Luxemburg" } }
+		}
+	}
+
+	text = {
+		localisation_key = BRB_valois
+		trigger = {
+		OR = { OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Bourgogne" AND = { has_regency = yes dynasty = "de Bourgogne" } } }
+		}
+	}
+
+	text = {
 		localisation_key = BRB_low_countries
 		trigger = {
 		AND = { OR = { owns = 90 any_subject_country = { owns = 90 } } OR = { NOT = { exists = FLA } any_subject_country = { tag = FLA } } }
@@ -2830,10 +2844,10 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = LAU
+		localisation_key = LAU_askanier
 		trigger = {
 		OR = { dynasty = "Askanier" AND = { has_regency = yes dynasty = "Askanier" } }
-		is_year = 1453
+		government = monarchy
 		}
 	}
 
@@ -3030,6 +3044,13 @@ defined_text = {
 		localisation_key = LUX_tricolor
 		trigger = {
 		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = LUX_nassau
+		trigger = {
+		dynasty = "von Nassau"
 		}
 	}
 

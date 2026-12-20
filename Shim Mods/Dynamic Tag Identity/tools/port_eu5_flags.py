@@ -523,6 +523,7 @@ DYNASTY_MAP = {
     "plantagenet_dynasty": "Plantagenet", "york_dynasty": "York", "lancaster_dynasty": "Lancaster",
     "stewart_dynasty": "Stuart", "bruce_dynasty": "Bruce", "oldenburg_dynasty": "von Oldenburg",
     "vasa_dynasty": "Vasa", "jagiellon_dynasty": "Jagiellon", "luxembourg_dynasty": "von Luxemburg",
+    "nassau_dynasty": "von Nassau",
     "piast_dynasty": "Piast", "premyslid_dynasty": "Premyslid", "aragonese_dynasty": "Barcelona",
     "navarre_dynasty": "Jimenez", "jimenez_dynasty": "Jimenez", "trgstamara_dynasty": "de Trastámara",
     "savoy_dynasty": "di Savoia", "dreux_dynasty": "de Dreux", "artois_dynasty": "Artois",

@@ -150,7 +150,7 @@ HES	rise_of_the_ottomans	HES	County of Hesse
 HLR	rise_of_the_ottomans	HRE	Holy Rome
 KLE	rise_of_the_ottomans	KLE	County of Cleves
 KOL	rise_of_the_ottomans	KOL	Prince-Archbishopric of Cologne
-LAU	rise_of_the_ottomans	SAX	County of Saxe-Lauenburg
+LAU	rise_of_the_ottomans	LAU_askanier	County of Saxe-Lauenburg
 LOR	rise_of_the_ottomans	LOR	County of Lorraine
 LUN	rise_of_the_ottomans	LUN	County of Lüneburg
 MAG	rise_of_the_ottomans	MAG	Prince-Archbishopric of Magdeburg
@@ -218,7 +218,7 @@ MFA	rise_of_the_ottomans	MFA_paleologos	County of Montferrat
 LUC	rise_of_the_ottomans	LUC	Republic of Lucca
 LAN	rise_of_the_ottomans	FLO	Republic of Florence
 JAI	rise_of_the_ottomans	MTX	Duchy of Malta
-BRB	rise_of_the_ottomans	BRB	Duchy of Brabant
+BRB	rise_of_the_ottomans	BRB_valois	Duchy of Brabant
 FLA	rise_of_the_ottomans	FLA	Duchy of Flanders
 FRI	rise_of_the_ottomans	FRI	Republic of Frisia
 GEL	rise_of_the_ottomans	GEL	County of Guelders
@@ -1002,6 +1002,7 @@ MRB	rise_of_the_ottomans	MRB	Prince-Bishopric of Merseburg
 MST	rise_of_the_ottomans	SAD	County of Mecklenburg-Stargard
 MTZ	rise_of_the_ottomans	MTZ	Prince-Bishopric of Metz
 NAM	rise_of_the_ottomans	NAM	County of Namur
+NMB	rise_of_the_ottomans	NMK	County of Neumarkt
 OCC	rise_of_the_ottomans	OCC	Duchy of Occitania
 ORA	rise_of_the_ottomans	ORA	Duchy of Orange
 ORK	rise_of_the_ottomans	ORK	Duchy of Orkney
@@ -1179,7 +1180,7 @@ HES	fall_of_byzantium	HES	County of Hesse
 HLR	fall_of_byzantium	HRE	Holy Rome
 KLE	fall_of_byzantium	KLE	County of Cleves
 KOL	fall_of_byzantium	KOL	Prince-Archbishopric of Cologne
-LAU	fall_of_byzantium	SAX	County of Saxe-Lauenburg
+LAU	fall_of_byzantium	LAU_askanier	County of Saxe-Lauenburg
 LOR	fall_of_byzantium	LOR_capetian	County of Lorraine
 LUN	fall_of_byzantium	LUN	County of Lüneburg
 MAG	fall_of_byzantium	MAG	Prince-Archbishopric of Magdeburg
@@ -1247,7 +1248,7 @@ MFA	fall_of_byzantium	MFA_paleologos	County of Montferrat
 LUC	fall_of_byzantium	LUC	Republic of Lucca
 LAN	fall_of_byzantium	FLO	Republic of Florence
 JAI	fall_of_byzantium	MTX	Duchy of Malta
-BRB	fall_of_byzantium	BRB	Duchy of Brabant
+BRB	fall_of_byzantium	BRB_valois	Duchy of Brabant
 FLA	fall_of_byzantium	FLA	Duchy of Flanders
 FRI	fall_of_byzantium	FRI	Republic of Frisia
 GEL	fall_of_byzantium	GEL	County of Guelders
@@ -2031,6 +2032,7 @@ MRB	fall_of_byzantium	MRB	Prince-Bishopric of Merseburg
 MST	fall_of_byzantium	SAD	County of Mecklenburg-Stargard
 MTZ	fall_of_byzantium	MTZ	Prince-Bishopric of Metz
 NAM	fall_of_byzantium	NAM	County of Namur
+NMB	fall_of_byzantium	NMK	County of Neumarkt
 OCC	fall_of_byzantium	OCC	Duchy of Occitania
 ORA	fall_of_byzantium	ORA	Duchy of Orange
 ORK	fall_of_byzantium	ORK	Duchy of Orkney
@@ -2208,7 +2210,7 @@ HES	a_new_world	HES	County of Hesse
 HLR	a_new_world	HRE	Holy Rome
 KLE	a_new_world	KLE	County of Cleves
 KOL	a_new_world	KOL	Prince-Archbishopric of Cologne
-LAU	a_new_world	SAX	County of Saxe-Lauenburg
+LAU	a_new_world	LAU_askanier	County of Saxe-Lauenburg
 LOR	a_new_world	LOR	County of Lorraine
 LUN	a_new_world	LUN	County of Lüneburg
 MAG	a_new_world	MAG	Prince-Archbishopric of Magdeburg
@@ -2276,7 +2278,7 @@ MFA	a_new_world	MFA_paleologos	County of Montferrat
 LUC	a_new_world	LUC	Republic of Lucca
 LAN	a_new_world	FLO	Republic of Florence
 JAI	a_new_world	MTX	Duchy of Malta
-BRB	a_new_world	BRB	Duchy of Brabant
+BRB	a_new_world	BRB_valois	Duchy of Brabant
 FLA	a_new_world	FLA	Duchy of Flanders
 FRI	a_new_world	FRI	Republic of Frisia
 GEL	a_new_world	GEL	County of Guelders
@@ -3060,6 +3062,7 @@ MRB	a_new_world	MRB	Prince-Bishopric of Merseburg
 MST	a_new_world	SAD	County of Mecklenburg-Stargard
 MTZ	a_new_world	MTZ	Prince-Bishopric of Metz
 NAM	a_new_world	NAM	County of Namur
+NMB	a_new_world	NMK	County of Neumarkt
 OCC	a_new_world	OCC	Duchy of Occitania
 ORA	a_new_world	ORA	Duchy of Orange
 ORK	a_new_world	ORK	Duchy of Orkney
@@ -3237,7 +3240,7 @@ HES	league_of_cambrai	HES	County of Hesse
 HLR	league_of_cambrai	HRE	Holy Rome
 KLE	league_of_cambrai	KLE	County of Cleves
 KOL	league_of_cambrai	KOL	Prince-Archbishopric of Cologne
-LAU	league_of_cambrai	SAX	County of Saxe-Lauenburg
+LAU	league_of_cambrai	LAU_askanier	County of Saxe-Lauenburg
 LOR	league_of_cambrai	LOR	County of Lorraine
 LUN	league_of_cambrai	LUN	County of Lüneburg
 MAG	league_of_cambrai	MAG	Prince-Archbishopric of Magdeburg
@@ -3305,7 +3308,7 @@ MFA	league_of_cambrai	MFA_paleologos	County of Montferrat
 LUC	league_of_cambrai	LUC	Republic of Lucca
 LAN	league_of_cambrai	FLO	Republic of Florence
 JAI	league_of_cambrai	MTX	Duchy of Malta
-BRB	league_of_cambrai	BRB	Duchy of Brabant
+BRB	league_of_cambrai	BRB_valois	Duchy of Brabant
 FLA	league_of_cambrai	FLA	Duchy of Flanders
 FRI	league_of_cambrai	FRI	Republic of Frisia
 GEL	league_of_cambrai	GEL	County of Guelders
@@ -4089,6 +4092,7 @@ MRB	league_of_cambrai	MRB	Prince-Bishopric of Merseburg
 MST	league_of_cambrai	SAD	County of Mecklenburg-Stargard
 MTZ	league_of_cambrai	MTZ	Prince-Bishopric of Metz
 NAM	league_of_cambrai	NAM	County of Namur
+NMB	league_of_cambrai	NMK	County of Neumarkt
 OCC	league_of_cambrai	OCC	Duchy of Occitania
 ORA	league_of_cambrai	ORA	Duchy of Orange
 ORK	league_of_cambrai	ORK	Duchy of Orkney
@@ -4266,7 +4270,7 @@ HES	eighty_years_war	HES	County of Hesse
 HLR	eighty_years_war	HRE	Holy Rome
 KLE	eighty_years_war	KLE	County of Cleves
 KOL	eighty_years_war	KOL	Prince-Archbishopric of Cologne
-LAU	eighty_years_war	SAX	County of Saxe-Lauenburg
+LAU	eighty_years_war	LAU_askanier	County of Saxe-Lauenburg
 LOR	eighty_years_war	LOR	County of Lorraine
 LUN	eighty_years_war	LUN	County of Lüneburg
 MAG	eighty_years_war	MAG	Prince-Archbishopric of Magdeburg
@@ -4334,7 +4338,7 @@ MFA	eighty_years_war	MFA	County of Montferrat
 LUC	eighty_years_war	LUC	Republic of Lucca
 LAN	eighty_years_war	FLO	Republic of Florence
 JAI	eighty_years_war	MTX	Duchy of Malta
-BRB	eighty_years_war	BRB	Duchy of Brabant
+BRB	eighty_years_war	BRB_valois	Duchy of Brabant
 FLA	eighty_years_war	FLA	Duchy of Flanders
 FRI	eighty_years_war	FRI	Republic of Frisia
 GEL	eighty_years_war	GEL	County of Guelders
@@ -5118,6 +5122,7 @@ MRB	eighty_years_war	MRB	Prince-Bishopric of Merseburg
 MST	eighty_years_war	SAD	County of Mecklenburg-Stargard
 MTZ	eighty_years_war	MTZ	Prince-Bishopric of Metz
 NAM	eighty_years_war	NAM	County of Namur
+NMB	eighty_years_war	NMK	County of Neumarkt
 OCC	eighty_years_war	OCC	Duchy of Occitania
 ORA	eighty_years_war	ORA	Duchy of Orange
 ORK	eighty_years_war	ORK	Duchy of Orkney
@@ -5295,7 +5300,7 @@ HES	thirty_years_war	HES	County of Hesse
 HLR	thirty_years_war	HRE	Holy Rome
 KLE	thirty_years_war	KLE	County of Cleves
 KOL	thirty_years_war	KOL	Prince-Archbishopric of Cologne
-LAU	thirty_years_war	SAX	County of Saxe-Lauenburg
+LAU	thirty_years_war	LAU_askanier	County of Saxe-Lauenburg
 LOR	thirty_years_war	LOR	County of Lorraine
 LUN	thirty_years_war	LUN	County of Lüneburg
 MAG	thirty_years_war	MAG	Prince-Archbishopric of Magdeburg
@@ -5363,7 +5368,7 @@ MFA	thirty_years_war	MFA	County of Montferrat
 LUC	thirty_years_war	LUC	Republic of Lucca
 LAN	thirty_years_war	FLO	Republic of Florence
 JAI	thirty_years_war	MTX	Duchy of Malta
-BRB	thirty_years_war	BRB	Duchy of Brabant
+BRB	thirty_years_war	BRB_valois	Duchy of Brabant
 FLA	thirty_years_war	FLA	Duchy of Flanders
 FRI	thirty_years_war	FRI	Republic of Frisia
 GEL	thirty_years_war	GEL	County of Guelders
@@ -6147,6 +6152,7 @@ MRB	thirty_years_war	MRB	Prince-Bishopric of Merseburg
 MST	thirty_years_war	SAD	County of Mecklenburg-Stargard
 MTZ	thirty_years_war	MTZ	Prince-Bishopric of Metz
 NAM	thirty_years_war	NAM	County of Namur
+NMB	thirty_years_war	NMK	County of Neumarkt
 OCC	thirty_years_war	OCC	Duchy of Occitania
 ORA	thirty_years_war	ORA	Duchy of Orange
 ORK	thirty_years_war	ORK	Duchy of Orkney
@@ -6324,7 +6330,7 @@ HES	spanish_succession	HES	County of Hesse
 HLR	spanish_succession	HRE	Holy Rome
 KLE	spanish_succession	KLE	County of Cleves
 KOL	spanish_succession	KOL	Prince-Archbishopric of Cologne
-LAU	spanish_succession	SAX	County of Saxe-Lauenburg
+LAU	spanish_succession	LAU_askanier	County of Saxe-Lauenburg
 LOR	spanish_succession	LOR	County of Lorraine
 LUN	spanish_succession	LUN	County of Lüneburg
 MAG	spanish_succession	MAG	Prince-Archbishopric of Magdeburg
@@ -6392,7 +6398,7 @@ MFA	spanish_succession	MFA	County of Montferrat
 LUC	spanish_succession	LUC	Republic of Lucca
 LAN	spanish_succession	FLO	Republic of Florence
 JAI	spanish_succession	MTX	Duchy of Malta
-BRB	spanish_succession	BRB	Duchy of Brabant
+BRB	spanish_succession	BRB_valois	Duchy of Brabant
 FLA	spanish_succession	FLA	Duchy of Flanders
 FRI	spanish_succession	FRI	Republic of Frisia
 GEL	spanish_succession	GEL	County of Guelders
@@ -7176,6 +7182,7 @@ MRB	spanish_succession	MRB	Prince-Bishopric of Merseburg
 MST	spanish_succession	SAD	County of Mecklenburg-Stargard
 MTZ	spanish_succession	MTZ	Prince-Bishopric of Metz
 NAM	spanish_succession	NAM	County of Namur
+NMB	spanish_succession	NMK	County of Neumarkt
 OCC	spanish_succession	OCC	Duchy of Occitania
 ORA	spanish_succession	ORA	Duchy of Orange
 ORK	spanish_succession	ORK	Duchy of Orkney
@@ -7353,7 +7360,7 @@ HES	quadruple_alliance	HES	County of Hesse
 HLR	quadruple_alliance	HRE	Holy Rome
 KLE	quadruple_alliance	KLE	County of Cleves
 KOL	quadruple_alliance	KOL	Prince-Archbishopric of Cologne
-LAU	quadruple_alliance	SAX	County of Saxe-Lauenburg
+LAU	quadruple_alliance	LAU_askanier	County of Saxe-Lauenburg
 LOR	quadruple_alliance	LOR	County of Lorraine
 LUN	quadruple_alliance	LUN	County of Lüneburg
 MAG	quadruple_alliance	MAG	Prince-Archbishopric of Magdeburg
@@ -7421,7 +7428,7 @@ MFA	quadruple_alliance	MFA	County of Montferrat
 LUC	quadruple_alliance	LUC	Republic of Lucca
 LAN	quadruple_alliance	FLO	Republic of Florence
 JAI	quadruple_alliance	MTX	Duchy of Malta
-BRB	quadruple_alliance	BRB	Duchy of Brabant
+BRB	quadruple_alliance	BRB_valois	Duchy of Brabant
 FLA	quadruple_alliance	FLA	Duchy of Flanders
 FRI	quadruple_alliance	FRI	Republic of Frisia
 GEL	quadruple_alliance	GEL	County of Guelders
@@ -8205,6 +8212,7 @@ MRB	quadruple_alliance	MRB	Prince-Bishopric of Merseburg
 MST	quadruple_alliance	SAD	County of Mecklenburg-Stargard
 MTZ	quadruple_alliance	MTZ	Prince-Bishopric of Metz
 NAM	quadruple_alliance	NAM	County of Namur
+NMB	quadruple_alliance	NMK	County of Neumarkt
 OCC	quadruple_alliance	OCC	Duchy of Occitania
 ORA	quadruple_alliance	ORA	Duchy of Orange
 ORK	quadruple_alliance	ORK	Duchy of Orkney
@@ -8382,7 +8390,7 @@ HES	seven_years_war	HES	County of Hesse
 HLR	seven_years_war	HRE	Holy Rome
 KLE	seven_years_war	KLE	County of Cleves
 KOL	seven_years_war	KOL	Prince-Archbishopric of Cologne
-LAU	seven_years_war	SAX	County of Saxe-Lauenburg
+LAU	seven_years_war	LAU_askanier	County of Saxe-Lauenburg
 LOR	seven_years_war	LOR	County of Lorraine
 LUN	seven_years_war	LUN	County of Lüneburg
 MAG	seven_years_war	MAG	Prince-Archbishopric of Magdeburg
@@ -8450,7 +8458,7 @@ MFA	seven_years_war	MFA	County of Montferrat
 LUC	seven_years_war	LUC	Republic of Lucca
 LAN	seven_years_war	FLO	Republic of Florence
 JAI	seven_years_war	MTX	Duchy of Malta
-BRB	seven_years_war	BRB	Duchy of Brabant
+BRB	seven_years_war	BRB_valois	Duchy of Brabant
 FLA	seven_years_war	FLA	Duchy of Flanders
 FRI	seven_years_war	FRI	Republic of Frisia
 GEL	seven_years_war	GEL	County of Guelders
@@ -9234,6 +9242,7 @@ MRB	seven_years_war	MRB	Prince-Bishopric of Merseburg
 MST	seven_years_war	SAD	County of Mecklenburg-Stargard
 MTZ	seven_years_war	MTZ	Prince-Bishopric of Metz
 NAM	seven_years_war	NAM	County of Namur
+NMB	seven_years_war	NMK	County of Neumarkt
 OCC	seven_years_war	OCC	Duchy of Occitania
 ORA	seven_years_war	ORA	Duchy of Orange
 ORK	seven_years_war	ORK	Duchy of Orkney
@@ -9411,7 +9420,7 @@ HES	american_independence	HES	County of Hesse
 HLR	american_independence	HRE	Holy Rome
 KLE	american_independence	KLE	County of Cleves
 KOL	american_independence	KOL	Prince-Archbishopric of Cologne
-LAU	american_independence	SAX	County of Saxe-Lauenburg
+LAU	american_independence	LAU_askanier	County of Saxe-Lauenburg
 LOR	american_independence	LOR	County of Lorraine
 LUN	american_independence	LUN	County of Lüneburg
 MAG	american_independence	MAG	Prince-Archbishopric of Magdeburg
@@ -9479,7 +9488,7 @@ MFA	american_independence	MFA	County of Montferrat
 LUC	american_independence	LUC	Republic of Lucca
 LAN	american_independence	FLO	Republic of Florence
 JAI	american_independence	MTX	Duchy of Malta
-BRB	american_independence	BRB	Duchy of Brabant
+BRB	american_independence	BRB_valois	Duchy of Brabant
 FLA	american_independence	FLA	Duchy of Flanders
 FRI	american_independence	FRI	Republic of Frisia
 GEL	american_independence	GEL	County of Guelders
@@ -10263,6 +10272,7 @@ MRB	american_independence	MRB	Prince-Bishopric of Merseburg
 MST	american_independence	SAD	County of Mecklenburg-Stargard
 MTZ	american_independence	MTZ	Prince-Bishopric of Metz
 NAM	american_independence	NAM	County of Namur
+NMB	american_independence	NMK	County of Neumarkt
 OCC	american_independence	OCC	Duchy of Occitania
 ORA	american_independence	ORA	Duchy of Orange
 ORK	american_independence	ORK	Duchy of Orkney
@@ -10440,7 +10450,7 @@ HES	french_revolution	HES	County of Hesse
 HLR	french_revolution	HRE	Holy Rome
 KLE	french_revolution	KLE	County of Cleves
 KOL	french_revolution	KOL	Prince-Archbishopric of Cologne
-LAU	french_revolution	SAX	County of Saxe-Lauenburg
+LAU	french_revolution	LAU_askanier	County of Saxe-Lauenburg
 LOR	french_revolution	LOR	County of Lorraine
 LUN	french_revolution	LUN	County of Lüneburg
 MAG	french_revolution	MAG	Prince-Archbishopric of Magdeburg
@@ -10508,7 +10518,7 @@ MFA	french_revolution	MFA	County of Montferrat
 LUC	french_revolution	LUC	Republic of Lucca
 LAN	french_revolution	FLO	Republic of Florence
 JAI	french_revolution	MTX	Duchy of Malta
-BRB	french_revolution	BRB	Duchy of Brabant
+BRB	french_revolution	BRB_valois	Duchy of Brabant
 FLA	french_revolution	FLA	Duchy of Flanders
 FRI	french_revolution	FRI	Republic of Frisia
 GEL	french_revolution	GEL	County of Guelders
@@ -11292,6 +11302,7 @@ MRB	french_revolution	MRB	Prince-Bishopric of Merseburg
 MST	french_revolution	SAD	County of Mecklenburg-Stargard
 MTZ	french_revolution	MTZ	Prince-Bishopric of Metz
 NAM	french_revolution	NAM	County of Namur
+NMB	french_revolution	NMK	County of Neumarkt
 OCC	french_revolution	OCC	Duchy of Occitania
 ORA	french_revolution	ORA	Duchy of Orange
 ORK	french_revolution	ORK	Duchy of Orkney
@@ -11469,7 +11480,7 @@ HES	revolutionary_france	HES	County of Hesse
 HLR	revolutionary_france	HRE	Holy Rome
 KLE	revolutionary_france	KLE	County of Cleves
 KOL	revolutionary_france	KOL	Prince-Archbishopric of Cologne
-LAU	revolutionary_france	SAX	County of Saxe-Lauenburg
+LAU	revolutionary_france	LAU_askanier	County of Saxe-Lauenburg
 LOR	revolutionary_france	LOR	County of Lorraine
 LUN	revolutionary_france	LUN	County of Lüneburg
 MAG	revolutionary_france	MAG	Prince-Archbishopric of Magdeburg
@@ -11537,7 +11548,7 @@ MFA	revolutionary_france	MFA	County of Montferrat
 LUC	revolutionary_france	LUC	Republic of Lucca
 LAN	revolutionary_france	FLO	Republic of Florence
 JAI	revolutionary_france	MTX	Duchy of Malta
-BRB	revolutionary_france	BRB	Duchy of Brabant
+BRB	revolutionary_france	BRB_valois	Duchy of Brabant
 FLA	revolutionary_france	FLA	Duchy of Flanders
 FRI	revolutionary_france	FRI	Republic of Frisia
 GEL	revolutionary_france	GEL	County of Guelders
@@ -12321,6 +12332,7 @@ MRB	revolutionary_france	MRB	Prince-Bishopric of Merseburg
 MST	revolutionary_france	SAD	County of Mecklenburg-Stargard
 MTZ	revolutionary_france	MTZ	Prince-Bishopric of Metz
 NAM	revolutionary_france	NAM	County of Namur
+NMB	revolutionary_france	NMK	County of Neumarkt
 OCC	revolutionary_france	OCC	Duchy of Occitania
 ORA	revolutionary_france	ORA	Duchy of Orange
 ORK	revolutionary_france	ORK	Duchy of Orkney

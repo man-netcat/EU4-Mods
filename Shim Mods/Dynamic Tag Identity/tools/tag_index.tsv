@@ -651,6 +651,7 @@ NGP	Jharkhand	KKR	KKR	EU5-scripted	diff	diff	diff	-	none	OK-sweep NGP -> KKR (EU
 NHX	NorthHaixi	ORC	NHX	EU5-scripted	diff	diff	diff	-	none	OK-flagtie NHX->ORC (EU5 Oroch, lower Amur; NHX provinces Iman/Ulch/Wolanhe match ORC pop territory bulava/koppi/samarginka. EU5-vanilla fallback, absent EU5-1444; ORQ Oroqen upper-Amur rejected. Flag-only tie via FLAG_TIE; name bound NHX unchanged)
 NJR	Najran	YAM	YAM	template-EU5	diff	diff	diff	-	none	OK-rebound NJR->YAM (EU5 YAM Yam pop, capital najran)
 NKO	Nkore	NKO	NKO	template-EU5	exact	diff	diff	close	none	OK
+NMB	Upper Palatinate	NMK	NMK	1444-scripted	diff	diff	same	-	none	OK-accepted (HET Oberpfalz overlaps EU5-1444 Neumarkt via Burglengenfeld)
 NNG	Ning	CNG	CNG	1444-scripted	exact	diff	diff	close	none	OK
 NOG	Nogai	NOG	NOG	1444-scripted	exact	diff	same	close	none	OK
 NOL	Northumberland	NOL_ancient	NOL	EU5-scripted	exact	group	same	far	entry	OK

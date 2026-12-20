@@ -452,6 +452,22 @@ class TestConditionalPicks(unittest.TestCase):
     def test_TUS_florence_flag_tie(self):
         self.assertEqual(self.pick("TUS"), ('FLO', 'Republic of Tuscany'))
 
+    def test_LAU_askanier_monarchy_flag(self):
+        self.assertEqual(self.pick("LAU", dynasty="Askanier", gov="monarchy",
+                                   is_elector=False, existing_tags={"SAX"})[0], "LAU_askanier")
+        self.assertEqual(self.pick("LAU", dynasty="Askanier", gov="republic")[0], "LAU_bicolor")
+        self.assertEqual(self.pick("LAU", dynasty="von Oldenburg", gov="monarchy")[0], "LAU_oldenburg")
+        self.assertEqual(self.pick("LAU", dynasty="von Nassau", gov="monarchy",
+                                   existing_tags={"SAX"})[0], "LAU_horse")
+
+    def test_LUX_nassau_dynasty_flag(self):
+        self.assertEqual(self.pick("LUX", dynasty="von Nassau")[0], "LUX_nassau")
+        self.assertEqual(self.pick("LUX", dynasty="von Luxemburg")[0], "LUX")
+        self.assertEqual(self.pick("LUX", dynasty="von Nassau", subject_tag="BRA",
+                                   subject_country_type="vassal")[0], "LUX_nassau")
+        self.assertEqual(self.pick("LUX", dynasty="von Nassau", gov="republic",
+                                   add_reform="revolutionary_republic")[0], "LUX_tricolor")
+
     def test_LUX_owns_olomouc_brno_moravia_variant(self):
         # LUX_moravia: owns Olomouc(4237)+Brno(265) directly, or MVA as
         # subject, or a subject owning both (EU5-1444 flag_definitions).
@@ -476,18 +492,28 @@ class TestConditionalPicks(unittest.TestCase):
                          ('CYP_lusignan_armenia', 'Kingdom of Cyprus'))
 
     # --- Low Countries ownership/government variants ---
+    def test_BRB_dynasty_flags(self):
+        for dynasty, variant in (("von Luxemburg", "BRB_luxembourg"),
+                                 ("de Valois", "BRB_valois"),
+                                 ("de Bourgogne", "BRB_valois")):
+            with self.subTest(dynasty=dynasty):
+                self.assertEqual(self.pick("BRB", dynasty=dynasty, owns={90, 2974, 4383}, rank=1)[0],
+                                 variant)
+                self.assertEqual(self.pick("BRB", dynasty=dynasty, owns={90, 2974, 4383}, rank=2)[0],
+                                 "BRB_lower_lorraine")
+
     def test_BRB_owns_limburg_flag(self):
         # Loon (2974) represents Limburg in the EU4 companion mod.
-        self.assertEqual(self.pick("BRB", owns={2974}),
+        self.assertEqual(self.pick("BRB", dynasty="de Reginar", owns={2974}),
                          ('BRB_limburg', 'Duchy of Brabant'))
-        self.assertEqual(self.pick("BRB", owns={1742})[0], "BRB")
-        self.assertEqual(self.pick("BRB", owns={2974}, existing_tags={"LIM"})[0], "BRB")
-        self.assertEqual(self.pick("BRB", owns=set(), subject_owns={2974},
+        self.assertEqual(self.pick("BRB", dynasty="de Reginar", owns={1742})[0], "BRB")
+        self.assertEqual(self.pick("BRB", dynasty="de Reginar", owns={2974}, existing_tags={"LIM"})[0], "BRB")
+        self.assertEqual(self.pick("BRB", dynasty="de Reginar", owns=set(), subject_owns={2974},
                                    subject_tag="LIM", existing_tags={"LIM"})[0], "BRB_limburg")
 
     def test_BRB_owns_flanders_flag(self):
         # BRB_flanders: owns Bruges/Flanders (90).
-        self.assertEqual(self.pick("BRB", owns={90}),
+        self.assertEqual(self.pick("BRB", dynasty="de Reginar", owns={90}),
                          ('BRB_flanders', 'Duchy of Brabant'))
 
     def test_BRB_quartered_ownership_flags(self):
@@ -498,8 +524,8 @@ class TestConditionalPicks(unittest.TestCase):
             ({90, 2974, 4383}, "BRB_low_countries"),
         ):
             with self.subTest(holdings=holdings):
-                self.assertEqual(self.pick("BRB", owns=holdings, rank=1)[0], expected)
-        self.assertEqual(self.pick("BRB", owns={90}, subject_owns={2974},
+                self.assertEqual(self.pick("BRB", dynasty="de Reginar", owns=holdings, rank=1)[0], expected)
+        self.assertEqual(self.pick("BRB", dynasty="de Reginar", owns={90}, subject_owns={2974},
                                    subject_tag="LIM", existing_tags={"LIM"})[0], "BRB_flanders_limburg")
 
     def test_BRB_lower_lorraine_keeps_priority(self):

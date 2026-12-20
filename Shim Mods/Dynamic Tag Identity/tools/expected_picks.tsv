@@ -111,7 +111,7 @@ BOU	BOU	Appanage of Bourbon
 BPI	BIP	Sheikhdom of Biya-pas
 BPR	BPR	Kingdom of Prome
 BRA	BRA_crown	Electorate of Brandenburg
-BRB	BRB	Duchy of Brabant
+BRB	BRB_valois	Duchy of Brabant
 BRE	BRM	Free City of Bremen
 BRG	BRG_julich	County of Berg
 BRI	BRI	Duchy of Brittany
@@ -491,7 +491,7 @@ LAK	LKT	Lakota Tribe
 LAN	FLO	Republic of Florence
 LAP	LAP	Grand Dictatorship of La Plata
 LAR	LAR	Larrakia Tribe
-LAU	SAX	County of Saxe-Lauenburg
+LAU	LAU_askanier	County of Saxe-Lauenburg
 LBV	LBV	County of Bavaria-Landshut
 LDK	MAR	Tribal Kingdom of Ladakh
 LDU	LDU	Chiefdom of Lundu
@@ -651,6 +651,7 @@ NGP	KKR	Chiefdom of Khokhra
 NHX	ORC	Orochoni Khanate
 NJR	YAM	Emirate of Najran
 NKO	NKO	Tribal Kingdom of Nkore
+NMB	NMK	County of Neumarkt
 NNG	CNG	Kingdom of Níng
 NOG	NOG	Nogai Horde
 NOL	NOL_ancient	Kingdom of Northumberland
