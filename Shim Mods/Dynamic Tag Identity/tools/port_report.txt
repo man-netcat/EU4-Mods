@@ -407,6 +407,12 @@ KIE: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
 KIE: coa=template_colonial_ensign_cross_canton_three_charges prio=9000 MISSING-RENDER skipped
 KIE: coa=template_colonial_ensign_cross_wide_canton_four_charges prio=9000 MISSING-RENDER skipped
 KIE: coa=template_colonial_ordinary_canton prio=500 MISSING-RENDER skipped
+KLE: coa=template_pirate_deaths_head_crossed prio=9500 MISSING-RENDER skipped
+KLE: coa=template_english_colonial_cross_charge_in_canton prio=9000 MISSING-RENDER skipped
+KLE: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
+KLE: coa=template_colonial_ensign_cross_canton_three_charges prio=9000 MISSING-RENDER skipped
+KLE: coa=template_colonial_ensign_cross_wide_canton_four_charges prio=9000 MISSING-RENDER skipped
+KLE: coa=template_colonial_ordinary_canton prio=500 MISSING-RENDER skipped
 KOJ: coa=template_pirate_deaths_head_crossed prio=9500 MISSING-RENDER skipped
 KOJ: coa=template_english_colonial_cross_charge_in_canton prio=9000 MISSING-RENDER skipped
 KOJ: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped

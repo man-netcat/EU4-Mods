@@ -2750,6 +2750,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_KLE
+
+	text = {
+		localisation_key = KLE_mark
+		trigger = {
+		owns = 82
+		}
+	}
+
+	text = {
+		localisation_key = KLE
+	}
+
+}
+
+defined_text = {
 	name = flag_KOJ
 
 	text = {

@@ -452,6 +452,12 @@ class TestConditionalPicks(unittest.TestCase):
     def test_TUS_florence_flag_tie(self):
         self.assertEqual(self.pick("TUS"), ('FLO', 'Republic of Tuscany'))
 
+    def test_KLE_mark_requires_direct_ownership(self):
+        # Soest maps to EU4 Lippe as the proxy for Mark.
+        self.assertEqual(self.pick("KLE", owns={2975, 82})[0], "KLE_mark")
+        self.assertEqual(self.pick("KLE", owns={2975, 69})[0], "KLE")
+        self.assertEqual(self.pick("KLE", owns={2975}, subject_owns={82})[0], "KLE")
+
     def test_LAU_askanier_monarchy_flag(self):
         self.assertEqual(self.pick("LAU", dynasty="Askanier", gov="monarchy",
                                    is_elector=False, existing_tags={"SAX"})[0], "LAU_askanier")
