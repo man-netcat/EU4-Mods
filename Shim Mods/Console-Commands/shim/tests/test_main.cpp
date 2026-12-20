@@ -71,10 +71,45 @@ static void testRegistryDispatch() {
     g_ctx = nullptr;
 }
 
+static void testTurnRevolutionary() {
+    ConsoleContext ctx;
+    ctx.engine.vfs.vfsGetLoc2 = &fakeVfsLoc;
+    ctx.engine.province.gameState = []() -> void* { return nullptr; };
+    TurnRevolutionaryHandler handler(ctx);
+    CHECK(!handler.execute({"FRA", "ENG"}).ok);
+    CHECK(handler.execute({}).msg == "Game state not ready");
+
+    static int player;
+    static int france;
+    ctx.engine.province.gameState = []() -> void* { return &player; };
+    ctx.engine.country.getTagHelper = [](const std::vector<CString>& args, int pos) -> uint64_t {
+        CHECK(pos == 0);
+        if (args.empty()) return 0;
+        return (args[0] == "FRA" ? uint64_t{1} : uint64_t{2}) << 32;
+    };
+    ctx.engine.country.countryByIndex = [](int idx, int*) -> void* {
+        if (idx == 0) return &player;
+        if (idx == 1) return &france;
+        return nullptr;
+    };
+    ctx.engine.government.enactRevolution = [](void* country) {
+        return country == &player ? RevolutionResult::AlreadyRevolutionary : RevolutionResult::Applied;
+    };
+    CHECK(handler.execute({}).msg == "Country is already revolutionary");
+    CHECK(handler.execute({"FRA"}).msg == "Country turned revolutionary");
+    CHECK(handler.execute({"ZZZ"}).msg == "Unknown country");
+
+    ctx.engine.government.enactRevolution = [](void*) { return RevolutionResult::EffectUnavailable; };
+    CHECK(!handler.execute({"FRA"}).ok);
+    ctx.engine.government.enactRevolution = [](void*) { return RevolutionResult::Unchanged; };
+    CHECK(!handler.execute({"FRA"}).ok);
+}
+
 int main() {
     testConfig();
     testStringHelpers();
     testRegistryDispatch();
+    testTurnRevolutionary();
     std::printf("console-commands native tests: %d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;
 }

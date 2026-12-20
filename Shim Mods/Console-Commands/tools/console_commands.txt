@@ -12,4 +12,5 @@ make_emperor	make_emperor	Make country the Holy Roman Emperor
 make_eoc	make_eoc	Make country the Emperor of China
 set_papal_controller	set_papal_controller	Make country the Papal Controller
 change_rank	change_rank	Change country government rank (county/duchy/kingdom/empire)
+turn_revolutionary	turn_revolutionary	Enact the Revolution in the target country
 alias	native_council	native

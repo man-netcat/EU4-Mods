@@ -61,6 +61,24 @@ constexpr uintptr_t ADDR_CmdEntryTimerDump       = 0x2f9ebd8;
 constexpr uintptr_t ADDR_CmdEntryTimerStart      = 0x2f9e8b8;
 constexpr uintptr_t ADDR_CmdEntryTimerShow       = 0x2f9e958;
 constexpr uintptr_t ADDR_CmdEntryTimerRestart    = 0x2f9e9f8;
+constexpr uintptr_t ADDR_CmdEntryIdeaDump        = 0x2fa0578;
+
+constexpr uintptr_t ADDR_ScriptedEffectDB        = 0x2fd5c00;
+constexpr uintptr_t ADDR_NullScriptedEffect     = 0x2fd5bf8;
+constexpr uintptr_t ADDR_GetScriptedEffect      = 0x16f18cc;
+constexpr uintptr_t ADDR_ScriptedEffectCtor     = 0x197a4a8;
+constexpr uintptr_t ADDR_ScriptedEffectDtor     = 0x197c2e4;
+constexpr uintptr_t ADDR_BuildScriptedEffect    = 0x197a6c0;
+constexpr uintptr_t ADDR_ValidateEffect         = 0x12a0f62;
+constexpr uintptr_t ADDR_ExecuteEffect          = 0x12a0aaa;
+constexpr uintptr_t ADDR_EventScopeCtor        = 0xd96534;
+constexpr uintptr_t ADDR_EventScopeDtor        = 0xd95756;
+constexpr uintptr_t ADDR_IsRevolutionary        = 0xfdfbc6;
+constexpr uintptr_t ADDR_IsRandomForbidden      = 0x1ff9298;
+constexpr uintptr_t ADDR_SetRandomForbidden     = 0x1ff9290;
+constexpr size_t OFF_COUNTRY_TAGWORD            = 0x1c;
+constexpr size_t SCRIPTED_EFFECT_SIZE           = 0x80;
+constexpr size_t EVENT_SCOPE_SIZE               = 0xd0;
 
 using Fn_GetTagHelper = uint64_t (*)(const std::vector<CString>&, int);
 using Fn_CultureAccess = void* (*)();
@@ -88,9 +106,14 @@ using Fn_PapacyAccessInst = void* (*)(const void* papacy);
 using Fn_PapacySetPope = void (*)(void* instData, uint64_t tag, bool);
 using Fn_SetGovernmentRank = void (*)(void* country, int rank, bool, bool);
 using Fn_CountryByIndex = void* (*)(int, int*);
+using Fn_IsRevolutionary = bool (*)(const void* country);
+enum class RevolutionResult { Applied, AlreadyRevolutionary, EffectUnavailable, Unchanged };
+using Fn_EnactRevolution = RevolutionResult (*)(void* country);
 
 void* countryByIndexImpl(int idx, int* countOut);
 void* gameStateImpl();
+bool verifyRevolutionApi();
+RevolutionResult enactRevolutionImpl(void* country);
 
 // Anti-corruption layer over the engine ABI, split into domain
 // facades. Every hardcoded address lives here, behind typed
@@ -120,6 +143,7 @@ struct GovApi {
     Fn_SetGovernment setGovernment = reinterpret_cast<Fn_SetGovernment>(ADDR_SetGovernment);
     Fn_GrantIndependence grantIndependence = reinterpret_cast<Fn_GrantIndependence>(ADDR_GrantIndependence);
     Fn_SetGovernmentRank setGovernmentRank = reinterpret_cast<Fn_SetGovernmentRank>(ADDR_SetGovernmentRank);
+    Fn_EnactRevolution enactRevolution = &enactRevolutionImpl;
 };
 struct ImperialApi {
     Fn_SetEmperor setEmperorHRE = reinterpret_cast<Fn_SetEmperor>(ADDR_SetEmperorHRE);

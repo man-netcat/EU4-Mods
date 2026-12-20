@@ -16,6 +16,10 @@ separately; see `../README.md`).
 - `change_government <type> [tag]` — set government type immediately.
   Types: `monarchy`, `republic`, `theocracy`, `tribal`, `native`
   (`native_council` accepted as alias). Unknown types are rejected.
+- `turn_revolutionary [tag]` — run the game's `enact_revolution_effect` on
+  the target country. This includes the usual ruler removal and revolutionary
+  reforms. If a Revolution Target already exists, the effect uses the junior
+  revolutionary republic reform. Replaces the `ideadump` console entry.
 - `free_country [tag]` — free the country from its overlord (breaks any
   subject relationship incl. PU junior, vassal, march, tributary).
   Default target is your current country.

@@ -4,6 +4,7 @@
 //   change_culture <culture> [tag] | change_culture <province_id> <culture>
 //   adm_tech <level> [tag] / dip_tech <level> [tag] / mil_tech <level> [tag]
 //   change_government <type> [tag]
+//   turn_revolutionary [tag]
 //   free_country [tag]
 //   make_emperor [tag] / make_eoc [tag] / set_papal_controller [tag]
 //   change_rank <county|duchy|kingdom|empire|0-3> [tag]
@@ -95,6 +96,13 @@ __attribute__((constructor)) static void init() {
             ctx.config.desc("change_rank", "Change country government rank (county/duchy/kingdom/empire)"),
             std::make_unique<consolecmd::ChangeRankHandler>(ctx), 2,
             kArgRank, kArgTag, "change_rank");
+        if (verifyRevolutionApi()) {
+            reg.registerHandler(ADDR_CmdEntryIdeaDump, "ideadump",
+                ctx.config.name("turn_revolutionary", "turn_revolutionary"),
+                ctx.config.desc("turn_revolutionary", "Enact the Revolution in the target country"),
+                std::make_unique<consolecmd::TurnRevolutionaryHandler>(ctx), 1,
+                kArgTag, kArgTag, "turn_revolutionary");
+        }
     } catch (...) {
         consolecmd::logline("init: exception during command install (shim inactive)");
     }

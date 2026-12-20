@@ -45,6 +45,14 @@ private:
     ConsoleContext& ctx_;
 };
 
+class TurnRevolutionaryHandler : public ICommand {
+public:
+    explicit TurnRevolutionaryHandler(ConsoleContext& ctx) : ctx_(ctx) {}
+    CmdResult execute(const std::vector<CString>& args) override;
+private:
+    ConsoleContext& ctx_;
+};
+
 class FreeCountryHandler : public ICommand {
 public:
     explicit FreeCountryHandler(ConsoleContext& ctx) : ctx_(ctx) {}

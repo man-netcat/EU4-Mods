@@ -49,7 +49,8 @@ frames. The preload init body has the same catch-all.
 - `CountryApi` — GetTag helper, countryByIndex, resolveTagCountry
 - `CultureApi` — culture DB access/lookup, primary + province setters
 - `TechApi` — technology DB/table/level setter
-- `GovApi` — government DB/lookup/setter, GrantIndependence, SetGovernmentRank
+- `GovApi` — government DB/lookup/setter, GrantIndependence, SetGovernmentRank,
+  and `enact_revolution_effect` in a country-scoped event context
 - `ImperialApi` — SetEmperor (HRE/EoC), papacy accessors/setter
 - `VfsApi` — VFSGetFileLocation2 (config file location)
 

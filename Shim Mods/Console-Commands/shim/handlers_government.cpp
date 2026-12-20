@@ -42,6 +42,26 @@ CmdResult ChangeGovernmentHandler::execute(const std::vector<CString>& args) {
     return res;
 }
 
+CmdResult TurnRevolutionaryHandler::execute(const std::vector<CString>& args) {
+    if (args.size() > 1) return {false, "Usage: turn_revolutionary [tag]"};
+    if (!ctx_.engine.province.gameState()) return {false, "Game state not ready"};
+    ctx_.registry.ensureApplied(ctx_.config);
+    const auto target = ctx_.engine.country.resolveTagCountry(args, 0);
+    if (!target.country) return {false, "Unknown country"};
+    switch (ctx_.engine.government.enactRevolution(target.country)) {
+        case RevolutionResult::Applied:
+            logline("turn_revolutionary: country tr.idx %d turned revolutionary", (int)target.idx);
+            return {true, "Country turned revolutionary"};
+        case RevolutionResult::AlreadyRevolutionary:
+            return {true, "Country is already revolutionary"};
+        case RevolutionResult::EffectUnavailable:
+            return {false, "Revolution scripted effect is unavailable"};
+        case RevolutionResult::Unchanged:
+            return {false, "Revolution effect ran, but the country did not become revolutionary"};
+    }
+    return {false, "Unknown revolution result"};
+}
+
 CmdResult FreeCountryHandler::execute(const std::vector<CString>& args) {
     CmdResult res{false, ""};
     auto fail = [&](const std::string& m) { res.msg = m; return res; };
