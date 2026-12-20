@@ -98,6 +98,17 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("ANH", year=1458)[0], "ANH")
         self.assertEqual(self.pick("ANH", year=1459)[0], "ANH_ascanian")
 
+    def test_TIR_gorz_quartering_tracks_gorz_ownership(self):
+        for holdings, expected in (
+            ({"owns": set(), "existing_tags": {"GOR"}}, "TIR"),
+            ({"owns": {1769}, "existing_tags": set()}, "TIR_gorz"),
+            ({"owns": {1769}, "existing_tags": {"GOR"}}, "TIR"),
+            ({"owns": set(), "subject_tag": "GOR", "subject_owns": {1769},
+              "existing_tags": {"GOR"}}, "TIR_gorz"),
+        ):
+            with self.subTest(holdings=holdings):
+                self.assertEqual(self.pick("TIR", rank=0, **holdings)[0], expected)
+
     def test_wittelsbach_flags_follow_the_effective_dynasty(self):
         for tag in ("HAI", "HOL", "PAL"):
             for regency in (False, True):
