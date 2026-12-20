@@ -32,7 +32,7 @@ void HookInstaller::applyBytePatches() {
     }
 
     // Wide flag atlas (EU5 3:2 banners): widen CFlagTexturemap cells
-    // 128x128 -> 192x128 and atlas page width 2048 -> 4096. OFF by default:
+    // 128x128 -> 192x128 and atlas page width 2048 -> 4096.
     // Pre-rendered flag files are 192x128 wide (EU5 3:2 banners), so the
     // disc atlas must be wide for them (and EU4ctx conversions) to pack
     // correctly. Opt out with DYNFLAGS_WIDE=0 (vanilla square cells; only
@@ -51,23 +51,25 @@ void HookInstaller::applyBytePatches() {
     {
         const char* wideEnv = getenv("DYNFLAGS_WIDE");
         bool wide = !(wideEnv && strcmp(wideEnv, "0") == 0);
-        auto patchByte = [&](uintptr_t addr, unsigned char expect, unsigned char value, const char* what) {
+        auto patchByte = [&](uintptr_t addr, unsigned char expect, unsigned char value, const char* what) -> bool {
             unsigned char* p = reinterpret_cast<unsigned char*>(addr);
             if (*p != expect) {
                 logline("wide flag atlas: %s byte mismatch at 0x%lx (0x%02x), skipped", what, (unsigned long)addr, *p);
-                return;
+                return false;
             }
             uintptr_t pageBase = addr & ~uintptr_t(4095);
-            if (mprotect((void*)pageBase, 4096, PROT_READ | PROT_WRITE | PROT_EXEC) != 0) return;
+            if (mprotect((void*)pageBase, 4096, PROT_READ | PROT_WRITE | PROT_EXEC) != 0) return false;
             *p = value;
             __builtin___clear_cache((char*)addr, (char*)addr + 1);
             mprotect((void*)pageBase, 4096, PROT_READ | PROT_EXEC);
             logline("wide flag atlas: patched %s", what);
+            return true;
         };
         if (wide) {
-            patchByte(ADDR_FlagWidthImm, 0x80, 0xc0, "flagWidth 128->192");
-            patchByte(ADDR_TexWidthImm, 0x08, 0x10, "texWidth 2048->4096");
-            patchByte(ADDR_FlagRowDivisor, 0xff, 0xfd, "row-count divisor flagW->flagH");
+            const bool flagWidth = patchByte(ADDR_FlagWidthImm, 0x80, 0xc0, "flagWidth 128->192");
+            const bool texWidth = patchByte(ADDR_TexWidthImm, 0x08, 0x10, "texWidth 2048->4096");
+            const bool rowDivisor = patchByte(ADDR_FlagRowDivisor, 0xff, 0xfd, "row-count divisor flagW->flagH");
+            flags_.setWideAtlasReady(flagWidth && texWidth && rowDivisor);
         }
     }
 }

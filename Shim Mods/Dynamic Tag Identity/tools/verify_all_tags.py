@@ -102,14 +102,14 @@ def ingame_picks(logpath):
     """tag -> (flag_key, final_name) parsed from dynname_core.log."""
     picks = {}
     name_re = re.compile(r"\] tag ([A-Z0-9_]+) -> key \S+ \(name '(.*)'\)$")
-    cust_re = re.compile(r"\] flag tag ([A-Z0-9_]+) -> custom (\S+)")
+    flag_re = re.compile(r"\] flag tag ([A-Z0-9_]+) -> (?:custom|atlas) (\S+)")
     fake_re = re.compile(r"\] flag tag ([A-Z0-9_]+) -> key (\S+) \(fakeIdx")
     with open(logpath, errors="ignore") as f:
         for line in f:
             m = name_re.search(line)
             if m:
                 picks.setdefault(m.group(1), [None, None])[1] = m.group(2)
-            m = cust_re.search(line)
+            m = flag_re.search(line)
             if m:
                 picks.setdefault(m.group(1), [None, None])[0] = m.group(2)
             m = fake_re.search(line)

@@ -5,7 +5,7 @@
 
 namespace dynname {
 // Engine hook installation: trampoline machinery, GetName/
-// GetAdjective hooks, CFlagTexturemap stub hooks, NeedsUpdate hook,
+// GetAdjective hooks, CFlagTexturemap stub hooks,
 // and the AddNameArea ToUpper NOP + wide-atlas byte patches.
 class HookInstaller {
 public:

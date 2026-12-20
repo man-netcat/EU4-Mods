@@ -77,10 +77,10 @@ Note: EU5 triggers may use concepts EU4 lacks (court language). Translate to
 EU4-native triggers (`primary_culture`, `culture_group`, `religion`,
 `government`, `has_reform`, `capital_scope`, `tag`, ...).
 
-Precedence (highest first): script `override_country_name` > dynamic entry >
-custom nation name > revolutionary name > vanilla tag name. Results are cached
-per tag for 200 ms in shim memory only; game state is never written, so the
-shim is presentation-only (multiplayer-safe).
+Scripted overrides and custom nation names take precedence over dynamic
+entries. English localisation removes the automatic revolutionary prefix
+from country names and country titles. Results are cached per tag for 200 ms
+in shim memory only.
 
 ### Flags (EU5 `flag_definitions` equivalent)
 
@@ -109,7 +109,9 @@ mod. Rules:
 - Variant key = EU5 CoA def key, e.g. `WLS_welsh` (its own pre-rendered
   file `gfx/flags/WLS_welsh.tga`).
 - Texts are priority-ordered (first match wins); fallback key = the tag
-  itself. Revolutionary countries keep vanilla flags.
+  itself. The country interface and inline flags use a revolutionary banner
+  when its entry in `dynamic_flags_revolutionary.txt` matches and its asset
+  exists. EU4 supplies the other revolutionary flags, including 3D map flags.
 - Tags in `tools/eu4ctx_stems.txt` have no EU5 def: their shipped file
   is the vanilla EU4 art converted to 192x128, packed by the wide disc
   atlas (`DYNFLAGS_WIDE=0` restores vanilla square cells).
@@ -117,12 +119,15 @@ mod. Rules:
   mod root — tools read it via `tools/modpaths.py` (env vars override).
   Nothing machine-specific is hardcoded in tool code.
 
-How it works under the hood: pre-rendered files are present on disc at
-launch, so the engine packs them into the wide flag atlas itself. At
-render time asm stubs on `CFlagTexturemap::GetFlag/GetTexture/...`
-return the wanted pre-rendered file loaded through the engine texture
-handler (`AddTexture` + `GetTexture`); failures fall back to the disc
-atlas cell. Regenerate flags after CoA/porter changes:
+EU4 builds its country and rebel flag atlas at startup. The shim uses the
+wide atlas for base flags and loads each dynamic variant through the engine
+texture handler on its first render lookup. Subsequent requests reuse the
+cached texture. Flag existence checks use the atlas when a base cell exists.
+Tags without a base cell can still resolve a standalone flag. Failed variant
+loads fall back to the atlas. With `DYNFLAGS_WIDE=0`, base flags can still
+use standalone wide textures.
+
+Regenerate flags after CoA/porter changes with
 `python3 tools/port_eu5_flags.py && python3 tools/build_flag_tgas.py`.
 Notes on the generator:
 - `port_eu5_flags.py` reads the EU5 vanilla and EU5-1444 `flag_definitions`,

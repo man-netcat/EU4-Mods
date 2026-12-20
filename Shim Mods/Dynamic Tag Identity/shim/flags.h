@@ -47,10 +47,11 @@ public:
                  IEntryEvaluator& entries, ShimConfig& config, RankData& ranks, ModRootProvider& root)
         : runtime_(runtime), countries_(countries), textures_(textures), entries_(entries),
           config_(config), ranks_(ranks), root_(root) {}
-    void* getTexture(void* texmap, int tagIdx);
-    uint64_t getFlagPacked(void* texmap, int tagIdx);
-    int resolve(int tagIdx);
-    void registerVariants(void* texmap, std::vector<CString>* files);
+    void* getTexture(void* texmap, int tagIdx, bool interfaceFlag = false);
+    uint64_t getFlagPacked(void* texmap, int tagIdx, bool interfaceFlag = false);
+    bool hasFlag(void* texmap, int tagIdx);
+    bool hasRevolutionaryOverride(void* country);
+    void setWideAtlasReady(bool ready) { wideAtlasReady_ = ready; }
 private:
     struct Slot {
         std::string key;
@@ -59,6 +60,8 @@ private:
         std::string custKey;
         uint64_t lastMs = 0;
         bool valid = false;
+        bool revolutionary = false;
+        bool interfaceFlag = false;
     };
     struct ResolvedFlag {
         int fake = -1;
@@ -67,9 +70,12 @@ private:
         uint64_t packed = 0; // snapshot for stubs (sign bit set = custom tex)
     };
     void ensureLoaded();
-    void* getOrCreateCustomTexture(const std::string& fileKey, void* texmap, const std::string& stem = "");
-    ResolvedFlag resolveLocked(void* texmap, int tagIdx);
-    ResolvedFlag resolveWithLock(void* texmap, int tagIdx);
+    std::string evaluateFlagEntry(void* country, const std::string& tag, const std::string& entryName);
+    std::string revolutionaryKeyLocked(void* country, const std::string& tag);
+    bool hasAtlasFlag(void* texmap, int tagIdx) const;
+    void* getOrCreateCustomTexture(const std::string& fileKey, void* texmap);
+    ResolvedFlag resolveLocked(void* texmap, int tagIdx, bool interfaceFlag);
+    ResolvedFlag resolveWithLock(void* texmap, int tagIdx, bool interfaceFlag);
     DynRuntime& runtime_;
     const CountryApi& countries_;
     const TextureApi& textures_;
@@ -82,9 +88,15 @@ private:
     bool generated_ = false;
     bool manifestMissingLogged_ = false;
     bool swept_ = false;
+    bool wideAtlasReady_ = false;
     std::map<std::string, std::string> manifest_;
     std::map<std::string, void*> gpuCache_;
     std::set<std::string> eu4ctxStems_;
+    struct RevolutionaryPick {
+        std::string key;
+        uint64_t checkedAt;
+    };
+    std::map<std::string, RevolutionaryPick> revolutionaryPicks_;
     std::vector<Slot> slots_;
 };
 } // namespace dynname

@@ -8,18 +8,18 @@
 #include <sys/mman.h>
 #include <atomic>
 
+extern "C" int dynflag_arr0Ok(void* texmap, int idx);
+extern "C" int dynflag_arr30Ok(void* texmap, int idx);
 
 namespace dynname {
-extern "C" DynRuntime* dynflag_runtimePtr = nullptr;
+extern "C" {
+DynRuntime* dynflag_runtimePtr = nullptr;
+}
 // ---- Pre-rendered flags (no runtime composition) -------------------------
 // The mod ships only pre-rendered gfx/flags/<stem>.tga files (generated
-// offline by tools/build_flag_tgas.py from EU5/EU5-1444 defs). At runtime
-// the shim loads the wanted per-def/stem file through the engine texture
-// handler (AddTexture + GetTexture, the 566525d route): variant picks
-// load gfx/flags/<defkey>.tga, base picks load gfx/flags/<tag>.tga (the
-// stem file, whose artwork may differ from the plain defkey file for
-// force-template codes -- e.g. SZO loads SZO.tga with scripted SAL art,
-// while SAL.tga holds the Salish template art for the disc atlas).
+// offline by tools/build_flag_tgas.py from EU5/EU5-1444 defs). Standalone
+// variants load through the engine texture handler on demand. Base picks
+// reuse their tag-stem atlas cell when the wide atlas is available.
 
 // Load manifest + EU4ctx list once (runtime lookups only).
 void FlagResolver::ensureLoaded() {
@@ -49,16 +49,51 @@ void FlagResolver::ensureLoaded() {
     logline("coa-compose: manifest=%zu eu4ctx=%zu", manifest_.size(), eu4ctxStems_.size());
 }
 
-// Load a pre-rendered flag file through the engine texture handler
-// (cached per file key; failures NOT cached, disc atlas is fallback).
-// texmap embedded in CEU3Graphics (OFF_TEXMAP_IN_GRAPHICS); handler at OFF_GRAPHICS_TEXHANDLER.
-void FlagResolver::registerVariants(void* texmap, std::vector<CString>* files) {
-    (void)texmap; (void)files;
+bool FlagResolver::hasAtlasFlag(void* texmap, int tagIdx) const {
+    auto original = reinterpret_cast<Fn_HasFlag>(runtime_.stub.origHasFlag);
+    return original && dynflag_arr0Ok(texmap, tagIdx) && original(texmap, tagIdx);
+}
+
+std::string FlagResolver::evaluateFlagEntry(void* country, const std::string& tag, const std::string& entryName) {
+    const void* entry = entries_.find(config_.str("flag_entry_prefix", "flag_") + entryName);
+    if (!entry) return {};
+    int& rank = *reinterpret_cast<int*>(static_cast<char*>(country) + OFF_COUNTRY_RANK);
+    struct RestoreRank {
+        int& field;
+        int saved;
+        ~RestoreRank() { field = saved; }
+    } restore{rank, rank};
+    rank = ranks_.virtualFlagRank(country, tag, rank);
+    HookGuard::Scope guard(HookGuard::inFlagHook);
+    return entries_.eval(entry, country);
+}
+
+std::string FlagResolver::revolutionaryKeyLocked(void* country, const std::string& tag) {
     ensureLoaded();
+    if (!generated_) return {};
+    auto pick = revolutionaryPicks_.find(tag);
+    const auto now = nowMs();
+    if (pick != revolutionaryPicks_.end() && now - pick->second.checkedAt < (uint64_t)config_.throttleMs())
+        return pick->second.key;
+
+    std::string key = evaluateFlagEntry(country, tag, "revolutionary_" + tag);
+    if (!manifest_.count(key) || !std::ifstream(root_.root() + "/gfx/flags/" + key + ".tga", std::ios::binary))
+        key.clear();
+    revolutionaryPicks_.insert_or_assign(tag, RevolutionaryPick{key, now});
+    return key;
+}
+
+bool FlagResolver::hasRevolutionaryOverride(void* country) {
+    if (!country || HookGuard::inFlagHook || HookGuard::inHook || !countries_.isRevolutionary(country))
+        return false;
+    char tag[5]{};
+    std::memcpy(tag, static_cast<char*>(country) + OFF_COUNTRY_TAGWORD, 4);
+    std::lock_guard<std::mutex> lock(mu_);
+    return !revolutionaryKeyLocked(country, tag).empty();
 }
 
 // Caller must hold g_mu (see resolveFlag wrapper below).
-FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx) {
+FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx, bool interfaceFlag) {
     runtime_.stub.tex = nullptr;
     runtime_.stub.fake = -1;
     runtime_.stub.packed = 0;
@@ -68,8 +103,12 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
     if (slots_.capacity() < 8192) slots_.reserve(8192);
     if ((size_t)tagIdx >= slots_.size()) slots_.resize(tagIdx + 1);
     Slot& slot = slots_[tagIdx];
+    void* country = countries_.countryByIndex(tagIdx, nullptr);
+    if (!country) return r;
+    const bool revolutionary = countries_.isRevolutionary(country);
     uint64_t now = nowMs();
-    if (slot.valid && now - slot.lastMs < (uint64_t)config_.throttleMs()) {
+    if (slot.valid && slot.revolutionary == revolutionary && (!revolutionary || slot.interfaceFlag == interfaceFlag) &&
+        now - slot.lastMs < (uint64_t)config_.throttleMs()) {
         r.fake = slot.fakeIdx; r.tex = slot.custTex; r.key = slot.key;
         r.packed = r.tex ? (1ULL << 63) : 0;
         runtime_.stub.fake = r.fake; runtime_.stub.tex = r.tex;
@@ -79,30 +118,21 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
     auto finish = [&](ResolvedFlag rr) {
         slot.key = rr.key; slot.fakeIdx = rr.fake; slot.custTex = rr.tex;
         slot.custKey = rr.tex ? rr.key : std::string();
+        slot.revolutionary = revolutionary;
+        slot.interfaceFlag = interfaceFlag;
         slot.valid = true; slot.lastMs = now;
         rr.packed = rr.tex ? (1ULL << 63) : 0;
         runtime_.stub.fake = rr.fake; runtime_.stub.tex = rr.tex;
         runtime_.stub.packed = rr.packed;
         return rr;
     };
-    void* country = countries_.countryByIndex(tagIdx, nullptr);
-    if (!country) return finish(r);
     char tagbuf[5] = {0, 0, 0, 0, 0};
     memcpy(tagbuf, (char*)country + OFF_COUNTRY_TAGWORD, 4);
     std::string tagStr(tagbuf);
 
     std::string dynKey;
-    const void* entry = entries_.find(config_.str("flag_entry_prefix", "flag_") + tagStr);
-    if (entry && !countries_.isRevolutionary(country)) {
-        int* rankField = reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
-        int savedRank = *rankField;
-        int virtRank = ranks_.virtualFlagRank(country, tagStr, savedRank);
-        if (virtRank != savedRank) *rankField = virtRank;
-        HookGuard::inFlagHook = true;
-        dynKey = entries_.eval(entry, country);
-        HookGuard::inFlagHook = false;
-        *rankField = savedRank;
-    }
+    if (!revolutionary) dynKey = evaluateFlagEntry(country, tagStr, tagStr);
+    else if (interfaceFlag) dynKey = revolutionaryKeyLocked(country, tagStr);
     if (getenv("DYN_RANK_DUMP")) {
         static std::set<std::string> s_dumped;
         if (!s_dumped.count(tagStr)) {
@@ -128,8 +158,16 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
         else if (!dynKey.empty() && dynKey != tagStr) want = dynKey;
     }
     int rank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
+    // The wide disc atlas already holds the tag-stem artwork for base picks.
+    // Use the texture handler for variants, or when that atlas cell is missing.
+    if (wideAtlasReady_ && want == tagStr && hasAtlasFlag(texmap, tagIdx) && dynflag_arr30Ok(texmap, tagIdx)) {
+        if (want != slot.key || slot.custTex)
+            logline("flag tag %s -> atlas %s (rank %d)", tagStr.c_str(), want.c_str(), rank);
+        r.key = want;
+        return finish(r);
+    }
     if (!want.empty() && texmap && !eu4ctxStems_.count(tagStr)) {
-        void* tex = getOrCreateCustomTexture(want, texmap, tagStr);
+        void* tex = getOrCreateCustomTexture(want, texmap);
         if (tex) {
             r.tex = tex; r.key = want;
             logline("flag tag %s -> custom %s (rank %d)", tagStr.c_str(), want.c_str(), rank);
@@ -145,7 +183,7 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx)
     return finish(r);
 }
 
-FlagResolver::ResolvedFlag FlagResolver::resolveWithLock(void* texmap, int tagIdx) {
+FlagResolver::ResolvedFlag FlagResolver::resolveWithLock(void* texmap, int tagIdx, bool interfaceFlag) {
     if (HookGuard::inFlagHook || HookGuard::inHook || tagIdx < 0) {
         runtime_.stub.tex = nullptr;
         runtime_.stub.fake = -1;
@@ -158,42 +196,50 @@ FlagResolver::ResolvedFlag FlagResolver::resolveWithLock(void* texmap, int tagId
         int count = 0;
         (void)countries_.countryByIndex(0, &count);
         logline("verify-sweep: flags for %d tags", count);
-        for (int i = 0; i < count; ++i) resolveLocked(texmap, i);
+        for (int i = 0; i < count; ++i) resolveLocked(texmap, i, interfaceFlag);
         logline("verify-sweep: flags done");
     }
-    return resolveLocked(texmap, tagIdx);
+    return resolveLocked(texmap, tagIdx, interfaceFlag);
 }
 
 
-void* FlagResolver::getTexture(void* texmap, int tagIdx) {
-    return resolveWithLock(texmap, tagIdx).tex;
+void* FlagResolver::getTexture(void* texmap, int tagIdx, bool interfaceFlag) {
+    return resolveWithLock(texmap, tagIdx, interfaceFlag).tex;
 }
-uint64_t FlagResolver::getFlagPacked(void* texmap, int tagIdx) {
-    return resolveWithLock(texmap, tagIdx).packed;
+uint64_t FlagResolver::getFlagPacked(void* texmap, int tagIdx, bool interfaceFlag) {
+    return resolveWithLock(texmap, tagIdx, interfaceFlag).packed;
 }
-int FlagResolver::resolve(int tagIdx) {
-    return resolveWithLock(nullptr, tagIdx).fake;
+bool FlagResolver::hasFlag(void* texmap, int tagIdx) {
+    // Existence checks for an atlas-backed tag need no script or GPU work.
+    // A mod can supply a dynamic file for a tag without a base flag cell.
+    return texmap && (hasAtlasFlag(texmap, tagIdx) || getTexture(texmap, tagIdx));
 }
 
 } // namespace dynname
 
+static bool isInterfaceFlagLookup(uintptr_t caller) {
+    using namespace dynname;
+    return (caller >= ADDR_BitmapFlagAtlasBegin && caller < ADDR_BitmapFlagAtlasEnd) ||
+           (caller >= ADDR_ShieldFlagAtlasBegin && caller < ADDR_ShieldFlagAtlasEnd);
+}
+
 // Exception firewall: asm stubs call these from engine frames;
 // nothing may throw across this boundary.
-extern "C" void* dynflag_getTexture(void* texmap, int tagIdx) {
+extern "C" void* dynflag_getTexture(void* texmap, int tagIdx, uintptr_t caller) {
     try {
         dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
-        return rt && rt->flags ? rt->flags->getTexture(texmap, tagIdx) : nullptr;
+        return rt && rt->flags ? rt->flags->getTexture(texmap, tagIdx, isInterfaceFlagLookup(caller)) : nullptr;
     } catch (...) { return nullptr; }
 }
-extern "C" uint64_t dynflag_getFlagPacked(void* texmap, int tagIdx) {
+extern "C" uint64_t dynflag_getFlagPacked(void* texmap, int tagIdx, uintptr_t caller) {
     try {
         dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
-        return rt && rt->flags ? rt->flags->getFlagPacked(texmap, tagIdx) : 0;
+        return rt && rt->flags ? rt->flags->getFlagPacked(texmap, tagIdx, isInterfaceFlagLookup(caller)) : 0;
     } catch (...) { return 0; }
 }
-extern "C" int dynflag_resolve(int tagIdx) {
+extern "C" bool dynflag_hasFlag(void* texmap, int tagIdx) {
     try {
         dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
-        return rt && rt->flags ? rt->flags->resolve(tagIdx) : -1;
-    } catch (...) { return -1; }
+        return rt && rt->flags && rt->flags->hasFlag(texmap, tagIdx);
+    } catch (...) { return false; }
 }

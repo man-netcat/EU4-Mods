@@ -64,6 +64,17 @@ at preload init) carries `flags` (the FlagResolver*) and `stub`
 in `texmap_guard.cpp`) runs in C++ before any stub tail-jumps into an
 engine original.
 
+EU4 builds the country and rebel atlas during startup. The resolver reads
+flag metadata lazily, leaves base selections in the wide atlas, and caches
+standalone variants by file key after their first render lookup. `HasFlag`
+uses the native atlas presence check first. A tag without an atlas cell
+can still resolve a standalone texture.
+
+For revolutionary interface flags, `ShouldRenderCustomFlag` delegates to
+the atlas/standalone path when an explicit `flag_revolutionary_<TAG>` entry
+matches a shipped banner. Verified caller addresses limit the change to
+country shields and inline flags. The map binds its flag atlas separately.
+
 ## State, locking, loading
 
 - Each module owns its caches and its `std::mutex`; no shared lock object

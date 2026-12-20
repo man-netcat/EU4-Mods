@@ -4,6 +4,7 @@
 // (fake VFS root ".." resolves to the mod dir).
 #include "config.h"
 #include "engine_api.h"
+#include "flags.h"
 #include "locdb.h"
 #include "rankdata.h"
 #include "shim_country.h"
@@ -131,9 +132,12 @@ static void testWrapVic18() {
 
 static void testTexmapGuards() {
     std::vector<char> tex(0x60, 0);
-    int arr[4] = {10, 20, 30, 40};
+    int arr[4] = {0, 1, 2, 3};
+    void* page = arr;
     *reinterpret_cast<void**>(tex.data() + 0x30) = arr;
     *reinterpret_cast<int*>(tex.data() + 0x58) = 4;
+    *reinterpret_cast<void***>(tex.data() + OFF_TEXMAP_TEXTURES_BEGIN) = &page;
+    *reinterpret_cast<void***>(tex.data() + OFF_TEXMAP_TEXTURES_END) = &page + 1;
     CHECK(dynflag_arr30Ok(tex.data(), 0) == 1);
     CHECK(dynflag_arr30Ok(tex.data(), 3) == 1);
     CHECK(dynflag_arr30Ok(tex.data(), -1) == 0);
@@ -142,11 +146,99 @@ static void testTexmapGuards() {
     CHECK(dynflag_tagIndexGuard(tex.data(), 2) == 0);
     *reinterpret_cast<int*>(tex.data() + 0x58) = 0;
     CHECK(dynflag_tagIndexGuard(tex.data(), 2) == 1); // div by zero would fault
+    CHECK(dynflag_arr30Ok(tex.data(), 2) == 0);
     *reinterpret_cast<int*>(tex.data() + 0x58) = 4;
+    arr[3] = 4;
+    CHECK(dynflag_arr30Ok(tex.data(), 3) == 0); // page outside the atlas array
     CHECK(dynflag_tagIndexGuard(tex.data(), -3) == 1);
     *reinterpret_cast<void**>(tex.data() + 0x30) = nullptr;
     CHECK(dynflag_arr30Ok(tex.data(), 0) == 0);
     CHECK(dynflag_tagIndexGuard(tex.data(), 0) == 1);
+}
+
+static void testFlagsOnDemand() {
+    static int uploads;
+    static int texture;
+    static bool revolutionary;
+    static std::string loadedPath;
+    static std::vector<char> country(OFF_COUNTRY_RANK + sizeof(int));
+    std::memcpy(country.data() + OFF_COUNTRY_TAGWORD, "BOH", 4);
+    VfsApi vfs;
+    vfs.vfsGetLoc2 = &fakeVfsLoc;
+    ModRootProvider root(vfs);
+    ShimConfig cfg(root);
+    LocApi loc;
+    LocDb locDb(loc, root);
+    CountryApi countries;
+    countries.countryByIndex = [](int, int*) -> void* { return country.data(); };
+    countries.isRevolutionary = [](const void*) { return revolutionary; };
+    countries.countryDevelopment = &fakeZeroDev;
+    RankApi rankApi;
+    RankData ranks(rankApi, countries, cfg, root, locDb);
+    TextureApi textures;
+    textures.addTexture = [](void*, const CString& path, bool, bool, bool, bool, bool, bool, bool, unsigned) {
+        ++uploads;
+        loadedPath = path;
+        return 0;
+    };
+    textures.getTextureByIndex = [](void*, int) -> void* { return &texture; };
+    struct Entries : IEntryEvaluator {
+        CString key;
+        const void* find(const std::string&) override { return this; }
+        CString eval(const void*, void*) override { return key; }
+    } entries;
+
+    // The first two tags have atlas cells. A presence check for the variant
+    // should leave the texture handler idle.
+    std::vector<char> graphics(OFF_TEXMAP_IN_GRAPHICS + OFF_TEXMAP_TAGINDEX_DIVISOR + sizeof(int));
+    char* texmap = graphics.data() + OFF_TEXMAP_IN_GRAPHICS;
+    unsigned char hasFlags[] = {1, 1, 0, 0};
+    int slots[] = {0, 1};
+    void* page = &texture;
+    *reinterpret_cast<void**>(graphics.data() + OFF_GRAPHICS_TEXHANDLER) = &texture;
+    *reinterpret_cast<unsigned char**>(texmap + OFF_TEXMAP_HASFLAGARRAY) = hasFlags;
+    *reinterpret_cast<int**>(texmap + OFF_TEXMAP_TAGTEXARRAY) = slots;
+    *reinterpret_cast<int*>(texmap + OFF_TEXMAP_TAGINDEX_DIVISOR) = 2;
+    *reinterpret_cast<void***>(texmap + OFF_TEXMAP_TEXTURES_BEGIN) = &page;
+    *reinterpret_cast<void***>(texmap + OFF_TEXMAP_TEXTURES_END) = &page + 1;
+    DynRuntime runtime;
+    runtime.stub.origHasFlag = reinterpret_cast<void*>(+[](const void* map, int idx) {
+        auto* flags = *reinterpret_cast<unsigned char* const*>(static_cast<const char*>(map) + OFF_TEXMAP_HASFLAGARRAY);
+        return flags[idx] == 1;
+    });
+    FlagResolver resolver(runtime, countries, textures, entries, cfg, ranks, root);
+    resolver.setWideAtlasReady(true);
+    CHECK(resolver.getTexture(texmap, 0) == nullptr); // use the base atlas texture
+    entries.key = "BOH_luxembourg";
+    CHECK(resolver.hasFlag(texmap, 1));
+    CHECK(uploads == 0);
+    CHECK(resolver.getTexture(texmap, 1) == &texture);
+    CHECK_EQ_STR(loadedPath, "gfx/flags/BOH_luxembourg.tga");
+    CHECK(resolver.getTexture(texmap, 1) == &texture);
+    CHECK(uploads == 1);
+    CHECK(resolver.hasFlag(texmap, 2)); // standalone variant without a base cell
+    CHECK(uploads == 1);
+
+    // The square-atlas opt-out retains the standalone base texture route.
+    resolver.setWideAtlasReady(false);
+    entries.key.clear();
+    CHECK(resolver.getTexture(texmap, 3) == &texture);
+    CHECK_EQ_STR(loadedPath, "gfx/flags/BOH.tga");
+    CHECK(uploads == 2);
+
+    resolver.setWideAtlasReady(true);
+    revolutionary = true;
+    CHECK(!resolver.hasRevolutionaryOverride(country.data()));
+    entries.key = "FRA_revolutionary_republic";
+    FlagResolver revolutionResolver(runtime, countries, textures, entries, cfg, ranks, root);
+    revolutionResolver.setWideAtlasReady(true);
+    CHECK(revolutionResolver.hasRevolutionaryOverride(country.data()));
+    CHECK(revolutionResolver.getTexture(texmap, 0) == nullptr);
+    CHECK(uploads == 2);
+    CHECK(revolutionResolver.getTexture(texmap, 0, true) == &texture);
+    CHECK_EQ_STR(loadedPath, "gfx/flags/FRA_revolutionary_republic.tga");
+    CHECK(uploads == 3);
+    CHECK(revolutionResolver.getTexture(texmap, 0) == nullptr);
 }
 
 static void testRankData() {
@@ -179,6 +271,7 @@ int main() {
     testTransliterate();
     testWrapVic18();
     testTexmapGuards();
+    testFlagsOnDemand();
     testRankData();
     std::printf("dynname native tests: %d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;

@@ -28,10 +28,18 @@ static bool pageMapped(const void* addr) {
 }
 extern "C" int dynflag_arr30Ok(void* texmap, int idx) {
     try {
-    if (!texmap || idx < 0 || idx >= 65536) return 0;
-    void* arr = *reinterpret_cast<void**>((char*)texmap + OFF_TEXMAP_TAGTEXARRAY);
-    if (!arr) return 0;
-    return pageMapped((char*)arr + (size_t)idx * 4) ? 1 : 0;
+        if (!texmap || idx < 0 || idx >= 65536) return 0;
+        auto* map = static_cast<char*>(texmap);
+        auto* slots = *reinterpret_cast<int**>(map + OFF_TEXMAP_TAGTEXARRAY);
+        int divisor = *reinterpret_cast<int*>(map + OFF_TEXMAP_TAGINDEX_DIVISOR);
+        if (!slots || divisor <= 0 || !pageMapped(slots + idx) || slots[idx] < 0) return 0;
+
+        auto begin = *reinterpret_cast<uintptr_t*>(map + OFF_TEXMAP_TEXTURES_BEGIN);
+        auto end = *reinterpret_cast<uintptr_t*>(map + OFF_TEXMAP_TEXTURES_END);
+        auto page = static_cast<size_t>(slots[idx] / divisor);
+        if (!begin || end < begin || page >= (end - begin) / sizeof(void*)) return 0;
+        auto* entry = reinterpret_cast<void* const*>(begin + page * sizeof(void*));
+        return pageMapped(entry) && *entry && pageMapped(*entry);
     } catch (...) { return 0; }
 }
 extern "C" int dynflag_arr0Ok(void* texmap, int idx) {

@@ -1,13 +1,10 @@
 	.text
 
 /* Assembly stubs for CFlagTexturemap methods (this=%rdi texmap, %esi=tagIdx).
-   Helpers in dynname_core.cpp resolve the flag for a tag and set globals:
-     runtime->stub.tex  - custom composed TextureGFX* or nullptr (via dynflag_runtimePtr)
-     runtime->stub.fake - atlas slot index for shipped variant files, or -1
-   Each stub: preserve regs, call helper, restore regs, then either return
-   the custom result (in %rax/%xmm0) or tail-jump to the original function
-   with %esi replaced by runtime->stub.fake when >= 0.
-   Stack: entry rsp%16==8; 10 pushes (80) + sub $8 -> rsp%16==0 at call. */
+   The render stubs use results from flags.cpp to return a standalone
+   texture, UV or dimensions, or delegate to the guarded native atlas.
+   PUSHALL uses 11 pushes (88 bytes) to align rsp to 16 bytes at calls.
+   POPALL leaves the condition flags set by the guard result test. */
 
 .macro PUSHALL
 	push %rax
@@ -37,11 +34,12 @@
 	pop %rax
 .endm
 
-/* ---- GetTexture: return custom texture from dynflag_g_tex if set ---- */
+/* ---- GetTexture: return the standalone texture if resolved ---- */
 	.globl dynstub_GetTexture
 	.type dynstub_GetTexture, @function
 dynstub_GetTexture:
 	PUSHALL
+	mov 88(%rsp), %rdx
 	call dynflag_getTexture
 	POPALL
 	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
@@ -58,8 +56,8 @@ dynstub_GetTexture:
 2:
 	PUSHALL
 	call dynflag_arr30Ok
-	POPALL
 	test %eax, %eax
+	POPALL
 	jz 6f
 	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
@@ -76,6 +74,7 @@ dynstub_GetTexture:
 	.type dynstub_GetFlag, @function
 dynstub_GetFlag:
 	PUSHALL
+	mov 88(%rsp), %rdx
 	call dynflag_getFlagPacked
 	POPALL
 	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
@@ -96,8 +95,8 @@ dynstub_GetFlag:
 2:
 	PUSHALL
 	call dynflag_arr30Ok
-	POPALL
 	test %eax, %eax
+	POPALL
 	jz 6f
 	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
@@ -112,6 +111,7 @@ dynstub_GetFlag:
 	.type dynstub_GetMatrixDimensions, @function
 dynstub_GetMatrixDimensions:
 	PUSHALL
+	mov 88(%rsp), %rdx
 	call dynflag_getTexture
 	POPALL
 	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
@@ -131,8 +131,8 @@ dynstub_GetMatrixDimensions:
 2:
 	PUSHALL
 	call dynflag_arr30Ok
-	POPALL
 	test %eax, %eax
+	POPALL
 	jz 6f
 	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
@@ -142,58 +142,21 @@ dynstub_GetMatrixDimensions:
 	movabs $0x100000001, %rax
 	ret
 
-/* ---- HasFlag: custom -> true ---- */
+/* ---- HasFlag: use the native atlas presence check first ---- */
 	.globl dynstub_HasFlag
 	.type dynstub_HasFlag, @function
 dynstub_HasFlag:
-	PUSHALL
-	call dynflag_getTexture
-	POPALL
-	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
-	mov (%rax), %rax
-	mov 8(%rax), %rax
-	test %rax, %rax
-	jz 5f
-	mov $1, %eax
-	ret
-5:
-	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
-	mov (%rax), %rax
-	mov 16(%rax), %eax
-	test %eax, %eax
-	js 2f
-	mov %eax, %esi
-2:
-	PUSHALL
-	call dynflag_arr0Ok
-	POPALL
-	test %eax, %eax
-	jz 6f
-	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
-	mov (%rax), %rax
-	mov 64(%rax), %rax
-	jmp *%rax
-6:
-	xor %eax, %eax
-	ret
+	jmp dynflag_hasFlag@PLT
 
-/* ---- TagIndexToTextureIndex: fakeIdx substitution only (legacy) ---- */
+/* ---- TagIndexToTextureIndex: only the guarded native atlas index ---- */
 	.globl dynstub_TagIndexToTextureIndex
 	.type dynstub_TagIndexToTextureIndex, @function
 dynstub_TagIndexToTextureIndex:
 	PUSHALL
 	call dynflag_tagIndexGuard
-	POPALL
 	test %eax, %eax
+	POPALL
 	jnz 6f
-	PUSHALL
-	mov %esi, %edi
-	call dynflag_resolve
-	POPALL
-	test %eax, %eax
-	js 2f
-	mov %eax, %esi
-2:
 	mov dynflag_runtimePtr@GOTPCREL(%rip), %rax
 	mov (%rax), %rax
 	mov 40(%rax), %rax

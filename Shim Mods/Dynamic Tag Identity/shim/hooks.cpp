@@ -16,12 +16,27 @@ void dynstub_HasFlag();
 namespace dynname {
 namespace {
 NameResolver* g_names = nullptr;
-FlagResolver* g_flags = nullptr;
 Fn_GetName orig_GetName = nullptr;
 Fn_GetAdjective orig_GetAdjective = nullptr;
 Fn_GetDisplayedNameAndRank orig_GetDisplayedNameAndRank = nullptr;
 Fn_OnDailyUpdate orig_OnDailyUpdate = nullptr;
-Fn_NeedsUpdate orig_NeedsUpdate = nullptr;
+Fn_ShouldRenderCustomFlag orig_ShouldRenderCustomFlag = nullptr;
+
+bool hook_ShouldRenderCustomFlag(void* country, bool allowCustom, bool skipRevolution) {
+    const bool native = orig_ShouldRenderCustomFlag(country, allowCustom, skipRevolution);
+    if (!native) return false;
+    const auto caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0));
+    try {
+        if ((caller == ADDR_CountryButtonFlagCustomRet || caller == ADDR_BitmapFlagCustomRet ||
+             caller == ADDR_BitmapParentFlagCustomRet) &&
+            dynflag_runtimePtr->flags->hasRevolutionaryOverride(country))
+            return false;
+    } catch (...) {
+        // Keep the native flag when rule evaluation or asset lookup fails.
+    }
+    return true;
+}
+
 const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
     // Map-name generation lives in CEU3GraphicalMap::SetMapNameMode
     // (ADDR_MapNameModeBegin..End): calls from there are map context.
@@ -86,23 +101,12 @@ void hook_OnDailyUpdate(void* self) {
     }
 }
 
-bool hook_NeedsUpdate(void* self, const CString& folder, std::vector<CString>* files) {
-    try {
-        if (folder.find("flags") != std::string::npos) g_flags->registerVariants(self, files);
-    } catch (...) {
-        // Exception firewall: never throw through engine frames.
-    }
-    return orig_NeedsUpdate(self, folder, files);
-}
-
-
 // ---- inline hook machinery ----
 
 } // namespace
 
 void HookInstaller::installAll(const char* exe) {
     g_names = &names_;
-    g_flags = &flags_;
     static const unsigned char expectGetName[] = {0x55,0x41,0x57,0x41,0x56,0x41,0x54,0x53};
     static const unsigned char expectGetAdj[]  = {0x41,0x57,0x41,0x56,0x53};
     bool okName = memcmp((void*)ADDR_GetName, expectGetName, sizeof(expectGetName)) == 0;
@@ -183,17 +187,25 @@ void HookInstaller::installAll(const char* exe) {
     }
 
 
-    // NeedsUpdate hook: registers variant flag files into the atlas build.
-    {
-        static const unsigned char expectNU[] = {0x55,0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x53};
-        void* pg = mmap((void*)0x0f000000, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
-                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-        if (memcmp((void*)ADDR_NeedsUpdate, expectNU, sizeof(expectNU)) != 0) {
-            logline("NeedsUpdate: prologue MISMATCH, skipped");
-        } else if (pg == MAP_FAILED || !rel32Fits(ADDR_NeedsUpdate, (uintptr_t)pg)) {
-            logline("NeedsUpdate: no trampoline page");
-        } else if (installHook(ADDR_NeedsUpdate, (void*)&hook_NeedsUpdate, 10, (void**)&orig_NeedsUpdate, (unsigned char*)pg)) {
-            logline("hooked CFlagTexturemap::NeedsUpdate");
+    // The map's 3D flags bind the atlas separately from the UV lookup.
+    // Only the interface callers use the full texture/UV/dimensions path.
+    if (runtime_.stub.origGetFlag && runtime_.stub.origGetMatrixDimensions && runtime_.stub.origGetTexture) {
+        static const unsigned char expected[] = {0x55,0x53,0x50,0x8a,0x47,0x22};
+        auto* target = reinterpret_cast<const void*>(ADDR_ShouldRenderCustomFlag);
+        if (memcmp(target, expected, sizeof(expected)) != 0) {
+            logline("ShouldRenderCustomFlag: prologue MISMATCH, skipped");
+        } else {
+            void* page = mmap(nullptr, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
+                              MAP_PRIVATE | MAP_ANONYMOUS | MAP_32BIT, -1, 0);
+            if (page == MAP_FAILED) {
+                logline("ShouldRenderCustomFlag: no trampoline page");
+            } else if (installHook(ADDR_ShouldRenderCustomFlag, (void*)&hook_ShouldRenderCustomFlag,
+                                   sizeof(expected), (void**)&orig_ShouldRenderCustomFlag,
+                                   static_cast<unsigned char*>(page))) {
+                logline("hooked CCountry::ShouldRenderCustomFlag for interface flags");
+            } else {
+                munmap(page, 4096);
+            }
         }
     }
 
