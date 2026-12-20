@@ -317,6 +317,21 @@ defined_text = {
 	name = flag_BOH
 
 	text = {
+		localisation_key = BOH_hungary_jagiellon
+		trigger = {
+		OR = { dynasty = "Jagiellon" AND = { has_regency = yes dynasty = "Jagiellon" } }
+		OR = { OR = { junior_union_with = HUN any_subject_country = { tag = HUN is_subject_of_type = personal_union } } AND = { owns = 153 NOT = { exists = HUN } } }
+		}
+	}
+
+	text = {
+		localisation_key = BOH_luxembourg
+		trigger = {
+		OR = { dynasty = "von Luxemburg" AND = { has_regency = yes dynasty = "von Luxemburg" } }
+		}
+	}
+
+	text = {
 		localisation_key = BOH_hussite
 		trigger = {
 		religion = hussite
@@ -1783,6 +1798,22 @@ defined_text = {
 
 	text = {
 		localisation_key = GBR_1603
+	}
+
+}
+
+defined_text = {
+	name = flag_GEL
+
+	text = {
+		localisation_key = GEL_julich
+		trigger = {
+		OR = { dynasty = "van Egmond" dynasty = "van Jülich-Hengebach" }
+		}
+	}
+
+	text = {
+		localisation_key = GEL
 	}
 
 }

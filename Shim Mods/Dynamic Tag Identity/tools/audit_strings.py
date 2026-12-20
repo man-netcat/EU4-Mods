@@ -685,6 +685,8 @@ def eval_trigger(node, tag, ctx):
                 ok &= (bool(ctx.get("is_subject")) == (sv in ("yes", True, "true")))
             elif kk == "is_subject_of_type":
                 ok &= (ctx.get("subject_type") == sv)
+            elif kk == "junior_union_with":
+                ok &= (ctx.get("union_senior_tag") == sv)
             elif kk == "is_emperor":
                 ok &= (bool(ctx.get("is_emperor")) == (sv in ("yes", True, "true")))
             elif kk == "is_elector":

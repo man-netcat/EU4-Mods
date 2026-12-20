@@ -216,13 +216,13 @@ class TestConditionalPicks(unittest.TestCase):
         # (EU4 rank 3) must not shoot the country name to Empire;
         # tier follows development (<50 county, <300 duchy, <1000
         # kingdom, >=1000 natural empire).
-        self.assertEqual(self.pick("BOH", rank=3, is_emperor=True, dev=30),
+        self.assertEqual(self.pick("BOH", dynasty="von Habsburg", rank=3, is_emperor=True, dev=30),
                          ('BOH', 'County of Bohemia'))
-        self.assertEqual(self.pick("BOH", rank=3, is_emperor=True, dev=150),
+        self.assertEqual(self.pick("BOH", dynasty="von Habsburg", rank=3, is_emperor=True, dev=150),
                          ('BOH', 'Duchy of Bohemia'))
-        self.assertEqual(self.pick("BOH", rank=3, is_emperor=True, dev=400),
+        self.assertEqual(self.pick("BOH", dynasty="von Habsburg", rank=3, is_emperor=True, dev=400),
                          ('BOH', 'Kingdom of Bohemia'))
-        self.assertEqual(self.pick("BOH", rank=3, is_emperor=True, dev=1200),
+        self.assertEqual(self.pick("BOH", dynasty="von Habsburg", rank=3, is_emperor=True, dev=1200),
                          ('BOH', 'Bohemian Empire'))
 
     def test_CND_county_rank_minor_beylik(self):
@@ -451,6 +451,38 @@ class TestConditionalPicks(unittest.TestCase):
 
     def test_TUS_florence_flag_tie(self):
         self.assertEqual(self.pick("TUS"), ('FLO', 'Republic of Tuscany'))
+
+    def test_BOH_hungary_jagiellon_flag(self):
+        for context in (
+            {"subject_tag": "HUN", "subject_country_type": "personal_union"},
+            {"union_senior_tag": "HUN"},
+            {"owns": {153}, "existing_tags": set()},
+        ):
+            with self.subTest(context=context):
+                self.assertEqual(self.pick("BOH", dynasty="Jagiellon", **context)[0],
+                                 "BOH_hungary_jagiellon")
+        for context in (
+            {"subject_tag": "HUN", "subject_country_type": "vassal"},
+            {"owns": {153}, "existing_tags": {"HUN"}},
+            {"union_senior_tag": "POL"},
+        ):
+            with self.subTest(context=context):
+                self.assertEqual(self.pick("BOH", dynasty="Jagiellon", **context)[0], "BOH")
+        self.assertEqual(self.pick("BOH", dynasty="von Habsburg", union_senior_tag="HUN")[0], "BOH")
+
+    def test_BOH_luxembourg_dynasty_flag(self):
+        self.assertEqual(self.pick("BOH", dynasty="von Luxemburg")[0], "BOH_luxembourg")
+        self.assertEqual(self.pick("BOH", dynasty="von Luxemburg", religion="hussite")[0],
+                         "BOH_luxembourg")
+        self.assertEqual(self.pick("BOH", dynasty="z Podebrad", religion="hussite")[0],
+                         "BOH_hussite")
+        self.assertEqual(self.pick("BOH", dynasty="von Habsburg")[0], "BOH")
+
+    def test_GEL_egmond_and_julich_flag(self):
+        for dynasty in ("van Egmond", "van Jülich-Hengebach"):
+            with self.subTest(dynasty=dynasty):
+                self.assertEqual(self.pick("GEL", dynasty=dynasty)[0], "GEL_julich")
+        self.assertEqual(self.pick("GEL", dynasty="von der Mark")[0], "GEL")
 
     def test_KLE_mark_requires_direct_ownership(self):
         # Soest maps to EU4 Lippe as the proxy for Mark.

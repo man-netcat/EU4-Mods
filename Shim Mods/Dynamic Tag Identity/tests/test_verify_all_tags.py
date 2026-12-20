@@ -513,8 +513,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BNY', self.defs)
 
     def test_BOH_1444_start(self):
-        self.assertEqual(self.picks.get('BOH'), ('BOH', 'Kingdom of Bohemia'))
-        self.assertIn('BOH', self.defs)
+        self.assertEqual(self.picks.get('BOH'), ('BOH_luxembourg', 'Kingdom of Bohemia'))
+        self.assertIn('BOH_luxembourg', self.defs)
 
     def test_BON_1444_start(self):
         self.assertEqual(self.picks.get('BON'), ('BON', 'Tribal Kingdom of Bonoman'))
@@ -1245,8 +1245,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GHR', self.defs)
 
     def test_GEL_1444_start(self):
-        self.assertEqual(self.picks.get('GEL'), ('GEL', 'County of Guelders'))
-        self.assertIn('GEL', self.defs)
+        self.assertEqual(self.picks.get('GEL'), ('GEL_julich', 'County of Guelders'))
+        self.assertIn('GEL_julich', self.defs)
 
     def test_GEN_1444_start(self):
         self.assertEqual(self.picks.get('GEN'), ('GEN', 'Republic of Genoa'))

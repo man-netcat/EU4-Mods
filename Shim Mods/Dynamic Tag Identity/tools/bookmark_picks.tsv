@@ -136,7 +136,7 @@ ANS	rise_of_the_ottomans	ANS	County of Ansbach
 AUG	rise_of_the_ottomans	AUG	Prince-Bishopric of Augsburg
 BAD	rise_of_the_ottomans	BDE	County of Baden
 BAV	rise_of_the_ottomans	BAV	Kingdom of Bavaria
-BOH	rise_of_the_ottomans	BOH	Kingdom of Bohemia
+BOH	rise_of_the_ottomans	BOH_luxembourg	Kingdom of Bohemia
 BRA	rise_of_the_ottomans	BRA_crown	Electorate of Brandenburg
 BRE	rise_of_the_ottomans	BRM	Free City of Bremen
 BRU	rise_of_the_ottomans	BRU	County of Brunswick
@@ -221,7 +221,7 @@ JAI	rise_of_the_ottomans	MTX	Duchy of Malta
 BRB	rise_of_the_ottomans	BRB_valois	Duchy of Brabant
 FLA	rise_of_the_ottomans	FLA	Duchy of Flanders
 FRI	rise_of_the_ottomans	FRI	Republic of Frisia
-GEL	rise_of_the_ottomans	GEL	County of Guelders
+GEL	rise_of_the_ottomans	GEL_julich	County of Guelders
 HAI	rise_of_the_ottomans	HAI_wittelsbach	County of Hainaut
 HOL	rise_of_the_ottomans	HOL_wittelsbach	County of Holland
 LIE	rise_of_the_ottomans	LIE	Prince-Archbishopric of Liege
@@ -1166,7 +1166,7 @@ ANS	fall_of_byzantium	ANS	County of Ansbach
 AUG	fall_of_byzantium	AUG	Prince-Bishopric of Augsburg
 BAD	fall_of_byzantium	BDE	County of Baden
 BAV	fall_of_byzantium	BAV	Kingdom of Bavaria
-BOH	fall_of_byzantium	BOH	Kingdom of Bohemia
+BOH	fall_of_byzantium	BOH_luxembourg	Kingdom of Bohemia
 BRA	fall_of_byzantium	BRA_crown	Electorate of Brandenburg
 BRE	fall_of_byzantium	BRM	Free City of Bremen
 BRU	fall_of_byzantium	BRU	County of Brunswick
@@ -1251,7 +1251,7 @@ JAI	fall_of_byzantium	MTX	Duchy of Malta
 BRB	fall_of_byzantium	BRB_valois	Duchy of Brabant
 FLA	fall_of_byzantium	FLA	Duchy of Flanders
 FRI	fall_of_byzantium	FRI	Republic of Frisia
-GEL	fall_of_byzantium	GEL	County of Guelders
+GEL	fall_of_byzantium	GEL_julich	County of Guelders
 HAI	fall_of_byzantium	HAI_wittelsbach	County of Hainaut
 HOL	fall_of_byzantium	HOL_wittelsbach	County of Holland
 LIE	fall_of_byzantium	LIE	Prince-Archbishopric of Liege
@@ -2281,7 +2281,7 @@ JAI	a_new_world	MTX	Duchy of Malta
 BRB	a_new_world	BRB_valois	Duchy of Brabant
 FLA	a_new_world	FLA	Duchy of Flanders
 FRI	a_new_world	FRI	Republic of Frisia
-GEL	a_new_world	GEL	County of Guelders
+GEL	a_new_world	GEL_julich	County of Guelders
 HAI	a_new_world	HAI_wittelsbach	County of Hainaut
 HOL	a_new_world	HOL_wittelsbach	County of Holland
 LIE	a_new_world	LIE	Prince-Archbishopric of Liege
@@ -3311,7 +3311,7 @@ JAI	league_of_cambrai	MTX	Duchy of Malta
 BRB	league_of_cambrai	BRB_valois	Duchy of Brabant
 FLA	league_of_cambrai	FLA	Duchy of Flanders
 FRI	league_of_cambrai	FRI	Republic of Frisia
-GEL	league_of_cambrai	GEL	County of Guelders
+GEL	league_of_cambrai	GEL_julich	County of Guelders
 HAI	league_of_cambrai	HAI_wittelsbach	County of Hainaut
 HOL	league_of_cambrai	HOL_wittelsbach	County of Holland
 LIE	league_of_cambrai	LIE	Prince-Archbishopric of Liege

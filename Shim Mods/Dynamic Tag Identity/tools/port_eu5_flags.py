@@ -524,6 +524,7 @@ DYNASTY_MAP = {
     "stewart_dynasty": "Stuart", "bruce_dynasty": "Bruce", "oldenburg_dynasty": "von Oldenburg",
     "vasa_dynasty": "Vasa", "jagiellon_dynasty": "Jagiellon", "luxembourg_dynasty": "von Luxemburg",
     "nassau_dynasty": "von Nassau",
+    "egmond_dynasty": "van Egmond", "julich_dynasty": "van Jülich-Hengebach",
     "piast_dynasty": "Piast", "premyslid_dynasty": "Premyslid", "aragonese_dynasty": "Barcelona",
     "navarre_dynasty": "Jimenez", "jimenez_dynasty": "Jimenez", "trgstamara_dynasty": "de Trastámara",
     "savoy_dynasty": "di Savoia", "dreux_dynasty": "de Dreux", "artois_dynasty": "Artois",
@@ -1096,6 +1097,14 @@ def translate_cond(key, op, val, depth, seen):
     if key == "any_union_partner":
         inner = translate_block(val, depth+1, seen)
         return ["any_subject_country = { is_subject_of_type = personal_union " + " ".join(inner) + " }"]
+    if key == "in_union_with":
+        # A named crown partner can be either side of an EU4 personal union.
+        # EU5 unions can have multiple peers. Keep the two direct relationships.
+        if not isinstance(val, str) or not re.fullmatch(r"c:[A-Z0-9]{3}", val):
+            raise Unmapped(f"in_union_with {val}")
+        junior, = _tag_leaves(val[2:], "junior_union_with")
+        partner, = _tag_leaves(val[2:])
+        return [f"OR = {{ {junior} any_subject_country = {{ {partner} is_subject_of_type = personal_union }} }}"]
     if key == "country_exists":
         v = str(scalar(val))
         return [f"exists = {v[2:] if v.startswith('c:') else v}"]
