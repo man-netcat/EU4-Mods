@@ -65,7 +65,7 @@ do not strip the BOM or transliterate names.
 
 ## Tags in this mod
 
-75 tags are registered in `common/country_tags/zzz_historical_european_tags.txt`.
+76 tags are registered in `common/country_tags/zzz_historical_european_tags.txt`.
 All are unique to the base game and to this mod.
 
 ```
@@ -78,13 +78,14 @@ ZUR ZWE
 
 67 of the 75 have at least one core province and are therefore releasable.
 
-Nine tags have no core and exist only as the target of a form decision:
+Ten tags have no core and exist only as the target of a form decision:
 
 | Tag | Decision | Notes |
 |-----|----------|-------|
 | ARS | `FormArles.txt` | Kingdom of Arles |
 | BRL | `FormBrunswickLuneburg.txt` | Brunswick-Lüneburg |
 | OCC | `FormOccitania.txt` | Occitania |
+| ELS | `FormAlsace.txt` | Alsace (EU5-1444 `ELS_f`) |
 | SXN | `FormSaxony.txt` | Saxony formable |
 | GTY | `FormGorzTirol.txt` | Gorz-Tirol |
 | LUD | `FormLudowingia.txt` | Ludowingia |

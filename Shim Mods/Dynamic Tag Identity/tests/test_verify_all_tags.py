@@ -25,7 +25,7 @@ class TestGoldenPicks(unittest.TestCase):
         cls.golden = V.load_golden()
 
     def test_all_tags_present(self):
-        self.assertEqual(len(self.picks), 1030)
+        self.assertEqual(len(self.picks), 1031)
         self.assertEqual(set(self.picks), set(self.golden))
 
     def test_picks_match_golden(self):
@@ -1089,6 +1089,11 @@ class TestEveryTag1444Start(unittest.TestCase):
     def test_EJZ_1444_start(self):
         self.assertEqual(self.picks.get('EJZ'), ('HUR', 'Nanai Khanate'))
         self.assertIn('HUR', self.defs)
+
+    def test_ELS_1444_start(self):
+        # Formable Alsace (EU5-1444 ELS_f; HET FormAlsace.txt).
+        self.assertEqual(self.picks.get('ELS'), ('ELS', 'Duchy of Alsace'))
+        self.assertIn('ELS', self.defs)
 
     def test_ENA_1444_start(self):
         self.assertEqual(self.picks.get("ENA"), ('ENN', 'Kingdom of Ennarea'))
@@ -4531,7 +4536,7 @@ class TestTagIndexIntegrity(unittest.TestCase):
     def test_index_rows_and_verdicts(self):
         import csv as _csv
         rows = list(_csv.DictReader(open(os.path.join(HERE, "tools", "tag_index.tsv")), delimiter="\t"))
-        self.assertEqual(len(rows), 1030)
+        self.assertEqual(len(rows), 1031)
         nobound = [r for r in rows if r["bound"] == ""]
         # adjudicated same-code collisions: no EU5 bound, must not also
         # carry a scripted source (scripted = EU5 def bound on purpose)

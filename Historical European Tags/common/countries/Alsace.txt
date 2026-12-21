@@ -1,0 +1,67 @@
+#Country Name: Please see filename.
+# Formable Alsace (EU5-1444 ELS_f). Formed by any Swabian or Swiss state that
+# holds all of Alsace: Strasbourg, Sundgau and Mulhouse. The map colour is the
+# EU5-1444 map_ELS value.
+
+graphical_culture = westerngfx
+
+color = { 190 60 60 }
+
+revolutionary_colors = { 10 0 0 }
+
+historical_score = 300
+
+historical_idea_groups = {
+	administrative_ideas
+	diplomatic_ideas
+	trade_ideas
+	defensive_ideas
+	economic_ideas
+	offensive_ideas
+	quality_ideas
+	innovativeness_ideas
+}
+
+historical_units = {
+	western_knights
+	western_infantry
+	western_cavalry
+	western_musketeers
+	western_rifles
+}
+
+monarch_names = {
+	"Ruprecht #0" = 40
+	"Wilhelm #0" = 40
+	"Johann #0" = 40
+	"Friedrich #0" = 30
+	"Heinrich #0" = 30
+	"Ludwig #0" = 30
+	"Albrecht #0" = 20
+	"Konrad #0" = 20
+	"Hans #0" = 20
+	"Rudolf #0" = 10
+
+	"Anna #0" = -1
+	"Katharina #0" = -1
+	"Margarethe #0" = -1
+	"Elisabeth #0" = -1
+}
+
+leader_names = {
+	"von Rappoltstein" "von Lichtenberg" "von Hanau" "von Werd" "von Ochsenstein"
+	"von Andlau" "Zorn von Bulach" "von Fleckenstein" "von Hattstatt" "Wurmser"
+}
+
+ship_names = {
+	"Strassburg" "Colmar" "Hagenau" "Schlettstadt" "Mulhouse"
+	"Rhein" "Ill" "Vogesen" "Munster"
+}
+
+army_names = {
+	"Elsaesser Armee $PROVINCE$"
+}
+
+fleet_names = {
+	"Elsaesser Flotte"
+}

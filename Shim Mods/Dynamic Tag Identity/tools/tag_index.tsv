@@ -246,6 +246,7 @@ EFR	EastFrisia	EFR	EFR	1444-scripted	exact	same	same	-	entry	OK
 EGY	Egypt	EGY	EGY	EU5-scripted	exact	diff	diff	-	none	OK
 EIC	EastIndiaCompany	EIC		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code EIC 'Eichstätt' is a different country; EU4 name kept)
 EJZ	EastJianzhou	HUR	HUR	template-EU5	diff	diff	diff	-	none	OK-rebound EJZ->HUR (EU5 HUR Hurga pop, capital ilan_hala; Manchu)
+ELS	Alsace	ELS	ELS	1444-scripted	exact	diff	diff	-	none	OK
 ENA	Ennarea	ENN	ENN	EU5-scripted	exact	diff	diff	close	none	OK
 ENG	England	ENG_quarterly_france_ancient	ENG	EU5-scripted	exact	same	same	far	entry	OK
 EOR	Eora	EOR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)

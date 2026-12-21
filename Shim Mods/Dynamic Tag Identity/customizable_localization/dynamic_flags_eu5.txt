@@ -1252,6 +1252,15 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_ELS
+
+	text = {
+		localisation_key = ELS
+	}
+
+}
+
+defined_text = {
 	name = flag_ENG
 
 	text = {
