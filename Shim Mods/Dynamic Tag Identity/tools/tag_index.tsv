@@ -941,7 +941,7 @@ TTT	TeTaiTokerau	PUH	PUH	template-EU5	diff	diff	diff	-	none	OK-rebound TTT->PUH 
 TUA	Tapuia	TUA		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code TUA 'Tula' is a different country; EU4 name kept)
 TUN	Tunis	TUN	TUN	EU5-scripted	exact	same	same	close	entry	OK
 TUR	Ottomans	TUR	TUR	EU5-scripted	exact	diff	same	close	entry	OK
-TUS	Tuscany	FLO	TUS	EU5-scripted	exact	diff	diff	-	entry	OK (flag tied to EU5 FLO Florence lily via FLAG_TIE; name bound TUS)
+TUS	Tuscany	TUS	TUS	EU5-scripted	exact	diff	diff	-	entry	OK
 TVE	Tver	TVE	TVE	EU5-scripted	exact	diff	same	close	none	OK
 TYO	Tyo	TYO		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 TYR	Tyrone	TYR	TYR	EU5-scripted	exact	same	same	-	none	OK

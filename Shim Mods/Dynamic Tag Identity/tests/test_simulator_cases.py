@@ -534,8 +534,8 @@ class TestConditionalPicks(unittest.TestCase):
     def test_SZO_saluzzo_flag_tie(self):
         self.assertEqual(self.pick("SZO"), ('SAL', 'County of Saluzzo'))
 
-    def test_TUS_florence_flag_tie(self):
-        self.assertEqual(self.pick("TUS"), ('FLO', 'Republic of Tuscany'))
+    def test_TUS_tuscany_flag(self):
+        self.assertEqual(self.pick("TUS"), ('TUS', 'Republic of Tuscany'))
 
     def test_BOH_hungary_jagiellon_flag(self):
         for context in (

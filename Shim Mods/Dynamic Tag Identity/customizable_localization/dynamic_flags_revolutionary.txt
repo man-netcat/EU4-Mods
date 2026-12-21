@@ -575,6 +575,18 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_revolutionary_TUS
+
+	text = {
+		localisation_key = TUS_cross
+		trigger = {
+		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		}
+	}
+
+}
+
+defined_text = {
 	name = flag_revolutionary_WBG
 
 	text = {

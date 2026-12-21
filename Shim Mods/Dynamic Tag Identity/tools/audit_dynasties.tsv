@@ -33,6 +33,7 @@ de_evreux_dynasty	d'Evreux	DEAD-STRING
 deste_dynasty	d'Este	OK	d'Este(1)	FER
 dreux_dynasty	de Dreux	OK-LATER		
 dughlat_dynasty	Dughlat	OK-LATER		
+egmond_dynasty	van Egmond	OK	van Egmond(1)	GEL
 enriquez_castile_dynasty	Enriquez	DEAD-STRING		
 enriquez_dynasty	Enriquez	DEAD-STRING		
 fadrique_dynasty	Fadrique	DEAD-STRING		
@@ -43,9 +44,11 @@ gryf_dynasty	Gryf	OK	Gryf(2)	STE;WOL
 habsburg_dynasty	von Habsburg	OK	von Habsburg(3)	HAB;STY;TIR
 hafsid_dynasty	Hafsid	OK	Hafsid(1)	TUN
 hetumids_dynasty	Het'umids	DEAD-STRING		
+hohenzollern_brandenburg_dynasty	von Hohenzollern	OK	von Hohenzollern(3)	ANS;BRA;BYT
 hunyadi_dynasty	Hunyadi	OK-LATER	Csáki(1)	TRA
 jagiellon_dynasty	Jagiellon	OK-LATER		
 jochi_dynasty	Genghisid	OK	Genghisid(2)	GOL;KAZ
+julich_dynasty	van Jülich-Hengebach	OK-LATER		
 lancaster_dynasty	Lancaster	OK-LATER		
 langah_dynasty	Langa	OK-LATER		
 lara_dynasty		UNMAPPED-NONE		
@@ -61,6 +64,7 @@ medici_dynasty	de' Medici	OK	de' Medici(1)	LAN
 megas_komnenos_dynasty	Komnenos	OK	Komnenos(1)	TRE
 montagu_dynasty		UNMAPPED-NONE		
 nasrid_dynasty	Nasrid	OK	Nasrid(1)	GRA
+nassau_dynasty	von Nassau	OK-LATER		
 o_brien_dynasty	O'Brien	OK	O'Brien(1)	MNS
 o_conchobair_dynasty	O'Conor	OK	O'Conor(1)	SLN
 o_donnell_dynasty	Ó Domhnaill	OK	Ó Domhnaill(1)	TRY
@@ -100,6 +104,7 @@ valois_orleans_dynasty	de Valois	OK	de Valois(1)	ORL
 visconti_dynasty	Visconti	OK	Visconti(1)	MLO
 wang_dynasty	Wang	DEAD-STRING		
 wattasid_dynasty	Marinid	OK-LATER		
+wettin_dynasty	von Wettin	OK-LATER		
 wittelsbach_dynasty	von Wittelsbach	OK	von Wittelsbach(5)	DAN;ING;LBV
 wittelsbach_palatinate_dynasty	von Wittelsbach	OK-LATER		
 yamato_dynasty	Yamato	DEAD-STRING		

@@ -3924,7 +3924,7 @@ class TestEveryTag1444Start(unittest.TestCase):
 
     def test_TUS_1444_start(self):
         # Tuscany/Florence flag ties to EU5 FLO (Florence lily).
-        self.assertEqual(self.picks.get("TUS"), ('FLO', 'Republic of Tuscany'))
+        self.assertEqual(self.picks.get("TUS"), ('TUS', 'Republic of Tuscany'))
         self.assertIn('FLO', self.defs)
 
     def test_TVE_1444_start(self):

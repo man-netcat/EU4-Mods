@@ -216,6 +216,30 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_BAR
+
+	text = {
+		localisation_key = BAR_valois_anjou_three_fleurs
+		trigger = {
+		is_year = 1453
+		OR = { OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "d'Anjou" AND = { has_regency = yes dynasty = "d'Anjou" } } }
+		}
+	}
+
+	text = {
+		localisation_key = BAR_valois_anjou
+		trigger = {
+		OR = { OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "d'Anjou" AND = { has_regency = yes dynasty = "d'Anjou" } } }
+		}
+	}
+
+	text = {
+		localisation_key = BAR
+	}
+
+}
+
+defined_text = {
 	name = flag_BAV
 
 	text = {
@@ -7701,6 +7725,22 @@ defined_text = {
 
 	text = {
 		localisation_key = TUR
+	}
+
+}
+
+defined_text = {
+	name = flag_TUS
+
+	text = {
+		localisation_key = TUS_cross
+		trigger = {
+		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = TUS
 	}
 
 }

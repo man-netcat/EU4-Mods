@@ -334,9 +334,6 @@ ACCOUNT_REMAP = {"GLG": "GLO", "TRS": "TIS", "SHY": "UZB", "GOL": "GTH", "MYR": 
 FLAG_TIE = {"KHA": "IMP", "KHO": "TIG", "LDK": "MAR",
             "QOM": "TII", "FRS": "TIF", "AFG": "TIK", "MLK": "KCN", "HRZ": "HUM",
             "HSC": "MOY",
-            # EU4 Tuscany (Florence) -> EU5 FLO Florence lily def instead
-            # of the generic EU5 TUS heraldic-console template def.
-            "TUS": "FLO",
             # NHX Orochoni -> EU5 ORC Oroch (lower-Amur Oroch people;
             # EU5 vanilla scripted def, unbound by any EU4 tag, absent
             # in EU5-1444 so vanilla fallback. NHX provinces (Iman,
@@ -364,9 +361,7 @@ def verify_tie_uniqueness():
     A manual flag tie must not steal another tag's EU5 entity (e.g. tying
     NHX to HXI, which is bound by MHX). Allowed claimants of the target
     code: the source tag itself, the EU4 namesake tag (tag == target
-    code), and tags tied/remapped to the same target. TUS->FLO is
-    grandfathered: LAN (bound FLO) and TUS are both Florentine EU4 tags
-    sharing the Florence def by verified manual tie. ACCOUNT_REMAP is
+    code), and tags tied/remapped to the same target. ACCOUNT_REMAP is
     not checked: remap groups share targets by design."""
     bound_by_code = {}
     with open(os.path.join(HERE, "tools", "tag_index.tsv")) as _f:
@@ -380,8 +375,6 @@ def verify_tie_uniqueness():
     _ties.update(FLAG_TIE)
     _problems = []
     for _src, _dst in FLAG_TIE.items():
-        if (_src, _dst) == ("TUS", "FLO"):
-            continue
         for _other in bound_by_code.get(_dst, []):
             if _other != _src and _other != _dst and _ties.get(_other) != _dst:
                 _problems.append(
