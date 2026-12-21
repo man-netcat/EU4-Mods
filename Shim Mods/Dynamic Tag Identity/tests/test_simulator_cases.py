@@ -109,6 +109,19 @@ class TestConditionalPicks(unittest.TestCase):
             with self.subTest(holdings=holdings):
                 self.assertEqual(self.pick("TIR", rank=0, **holdings)[0], expected)
 
+    def test_ELS_alsace_name_follows_culture(self):
+        # EU5-1444 ELS court-language names translated to EU4 cultures.
+        for culture, expected in (("swabian", "Elsass"), ("swiss", "Elsass"),
+                                  ("cosmopolitan_french", "Alsace"),
+                                  ("wallonian", "Alsace"),
+                                  ("occitain", "Alsace")):
+            with self.subTest(culture=culture):
+                name = self.pick("ELS", culture=culture,
+                                 culture_group={"swabian": "germanic", "swiss": "germanic"}.get(culture, "french"))[1]
+                self.assertIn(expected, name)
+                if expected == "Alsace":
+                    self.assertNotIn("Elsass", name)
+
     def test_wittelsbach_flags_follow_the_effective_dynasty(self):
         for tag in ("HAI", "HOL", "PAL"):
             for regency in (False, True):

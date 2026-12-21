@@ -457,7 +457,7 @@ LANGUAGE_CULTURES = {
     "greek_language": ["greek"],
     "arabic_language": ["__GROUP__:arabic"],
     "spanish_language": ["castilian", "catalan", "galician", "asturian"],
-    "french_language": ["francais", "normand", "picard", "wallon"],
+    "french_language": ["cosmopolitan_french", "normand", "wallonian", "burgundian"],
     "occitan_language": ["occitan", "gascon", "provencal"],
     "german_language": ["__GROUP__:germanic"],
     "dutch_language": ["dutch", "flemish", "frisian", "gelrian", "hollander", "brabander"],

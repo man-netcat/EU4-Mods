@@ -302,6 +302,29 @@ defined_text = {
 }
 
 defined_text = {
+	name = ELS
+
+	text = {
+		localisation_key = ELS_german
+		trigger = {
+		OR = { culture_group = germanic culture_group = germanic }
+		}
+	}
+
+	text = {
+		localisation_key = ELS_french
+		trigger = {
+		OR = { OR = { primary_culture = cosmopolitan_french primary_culture = normand primary_culture = wallonian primary_culture = burgundian } OR = { primary_culture = cosmopolitan_french primary_culture = normand primary_culture = wallonian primary_culture = burgundian } }
+		}
+	}
+
+	text = {
+		localisation_key = ELS
+	}
+
+}
+
+defined_text = {
 	name = ENG
 
 	text = {
