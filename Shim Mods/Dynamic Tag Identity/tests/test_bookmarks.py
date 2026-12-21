@@ -141,11 +141,12 @@ class TestBookmark1792Spots(BookmarkBase):
         self.assertEqual(self.name_at("NED", (1792, 9, 21)),
                          "United Provinces of the Netherlands")
 
-    def test_tkg_tokugawa_shogunate_1792(self):
+    def test_tkg_matsudaira_shogunate_1792(self):
         # Dated EU4 history: shogunate reform + kingdom rank by 1792;
-        # EU5 rank_japanese_shogunate postfix construction.
+        # EU5 rank_japanese_shogunate postfix construction. TKG is bound
+        # to EU5 MTU (Matsudaira), so the base name is Matsudaira.
         self.assertEqual(self.name_at("TKG", (1792, 9, 21)),
-                         "Tokugawa Shogunate")
+                         "Matsudaira Shogunate")
 
     def test_pal_electoral_palatinate_1792(self):
         # EU4 govname ELECTORAL_PALATINATE stands (EU5 palatinate
