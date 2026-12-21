@@ -3731,8 +3731,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('TGT', self.defs)
 
     def test_THU_1444_start(self):
-        self.assertEqual(self.picks.get('THU'), ('THU', 'County of Thuringia'))
-        self.assertIn('THU', self.defs)
+        self.assertEqual(self.picks.get('THU'), ('THU_wettin', 'County of Thuringia'))
+        self.assertIn('THU_wettin', self.defs)
 
     def test_TIB_1444_start(self):
         self.assertEqual(self.picks.get('TIB'), ('TIB', 'Grand Princedom of Tibet'))

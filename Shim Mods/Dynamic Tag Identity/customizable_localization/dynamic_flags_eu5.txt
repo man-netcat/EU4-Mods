@@ -7380,6 +7380,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_THU
+
+	text = {
+		localisation_key = THU_wettin
+		trigger = {
+		AND = { has_regency = no dynasty = "von Wettin" }
+		}
+	}
+
+	text = {
+		localisation_key = THU
+	}
+
+}
+
+defined_text = {
 	name = flag_TIM
 
 	text = {

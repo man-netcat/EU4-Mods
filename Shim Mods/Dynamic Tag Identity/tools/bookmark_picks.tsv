@@ -167,7 +167,7 @@ SIL	rise_of_the_ottomans	SIL	County of Silesia
 SLZ	rise_of_the_ottomans	SLZ	Prince-Archbishopric of Salzburg
 STY	rise_of_the_ottomans	STY	County of Styria
 SWI	rise_of_the_ottomans	SWI	Republic of Switzerland
-THU	rise_of_the_ottomans	THU	County of Thuringia
+THU	rise_of_the_ottomans	THU_wettin	County of Thuringia
 TIR	rise_of_the_ottomans	TIR	County of Tyrol
 TRI	rise_of_the_ottomans	TRI	Prince-Archbishopric of Trier
 ULM	rise_of_the_ottomans	ULM	Free City of Ulm
@@ -1197,7 +1197,7 @@ SIL	fall_of_byzantium	SIL	County of Silesia
 SLZ	fall_of_byzantium	SLZ	Prince-Archbishopric of Salzburg
 STY	fall_of_byzantium	STY	County of Styria
 SWI	fall_of_byzantium	SWI	Republic of Switzerland
-THU	fall_of_byzantium	THU	County of Thuringia
+THU	fall_of_byzantium	THU_wettin	County of Thuringia
 TIR	fall_of_byzantium	TIR	County of Tyrol
 TRI	fall_of_byzantium	TRI	Prince-Archbishopric of Trier
 ULM	fall_of_byzantium	ULM	Free City of Ulm
@@ -2227,7 +2227,7 @@ SIL	a_new_world	SIL	County of Silesia
 SLZ	a_new_world	SLZ	Prince-Archbishopric of Salzburg
 STY	a_new_world	STY	County of Styria
 SWI	a_new_world	SWI	Republic of Switzerland
-THU	a_new_world	THU	County of Thuringia
+THU	a_new_world	THU_wettin	County of Thuringia
 TIR	a_new_world	TIR	County of Tyrol
 TRI	a_new_world	TRI	Prince-Archbishopric of Trier
 ULM	a_new_world	ULM	Free City of Ulm
@@ -3257,7 +3257,7 @@ SIL	league_of_cambrai	SIL	County of Silesia
 SLZ	league_of_cambrai	SLZ	Prince-Archbishopric of Salzburg
 STY	league_of_cambrai	STY	County of Styria
 SWI	league_of_cambrai	SWI	Republic of Switzerland
-THU	league_of_cambrai	THU	County of Thuringia
+THU	league_of_cambrai	THU_wettin	County of Thuringia
 TIR	league_of_cambrai	TIR	County of Tyrol
 TRI	league_of_cambrai	TRI	Prince-Archbishopric of Trier
 ULM	league_of_cambrai	ULM	Free City of Ulm
@@ -4287,7 +4287,7 @@ SIL	eighty_years_war	SIL	County of Silesia
 SLZ	eighty_years_war	SLZ	Prince-Archbishopric of Salzburg
 STY	eighty_years_war	STY	County of Styria
 SWI	eighty_years_war	SWI	Republic of Switzerland
-THU	eighty_years_war	THU	County of Thuringia
+THU	eighty_years_war	THU_wettin	County of Thuringia
 TIR	eighty_years_war	TIR	County of Tyrol
 TRI	eighty_years_war	TRI	Prince-Archbishopric of Trier
 ULM	eighty_years_war	ULM	Free City of Ulm
@@ -5317,7 +5317,7 @@ SIL	thirty_years_war	SIL	County of Silesia
 SLZ	thirty_years_war	SLZ	Prince-Archbishopric of Salzburg
 STY	thirty_years_war	STY	County of Styria
 SWI	thirty_years_war	SWI	Republic of Switzerland
-THU	thirty_years_war	THU	County of Thuringia
+THU	thirty_years_war	THU_wettin	County of Thuringia
 TIR	thirty_years_war	TIR	County of Tyrol
 TRI	thirty_years_war	TRI	Prince-Archbishopric of Trier
 ULM	thirty_years_war	ULM	Free City of Ulm
@@ -6347,7 +6347,7 @@ SIL	spanish_succession	SIL	County of Silesia
 SLZ	spanish_succession	SLZ	Prince-Archbishopric of Salzburg
 STY	spanish_succession	STY	County of Styria
 SWI	spanish_succession	SWI	Republic of Switzerland
-THU	spanish_succession	THU	County of Thuringia
+THU	spanish_succession	THU_wettin	County of Thuringia
 TIR	spanish_succession	TIR	County of Tyrol
 TRI	spanish_succession	TRI	Prince-Archbishopric of Trier
 ULM	spanish_succession	ULM	Free City of Ulm
@@ -7377,7 +7377,7 @@ SIL	quadruple_alliance	SIL	County of Silesia
 SLZ	quadruple_alliance	SLZ	Prince-Archbishopric of Salzburg
 STY	quadruple_alliance	STY	County of Styria
 SWI	quadruple_alliance	SWI	Republic of Switzerland
-THU	quadruple_alliance	THU	County of Thuringia
+THU	quadruple_alliance	THU_wettin	County of Thuringia
 TIR	quadruple_alliance	TIR	County of Tyrol
 TRI	quadruple_alliance	TRI	Prince-Archbishopric of Trier
 ULM	quadruple_alliance	ULM	Free City of Ulm
@@ -8407,7 +8407,7 @@ SIL	seven_years_war	SIL	County of Silesia
 SLZ	seven_years_war	SLZ	Prince-Archbishopric of Salzburg
 STY	seven_years_war	STY	County of Styria
 SWI	seven_years_war	SWI	Republic of Switzerland
-THU	seven_years_war	THU	County of Thuringia
+THU	seven_years_war	THU_wettin	County of Thuringia
 TIR	seven_years_war	TIR	County of Tyrol
 TRI	seven_years_war	TRI	Prince-Archbishopric of Trier
 ULM	seven_years_war	ULM	Free City of Ulm
@@ -9437,7 +9437,7 @@ SIL	american_independence	SIL	County of Silesia
 SLZ	american_independence	SLZ	Prince-Archbishopric of Salzburg
 STY	american_independence	STY	County of Styria
 SWI	american_independence	SWI	Republic of Switzerland
-THU	american_independence	THU	County of Thuringia
+THU	american_independence	THU_wettin	County of Thuringia
 TIR	american_independence	TIR	County of Tyrol
 TRI	american_independence	TRI	Prince-Archbishopric of Trier
 ULM	american_independence	ULM	Free City of Ulm
@@ -10467,7 +10467,7 @@ SIL	french_revolution	SIL	County of Silesia
 SLZ	french_revolution	SLZ	Prince-Archbishopric of Salzburg
 STY	french_revolution	STY	County of Styria
 SWI	french_revolution	SWI	Republic of Switzerland
-THU	french_revolution	THU	County of Thuringia
+THU	french_revolution	THU_wettin	County of Thuringia
 TIR	french_revolution	TIR	County of Tyrol
 TRI	french_revolution	TRI	Prince-Archbishopric of Trier
 ULM	french_revolution	ULM	Free City of Ulm
@@ -11497,7 +11497,7 @@ SIL	revolutionary_france	SIL	County of Silesia
 SLZ	revolutionary_france	SLZ	Prince-Archbishopric of Salzburg
 STY	revolutionary_france	STY	County of Styria
 SWI	revolutionary_france	SWI	Republic of Switzerland
-THU	revolutionary_france	THU	County of Thuringia
+THU	revolutionary_france	THU_wettin	County of Thuringia
 TIR	revolutionary_france	TIR	County of Tyrol
 TRI	revolutionary_france	TRI	Prince-Archbishopric of Trier
 ULM	revolutionary_france	ULM	Free City of Ulm

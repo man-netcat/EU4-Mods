@@ -484,6 +484,11 @@ class TestConditionalPicks(unittest.TestCase):
                 self.assertEqual(self.pick("GEL", dynasty=dynasty)[0], "GEL_julich")
         self.assertEqual(self.pick("GEL", dynasty="von der Mark")[0], "GEL")
 
+    def test_THU_wettin_flag_requires_a_reigning_wettin(self):
+        self.assertEqual(self.pick("THU", dynasty="von Wettin")[0], "THU_wettin")
+        self.assertEqual(self.pick("THU", dynasty="von Wettin", has_regency=True)[0], "THU")
+        self.assertEqual(self.pick("THU", dynasty="von Habsburg")[0], "THU")
+
     def test_KLE_mark_requires_direct_ownership(self):
         # Soest maps to EU4 Lippe as the proxy for Mark.
         self.assertEqual(self.pick("KLE", owns={2975, 82})[0], "KLE_mark")

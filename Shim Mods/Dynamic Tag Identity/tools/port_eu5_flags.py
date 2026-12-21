@@ -514,7 +514,7 @@ DYNASTY_MAP = {
     "avis_dynasty": "de Avis", "bourgogne_dynasty": "de Bourgogne", "habsburg_dynasty": "von Habsburg",
     "medici_dynasty": "de' Medici", "scala_dynasty": "della Scala", "pepoli_dynasty": "Pepoli",
     "basarab_dynasty": "Basarab", "bjalbo_dynasty": "Bjälbo", "askanier_dynasty": "Askanier",
-    "ascania_dynasty": "Askanier", "wittelsbach_dynasty": "von Wittelsbach", "wettin_dynasty": "Wettin",
+    "ascania_dynasty": "Askanier", "wittelsbach_dynasty": "von Wittelsbach", "wettin_dynasty": "von Wettin",
     "balliol_dynasty": "Balliol", "o_conchobair_dynasty": "O'Conor", "hetumids_dynasty": "Het'umids",
     "schauenburg_dynasty": "von Schauenburg", "mecklenburg_dynasty": "von Mecklenburg",
     "megas_komnenos_dynasty": "Komnenos", "marinid_dynasty": "Marinid",
