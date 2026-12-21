@@ -976,10 +976,12 @@ ISR	Israel	Israeli	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of
 ALV	Algarve	Algarvian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of the Algarve	hist
 ANJ	Anjou	Angevin	rank_duchy	Appanage	country_name_construction_prefix_rank_of_name	Appanage of Anjou	hist
 ARS	Arles	Arlesian	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Arles	nohist
+BEL	Belgium	Belgian	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Belgium	nohist
 BRL	Brunswick-Lüneburg	Brunswickian	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Brunswick-Lüneburg	nohist
 CIL	Cilicia	Cilician	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Cilicia	hist
 DOB	Dobruja	Dobrujan	rank_kingdom_despotate	Despotate	country_name_construction_prefix_rank_of_name	Despotate of Dobruja	hist
 DOR	Dorpat	Dorpater	rank_duchy_bishopric	Prince-Bishopric	country_name_construction_prefix_rank_of_name	Prince-Bishopric of Dorpat	hist
+ELS	Alsace	Alsatian	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Alsace	nohist
 FDA	Fulda	Fulda	rank_duchy_bishopric	Prince-Bishopric	country_name_construction_prefix_rank_of_name	Prince-Bishopric of Fulda	hist
 FRB	Freiburg	Freiburger	rank_county	County	country_name_construction_prefix_rank_of_name	County of Freiburg	hist
 FRC	Franche-Comté	Franc-Comtois	rank_county	County	country_name_construction_prefix_rank_of_name	County of Franche-Comté	hist

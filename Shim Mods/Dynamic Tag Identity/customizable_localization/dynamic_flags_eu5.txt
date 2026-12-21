@@ -7548,6 +7548,13 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = TIR_habsburg
+		trigger = {
+		overlord = { tag = HAB }
+		}
+	}
+
+	text = {
 		localisation_key = TIR_gorz
 		trigger = {
 		AND = { OR = { owns = 1769 any_subject_country = { owns = 1769 } } OR = { NOT = { exists = GOR } any_subject_country = { tag = GOR } } }
