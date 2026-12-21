@@ -1715,8 +1715,11 @@ def main():
             _subj = {"AND": [{"any_subject_or_below": [{"owns": ["location:kyiv"]}]},
                              {"any_subject_or_below": [{"this": ["c:KIE"]}]}]}
             if coa == "PLC_lithuania_ruthenia_novgorod":
+                # The Novgorod gate is a scripted-trigger reference whose
+                # *name* (not its value) carries "novgorod": keep it so the
+                # variant stays stricter than the plain Ruthenia flag.
                 for _k, _v in trig_node.items():
-                    if "310" in repr(_v) or "novgorod" in repr(_v):
+                    if "310" in repr(_v) or "novgorod" in _k or "novgorod" in repr(_v):
                         _subj["AND"].append(_v if isinstance(_v, dict) else {_k: _v})
                         break
             trig_node = _subj

@@ -4014,6 +4014,7 @@ defined_text = {
 		trigger = {
 		any_subject_country = { owns = 280 }
 		any_subject_country = { tag = KIE }
+		AND = { OR = { owns = 310 any_subject_country = { owns = 310 } } OR = { NOT = { exists = NOV } any_subject_country = { tag = NOV } } }
 		}
 	}
 
