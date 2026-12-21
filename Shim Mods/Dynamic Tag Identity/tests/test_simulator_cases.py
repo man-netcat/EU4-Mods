@@ -160,11 +160,43 @@ class TestConditionalPicks(unittest.TestCase):
             with self.subTest(government=government):
                 self.assertEqual(self.pick("BEL", gov=government)[0], "BEL_brabant")
 
+    def test_WUR_early_kingdom_banner_requires_all_three_provinces(self):
+        holdings = {70, 4713, 1872}
+        self.assertEqual(self.pick("WUR", owns=holdings)[0], "WUR_kingdom_early")
+        for missing in holdings:
+            with self.subTest(missing=missing):
+                self.assertEqual(self.pick("WUR", owns=holdings - {missing})[0], "WUR")
+        self.assertEqual(self.pick("WUR", year=1700, rank=3, dev=0,
+                                   owns={70, 4713})[0], "WUR_late_kingdom")
+        self.assertEqual(self.pick("WUR", gov="republic", owns=holdings)[0], "WUR_lozengy")
+        self.assertEqual(self.pick("WUR", gov="republic", owns=holdings,
+                                   add_reform="revolutionary_republic")[0], "WUR_tricolor")
+
     def test_BEL_revolutionary_republic_uses_tricolor(self):
         path = os.path.join(HERE, "customizable_localization/dynamic_flags_revolutionary.txt")
         entry = V.load_entries(path)["flag_revolutionary_BEL"]
         ctx = dict(A.history_ctx("BEL"), gov="republic", reforms={"revolutionary_republic_reform"})
         self.assertEqual(A.entry_key(entry, "BEL", ctx), "BEL_revolutionary_tricolor")
+
+    def test_NSA_ducal_arms_require_all_three_territories(self):
+        holdings = {77, 80, 85, 1761, 4767}
+        self.assertEqual(self.pick("NSA", owns=holdings)[0], "NSA_ducal_arms")
+        for missing in holdings:
+            with self.subTest(missing=missing):
+                self.assertEqual(self.pick("NSA", owns=holdings - {missing})[0], "NSA")
+        self.assertEqual(self.pick("NSA", owns=holdings,
+                                   add_reform="revolutionary_republic")[0], "NSA_duchy")
+
+    def test_NSA_ducal_arms_accept_the_matching_vassal(self):
+        territories = {"TRI": {80}, "KOL": {85}, "PAL": {77, 1761, 4767}}
+        holdings = set().union(*territories.values())
+        for subject, provinces in territories.items():
+            with self.subTest(subject=subject):
+                direct = holdings - provinces
+                self.assertEqual(self.pick("NSA", owns=direct, subject_tag=subject,
+                                           subject_country_type="vassal")[0], "NSA_ducal_arms")
+                self.assertEqual(self.pick("NSA", owns=direct, subject_tag=subject,
+                                           subject_country_type="personal_union")[0], "NSA")
 
     def test_BRA_wittelsbach_dynasty_flag(self):
         # EU5-1444 REPLACE:BRA prio-10 variant: Wittelsbach ruler/heir

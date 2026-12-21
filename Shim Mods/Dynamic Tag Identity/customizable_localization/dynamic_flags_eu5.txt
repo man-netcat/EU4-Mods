@@ -3829,6 +3829,13 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = NSA_ducal_arms
+		trigger = {
+		AND = { OR = { owns = 80 any_subject_country = { tag = TRI is_subject_of_type = vassal } } OR = { owns = 85 any_subject_country = { tag = KOL is_subject_of_type = vassal } } OR = { AND = { owns = 77 owns = 1761 owns = 4767 } any_subject_country = { tag = PAL is_subject_of_type = vassal } } }
+		}
+	}
+
+	text = {
 		localisation_key = NSA
 	}
 
@@ -8578,6 +8585,13 @@ defined_text = {
 		trigger = {
 		is_year = 1637
 		government_rank = 2
+		}
+	}
+
+	text = {
+		localisation_key = WUR_kingdom_early
+		trigger = {
+		AND = { government = monarchy owns = 70 owns = 4713 owns = 1872 }
 		}
 	}
 
