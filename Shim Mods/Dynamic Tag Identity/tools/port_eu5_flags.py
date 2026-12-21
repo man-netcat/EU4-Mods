@@ -114,6 +114,22 @@ if os.path.exists(LOC2PROV):
             for loc in entry.get("locations", []):
                 LOC2PROV_REV.setdefault(loc, int(pid))
 
+# Hand-mapped EU5 location -> EU4 province overrides. They win over the
+# fuzzy loc2prov mapping (LOC2PROV_REV) for places it gets wrong. Each was
+# placed by locating the real town on EU4's provinces.bmp (map calibrated
+# against known province capitals) and checked against the EU5 province:
+#  - katzenelnbogen -> Koblenz 1760: Lower County of Katzenelnbogen
+#    (St Goar / St Goarshausen); also HET KZN's core province.
+#    darmstadt -> Pfalz 78: Upper County (Darmstadt, Russelsheim).
+#    loc2prov put katzenelnbogen in Nassau 83 and left darmstadt unmapped.
+#  - The duchy of Schleswig (EU5 slesvig_province plus Haderslev, Aabenraa,
+#    Tonder) is EU4 Slesvig 13. loc2prov's `area-node` fallback sent these
+#    to 1981 (Bornholm).
+LOC_OVERRIDES = {"katzenelnbogen": 1760, "darmstadt": 78,
+                 "flensburg": 13, "husum": 13, "eckernforde": 13,
+                 "tonder": 13, "haderslev": 13, "aabenraa": 13}
+LOC2PROV_REV.update(LOC_OVERRIDES)
+
 # Historical European Tags uses Loon (2974) as the capital and core of LIM.
 LOC_ALIASES = {"duren": 4768, "limbourg": 2974, "schwerin": 46, "sis": 327, "sitges": 213}
 
