@@ -53,6 +53,13 @@ defined_text = {
 	name = ALS
 
 	text = {
+		localisation_key = ALS_els
+		trigger = {
+		AND = { owns = 75 owns = 1880 owns = 4765 }
+		}
+	}
+
+	text = {
 		localisation_key = ALS_ancient
 		trigger = {
 		OR = { culture_group = latin culture_group = french culture_group = iberian }
