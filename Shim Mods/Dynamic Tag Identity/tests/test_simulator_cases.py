@@ -133,6 +133,13 @@ class TestConditionalPicks(unittest.TestCase):
                     self.assertEqual(wittelsbach[0], tag + "_wittelsbach")
                     self.assertEqual(other[0], tag)
 
+    def test_BYT_hohenzollern_dynasty_flag(self):
+        # EU5-1444 KUL list (HET Bayreuth = BYT): Hohenzollern ruler/heir
+        # takes the quartered Brandenburg-Kulmbach arms, else plain KUL.
+        self.assertEqual(self.pick("BYT", dynasty="von Hohenzollern")[0],
+                         "KUL_brandenburg")
+        self.assertEqual(self.pick("BYT", dynasty="von Wettin")[0], "KUL")
+
     def test_BRA_hohenzollern_dynasty_flag(self):
         # EU5-1444 REPLACE:BRA prio-9 variant: Hohenzollern ruler/heir.
         # Wittelsbach (prio 10) still wins over it.

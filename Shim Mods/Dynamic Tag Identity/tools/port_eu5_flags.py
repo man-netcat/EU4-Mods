@@ -255,7 +255,9 @@ SKIP_TAGS = {"ACH", "ARB", "BIJ", "BRR", "CEP", "CHE", "CHI", "CHL", "CNN", "COB
              "GAZ", "HDA", "JAI", "LUB", "MGE", "MIS", "NSS", "PAD", "SAL", "SHO", "SLO", "SOM", "TRS", "VER", "YUA"}
 # EU5 flag-list name -> EU4 tag (verified identities).
 # PAD is Padua in EU5 and Paderborn in EU4.
-TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR", "MLL": "MJO", "PAD": "PDV"}
+TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR", "MLL": "MJO", "PAD": "PDV",
+             # EU5 Kulmbach is the Hohenzollern margraviate = HET Bayreuth (BYT)
+             "KUL": "BYT"}
 # EU4 tag -> EU5 def key for base flags (verified identities).
 ACCOUNT_REMAP = {"GLG": "GLO", "TRS": "TIS", "SHY": "UZB", "GOL": "GTH", "MYR": "YER",
                  "ALT": "YMS", "CAB": "KGN", "CHE": "GDW",

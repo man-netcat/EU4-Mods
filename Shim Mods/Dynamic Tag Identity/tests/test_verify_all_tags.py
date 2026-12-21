@@ -640,8 +640,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BUU', self.defs)
 
     def test_BYT_1444_start(self):
-        self.assertEqual(self.picks.get('BYT'), ('KUL', 'County of Bayreuth'))
-        self.assertIn('KUL', self.defs)
+        self.assertEqual(self.picks.get('BYT'), ('KUL_brandenburg', 'County of Bayreuth'))
+        self.assertIn('KUL_brandenburg', self.defs)
 
     def test_BYZ_1444_start(self):
         self.assertEqual(self.picks.get('BYZ'), ('BYZ', 'Byzantine Empire'))

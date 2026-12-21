@@ -2890,6 +2890,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_BYT
+
+	text = {
+		localisation_key = KUL_brandenburg
+		trigger = {
+		dynasty = "von Hohenzollern"
+		}
+	}
+
+	text = {
+		localisation_key = KUL
+	}
+
+}
+
+defined_text = {
 	name = flag_LAU
 
 	text = {

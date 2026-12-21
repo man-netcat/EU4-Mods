@@ -833,7 +833,7 @@ PSS	rise_of_the_ottomans	PSS	Prince-Bishopric of Passau
 MBZ	rise_of_the_ottomans	MBZ	County of Bregenz
 KNZ	rise_of_the_ottomans	KNZ	Free City of Konstanz
 ROT	rise_of_the_ottomans	ROT	Free City of Rothenburg
-BYT	rise_of_the_ottomans	KUL	County of Bayreuth
+BYT	rise_of_the_ottomans	KUL_brandenburg	County of Bayreuth
 REG	rise_of_the_ottomans	REG	Free City of Regensburg
 GNV	rise_of_the_ottomans	GNV	Republic of Genève
 TTL	rise_of_the_ottomans	TTL	Republic of the Three Leagues
@@ -1864,7 +1864,7 @@ PSS	fall_of_byzantium	PSS	Prince-Bishopric of Passau
 MBZ	fall_of_byzantium	MBZ	County of Bregenz
 KNZ	fall_of_byzantium	KNZ	Free City of Konstanz
 ROT	fall_of_byzantium	ROT	Free City of Rothenburg
-BYT	fall_of_byzantium	KUL	County of Bayreuth
+BYT	fall_of_byzantium	KUL_brandenburg	County of Bayreuth
 REG	fall_of_byzantium	REG	Free City of Regensburg
 GNV	fall_of_byzantium	GNV	Republic of Genève
 TTL	fall_of_byzantium	TTL	Republic of the Three Leagues
@@ -2895,7 +2895,7 @@ PSS	a_new_world	PSS	Prince-Bishopric of Passau
 MBZ	a_new_world	MBZ	County of Bregenz
 KNZ	a_new_world	KNZ	Free City of Konstanz
 ROT	a_new_world	ROT	Free City of Rothenburg
-BYT	a_new_world	KUL	County of Bayreuth
+BYT	a_new_world	KUL_brandenburg	County of Bayreuth
 REG	a_new_world	REG	Free City of Regensburg
 GNV	a_new_world	GNV	Republic of Genève
 TTL	a_new_world	TTL	Republic of the Three Leagues
@@ -3926,7 +3926,7 @@ PSS	league_of_cambrai	PSS	Prince-Bishopric of Passau
 MBZ	league_of_cambrai	MBZ	County of Bregenz
 KNZ	league_of_cambrai	KNZ	Free City of Konstanz
 ROT	league_of_cambrai	ROT	Free City of Rothenburg
-BYT	league_of_cambrai	KUL	County of Bayreuth
+BYT	league_of_cambrai	KUL_brandenburg	County of Bayreuth
 REG	league_of_cambrai	REG	Free City of Regensburg
 GNV	league_of_cambrai	GNV	Republic of Genève
 TTL	league_of_cambrai	TTL	Republic of the Three Leagues
@@ -4957,7 +4957,7 @@ PSS	eighty_years_war	PSS	Prince-Bishopric of Passau
 MBZ	eighty_years_war	MBZ	County of Bregenz
 KNZ	eighty_years_war	KNZ	Free City of Konstanz
 ROT	eighty_years_war	ROT	Free City of Rothenburg
-BYT	eighty_years_war	KUL	County of Bayreuth
+BYT	eighty_years_war	KUL_brandenburg	County of Bayreuth
 REG	eighty_years_war	REG	Free City of Regensburg
 GNV	eighty_years_war	GNV	Republic of Genève
 TTL	eighty_years_war	TTL	Republic of the Three Leagues
@@ -5988,7 +5988,7 @@ PSS	thirty_years_war	PSS	Prince-Bishopric of Passau
 MBZ	thirty_years_war	MBZ	County of Bregenz
 KNZ	thirty_years_war	KNZ	Free City of Konstanz
 ROT	thirty_years_war	ROT	Free City of Rothenburg
-BYT	thirty_years_war	KUL	County of Bayreuth
+BYT	thirty_years_war	KUL_brandenburg	County of Bayreuth
 REG	thirty_years_war	REG	Free City of Regensburg
 GNV	thirty_years_war	GNV	Republic of Genève
 TTL	thirty_years_war	TTL	Republic of the Three Leagues
@@ -7019,7 +7019,7 @@ PSS	spanish_succession	PSS	Prince-Bishopric of Passau
 MBZ	spanish_succession	MBZ	County of Bregenz
 KNZ	spanish_succession	KNZ	Free City of Konstanz
 ROT	spanish_succession	ROT	Free City of Rothenburg
-BYT	spanish_succession	KUL	County of Bayreuth
+BYT	spanish_succession	KUL_brandenburg	County of Bayreuth
 REG	spanish_succession	REG	Free City of Regensburg
 GNV	spanish_succession	GNV	Republic of Genève
 TTL	spanish_succession	TTL	Republic of the Three Leagues
@@ -8050,7 +8050,7 @@ PSS	quadruple_alliance	PSS	Prince-Bishopric of Passau
 MBZ	quadruple_alliance	MBZ	County of Bregenz
 KNZ	quadruple_alliance	KNZ	Free City of Konstanz
 ROT	quadruple_alliance	ROT	Free City of Rothenburg
-BYT	quadruple_alliance	KUL	County of Bayreuth
+BYT	quadruple_alliance	KUL_brandenburg	County of Bayreuth
 REG	quadruple_alliance	REG	Free City of Regensburg
 GNV	quadruple_alliance	GNV	Republic of Genève
 TTL	quadruple_alliance	TTL	Republic of the Three Leagues
@@ -9081,7 +9081,7 @@ PSS	seven_years_war	PSS	Prince-Bishopric of Passau
 MBZ	seven_years_war	MBZ	County of Bregenz
 KNZ	seven_years_war	KNZ	Free City of Konstanz
 ROT	seven_years_war	ROT	Free City of Rothenburg
-BYT	seven_years_war	KUL	County of Bayreuth
+BYT	seven_years_war	KUL_brandenburg	County of Bayreuth
 REG	seven_years_war	REG	Free City of Regensburg
 GNV	seven_years_war	GNV	Republic of Genève
 TTL	seven_years_war	TTL	Republic of the Three Leagues
@@ -10112,7 +10112,7 @@ PSS	american_independence	PSS	Prince-Bishopric of Passau
 MBZ	american_independence	MBZ	County of Bregenz
 KNZ	american_independence	KNZ	Free City of Konstanz
 ROT	american_independence	ROT	Free City of Rothenburg
-BYT	american_independence	KUL	County of Bayreuth
+BYT	american_independence	KUL_brandenburg	County of Bayreuth
 REG	american_independence	REG	Free City of Regensburg
 GNV	american_independence	GNV	Republic of Genève
 TTL	american_independence	TTL	Republic of the Three Leagues
@@ -11143,7 +11143,7 @@ PSS	french_revolution	PSS	Prince-Bishopric of Passau
 MBZ	french_revolution	MBZ	County of Bregenz
 KNZ	french_revolution	KNZ	Free City of Konstanz
 ROT	french_revolution	ROT	Free City of Rothenburg
-BYT	french_revolution	KUL	County of Bayreuth
+BYT	french_revolution	KUL_brandenburg	County of Bayreuth
 REG	french_revolution	REG	Free City of Regensburg
 GNV	french_revolution	GNV	Republic of Genève
 TTL	french_revolution	TTL	Republic of the Three Leagues
@@ -12174,7 +12174,7 @@ PSS	revolutionary_france	PSS	Prince-Bishopric of Passau
 MBZ	revolutionary_france	MBZ	County of Bregenz
 KNZ	revolutionary_france	KNZ	Free City of Konstanz
 ROT	revolutionary_france	ROT	Free City of Rothenburg
-BYT	revolutionary_france	KUL	County of Bayreuth
+BYT	revolutionary_france	KUL_brandenburg	County of Bayreuth
 REG	revolutionary_france	REG	Free City of Regensburg
 GNV	revolutionary_france	GNV	Republic of Genève
 TTL	revolutionary_france	TTL	Republic of the Three Leagues
