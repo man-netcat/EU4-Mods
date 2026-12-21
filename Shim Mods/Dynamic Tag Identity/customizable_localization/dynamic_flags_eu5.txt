@@ -3393,6 +3393,14 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = MLO_habsburg
+		trigger = {
+		government_rank = 1
+		OR = { OR = { dynasty = "von Habsburg" AND = { has_regency = yes dynasty = "von Habsburg" } } overlord = { tag = HAB } }
+		}
+	}
+
+	text = {
 		localisation_key = MLO_duchy_france
 		trigger = {
 		OR = { OR = { dynasty = "de Bourgogne" AND = { has_regency = yes dynasty = "de Bourgogne" } } OR = { dynasty = "de Dreux" AND = { has_regency = yes dynasty = "de Dreux" } } OR = { dynasty = "d'Anjou" AND = { has_regency = yes dynasty = "d'Anjou" } } OR = { dynasty = "Artois" AND = { has_regency = yes dynasty = "Artois" } } OR = { dynasty = "de Bourbon" AND = { has_regency = yes dynasty = "de Bourbon" } } OR = { dynasty = "Capetian" AND = { has_regency = yes dynasty = "Capetian" } } OR = { dynasty = "d'Evreux" AND = { has_regency = yes dynasty = "d'Evreux" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } OR = { dynasty = "de Bourgogne" AND = { has_regency = yes dynasty = "de Bourgogne" } } OR = { dynasty = "de Valois" AND = { has_regency = yes dynasty = "de Valois" } } }
