@@ -134,11 +134,14 @@ class TestConditionalPicks(unittest.TestCase):
                     self.assertEqual(other[0], tag)
 
     def test_BYT_hohenzollern_dynasty_flag(self):
-        # EU5-1444 KUL list (HET Bayreuth = BYT): Hohenzollern ruler/heir
-        # takes the quartered Brandenburg-Kulmbach arms, else plain KUL.
+        # Both EU4 flag picks use BYT stems. The manifest supplies the
+        # matching Kulmbach arms from EU5-1444.
         self.assertEqual(self.pick("BYT", dynasty="von Hohenzollern")[0],
-                         "KUL_brandenburg")
-        self.assertEqual(self.pick("BYT", dynasty="von Wettin")[0], "KUL")
+                         "BYT_brandenburg")
+        ctx = dict(A.history_ctx("BYT"), dynasty="von Wettin")
+        self.assertEqual(A.entry_key(self.flag_entries["flag_BYT"], "BYT", ctx), "BYT")
+        self.assertEqual(self.manifest["BYT"], "KUL")
+        self.assertEqual(self.manifest["KUL"], "KUL_template")
 
     def test_BRA_hohenzollern_dynasty_flag(self):
         # EU5-1444 REPLACE:BRA prio-9 variant: Hohenzollern ruler/heir.
@@ -470,10 +473,16 @@ class TestConditionalPicks(unittest.TestCase):
         # EU4 ALS = Strasbourg; county bishopric via EU5 setup rank.
         # Vernacular name at 1444 (Swabian culture); the ancient Latin
         # form Strasbourgum returns under a Latin culture group.
-        self.assertEqual(self.pick("ALS"), ('SFC', 'Prince-Bishopric of Strasbourg'))
+        self.assertEqual(self.pick("ALS"), ('ALS_bishopric', 'Prince-Bishopric of Strasbourg'))
         self.assertEqual(
             self.pick("ALS", culture="tuscan", culture_group="latin"),
-            ('SFC', 'Prince-Bishopric of Strasbourgum'))
+            ('ALS_bishopric', 'Prince-Bishopric of Strasbourgum'))
+
+    def test_ALS_free_city_uses_civic_arms(self):
+        ctx = dict(A.history_ctx("ALS"), gov="republic", reforms={"free_city"})
+        self.assertEqual(A.entry_key(self.flag_entries["flag_ALS"], "ALS", ctx), "ALS")
+        self.assertEqual(self.manifest["ALS"], "SFC")
+        self.assertEqual(self.manifest["ELS"], "ELS")
 
     def test_DAU_dauphinate_of_viennois(self):
         self.assertEqual(self.pick("DAU"), ('DAU', 'Dauphinate of Viennois'))

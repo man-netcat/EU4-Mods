@@ -31,6 +31,7 @@ ALG ALG
 ALH JRW
 ALO ALO
 ALS SFC
+ALS_bishopric SFC_bishopric
 ALT YMS
 ALV ALV
 AMA AMO
@@ -144,6 +145,7 @@ BRA BRA
 BRA_crown BRA_crown
 BRA_crown_scepter_sword BRA_crown_scepter_sword
 BRA_emperor BRA_emperor
+BRA_hohenzollern BRA_hohenzollern
 BRA_merchant BRA_merchant
 BRA_tricolor BRA_tricolor
 BRA_wittelsbach BRA_wittelsbach
@@ -205,6 +207,7 @@ BUR_valois_BRB_LIM BUR_valois_BRB_LIM
 BUR_valois_flander BUR_valois_flander
 BUU BUU
 BYT KUL
+BYT_brandenburg KUL_brandenburg
 BYZ BYZ
 BYZ_angevine BYZ_angevine
 BYZ_capetian BYZ_capetian
@@ -356,6 +359,7 @@ EFR_tricolor EFR_tricolor
 EGY EGY
 EIC EIC_template
 EJZ HUR
+ELS ELS
 ENA ENN
 ENG ENG_quarterly_france_ancient
 ENG_capetian ENG_capetian

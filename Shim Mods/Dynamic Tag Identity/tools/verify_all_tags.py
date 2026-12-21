@@ -45,16 +45,17 @@ def load_manifest():
     return man
 
 def load_defs_keys():
-    # Valid flag identities: scripted EU5 defs (tools-side parse) plus
-    # plain defkeys from the pre-render manifest (covers template-
-    # generated defs, whose resolution keys carry a _template suffix).
+    # Include shipped aliases of scripted EU5 defs and the plain keys of
+    # generated templates, whose manifest keys carry a _template suffix.
     import coa_compose as _cc
     keys = set(_cc.load_defs().keys())
     try:
         for line in open(os.path.join(HERE, "tools/flag_manifest.txt")):
             p = line.split()
             if len(p) == 2:
-                v = p[1]
+                stem, v = p
+                if v in keys:
+                    keys.add(stem)
                 keys.add(v[:-9] if v.endswith("_template") else v)
     except OSError:
         pass

@@ -109,7 +109,7 @@ KIE	rise_of_the_ottomans	KIE	Principality of Kyiv
 CHR	rise_of_the_ottomans	CHR	Principality of Chernihiv
 OKA	rise_of_the_ottomans	NSL	Principality of Odoyev
 ALE	rise_of_the_ottomans	ALE	Duchy of Alençon
-ALS	rise_of_the_ottomans	SFC	Prince-Bishopric of Strasbourg
+ALS	rise_of_the_ottomans	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	rise_of_the_ottomans	AMG	Appanage of Armagnac
 AUV	rise_of_the_ottomans	AUV	Duchy of Auvergne
 AVI	rise_of_the_ottomans	VNS	Prince-Bishopric of Venaissin
@@ -833,7 +833,7 @@ PSS	rise_of_the_ottomans	PSS	Prince-Bishopric of Passau
 MBZ	rise_of_the_ottomans	MBZ	County of Bregenz
 KNZ	rise_of_the_ottomans	KNZ	Free City of Konstanz
 ROT	rise_of_the_ottomans	ROT	Free City of Rothenburg
-BYT	rise_of_the_ottomans	KUL_brandenburg	County of Bayreuth
+BYT	rise_of_the_ottomans	BYT_brandenburg	County of Bayreuth
 REG	rise_of_the_ottomans	REG	Free City of Regensburg
 GNV	rise_of_the_ottomans	GNV	Republic of Genève
 TTL	rise_of_the_ottomans	TTL	Republic of the Three Leagues
@@ -1140,7 +1140,7 @@ KIE	fall_of_byzantium	KIE	Principality of Kyiv
 CHR	fall_of_byzantium	CHR	Principality of Chernihiv
 OKA	fall_of_byzantium	NSL	Principality of Odoyev
 ALE	fall_of_byzantium	ALE	Duchy of Alençon
-ALS	fall_of_byzantium	SFC	Prince-Bishopric of Strasbourg
+ALS	fall_of_byzantium	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	fall_of_byzantium	AMG	Appanage of Armagnac
 AUV	fall_of_byzantium	AUV	Duchy of Auvergne
 AVI	fall_of_byzantium	VNS	Prince-Bishopric of Venaissin
@@ -1864,7 +1864,7 @@ PSS	fall_of_byzantium	PSS	Prince-Bishopric of Passau
 MBZ	fall_of_byzantium	MBZ	County of Bregenz
 KNZ	fall_of_byzantium	KNZ	Free City of Konstanz
 ROT	fall_of_byzantium	ROT	Free City of Rothenburg
-BYT	fall_of_byzantium	KUL_brandenburg	County of Bayreuth
+BYT	fall_of_byzantium	BYT_brandenburg	County of Bayreuth
 REG	fall_of_byzantium	REG	Free City of Regensburg
 GNV	fall_of_byzantium	GNV	Republic of Genève
 TTL	fall_of_byzantium	TTL	Republic of the Three Leagues
@@ -2171,7 +2171,7 @@ KIE	a_new_world	KIE	Principality of Kyiv
 CHR	a_new_world	CHR	Principality of Chernihiv
 OKA	a_new_world	NSL	Principality of Odoyev
 ALE	a_new_world	ALE	Duchy of Alençon
-ALS	a_new_world	SFC	Prince-Bishopric of Strasbourg
+ALS	a_new_world	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	a_new_world	AMG	Appanage of Armagnac
 AUV	a_new_world	AUV	Duchy of Auvergne
 AVI	a_new_world	VNS	Prince-Bishopric of Venaissin
@@ -2895,7 +2895,7 @@ PSS	a_new_world	PSS	Prince-Bishopric of Passau
 MBZ	a_new_world	MBZ	County of Bregenz
 KNZ	a_new_world	KNZ	Free City of Konstanz
 ROT	a_new_world	ROT	Free City of Rothenburg
-BYT	a_new_world	KUL_brandenburg	County of Bayreuth
+BYT	a_new_world	BYT_brandenburg	County of Bayreuth
 REG	a_new_world	REG	Free City of Regensburg
 GNV	a_new_world	GNV	Republic of Genève
 TTL	a_new_world	TTL	Republic of the Three Leagues
@@ -3202,7 +3202,7 @@ KIE	league_of_cambrai	KIE	Principality of Kyiv
 CHR	league_of_cambrai	CHR	Principality of Chernihiv
 OKA	league_of_cambrai	NSL	Principality of Odoyev
 ALE	league_of_cambrai	ALE	Duchy of Alençon
-ALS	league_of_cambrai	SFC	Prince-Bishopric of Strasbourg
+ALS	league_of_cambrai	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	league_of_cambrai	AMG	Appanage of Armagnac
 AUV	league_of_cambrai	AUV	Duchy of Auvergne
 AVI	league_of_cambrai	VNS	Prince-Bishopric of Venaissin
@@ -3926,7 +3926,7 @@ PSS	league_of_cambrai	PSS	Prince-Bishopric of Passau
 MBZ	league_of_cambrai	MBZ	County of Bregenz
 KNZ	league_of_cambrai	KNZ	Free City of Konstanz
 ROT	league_of_cambrai	ROT	Free City of Rothenburg
-BYT	league_of_cambrai	KUL_brandenburg	County of Bayreuth
+BYT	league_of_cambrai	BYT_brandenburg	County of Bayreuth
 REG	league_of_cambrai	REG	Free City of Regensburg
 GNV	league_of_cambrai	GNV	Republic of Genève
 TTL	league_of_cambrai	TTL	Republic of the Three Leagues
@@ -4233,7 +4233,7 @@ KIE	eighty_years_war	KIE	Principality of Kyiv
 CHR	eighty_years_war	CHR	Principality of Chernihiv
 OKA	eighty_years_war	NSL	Principality of Odoyev
 ALE	eighty_years_war	ALE	Duchy of Alençon
-ALS	eighty_years_war	SFC	Prince-Bishopric of Strasbourg
+ALS	eighty_years_war	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	eighty_years_war	AMG	Duchy of Armagnac
 AUV	eighty_years_war	AUV	Duchy of Auvergne
 AVI	eighty_years_war	VNS	Prince-Bishopric of Venaissin
@@ -4957,7 +4957,7 @@ PSS	eighty_years_war	PSS	Prince-Bishopric of Passau
 MBZ	eighty_years_war	MBZ	County of Bregenz
 KNZ	eighty_years_war	KNZ	Free City of Konstanz
 ROT	eighty_years_war	ROT	Free City of Rothenburg
-BYT	eighty_years_war	KUL_brandenburg	County of Bayreuth
+BYT	eighty_years_war	BYT_brandenburg	County of Bayreuth
 REG	eighty_years_war	REG	Free City of Regensburg
 GNV	eighty_years_war	GNV	Republic of Genève
 TTL	eighty_years_war	TTL	Republic of the Three Leagues
@@ -5264,7 +5264,7 @@ KIE	thirty_years_war	KIE	Principality of Kyiv
 CHR	thirty_years_war	CHR	Principality of Chernihiv
 OKA	thirty_years_war	NSL	Principality of Odoyev
 ALE	thirty_years_war	ALE	Duchy of Alençon
-ALS	thirty_years_war	SFC	Prince-Bishopric of Strasbourg
+ALS	thirty_years_war	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	thirty_years_war	AMG	Duchy of Armagnac
 AUV	thirty_years_war	AUV	Duchy of Auvergne
 AVI	thirty_years_war	VNS	Prince-Bishopric of Venaissin
@@ -5988,7 +5988,7 @@ PSS	thirty_years_war	PSS	Prince-Bishopric of Passau
 MBZ	thirty_years_war	MBZ	County of Bregenz
 KNZ	thirty_years_war	KNZ	Free City of Konstanz
 ROT	thirty_years_war	ROT	Free City of Rothenburg
-BYT	thirty_years_war	KUL_brandenburg	County of Bayreuth
+BYT	thirty_years_war	BYT_brandenburg	County of Bayreuth
 REG	thirty_years_war	REG	Free City of Regensburg
 GNV	thirty_years_war	GNV	Republic of Genève
 TTL	thirty_years_war	TTL	Republic of the Three Leagues
@@ -6295,7 +6295,7 @@ KIE	spanish_succession	KIE	Principality of Kyiv
 CHR	spanish_succession	CHR	Principality of Chernihiv
 OKA	spanish_succession	NSL	Principality of Odoyev
 ALE	spanish_succession	ALE	Duchy of Alençon
-ALS	spanish_succession	SFC	Prince-Bishopric of Strasbourg
+ALS	spanish_succession	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	spanish_succession	AMG	Duchy of Armagnac
 AUV	spanish_succession	AUV	Duchy of Auvergne
 AVI	spanish_succession	VNS	Prince-Bishopric of Venaissin
@@ -7019,7 +7019,7 @@ PSS	spanish_succession	PSS	Prince-Bishopric of Passau
 MBZ	spanish_succession	MBZ	County of Bregenz
 KNZ	spanish_succession	KNZ	Free City of Konstanz
 ROT	spanish_succession	ROT	Free City of Rothenburg
-BYT	spanish_succession	KUL_brandenburg	County of Bayreuth
+BYT	spanish_succession	BYT_brandenburg	County of Bayreuth
 REG	spanish_succession	REG	Free City of Regensburg
 GNV	spanish_succession	GNV	Republic of Genève
 TTL	spanish_succession	TTL	Republic of the Three Leagues
@@ -7326,7 +7326,7 @@ KIE	quadruple_alliance	KIE	Principality of Kyiv
 CHR	quadruple_alliance	CHR	Principality of Chernihiv
 OKA	quadruple_alliance	NSL	Principality of Odoyev
 ALE	quadruple_alliance	ALE	Duchy of Alençon
-ALS	quadruple_alliance	SFC	Prince-Bishopric of Strasbourg
+ALS	quadruple_alliance	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	quadruple_alliance	AMG	Duchy of Armagnac
 AUV	quadruple_alliance	AUV	Duchy of Auvergne
 AVI	quadruple_alliance	VNS	Prince-Bishopric of Venaissin
@@ -8050,7 +8050,7 @@ PSS	quadruple_alliance	PSS	Prince-Bishopric of Passau
 MBZ	quadruple_alliance	MBZ	County of Bregenz
 KNZ	quadruple_alliance	KNZ	Free City of Konstanz
 ROT	quadruple_alliance	ROT	Free City of Rothenburg
-BYT	quadruple_alliance	KUL_brandenburg	County of Bayreuth
+BYT	quadruple_alliance	BYT_brandenburg	County of Bayreuth
 REG	quadruple_alliance	REG	Free City of Regensburg
 GNV	quadruple_alliance	GNV	Republic of Genève
 TTL	quadruple_alliance	TTL	Republic of the Three Leagues
@@ -8357,7 +8357,7 @@ KIE	seven_years_war	KIE	Principality of Kyiv
 CHR	seven_years_war	CHR	Principality of Chernihiv
 OKA	seven_years_war	NSL	Principality of Odoyev
 ALE	seven_years_war	ALE	Duchy of Alençon
-ALS	seven_years_war	SFC	Prince-Bishopric of Strasbourg
+ALS	seven_years_war	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	seven_years_war	AMG	Duchy of Armagnac
 AUV	seven_years_war	AUV	Duchy of Auvergne
 AVI	seven_years_war	VNS	Prince-Bishopric of Venaissin
@@ -9081,7 +9081,7 @@ PSS	seven_years_war	PSS	Prince-Bishopric of Passau
 MBZ	seven_years_war	MBZ	County of Bregenz
 KNZ	seven_years_war	KNZ	Free City of Konstanz
 ROT	seven_years_war	ROT	Free City of Rothenburg
-BYT	seven_years_war	KUL_brandenburg	County of Bayreuth
+BYT	seven_years_war	BYT_brandenburg	County of Bayreuth
 REG	seven_years_war	REG	Free City of Regensburg
 GNV	seven_years_war	GNV	Republic of Genève
 TTL	seven_years_war	TTL	Republic of the Three Leagues
@@ -9388,7 +9388,7 @@ KIE	american_independence	KIE	Principality of Kyiv
 CHR	american_independence	CHR	Principality of Chernihiv
 OKA	american_independence	NSL	Principality of Odoyev
 ALE	american_independence	ALE	Duchy of Alençon
-ALS	american_independence	SFC	Prince-Bishopric of Strasbourg
+ALS	american_independence	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	american_independence	AMG	Duchy of Armagnac
 AUV	american_independence	AUV	Duchy of Auvergne
 AVI	american_independence	VNS	Prince-Bishopric of Venaissin
@@ -10112,7 +10112,7 @@ PSS	american_independence	PSS	Prince-Bishopric of Passau
 MBZ	american_independence	MBZ	County of Bregenz
 KNZ	american_independence	KNZ	Free City of Konstanz
 ROT	american_independence	ROT	Free City of Rothenburg
-BYT	american_independence	KUL_brandenburg	County of Bayreuth
+BYT	american_independence	BYT_brandenburg	County of Bayreuth
 REG	american_independence	REG	Free City of Regensburg
 GNV	american_independence	GNV	Republic of Genève
 TTL	american_independence	TTL	Republic of the Three Leagues
@@ -10419,7 +10419,7 @@ KIE	french_revolution	KIE	Principality of Kyiv
 CHR	french_revolution	CHR	Principality of Chernihiv
 OKA	french_revolution	NSL	Principality of Odoyev
 ALE	french_revolution	ALE	Duchy of Alençon
-ALS	french_revolution	SFC	Prince-Bishopric of Strasbourg
+ALS	french_revolution	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	french_revolution	AMG	Duchy of Armagnac
 AUV	french_revolution	AUV	Duchy of Auvergne
 AVI	french_revolution	VNS	Prince-Bishopric of Venaissin
@@ -11143,7 +11143,7 @@ PSS	french_revolution	PSS	Prince-Bishopric of Passau
 MBZ	french_revolution	MBZ	County of Bregenz
 KNZ	french_revolution	KNZ	Free City of Konstanz
 ROT	french_revolution	ROT	Free City of Rothenburg
-BYT	french_revolution	KUL_brandenburg	County of Bayreuth
+BYT	french_revolution	BYT_brandenburg	County of Bayreuth
 REG	french_revolution	REG	Free City of Regensburg
 GNV	french_revolution	GNV	Republic of Genève
 TTL	french_revolution	TTL	Republic of the Three Leagues
@@ -11450,7 +11450,7 @@ KIE	revolutionary_france	KIE	Principality of Kyiv
 CHR	revolutionary_france	CHR	Principality of Chernihiv
 OKA	revolutionary_france	NSL	Principality of Odoyev
 ALE	revolutionary_france	ALE	Duchy of Alençon
-ALS	revolutionary_france	SFC	Prince-Bishopric of Strasbourg
+ALS	revolutionary_france	ALS_bishopric	Prince-Bishopric of Strasbourg
 AMG	revolutionary_france	AMG	Duchy of Armagnac
 AUV	revolutionary_france	AUV	Duchy of Auvergne
 AVI	revolutionary_france	VNS	Prince-Bishopric of Venaissin
@@ -12174,7 +12174,7 @@ PSS	revolutionary_france	PSS	Prince-Bishopric of Passau
 MBZ	revolutionary_france	MBZ	County of Bregenz
 KNZ	revolutionary_france	KNZ	Free City of Konstanz
 ROT	revolutionary_france	ROT	Free City of Rothenburg
-BYT	revolutionary_france	KUL_brandenburg	County of Bayreuth
+BYT	revolutionary_france	BYT_brandenburg	County of Bayreuth
 REG	revolutionary_france	REG	Free City of Regensburg
 GNV	revolutionary_france	GNV	Republic of Genève
 TTL	revolutionary_france	TTL	Republic of the Three Leagues

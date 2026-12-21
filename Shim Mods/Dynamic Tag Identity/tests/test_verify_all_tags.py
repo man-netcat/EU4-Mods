@@ -193,7 +193,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ALO', self.defs)
 
     def test_ALS_1444_start(self):
-        self.assertEqual(self.picks.get('ALS'), ('SFC', 'Prince-Bishopric of Strasbourg'))
+        self.assertEqual(self.picks.get('ALS'), ('ALS_bishopric', 'Prince-Bishopric of Strasbourg'))
         self.assertIn('SFC', self.defs)
 
     def test_ALT_1444_start(self):
@@ -640,8 +640,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BUU', self.defs)
 
     def test_BYT_1444_start(self):
-        self.assertEqual(self.picks.get('BYT'), ('KUL_brandenburg', 'County of Bayreuth'))
-        self.assertIn('KUL_brandenburg', self.defs)
+        self.assertEqual(self.picks.get('BYT'), ('BYT_brandenburg', 'County of Bayreuth'))
+        self.assertEqual(V.load_manifest()['BYT_brandenburg'], 'KUL_brandenburg')
 
     def test_BYZ_1444_start(self):
         self.assertEqual(self.picks.get('BYZ'), ('BYZ', 'Byzantine Empire'))

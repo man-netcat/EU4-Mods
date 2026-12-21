@@ -256,8 +256,12 @@ SKIP_TAGS = {"ACH", "ARB", "BIJ", "BRR", "CEP", "CHE", "CHI", "CHL", "CNN", "COB
 # EU5 flag-list name -> EU4 tag (verified identities).
 # PAD is Padua in EU5 and Paderborn in EU4.
 TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR", "MLL": "MJO", "PAD": "PDV",
+             "SFC": "ALS",  # Strasbourg; Alsace (ELS) has its own arms.
              # EU5 Kulmbach is the Hohenzollern margraviate = HET Bayreuth (BYT)
              "KUL": "BYT"}
+# Use the EU4 country stems for Strasbourg and Bayreuth's flag rules.
+FLAG_STEMS = {"ALS": {"SFC": "ALS", "SFC_bishopric": "ALS_bishopric"},
+              "BYT": {"KUL": "BYT", "KUL_brandenburg": "BYT_brandenburg"}}
 # EU4 tag -> EU5 def key for base flags (verified identities).
 ACCOUNT_REMAP = {"GLG": "GLO", "TRS": "TIS", "SHY": "UZB", "GOL": "GTH", "MYR": "YER",
                  "ALT": "YMS", "CAB": "KGN", "CHE": "GDW",
@@ -1684,7 +1688,7 @@ def main():
     out_lines = []
     revolutionary_lines = []
     report = []
-    needed_coa = set()
+    needed_coa = {}  # EU4 file stem -> EU5 coat-of-arms key
     tags_done = 0
 
     def translate_fd(fd):
@@ -1795,6 +1799,7 @@ def main():
         # build defined_text body
         body = []
         seen_coa = set()
+        stems = FLAG_STEMS.get(tag, {})
         for prio, coa, text, why in rows:
             if text is None:
                 report.append(f"{tag}: coa={coa} prio={prio} UNMAPPED ({why})")
@@ -1807,8 +1812,9 @@ def main():
                 # skip the entry instead of a dead reference.
                 report.append(f"{tag}: coa={coa} prio={prio} MISSING-RENDER skipped")
                 continue
-            needed_coa.add(coa)
-            body.append((coa, text))
+            stem = stems.get(coa, coa)
+            needed_coa[stem] = coa
+            body.append((stem, text))
         if not body:
             continue
         # fallback: ensure last is unconditional text. Use the EU5
@@ -1819,8 +1825,9 @@ def main():
             unc = [r for r in tag_rows if r[2] == "always = yes"]
             fb_coa = max(unc, key=lambda r: r[0])[1] if unc else tag
             if fb_coa in _renderable_defs or os.path.exists(os.path.join(EU5FLAGS_DIR, fb_coa + ".png")):
-                needed_coa.add(fb_coa)
-                body.append((fb_coa, "always = yes"))
+                stem = stems.get(fb_coa, fb_coa)
+                needed_coa[stem] = fb_coa
+                body.append((stem, "always = yes"))
             else:
                 body.append((tag, "always = yes"))
         out_lines.extend(flag_text_entry(f"flag_{tag}", body))
@@ -2014,7 +2021,7 @@ def main():
     # EU5-accounted tag's base file, whose def may differ from the tag,
     # e.g. FRA.tga from FRA_white). EU4-fallback tags ship nothing: the
     # engine uses its own/other mods' files for them.
-    file_map = {coa: coa for coa in needed_coa}
+    file_map = dict(needed_coa)
     for tag_, dcoa in base_map.items():
         file_map[tag_] = dcoa  # base binding wins over dynamic-key self-map (e.g. KOR->JOE)
     manifest_path = os.path.join(HERE, "tools", "flag_keys.txt")

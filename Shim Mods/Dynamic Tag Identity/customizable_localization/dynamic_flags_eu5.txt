@@ -2893,14 +2893,14 @@ defined_text = {
 	name = flag_BYT
 
 	text = {
-		localisation_key = KUL_brandenburg
+		localisation_key = BYT_brandenburg
 		trigger = {
 		dynasty = "von Hohenzollern"
 		}
 	}
 
 	text = {
-		localisation_key = KUL
+		localisation_key = BYT
 	}
 
 }
@@ -3332,6 +3332,22 @@ defined_text = {
 
 	text = {
 		localisation_key = MKL
+	}
+
+}
+
+defined_text = {
+	name = flag_MJO
+
+	text = {
+		localisation_key = MLL
+		trigger = {
+		OR = { OR = { dynasty = "d'Aragó" AND = { has_regency = yes dynasty = "d'Aragó" } } OR = { dynasty = "Fadrique" AND = { has_regency = yes dynasty = "Fadrique" } } OR = { dynasty = "Urgell" AND = { has_regency = yes dynasty = "Urgell" } } OR = { dynasty = "de Trastámara" AND = { has_regency = yes dynasty = "de Trastámara" } } }
+		}
+	}
+
+	text = {
+		localisation_key = MLL_castle
 	}
 
 }
@@ -3858,6 +3874,22 @@ defined_text = {
 
 	text = {
 		localisation_key = ORL
+	}
+
+}
+
+defined_text = {
+	name = flag_PDV
+
+	text = {
+		localisation_key = PAD_ghibellines
+		trigger = {
+		is_part_of_hre = yes
+		}
+	}
+
+	text = {
+		localisation_key = PAD
 	}
 
 }
@@ -4856,6 +4888,22 @@ defined_text = {
 
 	text = {
 		localisation_key = SER
+	}
+
+}
+
+defined_text = {
+	name = flag_ALS
+
+	text = {
+		localisation_key = ALS_bishopric
+		trigger = {
+		government = theocracy
+		}
+	}
+
+	text = {
+		localisation_key = ALS
 	}
 
 }
@@ -8551,38 +8599,6 @@ defined_text = {
 
 	text = {
 		localisation_key = YEM
-	}
-
-}
-
-defined_text = {
-	name = flag_MJO
-
-	text = {
-		localisation_key = MLL
-		trigger = {
-		OR = { OR = { dynasty = "d'Aragó" AND = { has_regency = yes dynasty = "d'Aragó" } } OR = { dynasty = "Fadrique" AND = { has_regency = yes dynasty = "Fadrique" } } OR = { dynasty = "Urgell" AND = { has_regency = yes dynasty = "Urgell" } } OR = { dynasty = "de Trastámara" AND = { has_regency = yes dynasty = "de Trastámara" } } }
-		}
-	}
-
-	text = {
-		localisation_key = MLL_castle
-	}
-
-}
-
-defined_text = {
-	name = flag_PDV
-
-	text = {
-		localisation_key = PAD_ghibellines
-		trigger = {
-		is_part_of_hre = yes
-		}
-	}
-
-	text = {
-		localisation_key = PAD
 	}
 
 }
