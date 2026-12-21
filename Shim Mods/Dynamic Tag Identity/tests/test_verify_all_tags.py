@@ -25,7 +25,7 @@ class TestGoldenPicks(unittest.TestCase):
         cls.golden = V.load_golden()
 
     def test_all_tags_present(self):
-        self.assertEqual(len(self.picks), 1031)
+        self.assertEqual(len(self.picks), 1032)
         self.assertEqual(set(self.picks), set(self.golden))
 
     def test_picks_match_golden(self):
@@ -434,6 +434,10 @@ class TestEveryTag1444Start(unittest.TestCase):
     def test_BEJ_1444_start(self):
         self.assertEqual(self.picks.get('BEJ'), ('BEJ', 'Malikate of Beja'))
         self.assertIn('BEJ', self.defs)
+
+    def test_BEL_1444_start(self):
+        self.assertEqual(self.picks.get('BEL'), ('BEL_brabant', 'Duchy of Belgium'))
+        self.assertEqual(V.load_manifest()['BEL'], 'BEL_brabant')
 
     def test_BEN_1444_start(self):
         self.assertEqual(self.picks.get('BEN'), ('BEN', 'Tribal Kingdom of Benin'))
@@ -2611,8 +2615,10 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MSI', self.defs)
 
     def test_MST_1444_start(self):
+        import coa_compose
+
         self.assertEqual(self.picks.get('MST'), ('SAD', 'County of Mecklenburg-Stargard'))
-        self.assertIn('SAD', self.defs)
+        self.assertEqual(coa_compose.def_origin('SAD'), '1444')
 
     def test_MSY_1444_start(self):
         self.assertEqual(self.picks.get('MSY'), ('MSS', "Sheikhdom of Musha'sha'"))
@@ -4536,7 +4542,7 @@ class TestTagIndexIntegrity(unittest.TestCase):
     def test_index_rows_and_verdicts(self):
         import csv as _csv
         rows = list(_csv.DictReader(open(os.path.join(HERE, "tools", "tag_index.tsv")), delimiter="\t"))
-        self.assertEqual(len(rows), 1031)
+        self.assertEqual(len(rows), 1032)
         nobound = [r for r in rows if r["bound"] == ""]
         # adjudicated same-code collisions: no EU5 bound, must not also
         # carry a scripted source (scripted = EU5 def bound on purpose)

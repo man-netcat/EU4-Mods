@@ -133,7 +133,7 @@ KNOWN_EXCEPTIONS: dict[str, dict[str, str]] = {
 # They have no start-era home province, so the releasable wiring checks do not
 # apply; the tag is still checked for definition, flag, localisation and ideas.
 FORMABLE_TAGS: set[str] = {
-    "ARS", "BRL", "ELS", "GTY", "LUD", "LXM", "NVO", "OCC", "SXN",
+    "ARS", "BEL", "BRL", "ELS", "GTY", "LUD", "LXM", "NVO", "OCC", "SXN",
 }
 EFFECT_RE = re.compile(r"^\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*-?[0-9.]+\s*$")
 # modifier name followed by a value, tolerating a trailing `#` comment on the line.

@@ -1,0 +1,67 @@
+# EU5-1444 BEL_f requires 75% of Brabant, Flanders and Wallonia.
+# EU4 represents Brabantish culture in these provinces as Flemish.
+
+country_decisions = {
+	belgium_nation = {
+		major = yes
+
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			current_age = age_of_revolutions
+			NOT = { exists = BEL }
+			NOT = { has_country_flag = formed_belgium_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				ai = no
+				is_free_or_tributary_trigger = yes
+			}
+			OR = {
+				primary_culture = flemish
+				primary_culture = wallonian
+			}
+			is_colonial_nation = no
+		}
+
+		provinces_to_highlight = {
+			NOT = { owned_by = ROOT }
+			OR = {
+				area = brabant_area
+				area = flanders_area
+				area = wallonia_area
+			}
+		}
+
+		allow = {
+			NOT = { exists = BEL }
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			# 75% of ten EU4 provinces rounds up to eight.
+			num_of_owned_provinces_with = {
+				value = 8
+				is_city = yes
+				OR = {
+					area = brabant_area
+					area = flanders_area
+					area = wallonia_area
+				}
+			}
+		}
+
+		effect = {
+			change_tag = BEL
+			restore_country_name_effect = yes
+			set_country_flag = formed_belgium_flag
+			on_change_tag_effect = yes
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+}

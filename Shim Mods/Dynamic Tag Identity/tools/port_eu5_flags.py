@@ -261,6 +261,7 @@ TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR", "MLL": "MJO", "PAD": "PDV",
              "KUL": "BYT"}
 # Use the EU4 country stems for Strasbourg and Bayreuth's flag rules.
 FLAG_STEMS = {"ALS": {"SFC": "ALS", "SFC_bishopric": "ALS_bishopric"},
+              "BEL": {"BEL_brabant": "BEL", "BEL": "BEL_tricolor"},
               "BYT": {"KUL": "BYT", "KUL_brandenburg": "BYT_brandenburg"}}
 # EU4 tag -> EU5 def key for base flags (verified identities).
 ACCOUNT_REMAP = {"GLG": "GLO", "TRS": "TIS", "SHY": "UZB", "GOL": "GTH", "MYR": "YER",

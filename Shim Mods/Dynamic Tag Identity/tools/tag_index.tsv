@@ -85,6 +85,7 @@ BAV	Bavaria	BAV	BAV	EU5-scripted	exact	diff	diff	-	entry	OK
 BDA	Baroda	BDA		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (Breda is in the Low Countries)
 BEI	Brunei	BEI	BEI	EU5-scripted	exact	diff	diff	far	none	OK
 BEJ	Beja	BEJ	BEJ	EU5-scripted	exact	diff	diff	-	none	OK
+BEL	Belgium	BEL_brabant	BEL	1444-scripted	exact	diff	diff	-	entry	OK
 BEN	Benin	BEN	BEN	EU5-scripted	exact	diff	diff	close	none	OK
 BER	Berry	BER	BER	EU5-scripted	exact	group	same	close	entry	OK
 BEU	Berau	TDG	TDG	template-EU5	diff	diff	diff	-	none	OK-rebound BEU->TDG (EU5 TDG Tidung, capital tarakan)
@@ -620,7 +621,7 @@ MSA	Malaya	MSA	MSA	EU5-scripted	diff	diff	same	-	none	OK-sweep MSA -> MSA (Vanil
 MSC	Mescalero	XUM	XUM	template-EU5	diff	diff	group	far	none	OK-rebound MSC->XUM (EU5 XUM Xumanos Mescalero Apache pop; NM/TX locs)
 MSG	Mississage	MSG	MSG	template-EU5	diff	diff	group	far	none	OK (EU5 MSG Missisage in_game entity verified; reclassified template-EU5)
 MSI	Mossi	MSI	MSI	template-EU4ctx	diff	diff	diff	-	none	OK-sweep MSI -> MSI (EU5 Mossi formable uses Mossi culture and lands; Musikot moved to MKX; EU4 flag retained)
-MST	Mecklenburg-Stargard	SAD	SAD	template-EU5	diff	diff	same	-	none	OK
+MST	Mecklenburg-Stargard	SAD	SAD	1444-scripted	diff	diff	same	-	none	OK
 MSY	Mushasha	MSS	MSS	template-EU5	diff	diff	diff	-	none	OK-rebound MSY->MSS (EU5 MSS Musha'sha', capital hoveyzeh)
 MTH	Meath	MTH	MTH	EU5-scripted	exact	same	same	-	none	OK
 MTR	Mataram	MTR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code MTR 'Mataranga' is a different country; EU4 name kept)

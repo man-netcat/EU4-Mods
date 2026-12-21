@@ -13,6 +13,18 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_revolutionary_BEL
+
+	text = {
+		localisation_key = BEL_revolutionary_tricolor
+		trigger = {
+		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		}
+	}
+
+}
+
+defined_text = {
 	name = flag_revolutionary_BLG
 
 	text = {

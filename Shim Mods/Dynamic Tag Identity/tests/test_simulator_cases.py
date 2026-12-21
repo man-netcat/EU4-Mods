@@ -154,6 +154,18 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("BRA", dynasty="von Wettin")[0],
                          "BRA_crown")
 
+    def test_BEL_flag_follows_government(self):
+        self.assertEqual(self.pick("BEL", gov="republic")[0], "BEL_tricolor")
+        for government in ("monarchy", "theocracy"):
+            with self.subTest(government=government):
+                self.assertEqual(self.pick("BEL", gov=government)[0], "BEL_brabant")
+
+    def test_BEL_revolutionary_republic_uses_tricolor(self):
+        path = os.path.join(HERE, "customizable_localization/dynamic_flags_revolutionary.txt")
+        entry = V.load_entries(path)["flag_revolutionary_BEL"]
+        ctx = dict(A.history_ctx("BEL"), gov="republic", reforms={"revolutionary_republic_reform"})
+        self.assertEqual(A.entry_key(entry, "BEL", ctx), "BEL_revolutionary_tricolor")
+
     def test_BRA_wittelsbach_dynasty_flag(self):
         # EU5-1444 REPLACE:BRA prio-10 variant: Wittelsbach ruler/heir
         # dynasty takes the quarterly Wittelsbach-Brandenburg flag.

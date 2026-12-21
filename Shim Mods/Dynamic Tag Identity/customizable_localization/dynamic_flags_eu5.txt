@@ -236,6 +236,29 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_BEL
+
+	text = {
+		localisation_key = BEL_revolutionary_tricolor
+		trigger = {
+		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = BEL_tricolor
+		trigger = {
+		government = republic
+		}
+	}
+
+	text = {
+		localisation_key = BEL
+	}
+
+}
+
+defined_text = {
 	name = flag_BER
 
 	text = {

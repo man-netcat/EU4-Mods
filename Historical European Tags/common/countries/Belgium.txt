@@ -1,0 +1,50 @@
+# Formable Belgium. Map colour follows EU5's map_BEL.
+
+graphical_culture = westerngfx
+color = { 207 159 48 }
+revolutionary_colors = { 1 8 16 }
+
+historical_idea_groups = {
+	administrative_ideas
+	economic_ideas
+	diplomatic_ideas
+	trade_ideas
+	defensive_ideas
+	quality_ideas
+	offensive_ideas
+	innovativeness_ideas
+}
+
+historical_units = {
+	western_medieval_infantry
+	western_medieval_knights
+	western_men_at_arms
+	dutch_maurician
+	french_bluecoat
+	french_dragoon
+	mixed_order_infantry
+	open_order_cavalry
+	napoleonic_square
+	napoleonic_lancers
+}
+
+monarch_names = {
+	"Leopold #0" = 40
+	"Philippe #0" = 25
+	"Albert #0" = 25
+	"Louis #0" = 20
+	"Charles #0" = 15
+	"Henri #0" = 15
+	"Joseph #0" = 10
+	"Marie #0" = -5
+	"Louise #0" = -5
+}
+
+leader_names = {
+	"de Merode" "de Brouckere" "de Ligne" "van der Noot"
+	"de Gerlache" "van der Meersch"
+}
+
+ship_names = {
+	"Bruxelles" "Antwerpen" "Gent" "Liege" "Namur" "Oostende"
+}
