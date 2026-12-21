@@ -689,8 +689,6 @@ def main():
         _ancient_map[_tag] = (_vern, eu4_loc.get(_tag + "_ADJ") or _vern, _ancient, _ancient_adj, _trig, _cond_token)
     if _ancient_map:
         report.append(f"ancient-name tags: {sorted(_ancient_map)}")
-    _overlays = pf.load_formable_overlays()
-    _overlay_loc = {}
     out_lines = []
     used_keys = []
     for tag in tags:
@@ -753,24 +751,6 @@ def main():
                 elif all(k != _vkey for k, _ in body):
                     body.append((_vkey, None))
             used_keys.append(_vkey); used_keys.append(_akey)
-        # EU5 formable overlay (tools/formable_overlays.txt): while the tag
-        # owns the formable's whole area it shows the formable's name.
-        if tag in _overlays:
-            _ftag = _overlays[tag]
-            _okey = f"{tag}_{_ftag.lower()}"
-            _oname = _eu5_loc_all.get(_ftag)
-            try:
-                _otrig = pf.formable_overlay_trigger(_ftag)
-            except pf.Unmapped as _e:
-                _otrig = None; report.append(f"{tag}: overlay {_ftag} UNMAPPED ({_e})")
-            if _oname and _otrig:
-                body.insert(0, (_okey, _otrig))
-                used_keys.append(_okey)
-                _overlay_loc[_okey] = _oname
-                _overlay_loc[_okey + "_ADJ"] = _eu5_loc_all.get(_ftag + "_ADJ") or _oname
-                report.append(f"{tag}: overlay {_ftag} key={_okey}")
-            else:
-                report.append(f"{tag}: overlay {_ftag} skipped (no loc or trigger)")
         lines = ["defined_text = {", f"\tname = {tag}", ""]
         for key, trig in body:
             lines.append("\ttext = {")
@@ -808,7 +788,6 @@ def main():
         EXTRA_LOC_SYNTH[f"rank_kingdom_muslim_{_dyn}s_prefix"] = _pref
         EXTRA_LOC_SYNTH[f"rank_empire_muslim_{_dyn}s_prefix"] = _pref
         EXTRA_LOC_SYNTH[f"rank_duchy_muslim_{_dyn}s_prefix"] = _pref
-    EXTRA_LOC_SYNTH.update(_overlay_loc)
     for _tg, (_vern, _vern_adj, _ancient_val, _ancient_adj, _atrig, _cond_token) in _ancient_map.items():
         EXTRA_LOC_SYNTH[f"{_tg}_local"] = _vern
         EXTRA_LOC_SYNTH[f"{_tg}_local_ADJ"] = _vern_adj

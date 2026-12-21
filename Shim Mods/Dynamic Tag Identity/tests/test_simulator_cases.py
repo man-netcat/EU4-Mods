@@ -109,23 +109,6 @@ class TestConditionalPicks(unittest.TestCase):
             with self.subTest(holdings=holdings):
                 self.assertEqual(self.pick("TIR", rank=0, **holdings)[0], expected)
 
-    def test_ALS_alsace_formable_overlay(self):
-        # EU5-1444 ELS formable (tools/formable_overlays.txt): ALS shows
-        # Alsace only while it owns every province of alsace_area.
-        alsace = {75, 1880, 4765}
-        for owns, flag, shown in (
-            (alsace, "ALS_els", "Alsace"),
-            (alsace - {4765}, "SFC", None),   # stem ALS renders the SFC def
-            (set(), "SFC", None),
-        ):
-            with self.subTest(owns=sorted(owns)):
-                got_flag, name = self.pick("ALS", owns=owns)
-                self.assertEqual(got_flag, flag)
-                if shown:
-                    self.assertIn(shown, name)
-                else:
-                    self.assertNotIn("Alsace", name)
-
     def test_wittelsbach_flags_follow_the_effective_dynasty(self):
         for tag in ("HAI", "HOL", "PAL"):
             for regency in (False, True):
