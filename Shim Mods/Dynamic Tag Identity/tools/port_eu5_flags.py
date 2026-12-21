@@ -575,6 +575,9 @@ DYNASTY_MAP = {
     "wittelsbach_palatinate_dynasty": "von Wittelsbach",
     "saadi_dynasty": "Saadi", "saadiid_dynasty": "Saadi", "saedisid_dynasty": "Saadi",
     "dughlat_dynasty": "Dughlat", "frankopan_dynasty": "Frankopan",
+    "hohenzollern_dynasty": "von Hohenzollern",
+    "hohenzollern_brandenburg_dynasty": "von Hohenzollern",
+    "hohenzollern_nurnberg_dynasty": "von Hohenzollern",
 }
 SUBJECT_TYPE_MAP = {
     "vassal": "is_subject_of_type = vassal",
@@ -1715,19 +1718,23 @@ def main():
                         _subj["AND"].append(_v if isinstance(_v, dict) else {_k: _v})
                         break
             trig_node = _subj
-        wittelsbach = "dynasty:wittelsbach_dynasty"
         # EU4's dynasty already uses the heir during a regency. Translating
         # the two EU5 branches separately repeats the same country check,
         # and has_heir would check for a successor to the child in regency.
-        if trig_node == {
-            "exists": [wittelsbach],
-            "OR": [{"AND": [
-                {"has_ruler": ["yes"], "ruler.dynasty@OP@?=": [wittelsbach]},
-                {"has_ruler": ["no"], "has_heir": ["yes"],
-                 "heir.dynasty@OP@?=": [wittelsbach]},
-            ]}],
-        }:
-            text, why = f'dynasty = "{DYNASTY_MAP["wittelsbach_dynasty"]}"', ""
+        _dyn_key = None
+        for _dk in ("wittelsbach_dynasty", "hohenzollern_brandenburg_dynasty"):
+            _d = f"dynasty:{_dk}"
+            if trig_node == {
+                "exists": [_d],
+                "OR": [{"AND": [
+                    {"has_ruler": ["yes"], "ruler.dynasty@OP@?=": [_d]},
+                    {"has_ruler": ["no"], "has_heir": ["yes"],
+                     "heir.dynasty@OP@?=": [_d]},
+                ]}],
+            }:
+                _dyn_key = _dk
+        if _dyn_key:
+            text, why = f'dynasty = "{DYNASTY_MAP[_dyn_key]}"', ""
         elif trig_node:
             text, why = translate_trigger(trig_node)
         else:

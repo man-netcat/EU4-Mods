@@ -538,7 +538,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BPR', self.defs)
 
     def test_BRA_1444_start(self):
-        self.assertEqual(self.picks.get('BRA'), ('BRA_crown', 'Electorate of Brandenburg'))
+        self.assertEqual(self.picks.get('BRA'), ('BRA_hohenzollern', 'Electorate of Brandenburg'))
         self.assertIn('BRA_crown', self.defs)
 
     def test_BRB_1444_start(self):

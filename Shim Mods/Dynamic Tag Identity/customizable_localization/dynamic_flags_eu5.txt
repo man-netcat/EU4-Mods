@@ -420,6 +420,13 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = BRA_hohenzollern
+		trigger = {
+		dynasty = "von Hohenzollern"
+		}
+	}
+
+	text = {
 		localisation_key = BRA_crown_scepter_sword
 		trigger = {
 		government_rank = 2

@@ -133,12 +133,24 @@ class TestConditionalPicks(unittest.TestCase):
                     self.assertEqual(wittelsbach[0], tag + "_wittelsbach")
                     self.assertEqual(other[0], tag)
 
+    def test_BRA_hohenzollern_dynasty_flag(self):
+        # EU5-1444 REPLACE:BRA prio-9 variant: Hohenzollern ruler/heir.
+        # Wittelsbach (prio 10) still wins over it.
+        self.assertEqual(self.pick("BRA", dynasty="von Hohenzollern")[0],
+                         "BRA_hohenzollern")
+        self.assertEqual(self.pick("BRA", dynasty="von Wittelsbach")[0],
+                         "BRA_wittelsbach")
+        # Any other dynasty keeps the plain crowned arms.
+        self.assertEqual(self.pick("BRA", dynasty="von Wettin")[0],
+                         "BRA_crown")
+
     def test_BRA_wittelsbach_dynasty_flag(self):
         # EU5-1444 REPLACE:BRA prio-10 variant: Wittelsbach ruler/heir
         # dynasty takes the quarterly Wittelsbach-Brandenburg flag.
         self.assertEqual(self.pick("BRA", dynasty="von Wittelsbach")[0],
                          "BRA_wittelsbach")
-        self.assertEqual(self.pick("BRA")[0], "BRA_crown")
+        self.assertEqual(self.pick("BRA", dynasty="von Wettin")[0],
+                         "BRA_crown")
 
     def test_LUX_brandenburg_flag_requires_brandenburg_as_vassal(self):
         for subject, subject_type, expected in (
