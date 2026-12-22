@@ -1,11 +1,3 @@
-construction text country_name_construction_prefix_name_rank: no tag condition, generic entry
-construction text country_name_dughlats: no tag condition, generic entry
-construction text country_name_construction_prefix_name_rank: no tag condition, generic entry
-construction text country_name_construction_prefix_name: no tag condition, generic entry
-construction text country_name_construction_prefix_name_horde_empire: no tag condition, generic entry
-construction text country_name_construction_prefix_name_horde: no tag condition, generic entry
-construction text country_name_construction_sultanate: no tag condition, generic entry
-ancient-name tags: ['ALS', 'AUG', 'BRE', 'ING', 'LBV', 'SLO', 'STE', 'UBV', 'WOL']
 ADU: bound=ADU texts=2
 ALS: bound=None texts=2
 AUG: bound=None texts=2
@@ -35,14 +27,11 @@ PAP: bound=PAP texts=2
 PER(IRA): key=sassanid_persia UNMAPPED (dynasty baduspanid_dynasty)
 PER(IRA): key=iran_persia_name UNMAPPED (never true in EU4)
 PER: bound=IRA texts=2
-PHA(PHA): key=PHA PLACEHOLDER-LOC dropped
 PHA: bound=PHA texts=2
 PLC(PLC): key=PLC_ruthenian UNMAPPED (has_estate_privilege)
 PLC: bound=PLC texts=2
 ROM: bound=ROM texts=3
 RSO: bound=RSO texts=2
-SCO(SCO): key=SCO_scots PLACEHOLDER-LOC dropped
-SCO(SCO): key=SCO_scotch PLACEHOLDER-LOC dropped
 SCO: bound=SCO texts=4
 SLO: bound=None texts=2
 SMI: bound=SMI texts=3
@@ -53,22 +42,17 @@ UBV: bound=None texts=2
 UTS: bound=RIN texts=2
 WLS: bound=WLS texts=3
 WOL: bound=None texts=2
-construction: synthesized identity texts=5+tribe
-construction: per-tag order=3 countyrep=11 bishop=26 horde=3 plain_identity=7 state_titled=3 stateless_people=3
-govnames: exotic keys=17
-construction: key=country_name_construction_horde_yurt_confederation UNMAPPED (leader of nogai_confederation)
 construction: key=polynesian_empire_construction UNMAPPED (never true in EU4)
-construction: key=oceania_construction PLACEHOLDER-LOC dropped
+construction: key=oceania_construction UNMAPPED (never true in EU4)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform warring_state)
 construction: key=country_name_imperial_yuan UNMAPPED (never true in EU4)
 construction: key=country_name_uriankhai UNMAPPED (govtype tribe)
-construction: key=country_name_vychegda_perm PLACEHOLDER-LOC dropped
+construction: key=country_name_vychegda_perm UNMAPPED (never true in EU4)
 construction: key=uriankhai_tumen UNMAPPED (never true in EU4)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform turkoman_confederation)
 construction: key=country_name_construction_prefix_rank_of_name UNMAPPED (never true in EU4)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform shamkhalate)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform utsmiate)
-construction: texts=89
 rank: key=country_rank_people UNMAPPED (country_type)
 rank: key=country_rank_colony_viceroyalty UNMAPPED (overlord)
 rank: key=rank_county_governorate UNMAPPED (subject_type governorate)
@@ -211,20 +195,3 @@ rank: key=rank_county_aymara UNMAPPED (language aymara_language)
 rank: key=rank_county_vietnamese UNMAPPED (language vietnamese_language)
 rank: key=rank_county_nahua UNMAPPED (group nahua_group)
 rank: key=rank_county_barangay UNMAPPED (language  ['language_family:philippine_language_family']}))
-rank: texts=138
-flavorprefix: govform guard rank_phagmodrupa_prefix requires theocracy_mechanic
-flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform nutsaldom)
-flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform shamkhalate)
-flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform utsmiate)
-flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform utsmiate)
-flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform nutsaldom)
-flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform shamkhalate)
-flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform utsmiate)
-flavorprefix: texts=139
-flavor: per-tag bishopric texts=77 rank_override=15 metropolis=37
-flavor: key=rank_empire_timurid_prince UNMAPPED (character:tim_shahrukh_mirza)
-flavor: key=rank_empire_timurid_prince_gurkani UNMAPPED (character:tim_shahrukh_mirza)
-flavor: key=rank_japanese_court UNMAPPED (never true in EU4)
-flavor: key=rank_japanese_clan UNMAPPED (reform japanese_clan)
-flavor: texts=86
-flavor: raw override/metropolis texts=49

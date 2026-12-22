@@ -1,91 +1,62 @@
 #!/usr/bin/env python3
-"""Generate tools/setup_ranks.txt: EU4 tag -> EU5 setup rank tier (0-3)
-of its bound code (tools/tag_index.tsv), from EU5-1444 setup
-10_countries.txt country_rank fields (vanilla setup as fallback), plus
-formable-established ranks (set_country_rank_effect in formable
-definitions, e.g. MUG_f -> empire) for codes with no setup entry.
+"""Write tools/setup_ranks.txt: the rank (0 county .. 3 empire) that the EU5
+country of every EU4 tag starts with, or is formed with. The shim uses it to
+turn EU4 ranks into EU5's: Strasbourg is a county bishopric, Trier a duchy.
 
-The shim uses this as the effective-rank floor for name/flag evaluation
-(EU5 tier at game start when EU4's government_rank field is lower:
-SWE/NOR kingdom, MUG empire) and to re-evaluate bishopric rank texts
-(EU4's rank field does not distinguish EU5 county bishoprics
-(Strasbourg, Bamberg) from duchy bishoprics (Trier, Mainz)).
-
-Run from mod root: python3 tools/make_setup_ranks.py
+Usage: python3 tools/make_setup_ranks.py
 """
-import glob, os, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import port_eu5_flags as pf
+import glob, os
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from eu4_data import HERE
+from eu5_data import EU5_GAME, EU5_MOD, setup_country_info
+from parse_eu5 import parse_file
+from tag_bindings import TAG_INDEX
 
-def _brace_body(s, start):
-    d = 0; in_str = False
-    for k in range(start, len(s)):
-        c = s[k]
-        if c == '"': in_str = not in_str
-        elif not in_str:
-            if c == "{": d += 1
-            elif c == "}":
-                d -= 1
-                if d == 0: return s[start+1:k]
-    return ""
+OUT = os.path.join(HERE, "tools", "setup_ranks.txt")
+TIERS = {f"country_rank:rank_{name}": i for i, name in enumerate(("county", "duchy", "kingdom", "empire"))}
+
+
+def _formed_rank(node):
+    """The rank that a formable's effects give, or None."""
+    for key, values in node.items():
+        for value in values:
+            if isinstance(value, dict):
+                rank = TIERS.get(value["rank"][0]) if key == "set_country_rank_effect" else _formed_rank(value)
+                if rank is not None:
+                    return rank
+    return None
 
 def formable_ranks():
-    """EU5 code -> rank tier established by its formable definition
-    (set_country_rank_effect), EU5-1444 overriding vanilla."""
+    """EU5 code -> rank it is formed with. The mod replaces formables."""
     out = {}
-    tier = {"county": 0, "duchy": 1, "kingdom": 2, "empire": 3}
-    for root in (f"{pf.EU5_GAME}/in_game/common/formable_countries",
-                 f"{pf.EU5_MOD}/in_game/common/formable_countries"):
-        for p in sorted(glob.glob(root + "/*.txt")):
-            try: s = open(p, encoding="utf-8-sig", errors="ignore").read()
-            except OSError: continue
-            s = re.sub(r"(?m)#.*$", "", s)
-            for m in re.finditer(r"(?m)^(?:REPLACE:)?([A-Z]{2,4})_f\s*=\s*\{", s):
-                body = _brace_body(s, s.find("{", m.start()))
-                rm = re.search(r"set_country_rank_effect\s*=\s*\{\s*rank\s*=\s*country_rank:rank_(county|duchy|kingdom|empire)", body)
-                if rm:
-                    out[m.group(1)] = tier[rm.group(1)]
+    for root in (EU5_GAME, EU5_MOD):
+        for path in sorted(glob.glob(f"{root}/in_game/common/formable_countries/*.txt")):
+            for name, (formable, *_) in parse_file(path).items():
+                name = name.removeprefix("REPLACE:")
+                if name.endswith("_f") and isinstance(formable, dict):
+                    rank = _formed_rank(formable)
+                    if rank is not None:
+                        out[name[:-2]] = rank
     return out
 
+def setup_rank(tag, code, formed):
+    codes = dict.fromkeys((code, code.split("_")[0]))
+    setups = [setup_country_info()[c] for c in codes if c in setup_country_info()]
+    for setup in setups:
+        if "rank" in setup:
+            return setup["rank"]
+    if not setups:  # never there at the start
+        return next((formed[c] for c in (*codes, tag) if c in formed), None)
+    # A bishopric without a rank is a county (Trent).
+    return 0 if any("bishopric" in i for s in setups for i in s["includes"]) else None
+
 def main():
-    info = pf.setup_country_info()
-    index = {}
-    with open(os.path.join(HERE, "tools", "tag_index.tsv")) as f:
-        hdr = f.readline().rstrip("\n").split("\t")
-        for line in f:
-            p = line.rstrip("\n").split("\t")
-            if len(p) == len(hdr):
-                index[p[0]] = dict(zip(hdr, p))
-    frank = formable_ranks()
-    lines = []
-    for tag in sorted(index):
-        code = index[tag].get("bound", tag)
-        rank = info.get(code, {}).get("rank")
-        if rank is None:
-            rank = info.get(code.split("_")[0], {}).get("rank")
-        if rank is None and code not in info and code.split("_")[0] not in info:
-            # Formable-established rank only for codes with no setup entry
-            # at all (e.g. MUG); starting countries with a rankless setup
-            # entry (e.g. CHS) must not inherit their formable's tier.
-            rank = frank.get(code) or frank.get(code.split("_")[0]) or frank.get(tag)
-        if rank is None:
-            # Bishopric setup countries with no explicit country_rank
-            # (e.g. TNT Trent: catholic_bishopric include, tiny 3-location
-            # core) default to county tier in EU5 -> Prince-Bishopric, not
-            # duchy-tier Prince-Archbishopric. Known duchy/kingdom
-            # bishoprics carry explicit rank lines and never reach here.
-            _inc = " ".join(info.get(code, {}).get("includes", []) +
-                            info.get(code.split("_")[0], {}).get("includes", [])).lower()
-            if "bishopric" in _inc:
-                rank = 0
-        if rank is not None:
-            lines.append(f"{tag} {rank}")
-    out = os.path.join(HERE, "tools", "setup_ranks.txt")
-    with open(out, "w") as f:
-        f.write("\n".join(lines) + "\n")
-    print(f"wrote {out}: {len(lines)} tags")
+    formed = formable_ranks()
+    ranks = {tag: setup_rank(tag, row["bound"], formed) for tag, row in sorted(TAG_INDEX.items())}
+    lines = [f"{tag} {rank}\n" for tag, rank in ranks.items() if rank is not None]
+    with open(OUT, "w", newline="\n") as f:
+        f.writelines(lines)
+    print(f"wrote {OUT}: {len(lines)} tags")
 
 if __name__ == "__main__":
     main()

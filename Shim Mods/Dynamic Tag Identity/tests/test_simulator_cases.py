@@ -8,7 +8,7 @@ China, owned provinces, ...) to its expected flag + final name.
 Expectations come from the EU5/EU5-1444 source rules as ported into
 customizable_localization/dynamic_names_core.txt (names) and
 dynamic_flags_eu5.txt (flags); the offline simulator
-(audit_strings.history_ctx + simulate_name + entry_key) evaluates the
+(tools/simulator.py) evaluates the
 generated entries against a ctx built from the tag's EU4 1444 history
 with the case's overrides applied. The shim evaluates the same
 generated entries in-engine against live country state.
@@ -23,25 +23,20 @@ import glob, os, re, sys, unittest
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "tools"))
 
-import audit_strings as A
 import name_blocks as NB
 import shared_triggers as S
-import verify_all_tags as V
+import simulator as sim
 
 
 class TestConditionalPicks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Keep loc_of inside a tuple: a bare function stored as a class
-        # attribute would bind `self` on access.
-        cls.sim = A.load_name_simulator()
-        cls.flag_entries = V.load_entries(
-            os.path.join(HERE, "customizable_localization", "dynamic_flags_eu5.txt"))
-        cls.manifest = V.load_manifest()
+        cls.flag_entries = sim.flag_entries()
+        cls.manifest = sim.flag_manifest()
 
     def pick(self, tag, **ov):
         # These cases name every other country that matters: nobody else exists.
-        ctx = dict(A.history_ctx(tag), existing_tags=set())
+        ctx = dict(sim.history_ctx(tag), existing_tags=set())
         for k, v in ov.items():
             if k == "add_reform":
                 ctx["reforms"] = set(ctx["reforms"]) | {v}
@@ -49,28 +44,20 @@ class TestConditionalPicks(unittest.TestCase):
                 ctx["reforms"] = set(v)
             else:
                 ctx[k] = v
-        entries, loc_of, dyn_loc = self.sim
-        name = A.simulate_name(tag, dict(ctx), entries, loc_of, dyn_loc)[0]
-        entry = self.flag_entries.get("flag_" + tag)
-        fctx = dict(ctx); fctx["rank"] = A.virtual_flag_rank(tag, ctx["rank"], ctx.get("dev", 0))
-        dyn = A.entry_key(entry, tag, fctx) if entry else ""
-        flag = dyn if dyn and dyn != tag else self.manifest.get(tag, tag)
-        if flag.endswith("_template"):
-            flag = flag[:-9]
-        return (flag, name)
+        return sim.picks(tag, ctx)
 
     def test_ANJ_anjou_appanage(self):
-        ctx = A.history_ctx("ANJ")
+        ctx = sim.history_ctx("ANJ")
         self.assertEqual(ctx["owns"], {178})
-        self.assertEqual(A.SUBJECT_OF["ANJ"], "FRA")
+        self.assertEqual(sim.SUBJECT_OF["ANJ"], "FRA")
         self.assertIn("appanage_reform", ctx["reforms"])
         self.assertEqual(ctx["dynasty"], "de Valois-Anjou")
         self.assertEqual(ctx["rank"], 1)
         self.assertEqual(self.pick("ANJ"), ("VLS", "Appanage of Anjou"))
 
     def test_AVE_formation_uses_default_english_arms(self):
-        self.assertFalse(A.history_ctx("AVE")["owns"])
-        self.assertNotIn("AVE", A.SUBJECT_OF)
+        self.assertFalse(sim.history_ctx("AVE")["owns"])
+        self.assertNotIn("AVE", sim.SUBJECT_OF)
         self.assertNotIn("flag_AVE", self.flag_entries)
         self.assertEqual(self.pick("AVE"), (self.manifest["ENG"], "Angevin Kingdom"))
         flags = os.path.join(HERE, "gfx", "flags")
@@ -93,7 +80,7 @@ class TestConditionalPicks(unittest.TestCase):
                 base = "VLS" if dynasty else "ANJ"
                 for year, suffix in ((1452, ""), (1453, "_three_fleurs")):
                     with self.subTest(dynasty=dynasty, existing=existing, year=year):
-                        key = A.entry_key(self.flag_entries["flag_ANJ"], "ANJ", {
+                        key = sim.entry_key(self.flag_entries["flag_ANJ"], "ANJ", {
                             "dynasty": dynasty, "existing_tags": existing, "year": year})
                         self.assertEqual(key, base + suffix)
                         self.assertTrue(os.path.isfile(os.path.join(flags, key + ".tga")))
@@ -143,8 +130,8 @@ class TestConditionalPicks(unittest.TestCase):
         # matching Kulmbach arms from EU5-1444.
         self.assertEqual(self.pick("BYT", dynasty="von Hohenzollern")[0],
                          "BYT_brandenburg")
-        ctx = dict(A.history_ctx("BYT"), dynasty="von Wettin")
-        self.assertEqual(A.entry_key(self.flag_entries["flag_BYT"], "BYT", ctx), "BYT")
+        ctx = dict(sim.history_ctx("BYT"), dynasty="von Wettin")
+        self.assertEqual(sim.entry_key(self.flag_entries["flag_BYT"], "BYT", ctx), "BYT")
         self.assertEqual(self.manifest["BYT"], "KUL")
         self.assertEqual(self.manifest["KUL"], "KUL_template")
 
@@ -166,10 +153,10 @@ class TestConditionalPicks(unittest.TestCase):
 
     def party_flag(self, tag, **ov):
         """The stem itself. pick() replaces a stem named after its tag."""
-        unknown = len(A.UNKNOWN)
-        ctx = dict(A.history_ctx(tag), existing_tags={tag, "PAP", "HAB"})
-        key = A.entry_key(self.flag_entries["flag_" + tag], tag, dict(ctx, **ov))
-        self.assertEqual(A.UNKNOWN[unknown:], [], "simulator skipped a trigger")
+        unknown = len(sim.UNKNOWN)
+        ctx = dict(sim.history_ctx(tag), existing_tags={tag, "PAP", "HAB"})
+        key = sim.entry_key(self.flag_entries["flag_" + tag], tag, dict(ctx, **ov))
+        self.assertEqual(sim.UNKNOWN[unknown:], [], "simulator skipped a trigger")
         return key
 
     def test_ghibelline_flags_follow_ties_to_the_emperor(self):
@@ -287,7 +274,7 @@ class TestConditionalPicks(unittest.TestCase):
     def test_later_theocracies_and_free_cities_need_no_tag_list(self):
         """Titles follow the government, not who holds it in 1444."""
         def name(tag, **over):
-            return A.simulate_name(tag, dict(A.history_ctx(tag), rank=1, **over), *self.sim)[0]
+            return sim.name_of(tag, dict(sim.history_ctx(tag), rank=1, **over)).full
         clergy = dict(gov="theocracy", reforms={"leading_clergy_reform"})
         self.assertEqual(name("BAV", **clergy), "Prince-Archbishopric of Bavaria")
         self.assertEqual(name("MAG", **clergy), "Prince-Archbishopric of Magdeburg")
@@ -355,10 +342,9 @@ class TestConditionalPicks(unittest.TestCase):
                                    add_reform="revolutionary_republic")[0], "WUR_tricolor")
 
     def test_BEL_revolutionary_republic_uses_tricolor(self):
-        path = os.path.join(HERE, "customizable_localization/dynamic_flags_revolutionary.txt")
-        entry = V.load_entries(path)["flag_revolutionary_BEL"]
-        ctx = dict(A.history_ctx("BEL"), gov="republic", reforms={"revolutionary_republic_reform"})
-        self.assertEqual(A.entry_key(entry, "BEL", ctx), "BEL_revolutionary_tricolor")
+        entry = sim.load_entries("dynamic_flags_revolutionary.txt")["flag_revolutionary_BEL"]
+        ctx = dict(sim.history_ctx("BEL"), gov="republic", reforms={"revolutionary_republic_reform"})
+        self.assertEqual(sim.entry_key(entry, "BEL", ctx), "BEL_revolutionary_tricolor")
 
     def test_NSA_ducal_arms_require_all_three_territories(self):
         holdings = {77, 80, 85, 1761, 4767}
@@ -455,11 +441,9 @@ class TestConditionalPicks(unittest.TestCase):
 
     def test_rival_plain_base_names(self):
         # resolveShortName (rival selection list) returns the plain
-        # base name (simulate_name[1]), never the full constructed title.
-        entries, loc_of, dyn_loc = self.sim
+        # base name (Name.base), never the full constructed title.
         for tag, plain in (("PHA", "Phagmodrupa"), ("UTS", "Rinpungpa")):
-            r = A.simulate_name(tag, A.history_ctx(tag), entries, loc_of, dyn_loc)
-            self.assertEqual(r[1], plain)
+            self.assertEqual(sim.name_of(tag, sim.history_ctx(tag)).base, plain)
 
     def test_JAP_empire_and_ashikaga_shogunate(self):
         # JAP is Imperial Japan (Empire of Japan at empire tier); the
@@ -662,7 +646,7 @@ class TestConditionalPicks(unittest.TestCase):
         # Map labels: full title only when its fit scale against the
         # country blob reaches map_min_scale (tools/shim_config.txt,
         # read by the shim; 0<scale<=1 by construction).
-        v = float(A.SHIM_CFG["map_min_scale"])
+        v = float(sim.SHIM_CFG["map_min_scale"])
         self.assertTrue(0.0 < v <= 1.0)
 
     def test_construction_cases_live_in_data(self):
@@ -716,15 +700,12 @@ class TestConditionalPicks(unittest.TestCase):
     def test_every_prefix_fits_every_title(self):
         # All prefixes x all EU4 and EU5 titles, whether or not a country
         # has both today: no word twice, identity kept, one grade.
-        entries, loc_of, dyn_loc = self.sim
-        def text(key):
-            for _ in range(4):
-                key = re.sub(r"\$(\w+)\$", lambda m: loc_of(m[1]), key)
-            return key
+        loc_of = sim.names()[1]
+        dyn_loc, text = loc_of.all, loc_of.resolved
         with open(os.path.join(HERE, "customizable_localization", "dynamic_names_core.txt")) as f:
             keys = set(re.findall(r"localisation_key = (rank_\w+_(?:prefix|grade))\b", f.read()))
         prefixes = {(k, text(dyn_loc[k])) for k in keys if dyn_loc.get(k)}
-        with open(os.path.join(A.EU4, "common", "government_names", "00_government_names.txt"),
+        with open(os.path.join(sim.EU4_GAME, "common", "government_names", "00_government_names.txt"),
                   encoding="latin-1") as f:
             govnames = set(re.findall(r"= \"?([A-Z][A-Z_]+)\"?", f.read()))
         titles = {loc_of(k) for k in govnames if loc_of(k) != k}
@@ -772,8 +753,8 @@ class TestConditionalPicks(unittest.TestCase):
             ('ALS_bishopric', 'Prince-Bishopric of Strasbourgum'))
 
     def test_ALS_free_city_uses_civic_arms(self):
-        ctx = dict(A.history_ctx("ALS"), gov="republic", reforms={"free_city"})
-        self.assertEqual(A.entry_key(self.flag_entries["flag_ALS"], "ALS", ctx), "ALS")
+        ctx = dict(sim.history_ctx("ALS"), gov="republic", reforms={"free_city"})
+        self.assertEqual(sim.entry_key(self.flag_entries["flag_ALS"], "ALS", ctx), "ALS")
         self.assertEqual(self.manifest["ALS"], "SFC")
         self.assertEqual(self.manifest["ELS"], "ELS")
 

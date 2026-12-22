@@ -1,0 +1,192 @@
+"""Names and flags of a country, computed as the shim does in the game.
+
+name_of() and flag_of() mirror shim/names.cpp, construction.cpp and flags.cpp;
+the conditions are evaluated by trigger_eval.py on a country from eu4_state.py.
+"""
+import functools, glob, os, re
+from typing import NamedTuple
+
+import localisation as L
+import name_blocks
+from eu4_data import EU4_GAME, EU4_TAGS, HERE, HET_DIR, HISTORICAL_BOUND
+from eu4_state import (CULTURE_GROUP, EU4_RANKS, RANK_FLOORS, SETUP_RANKS, SUBJECT_OF,  # noqa: F401 (used by tests)
+                       companion_countries, history_ctx, history_ctx_at, scalar, text_value)
+from parse_eu5 import parse_file
+from trigger_eval import UNKNOWN, eval_trigger  # noqa: F401
+
+NAME_FILES = ("dynamic_names_core.txt", "dyn_country_name_construction.txt", "dyn_country_flavor.txt")
+BLOCKS = {"NAME", "ADJ", "RANK", "PREFIX", "ARTICLE"}  # variables of a construction
+FLAG_FILE = "dynamic_flags_eu5.txt"
+
+
+def _config():
+    with open(os.path.join(HERE, "tools", "shim_config.txt")) as f:
+        pairs = [line.split("#")[0].partition("=") for line in f]
+    return {k.strip(): v.strip() for k, eq, v in pairs if eq}
+
+SHIM_CFG = _config()
+
+# ---------------- entries ----------------
+def load_entries(*files):
+    """entry name -> defined_text block."""
+    out = {}
+    for name in files:
+        path = os.path.join(HERE, "customizable_localization", name)
+        for block in parse_file(path).get("defined_text", []):
+            out[text_value(block["name"])] = block
+    return out
+
+def entry_key(entry, tag, ctx):
+    """The key of the first text whose trigger holds; "" when none does."""
+    for text in entry.get("text", []) if entry else ():
+        if "trigger" not in text or eval_trigger(scalar(text["trigger"]), tag, ctx):
+            return text_value(text["localisation_key"])
+    return ""
+
+class Texts:
+    """The localisation the game ends up with: later files win."""
+    def __init__(self):
+        path = f"{HERE}/localisation/dynamic_names_core_l_english.yml"
+        companion = L.load_loc(sorted(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True)))
+        # Its names for vanilla tags count where it changes the country too.
+        kept = EU4_TAGS - set(HISTORICAL_BOUND) - companion_countries()
+        companion = {k: v for k, v in companion.items() if k.split("_")[0] not in kept}
+        self.all = {**L.eu4_loc(), **companion, **L.load_loc([path]), **L.base_names()}
+
+    def __call__(self, key):
+        """The text of a key; the key itself when it has none (as the engine)."""
+        return self.all.get(key, key)
+
+    def resolved(self, text):
+        """With `$other_key$` replaced, but not the construction's variables."""
+        for _ in range(5):
+            new = re.sub(r"\$(\w+)\$", lambda m: m[0] if m[1] in BLOCKS else self.all.get(m[1], m[0]), text)
+            if new == text:
+                break
+            text = new
+        return text
+
+    def or_empty(self, key):
+        return self.resolved(self.all.get(key, ""))
+
+@functools.cache
+def names():
+    """(entries, texts) of the generated names."""
+    return load_entries(*NAME_FILES), Texts()
+
+# ---------------- EU4's own titles ----------------
+GOVNAME_DEFS = [block for path in sorted(glob.glob(f"{EU4_GAME}/common/government_names/*.txt"))
+                for blocks in parse_file(path).values() for block in blocks
+                if isinstance(block, dict) and isinstance(scalar(block.get("rank")), dict)]
+
+def with_basic_reforms(tag, ctx):
+    """The country with the hidden reforms that EU4 gives by government."""
+    basic = {"monarchy": {"monarchy_mechanic"}, "tribal": {"tribe_mechanic"}}.get(ctx["gov"], set())
+    if tag == "JAP":  # its starting reform, which the history file leaves out
+        basic = basic | {"shogunate"}
+    return {**ctx, "reforms": set(ctx["reforms"]) | basic}
+
+def eu4_govname_key(tag, ctx):
+    """EU4's title for the country: the first definition that has its rank and
+    whose trigger holds."""
+    ctx = with_basic_reforms(tag, ctx)
+    for ladder in GOVNAME_DEFS:
+        key = text_value(ladder["rank"][0].get(str(ctx["rank"])))
+        reform = text_value(ladder.get("government_reform"))
+        if key and (not reform or reform in ctx["reforms"]) and \
+                eval_trigger(scalar(ladder.get("trigger")), tag, ctx):
+            return key
+    return ""
+
+@functools.cache
+def _native_titles():
+    with open(os.path.join(HERE, "tools", "exotic_govnames.txt")) as f:
+        return set(f.read().split())
+
+# ---------------- ranks ----------------
+def virtual_name_rank(tag, eu4_rank, govname):
+    """The EU5 rank for name entries: a duchy that EU4 calls County is an EU5
+    county; rank_floors.txt raises some tags."""
+    if eu4_rank == 1 and govname == "COUNTY":
+        eu4_rank = 0
+    return max(eu4_rank, RANK_FLOORS.get(tag, 0))
+
+def virtual_flag_rank(tag, eu4_rank, development=0):
+    """The EU5 rank for flag entries: the EU5 starting rank, moved as far as
+    the country has moved from its EU4 starting rank. Where the two differ, a
+    large development gives one more, for the step that EU4 does not have."""
+    if tag not in SETUP_RANKS or tag not in EU4_RANKS:
+        return eu4_rank
+    shift = SETUP_RANKS[tag] - EU4_RANKS[tag]
+    grown = shift != 0 and development > int(SHIM_CFG["dev_tier_step"])
+    return max(0, min(3, eu4_rank + shift + grown))
+
+# ---------------- names ----------------
+class Name(NamedTuple):
+    full: str
+    base: str
+    adjective: str
+    rank_key: str
+    title: str
+    construction: str
+    map: str
+    flavour_key: str
+    prefix_key: str
+
+def name_of(tag, ctx):
+    entries, texts = names()
+    ctx = with_basic_reforms(tag, ctx)
+    govname = eu4_govname_key(tag, ctx)
+    ctx["rank"] = virtual_name_rank(tag, ctx["rank"], govname)
+    pick = lambda entry: entry_key(entries.get(entry), tag, ctx)
+
+    base_key = pick(tag) or tag
+    base, adjective = (texts.resolved(texts(k)) for k in (base_key, base_key + "_ADJ"))
+    construction = pick(SHIM_CFG["constr_entry"])
+    rank_key, flavour_key, prefix_key = (pick(SHIM_CFG[k]) for k in (
+        "rank_entry", "flavour_entry", "prefix_entry"))
+
+    own_title = govname if govname not in _native_titles() | {"", "nogovernmentname"} else ""
+    title = texts.or_empty(flavour_key or own_title or rank_key)
+    prefix, noun = name_blocks.compose_title(
+        texts.or_empty(prefix_key), prefix_key.endswith("_grade"), title)
+    article = next(filter(None, (texts.or_empty(k + "_THE") for k in (base_key, tag))), "")
+
+    def filled(template):
+        text = name_blocks.fill_template(template, {
+            "NAME": base, "ADJ": adjective, "RANK": noun, "PREFIX": prefix, "ARTICLE": article})
+        return text if text and "$" not in text else base
+
+    return Name(filled(texts.or_empty(construction)), base, adjective, rank_key, title, construction,
+                filled(texts.or_empty(construction + "_map")), flavour_key, prefix_key)
+
+# ---------------- flags ----------------
+@functools.cache
+def flag_entries():
+    return load_entries(FLAG_FILE)
+
+@functools.cache
+def flag_manifest():
+    """flag file -> the EU5 arms drawn on it."""
+    with open(os.path.join(HERE, "tools", "flag_manifest.txt")) as f:
+        return dict(line.split() for line in f if len(line.split()) == 2)
+
+def known_arms():
+    """Every name that flag_of() may give."""
+    import coa_compose  # needs Pillow
+    scripted = set(coa_compose.load_defs())
+    shipped = flag_manifest()
+    return (scripted | {stem for stem, arms in shipped.items() if arms in scripted}
+            | {arms.removesuffix("_template") for arms in shipped.values()})
+
+def flag_of(tag, ctx):
+    """The EU5 arms the country shows (without the `_template` ending, which
+    only says that the arms come from a generated template)."""
+    ctx = {**ctx, "rank": virtual_flag_rank(tag, ctx["rank"], ctx.get("dev", 0))}
+    key = entry_key(flag_entries().get("flag_" + tag), tag, ctx)
+    arms = key if key and key != tag else flag_manifest().get(tag, tag)
+    return arms.removesuffix("_template")
+
+def picks(tag, ctx):
+    """(flag, full name)"""
+    return flag_of(tag, ctx), name_of(tag, ctx).full

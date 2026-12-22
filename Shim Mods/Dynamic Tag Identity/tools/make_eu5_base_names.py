@@ -1,151 +1,101 @@
 #!/usr/bin/env python3
-"""Generate localisation/zz_eu5_base_names_l_english.yml: for every EU4
-tag, base name (and adjective) overridden with the EU5 name of its bound
-code (per tools/tag_index.tsv), so EU5 names are the in-game base names.
-Priority per bound code: EU5-1444 loc > EU5 vanilla loc > EU5-1444 setup
-name. Emits only values that differ from EU4 vanilla loc and are not
-placeholders/literal-code artifacts. Dynamic-name entries (shim) still
-take precedence over these base names when they resolve.
+"""Write localisation/zz_eu5_base_names_l_english.yml: the EU5 name and
+adjective of every EU4 tag whose EU5 country (tag_index.tsv) has another name
+than EU4 gives it. The dynamic names still come first.
+
+EU5-1444 names come before EU5's. A code can mean another country in the two
+(TTI is Tahiti in EU5, Tsutsui in EU4), so an EU5-1444 country that has the EU4
+name wins over the bound code when that one's name does not match.
+
+Usage: python3 tools/make_eu5_base_names.py
 """
-import glob, os, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import port_eu5_names as pn
-import port_eu5_flags as pf
+import glob, os, re
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import localisation as L
+from eu4_data import HERE, HISTORICAL_BOUND
+from eu4_state import history_ctx
+from eu5_data import EU5_MOD, eu5_gov_class, setup_country_info
+from tag_bindings import TAG_INDEX
 
-def placeholder(v):
-    # EU5 scripted loc values ("$liege$", "$dali_province$", "[ROOT...]")
-    # cannot render in EU4: skip them so the EU4 name remains.
-    return not v or len(v) < 2 or bool(re.fullmatch(r"\$[A-Za-z0-9_]+\$", v)) or "[" in v
+OUT = os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")
+SETUP = f"{EU5_MOD}/in_game/setup/countries"
+
+
+def _scan(pattern, regex):
+    """The matches of a regex in every line of the files."""
+    out = []
+    for path in sorted(glob.glob(f"{SETUP}/{pattern}")):
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            out += [m.groups() for line in f if (m := re.match(regex, line.strip("\n")))]
+    return out
+
+SETUP_NAMES = dict(_scan("*tags.info", r"\s*([A-Z0-9]{3,})\s*-\s*(.*\S)"))
+SETUP_CODES = {code for code, in _scan("*.txt", r"(?:REPLACE:)?([A-Z]{3})\s*=\s*\{")}
+
+def usable(text):
+    """The text, or None where EU5 fills it from script."""
+    scripted = not text or len(text) < 2 or "[" in text or re.fullmatch(r"\$\w+\$", text)
+    return None if scripted else text
+
+def mod_name(key):
+    return usable(L.mod_loc().get(key))
+
+def eu5_name(key):
+    return mod_name(key) or usable(L.eu5_loc_vanilla().get(key))
+
+def same_name_code(tag, bound, eu4_name):
+    """The EU5-1444 country with the EU4 name, when it fits better than the
+    bound one."""
+    def is_eu4(name):
+        return L.norm_name(name) == L.norm_name(eu4_name)
+    other = next((code for code, name in SETUP_NAMES.items() if code != bound and is_eu4(name)), None)
+    ours = mod_name(bound)
+    if other and (not ours and bound not in SETUP_CODES
+                  or ours and not is_eu4(ours) and is_eu4(mod_name(other) or SETUP_NAMES[other])):
+        return other
+    return None
+
+def bishopric_code(tag, bound, eu4_name):
+    """The tag's own code, when EU5 has the bishopric there and the bound code
+    is the secular state of the same place."""
+    def government(code):
+        return eu5_gov_class(setup_country_info().get(code, {}).get("includes", []))
+    if (bound != tag and history_ctx(tag)["gov"] == "theocracy" == government(tag)
+            and government(bound) not in (None, "theocracy")
+            and L.norm_name(eu5_name(bound)) == L.norm_name(eu4_name)):
+        return tag
+    return None
+
+def eu5_names(tag, bound):
+    """(name, adjective); either may be None."""
+    eu4_name = L.eu4_loc().get(tag, "")
+    if other := same_name_code(tag, bound, eu4_name):
+        code, name = other, mod_name(other) or SETUP_NAMES[other]
+    elif code := bishopric_code(tag, bound, eu4_name):
+        name = mod_name(code) or SETUP_NAMES.get(code) or eu5_name(code)
+    else:
+        code, name = bound, eu5_name(bound) or usable(SETUP_NAMES.get(bound))
+    adjective = eu5_name(code + "_ADJ")
+    return (name if name not in (eu4_name, code) else None,
+            adjective if adjective not in (L.eu4_loc().get(tag + "_ADJ"), bound + "_ADJ") else None)
+
+def keeps_its_name(tag):
+    """EU5 names the orders after their land or people (Teutons for the
+    Teutonic Order). The companion mod names its own tags, unless the index
+    accepts the EU5 name (Neumarkt)."""
+    return "order" in L.words(L.eu4_loc().get(tag, "").lower()) or (
+        tag in HISTORICAL_BOUND and not TAG_INDEX[tag]["verdict"].startswith("OK-accepted"))
 
 def main():
-    index = {}
-    with open(os.path.join(HERE, "tools", "tag_index.tsv")) as f:
-        hdr = f.readline().rstrip("\n").split("\t")
-        for line in f:
-            p = line.rstrip("\n").split("\t")
-            if len(p) == len(hdr):
-                index[p[0]] = dict(zip(hdr, p))
-    eu4_loc = pn.load_loc(sorted(glob.glob(f"{pf.EU4_GAME}/localisation/*_l_english.yml")))
-    eu5_vanilla = {}
-    for p in sorted(glob.glob(f"{pn.EU5_LOC}/*.yml")):
-        eu5_vanilla.update(pn.load_loc([p]))
-    eu5_mod = {}
-    for p in sorted(glob.glob(f"{pn.MOD_LOC}/*.yml")):
-        eu5_mod.update(pn.load_loc([p]))
-    setup = {}
-    for p in sorted(glob.glob(f"{pf.EU5_MOD}/in_game/setup/countries/*tags.info")):
-        for line in open(p, errors="ignore"):
-            m = re.match(r"^([A-Z0-9]{3,})\s*-\s*(.+)$", line.strip())
-            if m: setup[m.group(1)] = m.group(2)
-
-    def eu5_value(key):
-        for src in (eu5_mod.get(key), eu5_vanilla.get(key)):
-            if src and not placeholder(src):
-                return src
-        return None
-
-    def eu5_1444_value(key):
-        src = eu5_mod.get(key)
-        return src if src and not placeholder(src) else None
-
-    # EU5-1444 setup countries by normalized name: candidate code when the
-    # bound code has no EU5-1444 loc (same-code collisions like AMA/Armagh
-    # vs AMO/Amago, PAT/Patras vs PTI/Pattani, TTI/Otaheite vs TSU/Tsutsui).
-    def norm_name(s):
-        import unicodedata
-        return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower())
-
-    setup_by_normname = {}
-    for code, nm in setup.items():
-        setup_by_normname.setdefault(norm_name(nm), []).append(code)
-    # codes that actually have an EU5-1444 setup entry (tags.info is partial)
-    setup_codes_1444 = set()
-    for p in sorted(glob.glob(f"{pf.EU5_MOD}/in_game/setup/countries/*.txt")):
-        for line in open(p, errors="ignore"):
-            m = re.match(r"^(?:REPLACE:)?([A-Z]{3})\s*=\s*\{", line)
-            if m: setup_codes_1444.add(m.group(1))
-
-    # EU5 setup government classes (10_countries includes) + EU4 governments
-    # (history heads): name-code selection by government-form match. The
-    # flag binding (tag_index bound) can point at a same-city country of a
-    # different form (EU4 ALS theocracy bound to EU5 SFC republic; the EU5
-    # bishopric is ALS itself, "Strasbourgum").
-    setup_info = pf.setup_country_info()
-    eu4_gov = {}
-    for _tag in index:
-        for _p in sorted(glob.glob(f"{pf.EU4_GAME}/history/countries/{_tag} - *.txt")):
-            _head = re.split(r"(?m)^\d{3,4}\.\d+\.\d+\s*=", open(_p, errors="ignore").read())[0]
-            _m = re.search(r"(?m)^\s*government\s*=\s*([a-z_]+)", _head)
-            if _m:
-                eu4_gov[_tag] = _m.group(1)
-                break
-
     lines = ["l_english:", " # EU5 base names per bound mapping (tools/make_eu5_base_names.py)."]
-    n_names = n_adjs = 0
-    for tag in sorted(index):
-        # Keep iconic EU4 names containing "Order" (Teutonic Order,
-        # Livonian Order): EU5 loc names for these are bare people-names
-        # ("Teutons", "Livonia") that read wrong as display names.
-        if "order" in re.findall(r"[a-z]+", (eu4_loc.get(tag) or "").lower()):
-            continue
-        # Companion tags keep the names their own mod gives them, unless the
-        # EU5 name was accepted for them (Upper Palatinate -> Neumarkt).
-        if tag in pf.HISTORICAL_BOUND and not index[tag]["verdict"].startswith("OK-accepted"):
-            continue
-        bound = index[tag]["bound"]
-        if not bound:
-            continue
-        # EU5-1444-first name source selection:
-        # - bound code has a 1444 loc AND is a 1444 setup country: use it,
-        #   unless its name is a different country (norm mismatch) and an
-        #   exact-norm candidate exists (TTI=Otaheite/Tahiti vs TSU/Tsutsui).
-        # - bound code absent from 1444 setup: its 1444 loc (if any) is a
-        #   leftover vanilla copy for a different country (MOE 'Achaea'):
-        #   prefer an exact-norm candidate (ACH 'Morea' setup name).
-        eu4nm_norm = norm_name(eu4_loc.get(tag, ""))
-        cand = next((c for c in setup_by_normname.get(eu4nm_norm, [])
-                     if c != bound and (eu5_1444_value(c) or setup.get(c))), None)
-        b1444 = eu5_1444_value(bound)
-        use_cand = False
-        if cand:
-            if not b1444:
-                use_cand = bound not in setup_codes_1444
-            elif norm_name(b1444) != eu4nm_norm and norm_name(eu5_1444_value(cand) or setup.get(cand, "")) == eu4nm_norm:
-                use_cand = True
-        name_code = cand if use_cand else bound
-        # Government-form match (theocracies): bound code is a different
-        # form of the same place (loc name equals EU4 name, EU5 gov class
-        # is not theocracy) while the same-code EU5 country is the
-        # theocracy form (bishopric includes): use its EU5 name.
-        _gov_override = False
-        if not use_cand and bound != tag and eu4_gov.get(tag) == "theocracy":
-            _bcls = pf.eu5_gov_class(setup_info.get(bound, {}).get("includes", []))
-            _scls = pf.eu5_gov_class(setup_info.get(tag, {}).get("includes", []))
-            _bloc = b1444 or eu5_value(bound)
-            if (_bcls and _bcls != "theocracy" and _scls == "theocracy" and _bloc
-                    and norm_name(_bloc) == eu4nm_norm):
-                use_cand = True; cand = tag; name_code = tag; _gov_override = True
-        if use_cand:
-            v = eu5_1444_value(cand) or setup.get(cand)
-            if v is None and _gov_override:
-                v = eu5_value(cand)
-        else:
-            v = b1444 or eu5_value(bound)
-            if v is None and bound in setup and not placeholder(setup[bound]) and setup[bound] != bound:
-                v = setup[bound]
-        if v and v != eu4_loc.get(tag) and v != name_code:
-            lines.append(f' {tag}:0 "{v.replace(chr(92), chr(92)*2).replace(chr(34), chr(92)+chr(34))}"')
-            n_names += 1
-        adj = eu5_1444_value(name_code + "_ADJ") or eu5_value(name_code + "_ADJ")
-        if adj and adj != eu4_loc.get(tag + "_ADJ") and adj != bound + "_ADJ":
-            lines.append(f' {tag}_ADJ:0 "{adj.replace(chr(92), chr(92)*2).replace(chr(34), chr(92)+chr(34))}"')
-            n_adjs += 1
-    out = os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")
-    with open(out, "w", encoding="utf-8-sig") as f:
+    for tag, row in sorted(TAG_INDEX.items()):
+        if row["bound"] and not keeps_its_name(tag):
+            for key, text in zip((tag, tag + "_ADJ"), eu5_names(tag, row["bound"])):
+                if text:
+                    lines.append(f' {key}:0 "{L.escape(text)}"')
+    with open(OUT, "w", encoding="utf-8-sig", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"wrote {out}: names={n_names} adjectives={n_adjs}")
+    print(f"wrote {OUT}: {len(lines) - 2} texts")
 
 if __name__ == "__main__":
     main()

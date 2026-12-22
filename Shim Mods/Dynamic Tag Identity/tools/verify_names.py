@@ -1,74 +1,61 @@
 #!/usr/bin/env python3
-"""Verify ported dynamic country names end-to-end.
+"""Check the generated country names against their sources.
 
-For each EU4 tag:
- 1. binding: entry present iff EU5/1444 has a country-name entry for the
-    bound EU5 code (same binding logic as the porter), unless every text
-    was untranslatable (then absent is correct; checked against porter logic
-    via report file existence)
- 2. every localisation_key (and _ADJ) in the generated entry resolves in
-    the mod loc file or EU4 vanilla loc
-Launch error.log is checked by verify_dynamic.py (shared log).
+Per tag: the name entry exists when its EU5 country has one (or the porter
+reported why not), every key has a text, and every text is EU5's own, except
+those of conditional_names.py and name_rules.TEXT_OVERRIDES.
 
 Usage: python3 tools/verify_names.py
 """
-import glob, os, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import port_eu5_names as pn
-import port_eu5_flags as pf
+import functools, os, re, sys
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import localisation as L
+import simulator as sim
+from conditional_names import conditional_names
+from eu4_data import HERE
+from name_rules import TEXT_OVERRIDES
+from name_sources import entry_code, eu4_names
+
+
+@functools.cache
+def _reported():
+    with open(os.path.join(HERE, "tools", "port_names_report.txt"), encoding="utf-8") as f:
+        return set(re.findall(r"(?m)^([A-Z0-9]+)[(:]", f.read()))
+
+@functools.cache
+def _generated():
+    return L.load_loc([f"{HERE}/localisation/dynamic_names_core_l_english.yml"])
+
+def keys_of(tag):
+    texts = sim.names()[0].get(tag, {}).get("text", [])
+    return [sim.text_value(t["localisation_key"]) for t in texts]
+
+def _own_names(tag):
+    """The names that conditional_names.py makes."""
+    special = conditional_names().get(tag)
+    return {special.key, f"{tag}_local"} if special else set()
+
+def name_problems(tag):
+    keys, out = keys_of(tag), []
+    ours = _own_names(tag) | set(TEXT_OVERRIDES)
+    if entry_code(tag) and not keys and tag not in _reported():
+        out.append("name entry missing")
+    for key in (k + end for k in keys for end in ("", "_ADJ")):
+        text = _generated().get(key)
+        if text is None:
+            if key not in L.eu4_loc():
+                out.append(f"no text for {key}")
+        elif key.removesuffix("_ADJ") not in ours and text != (
+                L.eu5_loc().get(key) or L.eu5_loc().get(key.removesuffix("_ADJ"))):
+            out.append(f"{key} is not EU5's text")
+    return out
 
 def main():
-    entries = pn.load_entries()
-    eu4_loc = pn.load_loc(glob.glob(f"{pf.EU4_GAME}/localisation/*_l_english.yml"))
-    eu4_names = {}
-    for f in glob.glob(f"{pf.EU4_GAME}/common/country_tags/*.txt"):
-        for line in open(f, errors="ignore"):
-            m = re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', line)
-            if m: eu4_names[m.group(1)] = eu4_loc.get(m.group(1), m.group(2).replace("_", " "))
-    eu5_names = {}
-    for p in glob.glob(f"{pn.EU5_LOC}/*country_names*_l_english.yml") + glob.glob(f"{pn.MOD_LOC}/*country_names*_l_english.yml"):
-        eu5_names.update(pn.load_loc([p]))
-    bindings = pn.bind(sorted(eu4_names.keys()), eu4_names, eu5_names, entries)
-    # construction-only tags (no per-tag entry but construction texts)
-    constr_tags = set()
-    construction = entries.get("country_name_construction")
-    if construction:
-        for t in pn.texts_of(construction):
-            acc = set()
-            trig = t.get("trigger")
-            if trig: pn.tags_in_trigger(pn.scalar(trig[0]), acc)
-            lk = str(pn.scalar(t.get("localization_key", [None])[0])).strip('"') if t.get("localization_key") else ""
-            for tg in acc:
-                if lk.startswith(f"country_name_construction_{tg}_"):
-                    constr_tags.add(tg)
-    gen = open(os.path.join(HERE, "customizable_localization", "dynamic_names_core.txt")).read()
-    gen_entries = {}
-    for tag, body in re.findall(r"name = ([A-Z0-9_]+)\s*(.*?)(?=\ndefined_text|\Z)", gen, re.S):
-        if tag.startswith("flag_") or tag in ("country_name_construction", "country_rank_name"): continue
-        gen_entries[tag] = re.findall(r"localisation_key = (\S+)", body)
-    mod_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
-    failures = []
-    for tag in sorted(eu4_names):
-        code, entry = bindings[tag]
-        expect = entry is not None or tag in constr_tags
-        have = tag in gen_entries
-        if expect and not have:
-            # acceptable iff every text was untranslatable (porter report mentions tag)
-            rep = open(os.path.join(HERE, "tools", "port_names_report.txt")).read()
-            if f"{tag}({code})" not in rep and f"{tag}:" not in rep:
-                failures.append((tag, f"missing entry bound={code}"))
-        if have and not expect:
-            failures.append((tag, "unexpected entry"))
-        for key in gen_entries.get(tag, []):
-            for k in (key, key + "_ADJ"):
-                if k not in mod_loc and k not in eu4_loc:
-                    failures.append((tag, f"unresolved loc {k}"))
-    print(f"generated name entries: {len(gen_entries)}")
-    print(f"failures: {len(failures)} {failures[:20]}")
-    print("ALL NAMES VERIFIED" if not failures else "FAILURES ABOVE")
-    return 0 if not failures else 1
+    problems = [(tag, p) for tag in eu4_names() for p in name_problems(tag)]
+    for tag, problem in problems:
+        print(tag, problem)
+    print(f"{len(problems)} problems in {sum(bool(keys_of(t)) for t in eu4_names())} name entries")
+    return bool(problems)
 
 if __name__ == "__main__":
     sys.exit(main())

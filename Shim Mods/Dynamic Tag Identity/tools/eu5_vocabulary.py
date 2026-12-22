@@ -15,7 +15,6 @@ REFORM_APPROX = {
     # carry it in EU4 history). Exact mapping preserves EU5 exclusivity
     # (order rank texts before bishopric texts in country_ranks).
     "military_order_reform": "has_reform = monastic_order_reform",
-    "nutsaldom": "government = tribal",
     "ambrosian_republic_reform": "has_reform = ambrosian_republic",
 }
 

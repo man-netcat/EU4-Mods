@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-tag sequential audit of all 974 EU4 tags: binding correctness,
+"""Per-tag sequential audit of all EU4 tags: binding correctness,
 flag components, dynamic keys, name entries + loc. Writes
 tools/audit_all_tags.tsv (one row per tag, EU4 file order).
 
@@ -11,16 +11,17 @@ Checks per tag:
        tag is in tools/eu4ctx_stems.txt keeping vanilla disc art. No
        shipped gfx/flags/*.tga files exist. Dynamic flag_<TAG> keys in
        manifest/defs.
- NAME  generated entry presence iff porter binding has an entry;
-       every key/_ADJ resolves; generated loc values byte-match EU5
-       sources (mod wins), _ADJ fallback = base value allowed.
+ NAME  verify_names.name_problems()
 
 Usage: python3 tools/audit_all_tags.py   (exit 0 iff no REVIEW/FAIL)
 """
-import glob, hashlib, os, re, sys, unicodedata
+import glob, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coa_compose as cc
-import port_eu5_names as pn
+import localisation as L
+import simulator as sim
+from name_sources import eu4_names
+from verify_names import name_problems
 import port_eu5_flags as pf
 from PIL import Image, ImageChops, ImageStat
 
@@ -67,29 +68,12 @@ def load_index():
                 rows[p[0]] = dict(zip(hdr, p))
     return rows
 
-def eu4_tags():
-    """[(tag, eu4_name)] in EU4 file order."""
-    loc = pn.load_loc(glob.glob(f"{pf.EU4_GAME}/localisation/*_l_english.yml"))
-    out = []
-    for f in sorted(glob.glob(f"{pf.EU4_GAME}/common/country_tags/*.txt")):
-        for line in open(f, errors="ignore"):
-            m = re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', line)
-            if m:
-                tag = m.group(1)
-                out.append((tag, loc.get(tag, m.group(2).replace("_", " "))))
-    return out, loc
-
 def main():
     index = load_index()
-    tags, eu4_loc = eu4_tags()
+    tags = list(eu4_names().items())
     print(f"EU4 tags: {len(tags)}")
     # EU5 names: vanilla + 1444 mod (mod wins for display), setup info
-    eu5_names = {}
-    for p in sorted(glob.glob(f"{pn.EU5_LOC}/*country_names*_l_english.yml")):
-        eu5_names.update(pn.load_loc([p]))
-    mod_names_1444 = {}
-    for p in sorted(glob.glob(f"{pn.MOD_LOC}/*country_names*_l_english.yml")):
-        mod_names_1444.update(pn.load_loc([p]))
+    eu5_names = L.eu5_country_names()
     setup1444 = {}
     for p in glob.glob(f"{pf.EU5_MOD}/in_game/setup/countries/*tags.info"):
         for line in open(p, errors="ignore"):
@@ -131,6 +115,8 @@ def main():
     # (def comment file:line / setup evidence), for same-code rows where
     # EU5 uses a historical/transliteration variant of the EU4 name.
     ADJUDICATIONS = {
+        "CHG": "Moghulistan is the eastern Chagatai khanate; EU5 names it after the dynasty",
+        "GOR": "Görz is the German name of Gorizia, same county",
         "CRT": "def[eu5:pre_scripted_countries.txt:9824]:Candia - Venetian name for Crete, same polity; not in EU5-1444 setup, EU5 vanilla def authoritative",
         "KIE": "def[eu5:pre_scripted_countries.txt:20658]:Kyiv - transliteration variant of Kiev, same polity",
         "GEL": "def[eu5:pre_scripted_countries.txt:14507]:Guelders - English exonym of Gelre, same duchy",
@@ -141,42 +127,15 @@ def main():
         "KOR": "tied to JOE per EU5-1444 flag_definitions KOR.coa=JOE (000_1444_flag_definitions.txt:1149, Yi condition); generic KOR def (pre_scripted:21497) is Goryeo/Wang",
         "HSN": "EU5-1444 HSN setup capital hasankeyf + EU4 HSN capital 4295 Hisn Kayfa, dynasty Ayyubid both sides: same Ayyubid emirate, EU5 name Ayyubids",
     }
-    # manifest (stem -> resolution key) + scripted EU5 defs (tools-side)
-    manifest = {}
-    for line in open(os.path.join(HERE, "tools/flag_manifest.txt")):
-        p = line.split()
-        if len(p) == 2: manifest[p[0]] = p[1]
+    manifest = sim.flag_manifest()
     defkeys = set(cc.load_defs().keys())
     eu4ctx_stems = set()
     _eu4ctx_p = os.path.join(HERE, "tools", "eu4ctx_stems.txt")
     if os.path.exists(_eu4ctx_p):
         eu4ctx_stems = {ln.strip() for ln in open(_eu4ctx_p) if ln.strip()}
     _render_cache = {}
-    # dynamic flag entries: tag -> keys
-    dynflags = {}
-    gen_flags = open(os.path.join(HERE, "customizable_localization", "dynamic_flags_eu5.txt")).read()
-    for tag, body in re.findall(r"name = flag_([A-Z0-9_]+)\s*(.*?)(?=defined_text = \{\s*name = |\Z)", gen_flags, re.S):
-        dynflags[tag] = re.findall(r"localisation_key = (\S+)", body)
-    # name bindings (porter logic, recomputed)
-    entries = pn.load_entries()
-    eu5_all_names = dict(eu5_names); eu5_all_names.update(mod_names_1444)
-    bindings = pn.bind([t for t, _ in tags], dict(tags), eu5_all_names, entries)
-    gen_names = {}
-    gen_txt = open(os.path.join(HERE, "customizable_localization", "dynamic_names_core.txt")).read()
-    for tag, body in re.findall(r"name = ([A-Z0-9_]+)\s*(.*?)(?=defined_text|\Z)", gen_txt, re.S):
-        if tag.startswith("flag_") or tag in ("country_name_construction", "country_rank_name"): continue
-        gen_names[tag] = re.findall(r"localisation_key = (\S+)", body)
-    dropped_tags = set()
-    try:
-        for _ln in open(os.path.join(HERE, "tools", "port_names_report.txt")):
-            _m = re.match(r"^([A-Z0-9_]+)\((\w+)\): all texts dropped", _ln)
-            if _m: dropped_tags.add(_m.group(1))
-    except Exception:
-        pass
-    mod_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
-    eu5_loc_all = {}
-    for p in sorted(glob.glob(f"{pn.EU5_LOC}/*.yml")) + sorted(glob.glob(f"{pn.MOD_LOC}/*.yml")):
-        eu5_loc_all.update(pn.load_loc([p]))
+    dynflags = {name[5:]: [sim.text_value(t["localisation_key"]) for t in entry["text"]]
+                for name, entry in sim.flag_entries().items()}
 
     rows_out = []
     n_pass = n_review = n_fail = 0
@@ -184,11 +143,14 @@ def main():
         ix = index.get(tag, {})
         bound = ix.get("bound", "?")
         source = ix.get("source", "?")
+        # The manifest may hold another base than the index: the arms at the start.
         defkey = ix.get("defkey", "?")
+        if source != "template-EU4ctx":  # those keep EU4's own art
+            defkey = manifest.get(tag, defkey)
         problems = []
         # --- BIND identity (with per-tag evidence) ---
         evidence = []
-        eu5name_bound = eu5_names.get(bound) or mod_names_1444.get(bound) or setup1444.get(bound) or ""
+        eu5name_bound = eu5_names.get(bound) or setup1444.get(bound) or ""
         if eu5name_bound:
             evidence.append(f"eu5name='{eu5name_bound}'")
         defsrc = def_comments.get(bound)
@@ -281,33 +243,12 @@ def main():
                 problems.append(f"FLAG dynkey {k} unresolvable")
                 flag_verdict = "FAIL dynkey"
         # --- NAME ---
-        name_verdict = "ok(none)"
-        exp_entry = bindings.get(tag, (None, None))[0] is not None
-        if exp_entry and tag not in gen_names and tag in dropped_tags:
-            evidence.append(f"NAME entry all-texts-dropped in porter (bound {bindings.get(tag, (None,))[0]})")
-            exp_entry = False
-        if exp_entry and tag not in gen_names:
-            problems.append("NAME entry missing")
-            name_verdict = "FAIL missing entry"
-        elif tag in gen_names:
-            name_verdict = "ok"
-            for key in gen_names[tag]:
-                for kk in (key, key + "_ADJ"):
-                    if kk not in mod_loc and kk not in eu4_loc:
-                        problems.append(f"NAME unresolved loc {kk}")
-                        name_verdict = "FAIL loc"
-                    elif kk in mod_loc:
-                        base = kk[:-4] if kk.endswith("_ADJ") else kk
-                        if kk.endswith("_ADJ") and kk not in eu5_loc_all and eu5_loc_all.get(base) == mod_loc[kk]:
-                            pass  # documented _ADJ fallback
-                        elif kk in ("TRE_empire", "TRE_empire_ADJ"):
-                            pass  # user-directed synthesized explicit-empire rule
-                        elif eu5_loc_all.get(kk) != mod_loc[kk]:
-                            problems.append(f"NAME loc value mismatch {kk}")
-                            name_verdict = "FAIL locval"
+        name_issues = [f"NAME {p}" for p in name_problems(tag)]
+        name_verdict = "FAIL" if name_issues else "ok"
+        problems += name_issues
         verdict = "PASS"
         if problems:
-            verdict = "FAIL" if any(p.startswith("FAIL") for p in problems) else "REVIEW"
+            verdict = "FAIL" if any("FAIL" in p for p in problems) else "REVIEW"
         if verdict == "PASS": n_pass += 1
         elif verdict == "REVIEW": n_review += 1
         else: n_fail += 1
