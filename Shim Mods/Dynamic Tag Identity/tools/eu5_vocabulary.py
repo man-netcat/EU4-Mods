@@ -296,8 +296,7 @@ VARIABLES = {
 # EU5 reforms with no EU4 counterpart that name what a country is: they hold
 # for the countries that start with them.
 STARTING_REFORMS = {"margraviate", "landgraviate", "frisian_freedom_reform"}
-# Scripted triggers that mean something else in EU4, or that EU5 and EU5-1444
-# use but never define.
+# Scripted triggers that mean something else in EU4.
 SCRIPTED_TEXT = {
     # EU5 lists Barcelona, Fadrique and Urgell. The rulers of 1444 in Naples
     # and Navarre are Trastamaras in both games.
@@ -308,12 +307,6 @@ SCRIPTED_TEXT = {
     **dict.fromkeys(("coa_def_wittelsbach_dynasty_trigger",
                      "coa_def_wittelsbach_palatinate_dynasty_trigger"),
                     'OR = { dynasty = "von Wittelsbach" overlord = { dynasty = "von Wittelsbach" } }'),
-    "coa_def_spanish_cross_trigger": 'dynasty = "von Habsburg"',
-    "coa_def_SPA_is_monarchy_trigger": "exists = SPA",
-    "coa_def_danish_trigger": "primary_culture = danish",
-    "coa_def_swedish_trigger": "primary_culture = swedish",
-    "coa_def_norwegian_trigger": "primary_culture = norwegian",
-    "coa_def_SKE_trigger": "AND = { primary_culture = danish any_owned_province = { area = skaneland_area } }",
 }
 # DYNASTY_MAP joins Valois-Anjou to Valois for vanilla countries. Anjou itself
 # tells the two houses apart.

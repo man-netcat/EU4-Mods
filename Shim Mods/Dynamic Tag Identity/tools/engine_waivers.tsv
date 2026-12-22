@@ -4,6 +4,7 @@ rise_of_the_ottomans	ANJ	flag	recorded before Anjou got its own Valois arms back
 fall_of_byzantium	ANJ	flag	recorded before Anjou got its own Valois arms back (flag_exceptions.tsv); record again with capture_engine_log.sh
 eighty_years_war	LOR	name	the game has moved the capital to Barrois (187), outside the HRE; it weighs province income, which the history lacks
 thirty_years_war	LOR	name	the game has moved the capital to Barrois (187), outside the HRE; it weighs province income, which the history lacks
+spanish_succession	ENG	name	recorded before the companion mod ended the English republic in 1660; record again with capture_engine_log.sh
 spanish_succession	SHL	name	the game has moved the capital to 13, outside the HRE; it weighs province income, which the history lacks
 spanish_succession	SOF	name	no ruler in the history at this date: the game makes up a ruler and a government
 quadruple_alliance	SHL	name	the game has moved the capital to 13, outside the HRE; it weighs province income, which the history lacks

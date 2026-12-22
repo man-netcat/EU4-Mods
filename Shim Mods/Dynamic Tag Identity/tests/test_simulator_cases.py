@@ -105,6 +105,23 @@ class TestConditionalPicks(unittest.TestCase):
                 self.assertEqual(eu4_state.text_value(rulers[-1][1]["dynasty"]), dynasty)
                 self.assertEqual(self.pick(tag, dynasty=dynasty)[0], flag)
 
+    def test_ENG_commonwealth(self):
+        ireland = {375}
+        own = sim.history_ctx("ENG")["owns"]
+        self.assertEqual(self.pick("ENG", gov="republic", owns=own | ireland)[0], "ENG_commonwealth")
+        self.assertNotEqual(self.pick("ENG", owns=own | ireland)[0], "ENG_commonwealth")
+
+    def test_ENG_is_a_kingdom_again_after_1660(self):
+        """EU4's own history leaves England a republic after the Restoration."""
+        self.assertEqual(sim.history_ctx_at("ENG", (1659, 6, 1))["gov"], "republic")
+        ctx = sim.history_ctx_at("ENG", (1701, 9, 1))
+        self.assertEqual(ctx["gov"], "monarchy")
+        self.assertEqual(sim.picks("ENG", ctx)[0], "ENG")
+
+    def test_SCA_formed_by_scania(self):
+        self.assertEqual(self.pick("SCA", former_tags={"SKN"})[0], "SCA_skane")
+        self.assertEqual(self.pick("SCA", culture="danish")[0], "SCA_denmark")
+
     # --- rank tiers -------------------------------------------------
     def test_ANH_ascanian_flag_after_1458(self):
         self.assertEqual(self.pick("ANH", year=1458)[0], "ANH")

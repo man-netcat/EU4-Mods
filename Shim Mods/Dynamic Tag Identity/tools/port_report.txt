@@ -6,8 +6,6 @@ COT: coa=COT prio=10 UNMAPPED (dynasty casali_dynasty)
 COT: coa=GUB_ghibellines prio=11 UNMAPPED (dynasty casali_dynasty)
 CRN: coa=CRN_kingdom prio=4 UNMAPPED (reform celtic_traditions_reform)
 CSH: coa=CSH_dragon prio=100 UNMAPPED (is_rebel_country)
-DAN: coa=DAN_arms prio=40 has no arms in EU5
-ENG: coa=ENG_commonwealth prio=20 has no arms in EU5
 GAZ: coa=GAZ_castle prio=1 has no arms in EU5
 IMO: coa=IMO_alidosi prio=10 UNMAPPED (dynasty alidosi_dynasty)
 ITA: coa=ITA_genoa_ghibelline_pisa_milano prio=12 has no arms in EU5
@@ -48,7 +46,6 @@ RUS: coa=RUS_vyazma prio=10 UNMAPPED (never true in EU4)
 RUS: coa=RUS_yuryev_polsky prio=10 UNMAPPED (never true in EU4)
 RUS: coa=RUS_zubtsov prio=10 UNMAPPED (never true in EU4)
 SAR: coa=SAR_arborea prio=10 UNMAPPED (never true in EU4)
-SCA: coa=SCA_skane prio=18 has no arms in EU5
 SPA: coa=SPA_andorra prio=77 UNMAPPED (never true in EU4)
 SPA: coa=SPA_andorra_aragon_granada prio=67 UNMAPPED (never true in EU4)
 SPA: coa=SPA_andorra_aragon_navarre prio=59 UNMAPPED (never true in EU4)

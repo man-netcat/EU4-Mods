@@ -37,7 +37,8 @@ class TestEngineRules(unittest.TestCase):
 
     def test_government_change_drops_reforms(self):  # CGovernmentInstance::ChangeGovernment
         self.assertNotIn("ambrosian_republic", history_ctx_at("MLO", golden.DATES["a_new_world"])["reforms"])
-        self.assertEqual(history_ctx_at("ENG", golden.DATES["spanish_succession"])["gov"], "republic")
+        england = history_ctx_at("ENG", (1659, 6, 1))
+        self.assertEqual((england["gov"], england["reforms"]), ("republic", {"noble_elite_reform"}))
 
     def test_union_shares_the_ruler(self):  # InitCountry, HasSomeoneElsesRuler
         naples, aragon = history_ctx("NAP"), history_ctx("ARA")

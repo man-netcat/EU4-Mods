@@ -55,12 +55,16 @@ dti_GBR_ensign_trigger = {
 	dti_subject_of_trigger = { tag = GBR }
 }
 
+dti_own_ireland = {
+	any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } }
+}
+
 dti_GBR_ireland_trigger = {
-	OR = { any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } } any_subject_country = { any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } } } culture_group = gaelic }
+	OR = { dti_own_ireland = yes any_subject_country = { dti_own_ireland = yes } culture_group = gaelic }
 }
 
 dti_GBR_uk_trigger = {
-	any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } }
+	dti_own_ireland = yes
 	culture_group = gaelic
 }
 

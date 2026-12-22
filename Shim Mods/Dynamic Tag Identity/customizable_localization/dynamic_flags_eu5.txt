@@ -838,9 +838,10 @@ defined_text = {
 	text = {
 		localisation_key = BUR_cross_split
 		trigger = {
-		dti_discovery_age_3_trigger = yes
-		dti_habsburg_dynasty_trigger = yes
+		dti_reformation_age_4_trigger = yes
 		exists = SPA
+		SPA = { dti_american_colonies_trigger = yes }
+		SPA = { government = monarchy }
 		is_subject = no
 		}
 	}
@@ -1306,6 +1307,13 @@ defined_text = {
 	name = flag_DAN
 
 	text = {
+		localisation_key = DAN_coa
+		trigger = {
+		dti_late_absolute_monarchy_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = DAN_DAN
 		trigger = {
 		dti_early_modern_republic_trigger = yes
@@ -1403,6 +1411,14 @@ defined_text = {
 		localisation_key = ENG_revolutionary_republic
 		trigger = {
 		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = ENG_commonwealth
+		trigger = {
+		government = republic
+		dti_own_ireland = yes
 		}
 	}
 
@@ -4723,6 +4739,13 @@ defined_text = {
 		localisation_key = SCA_erik
 		trigger = {
 		dynasty = "Gryf"
+		}
+	}
+
+	text = {
+		localisation_key = SCA_skane
+		trigger = {
+		was_tag = SKN
 		}
 	}
 
