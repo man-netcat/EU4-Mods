@@ -15,7 +15,6 @@ import localisation as L
 from eu4_data import EU4_CULTURES, EU4_GROUPS
 from eu5_data import EU5_GAME, EU5_MOD, eu5_gov_class, setup_country_info
 from name_sources import bound_code, entry_code, eu4_names
-from tag_bindings import SKIP_TAGS
 
 LATIN_GROUPS = [g for g in ("latin", "french", "italian", "iberian") if g in EU4_GROUPS]
 
@@ -85,10 +84,8 @@ def _special_name(tag, plain):
     for code in dict.fromkeys(filter(None, (bound, entry, tag))):
         if code != bound:
             # The tag's own code may be another country in EU5 (KAZ is Kazakh,
-            # BAD is Baudh): it counts only when EU5-1444 has it, it shares the
-            # bound country's culture, and it is no known mismatch.
-            if code == tag and tag in SKIP_TAGS:
-                continue
+            # BAD is Baudh): it counts only when EU5-1444 has it and it shares the
+            # bound country's culture.
             if code != entry and cultures.get(code) != cultures.get(bound):
                 continue
             if code not in L.mod_loc() and code not in setup_country_info():

@@ -59,10 +59,10 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertFalse(sim.history_ctx("AVE")["owns"])
         self.assertNotIn("AVE", sim.SUBJECT_OF)
         self.assertNotIn("flag_AVE", self.flag_entries)
-        self.assertEqual(self.pick("AVE"), (self.manifest["ENG"], "Angevin Kingdom"))
+        self.assertEqual(self.pick("AVE"), ("ENG_quarterly_france_ancient", "Angevin Kingdom"))
         flags = os.path.join(HERE, "gfx", "flags")
         with open(os.path.join(flags, "AVE.tga"), "rb") as ave, open(
-                os.path.join(flags, "ENG.tga"), "rb") as eng:
+                os.path.join(flags, "ENG_quarterly_france_ancient.tga"), "rb") as eng:
             self.assertEqual(ave.read(), eng.read())
 
     def test_ANJ_anjou_flags(self):

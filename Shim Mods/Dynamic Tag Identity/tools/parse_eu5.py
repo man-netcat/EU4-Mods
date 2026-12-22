@@ -4,7 +4,7 @@
 Clausewitz text -> nested dict/list AST. Each top-level key maps to a list of
 (flag_definition dicts). REPLACE:TAG handled by caller.
 """
-import re, sys, json
+import re, sys
 from collections import OrderedDict
 
 TOKEN_RE = re.compile(r'''
@@ -20,7 +20,6 @@ COLOR_FUNCTIONS = {"rgb", "hsv", "hsv360", "hex"}
 
 def tokenize(s):
     toks = []
-    i = 0
     # strip BOM
     if s.startswith("\ufeff"):
         s = s[1:]

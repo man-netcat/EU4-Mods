@@ -483,7 +483,7 @@ def country_lists(texts):
 def library(texts=()):
     """name -> simplified conditions, from EU5's own triggers, NAMED and the
     lists of countries in the texts."""
-    import port_eu5_flags as pf
+    import trigger_translator as pf
     lib, by_id = {}, {}
     named = {f"{PREFIX}{n}_trigger": parse(t) for n, t in {**NAMED, **PARAMS}.items()}
     named[f"{PREFIX}all_pomerania_trigger"] = parse(" ".join(

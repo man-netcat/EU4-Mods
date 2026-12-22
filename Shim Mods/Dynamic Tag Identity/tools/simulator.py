@@ -9,7 +9,7 @@ from typing import NamedTuple
 import localisation as L
 import name_blocks
 from eu4_data import EU4_GAME, EU4_TAGS, HERE, HET_DIR, HISTORICAL_BOUND
-from eu4_state import (CULTURE_GROUP, EU4_RANKS, RANK_FLOORS, SETUP_RANKS, SUBJECT_OF,  # noqa: F401 (used by tests)
+from eu4_state import (CULTURE_GROUP, EU4_RANKS, RANK_FLOORS, SETUP_RANKS, SUBJECT_OF,  # noqa: F401
                        companion_countries, history_ctx, history_ctx_at, scalar, text_value)
 from parse_eu5 import parse_file
 from trigger_eval import UNKNOWN, eval_trigger  # noqa: F401

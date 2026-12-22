@@ -20,11 +20,11 @@ Run from mod root: python3 tools/apply_flag_frame.py
 """
 import glob, io, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import port_eu5_flags as pf
+from eu4_data import EU4_GAME
 from PIL import Image
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EU4 = pf.EU4_GAME
+EU4 = EU4_GAME
 FRAME_SCALE = 1.25
 
 # flag sprites: sprite -> (overlay, mask) in vanilla gfx/interface

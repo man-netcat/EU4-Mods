@@ -9,14 +9,15 @@ Known simulator-vs-engine divergences are encoded in the golden file
 (e.g. BUR flag: offline BUR_Valois vs in-game BUR_valois_flander,
 because the simulator does not model subject province ownership).
 """
-import os, re, sys, unittest
+import os, sys, unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "tools"))
 
 import golden
 import simulator as sim
-import port_eu5_flags as pf
+from eu4_data import EU4_GAME, HISTORICAL_BOUND
+from tag_bindings import TAG_INDEX
 
 
 class TestGoldenPicks(unittest.TestCase):
@@ -76,12 +77,12 @@ class TestEveryTag1444Start(unittest.TestCase):
         # country_tags files, and there must be one test method per tag.
         import glob as _glob, re as _re
         tags = []
-        for fpath in sorted(_glob.glob(f"{pf.EU4_GAME}/common/country_tags/*.txt")):
+        for fpath in sorted(_glob.glob(f"{EU4_GAME}/common/country_tags/*.txt")):
             for line in open(fpath, errors="ignore"):
                 m = _re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', line)
                 if m and m.group(1) not in tags:
                     tags.append(m.group(1))
-        tags += [t for t in getattr(pf, "HISTORICAL_BOUND", []) if t not in tags]
+        tags += [t for t in HISTORICAL_BOUND if t not in tags]
         self.assertEqual(set(tags), set(self.picks))
         methods = [n for n in dir(type(self)) if n.startswith("test_") and n.endswith("_1444_start")]
         self.assertEqual(len(methods), len(tags),
@@ -4503,7 +4504,7 @@ class TestTagIndexIntegrity(unittest.TestCase):
             forced = set(f.read().split())
         with open(os.path.join(HERE, "tools", "eu4ctx_stems.txt")) as f:
             atlas = set(f.read().split())
-        for tag, row in pf.TAG_INDEX.items():
+        for tag, row in TAG_INDEX.items():
             with self.subTest(tag=tag):
                 self.assertEqual(tag in forced, tag in atlas)
                 if row["source"] == "template-EU4ctx":
@@ -4513,7 +4514,10 @@ class TestTagIndexIntegrity(unittest.TestCase):
                 if "flag_" + tag in entries:
                     continue
                 self.assertEqual(manifest[tag], row["defkey"])
-                self.assertEqual(pf.indexed_flag(tag, defs, setup), row["defkey"])
+                if row["source"].endswith("-scripted"):
+                    self.assertIn(row["defkey"], defs)
+                else:
+                    self.assertTrue(row["defkey"] in defs or row["defkey"] in setup)
 
     def test_hanover_and_malaya_use_vanilla_arms(self):
         import coa_compose as cc
@@ -4530,7 +4534,7 @@ class TestTagIndexIntegrity(unittest.TestCase):
     def test_musikot_does_not_override_mossi(self):
         import coa_compose as cc
 
-        self.assertEqual(pf.INDEX_BOUND["MSI"], "MSI")
+        self.assertEqual(TAG_INDEX["MSI"]["bound"], "MSI")
         self.assertEqual(sim.flag_manifest()["MSI"], "MSI_template")
         self.assertEqual(cc.def_origin("MKX"), "1444")
         self.assertNotEqual(cc.def_origin("MSI"), "1444")

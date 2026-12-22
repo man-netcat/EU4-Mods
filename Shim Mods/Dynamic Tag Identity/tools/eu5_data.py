@@ -1,10 +1,10 @@
 """EU5 sources (the EU5-1444 mod wins over vanilla): setup, scripted triggers,
 ages, culture names.
 """
-import glob, os, re
+import glob, re
 
 import modpaths
-from parse_eu5 import Parser, parse_file, tokenize
+from parse_eu5 import Parser, tokenize
 
 EU5_GAME = modpaths.eu5_game()
 EU5_MOD = modpaths.eu5_1444_mod()
@@ -64,7 +64,6 @@ def load_scripted_triggers():
     (robust against odd syntax elsewhere in the files). Vanilla main_menu
     wins over vanilla in_game (the in_game copies use a different scope
     dialect); the mod overwrites both."""
-    from parse_eu5 import Parser, tokenize
     def load_paths(paths, into, overwrite):
         for p in paths:
             try:

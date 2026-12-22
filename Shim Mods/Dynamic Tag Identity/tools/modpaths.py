@@ -9,7 +9,6 @@ No absolute machine paths are hardcoded in tool code; edit paths.ini
 """
 import configparser
 import os
-import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

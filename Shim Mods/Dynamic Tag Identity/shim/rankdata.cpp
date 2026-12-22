@@ -58,7 +58,7 @@ bool RankData::govNameIs(const CString& gn, const char* key) {
 // EU5 tier for name texts. EU5 has a county tier below EU4's duchy: a country
 // is on it when EU4's own government-name picker calls it a County (common/
 // government_names: an HRE monarchy under 50 development). Every other country
-// keeps its EU4 rank. Mirrored by audit_strings.simulate_name.
+// keeps its EU4 rank. Mirrored by virtual_name_rank() in tools/simulator.py.
 int RankData::virtualNameRank(void* country, const std::string& tagStr, int eu4Rank, std::string& govNameOut) {
     const CString* gn = country ? ranks_.getGovernmentName(country) : nullptr;
     if (!gn) return eu4Rank;

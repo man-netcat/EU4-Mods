@@ -22,7 +22,8 @@ import localisation as L
 import simulator as sim
 from name_sources import eu4_names
 from verify_names import name_problems
-import port_eu5_flags as pf
+from eu5_data import EU5_GAME, EU5_MOD
+from tag_bindings import TAG_INDEX
 from PIL import Image, ImageChops, ImageStat
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,24 +59,14 @@ def overlap(a, b):
     if not A or not B: return 0.0
     return len(A & B) / min(len(A), len(B))
 
-def load_index():
-    rows = {}
-    with open(os.path.join(HERE, "tools", "tag_index.tsv")) as f:
-        hdr = f.readline().rstrip("\n").split("\t")
-        for line in f:
-            p = line.rstrip("\n").split("\t")
-            if len(p) == len(hdr):
-                rows[p[0]] = dict(zip(hdr, p))
-    return rows
-
 def main():
-    index = load_index()
+    index = TAG_INDEX
     tags = list(eu4_names().items())
     print(f"EU4 tags: {len(tags)}")
     # EU5 names: vanilla + 1444 mod (mod wins for display), setup info
     eu5_names = L.eu5_country_names()
     setup1444 = {}
-    for p in glob.glob(f"{pf.EU5_MOD}/in_game/setup/countries/*tags.info"):
+    for p in glob.glob(f"{EU5_MOD}/in_game/setup/countries/*tags.info"):
         for line in open(p, errors="ignore"):
             m = re.match(r"^([A-Z0-9]{3,})\s*-\s*(.+)$", line.strip())
             if m: setup1444[m.group(1)] = m.group(2)
@@ -83,8 +74,8 @@ def main():
     def load_def_comments():
         """code -> (source_label, comment) from EU5 vanilla + EU5-1444 CoA defs."""
         out = {}
-        files = [(p, "eu5") for p in sorted(glob.glob(f"{pf.EU5_GAME}/main_menu/common/coat_of_arms/**/*.txt", recursive=True))]
-        files += [(p, "1444") for p in sorted(glob.glob(f"{pf.EU5_MOD}/main_menu/common/coat_of_arms/**/*.txt", recursive=True))]
+        files = [(p, "eu5") for p in sorted(glob.glob(f"{EU5_GAME}/main_menu/common/coat_of_arms/**/*.txt", recursive=True))]
+        files += [(p, "1444") for p in sorted(glob.glob(f"{EU5_MOD}/main_menu/common/coat_of_arms/**/*.txt", recursive=True))]
         for path, label in files:
             lines = open(path, errors="ignore").read().splitlines()
             for i, line in enumerate(lines):
@@ -102,7 +93,7 @@ def main():
     def load_setup_entries():
         """code -> (file, comment) from EU5-1444 setup country files."""
         out = {}
-        for path in sorted(glob.glob(f"{pf.EU5_MOD}/in_game/setup/countries/*.txt")):
+        for path in sorted(glob.glob(f"{EU5_MOD}/in_game/setup/countries/*.txt")):
             for i, line in enumerate(open(path, errors="ignore")):
                 m = re.match(r"^([A-Z0-9_]{3,})\s*=\s*\{\s*(?:#\s*(.+?))?\s*$", line.rstrip("\n"))
                 if m:

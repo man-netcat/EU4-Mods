@@ -649,8 +649,16 @@ dti_subject_holds_land_trigger = {
 	any_subject_country = { tag = $tag$ }
 }
 
+dti_tamgha_trigger = {
+	OR = { primary_culture = buryat primary_culture = khalkha primary_culture = oirats primary_culture = kirgiz primary_culture = uyghur }
+}
+
 dti_tatar_trigger = {
 	OR = { primary_culture = kirgiz primary_culture = crimean }
+}
+
+dti_teutonic_order_trigger = {
+	OR = { dti_subject_of_trigger = { tag = TEU } dti_subject_of_trigger = { tag = LIV } }
 }
 
 dti_theocracy_military_order_trigger = {

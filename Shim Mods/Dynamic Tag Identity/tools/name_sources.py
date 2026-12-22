@@ -3,10 +3,10 @@ import functools, glob, os, re
 from typing import NamedTuple, Optional
 
 import localisation as L
-from eu4_data import EU4_GAME, EU4_TAGS, HET_DIR, HISTORICAL_BOUND
+from eu4_data import EU4_GAME, HET_DIR, HISTORICAL_BOUND
 from eu5_data import EU5_GAME, EU5_MOD
 from parse_eu5 import parse_file
-from tag_bindings import ACCOUNT_REMAP, SKIP_TAGS, TAG_INDEX, TAG_REMAP
+from tag_bindings import TAG_INDEX
 from trigger_translator import scalar, split_key
 
 FILES = ("countries.txt", "country_name_construction.txt", "country_ranks.txt",
@@ -80,16 +80,8 @@ def _codes_by_name():
 @functools.cache
 def entry_code(tag):
     """The EU5 country whose name entry this EU4 tag takes, or None.
-    tag_index.tsv decides; an empty `bound` there means that the EU5 country
-    with the same code is another one."""
-    bound = TAG_INDEX.get(tag, {}).get("bound", tag)
-    codes = [ACCOUNT_REMAP[tag].split("_")[0]] if tag in ACCOUNT_REMAP else []
-    if bound and bound != tag:
-        codes.append(bound.split("_")[0])
-    elif bound:
-        codes += [tag] * (tag not in SKIP_TAGS)
-        codes += [code.split("_")[0] for code, t in TAG_REMAP.items() if t == tag]
-    codes.append(_codes_by_name().get(L.norm_name(eu4_names().get(tag))))
+    tag_index.tsv decides, then the name."""
+    codes = (bound_code(tag).split("_")[0], _codes_by_name().get(L.norm_name(eu4_names().get(tag))))
     return next((c for c in codes if c in eu5_entries()), None)
 
 def bound_code(tag):

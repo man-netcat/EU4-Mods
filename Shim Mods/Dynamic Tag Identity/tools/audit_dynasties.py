@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit DYNASTY_MAP (tools/port_eu5_flags.py) against ground truth:
+"""Audit DYNASTY_MAP (tools/eu5_vocabulary.py) against ground truth:
 
 - Referenced EU5 dynasty ids: dynasty:<id> refs in EU5 + EU5-1444
   scripted_triggers, flag_definitions and customizable_localization.
@@ -25,13 +25,15 @@ Run from mod root: python3 tools/audit_dynasties.py
 """
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import port_eu5_flags as pf
+from eu4_data import EU4_GAME
+from eu5_data import EU5_GAME, EU5_MOD
+from eu5_vocabulary import DYNASTY_MAP
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EU5M = f"{pf.EU5_MOD}/main_menu/setup/1337"
-EU5V = f"{pf.EU5_GAME}/main_menu/setup/1337"
-EU4 = pf.EU4_GAME
+EU5M = f"{EU5_MOD}/main_menu/setup/1337"
+EU5V = f"{EU5_GAME}/main_menu/setup/1337"
+EU4 = EU4_GAME
 
 def parse_chars(paths):
     chars = {}
@@ -117,8 +119,8 @@ def main():
             examples[(eu5dyn, eu4dyn)].append(tag)
 
     ref = set()
-    roots = [f"{pf.EU5_GAME}/main_menu/common", f"{pf.EU5_GAME}/in_game/common",
-             f"{pf.EU5_MOD}/main_menu/common", f"{pf.EU5_MOD}/in_game/common"]
+    roots = [f"{EU5_GAME}/main_menu/common", f"{EU5_GAME}/in_game/common",
+             f"{EU5_MOD}/main_menu/common", f"{EU5_MOD}/in_game/common"]
     for root in roots:
         for p in glob.glob(root + "/**/*.txt", recursive=True):
             if any(k in p for k in ("scripted_triggers", "flag_definitions", "customizable_localization")):
@@ -131,7 +133,7 @@ def main():
     rows = []
     bad = 0
     for dyn in sorted(ref):
-        mapped = pf.DYNASTY_MAP.get(dyn, "")
+        mapped = DYNASTY_MAP.get(dyn, "")
         ev = votes.get(dyn, {})
         ev_s = ";".join(f"{k}({v})" for k, v in sorted(ev.items(), key=lambda kv: -kv[1]))
         ex = ";".join(t for k in ev for t in examples.get((dyn, k), [])[:3])

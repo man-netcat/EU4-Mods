@@ -3,6 +3,7 @@ ABB DON
 ABE SOK
 ABI ABI
 ACH ACH
+ACH_savoy ACH_savoy
 ACO ACO
 ADA ADA
 ADE TAH
@@ -71,11 +72,13 @@ ASH ASH
 ASI NDA
 ASK ASK
 ASS AHO
-AST ATR
+AST ATR_crown
 ASU ATS
 ATA ATA
 ATH ATH
 ATJ ATJ
+ATR ATR
+ATR_crown ATR_crown
 ATT AGW
 ATW ATW
 AUG AUG
@@ -99,8 +102,9 @@ BAR BAR
 BAR_valois_anjou BAR_valois_anjou
 BAR_valois_anjou_three_fleurs BAR_valois_anjou_three_fleurs
 BAV BAV
-BAV_emperor BAV_emperor
 BDA BDA
+BDE BDE
+BDE_grand_duchy BDE_grand_duchy
 BEI BEI
 BEJ BEJ
 BEL BEL_brabant
@@ -132,7 +136,6 @@ BNG BNG
 BNJ BNJ
 BNY BNY
 BOH BOH
-BOH_emperor BOH_emperor
 BOH_hungary_jagiellon BOH_hungary_jagiellon
 BOH_hussite BOH_hussite
 BOH_luxembourg BOH_luxembourg
@@ -147,13 +150,11 @@ BPR BPR
 BRA BRA
 BRA_crown BRA_crown
 BRA_crown_scepter_sword BRA_crown_scepter_sword
-BRA_emperor BRA_emperor
 BRA_hohenzollern BRA_hohenzollern
 BRA_merchant BRA_merchant
 BRA_tricolor BRA_tricolor
 BRA_wittelsbach BRA_wittelsbach
 BRB BRB
-BRB_emperor BRB_emperor
 BRB_flanders BRB_flanders
 BRB_flanders_holland BRB_flanders_holland
 BRB_flanders_limburg BRB_flanders_limburg
@@ -173,11 +174,12 @@ BRI_border_castles BRI_border_castles
 BRI_border_england BRI_border_england
 BRI_cross BRI_cross
 BRL BRL
+BRM BRM
+BRM_merchant BRM_merchant
 BRR BRR
 BRS BUS
 BRT BRT
 BRU BRU
-BRU_emperor BRU_emperor
 BRU_quarterly BRU_quarterly
 BRZ BRZ
 BSG BSG
@@ -234,7 +236,7 @@ CAN CAN
 CAN_subject CAN_subject
 CAO CHK
 CAQ CSQ
-CAS CAS_castile_leon
+CAS CAS
 CAS_castile_leon CAS_castile_leon
 CAS_leon_castile CAS_leon_castile
 CAS_muslim CAS_muslim
@@ -266,14 +268,14 @@ CHK CHK
 CHL CHL
 CHM CHM
 CHO CHC
-CHP CHP
+CHP SAN
 CHR CHR
 CHT CHT
 CHU CKC
 CHV CHV
 CHY TTS
 CIA CIA
-CIL CIL_rampant
+CIL CIL
 CIL_early CIL_early
 CIL_rampant CIL_rampant
 CIR CIR
@@ -331,7 +333,7 @@ DAH DAH
 DAI DAI
 DAL DAL
 DAM DAM
-DAN DAN_lions
+DAN DAN
 DAN_lions DAN_lions
 DAN_wittelsbach DAN_wittelsbach
 DAR DAR
@@ -364,7 +366,7 @@ EIC EIC
 EJZ HUR
 ELS ELS
 ENA ENN
-ENG ENG_quarterly_france_ancient
+ENG ENG
 ENG_capetian ENG_capetian
 ENG_lancastrian ENG_lancastrian
 ENG_monarchy ENG_monarchy
@@ -384,7 +386,7 @@ ETH ETH
 ETO ETO
 ETR ETR
 FAD FDL
-FCB_emperor FCB_emperor
+FCB FCB
 FDA FLD
 FEO FEO
 FER FER
@@ -401,7 +403,7 @@ FLO_red FLO_red
 FLY FLY
 FOI FOI
 FOX MSK
-FRA FRA
+FRA FRA_renaissance
 FRA_absolute_monarchy FRA_absolute_monarchy
 FRA_merchant FRA_merchant
 FRA_renaissance FRA_renaissance
@@ -421,7 +423,7 @@ FZA FZA
 GAL GLC
 GAM GAM
 GAZ GZK
-GBR GBR_1603
+GBR GBR
 GBR_1603 GBR_1603
 GBR_1603_SCO GBR_1603_SCO
 GBR_1603_SCO_no_ireland GBR_1603_SCO_no_ireland
@@ -467,7 +469,7 @@ GEL_julich GEL_julich
 GEN GEN
 GEN_checky GEN_checky
 GEO GEO
-GER GER_cross
+GER GER
 GER_cross GER_cross
 GER_eagle GER_eagle
 GER_tricolor_escutcheon GER_tricolor_escutcheon
@@ -512,7 +514,6 @@ GZI ZMW
 GZR GAZ
 HAB HAB
 HAB_IMPERIAL HAB_IMPERIAL
-HAB_emperor HAB_emperor
 HAD HAD
 HAI HAI
 HAI_ancient HAI_ancient
@@ -530,7 +531,6 @@ HDR KTH
 HDY HDY
 HED MEC
 HES HES
-HES_emperor HES_emperor
 HES_grand_duchy HES_grand_duchy
 HIN HIN
 HIN_bharat HIN_bharat
@@ -544,6 +544,7 @@ HOD HOD
 HOL HOL
 HOL_wittelsbach HOL_wittelsbach
 HOY HOY
+HRE HRE
 HRZ HUM
 HSA HSA
 HSC HSC
@@ -705,6 +706,7 @@ KGR KGR
 KHA IMP
 KHD KDH
 KHI KHI
+KHL KHL
 KHM KHM
 KHO TIG
 KIC KIC
@@ -746,7 +748,7 @@ KOL_civic KOL_civic
 KOL_cross KOL_cross
 KOL_revolutionary KOL_revolutionary
 KON KON
-KOR JOE
+KOR KOR
 KOR_generic KOR_generic
 KRA KRA
 KRB KUR
@@ -829,7 +831,6 @@ LUN_quarterly LUN_quarterly
 LUW LUW
 LUX LUX
 LUX_brandenburg LUX_brandenburg
-LUX_emperor LUX_emperor
 LUX_moravia LUX_moravia
 LUX_nassau LUX_nassau
 LUX_tricolor LUX_tricolor
@@ -870,7 +871,6 @@ MDA MDA
 MDI MDI
 MED MED
 MEI MEI
-MEI_emperor MEI_emperor
 MEM MEM
 MEN MEN
 MER MEW
@@ -883,6 +883,7 @@ MFL MFL
 MFY MFY
 MGD MGD
 MGE MGE
+MGE_soyombo MGE_soyombo
 MGR MGR
 MHR DHF
 MHX HXI
@@ -898,7 +899,6 @@ MJZ JNZ
 MKA MKA
 MKL MKL
 MKL_barry_bull_head MKL_barry_bull_head
-MKL_emperor MKL_emperor
 MKL_kingdom MKL_kingdom
 MKL_pomerania MKL_pomerania
 MKL_schwerin MKL_schwerin
@@ -929,6 +929,7 @@ MNA MNA
 MNG CHI_Ming
 MNI MNI
 MNI_buddhist MNI_buddhist
+MNN MNN
 MNS THO
 MOD MOD
 MOE MOE
@@ -994,7 +995,7 @@ NAV_republic NAV_republic
 NAX NAX
 NBI NUB
 NDO NDO
-NED NED_lion
+NED NED
 NED_lion NED_lion
 NED_lion_holland NED_lion_holland
 NED_republic NED_republic
@@ -1012,7 +1013,7 @@ NKO NKO
 NMB NMK
 NNG CNG
 NOG NOG
-NOL NOL_ancient
+NOL NOL
 NOL_ancient NOL_ancient
 NOL_ancient_purple NOL_ancient_purple
 NOL_kingdom NOL_kingdom
@@ -1081,7 +1082,6 @@ PAD PDB
 PAD_ghibellines PAD_ghibellines
 PAH PAH
 PAL PAL
-PAL_emperor PAL_emperor
 PAL_wittelsbach PAL_wittelsbach
 PAN JJK
 PAP PAP
@@ -1097,6 +1097,8 @@ PBH BTH
 PCH PCH
 PCJ PCJ
 PDV PAD
+PEA PEA
+PEA_modern PEA_modern
 PEG PEG
 PEN PEN
 PEO PEO
@@ -1131,6 +1133,9 @@ PLC_ruthenia_coa PLC_ruthenia_coa
 PLC_ruthenia_pomerania PLC_ruthenia_pomerania
 PLT POK
 PLW PLW
+POK POK
+POK_jagiellon POK_jagiellon
+POK_lithuanian POK_lithuanian
 POL POL
 POM POM
 POR POR
@@ -1198,7 +1203,7 @@ RIG_TEU RIG_TEU
 RIG_hansa RIG_hansa
 RJK RJK
 RJP RJP
-RMN RMN_wallachia
+RMN RMN
 RMN_moldavia RMN_moldavia
 RMN_transylvania RMN_transylvania
 RMN_wallachia RMN_wallachia
@@ -1231,8 +1236,10 @@ RYA RYA
 RYU RYU
 RZI RZI
 RZW RZW
+SAD SAD
 SAK SAK
 SAL SAL
+SAL_civic SAL_civic
 SAM SAM
 SAN SAN
 SAR SAR
@@ -1242,11 +1249,10 @@ SAV SAV
 SAV_merchant SAV_merchant
 SAX SAX
 SAX_bicolor SAX_bicolor
-SAX_emperor SAX_emperor
 SAX_tricolor SAX_tricolor
 SBA SBA
 SBP SBP
-SCA SCA_denmark
+SCA SCA
 SCA_denmark SCA_denmark
 SCA_erik SCA_erik
 SCA_norway SCA_norway
@@ -1293,6 +1299,7 @@ SLA SVN
 SLE SLE
 SLN SLN
 SLO SLO
+SLO_tricolor SLO_tricolor
 SLZ SLZ
 SMB SMB
 SMB_sultanate SMB_sultanate
@@ -1312,7 +1319,7 @@ SON SON
 SOO SOU
 SOR SOR
 SOS SOS
-SPA SPA_base
+SPA SPA
 SPA_aragon SPA_aragon
 SPA_aragon_cross SPA_aragon_cross
 SPA_aragon_granada SPA_aragon_granada
@@ -1557,6 +1564,10 @@ SWE_cross SWE_cross
 SWE_quarterly_mecklenburg SWE_quarterly_mecklenburg
 SWE_wittelsbach SWE_wittelsbach
 SWI SWI
+SXM SXM
+SXM_polish SXM_polish
+SXM_russian SXM_russian
+SXM_teutonic SXM_teutonic
 SYE SYE
 SYG SRY
 SYN SYN
@@ -1608,6 +1619,9 @@ TKG MTU
 TKI TKI
 TLA TLP
 TLC TLE
+TLE TLE
+TLE_marinid TLE_marinid
+TLE_red TLE_red
 TLG TLG
 TLX TLX
 TMB TMB
@@ -1637,6 +1651,8 @@ TRT ONW
 TRY TRY
 TSC SKR
 TSR TTE
+TTE TTE
+TTE_FIC TTE_FIC
 TTI TSU
 TTL TTL
 TTS TWS

@@ -58,9 +58,7 @@ When changing a generator: update the source script/input, rerun only affected g
 
 ## Pre-existing regressions and asset safety
 
-The Dynamic Tag Identity README (dated **2026-12-18**) reports 1110 Python tests with **42 failures** tied to uncommitted expected `HAI_wittelsbach`, `HOL_wittelsbach`, `PAL_wittelsbach` results; their source definitions existed, but ported definitions, manifest and assets were not reconciled. This is a **historical snapshot**, not an assertion of the current worktree state. Check tests and `git status` afresh. If still present, fix source → porter → targeted rendering → manifest → validated golden expectations; **never** make tests green by weakening assertions or fabricating expected outputs.
-
-The same snapshot reports flag manifest/file-count drift and an interrupted `--force` build; check `.flag_cache.json`, `tools/flag_manifest.txt`, available TGAs, and the current worktree before a mass rebuild. Cache invalidation does **not** cover all external CoA block texture changes: use cache clearing or selective `--force` after external asset updates. Preserve user-owned flag art and avoid full rebuilds without clear necessity.
+If tests fail, fix source → porter → targeted rendering → manifest → validated golden expectations; **never** make tests green by weakening assertions or fabricating expected outputs. Cache invalidation does **not** cover all external CoA block texture changes: use cache clearing or selective `--force` after external asset updates. Preserve user-owned flag art and avoid full rebuilds without clear necessity.
 
 ## Multi-shim coexistence, launch and diagnostics
 
@@ -78,9 +76,10 @@ From `Shim Mods/Dynamic Tag Identity/`:
 ```bash
 ./shim/test.sh
 python3 -m unittest discover -s tests -q
-python3 tools/verify_dynamic.py
-python3 tools/verify_mappings.py
+python3 tools/check_generated.py
+python3 tools/golden.py
 python3 tools/verify_names.py
+python3 tools/audit_all_tags.py
 ```
 
 The Python suite and verifier scripts may require local EU4/EU5/EU5-1444 game data or custom environment paths; inspect script `--help`/source first. For a targeted flag change, prefer regenerating the affected stems rather than a full forced TGA build, e.g. inspect the CLI then execute `python3 tools/port_eu5_flags.py` and `python3 tools/build_flag_tgas.py <stems>` as appropriate. For native changes, also run `./shim/build.sh` and inspect warnings/symbols; run relevant other shims' `shim/test.sh` if shared code changed. Do not assert tests are green without executing them; report exact passing/failing counts and any game-data prerequisites.
