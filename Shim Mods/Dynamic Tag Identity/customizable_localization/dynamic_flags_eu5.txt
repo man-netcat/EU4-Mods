@@ -7733,6 +7733,13 @@ defined_text = {
 	name = flag_TUS
 
 	text = {
+		localisation_key = TUS
+		trigger = {
+		OR = { dynasty = "de' Medici" AND = { has_regency = yes dynasty = "de' Medici" } }
+		}
+	}
+
+	text = {
 		localisation_key = TUS_cross
 		trigger = {
 		has_reform = revolutionary_republic
@@ -7740,7 +7747,14 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = TUS
+		localisation_key = TUS_order
+		trigger = {
+		government = republic
+		}
+	}
+
+	text = {
+		localisation_key = TUS_merchant
 	}
 
 }
