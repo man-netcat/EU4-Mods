@@ -8,7 +8,7 @@ g++ -O2 -std=c++17 -fPIC -shared -I../../shim_common -o libdynname_core.so \
     dynname_core.cpp guard.cpp engine_api.cpp config.cpp locdb.cpp \
     entries.cpp rankdata.cpp transliterate.cpp \
     flags.cpp texture_loader.cpp texmap_guard.cpp hooks.cpp trampoline.cpp patches.cpp stubs.S \
-    mapfit.cpp geometry.cpp glyph.cpp names.cpp construction.cpp \
+    mapfit.cpp geometry.cpp glyph.cpp names.cpp blocks.cpp construction.cpp \
     ../../shim_common/shim_log.cpp ../../shim_common/shim_country.cpp
 echo "built libdynname_core.so"
 nm -D libdynname_core.so | head -n 20 || true

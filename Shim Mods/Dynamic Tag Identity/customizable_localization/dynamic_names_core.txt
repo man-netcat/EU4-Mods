@@ -2710,7 +2710,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_republic_prefix
+		localisation_key = rank_empire_republic_grade
 		trigger = {
 		dti_imperial_republic_trigger = yes
 		}
@@ -2733,7 +2733,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_bishopric_prefix
+		localisation_key = rank_empire_bishopric_grade
 		trigger = {
 		government_rank = 3
 		dti_christian_theocracy_trigger = yes
@@ -2741,7 +2741,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_theocracy_dharmic_prefix
+		localisation_key = rank_empire_theocracy_dharmic_grade
 		trigger = {
 		government_rank = 3
 		dti_dharmic_theocracy_trigger = yes
@@ -2749,7 +2749,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_theocracy_prefix
+		localisation_key = rank_empire_theocracy_grade
 		trigger = {
 		dti_empire_theocracy_trigger = yes
 		}
@@ -2996,7 +2996,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_prefix
+		localisation_key = rank_empire_grade
 		trigger = {
 		government_rank = 3
 		}
@@ -3106,7 +3106,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_republic_prefix
+		localisation_key = rank_kingdom_republic_grade
 		trigger = {
 		government_rank = 2
 		government = republic
@@ -3139,7 +3139,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_bishopric_prefix
+		localisation_key = rank_kingdom_bishopric_grade
 		trigger = {
 		government_rank = 2
 		dti_christian_theocracy_trigger = yes
@@ -3147,7 +3147,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_theocracy_dharmic_prefix
+		localisation_key = rank_kingdom_theocracy_dharmic_grade
 		trigger = {
 		government_rank = 2
 		dti_dharmic_theocracy_trigger = yes
@@ -3155,7 +3155,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_theocracy_prefix
+		localisation_key = rank_kingdom_theocracy_grade
 		trigger = {
 		government_rank = 2
 		government = theocracy
@@ -3243,7 +3243,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_muslim_prefix
+		localisation_key = rank_kingdom_muslim_grade
 		trigger = {
 		government_rank = 2
 		religion_group = muslim
@@ -3299,7 +3299,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_prefix
+		localisation_key = rank_kingdom_grade
 		trigger = {
 		government_rank = 2
 		}
@@ -3385,7 +3385,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_duchy_republic_prefix
+		localisation_key = rank_duchy_republic_grade
 		trigger = {
 		government_rank = 1
 		government = republic
@@ -3393,7 +3393,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_muslim_prefix
+		localisation_key = rank_empire_muslim_grade
 		trigger = {
 		dti_empire_theocracy_trigger = yes
 		religion_group = muslim
@@ -3427,7 +3427,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_duchy_bishopric_prefix
+		localisation_key = rank_duchy_bishopric_grade
 		trigger = {
 		government_rank = 1
 		dti_christian_theocracy_trigger = yes
@@ -3435,7 +3435,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_duchy_theocracy_dharmic_prefix
+		localisation_key = rank_duchy_theocracy_dharmic_grade
 		trigger = {
 		government_rank = 1
 		dti_dharmic_theocracy_trigger = yes
@@ -3443,7 +3443,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_duchy_theocracy_prefix
+		localisation_key = rank_duchy_theocracy_grade
 		trigger = {
 		government_rank = 1
 		government = theocracy
@@ -3526,7 +3526,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_duchy_muslim_prefix
+		localisation_key = rank_duchy_muslim_grade
 		trigger = {
 		government_rank = 1
 		religion_group = muslim
@@ -3586,7 +3586,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_duchy_prefix
+		localisation_key = rank_duchy_grade
 		trigger = {
 		government_rank = 1
 		}
@@ -3627,7 +3627,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_county_republic_prefix
+		localisation_key = rank_county_republic_grade
 		trigger = {
 		dti_below_duchy_trigger = yes
 		government = republic
@@ -3661,7 +3661,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_county_bishopric_prefix
+		localisation_key = rank_county_bishopric_grade
 		trigger = {
 		dti_below_duchy_trigger = yes
 		dti_christian_theocracy_trigger = yes
@@ -3669,7 +3669,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_county_theocracy_dharmic_prefix
+		localisation_key = rank_county_theocracy_dharmic_grade
 		trigger = {
 		dti_below_duchy_trigger = yes
 		dti_dharmic_theocracy_trigger = yes
@@ -3677,7 +3677,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_county_theocracy_prefix
+		localisation_key = rank_county_theocracy_grade
 		trigger = {
 		dti_below_duchy_trigger = yes
 		government = theocracy

@@ -1,0 +1,27 @@
+# kind	inputs...	expected (shim/tests/test_main.cpp and tests/test_simulator_cases.py)
+title	Grand	grade	Republic	Grand Republic
+title	Grand	grade	Grand Republic	Grand Republic
+title	Grand	grade	Serene Republic	Serene Republic
+title	High	grade	Sheikhdom	High Sheikhdom
+title	High	grade	Holy Principality	Holy Principality
+title	Imperial	grade	Federal Republic	Federal Republic
+title	Peasant	identity	Republic	Peasant Republic
+title	Peasant	identity	Grand Republic	Grand Peasant Republic
+title	Pirate	identity	Federal Republic	Federal Pirate Republic
+title	Grand Pirate	identity	Confederacy	Grand Pirate Confederacy
+title	Grand Pirate	identity	Great Republic	Great Pirate Republic
+title	Most Serene	identity	Republic	Most Serene Republic
+title	Most Serene	identity	Serene Republic	Most Serene Republic
+title	Free	identity	Free City	Free City
+title	United	identity	United Provinces	United Provinces
+title	Theocratic	identity	Theocracy	Theocracy
+title	Theocratic	identity	Kingdom	Theocratic Kingdom
+title	Hafsid	identity	Empire	Hafsid Empire
+title		identity	Free City	Free City
+title	Great	identity		Great
+name	$PREFIX$ $ADJ$ $RANK$		Timurid	Timurid Emirate	Timurid	Timurid Emirate
+name	$PREFIX$ $ADJ$ $RANK$	Hafsid	Tunisian	Empire	Tunis	Hafsid Tunisian Empire
+name	$PREFIX$ $RANK$ of $NAME$	Grand	Aachener	Republic	Aachen	Grand Republic of Aachen
+name	$RANK$ of $NAME$		x	City	Walla Walla	City of Walla Walla
+name	$NAME$'s $RANK$		x	Realm	Osman	Osman's Realm
+name	$NAME$ $liege$		x	Realm	Osman	Osman $liege$

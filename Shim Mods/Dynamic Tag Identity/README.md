@@ -78,10 +78,13 @@ EU4-native triggers (`primary_culture`, `culture_group`, `religion`,
 `government`, `has_reform`, `capital_scope`, `tag`, ...).
 
 Scripted overrides and custom nation names take precedence over dynamic
-entries. An EU5 prefix is added to a bare title only ("High Sheikhdom",
-"Grand Republic"); a title with its own qualifier ("Holy Principality",
-"Serene Republic") or the prefix's root ("Theocratic Theocracy") goes without.
-This is read off the title (`titleTakesPrefix`), so there is no tag list.
+entries. Names are put together from blocks (`shim/blocks.cpp`, mirrored by
+`tools/name_blocks.py`). An EU5 prefix is either a **grade** (Grand, High,
+Holy, Imperial: how big) or an **identity** (Peasant, Hafsid, Most Serene:
+who); `name_blocks.py` tells them apart by their conditions and ends the key
+in `_grade` or `_prefix`. A name has one grade, keeps its identity ("Grand
+Peasant Republic") and never repeats a word. Add cases for both versions to
+`tests/name_blocks.tsv`.
 English localisation removes the automatic revolutionary prefix
 from country names and country titles. Results are cached per tag for 200 ms
 in shim memory only.

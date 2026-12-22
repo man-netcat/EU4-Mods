@@ -9,6 +9,7 @@ Usage: python3 tools/audit_strings.py
 """
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import name_blocks
 import port_eu5_names as pn
 import port_eu5_flags as pf
 
@@ -820,13 +821,6 @@ def load_name_simulator():
         return key
     return entries, loc_of, dyn_loc
 
-def title_takes_prefix(prefix, title):
-    """Mirrors shim titleTakesPrefix: a bare title takes a prefix unless
-    both share a root ("Theocratic" + "Theocracy")."""
-    prefix, title = prefix.lower(), title.strip().lower()
-    return " " not in title and not (
-        len(prefix) >= 5 and prefix[:5] == title[:5])
-
 def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     """Final constructed name for one tag under a simulator ctx.
     Extracted verbatim from main(); main() and the conditional
@@ -901,12 +895,9 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     _pfx_entry = entries.get("country_flavor_prefix")
     _pkey = entry_key(_pfx_entry, tag, ctx) if _pfx_entry else ""
     prefix_text = dyn_loc.get(_pkey, "") if _pkey else ""
-    for _ in range(4):
-        _m = re.fullmatch(r"\$([A-Za-z0-9_]+)\$", (prefix_text or "").strip())
-        if not _m: break
-        _sub = dyn_loc.get(_m.group(1)) or loc_of(_m.group(1))
-        if not _sub or _sub == prefix_text: break
-        prefix_text = _sub
+    for _ in range(4):  # nested $keys$, as in shim resolveNested
+        prefix_text = re.sub(r"\$([A-Za-z0-9_]+)\$",
+                             lambda m: dyn_loc.get(m[1]) or loc_of(m[1]), prefix_text)
     _bk = dkey if dkey else tag
     article_text = dyn_loc.get(_bk + "_THE") or loc_of(_bk + "_THE")
     if not article_text or article_text == _bk + "_THE":
@@ -948,12 +939,10 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
                 changed = True
                 i = a + len(sub)
             if not changed: break
-        if not title_takes_prefix(prefix_text, rank_text):
-            prefix_text = ""
-        text = text.replace("$NAME$", base_name).replace("$ADJ$", base_adj) \
-                   .replace("$RANK$", rank_text).replace("$PREFIX$", prefix_text) \
-                   .replace("$ARTICLE$", article_text or "")
-        text = re.sub(r"\s+", " ", text).strip()
+        _prefix, _title = name_blocks.compose_title(prefix_text, _pkey.endswith("_grade"), rank_text)
+        text = name_blocks.fill_template(text, {
+            "NAME": base_name, "ADJ": base_adj, "RANK": _title,
+            "PREFIX": _prefix, "ARTICLE": article_text or ""})
         if "$" in text:
             text = base_name  # unresolvable EU5 vars ($liege$ etc.): plain fallback
         if text and text != base_name:

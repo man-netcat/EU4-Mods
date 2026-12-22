@@ -14,6 +14,7 @@ dynname_core.cpp   composition root: Services wiring + preload init
   trampoline.cpp   HookInstaller::installHook / allocLowPage / rel32Fits
   patches.cpp      HookInstaller::applyBytePatches (ToUpper NOP, wide flag atlas)
   names.cpp        NameResolver::resolve/resolveShortName/resolveWrappedName (slot cache, throttle; UI/map/rival/header-wrapped contexts)
+  blocks.cpp       names as building blocks: one grade, every identity, no word twice
   construction.cpp NameResolver::applyConstruction (generic $NAME$/$ADJ$/$RANK$/$PREFIX$/$ARTICLE$)
   flags.cpp        FlagResolver resolution (pick, cache, sweep) + extern "C" stub helpers
   texture_loader.cpp FlagResolver::getOrCreateCustomTexture (pre-rendered TGA via engine handler)

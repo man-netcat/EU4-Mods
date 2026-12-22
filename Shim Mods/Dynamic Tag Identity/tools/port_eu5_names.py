@@ -103,8 +103,8 @@ def _construction_probe(tags):
     code: bishopric tier re-evaluation, setup-county republics and the
     military-order plain guard. The porter re-emits these cases as
     per-tag texts in the generated entries, so runtime code needs no
-    branches. Flavour prefixes need no cases: the shim reads off the
-    title whether it takes one (titleTakesPrefix)."""
+    branches. Flavour prefixes need no cases: titles are put together
+    from blocks (name_blocks.py)."""
     import audit_strings as A
     entries, loc_of, dyn_loc = A.load_name_simulator()
     rank_entry = entries.get("country_rank_name")
@@ -1419,5 +1419,6 @@ def main():
 if __name__ == "__main__":
     main()
     if "--dry-run" not in sys.argv:
-        import shared_triggers
+        import name_blocks, shared_triggers
+        name_blocks.mark_grades()
         shared_triggers.share()

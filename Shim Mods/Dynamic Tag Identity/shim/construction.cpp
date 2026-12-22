@@ -1,4 +1,5 @@
 #include "names.h"
+#include "blocks.h"
 #include "log.h"
 #include <cstdlib>
 #include <cstring>
@@ -37,8 +38,9 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
     // $PREFIX$ from the flavor-prefix entry (EU5 derived entry:
     // country_flavor_prefix = country_flavor texts with _prefix loc keys,
     // e.g. rank_kingdom_muslim_mamluk_prefix -> "$mamluk$" -> "Mamluk",
-    // rank_empire_theocracy_prefix -> "Holy").
+    // rank_empire_theocracy_grade -> "Holy").
     CString prefixText;
+    bool prefixIsGrade = false;
     // Missing _prefix loc (e.g. rank_duchy_bishopric_prefix) means empty
     // prefix in EU5's derived entry; the engine returns the key itself for
     // missing locs, which must not leak into the display name.
@@ -49,6 +51,7 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
     if (prefixEntry_) {
         CString pkey = entries_.eval(prefixEntry_, country);
         if (!pkey.empty()) prefixText = locOrEmpty(pkey);
+        prefixIsGrade = isGradeKey(pkey);
     }
     // Tier-exact flavour texts (bishoprics), county-republic
     // constructions and order identities are all encoded as per-tag texts in the generated entries
@@ -67,7 +70,6 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
     // The EU5 flavour PREFIX (dynasty adjectives: Hafsid, Nasrid,
     // Mamluk, Timurid, Sublime, Great...) is kept on top of the govname
     // rank word (so e.g. Hafsid + Empire = "Hafsid Empire of Tunis").
-    // Whether the title has room for it is read off the title below.
     // Flavour override entry (dyn_country_flavor.txt): exotic govname
     // titles (Hungarian/Czech/Slovak/...) revert to generic EU5 rank
     // words there, and Timurid prince phrases keep their EU5 rank text.
@@ -78,27 +80,12 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
     } else if (!govNameOut.empty() && !ranks_.govNameIs(govNameOut, "nogovernmentname") && !ranks_.isExoticGovName(govNameOut)) {
         rankText = govNameOut;
     }
-    // An EU5 prefix grades a bare title ("High" + "Sheikhdom"). A title
-    // that brings its own qualifier already says it ("Holy Principality",
-    // "Serene Republic", "Grand Republic", "Free City").
-    if (!titleTakesPrefix(prefixText, rankText)) prefixText.clear();
-    auto subst = [&](const char* token, const CString& val) {
-        std::string pat = std::string("$") + token + "$";
-        size_t pos = 0;
-        while ((pos = text.find(pat, pos)) != std::string::npos) {
-            text.replace(pos, pat.size(), val);
-            pos += val.size();
-        }
-    };
-    subst("NAME", baseName);
-    subst("ADJ", baseAdj);
-    subst("RANK", rankText);
-    subst("PREFIX", prefixText);
+    const TitleBlocks title = composeTitle(prefixText, prefixIsGrade, rankText);
+    CString articleText;
     // $ARTICLE$: EU5-generic via <namekey>_THE loc (e.g. PAL_THE ->
     // "$common_string_prefix_article$" -> "the" for "Palatinate of the
     // Rhine"). Resolved through the raw loc map like other nested refs.
     {
-        CString articleText;
         const std::string& bk = baseKey.empty() ? tagStr : baseKey;
         CString ak = loc_.rawLocalize(bk + "_THE");
         if (!ak.empty() && ak != bk + "_THE") articleText = loc_.resolveNested(ak);
@@ -106,15 +93,10 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
             CString ak2 = loc_.rawLocalize(tagStr + "_THE");
             if (!ak2.empty() && ak2 != tagStr + "_THE") articleText = loc_.resolveNested(ak2);
         }
-        subst("ARTICLE", articleText);
     }
-    CString out;
-    bool lastSpace = true;
-    for (char ch : text) {
-        if (ch == ' ' || ch == '\t') { if (!lastSpace) { out.push_back(' '); lastSpace = true; } }
-        else { out.push_back(ch); lastSpace = false; }
-    }
-    while (!out.empty() && out.back() == ' ') out.pop_back();
+    CString out = fillTemplate(text, {{"NAME", baseName}, {"ADJ", baseAdj},
+                                      {"PREFIX", title.prefix}, {"RANK", title.title},
+                                      {"ARTICLE", articleText}});
     // EU5-only variables ($liege$, $dali_province$, ...) cannot resolve in
     // EU4: fall back to the plain base name instead of showing "$var$".
     if (out.find('$') != std::string::npos) return CString();

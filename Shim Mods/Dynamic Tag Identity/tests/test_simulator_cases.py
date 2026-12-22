@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "tools"))
 
 import audit_strings as A
+import name_blocks as NB
 import shared_triggers as S
 import verify_all_tags as V
 
@@ -696,6 +697,58 @@ class TestConditionalPicks(unittest.TestCase):
                     self.pick(tag, gov=gov, religion=religion, rank=rank, set_reforms=set())[1]
                     .split(" of ")[0], title)
         self.assertEqual(self.pick("LUC", rank=2)[1], "Serene Republic of Lucca")
+
+    def test_name_blocks_shared_cases(self):
+        # The native tests read the same file (shim/tests/test_main.cpp).
+        with open(os.path.join(HERE, "tests", "name_blocks.tsv")) as f:
+            cases = [ln.rstrip("\n").split("\t") for ln in f if not ln.startswith("#")]
+        self.assertGreater(len(cases), 20)
+        for kind, *f in cases:
+            with self.subTest(f):
+                if kind == "title":
+                    self.assertEqual(" ".join(NB.compose_title(f[0], f[1] == "grade", f[2])).strip(), f[3])
+                else:
+                    self.assertEqual(NB.fill_template(f[0], dict(zip(("PREFIX", "ADJ", "RANK", "NAME"), f[1:5]))), f[5])
+
+    def test_every_prefix_fits_every_title(self):
+        # All prefixes x all EU4 and EU5 titles, whether or not a country
+        # has both today: no word twice, identity kept, one grade.
+        entries, loc_of, dyn_loc = self.sim
+        def text(key):
+            for _ in range(4):
+                key = re.sub(r"\$(\w+)\$", lambda m: loc_of(m[1]), key)
+            return key
+        with open(os.path.join(HERE, "customizable_localization", "dynamic_names_core.txt")) as f:
+            keys = set(re.findall(r"localisation_key = (rank_\w+_(?:prefix|grade))\b", f.read()))
+        prefixes = {(k, text(dyn_loc[k])) for k in keys if dyn_loc.get(k)}
+        with open(os.path.join(A.EU4, "common", "government_names", "00_government_names.txt"),
+                  encoding="latin-1") as f:
+            govnames = set(re.findall(r"= \"?([A-Z][A-Z_]+)\"?", f.read()))
+        titles = {loc_of(k) for k in govnames if loc_of(k) != k}
+        titles |= {text(v) for k, v in dyn_loc.items() if re.fullmatch(
+            r"rank_(county|duchy|kingdom|empire)_\w+", k) and not k.endswith(("_prefix", "_grade", "_ADJ"))}
+        self.assertGreater(len(prefixes), 40)
+        self.assertGreater(len(titles), 100)
+        for key, prefix in prefixes:
+            for title in titles:
+                name = " ".join(NB.compose_title(prefix, key.endswith("_grade"), title)).split()
+                with self.subTest(prefix=prefix, title=title):
+                    low = [w.lower() for w in name]
+                    self.assertFalse([a for a, b in zip(low, low[1:]) if a == b], name)
+                    self.assertEqual(low[-1:], title.lower().split()[-1:])
+                    if key.endswith("_grade"):
+                        self.assertIn(" ".join(name), (title, f"{prefix} {title}"))
+                    else:
+                        core = prefix.split()[-1]
+                        self.assertTrue(core.lower() in low or core[:5].lower() == low[-1][:5], name)
+
+    def test_identity_survives_a_graded_title(self):
+        self.assertEqual(self.pick("FRI", rank=1)[1].count("Republic"), 1)
+        for rank, name in ((1, "Most Serene Republic of Venice"), (2, "Most Serene Republic of Venice"),
+                           (3, "Venetian Most Serene Republic")):
+            self.assertEqual(self.pick("VEN", rank=rank)[1], name)
+        self.assertEqual(self.pick("TIM", rank=1, religion="sunni")[1], "Timurid Emirate")
+        self.assertEqual(self.pick("TIM", rank=2, religion="sunni")[1], "Timurid Sultanate")
 
     def test_KOL_rank_change_moves_bishopric_title(self):
         # KOL setup duchy (1), EU4 start kingdom (2): demoting to

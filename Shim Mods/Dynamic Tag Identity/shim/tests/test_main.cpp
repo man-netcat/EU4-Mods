@@ -2,6 +2,7 @@
 // harness (zero deps): CHECK macros count pass/fail, main() returns
 // nonzero on any failure. Run via ../test.sh from the shim dir
 // (fake VFS root ".." resolves to the mod dir).
+#include "blocks.h"
 #include "config.h"
 #include "engine_api.h"
 #include "flags.h"
@@ -17,6 +18,7 @@ extern "C" int dynflag_tagIndexGuard(void* texmap, int idx);
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <fstream>
 #include <vector>
 
 static int g_pass = 0, g_fail = 0;
@@ -254,14 +256,6 @@ static void testRankData() {
     CHECK(rd.isExoticGovName(CString("Kir\xc3\xa1lys\xc3\xa1g")));
     CHECK(!rd.isExoticGovName(CString("Kingdom")));
     CHECK(!rd.isExoticGovName(CString("Banana")));
-    // A prefix fits a bare title only.
-    CHECK(titleTakesPrefix(CString("Grand"), CString("Republic")));
-    CHECK(titleTakesPrefix(CString("High"), CString("Sheikhdom")));
-    CHECK(titleTakesPrefix(CString("Theocratic"), CString("Kingdom")));
-    CHECK(!titleTakesPrefix(CString("Theocratic"), CString("Theocracy")));
-    CHECK(!titleTakesPrefix(CString("Most Serene"), CString("Serene Republic")));
-    CHECK(!titleTakesPrefix(CString("High"), CString("Holy Principality")));
-    CHECK(!titleTakesPrefix(CString("Free"), CString("Free City")));
     // virtualFlagRank: AAC setup rank 0, EU4 start rank 1
     // (tools/setup_ranks.txt / eu4_ranks.txt): virtual = setup +
     // (live - start), dev step inert with the fake zero development.
@@ -273,7 +267,35 @@ static void testRankData() {
     CHECK(rd.virtualFlagRank(&fakeCountry, "ZZZ", 2) == 2);
 }
 
+// Cases shared with the Python simulator (tests/name_blocks.tsv).
+static void testBlocks() {
+    std::ifstream in("../tests/name_blocks.tsv");
+    std::string line;
+    int cases = 0;
+    while (std::getline(in, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        std::vector<std::string> f;
+        for (size_t a = 0;;) {
+            size_t b = line.find('\t', a);
+            f.push_back(line.substr(a, b == std::string::npos ? b : b - a));
+            if (b == std::string::npos) break;
+            a = b + 1;
+        }
+        ++cases;
+        if (f[0] == "title") {
+            TitleBlocks t = composeTitle(f[1], f[2] == "grade", f[3]);
+            CHECK_EQ_STR(fillTemplate("$PREFIX$ $RANK$", {{"PREFIX", t.prefix}, {"RANK", t.title}}), f[4]);
+        } else {
+            CHECK_EQ_STR(fillTemplate(f[1], {{"PREFIX", f[2]}, {"ADJ", f[3]}, {"RANK", f[4]}, {"NAME", f[5]}}), f[6]);
+        }
+    }
+    CHECK(cases > 20);
+    CHECK(isGradeKey("rank_kingdom_republic_grade"));
+    CHECK(!isGradeKey("rank_kingdom_pirate_republic_prefix"));
+}
+
 int main() {
+    testBlocks();
     testCountryByIndexAt();
     testConfig();
     testTransliterate();

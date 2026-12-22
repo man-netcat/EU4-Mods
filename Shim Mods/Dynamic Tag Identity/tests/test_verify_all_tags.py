@@ -4004,7 +4004,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('VDU', self.defs)
 
     def test_VEN_1444_start(self):
-        self.assertEqual(self.picks.get('VEN'), ('VEN_peace', 'Serene Republic of Venice'))
+        self.assertEqual(self.picks.get('VEN'), ('VEN_peace', 'Most Serene Republic of Venice'))
         self.assertIn('VEN_peace', self.defs)
 
     def test_VER_1444_start(self):
