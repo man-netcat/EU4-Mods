@@ -1,0 +1,151 @@
+// The name pipeline over the shipped data files, with a fake country and fake
+// entries in place of the engine's.
+#include "check.h"
+#include "names.h"
+#include <cstring>
+#include <map>
+#include <thread>
+#include <vector>
+
+using namespace dynname;
+
+namespace {
+struct FakeCountry {
+    alignas(16) char data[OFF_COUNTRY_RANK + 16] = {};
+    FakeCountry(const char* tag, int rank) {
+        TagObj t; std::memcpy(t.chars, tag, sizeof t.chars); t.index = 0;
+        std::memcpy(data + OFF_COUNTRY_TAGWORD, &t, sizeof t);
+        new (data + OFF_COUNTRY_OVERRIDEKEY) CString();
+        this->rank() = rank;
+    }
+    int& rank() { return *reinterpret_cast<int*>(data + OFF_COUNTRY_RANK); }
+};
+FakeCountry* g_country;
+CString g_govName;
+
+// entry name -> localisation key; remembers the rank the entry was read at.
+struct FakeEntries : IEntryEvaluator {
+    std::map<std::string, CString> picks;
+    std::map<std::string, int> rankSeen;
+    const void* find(const std::string& name) override {
+        auto it = picks.find(name);
+        return it == picks.end() ? nullptr : &*it;
+    }
+    CString eval(const void* entry, void*) override {
+        auto& pick = *static_cast<const std::pair<const std::string, CString>*>(entry);
+        rankSeen[pick.first] = g_country->rank();
+        return pick.second;
+    }
+};
+struct FakeLoc : ILocDb {
+    std::map<std::string, CString> texts;
+    LocDb nested;
+    FakeLoc(const LocApi& loc, ModRootProvider& root) : nested(loc, root) {}
+    CString rawLocalize(const std::string& k) override {
+        auto it = texts.find(k);
+        return it == texts.end() ? nested.rawLocalize(k) : it->second;
+    }
+    CString localized(const std::string& k) override { return rawLocalize(k); }
+    CString resolveNested(CString t) override { return nested.resolveNested(t); }
+};
+
+struct Fixture {
+    VfsApi vfs; ModRootProvider root{vfs}; LocApi locApi; FakeLoc loc{locApi, root};
+    ShimConfig config{root}; RankFloors floors{root}; CountryApi countries; RankApi rankApi;
+    RankData ranks{rankApi, countries, config, root, loc}; Transliterate translit{root};
+    MapFit mapfit{root}; FakeEntries entries;
+    explicit Fixture(FakeCountry& country) {
+        g_country = &country;
+        vfs.vfsGetLoc2 = [](const CString&) { return CString("../flag_manifest.txt"); };
+        locApi.pdxLocalize = [](const char* k, const void*, int) { return CString(k); };
+        countries.countryByIndex = [](int, int*) -> void* { return g_country->data; };
+        countries.shouldUseCustom = [](const void*) { return false; };
+        countries.isRevolutionary = [](const void*) { return false; };
+        rankApi.getGovernmentName = [](const void*) -> const CString* { return &g_govName; };
+        g_govName = "nogovernmentname";
+        loc.texts = {{"FRA", "France"}, {"FRA_ADJ", "French"}, {"COUNTY", "County"}};
+    }
+    CString name(NameForm form) {
+        NameResolver names(countries, loc, entries, config, floors, ranks, translit, mapfit);
+        TagObj t = tagOf(g_country->data);
+        const CString* s = names.resolve(&t, form);
+        return s ? *s : CString("(vanilla)");
+    }
+};
+} // namespace
+
+void testNames() {
+    // Without map geometry a duchy is labelled, a kingdom shows its full name.
+    FakeCountry country("FRA", 1);
+    Fixture f(country);
+    f.entries.picks = {{"country_name_construction", "country_name_construction_prefix_rank_of_name"},
+                       {"country_rank_name", "rank_duchy"}};
+    CHECK_EQ_STR(f.name(NameForm::Full), "Duchy of France");
+    CHECK_EQ_STR(f.name(NameForm::Map), "France");
+    CHECK_EQ_STR(f.name(NameForm::Short), "France");
+    country.rank() = 2;
+    f.entries.picks["country_rank_name"] = "rank_kingdom";
+    CHECK_EQ_STR(f.name(NameForm::Map), "Kingdom of France");
+    CHECK_EQ_STR(f.name(NameForm::Adjective), "French");
+    country.rank() = 1;
+
+    // EU5's own map label: "<construction>_map".
+    f.entries.picks["country_name_construction"] =
+        "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank";
+    f.entries.picks["country_flavor_prefix"] = "test_prefix";
+    f.loc.texts["test_prefix"] = "United";
+    CHECK_EQ_STR(f.name(NameForm::Full), "United Kingdom of France");
+    CHECK_EQ_STR(f.name(NameForm::Map), "United Kingdom");
+    CHECK_EQ_STR(f.name(NameForm::Short), "France");
+    // A label that only EU5 could fill falls back to the base name.
+    f.entries.picks["country_name_construction"] = "test_construction";
+    f.loc.texts["test_construction"] = "$RANK$ of $NAME$";
+    f.loc.texts["test_construction_map"] = "$liege$";
+    CHECK_EQ_STR(f.name(NameForm::Map), "France");
+    // So does a construction without one.
+    f.loc.texts.erase("test_construction_map");
+    CHECK_EQ_STR(f.name(NameForm::Map), "France");
+
+    // Title word: flavour title, then EU4's, then EU5's rank word.
+    g_govName = "Archduchy";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Archduchy of France");
+    f.entries.picks["country_flavor"] = "rank_kingdom";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Kingdom of France");
+    f.entries.picks.erase("country_flavor");
+
+    // An EU4 County is EU5's county tier while its texts are picked, and the
+    // country keeps its rank.
+    g_govName = "County";
+    CHECK_EQ_STR(f.name(NameForm::Full), "County of France");
+    CHECK(f.entries.rankSeen["country_name_construction"] == 0);
+    CHECK(country.rank() == 1);
+
+    // Nothing dynamic: the engine's name stays.
+    f.entries.picks.clear();
+    CHECK_EQ_STR(f.name(NameForm::Full), "(vanilla)");
+}
+
+void testLiveRank() {
+    FakeCountry country("FRA", 2);
+    {
+        LiveRank rank(country.data);
+        rank.set(0);
+        CHECK(country.rank() == 0);
+        CHECK(rank.actual() == 2);
+    }
+    CHECK(country.rank() == 2);
+    // Names and flags on two threads never take the other's rank for the real one.
+    int wrong[2] = {0, 0};
+    std::vector<std::thread> threads;
+    for (int id = 0; id < 2; ++id)
+        threads.emplace_back([&, id] {
+            for (int i = 0; i < 20000; ++i) {
+                LiveRank rank(country.data);
+                if (rank.actual() != 2) ++wrong[id];
+                rank.set(id);
+            }
+        });
+    for (auto& t : threads) t.join();
+    CHECK(wrong[0] == 0 && wrong[1] == 0);
+    CHECK(country.rank() == 2);
+}

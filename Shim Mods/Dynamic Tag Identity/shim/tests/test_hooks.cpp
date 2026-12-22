@@ -1,0 +1,155 @@
+// The code writer on a function of our own, and the hook tables against the
+// real game binary.
+#include "check.h"
+#include "hooks.h"
+#include <cstdlib>
+#include <cstring>
+#include <cxxabi.h>
+#include <elf.h>
+#include <fstream>
+#include <iterator>
+#include <map>
+#include <sys/mman.h>
+
+using namespace dynname;
+
+namespace {
+int (*g_original)(int);
+int hookedAddOne(int x) { return 100 * g_original(x); }
+} // namespace
+
+void testCodeWriter() {
+    // push rbx; pop rbx; mov eax,edi; inc eax; ret  -- across a page boundary
+    const Bytes prologue = {0x53, 0x5b, 0x89, 0xf8, 0xff, 0xc0};
+    auto* mem = static_cast<unsigned char*>(mmap(nullptr, 3 * 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
+                                                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_32BIT, -1, 0));
+    CHECK(mem != MAP_FAILED);
+    unsigned char* code = mem + 2 * 4096 - 3;
+    std::memcpy(code, prologue.data(), prologue.size());
+    code[prologue.size()] = 0xc3;
+    auto addOne = reinterpret_cast<int (*)(int)>(code);
+    CHECK(addOne(4) == 5);
+
+    CodeWriter writer;
+    HookSpec hook{"addOne", (uintptr_t)code, prologue, reinterpret_cast<void*>(&hookedAddOne),
+                  reinterpret_cast<void**>(&g_original)};
+    HookSpec wrong = hook;
+    wrong.prologue[0] = 0x55;
+    CHECK(!writer.install(wrong));
+    CHECK(addOne(4) == 5);
+    CHECK(writer.install(hook));
+    CHECK(addOne(4) == 500);
+    CHECK(g_original(4) == 5);
+
+    // Patches of one group happen together or not at all.
+    unsigned char* data = mem + 64;
+    data[0] = 1; data[1] = 2;
+    const uintptr_t at = (uintptr_t)data;
+    CHECK(!CodeWriter::apply({{"a", at, {1}, {9}}, {"b", at + 1, {7}, {9}}}));
+    CHECK(data[0] == 1 && data[1] == 2);
+    CHECK(CodeWriter::apply({{"a", at, {1}, {9}}, {"b", at + 1, {2}, {8}}}));
+    CHECK(data[0] == 9 && data[1] == 8);
+    munmap(mem, 3 * 4096);
+}
+
+namespace {
+struct Binary {
+    std::string bytes;
+    std::multimap<uintptr_t, std::string> symbols;
+
+    explicit Binary(const std::string& path) {
+        std::ifstream in(path, std::ios::binary);
+        bytes.assign(std::istreambuf_iterator<char>(in), {});
+        if (bytes.empty()) return;
+        const auto* sections = at<Elf64_Shdr>(header().e_shoff);
+        for (int i = 0; i < header().e_shnum; ++i) {
+            if (sections[i].sh_type != SHT_SYMTAB) continue;
+            const char* names = &bytes[sections[sections[i].sh_link].sh_offset];
+            const auto* sym = at<Elf64_Sym>(sections[i].sh_offset);
+            for (size_t n = sections[i].sh_size / sizeof *sym; n--; ++sym)
+                if (sym->st_value) symbols.emplace(sym->st_value, names + sym->st_name);
+        }
+    }
+    template <typename T> const T* at(size_t offset) const { return reinterpret_cast<const T*>(&bytes[offset]); }
+    const Elf64_Ehdr& header() const { return *at<Elf64_Ehdr>(0); }
+    const unsigned char* code(uintptr_t address) const {
+        const auto* segment = at<Elf64_Phdr>(header().e_phoff);
+        for (int i = 0; i < header().e_phnum; ++i, ++segment)
+            if (segment->p_type == PT_LOAD && address >= segment->p_vaddr &&
+                address < segment->p_vaddr + segment->p_filesz)
+                return at<unsigned char>(address - segment->p_vaddr + segment->p_offset);
+        return nullptr;
+    }
+    bool has(uintptr_t address, const Bytes& expected) const {
+        const unsigned char* p = code(address);
+        return p && std::memcmp(p, expected.data(), expected.size()) == 0;
+    }
+    bool named(uintptr_t address, const std::string& name) const {
+        auto range = symbols.equal_range(address);
+        for (auto it = range.first; it != range.second; ++it) {
+            char* plain = abi::__cxa_demangle(it->second.c_str(), nullptr, nullptr, nullptr);
+            const std::string symbol = plain ? plain : it->second;
+            std::free(plain);
+            if (symbol == name || symbol.compare(0, name.size() + 1, name + "(") == 0) return true;
+        }
+        return false;
+    }
+    // The call that returns to this address goes to that function.
+    bool returnsFrom(uintptr_t address, uintptr_t function) const {
+        const unsigned char* p = code(address - 5);
+        int32_t rel = 0;
+        if (!p || *p != 0xe8) return false;
+        std::memcpy(&rel, p + 1, sizeof rel);
+        return address + rel == function;
+    }
+};
+} // namespace
+
+void testGameBinary() {
+    const char* game = std::getenv("EU4_GAME");
+    const Binary eu4(std::string(game ? game : "") + "/eu4");
+    if (eu4.bytes.empty()) {
+        std::printf("game binary checks: SKIPPED (no $EU4_GAME/eu4)\n");
+        return;
+    }
+    FlagStubState stub;
+    auto hooks = nameHooks();
+    for (auto& h : flagHooks(stub)) hooks.push_back(h);
+    hooks.push_back(interfaceFlagHook());
+    for (const HookSpec& h : hooks) {
+        if (!eu4.has(h.target, h.prologue)) std::fprintf(stderr, "prologue: %s\n", h.name);
+        CHECK(eu4.has(h.target, h.prologue));
+        CHECK(eu4.named(h.target, h.name));
+    }
+    auto patches = wideFlagAtlasPatches();
+    patches.push_back(mapNameCasePatch());
+    for (const BytePatch& p : patches) CHECK(eu4.has(p.address, p.expected));
+
+    const std::pair<uintptr_t, const char*> called[] = {
+        {ADDR_InstantTextBox_ChangeString, "CInstantTextBox::ChangeString"},
+        {ADDR_GetLocKey, "CCustomizableLocalisation::GetLocalisationKey"},
+        {ADDR_ScopeCtor, "CEventScope::CEventScope"},
+        {ADDR_ScopeDtor, "CEventScope::~CEventScope"},
+        {ADDR_ScopeSetTag, "CEventScope::SetCountryTag"},
+        {ADDR_PdxLocalize, "PdxLocalizeAndReplace"},
+        {ADDR_ShouldUseCustom, "CCountry::ShouldUseCustomName"},
+        {ADDR_IsRevolutionary, "CCountry::IsRevolutionary"},
+        {ADDR_GetGovernmentName, "CCountry::GetGovernmentName"},
+        {ADDR_VFSGetLoc2, "VFSGetFileLocation"},
+        {ADDR_AddTexture, "CTextureHandler::AddTexture"},
+        {ADDR_GetTextureByIdx, "CTextureHandler::GetTexture"},
+        {ADDR_CountryDBInst, "CCountryDataBase::_pInstance"},
+        {ADDR_GameStateInst, "CCurrentGameState::_pInstance"},
+        {ADDR_CustLocDBInst, "CCustomizableLocalisationDatabase::_pInstance"},
+        {ADDR_MapNameModeBegin, "CEU3GraphicalMap::SetMapNameMode"},
+        {ADDR_MapNameModeEnd, "CEU3GraphicalMap::PostRender"},
+        {ADDR_PossibleRivalEntryCtor, "CPossibleRivalEntry::CPossibleRivalEntry"},
+        {ADDR_PossibleRivalEntryCtorEnd, "CPossibleRivalEntry::Disable"}};
+    for (const auto& [address, name] : called) {
+        if (!eu4.named(address, name)) std::fprintf(stderr, "symbol: %s\n", name);
+        CHECK(eu4.named(address, name));
+    }
+    CHECK(eu4.returnsFrom(ADDR_LabelNationNameCallRet, ADDR_GetName));
+    for (uintptr_t ret : {ADDR_BitmapFlagCustomRet, ADDR_BitmapParentFlagCustomRet, ADDR_CountryButtonFlagCustomRet})
+        CHECK(eu4.returnsFrom(ret, ADDR_ShouldRenderCustomFlag));
+}

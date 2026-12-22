@@ -55,37 +55,17 @@ bool RankData::govNameIs(const CString& gn, const char* key) {
     return gn == it->second || gn == CString(key);
 }
 
-// Virtual EU5 rank for name rank texts. County-ness is decided by
-// EU4's OWN government-name selection, asked directly in-game: the
-// engine picks a definition by its triggers in
-// common/government_names/01_government_names.txt (hre_county:
-// monarchy_mechanic + is_part_of_hre + NOT total_development = 50) and
-// returns the rank loc key for the country's current EU4 rank. If that
-// key is COUNTY, the virtual rank demotes to EU5 county (0) so EU5
-// county flavour titles fire; otherwise the EU4 rank passes through.
-// Mirrored in the offline simulator (audit_strings.simulate_name via
-// eu4_govname_key, which replays the same picker over EU4 ctx data).
+// EU5 tier for name texts. EU5 has a county tier below EU4's duchy: a country
+// is on it when EU4's own government-name picker calls it a County (common/
+// government_names: an HRE monarchy under 50 development). Every other country
+// keeps its EU4 rank. Mirrored by audit_strings.simulate_name.
 int RankData::virtualNameRank(void* country, const std::string& tagStr, int eu4Rank, std::string& govNameOut) {
-    if (!country) return eu4Rank;
-    // Ask the engine directly, for every title: CCountry::
-    // GetGovernmentName evaluates EU4's government_names triggers
-    // (hre_county, feudal defaults, culture/gov-specific defs) for the
-    // country's current rank and returns the LOCALIZED title string
-    // ("County", "Duchy", "Kingdom", ...). County-tier key at EU4
-    // rank 1 demotes to EU5 county (0); KINGDOM/EMPIRE keys confirm
-    // tiers 2/3; everything else passes the EU4 rank through.
-    const CString* gn = ranks_.getGovernmentName(country);
+    const CString* gn = country ? ranks_.getGovernmentName(country) : nullptr;
     if (!gn) return eu4Rank;
     govNameOut = *gn;
     if (getenv("DYN_DEBUG_RANK"))
         logline("rankdebug %s eu4Rank=%d govname=%s", tagStr.c_str(), eu4Rank, gn->c_str());
-    // County tier is EU4's hre_county trigger (dev < 50 inside it):
-    // engine govname COUNTY at EU4 rank 1 -> virtual EU5 county (0).
-    // Comparisons go through govNameIs (engine-localized govname keys).
-    if (eu4Rank == 1 && govNameIs(*gn, "COUNTY")) return 0;
-    if (govNameIs(*gn, "KINGDOM")) return 2;
-    if (govNameIs(*gn, "EMPIRE")) return 3;
-    return eu4Rank;
+    return eu4Rank == 1 && govNameIs(*gn, "COUNTY") ? 0 : eu4Rank;
 }
 
 int RankData::virtualFlagRank(void* country, const std::string& tagStr, int eu4Rank) {

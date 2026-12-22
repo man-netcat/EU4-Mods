@@ -1,10 +1,12 @@
 #!/bin/sh
-# Build and run the dynname shim's native unit tests (pure logic
-# only; engine-facing hooks/stubs are exercised live in-game).
+# Build and run the shim's native tests: everything that needs no running
+# game. With EU4_GAME set they also check all addresses and code bytes
+# against the real binary.
 set -eu
 cd "$(dirname "$0")"
-g++ -O2 -std=c++17 -I. -I../../shim_common -o /tmp/opencode/test_dynname_core \
-    tests/test_main.cpp config.cpp locdb.cpp rankdata.cpp transliterate.cpp \
-    engine_api.cpp texmap_guard.cpp flags.cpp texture_loader.cpp guard.cpp blocks.cpp \
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+g++ -O2 -std=c++17 -Wall -Wextra -pthread -I. -I../../shim_common -o "$out/test" \
+    tests/*.cpp $(ls *.cpp | grep -v '^dynname_core.cpp$') stubs.S \
     ../../shim_common/shim_log.cpp ../../shim_common/shim_country.cpp
-/tmp/opencode/test_dynname_core
+"$out/test"

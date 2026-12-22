@@ -10,21 +10,8 @@
 #include <unistd.h>
 
 namespace dynname {
-namespace {
-// MapFit implementation (see mapfit.h).
-// The map label choice (full title vs plain base name) is based on how
-// large the rendered text would be against the country's actual map
-// footprint, mirroring the engine's own sizing in
-// CGenerateNamesWork::AddNameArea (text scaled to the blob's principal
-// axis, height limited by its average thickness). Geometry comes from
-// the game's map/provinces.bmp + definition.csv (per-province pixel
-// bbox/count and border adjacency); the owned blob is the largest
-// connected component of the tag's provinces, re-derived from live
-// province owners (cached 2 s). Text width uses glyph advances and
-// kerning from the shipped gfx/fonts/Mapfont.fnt at native size.
-
-
-} // namespace
+// Largest connected part (by pixels) of the tag's provinces, from the live
+// owners: the size of its box and its pixel count.
 bool MapFit::blobStatForTag(int tagIdx, int& bwOut, int& bhOut, long& pxOut) {
     ensureGeometryLoaded();
     if (!geomOk_) return false;

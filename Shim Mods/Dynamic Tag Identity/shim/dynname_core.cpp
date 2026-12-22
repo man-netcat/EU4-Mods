@@ -6,8 +6,9 @@
 // flags, hooks) over the EngineApi anti-corruption layer.
 //
 // Key design constraints (reverse-engineered from the eu4 binary):
-//  - Never writes game state (no SetNameOverrideKey): returns references to
-//    shim-owned per-tag CString slots. Presentation-only => MP-safe.
+//  - Leaves the game state as it was (no SetNameOverrideKey): returns
+//    references to shim-owned strings. Presentation-only => MP-safe. Only the
+//    rank field changes while a country's conditions are read (live_rank.h).
 //  - Vanilla precedence preserved below script override: explicit
 //    override_country_name, custom (CN) names and revolutionary names win
 //    by returning the original function's result untouched.
@@ -58,8 +59,7 @@ __attribute__((constructor)) static void init() {
         static dynname::Services svc;
         dynname::dynflag_runtimePtr = &svc.runtime;
         svc.runtime.flags = &svc.flags;
-        dynname::HookInstaller installer(svc.runtime, svc.names, svc.flags);
-        installer.installAll(exe);
+        dynname::installAll(exe, svc.runtime, svc.names, svc.flags);
     } catch (...) {
         logline("init: exception during service setup (shim inactive)");
     }

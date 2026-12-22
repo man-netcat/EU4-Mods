@@ -10,12 +10,12 @@ the C++ is a generic evaluator over that data.
 
 ```
 dynname_core.cpp   composition root: Services wiring + preload init
-  hooks.cpp        hook wrappers (GetName/GetAdjective/NeedsUpdate) + installAll orchestration
-  trampoline.cpp   HookInstaller::installHook / allocLowPage / rel32Fits
-  patches.cpp      HookInstaller::applyBytePatches (ToUpper NOP, wide flag atlas)
-  names.cpp        NameResolver::resolve/resolveShortName/resolveWrappedName (slot cache, throttle; UI/map/rival/header-wrapped contexts)
+  hooks.cpp        hook wrappers, the table of hooks (nameHooks/flagHooks/interfaceFlagHook), installAll
+  trampoline.cpp   CodeWriter: writes hooks and byte patches, each completely or not at all
+  patches.cpp      tables of byte patches (map-name case, wide flag atlas)
+  names.cpp        NameResolver::resolve(tag, NameForm): full, adjective, map, short and header forms (slot cache, throttle)
   blocks.cpp       names as building blocks: one grade, every identity, no word twice
-  construction.cpp NameResolver::applyConstruction (generic $NAME$/$ADJ$/$RANK$/$PREFIX$/$ARTICLE$)
+  construction.cpp NameResolver::construct: the title and its map label, both from EU5 templates ($NAME$/$ADJ$/$RANK$/$PREFIX$/$ARTICLE$)
   flags.cpp        FlagResolver resolution (pick, cache, sweep) + extern "C" stub helpers
   texture_loader.cpp FlagResolver::getOrCreateCustomTexture (pre-rendered TGA via engine handler)
   texmap_guard.cpp dynflag_arr30Ok/arr0Ok/tagIndexGuard (mincore probes for stub tail-jumps)
@@ -30,6 +30,7 @@ dynname_core.cpp   composition root: Services wiring + preload init
   transliterate.cpp Transliterate (wide codepoints -> latin-1/table)
   modroot.h        ModRootProvider: lazy VFS mod-root discovery (header-only)
   engine_api.h     ALL engine addresses/offsets + domain facades (see below)
+  live_rank.h      LiveRank: the rank field while conditions are evaluated at an EU5 tier
   guard.h          HookGuard thread_local reentrancy flags + RAII Scope (save/restore)
   types.h          TagObj/tagWord + shared CString alias (shim_common)
 ```
@@ -78,9 +79,15 @@ country shields and inline flags. The map binds its flag atlas separately.
 
 ## State, locking, loading
 
-- Each module owns its caches and its `std::mutex`; no shared lock object
-  is passed around. Lock order (only nesting that occurs):
-  resolver → RankData/LocDb/MapFit internals. Loaders are thread-safe via
+- Each module owns its caches and its `std::mutex`. Lock order (only nesting
+  that occurs): resolver → `LiveRank` → RankData/LocDb/MapFit internals.
+- `LiveRank` holds the one lock around the country's rank field. EU5
+  conditions are read at a virtual rank, names and flags on different
+  threads; without a common lock one would save and restore the other's
+  virtual rank. Never touch `OFF_COUNTRY_RANK` anywhere else.
+- `GetName` returns a reference that the engine keeps, so every shown name is
+  interned: a returned string is never changed or freed.
+- Loaders are thread-safe via
   their own mutex + uniform load-once-when-ready semantics: attempt load,
   stay unloaded (built-in defaults) while the mod root/files aren't
   ready, retry on next use, log once per dataset when it lands.
@@ -93,6 +100,14 @@ country shields and inline flags. The map binds its flag atlas separately.
   tags absent from setup_ranks.txt/eu4_ranks.txt pass through. Pinned
   by native tests.
 
+## Names on the map
+
+EU5 has two texts per construction: `country_name_construction` picks the
+title and `<key>_map` labels the map ("$NAME$", "$PREFIX$ $RANK$" for Great
+Britain, "Great $NAME$" for Perm). The shim shows the full title where the
+country is large enough to read it (`map_min_scale`) and EU5's label
+elsewhere. A very high `map_min_scale` gives EU5's behaviour everywhere.
+
 ## Extending
 
 - **New name/flag rule**: it's data, not code — add triggers/texts to the
@@ -103,19 +118,18 @@ country shields and inline flags. The map binds its flag atlas separately.
 - **New engine function**: add the address constant + typedef + facade
   member to `engine_api.h` (and `shim_common` if both shims need it);
   inject the facade into the consuming module's constructor.
-- **New hook**: wrapper in `hooks.cpp` (with the exception firewall),
-  registration in `HookInstaller::installAll` via `installHook` with a
-  trampoline page from `allocLowPage`.
+- **New hook**: wrapper in `hooks.cpp` (with the exception firewall) and a
+  `HookSpec` in its table; **new patch**: a `BytePatch` in `patches.cpp`.
+  The tests check both tables against the game binary.
 
 ## Tests
 
-- `shim/test.sh` — native unit tests for pure logic (config parsing,
-  transliteration, rank translation incl. the Q14 pin, texmap guards,
-  country walk) with fake facades. Zero dependencies.
-- Python suite in `../tests/` (1110 tests at 2026-12-18: 24 bookmark, 75
-  simulator, 1011 tag-verification) mirrors resolution over the same
-  generated data files; golden picks must not drift under refactors.
-  Current uncommitted HAI/HOL/PAL Wittelsbach expectations fail until the
-  flag porter and golden files are reconciled.
+- `shim/test.sh` — native tests with fake facades: config, transliteration,
+  virtual ranks, name forms and map labels, flag textures, `LiveRank` under
+  two threads, the code writer on a function of its own. With `EU4_GAME` set
+  they also check every hook, patch, function address and return address
+  against the real `eu4` binary and its symbol table.
+- Python suite in `../tests/` mirrors resolution over the same generated data
+  files; golden picks must not drift under refactors.
 - Live verification is by launch-log inspection (never screenshots);
   the user operates the game manually.

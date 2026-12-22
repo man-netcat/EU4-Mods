@@ -1,12 +1,11 @@
 #include "flags.h"
 #include "guard.h"
+#include "live_rank.h"
 #include "log.h"
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <sstream>
-#include <sys/mman.h>
-#include <atomic>
 
 extern "C" int dynflag_arr0Ok(void* texmap, int idx);
 extern "C" int dynflag_arr30Ok(void* texmap, int idx);
@@ -57,13 +56,8 @@ bool FlagResolver::hasAtlasFlag(void* texmap, int tagIdx) const {
 std::string FlagResolver::evaluateFlagEntry(void* country, const std::string& tag, const std::string& entryName) {
     const void* entry = entries_.find(config_.str("flag_entry_prefix", "flag_") + entryName);
     if (!entry) return {};
-    int& rank = *reinterpret_cast<int*>(static_cast<char*>(country) + OFF_COUNTRY_RANK);
-    struct RestoreRank {
-        int& field;
-        int saved;
-        ~RestoreRank() { field = saved; }
-    } restore{rank, rank};
-    rank = ranks_.virtualFlagRank(country, tag, rank);
+    LiveRank rank(country);
+    rank.set(ranks_.virtualFlagRank(country, tag, rank.actual()));
     HookGuard::Scope guard(HookGuard::inFlagHook);
     return entries_.eval(entry, country);
 }
@@ -86,13 +80,11 @@ std::string FlagResolver::revolutionaryKeyLocked(void* country, const std::strin
 bool FlagResolver::hasRevolutionaryOverride(void* country) {
     if (!country || HookGuard::inFlagHook || HookGuard::inHook || !countries_.isRevolutionary(country))
         return false;
-    char tag[5]{};
-    std::memcpy(tag, static_cast<char*>(country) + OFF_COUNTRY_TAGWORD, 4);
     std::lock_guard<std::mutex> lock(mu_);
-    return !revolutionaryKeyLocked(country, tag).empty();
+    return !revolutionaryKeyLocked(country, tagString(tagOf(country))).empty();
 }
 
-// Caller must hold g_mu (see resolveFlag wrapper below).
+// Caller holds mu_ (see resolveWithLock).
 FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx, bool interfaceFlag) {
     runtime_.stub.tex = nullptr;
     runtime_.stub.fake = -1;
@@ -100,7 +92,6 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx,
     ResolvedFlag r;
     if (HookGuard::inFlagHook || HookGuard::inHook || tagIdx < 0) return r;
     ensureLoaded();
-    if (slots_.capacity() < 8192) slots_.reserve(8192);
     if ((size_t)tagIdx >= slots_.size()) slots_.resize(tagIdx + 1);
     Slot& slot = slots_[tagIdx];
     void* country = countries_.countryByIndex(tagIdx, nullptr);
@@ -126,9 +117,8 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx,
         runtime_.stub.packed = rr.packed;
         return rr;
     };
-    char tagbuf[5] = {0, 0, 0, 0, 0};
-    memcpy(tagbuf, (char*)country + OFF_COUNTRY_TAGWORD, 4);
-    std::string tagStr(tagbuf);
+    const std::string tagStr = tagString(tagOf(country));
+    const int rank = LiveRank(country).actual();
 
     std::string dynKey;
     if (!revolutionary) dynKey = evaluateFlagEntry(country, tagStr, tagStr);
@@ -137,7 +127,7 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx,
         static std::set<std::string> s_dumped;
         if (!s_dumped.count(tagStr)) {
             s_dumped.insert(tagStr);
-            logline("rank-dump: %s %d", tagStr.c_str(), *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK));
+            logline("rank-dump: %s %d", tagStr.c_str(), rank);
         }
     }
     // Pre-rendered files first: a variant dynKey loads its own per-def
@@ -157,7 +147,6 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx,
         else if (manifest_.count(tagStr)) want = tagStr;
         else if (!dynKey.empty() && dynKey != tagStr) want = dynKey;
     }
-    int rank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
     // The wide disc atlas already holds the tag-stem artwork for base picks.
     // Use the texture handler for variants, or when that atlas cell is missing.
     if (wideAtlasReady_ && want == tagStr && hasAtlasFlag(texmap, tagIdx) && dynflag_arr30Ok(texmap, tagIdx)) {

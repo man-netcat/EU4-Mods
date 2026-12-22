@@ -1340,6 +1340,11 @@ def main(probe=None):
                 v = eu5_loc[key].replace("\\", "\\\\").replace('"', '\\"')
                 loc_lines.append(f' {k}:0 "{v}"')
                 nloc += 1
+        # EU5 labels the map with "<construction>_map" (entry
+        # country_name_construction_map, derived with suffix = "_map").
+        if key.startswith("country_name_") and key + "_map" in eu5_loc:
+            loc_lines.append(f' {key}_map:0 "{eu5_loc[key + "_map"]}"')
+            nloc += 1
     # EU5 article keys: <namekey>_THE -> "$common_string_prefix_article$"
     # for name keys that take "the" (PAL_THE -> "the Rhine").
     emitted_so_far = {ln.split(":")[0].strip() for ln in loc_lines[1:]}

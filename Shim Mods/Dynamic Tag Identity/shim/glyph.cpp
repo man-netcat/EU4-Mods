@@ -63,8 +63,4 @@ long MapFit::textWidthNative(const CString& s) {
     return w;
 }
 
-
-// Largest connected component (by pixels) of the tag's owned provinces:
-// bbox size + pixel count. False when geometry/owners unavailable.
-
 } // namespace dynname

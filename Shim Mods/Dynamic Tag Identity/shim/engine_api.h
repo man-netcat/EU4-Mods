@@ -79,6 +79,14 @@ inline constexpr size_t OFF_COUNTRY_RANK         = 0x2838; // government rank fi
 inline constexpr size_t OFF_DB_COUNTRIES         = 0xf8;   // CCountry** array
 inline constexpr size_t OFF_DB_COUNTRYCOUNT      = 0xe0;   // int (compared against sign-extended tag index)
 
+// A live CCountry's own tag (CCountryTag at OFF_COUNTRY_TAGWORD).
+inline TagObj tagOf(const void* country) {
+    TagObj t;
+    std::memcpy(&t, static_cast<const char*>(country) + OFF_COUNTRY_TAGWORD, sizeof t);
+    return t;
+}
+inline std::string tagString(const TagObj& t) { return std::string(t.chars, strnlen(t.chars, sizeof t.chars)); }
+
 using Fn_GetName      = const CString* (*)(const TagObj*, bool, bool, bool);
 using Fn_GetDisplayedNameAndRank = void (*)(CString*, void*, bool); // sret, CCountry*, bool
 using Fn_OnDailyUpdate = void (*)(void*);

@@ -3,10 +3,11 @@
 # to the defaults noted in comments. Edit and restart the game.
 # Map label fit: full title on the map only if its engine-style fit
 # scale against the country's blob is >= map_min_scale (0.22 at the
-# current cap-56 font metrics); otherwise plain base name.
+# current cap-56 font metrics); otherwise EU5's map label for that title
+# ("<construction>_map", mostly the base name). 999 = always the label.
 map_min_scale=0.22
-# Fallback when province geometry/font data is unavailable: plain
-# base name on the map below this EU4 rank (2 = kingdom).
+# Fallback when province geometry/font data is unavailable: the
+# map label below this EU4 rank (2 = kingdom).
 map_plain_below_rank=2
 dev_tier_step=100
 religion_count=63

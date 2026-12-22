@@ -2,117 +2,88 @@
 #include "font_vic18.h"
 #include "guard.h"
 #include "log.h"
+#include <algorithm>
 #include <cstdlib>
-#include <cstring>
 
 namespace dynname {
-const CString* NameResolver::resolveLocked(const TagObj* tag, bool wantAdj, bool mapCtx, bool rivalCtx, bool headerCtx) {
-    if (HookGuard::inHook) return nullptr;
-    if (tag->index < 0) return nullptr;
+namespace {
+// Pixels before the government rank icon in the diplomacy header (the label
+// starts at x=156, the icon at x=285). EU4 text boxes do not wrap.
+constexpr int HEADER_WIDTH = 124;
+} // namespace
 
-    char tagbuf[5] = {0, 0, 0, 0, 0};
-    memcpy(tagbuf, tag->chars, 4);
-    std::string tagStr(tagbuf);
-    if (slots_.capacity() < 8192) slots_.reserve(8192);
-    if ((size_t)tag->index >= slots_.size()) slots_.resize(tag->index + 1);
-    Slot& slot = slots_[tag->index];
-    uint64_t now = nowMs();
-    if (slot.valid && now - slot.lastMs < (uint64_t)config_.throttleMs()) {
-        if (slot.key.empty()) return nullptr;
-        return wantAdj ? &slot.adj : (headerCtx ? &slot.header : (rivalCtx ? &slot.plain : (mapCtx ? &slot.mapName : &slot.name)));
-    }
-    auto negative = [&]() {
-        slot.key.clear(); slot.valid = true; slot.lastMs = now; return nullptr;
-    };
+// The full title is shown on the map only when the country is large enough to
+// read it, by the engine's own label sizing (see MapFit).
+bool NameResolver::fitsOnMap(int tagIdx, const std::string& tagStr, const CString& fullName, int rank) {
+    int bw = 0, bh = 0; long px = 0, tw = 0; double scale = 0;
+    if (!mapfit_.fitScale(tagIdx, fullName, scale, bw, bh, px, tw)) return rank >= config_.mapPlainBelow();
+    const bool fits = scale >= config_.mapMinScale();
+    if (getenv("DYN_DEBUG_MAP"))
+        logline("mapfit %s bw=%d bh=%d px=%ld tw=%ld scale=%.3f -> %s", tagStr.c_str(),
+                bw, bh, px, tw, scale, fits ? "full" : "label");
+    return fits;
+}
 
+// Fills the slot for a country. False: the engine's own name stays.
+bool NameResolver::evaluate(const TagObj& tag, const std::string& tagStr, void* country, Slot& slot) {
+    LiveRank rank(country);
     const void* entry = entries_.find(tagStr);
     if (!entry) entry = entries_.find("DynName_" + tagStr);
 
-    void* country = countries_.countryByIndex(tag->index, nullptr);
-    if (!country) return negative();
-
     CString key;
     if (entry) {
-        // Vanilla precedence: script override, custom CN names, revolutionary names.
-        // (Only when a dynamic entry exists - avoids touching guard functions
-        // in contexts the original code would short-circuit.)
-        const CString& ovk = *reinterpret_cast<const CString*>((char*)country + OFF_COUNTRY_OVERRIDEKEY);
-        if (!ovk.empty()) return negative();
-        if (countries_.shouldUseCustom(country)) return negative();
-        if (countries_.isRevolutionary(country)) return negative();
+        // The game's own overrides come first: script, custom nations,
+        // revolutionary names.
+        const auto& overrideKey = *reinterpret_cast<const CString*>(static_cast<char*>(country) + OFF_COUNTRY_OVERRIDEKEY);
+        if (!overrideKey.empty() || countries_.shouldUseCustom(country) || countries_.isRevolutionary(country))
+            return false;
         key = entries_.eval(entry, country);
     }
 
-    slot.lastMs = now;
-    slot.valid = true;
-    // Base name: dynamic entry result if any, else the tag's own loc key.
-    // Resolved through the shipped raw loc map first (zz EU5 base names
-    // + dynamic loc): the engine loc table returned vanilla "Candar"
-    // for CND even though zz defines "Candarids".
-    CString baseName = key.empty() ? loc_.rawLocalize(tagStr) : loc_.rawLocalize(key);
-    CString baseAdj = key.empty() ? loc_.rawLocalize(tagStr + "_ADJ") : loc_.rawLocalize(key + "_ADJ");
-    // Lone $loc_key$ base values (EU5 scripted loc, e.g. ILK -> "$ilkhanate$"):
-    // resolve through the raw loc map; unresolved ones fall back below.
-    if (baseName.find('$') != std::string::npos) baseName = loc_.resolveNested(baseName);
-    if (baseAdj.find('$') != std::string::npos) baseAdj = loc_.resolveNested(baseAdj);
-    // EU5 rank construction on top ("Kingdom of X" etc.), picked by the
-    // construction/rank entries from live country state (rank, gov, ...).
-    bool rankTemplate = false;
-    std::string govName;
-    CString constructed = applyConstruction(country, baseName, baseAdj, &rankTemplate, tagStr, key.empty() ? tagStr : key, govName);
-    if (key.empty() && constructed.empty()) {
-        slot.key.clear(); slot.name = baseName; slot.mapName = baseName; slot.plain = baseName; slot.header = baseName; slot.adj = baseAdj;
-        return nullptr; // vanilla path, unchanged
-    }
-    CString finalName = constructed.empty() ? baseName : constructed;
-    // Never display an unresolved $var$: fall back to the vanilla path.
-    if (finalName.find('$') != std::string::npos) return negative();
-    // Map context: the plain name is used only when the full title
-    // would render too small against the country's actual map
-    // footprint (engine-style fit scale, see map-geom section above).
-    // UI context always shows the full name. Falls back to the old
-    // below-kingdom rule when geometry/font data is unavailable.
-    int crank = *reinterpret_cast<int*>((char*)country + OFF_COUNTRY_RANK);
-    int fl = floors_.floorFor(tagStr);
-    if (crank < fl) crank = fl; // effective rank (see applyConstruction)
-    CString mapName = finalName;
-    if (rankTemplate) {
-        bool plain = false;
-        int bw = 0, bh = 0; long px = 0, tw = 0; double scale = 0;
-        if (mapfit_.fitScale(tag->index, finalName, scale, bw, bh, px, tw)) {
-            plain = scale < config_.mapMinScale();
-            if (getenv("DYN_DEBUG_MAP"))
-                logline("mapfit %s bw=%d bh=%d px=%ld tw=%ld scale=%.3f -> %s", tagStr.c_str(),
-                        bw, bh, px, tw, scale, plain ? "plain" : "full");
-        } else {
-            plain = crank < config_.mapPlainBelow();
-        }
-        if (plain) mapName = baseName;
-    }
-    finalName = CString(translit_.apply(finalName));
-    mapName = CString(translit_.apply(mapName));
-    CString plainName = CString(translit_.apply(baseName));
-    // Diplomacy-header wrap: pixel-measured word wrap (vic_18 widths).
-    // Budget 124px keeps glyphs clear of the govrank icon at x=285
-    // (label starts x=156); EU4 textboxes do not wrap long text.
-    CString headerName = wrapToWidthVic18(finalName, 124);
-    baseAdj = CString(translit_.apply(baseAdj));
-    if (finalName != slot.name || mapName != slot.mapName || plainName != slot.plain || headerName != slot.header || baseAdj != slot.adj || key != slot.key) {
-        slot.key = key.empty() ? tagStr : key;
-        slot.name = finalName;
-        slot.mapName = mapName;
-        slot.plain = plainName;
-        slot.header = headerName;
-        slot.adj = baseAdj;
-        logline("tag %s -> key %s (name '%s')", tagStr.c_str(), slot.key.c_str(), slot.name.c_str());
-    }
-    if (slot.key.empty()) return nullptr;
-    return wantAdj ? &slot.adj : (headerCtx ? &slot.header : (rivalCtx ? &slot.plain : (mapCtx ? &slot.mapName : &slot.name)));
+    // Base names come from the shipped files, not from the engine: it returned
+    // vanilla "Candar" for CND although the mod defines "Candarids".
+    const std::string baseKey = key.empty() ? tagStr : key;
+    const CString baseName = loc_.resolveNested(loc_.rawLocalize(baseKey));
+    const CString baseAdj = loc_.resolveNested(loc_.rawLocalize(baseKey + "_ADJ"));
+    const Construction made = construct(country, rank, tagStr, baseKey, baseName, baseAdj);
+    if (key.empty() && made.full.empty()) return false;
+    const CString& full = made.full.empty() ? baseName : made.full;
+    if (full.find('$') != std::string::npos) return false;
+
+    const int tier = std::max(rank.actual(), floors_.floorFor(tagStr));
+    const bool label = made.ranked && !fitsOnMap(tag.index, tagStr, full, tier);
+    const CString& map = !label ? full : made.map.empty() ? baseName : made.map;
+
+    auto show = [&](const CString& s) { return intern(translit_.apply(s)); };
+    decltype(slot.forms) forms{};
+    forms[(size_t)NameForm::Full] = show(full);
+    forms[(size_t)NameForm::Adjective] = show(baseAdj);
+    forms[(size_t)NameForm::Map] = show(map);
+    forms[(size_t)NameForm::Short] = show(baseName);
+    forms[(size_t)NameForm::Header] = intern(wrapToWidthVic18(*forms[(size_t)NameForm::Full], HEADER_WIDTH));
+    if (forms != slot.forms || slot.key != baseKey)
+        logline("tag %s -> key %s (name '%s')", tagStr.c_str(), baseKey.c_str(),
+                forms[(size_t)NameForm::Full]->c_str());
+    slot.forms = forms;
+    slot.key = baseKey;
+    return true;
 }
 
-const CString* NameResolver::resolve(const TagObj* tag, bool wantAdj, bool mapCtx, bool rivalCtx, bool headerCtx) {
-    if (HookGuard::inHook) return nullptr;
-    if (tag->index < 0) return nullptr;
+const CString* NameResolver::resolveLocked(const TagObj* tag, NameForm form) {
+    if ((size_t)tag->index >= slots_.size()) slots_.resize(tag->index + 1);
+    Slot& slot = slots_[tag->index];
+    const uint64_t now = nowMs();
+    if (!slot.valid || now - slot.lastMs >= (uint64_t)config_.throttleMs()) {
+        void* country = countries_.countryByIndex(tag->index, nullptr);
+        if (!country || !evaluate(*tag, tagString(*tag), country, slot)) slot.key.clear();
+        slot.valid = true;
+        slot.lastMs = now;
+    }
+    return slot.key.empty() ? nullptr : slot.forms[(size_t)form];
+}
+
+const CString* NameResolver::resolve(const TagObj* tag, NameForm form) {
+    if (HookGuard::inHook || tag->index < 0) return nullptr;
     std::lock_guard<std::mutex> lock(mu_);
     if (!swept_ && getenv("DYN_VERIFY_ALL")) {
         swept_ = true;
@@ -122,30 +93,19 @@ const CString* NameResolver::resolve(const TagObj* tag, bool wantAdj, bool mapCt
         for (int i = 0; i < count; ++i) {
             void* c = countries_.countryByIndex(i, nullptr);
             if (!c) continue;
-            TagObj t;
-            memcpy(t.chars, (char*)c + 0x1c, 4);
+            TagObj t = tagOf(c);
             t.index = (int16_t)i;
-            resolveLocked(&t, false, false, false, false);
+            resolveLocked(&t, NameForm::Full);
         }
         logline("verify-sweep: names done");
     }
-    return resolveLocked(tag, wantAdj, mapCtx, rivalCtx, headerCtx);
-}
-
-const CString* NameResolver::resolveShortName(const TagObj* tag) {
-    return resolve(tag, false, false, true);
-}
-
-const CString* NameResolver::resolveWrappedName(const TagObj* tag) {
-    return resolve(tag, false, false, false, true);
+    return resolveLocked(tag, form);
 }
 
 bool NameResolver::resolveFullForCountry(const void* country, CString& out) {
     if (!country) return false;
-    // CCountryTag subobject lives at CCountry+0x1c (chars + int16 index).
-    TagObj t;
-    memcpy(&t, (const char*)country + 0x1c, sizeof(t));
-    const CString* dyn = resolve(&t, false);
+    const TagObj t = tagOf(country);
+    const CString* dyn = resolve(&t, NameForm::Full);
     if (!dyn) return false;
     out = *dyn;
     return !out.empty();
@@ -159,7 +119,11 @@ bool NameResolver::applyDiplomacyTitle(void* view, Fn_GetDisplayedNameAndRank or
     CString full;
     if (!resolveFullForCountry(country, full)) {
         if (!origGDNAR) return false;
-        origGDNAR(&full, country, false); // engine constructs the sret string
+        // The engine constructs its result in raw storage, never over a live string.
+        union Raw { CString s; Raw() {} ~Raw() {} } raw;
+        origGDNAR(&raw.s, country, false);
+        full = std::move(raw.s);
+        raw.s.~CString();
     }
     if (full.empty()) return false;
     void* window = *reinterpret_cast<void**>((char*)view + OFF_DIPLOVIEW_WINDOW);
@@ -173,6 +137,5 @@ bool NameResolver::applyDiplomacyTitle(void* view, Fn_GetDisplayedNameAndRank or
     logline("diplomacy title -> '%s'", full.c_str());
     return true;
 }
-
 
 } // namespace dynname

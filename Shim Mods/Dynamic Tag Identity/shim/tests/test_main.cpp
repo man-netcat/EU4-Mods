@@ -2,6 +2,7 @@
 // harness (zero deps): CHECK macros count pass/fail, main() returns
 // nonzero on any failure. Run via ../test.sh from the shim dir
 // (fake VFS root ".." resolves to the mod dir).
+#include "check.h"
 #include "blocks.h"
 #include "config.h"
 #include "engine_api.h"
@@ -21,10 +22,6 @@ extern "C" int dynflag_tagIndexGuard(void* texmap, int idx);
 #include <fstream>
 #include <vector>
 
-static int g_pass = 0, g_fail = 0;
-#define CHECK(cond) do { if (cond) { ++g_pass; } else { ++g_fail; \
-    std::fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); } } while (0)
-#define CHECK_EQ_STR(a, b) CHECK(std::string(a) == std::string(b))
 
 using namespace dynname;
 
@@ -303,6 +300,10 @@ int main() {
     testTexmapGuards();
     testFlagsOnDemand();
     testRankData();
+    testNames();
+    testLiveRank();
+    testCodeWriter();
+    testGameBinary();
     std::printf("dynname native tests: %d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;
 }

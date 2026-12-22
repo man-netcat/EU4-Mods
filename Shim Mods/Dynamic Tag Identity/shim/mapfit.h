@@ -14,8 +14,9 @@ namespace dynname {
 // map/provinces.bmp + definition.csv (per-province pixel bbox/count
 // and border adjacency) plus glyph metrics from the shipped
 // Mapfont.fnt. The owned blob is the largest connected component
-// of a tag's live provinces (cached 2 s), mirroring the engine's
-// own sizing in CGenerateNamesWork::AddNameArea.
+// of a tag's live provinces (cached 2 s). The scale mirrors the engine's
+// own sizing in CGenerateNamesWork::AddNameArea: text as wide as the blob's
+// long axis, and no higher than its average thickness.
 class MapFit {
 public:
     explicit MapFit(ModRootProvider& root) : root_(root) {}

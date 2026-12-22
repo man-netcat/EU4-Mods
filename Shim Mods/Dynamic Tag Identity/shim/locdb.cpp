@@ -61,13 +61,6 @@ CString LocDb::rawLocalize(const std::string& key) {
     return localized(key);
 }
 
-// EU5 country-name construction: evaluate the country_name_construction
-// entry (rank/prefix templates), the country_rank_name entry and the
-// country_flavor_prefix entry in country scope, then substitute
-// $NAME$/$ADJ$/$RANK$/$PREFIX$ (ARTICLE -> empty).
-// Nested $loc_key$ references are resolved iteratively (EU5 templates like
-// country_name_construction_crown -> "$..._prefix_rank_of_name$").
-// Returns "" when no construction applies (plain base name).
 // Resolve nested $loc_key$ references in a template/value via the raw
 // loc map (NAME/ADJ/RANK/PREFIX/ARTICLE tokens are left for substitution).
 CString LocDb::resolveNested(CString text) {

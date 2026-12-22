@@ -1,9 +1,8 @@
 #include "hooks.h"
 #include "log.h"
+#include <cstdlib>
 #include <cstring>
 #include <new>
-#include <limits.h>
-#include <sys/mman.h>
 
 extern "C" {
 void dynstub_GetFlag();
@@ -37,21 +36,18 @@ bool hook_ShouldRenderCustomFlag(void* country, bool allowCustom, bool skipRevol
     return true;
 }
 
+// The caller tells where the name will be shown.
+NameForm formFor(uintptr_t caller) {
+    if (caller == ADDR_LabelNationNameCallRet) return NameForm::Header;
+    if (caller >= ADDR_PossibleRivalEntryCtor && caller < ADDR_PossibleRivalEntryCtorEnd) return NameForm::Short;
+    if (caller >= ADDR_MapNameModeBegin && caller < ADDR_MapNameModeEnd) return NameForm::Map;
+    return NameForm::Full;
+}
+
 const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
-    // Map-name generation lives in CEU3GraphicalMap::SetMapNameMode
-    // (ADDR_MapNameModeBegin..End): calls from there are map context.
+    const auto caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0));
     try {
-        uintptr_t ra = (uintptr_t)__builtin_return_address(0);
-        bool isMap = (ra >= ADDR_MapNameModeBegin && ra < ADDR_MapNameModeEnd);
-        // Rival selection list (CPossibleRivalEntry ctor): short plain
-        // name only, the list box cannot fit full constructed titles.
-        bool isRival = (ra >= ADDR_PossibleRivalEntryCtor && ra < ADDR_PossibleRivalEntryCtorEnd);
-        bool isHeader = (ra == ADDR_LabelNationNameCallRet);
-        if (isHeader) {
-            if (const CString* dyn = g_names->resolveWrappedName(self)) return dyn;
-        } else if (isRival) {
-            if (const CString* dyn = g_names->resolveShortName(self)) return dyn;
-        } else if (const CString* dyn = g_names->resolve(self, false, isMap)) return dyn;
+        if (const CString* dyn = g_names->resolve(self, formFor(caller))) return dyn;
     } catch (...) {
         // Exception firewall: never throw through engine frames.
     }
@@ -59,13 +55,12 @@ const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
 }
 const CString* hook_GetAdjective(const TagObj* self) {
     try {
-        if (const CString* dyn = g_names->resolve(self, true)) return dyn;
+        if (const CString* dyn = g_names->resolve(self, NameForm::Adjective)) return dyn;
     } catch (...) {
         // Exception firewall: never throw through engine frames.
     }
     return orig_GetAdjective(self);
 }
-
 
 // CCountry::GetDisplayedNameAndRank composes "$RANK$ of $COUNTRY$" from
 // GetGovernmentName + CCountryTag::GetName; with our full constructed
@@ -101,115 +96,66 @@ void hook_OnDailyUpdate(void* self) {
     }
 }
 
-// ---- inline hook machinery ----
+template <typename F> void* code(F* f) { return reinterpret_cast<void*>(f); }
 
 } // namespace
 
-void HookInstaller::installAll(const char* exe) {
-    g_names = &names_;
-    static const unsigned char expectGetName[] = {0x55,0x41,0x57,0x41,0x56,0x41,0x54,0x53};
-    static const unsigned char expectGetAdj[]  = {0x41,0x57,0x41,0x56,0x53};
-    bool okName = memcmp((void*)ADDR_GetName, expectGetName, sizeof(expectGetName)) == 0;
-    bool okAdj  = memcmp((void*)ADDR_GetAdjective, expectGetAdj, sizeof(expectGetAdj)) == 0;
-    logline("loaded into %s; GetName bytes %s, GetAdjective bytes %s", exe,
-            okName ? "OK" : "MISMATCH", okAdj ? "OK" : "MISMATCH");
-    if (!okName && !okAdj) return;
-    if (!allocLowPage()) return;
-
-    unsigned char* firstPage = lowPage_;
-    void* m2 = mmap((void*)0x09000000, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
-                    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    if (m2 == MAP_FAILED || !rel32Fits(ADDR_GetAdjective, (uintptr_t)m2)) m2 = nullptr;
-
-    if (okName) {
-        if (installHook(ADDR_GetName, (void*)&hook_GetName, 8, (void**)&orig_GetName, firstPage))
-            logline("hooked CCountryTag::GetName");
-    }
-    if (okAdj && m2) {
-        if (installHook(ADDR_GetAdjective, (void*)&hook_GetAdjective, 5, (void**)&orig_GetAdjective, (unsigned char*)m2))
-            logline("hooked CCountryTag::GetAdjective");
-    }
-
-    // --- GetDisplayedNameAndRank hook (tooltip full-name) ---
-    {
-        static const unsigned char expectGDNAR[] = {0x41, 0x57, 0x41, 0x56, 0x53};
-        void* pg = mmap((void*)0x06000000, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
-                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-        if (memcmp((void*)ADDR_GetDisplayedNameAndRank, expectGDNAR, sizeof(expectGDNAR)) != 0) {
-            logline("GetDisplayedNameAndRank: prologue MISMATCH, skipped");
-        } else if (pg == MAP_FAILED || !rel32Fits(ADDR_GetDisplayedNameAndRank, (uintptr_t)pg)) {
-            logline("GetDisplayedNameAndRank: no trampoline page");
-        } else if (installHook(ADDR_GetDisplayedNameAndRank, (void*)&hook_GetDisplayedNameAndRank, 5,
-                               (void**)&orig_GetDisplayedNameAndRank, (unsigned char*)pg)) {
-            logline("hooked CCountry::GetDisplayedNameAndRank");
-        }
-    }
-
-    // --- diplomacy title hook (OnDailyUpdate wrapper) ---
-    {
-        static const unsigned char expectODU[] = {0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55};
-        void* pg = mmap((void*)0x07000000, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
-                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-        if (memcmp((void*)ADDR_DiploView_OnDailyUpdate, expectODU, sizeof(expectODU)) != 0) {
-            logline("OnDailyUpdate: prologue MISMATCH, skipped");
-        } else if (pg == MAP_FAILED || !rel32Fits(ADDR_DiploView_OnDailyUpdate, (uintptr_t)pg)) {
-            logline("OnDailyUpdate: no trampoline page");
-        } else if (installHook(ADDR_DiploView_OnDailyUpdate, (void*)&hook_OnDailyUpdate, 7,
-                               (void**)&orig_OnDailyUpdate, (unsigned char*)pg)) {
-            logline("hooked CCountryDiplomacyView::OnDailyUpdate");
-        }
-    }
-
-    // --- dynamic flag hooks (CFlagTexturemap) ---
-    struct FlagHook { uintptr_t addr; void* stub; void** orig; int stolen; unsigned char expect[6]; const char* name; };
-    static const FlagHook flagHooks[] = {
-        {ADDR_GetFlag,          (void*)&dynstub_GetFlag,          &runtime_.stub.origGetFlag,          6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetFlag"},
-        {ADDR_TagIndexToTexIdx, (void*)&dynstub_TagIndexToTextureIndex, &runtime_.stub.origTagIndexToTextureIndex, 6, {0x89,0xf0,0x48,0x8b,0x4f,0x30}, "TagIndexToTextureIndex"},
-        {ADDR_GetMatrixDim,     (void*)&dynstub_GetMatrixDimensions, &runtime_.stub.origGetMatrixDimensions, 6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetMatrixDimensions"},
-        {ADDR_GetTexture,       (void*)&dynstub_GetTexture,       &runtime_.stub.origGetTexture,       6, {0x89,0xf0,0x48,0x8b,0x4f,0x18}, "GetTexture"},
-        {ADDR_HasFlag,          (void*)&dynstub_HasFlag,          &runtime_.stub.origHasFlag,          5, {0x89,0xf0,0x48,0x8b,0x0f,0x00}, "HasFlag"},
+std::vector<HookSpec> nameHooks() {
+    return {
+        {"CCountryTag::GetName", ADDR_GetName, {0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x54, 0x53},
+         code(hook_GetName), reinterpret_cast<void**>(&orig_GetName)},
+        {"CCountryTag::GetAdjective", ADDR_GetAdjective, {0x41, 0x57, 0x41, 0x56, 0x53},
+         code(hook_GetAdjective), reinterpret_cast<void**>(&orig_GetAdjective)},
+        {"CCountry::GetDisplayedNameAndRank", ADDR_GetDisplayedNameAndRank, {0x41, 0x57, 0x41, 0x56, 0x53},
+         code(hook_GetDisplayedNameAndRank), reinterpret_cast<void**>(&orig_GetDisplayedNameAndRank)},
+        {"CCountryDiplomacyView::OnDailyUpdate", ADDR_DiploView_OnDailyUpdate,
+         {0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55},
+         code(hook_OnDailyUpdate), reinterpret_cast<void**>(&orig_OnDailyUpdate)},
     };
-    uintptr_t hints[] = {0x0a000000, 0x0b000000, 0x0c000000, 0x0d000000, 0x0e000000};
-    for (int i = 0; i < 5; ++i) {
-        const FlagHook& h = flagHooks[i];
-        if (memcmp((void*)h.addr, h.expect, h.stolen) != 0) {
-            logline("flag hook %s: prologue MISMATCH, skipped", h.name);
-            continue;
-        }
-        void* pg = mmap((void*)hints[i], 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
-                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-        if (pg == MAP_FAILED || !rel32Fits(h.addr, (uintptr_t)pg)) {
-            logline("flag hook %s: no trampoline page", h.name);
-            continue;
-        }
-        if (installHook(h.addr, h.stub, h.stolen, h.orig, (unsigned char*)pg))
-            logline("hooked CFlagTexturemap::%s", h.name);
-    }
+}
 
+std::vector<HookSpec> flagHooks(FlagStubState& stub) {
+    return {
+        {"CFlagTexturemap::GetFlag", ADDR_GetFlag, {0x89, 0xf0, 0x48, 0x8b, 0x4f, 0x18},
+         code(dynstub_GetFlag), &stub.origGetFlag},
+        {"CFlagTexturemap::TagIndexToTextureIndex", ADDR_TagIndexToTexIdx, {0x89, 0xf0, 0x48, 0x8b, 0x4f, 0x30},
+         code(dynstub_TagIndexToTextureIndex), &stub.origTagIndexToTextureIndex},
+        {"CFlagTexturemap::GetMatrixDimensions", ADDR_GetMatrixDim, {0x89, 0xf0, 0x48, 0x8b, 0x4f, 0x18},
+         code(dynstub_GetMatrixDimensions), &stub.origGetMatrixDimensions},
+        {"CFlagTexturemap::GetTexture", ADDR_GetTexture, {0x89, 0xf0, 0x48, 0x8b, 0x4f, 0x18},
+         code(dynstub_GetTexture), &stub.origGetTexture},
+        {"CFlagTexturemap::HasFlag", ADDR_HasFlag, {0x89, 0xf0, 0x48, 0x8b, 0x0f},
+         code(dynstub_HasFlag), &stub.origHasFlag},
+    };
+}
 
-    // The map's 3D flags bind the atlas separately from the UV lookup.
-    // Only the interface callers use the full texture/UV/dimensions path.
-    if (runtime_.stub.origGetFlag && runtime_.stub.origGetMatrixDimensions && runtime_.stub.origGetTexture) {
-        static const unsigned char expected[] = {0x55,0x53,0x50,0x8a,0x47,0x22};
-        auto* target = reinterpret_cast<const void*>(ADDR_ShouldRenderCustomFlag);
-        if (memcmp(target, expected, sizeof(expected)) != 0) {
-            logline("ShouldRenderCustomFlag: prologue MISMATCH, skipped");
-        } else {
-            void* page = mmap(nullptr, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
-                              MAP_PRIVATE | MAP_ANONYMOUS | MAP_32BIT, -1, 0);
-            if (page == MAP_FAILED) {
-                logline("ShouldRenderCustomFlag: no trampoline page");
-            } else if (installHook(ADDR_ShouldRenderCustomFlag, (void*)&hook_ShouldRenderCustomFlag,
-                                   sizeof(expected), (void**)&orig_ShouldRenderCustomFlag,
-                                   static_cast<unsigned char*>(page))) {
-                logline("hooked CCountry::ShouldRenderCustomFlag for interface flags");
-            } else {
-                munmap(page, 4096);
-            }
-        }
-    }
+HookSpec interfaceFlagHook() {
+    return {"CCountry::ShouldRenderCustomFlag", ADDR_ShouldRenderCustomFlag, {0x55, 0x53, 0x50, 0x8a, 0x47, 0x22},
+            code(hook_ShouldRenderCustomFlag), reinterpret_cast<void**>(&orig_ShouldRenderCustomFlag)};
+}
 
-    applyBytePatches();
+void installAll(const char* exe, DynRuntime& runtime, NameResolver& names, FlagResolver& flags) {
+    g_names = &names;
+    static CodeWriter writer; // the trampolines live as long as the game
+    logline("loaded into %s", exe);
+    const auto hooks = nameHooks();
+    const bool name = writer.install(hooks[0]), adjective = writer.install(hooks[1]);
+    if (!name && !adjective) return; // another game version
+    for (size_t i = 2; i < hooks.size(); ++i) writer.install(hooks[i]);
+    for (const HookSpec& h : flagHooks(runtime.stub)) writer.install(h);
+
+    // The map's 3D flags bind the atlas separately from the UV lookup. Only
+    // the interface callers use the full texture/UV/dimensions path.
+    if (runtime.stub.origGetFlag && runtime.stub.origGetMatrixDimensions && runtime.stub.origGetTexture)
+        writer.install(interfaceFlagHook());
+
+    const auto off = [](const char* var, const char* value) {
+        const char* v = getenv(var);
+        return v && strcmp(v, value) == 0;
+    };
+    if (!off("DYN_MAP_UPPER", "1")) CodeWriter::apply({mapNameCasePatch()});
+    // DYNFLAGS_WIDE=0 keeps square cells (only for a build without the wide files).
+    if (!off("DYNFLAGS_WIDE", "0")) flags.setWideAtlasReady(CodeWriter::apply(wideFlagAtlasPatches()));
 }
 
 } // namespace dynname
