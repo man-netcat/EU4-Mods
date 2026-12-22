@@ -571,6 +571,10 @@ def history_ctx_at(tag, ymd):
 
 UNKNOWN = []
 
+def _diplomatic_tag(sv, ctx):
+    """Resolve the `emperor` target. ctx["emperor"] = None: no emperor."""
+    return ctx.get("emperor", "HAB") if sv == "emperor" else sv
+
 def eval_trigger(node, tag, ctx):
     """Evaluate emitted EU4 trigger dict. node: dict of key->[values]."""
     if not isinstance(node, dict):
@@ -605,6 +609,13 @@ def eval_trigger(node, tag, ctx):
         if kk == "capital_scope":
             for v in vals:
                 if not eval_trigger(scalar(v) if not isinstance(v, dict) else v, tag, ctx):
+                    return False
+            continue
+        if kk == "has_opinion":
+            # ctx["opinions"]: this country's opinion of others, by tag.
+            for v in vals:
+                who = _diplomatic_tag(scalar(v["who"][0]), ctx)
+                if ctx.get("opinions", {}).get(who, 0) < int(scalar(v["value"][0])):
                     return False
             continue
         if kk == "overlord":
@@ -659,6 +670,14 @@ def eval_trigger(node, tag, ctx):
                 ok &= (ctx["gov"] == sv)
             elif kk == "capital":
                 ok &= (sv == str(ctx.get("capital")))
+            elif kk == "was_tag":
+                ok &= (sv in ctx.get("former_tags", set()))
+            elif kk == "is_at_war":
+                ok &= (bool(ctx.get("is_at_war")) == (sv in ("yes", True, "true")))
+            elif kk == "region":
+                # Only reached through capital_scope.
+                ok &= (ctx.get("capital") is not None
+                       and int(ctx["capital"]) in REGION_PROVS.get(sv, set()))
             elif kk == "dynasty":
                 ok &= (ctx["dynasty"] == sv)
             elif kk == "primary_culture":
@@ -692,7 +711,19 @@ def eval_trigger(node, tag, ctx):
             elif kk == "is_elector":
                 ok &= (bool(ctx.get("is_elector")) == (sv in ("yes", True, "true")))
             elif kk == "is_part_of_hre":
-                ok &= ((tag in HRE_TAGS) == (sv in ("yes", True, "true")))
+                ok &= (bool(ctx.get("in_hre", tag in HRE_TAGS)) == (sv in ("yes", True, "true")))
+            elif kk == "hre_size":
+                # The HRE is empty only once dismantled (no emperor).
+                ok &= (ctx.get("emperor", "HAB") is not None)
+            elif kk == "alliance_with":
+                ok &= (_diplomatic_tag(sv, ctx) in ctx.get("allies", set()))
+            elif kk == "is_subject_of":
+                ok &= (ctx.get("subject_of", SUBJECT_OF.get(tag)) == _diplomatic_tag(sv, ctx)
+                       and bool(ctx.get("is_subject")))
+            elif kk == "is_papal_controller":
+                ok &= (bool(ctx.get("is_papal_controller")) == (sv in ("yes", True, "true")))
+            elif kk == "has_country_flag":
+                ok &= (sv in ctx.get("country_flags", set()))
             elif kk == "total_development":
                 # EU4 value trigger: = means >= (cf. estate agendas pairing
                 # NOT { total_development = 50 } with thresholds).

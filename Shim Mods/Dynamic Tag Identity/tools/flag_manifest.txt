@@ -399,6 +399,7 @@ FIN_cross FIN_cross
 FKN FKN
 FLA FLA
 FLO FLO_template
+FLO_red FLO_red
 FLY FLY
 FOI FOI
 FOX MSK
@@ -616,6 +617,7 @@ ITA_florence_ghibelline_verona ITA_florence_ghibelline_verona
 ITA_florence_verona ITA_florence_verona
 ITA_genoa ITA_genoa
 ITA_genoa_ghibelline ITA_genoa_ghibelline
+ITA_ghibelline ITA
 ITA_guelph ITA_guelph
 ITA_milano ITA_milano
 ITA_milano_ghibelline ITA_milano_ghibelline
@@ -1821,7 +1823,10 @@ VEN VEN_peace
 VEN_eagle VEN_eagle
 VEN_eagle_sword VEN_eagle_sword
 VEN_peace VEN_peace
+VEN_war VEN
 VER VRD
+VER_revolutionary VER_revolutionary
+VER_scaglieri VER_scaglieri
 VID VID
 VIE VTN
 VIJ VIJ

@@ -136,6 +136,11 @@ Notes on the generator:
   Its end-of-file comments about runtime composition and
   `export_coa_blocks.py` are old: the renderer is `build_flag_tgas.py` /
   `coa_compose.py`.
+- Guelph and Ghibelline flags expand `GUELPH_TRIGGER` and
+  `GHIBELLINE_TRIGGER` in `port_eu5_flags.py`. A Christian Italian country
+  is Ghibelline through ties to the emperor (subject, ally, 150 opinion, or
+  reined in by war before the Shadow Kingdom) and otherwise Guelph through
+  ties to the Papal State (subject, ally, 150 opinion, papal controller).
 - `build_flag_tgas.py` renders every stem in `tools/flag_keys.txt` to
   `gfx/flags/<stem>.tga` (192x128, 24-bit) and writes `tools/flag_manifest.txt`.
   Pass stems to rebuild only those files, or `--force` to ignore the cache.

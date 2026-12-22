@@ -18,7 +18,7 @@ the default 1444 date.
 
 Run: python3 -m unittest discover -s tests -p test_simulator_cases.py -v
 """
-import os, sys, unittest
+import os, re, sys, unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "tools"))
@@ -142,6 +142,105 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(A.entry_key(self.flag_entries["flag_BYT"], "BYT", ctx), "BYT")
         self.assertEqual(self.manifest["BYT"], "KUL")
         self.assertEqual(self.manifest["KUL"], "KUL_template")
+
+    # Ties that vanilla's Shadow Kingdom counts as loyalty to the emperor.
+    GHIBELLINE = {
+        "ally": {"allies": {"HAB"}},
+        "subject": {"is_subject": True, "subject_of": "HAB"},
+        "opinion": {"opinions": {"HAB": 150}},
+        "reined in": {"in_hre": True,
+                      "country_flags": {"reined_in_for_shadow_kingdom"}},
+        "emperor": {"is_emperor": True},
+    }
+    GUELPH = {
+        "ally": {"allies": {"PAP"}},
+        "subject": {"is_subject": True, "subject_of": "PAP"},
+        "opinion": {"opinions": {"PAP": 150}},
+        "controller": {"is_papal_controller": True},
+    }
+
+    def party_flag(self, tag, **ov):
+        """The stem itself. pick() replaces a stem named after its tag."""
+        unknown = len(A.UNKNOWN)
+        ctx = dict(A.history_ctx(tag), existing_tags={tag, "PAP", "HAB"})
+        key = A.entry_key(self.flag_entries["flag_" + tag], tag, dict(ctx, **ov))
+        self.assertEqual(A.UNKNOWN[unknown:], [], "simulator skipped a trigger")
+        return key
+
+    def test_ghibelline_flags_follow_ties_to_the_emperor(self):
+        for tag, plain, ghibelline in (("LAN", "LAN", "FLO_red"),
+                                       ("PDV", "PDV", "PAD_ghibellines"),
+                                       ("VEN", "VEN_peace", "VEN_eagle"),
+                                       ("VRN", "VRN", "VER_scaglieri")):
+            for in_hre in (True, False):
+                with self.subTest(tag=tag, in_hre=in_hre):
+                    # Neither HRE membership nor the Pope makes a Ghibelline.
+                    self.assertEqual(self.party_flag(tag, in_hre=in_hre), plain)
+                    self.assertEqual(self.party_flag(tag, in_hre=in_hre,
+                                                     allies={"PAP"}), plain)
+            for tie, ctx in self.GHIBELLINE.items():
+                with self.subTest(tag=tag, tie=tie):
+                    self.assertEqual(self.party_flag(tag, **ctx), ghibelline)
+
+    def test_VEN_sword_when_at_war(self):
+        self.assertEqual(self.party_flag("VEN", is_at_war=True), "VEN_war")
+        self.assertEqual(self.party_flag("VEN", is_at_war=True, allies={"HAB"}),
+                         "VEN_eagle_sword")
+        # The base stem VEN holds the peacetime arms.
+        self.assertEqual(self.manifest["VEN_war"], "VEN")
+
+    def test_ghibelline_limits(self):
+        for case, ctx in {
+            "low opinion": {"opinions": {"HAB": 149}},
+            "reined in, then left the HRE": {
+                "in_hre": False, "country_flags": {"reined_in_for_shadow_kingdom"}},
+            "not Christian": {"allies": {"HAB"}, "religion": "sunni"},
+            "capital outside Italy": {"allies": {"HAB"}, "capital": 183},
+            "HRE dismantled": {"allies": {"HAB"}, "emperor": None},
+            "former emperor": {"allies": {"HAB"}, "emperor": "BOH"},
+        }.items():
+            with self.subTest(case):
+                self.assertEqual(self.party_flag("LAN", **ctx), "LAN")
+
+    def test_BLG_guelph_flag_follows_ties_to_the_pope(self):
+        for tie, ctx in self.GUELPH.items():
+            with self.subTest(tie):
+                self.assertEqual(self.party_flag("BLG", **ctx), "BLG_guelphs")
+        for case, ctx in {
+            "no tie": {},
+            "in the HRE": {"in_hre": True},
+            "Ghibelline": {"allies": {"HAB"}},
+            "allied to both": {"allies": {"HAB", "PAP"}},
+            "no Papal State": {"allies": {"PAP"}, "existing_tags": {"BLG", "HAB"}},
+        }.items():
+            with self.subTest(case):
+                self.assertEqual(self.party_flag("BLG", **ctx), "BLG")
+
+    def test_ITA_party_flags(self):
+        ctx = {"capital": 118, "religion": "catholic", "year": 1600}
+        self.assertEqual(self.party_flag("ITA", **ctx), "ITA_guelph")
+        for tie, tied in self.GHIBELLINE.items():
+            with self.subTest(tie):
+                self.assertEqual(self.party_flag("ITA", **ctx, **tied), "ITA_ghibelline")
+        for founder, arms in (("LAN", "florence"), ("VRN", "verona"), ("MLO", "milano"),
+                              ("VEN", "venice"), ("GEN", "genoa"), ("PIS", "pisa")):
+            with self.subTest(founder=founder):
+                was = dict(ctx, former_tags={founder})
+                self.assertEqual(self.party_flag("ITA", **was), f"ITA_{arms}")
+                self.assertEqual(self.party_flag("ITA", **was, allies={"HAB"}),
+                                 f"ITA_{arms}_ghibelline")
+        # The base stem ITA holds the Guelph arms.
+        self.assertEqual(self.manifest["ITA_ghibelline"], "ITA")
+
+    def test_flag_conditions_use_eu4_country_codes(self):
+        """EU5 codes that are another country, or none, in EU4."""
+        path = os.path.join(HERE, "customizable_localization", "dynamic_flags_eu5.txt")
+        with open(path, encoding="latin-1") as f:
+            used = set(re.findall(r"\b(?:exists|tag|was_tag) = ([A-Z]{3})\b", f.read()))
+        # EU5 Florence, Verona, Galicia, Majorca, Mann, Ryukyu, Zeeland, ...
+        self.assertEqual(used & {"FLO", "VER", "GLC", "MLL", "MNN", "NSL", "TIS", "ZEE",
+                                 "ARB", "HSC", "KAS", "KLN", "PRK"}, set())
+        self.assertLessEqual({"LAN", "VRN", "GAL", "MJO"}, used)
 
     def test_BRA_hohenzollern_dynasty_flag(self):
         # EU5-1444 REPLACE:BRA prio-9 variant: Hohenzollern ruler/heir.

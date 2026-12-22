@@ -587,6 +587,18 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_revolutionary_VRN
+
+	text = {
+		localisation_key = VER_revolutionary
+		trigger = {
+		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		}
+	}
+
+}
+
+defined_text = {
 	name = flag_revolutionary_WBG
 
 	text = {

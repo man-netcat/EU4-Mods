@@ -318,7 +318,7 @@ defined_text = {
 	text = {
 		localisation_key = BLG_guelphs
 		trigger = {
-		is_part_of_hre = yes
+		AND = { religion_group = christian exists = PAP capital_scope = { region = italy_region } OR = { is_subject_of = PAP alliance_with = PAP is_papal_controller = yes has_opinion = { who = PAP value = 150 } } NOT = { AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } } } }
 		}
 	}
 
@@ -1480,6 +1480,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_LAN
+
+	text = {
+		localisation_key = FLO_red
+		trigger = {
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
+		}
+	}
+
+	text = {
+		localisation_key = LAN
+	}
+
+}
+
+defined_text = {
 	name = flag_FRA
 
 	text = {
@@ -1760,7 +1776,7 @@ defined_text = {
 		localisation_key = GBR_no_fleurs_manx_ireland
 		trigger = {
 		NOT = { any_owned_province = { region = france_region } }
-		was_tag = MNN
+		was_tag = KOI
 		OR = { any_owned_province = { region = ireland_region } any_subject_country = { any_owned_province = { region = ireland_region } } OR = { primary_culture = irish primary_culture = highland_scottish } }
 		}
 	}
@@ -1769,7 +1785,7 @@ defined_text = {
 		localisation_key = GBR_no_fleurs_manx
 		trigger = {
 		NOT = { any_owned_province = { region = france_region } }
-		was_tag = MNN
+		was_tag = KOI
 		}
 	}
 
@@ -2553,7 +2569,7 @@ defined_text = {
 		localisation_key = ITA_tricolor_savoy_sardinia
 		trigger = {
 		is_year = 1737
-		OR = { AND = { was_tag = SAR OR = { OR = { dynasty = "di Savoia" AND = { has_regency = yes dynasty = "di Savoia" } } OR = { dynasty = "Savoy" AND = { has_regency = yes dynasty = "Savoy" } } OR = { dynasty = "Savoy-Carignan" AND = { has_regency = yes dynasty = "Savoy-Carignan" } } OR = { dynasty = "Savoy" AND = { has_regency = yes dynasty = "Savoy" } } } } was_tag = PIE }
+		OR = { AND = { OR = { was_tag = SAR was_tag = SPI } OR = { OR = { dynasty = "di Savoia" AND = { has_regency = yes dynasty = "di Savoia" } } OR = { dynasty = "Savoy" AND = { has_regency = yes dynasty = "Savoy" } } OR = { dynasty = "Savoy-Carignan" AND = { has_regency = yes dynasty = "Savoy-Carignan" } } OR = { dynasty = "Savoy" AND = { has_regency = yes dynasty = "Savoy" } } } } was_tag = PIE }
 		}
 	}
 
@@ -2561,7 +2577,7 @@ defined_text = {
 		localisation_key = ITA_tricolor_sardinia
 		trigger = {
 		is_year = 1737
-		was_tag = SAR
+		OR = { was_tag = SAR was_tag = SPI }
 		}
 	}
 
@@ -2577,7 +2593,7 @@ defined_text = {
 		localisation_key = ITA_tricolor_florence
 		trigger = {
 		is_year = 1737
-		was_tag = FLO
+		was_tag = LAN
 		}
 	}
 
@@ -2601,7 +2617,7 @@ defined_text = {
 		localisation_key = ITA_tricolor_verona
 		trigger = {
 		is_year = 1737
-		was_tag = VER
+		was_tag = VRN
 		}
 	}
 
@@ -2609,7 +2625,7 @@ defined_text = {
 		localisation_key = ITA_tricolor_genoa
 		trigger = {
 		is_year = 1737
-		OR = { was_tag = GEN was_tag = MLO was_tag = BLG was_tag = ASD is_part_of_hre = yes }
+		OR = { was_tag = GEN was_tag = MLO was_tag = BLG was_tag = ASD AND = { religion_group = christian exists = PAP capital_scope = { region = italy_region } OR = { is_subject_of = PAP alliance_with = PAP is_papal_controller = yes has_opinion = { who = PAP value = 150 } } NOT = { AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } } } } }
 		}
 	}
 
@@ -2617,7 +2633,7 @@ defined_text = {
 		localisation_key = ITA_tricolor_savoy
 		trigger = {
 		is_year = 1737
-		OR = { was_tag = SAV was_tag = PAV is_part_of_hre = yes was_tag = ATI }
+		OR = { was_tag = SAV was_tag = PAV AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } } was_tag = ATI }
 		}
 	}
 
@@ -2632,17 +2648,17 @@ defined_text = {
 		localisation_key = ITA_milano_ghibelline_verona
 		trigger = {
 		was_tag = MLO
-		is_part_of_hre = yes
-		AND = { OR = { owns = 108 any_subject_country = { owns = 108 } } OR = { NOT = { exists = VER } any_subject_country = { tag = VER } } }
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
+		AND = { OR = { owns = 108 any_subject_country = { owns = 108 } } OR = { NOT = { exists = VRN } any_subject_country = { tag = VRN } } }
 		}
 	}
 
 	text = {
 		localisation_key = ITA_florence_ghibelline_verona
 		trigger = {
-		was_tag = FLO
-		is_part_of_hre = yes
-		AND = { OR = { owns = 108 any_subject_country = { owns = 108 } } OR = { NOT = { exists = VER } any_subject_country = { tag = VER } } }
+		was_tag = LAN
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
+		AND = { OR = { owns = 108 any_subject_country = { owns = 108 } } OR = { NOT = { exists = VRN } any_subject_country = { tag = VRN } } }
 		}
 	}
 
@@ -2650,15 +2666,15 @@ defined_text = {
 		localisation_key = ITA_milano_ghibelline
 		trigger = {
 		was_tag = MLO
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
 	text = {
 		localisation_key = ITA_florence_ghibelline
 		trigger = {
-		was_tag = FLO
-		is_part_of_hre = yes
+		was_tag = LAN
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
@@ -2666,15 +2682,15 @@ defined_text = {
 		localisation_key = ITA_sicily_ghibelline
 		trigger = {
 		was_tag = SIC
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
 	text = {
 		localisation_key = ITA_verona_ghibelline
 		trigger = {
-		was_tag = VER
-		is_part_of_hre = yes
+		was_tag = VRN
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
@@ -2682,7 +2698,7 @@ defined_text = {
 		localisation_key = ITA_milano_verona
 		trigger = {
 		was_tag = MLO
-		AND = { OR = { owns = 108 any_subject_country = { owns = 108 } } OR = { NOT = { exists = VER } any_subject_country = { tag = VER } } }
+		AND = { OR = { owns = 108 any_subject_country = { owns = 108 } } OR = { NOT = { exists = VRN } any_subject_country = { tag = VRN } } }
 		}
 	}
 
@@ -2690,15 +2706,15 @@ defined_text = {
 		localisation_key = ITA_venice_ghibelline
 		trigger = {
 		was_tag = VEN
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
 	text = {
 		localisation_key = ITA_florence_verona
 		trigger = {
-		was_tag = FLO
-		AND = { OR = { owns = 108 any_subject_country = { owns = 108 } } OR = { NOT = { exists = VER } any_subject_country = { tag = VER } } }
+		was_tag = LAN
+		AND = { OR = { owns = 108 any_subject_country = { owns = 108 } } OR = { NOT = { exists = VRN } any_subject_country = { tag = VRN } } }
 		}
 	}
 
@@ -2706,7 +2722,7 @@ defined_text = {
 		localisation_key = ITA_pisa_ghibelline
 		trigger = {
 		was_tag = PIS
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
@@ -2714,7 +2730,7 @@ defined_text = {
 		localisation_key = ITA_genoa_ghibelline
 		trigger = {
 		was_tag = GEN
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
@@ -2735,7 +2751,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_verona
 		trigger = {
-		was_tag = VER
+		was_tag = VRN
 		}
 	}
 
@@ -2756,7 +2772,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_florence
 		trigger = {
-		was_tag = FLO
+		was_tag = LAN
 		}
 	}
 
@@ -2775,9 +2791,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = ITA
+		localisation_key = ITA_ghibelline
 		trigger = {
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
@@ -3716,7 +3732,7 @@ defined_text = {
 	text = {
 		localisation_key = NED_lion_holland
 		trigger = {
-		OR = { was_tag = HAI was_tag = HOL was_tag = ZEE is_year = 9999 }
+		OR = { was_tag = HAI was_tag = HOL was_tag = ZEA is_year = 9999 }
 		}
 	}
 
@@ -3964,12 +3980,12 @@ defined_text = {
 	text = {
 		localisation_key = PAD_ghibellines
 		trigger = {
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
 	text = {
-		localisation_key = PAD
+		localisation_key = PDV
 	}
 
 }
@@ -4438,7 +4454,7 @@ defined_text = {
 	text = {
 		localisation_key = RMN_moldavia
 		trigger = {
-		OR = { was_tag = MOL was_tag = BIA was_tag = BLD was_tag = HSC was_tag = HTN was_tag = IAS was_tag = SRC was_tag = SSI }
+		OR = { was_tag = MOL was_tag = BIA was_tag = BLD is_year = 9999 was_tag = HTN was_tag = IAS was_tag = SRC was_tag = SSI }
 		}
 	}
 
@@ -4531,14 +4547,14 @@ defined_text = {
 	text = {
 		localisation_key = RUS_kashin
 		trigger = {
-		was_tag = KAS
+		is_year = 9999
 		}
 	}
 
 	text = {
 		localisation_key = RUS_klin
 		trigger = {
-		was_tag = KLN
+		is_year = 9999
 		}
 	}
 
@@ -4587,7 +4603,7 @@ defined_text = {
 	text = {
 		localisation_key = RUS_novosil
 		trigger = {
-		was_tag = NSL
+		was_tag = OKA
 		}
 	}
 
@@ -4608,7 +4624,7 @@ defined_text = {
 	text = {
 		localisation_key = RUS_pronsk
 		trigger = {
-		was_tag = PRK
+		is_year = 9999
 		}
 	}
 
@@ -4678,7 +4694,7 @@ defined_text = {
 	text = {
 		localisation_key = RUS_tarusa
 		trigger = {
-		was_tag = TRS
+		is_year = 9999
 		}
 	}
 
@@ -4771,7 +4787,7 @@ defined_text = {
 	text = {
 		localisation_key = SAR_arborea
 		trigger = {
-		was_tag = ARB
+		is_year = 9999
 		}
 	}
 
@@ -5154,7 +5170,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_cross
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { government_rank = 2 government_rank = 3 } any_subject_country = { is_colonial_nation = yes capital_scope = { continent = america } } }
 		is_year = 1537
 		}
@@ -5172,7 +5188,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_cross
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { government_rank = 2 government_rank = 3 } any_subject_country = { is_colonial_nation = yes capital_scope = { continent = america } } }
 		is_year = 1537
 		}
@@ -5249,7 +5265,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_portugal_navarre_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
@@ -5285,7 +5301,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_sicily_portugal_navarre_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
@@ -5319,7 +5335,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_portugal_navarre_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
@@ -5352,7 +5368,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_portugal_navarre_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
@@ -5383,7 +5399,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_portugal_navarre_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -5413,7 +5429,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_portugal_navarre_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -5445,7 +5461,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
@@ -5478,7 +5494,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_sicily_navarre_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
@@ -5509,7 +5525,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_navarre_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -5539,7 +5555,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_navarre_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -5567,7 +5583,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_navarre_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
@@ -5594,7 +5610,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_navarre_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
@@ -5625,7 +5641,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_portugal_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
@@ -5658,7 +5674,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
@@ -5689,7 +5705,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_portugal_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -5719,7 +5735,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_portugal_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -5747,7 +5763,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_portugal_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
@@ -5774,7 +5790,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_portugal_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
@@ -5803,7 +5819,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -5833,7 +5849,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_sicily_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -5861,7 +5877,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
@@ -5888,7 +5904,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
@@ -5913,7 +5929,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_granada
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
 	}
@@ -5937,7 +5953,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_granada
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
 	}
@@ -5967,7 +5983,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_portugal_navarre
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
@@ -6000,7 +6016,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_sicily_portugal_navarre
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
@@ -6031,7 +6047,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_portugal_navarre
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
@@ -6061,7 +6077,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_portugal_navarre
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
@@ -6089,7 +6105,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_portugal_navarre
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		}
@@ -6116,7 +6132,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_portugal_navarre
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		}
@@ -6145,7 +6161,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_navarre
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
@@ -6175,7 +6191,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_sicily_navarre
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
@@ -6203,7 +6219,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_navarre
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		}
@@ -6230,7 +6246,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_navarre
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		}
@@ -6255,7 +6271,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_navarre
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		}
 	}
@@ -6279,7 +6295,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_navarre
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		}
 	}
@@ -6307,7 +6323,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_portugal
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
@@ -6337,7 +6353,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_portugal_aragon
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
@@ -6365,7 +6381,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_aragon_portugal
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		}
@@ -6392,7 +6408,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_portugal
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		}
@@ -6417,7 +6433,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_portugal
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		}
 	}
@@ -6441,7 +6457,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_portugal
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 227 any_subject_country = { owns = 227 } } OR = { NOT = { exists = POR } any_subject_country = { tag = POR } } }
 		}
 	}
@@ -6467,7 +6483,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_simple_aragon_sicily
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		}
@@ -6494,7 +6510,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon_sicily
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		}
@@ -6503,7 +6519,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_aragon
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		}
 	}
@@ -6525,7 +6541,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_mallorca_simple_aragon
 		trigger = {
-		was_tag = MLL
+		was_tag = MJO
 		}
 	}
 
@@ -6546,7 +6562,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_galicia_simple
 		trigger = {
-		was_tag = GLC
+		was_tag = GAL
 		}
 	}
 
@@ -6632,7 +6648,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_navarre_aragon_sicily_granada
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
@@ -6654,7 +6670,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_navarre_aragon_granada
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -6665,7 +6681,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_navarre_aragon_sicily
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
@@ -6676,7 +6692,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_navarre_aragon
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		}
@@ -6836,7 +6852,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_navarre_granada
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		}
@@ -6915,7 +6931,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_navarre
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } }
 		}
 	}
@@ -6981,7 +6997,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_aragon_sicily_granada
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -7014,7 +7030,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_aragon_granada
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		NOT = { AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
@@ -7111,7 +7127,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_aragon_sicily
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } }
 		}
@@ -7141,7 +7157,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_aragon
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } }
 		NOT = { AND = { OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } } OR = { NOT = { exists = SIC } any_subject_country = { tag = SIC } } } }
 		}
@@ -7247,7 +7263,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia_granada
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		NOT = { AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } } }
 		NOT = { AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } } }
@@ -7290,7 +7306,7 @@ defined_text = {
 		AND = { OR = { owns = 223 any_subject_country = { owns = 223 } } OR = { NOT = { exists = GRA } any_subject_country = { tag = GRA } } }
 		NOT = { AND = { OR = { owns = 213 any_subject_country = { owns = 213 } } OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } } } }
 		NOT = { AND = { OR = { owns = 210 any_subject_country = { owns = 210 } } OR = { NOT = { exists = NAV } any_subject_country = { tag = NAV } } } }
-		NOT = { AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } } }
+		NOT = { AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } } }
 		}
 	}
 
@@ -7355,7 +7371,7 @@ defined_text = {
 		localisation_key = SPA_portugal_galicia
 		trigger = {
 		was_tag = POR
-		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GLC } any_subject_country = { tag = GLC } } }
+		AND = { OR = { owns = 206 any_subject_country = { owns = 206 } } OR = { NOT = { exists = GAL } any_subject_country = { tag = GAL } } }
 		}
 	}
 
@@ -7562,7 +7578,7 @@ defined_text = {
 	text = {
 		localisation_key = TIM_ulugh
 		trigger = {
-		was_tag = TIS
+		was_tag = TRS
 		}
 	}
 
@@ -8476,7 +8492,7 @@ defined_text = {
 	text = {
 		localisation_key = VEN_eagle_sword
 		trigger = {
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		is_at_war = yes
 		}
 	}
@@ -8484,12 +8500,12 @@ defined_text = {
 	text = {
 		localisation_key = VEN_eagle
 		trigger = {
-		is_part_of_hre = yes
+		AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } }
 		}
 	}
 
 	text = {
-		localisation_key = VEN
+		localisation_key = VEN_war
 		trigger = {
 		is_at_war = yes
 		}
@@ -8497,6 +8513,29 @@ defined_text = {
 
 	text = {
 		localisation_key = VEN_peace
+	}
+
+}
+
+defined_text = {
+	name = flag_VRN
+
+	text = {
+		localisation_key = VER_revolutionary
+		trigger = {
+		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = VER_scaglieri
+		trigger = {
+		OR = { OR = { dynasty = "della Scala" AND = { has_regency = yes dynasty = "della Scala" } } AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } } } }
+		}
+	}
+
+	text = {
+		localisation_key = VRN
 	}
 
 }

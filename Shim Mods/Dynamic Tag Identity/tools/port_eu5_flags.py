@@ -255,16 +255,50 @@ SKIP_TAGS = {"ACH", "ARB", "BIJ", "BRR", "CEP", "CHE", "CHI", "CHL", "CNN", "COB
              "GAZ", "HDA", "JAI", "LUB", "MGE", "MIS", "NSS", "PAD", "SAL", "SHO", "SLO", "SOM", "TRS", "VER", "YUA"}
 # EU5 flag-list name -> EU4 tag (verified identities).
 # PAD is Padua in EU5 and Paderborn in EU4.
+# FLO is Florida and VER is Verden in EU4.
 TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR", "MLL": "MJO", "PAD": "PDV",
+             "FLO": "LAN", "VER": "VRN",
              "SFC": "ALS",  # Strasbourg; Alsace (ELS) has its own arms.
              # EU5 Kulmbach is the Hohenzollern margraviate = HET Bayreuth (BYT)
              "KUL": "BYT",
              # EU5-1444 formables added for EU4 Japanese tags with no EU5 equivalent
              "GHJ": "HJO", "KGM": "MAE"}
-# Use the EU4 country stems for Strasbourg and Bayreuth's flag rules.
+# EU5 coa key -> stem, per EU4 tag. Use the EU4 country stems for remapped
+# tags. A coa named like its tag needs its own stem when it is not the tag's
+# base flag, or <TAG>.tga (the base) would be drawn in its place.
 FLAG_STEMS = {"ALS": {"SFC": "ALS", "SFC_bishopric": "ALS_bishopric"},
               "BEL": {"BEL_brabant": "BEL", "BEL": "BEL_tricolor"},
-              "BYT": {"KUL": "BYT", "KUL_brandenburg": "BYT_brandenburg"}}
+              "BYT": {"KUL": "BYT", "KUL_brandenburg": "BYT_brandenburg"},
+              "ITA": {"ITA": "ITA_ghibelline"},
+              "LAN": {"FLO": "LAN"},
+              "PDV": {"PAD": "PDV"},
+              "VEN": {"VEN": "VEN_war"},
+              "VRN": {"VER": "VRN"}}
+
+# EU5's Guelph and Ghibelline parties, read from vanilla EU4 diplomacy.
+# These are the only definitions; every party flag expands one of them.
+# The Ghibelline ties are those of vanilla's will_leave_for_shadow_kingdom_
+# trigger; reined_in_for_shadow_kingdom is set when the emperor beats an
+# Italian prince in war. As in EU5 the parties are Christian and Italian,
+# exclude each other, and also admit the emperor as a Ghibelline.
+GHIBELLINE_TRIGGER = (
+    "AND = { religion_group = christian hre_size = 1 OR = { is_emperor = yes "
+    "AND = { capital_scope = { region = italy_region } OR = { "
+    "is_subject_of = emperor alliance_with = emperor "
+    "has_opinion = { who = emperor value = 150 } "
+    "AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } "
+    "} } } }")
+GUELPH_TRIGGER = (
+    "AND = { religion_group = christian exists = PAP "
+    "capital_scope = { region = italy_region } OR = { "
+    "is_subject_of = PAP alliance_with = PAP is_papal_controller = yes "
+    "has_opinion = { who = PAP value = 150 } } "
+    "NOT = { " + GHIBELLINE_TRIGGER + " } }")
+INTERNATIONAL_ORGANIZATIONS = {
+    "hre": "is_part_of_hre = yes",
+    "ghibellines_io": GHIBELLINE_TRIGGER,
+    "guelphs_io": GUELPH_TRIGGER,
+}
 # EU4 tag -> EU5 def key for base flags (verified identities).
 ACCOUNT_REMAP = {"GLG": "GLO", "TRS": "TIS", "SHY": "UZB", "GOL": "GTH", "MYR": "YER",
                  "ALT": "YMS", "CAB": "KGN", "CHE": "GDW",
@@ -800,6 +834,11 @@ def _map_eu5_culture(name):
         if hit: return hit
     return None
 
+# EU5 countries with no EU4 counterpart whose code is another country in EU4:
+# Arborea/Arabia, Hansca/Gaeldom, Kashin/Yarkand, Klin/Keladi, Pronsk/Perak,
+# Tarusa/Transoxiana. A condition on one of them is always false.
+FOREIGN_CODES = {"ARB", "HSC", "KAS", "KLN", "PRK", "TRS"}
+
 def _tag_leaves(x, kind="tag"):
     """EU4 leaf conds for an EU5 tag code (remapped via INV_BOUND).
     A leading "@EU4@" marks an already-EU4 tag: emit it verbatim
@@ -807,6 +846,8 @@ def _tag_leaves(x, kind="tag"):
     if x.startswith("@EU4@"):
         return [f"{kind} = {x[5:]}"]
     mapped = INV_BOUND.get(x)
+    if not mapped and x in FOREIGN_CODES:
+        return ["is_year = 9999"]
     if not mapped or mapped == [x]:
         return [f"{kind} = {x}"]
     if len(mapped) == 1:
@@ -1112,7 +1153,7 @@ def translate_cond(key, op, val, depth, seen):
         if isinstance(val, dict) and list(val.keys()) == ["this"]:
             _tv = str(scalar(val["this"][0]))
             _tagv = _tv[2:] if _tv.startswith("c:") else _tv
-            return [f"any_subject_country = {{ tag = {_tagv} }}"]
+            return ["any_subject_country = { " + " ".join(_tag_leaves(_tagv)) + " }"]
         inner = translate_block(val, depth+1, seen)
         return ["any_subject_country = { " + " ".join(inner) + " }"]
     if key == "any_union_partner":
@@ -1128,10 +1169,10 @@ def translate_cond(key, op, val, depth, seen):
         return [f"OR = {{ {junior} any_subject_country = {{ {partner} is_subject_of_type = personal_union }} }}"]
     if key == "country_exists":
         v = str(scalar(val))
-        return [f"exists = {v[2:] if v.startswith('c:') else v}"]
+        return _tag_leaves(v[2:] if v.startswith("c:") else v, "exists")
     if key == "has_or_had_tag":
         v = str(scalar(val))
-        return [f"was_tag = {v[2:] if v.startswith('c:') else v}"]
+        return _tag_leaves(v[2:] if v.startswith("c:") else v, "was_tag")
     if key == "save_temporary_scope_as":
         if CURRENT_CTAG[0]:
             SAVED_SCOPES[str(scalar(val))] = CURRENT_CTAG[0]
@@ -1189,8 +1230,12 @@ def translate_cond(key, op, val, depth, seen):
             return ["has_reform = celestial_empire"]
         return ["is_emperor = yes"]
     if key == "is_member_of_international_organization":
-        APPROXIMATIONS.append(key)
-        return ["is_part_of_hre = yes"]
+        _io = str(scalar(val)).split(":", 1)[-1]
+        if _io not in INTERNATIONAL_ORGANIZATIONS:
+            raise Unmapped(f"{key} {_io}")
+        if _io != "hre":
+            APPROXIMATIONS.append(f"{key} {_io}")
+        return [INTERNATIONAL_ORGANIZATIONS[_io]]
     if key == "exists":
         v = scalar(val)
         if isinstance(v, str) and v == "scope:overlord":
@@ -1704,6 +1749,9 @@ def main():
         if coa == "ANJ_valois":
             prio_i = 3
         trig_node = as_block(fd.get("trigger", []))
+        if coa == "BLG_guelphs":
+            # EU5 gives Bologna's Guelph arms (Angevin chief) to Ghibellines.
+            trig_node = {"coa_def_guelphs_trigger": ["yes"]}
         if coa in ("PLC_lithuania_ruthenia_coa", "PLC_ruthenia_coa") and isinstance(trig_node, dict):
             # Coa variants: drop only the culture gate (EU4 PLC culture
             # is polish in vanilla/CL); absolutist/year gates stay EU5.
