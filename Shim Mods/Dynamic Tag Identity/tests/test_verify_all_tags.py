@@ -469,7 +469,7 @@ class TestEveryTag1444Start(unittest.TestCase):
 
     def test_BHU_1444_start(self):
         # Bhutan is EU5 LMN "Lho Mon" (own country, scripted def).
-        self.assertEqual(self.picks.get('BHU'), ('LMN', 'Grand Holy State of Lho Mon'))
+        self.assertEqual(self.picks.get('BHU'), ('LMN', 'Holy State of Lho Mon'))
         self.assertIn('LMN', self.defs)
 
     def test_BIJ_1444_start(self):
@@ -1258,7 +1258,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GEL_julich', self.defs)
 
     def test_GEN_1444_start(self):
-        self.assertEqual(self.picks.get('GEN'), ('GEN', 'Republic of Genoa'))
+        self.assertEqual(self.picks.get('GEN'), ('GEN', 'Superb Republic of Genoa'))
         self.assertIn('GEN', self.defs)
 
     def test_GEO_1444_start(self):
@@ -1551,7 +1551,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('OCT', self.defs)
 
     def test_ICM_1444_start(self):
-        self.assertEqual(self.picks.get('ICM'), ('ICM', 'Grand Holy State of Ichma'))
+        self.assertEqual(self.picks.get('ICM'), ('ICM', 'Holy State of Ichma'))
         self.assertIn('ICM', self.defs)
 
     def test_IDR_1444_start(self):
@@ -3643,7 +3643,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SRY', self.defs)
 
     def test_SYN_1444_start(self):
-        self.assertEqual(self.picks.get('SYN'), ('SYN', 'Imperial Synthetic Machine Intelligence'))
+        self.assertEqual(self.picks.get('SYN'), ('SYN', 'Synthetic Machine Intelligence'))
         self.assertIn('SYN', self.defs)
 
     def test_SYO_1444_start(self):

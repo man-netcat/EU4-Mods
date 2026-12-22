@@ -820,6 +820,13 @@ def load_name_simulator():
         return key
     return entries, loc_of, dyn_loc
 
+def title_takes_prefix(prefix, title):
+    """Mirrors shim titleTakesPrefix: a bare title takes a prefix unless
+    both share a root ("Theocratic" + "Theocracy")."""
+    prefix, title = prefix.lower(), title.strip().lower()
+    return " " not in title and not (
+        len(prefix) >= 5 and prefix[:5] == title[:5])
+
 def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     """Final constructed name for one tag under a simulator ctx.
     Extracted verbatim from main(); main() and the conditional
@@ -894,8 +901,6 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
     _pfx_entry = entries.get("country_flavor_prefix")
     _pkey = entry_key(_pfx_entry, tag, ctx) if _pfx_entry else ""
     prefix_text = dyn_loc.get(_pkey, "") if _pkey else ""
-    # Prefix tier-drops / govname-startswith dedupes are per-tag
-    # rank_prefix_none texts in country_flavor_prefix (porter probe).
     for _ in range(4):
         _m = re.fullmatch(r"\$([A-Za-z0-9_]+)\$", (prefix_text or "").strip())
         if not _m: break
@@ -943,7 +948,7 @@ def simulate_name(tag, ctx, entries, loc_of, dyn_loc):
                 changed = True
                 i = a + len(sub)
             if not changed: break
-        if prefix_text and rank_text.lower().startswith(prefix_text.lower() + " "):
+        if not title_takes_prefix(prefix_text, rank_text):
             prefix_text = ""
         text = text.replace("$NAME$", base_name).replace("$ADJ$", base_adj) \
                    .replace("$RANK$", rank_text).replace("$PREFIX$", prefix_text) \

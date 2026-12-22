@@ -198,7 +198,7 @@ MJO	Mallorca	Mallorcan	rank_kingdom	Kingdom	country_name_construction_prefix_ran
 AQU	Aquileia	Aquileian	rank_duchy_bishopric	Prince-Archbishopric	country_name_construction_prefix_rank_of_name	Prince-Archbishopric of Aquileia	hist
 ETR	Etruria	Etrurian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Etruria	hist
 FER	Ferrara	Ferrarese	rank_county	County	country_name_construction_prefix_rank_of_name	County of Ferrara	hist
-GEN	Genoa	Genoese	rank_kingdom_republic_genoa	Republic	country_name_construction_prefix_rank_of_name	Republic of Genoa	hist
+GEN	Genoa	Genoese	rank_kingdom_republic_genoa	Republic	country_name_construction_prefix_rank_of_name	Superb Republic of Genoa	hist
 ITA	Italy	Italian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Italy	hist
 MAN	Mantua	Mantovan	rank_county	County	country_name_construction_prefix_rank_of_name	County of Mantua	hist
 MLO	Milan	Milanese	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Milan	hist
@@ -601,7 +601,7 @@ MAB	Kozhikode	Kozhikode	rank_duchy	Princedom	country_name_construction_prefix_ra
 MEW	Mewat	Mewati	rank_duchy_muslim	Nawabate	country_name_construction_sultanate	Nawabate of Mewat	hist
 BDA	Baroda	Barodan	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Baroda	hist
 BST	Bastar	Bastari	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Bastar	hist
-BHU	Lho Mon	Lho Mon	rank_kingdom_theocracy_dharmic	Holy State	country_name_construction_prefix_rank_of_name	Grand Holy State of Lho Mon	hist
+BHU	Lho Mon	Lho Mon	rank_kingdom_theocracy_dharmic	Holy State	country_name_construction_prefix_rank_of_name	Holy State of Lho Mon	hist
 BND	Bundelkhand	Bundelkhandi	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Bundelkhand	hist
 CEY	Kotte	Kotti	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Kotte	hist
 JSL	Jaisalmer	Jaisalmeri	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Jaisalmer	hist
@@ -798,7 +798,7 @@ CRA	Charka	Charka	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_
 PCJ	Paka Jaqis	Paka Jaqis	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Paka Jaqis	hist
 ARW	Arawak	Arawak	rank_duchy	Tribe	country_name_construction_name_tribe	Arawak Tribe	hist
 CAB	Carib	Cariban	rank_duchy	Tribe	country_name_construction_name_tribe	Carib Tribe	hist
-ICM	Ichma	Ichma	rank_kingdom_theocracy	Holy State	country_name_construction_prefix_rank_of_name	Grand Holy State of Ichma	hist
+ICM	Ichma	Ichma	rank_kingdom_theocracy	Holy State	country_name_construction_prefix_rank_of_name	Holy State of Ichma	hist
 MAT	Matlatzinca	Matlatzincan	rank_kingdom	Altepetl Federation	country_name_construction_prefix_rank_of_name	Altepetl Federation of Matlatzinca	hist
 COI	Yodzo Coo	Yodzo Coo	rank_kingdom	Altepetl Federation	country_name_construction_prefix_rank_of_name	Altepetl Federation of Yodzo Coo	hist
 TEO	Teotitlan	Teotitlan	rank_kingdom	Altepetl Federation	country_name_construction_prefix_rank_of_name	Altepetl Federation of Teotitlan	hist
@@ -971,7 +971,7 @@ WAM	Wopanaak	Wopanaak	rank_duchy	Tribe	country_name_construction_name_tribe	Wopa
 AGQ	Algonquin	Algonquin	rank_duchy	Tribe	country_name_construction_name_tribe	Algonquin Tribe	hist
 JMN	Jan Mayen	Jan Mayen	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Jan Mayen	hist
 ROM	Rome	Roman	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Roman Empire	hist
-SYN	Synthetics	Synthetic	rank_empire_republic	Machine Intelligence	country_name_construction_prefix_adjective_rank	Imperial Synthetic Machine Intelligence	hist
+SYN	Synthetics	Synthetic	rank_empire_republic	Machine Intelligence	country_name_construction_prefix_adjective_rank	Synthetic Machine Intelligence	hist
 ISR	Israel	Israeli	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Israel	hist
 ALV	Algarve	Algarvian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of the Algarve	hist
 ANJ	Anjou	Angevin	rank_duchy	Appanage	country_name_construction_prefix_rank_of_name	Appanage of Anjou	hist

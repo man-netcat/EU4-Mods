@@ -1,5 +1,6 @@
 #include "rankdata.h"
 #include "log.h"
+#include <cctype>
 #include <fstream>
 #include <sstream>
 
@@ -120,6 +121,15 @@ void RankData::ensureExoticLoaded() {
     }
     logline("govnames: %zu exotic govname keys", exoticKeys_.size());
 }
+bool titleTakesPrefix(const CString& prefix, const CString& title) {
+    if (title.find(' ') != std::string::npos) return false;
+    const size_t root = 5;
+    if (prefix.size() < root || title.size() < root) return true;
+    for (size_t i = 0; i < root; i++)
+        if (tolower((unsigned char)prefix[i]) != tolower((unsigned char)title[i])) return true;
+    return false;
+}
+
 bool RankData::isExoticGovName(const CString& gn) {
     ensureExoticLoaded();
     for (const std::string& key : exoticKeys_) {

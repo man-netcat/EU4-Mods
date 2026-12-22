@@ -662,8 +662,8 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertTrue(0.0 < v <= 1.0)
 
     def test_construction_cases_live_in_data(self):
-        # Bishopric tiers, county-republic constructions, order
-        # identities and prefix tier-drops are per-tag texts in the
+        # Bishopric tiers, county-republic constructions and order
+        # identities are per-tag texts in the
         # generated entries (porter probe); shim/simulator/config
         # carry no pattern lists or special-case branches for them.
         src = open(os.path.join(HERE, "shim", "dynname_core.cpp")).read()
@@ -679,9 +679,23 @@ class TestConditionalPicks(unittest.TestCase):
             HERE, "customizable_localization", "dyn_country_name_construction.txt")).read()
         self.assertIn("tag = TEU", constr)
         self.assertIn("tag = FRI", constr)
+
+    def test_prefix_follows_the_title_not_the_tag(self):
+        # No tag list decides whether a title takes its EU5 prefix.
         names = open(os.path.join(
             HERE, "customizable_localization", "dynamic_names_core.txt")).read()
-        self.assertIn("rank_prefix_none", names)
+        self.assertNotIn("rank_prefix_none", names)
+        for tag in ("AAC", "AKM", "ABE"):
+            for gov, religion, rank, title in (
+                    ("theocracy", "buddhism", 1, "High Theocracy"),
+                    ("theocracy", "sunni", 1, "High Sheikhdom"),
+                    ("theocracy", "animism", 1, "Holy Principality"),
+                    ("republic", "buddhism", 2, "Grand Republic"),
+                    ("republic", "sunni", 2, "Grand Republic")):
+                self.assertEqual(
+                    self.pick(tag, gov=gov, religion=religion, rank=rank, set_reforms=set())[1]
+                    .split(" of ")[0], title)
+        self.assertEqual(self.pick("LUC", rank=2)[1], "Serene Republic of Lucca")
 
     def test_KOL_rank_change_moves_bishopric_title(self):
         # KOL setup duchy (1), EU4 start kingdom (2): demoting to

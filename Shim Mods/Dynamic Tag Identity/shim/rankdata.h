@@ -13,6 +13,10 @@ namespace dynname {
 // EU5 setup ranks + EU4 start ranks (tools/setup_ranks.txt,
 // tools/eu4_ranks.txt): virtual-rank translation between the EU5
 // tier a text was authored for and the EU4 rank field.
+// Whether an EU5 flavour prefix fits before a title: only a bare one
+// ("Republic"); a title of several words brings its own qualifier, and
+// one with the prefix's own root ("Theocratic" + "Theocracy") repeats it.
+bool titleTakesPrefix(const CString& prefix, const CString& title);
 class RankData {
 public:
     RankData(const RankApi& ranks, const CountryApi& countries, ShimConfig& config,

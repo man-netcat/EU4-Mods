@@ -43,8 +43,8 @@ text = {
 	text = {
 		localisation_key = rank_duchy_theocracy_dharmic
 		trigger = {
-		dti_duchy_theocracy_trigger = yes
-		religion_group = eastern
+		dti_duchy_rank_trigger = yes
+		dti_dharmic_theocracy_trigger = yes
 		}
 	}
 	text = {
@@ -130,7 +130,8 @@ text = {
 	text = {
 		localisation_key = rank_duchy_united_provinces
 		trigger = {
-		dti_duchy_republic_trigger = yes
+		dti_duchy_rank_trigger = yes
+		government = republic
 		tag = NED
 		}
 	}

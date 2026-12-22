@@ -322,16 +322,6 @@ dti_duchy_rank_trigger = {
 	dti_below_kingdom_trigger = yes
 }
 
-dti_duchy_republic_trigger = {
-	dti_duchy_rank_trigger = yes
-	government = republic
-}
-
-dti_duchy_theocracy_trigger = {
-	dti_duchy_rank_trigger = yes
-	government = theocracy
-}
-
 dti_early_modern_republic_trigger = {
 	OR = { dti_reformation_age_4_trigger = yes government = republic }
 }
@@ -481,11 +471,6 @@ dti_kingdom_rank_trigger = {
 dti_kingdom_republic_trigger = {
 	dti_kingdom_rank_trigger = yes
 	government = republic
-}
-
-dti_kingdom_theocracy_trigger = {
-	dti_kingdom_rank_trigger = yes
-	government = theocracy
 }
 
 dti_landgraviate_tags_trigger = {

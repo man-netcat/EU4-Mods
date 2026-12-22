@@ -254,6 +254,14 @@ static void testRankData() {
     CHECK(rd.isExoticGovName(CString("Kir\xc3\xa1lys\xc3\xa1g")));
     CHECK(!rd.isExoticGovName(CString("Kingdom")));
     CHECK(!rd.isExoticGovName(CString("Banana")));
+    // A prefix fits a bare title only.
+    CHECK(titleTakesPrefix(CString("Grand"), CString("Republic")));
+    CHECK(titleTakesPrefix(CString("High"), CString("Sheikhdom")));
+    CHECK(titleTakesPrefix(CString("Theocratic"), CString("Kingdom")));
+    CHECK(!titleTakesPrefix(CString("Theocratic"), CString("Theocracy")));
+    CHECK(!titleTakesPrefix(CString("Most Serene"), CString("Serene Republic")));
+    CHECK(!titleTakesPrefix(CString("High"), CString("Holy Principality")));
+    CHECK(!titleTakesPrefix(CString("Free"), CString("Free City")));
     // virtualFlagRank: AAC setup rank 0, EU4 start rank 1
     // (tools/setup_ranks.txt / eu4_ranks.txt): virtual = setup +
     // (live - start), dev step inert with the fake zero development.

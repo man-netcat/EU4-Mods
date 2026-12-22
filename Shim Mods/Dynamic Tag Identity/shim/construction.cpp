@@ -51,8 +51,7 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
         if (!pkey.empty()) prefixText = locOrEmpty(pkey);
     }
     // Tier-exact flavour texts (bishoprics), county-republic
-    // constructions, order identities and prefix tier-drops are
-    // all encoded as per-tag texts in the generated entries
+    // constructions and order identities are all encoded as per-tag texts in the generated entries
     // (porter _construction_probe); no rank patching here.
     CString flavourKey;
     // Report whether this template is rank-based (for map-context rule:
@@ -68,8 +67,7 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
     // The EU5 flavour PREFIX (dynasty adjectives: Hafsid, Nasrid,
     // Mamluk, Timurid, Sublime, Great...) is kept on top of the govname
     // rank word (so e.g. Hafsid + Empire = "Hafsid Empire of Tunis").
-    // Prefix tier-drops and govname-startswith dedupes are per-tag
-    // empty-prefix texts in country_flavor_prefix (porter-generated).
+    // Whether the title has room for it is read off the title below.
     // Flavour override entry (dyn_country_flavor.txt): exotic govname
     // titles (Hungarian/Czech/Slovak/...) revert to generic EU5 rank
     // words there, and Timurid prince phrases keep their EU5 rank text.
@@ -80,16 +78,10 @@ CString NameResolver::applyConstruction(void* country, const CString& baseName, 
     } else if (!govNameOut.empty() && !ranks_.govNameIs(govNameOut, "nogovernmentname") && !ranks_.isExoticGovName(govNameOut)) {
         rankText = govNameOut;
     }
-    // Generic prefix dedupe: a govname-derived rank word already
-    // starting with the flavour prefix (Grand Republic, United
-    // Provinces) must not double it; EU5 rank words never carry it.
-    if (!prefixText.empty() && !rankText.empty() && rankText.size() > prefixText.size() &&
-        rankText[prefixText.size()] == ' ') {
-        bool iw = true;
-        for (size_t i = 0; i < prefixText.size(); i++)
-            if (tolower((unsigned char)rankText[i]) != tolower((unsigned char)prefixText[i])) { iw = false; break; }
-        if (iw) prefixText.clear();
-    }
+    // An EU5 prefix grades a bare title ("High" + "Sheikhdom"). A title
+    // that brings its own qualifier already says it ("Holy Principality",
+    // "Serene Republic", "Grand Republic", "Free City").
+    if (!titleTakesPrefix(prefixText, rankText)) prefixText.clear();
     auto subst = [&](const char* token, const CString& val) {
         std::string pat = std::string("$") + token + "$";
         size_t pos = 0;

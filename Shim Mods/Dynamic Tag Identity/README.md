@@ -78,7 +78,11 @@ EU4-native triggers (`primary_culture`, `culture_group`, `religion`,
 `government`, `has_reform`, `capital_scope`, `tag`, ...).
 
 Scripted overrides and custom nation names take precedence over dynamic
-entries. English localisation removes the automatic revolutionary prefix
+entries. An EU5 prefix is added to a bare title only ("High Sheikhdom",
+"Grand Republic"); a title with its own qualifier ("Holy Principality",
+"Serene Republic") or the prefix's root ("Theocratic Theocracy") goes without.
+This is read off the title (`titleTakesPrefix`), so there is no tag list.
+English localisation removes the automatic revolutionary prefix
 from country names and country titles. Results are cached per tag for 200 ms
 in shim memory only.
 
