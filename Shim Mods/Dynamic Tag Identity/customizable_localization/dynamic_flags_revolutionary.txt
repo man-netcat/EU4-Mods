@@ -6,7 +6,7 @@ defined_text = {
 	text = {
 		localisation_key = ARA_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -18,7 +18,7 @@ defined_text = {
 	text = {
 		localisation_key = BEL_revolutionary_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -30,7 +30,7 @@ defined_text = {
 	text = {
 		localisation_key = BLG_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -42,7 +42,7 @@ defined_text = {
 	text = {
 		localisation_key = BRA_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -54,7 +54,7 @@ defined_text = {
 	text = {
 		localisation_key = BYZ_cross_quarterly
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -66,7 +66,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_tricolor_purple
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		primary_culture = leonese
 		}
 	}
@@ -74,7 +74,7 @@ defined_text = {
 	text = {
 		localisation_key = CAS_republic_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -86,7 +86,7 @@ defined_text = {
 	text = {
 		localisation_key = CRN_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -98,7 +98,7 @@ defined_text = {
 	text = {
 		localisation_key = EFR_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -110,7 +110,7 @@ defined_text = {
 	text = {
 		localisation_key = ENG_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -122,7 +122,7 @@ defined_text = {
 	text = {
 		localisation_key = FER_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -134,7 +134,7 @@ defined_text = {
 	text = {
 		localisation_key = FRA_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -146,7 +146,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -158,7 +158,7 @@ defined_text = {
 	text = {
 		localisation_key = GEN_checky
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -170,7 +170,7 @@ defined_text = {
 	text = {
 		localisation_key = GER_tricolor_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -182,7 +182,7 @@ defined_text = {
 	text = {
 		localisation_key = HAN_bicolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -194,7 +194,7 @@ defined_text = {
 	text = {
 		localisation_key = HES_grand_duchy
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -206,7 +206,7 @@ defined_text = {
 	text = {
 		localisation_key = HUN_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -219,7 +219,7 @@ defined_text = {
 		localisation_key = ICE_falcon
 		trigger = {
 		is_year = 1737
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -231,15 +231,15 @@ defined_text = {
 	text = {
 		localisation_key = IRE_revolutionary_republic_protestant
 		trigger = {
-		OR = { religion = protestant religion = reformed religion = anglican }
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_protestant_trigger = yes
+		dti_revolutionary_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = IRE_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -251,7 +251,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		is_year = 1737
 		}
 	}
@@ -264,7 +264,7 @@ defined_text = {
 	text = {
 		localisation_key = KOL_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -276,7 +276,7 @@ defined_text = {
 	text = {
 		localisation_key = LVA_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -288,7 +288,7 @@ defined_text = {
 	text = {
 		localisation_key = LON_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -300,7 +300,7 @@ defined_text = {
 	text = {
 		localisation_key = LUC_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -312,7 +312,7 @@ defined_text = {
 	text = {
 		localisation_key = LUX_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -324,7 +324,7 @@ defined_text = {
 	text = {
 		localisation_key = LVA_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -336,7 +336,7 @@ defined_text = {
 	text = {
 		localisation_key = MFA_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -348,7 +348,7 @@ defined_text = {
 	text = {
 		localisation_key = MKL_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -360,7 +360,7 @@ defined_text = {
 	text = {
 		localisation_key = MLO_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -372,7 +372,7 @@ defined_text = {
 	text = {
 		localisation_key = MUN_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -384,7 +384,7 @@ defined_text = {
 	text = {
 		localisation_key = NAM_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -396,15 +396,15 @@ defined_text = {
 	text = {
 		localisation_key = NAP_horse
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
-		AND = { exists = FRA exists = FRA overlord = { tag = FRA } }
+		dti_revolutionary_trigger = yes
+		dti_FRA_ensign_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = NAP_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -416,7 +416,7 @@ defined_text = {
 	text = {
 		localisation_key = NED_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -428,7 +428,7 @@ defined_text = {
 	text = {
 		localisation_key = NOV_stripe
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -440,7 +440,7 @@ defined_text = {
 	text = {
 		localisation_key = NSA_duchy
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -452,7 +452,7 @@ defined_text = {
 	text = {
 		localisation_key = PAP_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -464,7 +464,7 @@ defined_text = {
 	text = {
 		localisation_key = PAR_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -476,7 +476,7 @@ defined_text = {
 	text = {
 		localisation_key = POR_gironny
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -488,7 +488,7 @@ defined_text = {
 	text = {
 		localisation_key = PRU_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -500,7 +500,7 @@ defined_text = {
 	text = {
 		localisation_key = REG_principality
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -512,7 +512,7 @@ defined_text = {
 	text = {
 		localisation_key = SAX_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -524,7 +524,7 @@ defined_text = {
 	text = {
 		localisation_key = SIC_revolutionary_republic
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -536,15 +536,15 @@ defined_text = {
 	text = {
 		localisation_key = SPA_tricolor_purple
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
-		OR = { primary_culture = castillian primary_culture = leonese }
+		dti_revolutionary_trigger = yes
+		dti_castilian_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = SPA_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -556,7 +556,7 @@ defined_text = {
 	text = {
 		localisation_key = TEU_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -568,7 +568,7 @@ defined_text = {
 	text = {
 		localisation_key = TIR_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -580,7 +580,7 @@ defined_text = {
 	text = {
 		localisation_key = TUS_cross
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -592,7 +592,7 @@ defined_text = {
 	text = {
 		localisation_key = VER_revolutionary
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -604,7 +604,7 @@ defined_text = {
 	text = {
 		localisation_key = WBG_grand_duchy
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -616,7 +616,7 @@ defined_text = {
 	text = {
 		localisation_key = WES_bicolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -628,7 +628,7 @@ defined_text = {
 	text = {
 		localisation_key = WLS_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 
@@ -640,7 +640,7 @@ defined_text = {
 	text = {
 		localisation_key = WUR_tricolor
 		trigger = {
-		OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform has_reform = junior_revolutionary_republic_reform }
+		dti_revolutionary_trigger = yes
 		}
 	}
 

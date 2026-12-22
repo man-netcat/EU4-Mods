@@ -575,6 +575,14 @@ def _diplomatic_tag(sv, ctx):
     """Resolve the `emperor` target. ctx["emperor"] = None: no emperor."""
     return ctx.get("emperor", "HAB") if sv == "emperor" else sv
 
+def _shared_triggers():
+    path = os.path.join(HERE, "common", "scripted_triggers", "dti_triggers.txt")
+    if not SHARED_TRIGGERS and os.path.exists(path):
+        SHARED_TRIGGERS.update((k, v[0]) for k, v in pf.parse_file(path).items())
+    return SHARED_TRIGGERS
+
+SHARED_TRIGGERS = {}
+
 def eval_trigger(node, tag, ctx):
     """Evaluate emitted EU4 trigger dict. node: dict of key->[values]."""
     if not isinstance(node, dict):
@@ -605,6 +613,12 @@ def eval_trigger(node, tag, ctx):
                     return False
             continue
         if kk in ("custom_trigger_tooltip", "hidden_effect", "always"):
+            continue
+        if kk in _shared_triggers():
+            for v in vals:
+                want = str(scalar(v)) != "no"
+                if eval_trigger(SHARED_TRIGGERS[kk], tag, ctx) != want:
+                    return False
             continue
         if kk == "capital_scope":
             for v in vals:

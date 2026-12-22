@@ -36,8 +36,7 @@ defined_text = {
 		localisation_key = country_name_construction_name
 		trigger = {
 		tag = KNI
-		government = theocracy
-		has_reform = monastic_order_reform
+		dti_theocracy_military_order_trigger = yes
 		}
 	}
 
@@ -45,8 +44,7 @@ defined_text = {
 		localisation_key = country_name_construction_name
 		trigger = {
 		tag = LIV
-		government = theocracy
-		has_reform = monastic_order_reform
+		dti_theocracy_military_order_trigger = yes
 		}
 	}
 
@@ -54,8 +52,7 @@ defined_text = {
 		localisation_key = country_name_construction_name
 		trigger = {
 		tag = TEU
-		government = theocracy
-		has_reform = monastic_order_reform
+		dti_theocracy_military_order_trigger = yes
 		}
 	}
 
@@ -152,8 +149,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_domain_of_the
 		trigger = {
-		OR = { primary_culture = japanese primary_culture = togoku primary_culture = kyushuan }
-		has_reform = daimyo
+		dti_daimyo_trigger = yes
 		}
 	}
 
@@ -493,7 +489,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_ashikaga_shogunate
 		trigger = {
-		OR = { dynasty = "Ashikaga" AND = { has_regency = yes dynasty = "Ashikaga" } }
+		dynasty = "Ashikaga"
 		has_reform = shogunate
 		NOT = { tag = JAP }
 		}
@@ -510,8 +506,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_name_rank
 		trigger = {
-		has_reform = shogunate
-		OR = { primary_culture = japanese primary_culture = togoku primary_culture = kyushuan }
+		dti_shogunate_trigger = yes
 		NOT = { tag = JAP }
 		}
 	}
@@ -563,7 +558,8 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
-		OR = { AND = { tag = PAP has_reform = papacy_reform } }
+		tag = PAP
+		has_reform = papacy_reform
 		}
 	}
 
@@ -588,7 +584,7 @@ defined_text = {
 		trigger = {
 		tag = SIB
 		has_reform = steppe_horde
-		OR = { is_year = 9999 owns = 453 }
+		owns = 453
 		}
 	}
 
@@ -597,7 +593,7 @@ defined_text = {
 		trigger = {
 		has_reform = steppe_horde
 		tag = GLH
-		OR = { OR = { dynasty = "Genghisid" AND = { has_regency = yes dynasty = "Genghisid" } } OR = { dynasty = "Giray" AND = { has_regency = yes dynasty = "Giray" } } }
+		dti_genghisid_dynasty_trigger = yes
 		}
 	}
 
@@ -606,7 +602,7 @@ defined_text = {
 		trigger = {
 		tag = TUR
 		government = monarchy
-		OR = { dynasty = "Osmanoglu" AND = { has_regency = yes dynasty = "Osmanoglu" } }
+		dynasty = "Osmanoglu"
 		}
 	}
 
@@ -652,7 +648,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_dughlats
 		trigger = {
-		OR = { dynasty = "Dughlat" AND = { has_regency = yes dynasty = "Dughlat" } }
+		dynasty = "Dughlat"
 		}
 	}
 
@@ -667,7 +663,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank
 		trigger = {
-		OR = { AND = { tag = GBR AND = { any_owned_province = { region = ireland_region } OR = { primary_culture = irish primary_culture = highland_scottish } } } AND = { tag = MAM OR = { government_rank = 3 government_rank = 2 } religion_group = muslim } AND = { tag = DAU OR = { government_rank = 1 government_rank = 0 } } AND = { tag = PAL OR = { government_rank = 1 government_rank = 0 } } }
+		OR = { AND = { tag = GBR dti_GBR_uk_trigger = yes } AND = { tag = MAM OR = { government_rank = 3 government_rank = 2 } religion_group = muslim } AND = { tag = DAU OR = { government_rank = 1 government_rank = 0 } } AND = { tag = PAL OR = { government_rank = 1 government_rank = 0 } } }
 		}
 	}
 
@@ -692,7 +688,7 @@ defined_text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
 		has_reform = steppe_horde
-		OR = { is_year = 9999 tag = KAZ tag = AHS }
+		OR = { tag = KAZ tag = AHS }
 		}
 	}
 
@@ -701,7 +697,7 @@ defined_text = {
 		trigger = {
 		has_reform = steppe_horde
 		tag = GLH
-		OR = { OR = { primary_culture = kirgiz primary_culture = crimean } is_year = 9999 }
+		dti_tatar_trigger = yes
 		}
 	}
 
@@ -731,7 +727,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_adjective_rank
 		trigger = {
-		OR = { AND = { government_rank = 3 NOT = { OR = { tag = LAT tag = GLH tag = GOL } } } AND = { tag = PLC government_rank = 2 } AND = { government_rank = 1 government = republic primary_culture = frisian } AND = { tag = HSA government = republic } AND = { has_reform = monastic_order_reform OR = { government_rank = 2 government_rank = 1 } NOT = { tag = KNI } } is_year = 9999 is_year = 9999 tag = TIM tag = CHG tag = LAT is_year = 9999 is_year = 9999 is_year = 9999 }
+		OR = { AND = { government_rank = 3 NOT = { OR = { tag = LAT tag = GLH tag = GOL } } } AND = { tag = PLC government_rank = 2 } AND = { government_rank = 1 government = republic primary_culture = frisian } AND = { tag = HSA government = republic } AND = { has_reform = monastic_order_reform OR = { government_rank = 2 government_rank = 1 } NOT = { tag = KNI } } tag = TIM tag = CHG tag = LAT }
 		}
 	}
 
@@ -746,7 +742,7 @@ defined_text = {
 		localisation_key = country_name_construction_crown
 		trigger = {
 		government_rank = 2
-		OR = { tag = ARA tag = CAS tag = POL AND = { tag = BOH is_year = 9999 } }
+		OR = { tag = ARA tag = CAS tag = POL }
 		}
 	}
 

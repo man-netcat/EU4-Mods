@@ -18,12 +18,13 @@ the default 1444 date.
 
 Run: python3 -m unittest discover -s tests -p test_simulator_cases.py -v
 """
-import os, re, sys, unittest
+import glob, os, re, sys, unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "tools"))
 
 import audit_strings as A
+import shared_triggers as S
 import verify_all_tags as V
 
 
@@ -234,13 +235,44 @@ class TestConditionalPicks(unittest.TestCase):
 
     def test_flag_conditions_use_eu4_country_codes(self):
         """EU5 codes that are another country, or none, in EU4."""
-        path = os.path.join(HERE, "customizable_localization", "dynamic_flags_eu5.txt")
-        with open(path, encoding="latin-1") as f:
-            used = set(re.findall(r"\b(?:exists|tag|was_tag) = ([A-Z]{3})\b", f.read()))
+        used = set()
+        for path in (os.path.join(HERE, "customizable_localization", "dynamic_flags_eu5.txt"), S.OUT):
+            used |= set(re.findall(r"\b(?:exists|tag|was_tag) = ([A-Z]{3})\b", S._read(path)))
         # EU5 Florence, Verona, Galicia, Majorca, Mann, Ryukyu, Zeeland, ...
         self.assertEqual(used & {"FLO", "VER", "GLC", "MLL", "MNN", "NSL", "TIS", "ZEE",
                                  "ARB", "HSC", "KAS", "KLN", "PRK"}, set())
         self.assertLessEqual({"LAN", "VRN", "GAL", "MJO"}, used)
+
+    def _conditions(self):
+        for path in glob.glob(S.CL_GLOB):
+            text = S._read(path)
+            for _, a, b in S._blocks(text, r"\btrigger\s*=\s*\{"):
+                yield S.parse(text[a:b])
+
+    def test_shared_triggers_are_defined_and_shared(self):
+        """A misspelled or missing scripted trigger is a silent error in EU4."""
+        defs = S.definitions()
+        used = re.findall(r"\bdti_\w+(?= = (?:yes|no))",
+                          "".join(map(S._read, glob.glob(S.CL_GLOB) + [S.OUT])))
+        self.assertEqual(set(used), set(defs))
+        self.assertEqual([n for n in defs if used.count(n) < S.MIN_USES], [])
+        seen = set()  # defined before use, so never circular
+        for name, conds in defs.items():
+            self.assertLessEqual(set(S.refs(conds, defs)), seen, name)
+            seen.add(name)
+
+    def test_party_conditions_live_in_one_place(self):
+        defs = S.definitions()
+        self.assertIn(("NOT", (("dti_ghibellines_trigger", "=", "yes"),)), defs["dti_guelphs_trigger"])
+        for path in glob.glob(S.CL_GLOB):
+            self.assertNotIn("reined_in_for_shadow_kingdom", S._read(path))
+
+    def test_entries_and_triggers_are_fully_folded(self):
+        """Refolding the committed conditions must not change them."""
+        defs = S.definitions()
+        folder = S.Folder({n: S.simplify_list(S.expand(c, defs)) for n, c in defs.items()})
+        for conds in self._conditions():
+            self.assertEqual(folder.conds(S.simplify_list(S.expand(conds, defs))), conds)
 
     def test_BRA_hohenzollern_dynasty_flag(self):
         # EU5-1444 REPLACE:BRA prio-9 variant: Hohenzollern ruler/heir.
