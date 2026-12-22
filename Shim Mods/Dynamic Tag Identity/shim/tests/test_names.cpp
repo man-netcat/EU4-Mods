@@ -18,6 +18,7 @@ struct FakeCountry {
         new (data + OFF_COUNTRY_OVERRIDEKEY) CString();
         this->rank() = rank;
     }
+    CString& overrideKey() { return *reinterpret_cast<CString*>(data + OFF_COUNTRY_OVERRIDEKEY); }
     int& rank() { return *reinterpret_cast<int*>(data + OFF_COUNTRY_RANK); }
 };
 FakeCountry* g_country;
@@ -119,6 +120,22 @@ void testNames() {
     CHECK_EQ_STR(f.name(NameForm::Full), "County of France");
     CHECK(f.entries.rankSeen["country_name_construction"] == 0);
     CHECK(country.rank() == 1);
+
+    // Names set by a script or the player win, with or without a name entry.
+    for (const char* entry : {"", "FRA"}) {
+        if (*entry) f.entries.picks[entry] = "FRA";
+        CHECK_EQ_STR(f.name(NameForm::Full), "County of France");
+        country.overrideKey() = "AUSTRIAN_EMPIRE";
+        CHECK_EQ_STR(f.name(NameForm::Full), "(vanilla)");
+        country.overrideKey().clear();
+        f.countries.shouldUseCustom = [](const void*) { return true; };
+        CHECK_EQ_STR(f.name(NameForm::Full), "(vanilla)");
+        f.countries.shouldUseCustom = [](const void*) { return false; };
+        // A revolution keeps its constructed title.
+        f.countries.isRevolutionary = [](const void*) { return true; };
+        CHECK_EQ_STR(f.name(NameForm::Full), "County of France");
+        f.countries.isRevolutionary = [](const void*) { return false; };
+    }
 
     // Nothing dynamic: the engine's name stays.
     f.entries.picks.clear();

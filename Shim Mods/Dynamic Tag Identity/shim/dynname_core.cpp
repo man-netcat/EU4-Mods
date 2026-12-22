@@ -9,9 +9,9 @@
 //  - Leaves the game state as it was (no SetNameOverrideKey): returns
 //    references to shim-owned strings. Presentation-only => MP-safe. Only the
 //    rank field changes while a country's conditions are read (live_rank.h).
-//  - Vanilla precedence preserved below script override: explicit
-//    override_country_name, custom (CN) names and revolutionary names win
-//    by returning the original function's result untouched.
+//  - Vanilla precedence preserved for every country: override_country_name
+//    and custom (CN) names win by returning the original function's result
+//    untouched.
 //  - Re-entrancy guarded (trigger evaluation may itself fetch names).
 //  - Evaluations throttled per tag (200 ms); results are a pure function
 //    of synchronised state, so clients converge on the same display name.

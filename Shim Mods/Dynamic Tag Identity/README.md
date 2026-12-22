@@ -77,8 +77,8 @@ Note: EU5 triggers may use concepts EU4 lacks (court language). Translate to
 EU4-native triggers (`primary_culture`, `culture_group`, `religion`,
 `government`, `has_reform`, `capital_scope`, `tag`, ...).
 
-Scripted overrides and custom nation names take precedence over dynamic
-entries. Names are put together from blocks (`shim/blocks.cpp`, mirrored by
+Names that a script (`override_country_name`) or the player set take
+precedence, for every country. A revolutionary country has a constructed title. Names are put together from blocks (`shim/blocks.cpp`, mirrored by
 `tools/name_blocks.py`). An EU5 prefix is either a **grade** (Grand, High,
 Holy, Imperial: how big) or an **identity** (Peasant, Hafsid, Most Serene:
 who); `name_blocks.py` tells them apart by their conditions and ends the key

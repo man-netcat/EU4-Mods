@@ -4507,6 +4507,8 @@ class TestTagIndexIntegrity(unittest.TestCase):
         for tag, row in TAG_INDEX.items():
             with self.subTest(tag=tag):
                 self.assertEqual(tag in forced, tag in atlas)
+                # The shim shows no variants for a flag that is EU4's own art.
+                self.assertFalse(tag in atlas and "flag_" + tag in entries)
                 if row["source"] == "template-EU4ctx":
                     continue
                 self.assertNotIn(tag, forced)

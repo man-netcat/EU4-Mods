@@ -26,19 +26,15 @@ bool NameResolver::fitsOnMap(int tagIdx, const std::string& tagStr, const CStrin
 
 // Fills the slot for a country. False: the engine's own name stays.
 bool NameResolver::evaluate(const TagObj& tag, const std::string& tagStr, void* country, Slot& slot) {
+    // The game's own names come first: set by a script or by the player. A
+    // revolution has none; its title comes from the construction, as in EU5.
+    const auto& overrideKey = *reinterpret_cast<const CString*>(static_cast<char*>(country) + OFF_COUNTRY_OVERRIDEKEY);
+    if (!overrideKey.empty() || countries_.shouldUseCustom(country)) return false;
+
     LiveRank rank(country);
     const void* entry = entries_.find(tagStr);
     if (!entry) entry = entries_.find("DynName_" + tagStr);
-
-    CString key;
-    if (entry) {
-        // The game's own overrides come first: script, custom nations,
-        // revolutionary names.
-        const auto& overrideKey = *reinterpret_cast<const CString*>(static_cast<char*>(country) + OFF_COUNTRY_OVERRIDEKEY);
-        if (!overrideKey.empty() || countries_.shouldUseCustom(country) || countries_.isRevolutionary(country))
-            return false;
-        key = entries_.eval(entry, country);
-    }
+    const CString key = entry ? entries_.eval(entry, country) : CString();
 
     // Base names come from the shipped files, not from the engine: it returned
     // vanilla "Candar" for CND although the mod defines "Candarids".
@@ -134,7 +130,6 @@ bool NameResolver::applyDiplomacyTitle(void* view, Fn_GetDisplayedNameAndRank or
     if (!obj) return false;
     auto changeString = reinterpret_cast<Fn_ChangeString>(ADDR_InstantTextBox_ChangeString);
     changeString(obj, full, false);
-    logline("diplomacy title -> '%s'", full.c_str());
     return true;
 }
 

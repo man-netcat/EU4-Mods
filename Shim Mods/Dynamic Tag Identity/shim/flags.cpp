@@ -159,7 +159,8 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx,
         void* tex = getOrCreateCustomTexture(want, texmap);
         if (tex) {
             r.tex = tex; r.key = want;
-            logline("flag tag %s -> custom %s (rank %d)", tagStr.c_str(), want.c_str(), rank);
+            if (want != slot.key || slot.custTex != tex)
+                logline("flag tag %s -> custom %s (rank %d)", tagStr.c_str(), want.c_str(), rank);
             return finish(r);
         }
     }
