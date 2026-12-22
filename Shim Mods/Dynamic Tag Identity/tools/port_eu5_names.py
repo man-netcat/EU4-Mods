@@ -1239,6 +1239,8 @@ def main():
     import copy as _copy2
     _prefix_empties = []
     for (_tag, _pkey), _fields in sorted(_probe["prefix"].items()):
+        # The shim drops "Free" before "Free City" for any country.
+        if _pkey == "rank_duchy_free_city_prefix": continue
         for _t in prefix_texts:
             _lk = _t.get("localization_key")
             if not _lk or str(scalar(_lk[0])).strip('"') != _pkey: continue
@@ -1324,6 +1326,7 @@ def main():
     _bishop_texts = []
     for _tag in _probe["bishop"]:
         _s = _probe["setup"][_tag]; _e = _probe["eu4start"][_tag]
+        if _s == _e: continue  # no tier shift: the general texts are right
         for _t in (3, 2, 1, 0):
             _f = _t - _s + _e
             if _f < 0 or _f > 3: continue

@@ -144,6 +144,9 @@ Notes on the generator:
   Houses (`dti_habsburg_dynasty_trigger`), EU5 age dates
   (`dti_discovery_age_3_trigger`) and arms such as `dti_three_fleurs_trigger`
   are shared the same way.
+  Conditions that differ only in a country or province take arguments
+  (`dti_holds_land_trigger = { tag = ARA province = 213 }`, table `PARAMS`).
+  Texts with the same key that differ only in their tag are joined into one.
   This folder changes EU4's checksum, so all multiplayer players need the mod.
 - Guelph and Ghibelline flags use `dti_guelphs_trigger` and
   `dti_ghibellines_trigger`; edit `GUELPH_TRIGGER` and `GHIBELLINE_TRIGGER`

@@ -235,9 +235,11 @@ class TestConditionalPicks(unittest.TestCase):
 
     def test_flag_conditions_use_eu4_country_codes(self):
         """EU5 codes that are another country, or none, in EU4."""
-        used = set()
-        for path in (os.path.join(HERE, "customizable_localization", "dynamic_flags_eu5.txt"), S.OUT):
-            used |= set(re.findall(r"\b(?:exists|tag|was_tag) = ([A-Z]{3})\b", S._read(path)))
+        text = S._read(os.path.join(HERE, "customizable_localization", "dynamic_flags_eu5.txt"))
+        defs = S.definitions()
+        used = {code for _, a, b in S._blocks(text, r"\btrigger\s*=\s*\{")
+                for cond in S.expand(S.parse(text[a:b]), defs)
+                for code in re.findall(r"\b(?:exists|tag|was_tag) = ([A-Z]{3})\b", S.fmt(cond))}
         # EU5 Florence, Verona, Galicia, Majorca, Mann, Ryukyu, Zeeland, ...
         self.assertEqual(used & {"FLO", "VER", "GLC", "MLL", "MNN", "NSL", "TIS", "ZEE",
                                  "ARB", "HSC", "KAS", "KLN", "PRK"}, set())
@@ -252,7 +254,7 @@ class TestConditionalPicks(unittest.TestCase):
     def test_shared_triggers_are_defined_and_shared(self):
         """A misspelled or missing scripted trigger is a silent error in EU4."""
         defs = S.definitions()
-        used = re.findall(r"\bdti_\w+(?= = (?:yes|no))",
+        used = re.findall(r"\bdti_\w+(?= = (?:yes|no|\{ \w+ = ))",
                           "".join(map(S._read, glob.glob(S.CL_GLOB) + [S.OUT])))
         self.assertEqual(set(used), set(defs))
         self.assertEqual([n for n in defs if used.count(n) < S.MIN_USES], [])
@@ -260,6 +262,38 @@ class TestConditionalPicks(unittest.TestCase):
         for name, conds in defs.items():
             self.assertLessEqual(set(S.refs(conds, defs)), seen, name)
             seen.add(name)
+
+    def test_triggers_with_arguments(self):
+        """Calls name every $argument$ of the trigger, and expand to it."""
+        defs = S.definitions()
+        shapes = {n: set(re.findall(r"\$(\w+)\$", " ".join(map(S.fmt, c)))) for n, c in defs.items()}
+        def calls(conds):
+            for c in conds:
+                if c[0] in shapes:
+                    self.assertEqual({a[0] for a in c[1]} if len(c) == 2 else set(), shapes[c[0]], c)
+                elif len(c) == 2:
+                    calls(c[1])
+        for conds in [*self._conditions(), *defs.values()]:
+            calls(conds)
+        self.assertEqual(
+            S.ident(("AND", S.simplify_list(S.expand(defs["dti_aragon_ownership_trigger"], defs)))),
+            S.ident(("AND", S.parse("OR = { owns = 213 any_subject_country = { owns = 213 } }"
+                                    " OR = { NOT = { exists = ARA } any_subject_country = { tag = ARA } }"))))
+
+    def test_later_theocracies_and_free_cities_need_no_tag_list(self):
+        """Titles follow the government, not who holds it in 1444."""
+        def name(tag, **over):
+            return A.simulate_name(tag, dict(A.history_ctx(tag), rank=1, **over), *self.sim)[0]
+        clergy = dict(gov="theocracy", reforms={"leading_clergy_reform"})
+        self.assertEqual(name("BAV", **clergy), "Prince-Archbishopric of Bavaria")
+        self.assertEqual(name("MAG", **clergy), "Prince-Archbishopric of Magdeburg")
+        city = dict(gov="republic", reforms={"free_city"})
+        for tag in ("ULM", "HES", "WBG"):
+            self.assertRegex(name(tag, **city), "^Free City of ")
+
+    def test_every_name_is_used(self):
+        names = {f"dti_{n}_trigger" for n in (*S.NAMED, *S.COMBINED, *S.PARAMS)}
+        self.assertEqual(names - set(S.definitions()), set())
 
     def test_party_conditions_live_in_one_place(self):
         defs = S.definitions()
@@ -638,7 +672,8 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertNotIn("isBishop", src)
         flavour = open(os.path.join(
             HERE, "customizable_localization", "dyn_country_flavor.txt")).read()
-        self.assertIn("tag = AUG", flavour)
+        self.assertIn("dti_county_bishopric_tags_trigger", flavour)
+        self.assertIn(("tag", "=", "AUG"), S.definitions()["dti_county_bishopric_tags_trigger"][0][1])
         self.assertIn("rank_county_bishopric", flavour)
         constr = open(os.path.join(
             HERE, "customizable_localization", "dyn_country_name_construction.txt")).read()

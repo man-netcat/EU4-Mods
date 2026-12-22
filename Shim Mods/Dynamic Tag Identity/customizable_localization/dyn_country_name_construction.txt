@@ -17,15 +17,8 @@ defined_text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 
 		trigger = {
-
-		has_reform = monarchy_mechanic
-
-		is_emperor = yes
-
-		is_part_of_hre = yes
-
+		dti_elected_emperor_trigger = yes
 		NOT = { total_development = 1000 }
-
 		}
 
 	}
@@ -35,23 +28,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
-		tag = KNI
-		dti_theocracy_military_order_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = LIV
-		dti_theocracy_military_order_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = TEU
+		OR = { tag = KNI tag = LIV tag = TEU }
 		dti_theocracy_military_order_trigger = yes
 		}
 	}
@@ -59,88 +36,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
-		tag = DNZ
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = DTT
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = EFR
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = FRI
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = GNV
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = LUC
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = MLH
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = PIS
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = SIE
-		government = republic
-		government_rank = 1
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = VRN
+		OR = { tag = DNZ tag = DTT tag = EFR tag = FRI tag = GNV tag = LUC tag = MLH tag = PIS tag = SIE tag = VRN }
 		government = republic
 		government_rank = 1
 		}
@@ -156,14 +52,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_name_state
 		trigger = {
-		tag = HSE
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name_state
-		trigger = {
-		tag = HSI
+		OR = { tag = HSE tag = HSI }
 		}
 	}
 
@@ -177,277 +66,21 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_people
 		trigger = {
-		tag = JAR
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_people
-		trigger = {
-		tag = KOH
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_people
-		trigger = {
-		tag = RHA
+		OR = { tag = JAR tag = KOH tag = RHA }
 		}
 	}
 
 	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
-		tag = MKA
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = MMA
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = MNI
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = MPA
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = MPH
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = MYA
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = SST
+		OR = { tag = MKA tag = MMA tag = MNI tag = MPA tag = MPH tag = MYA tag = SST }
 		}
 	}
 
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
-		tag = ALS
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = AUG
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = AVI
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = BAM
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = DOR
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = FDA
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = FRE
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = KOL
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = KRB
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = MAI
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = MRB
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = MTZ
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = MUN
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = OSL
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = OSN
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = PAD
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = PSS
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = RIG
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = STG
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = SYE
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = TNT
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = TRI
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = VDN
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = VER
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = WBG
-		government_rank = 3
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		tag = WRM
+		OR = { tag = ALS tag = AUG tag = AVI tag = BAM tag = DOR tag = FDA tag = FRE tag = KOL tag = KRB tag = MAI tag = MRB tag = MTZ tag = MUN tag = OSL tag = OSN tag = PSS tag = RIG tag = STG tag = SYE tag = TNT tag = TRI tag = VDN tag = VER tag = WBG tag = WRM tag = PAD }
 		government_rank = 3
 		}
 	}
@@ -457,7 +90,7 @@ defined_text = {
 		trigger = {
 		has_reform = steppe_horde
 		primary_culture = nogaybak
-		OR = { government_rank = 2 government_rank = 3 }
+		government_rank = 2
 		}
 	}
 
@@ -466,7 +99,6 @@ defined_text = {
 		trigger = {
 		is_emperor = yes
 		primary_culture = nogaybak
-		OR = { government_rank = 1 NOT = { government_rank = 1 } }
 		}
 	}
 
@@ -475,7 +107,6 @@ defined_text = {
 		trigger = {
 		has_reform = steppe_horde
 		primary_culture = nogaybak
-		OR = { government_rank = 1 NOT = { government_rank = 1 } }
 		}
 	}
 
@@ -522,28 +153,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_name
 		trigger = {
-		tag = AVE
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = HLR
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = LAE
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_name
-		trigger = {
-		tag = RZI
+		OR = { tag = AVE tag = HLR tag = LAE tag = RZI }
 		}
 	}
 
@@ -663,7 +273,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank
 		trigger = {
-		OR = { AND = { tag = GBR dti_GBR_uk_trigger = yes } AND = { tag = MAM OR = { government_rank = 3 government_rank = 2 } religion_group = muslim } AND = { tag = DAU OR = { government_rank = 1 government_rank = 0 } } AND = { tag = PAL OR = { government_rank = 1 government_rank = 0 } } }
+		OR = { AND = { tag = GBR dti_GBR_uk_trigger = yes } AND = { tag = MAM government_rank = 2 religion_group = muslim } AND = { tag = DAU government_rank = 0 } AND = { tag = PAL government_rank = 0 } }
 		}
 	}
 
@@ -671,7 +281,7 @@ defined_text = {
 		localisation_key = country_name_construction_prefix_name_rank
 		trigger = {
 		government = monarchy
-		OR = { government_rank = 2 government_rank = 3 }
+		government_rank = 2
 		tag = MAL
 		}
 	}
@@ -687,8 +297,8 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
+		OR = { tag = KAZ tag = AHS tag = AGZ }
 		has_reform = steppe_horde
-		OR = { tag = KAZ tag = AHS }
 		}
 	}
 
@@ -698,14 +308,6 @@ defined_text = {
 		has_reform = steppe_horde
 		tag = GLH
 		dti_tatar_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = country_name_construction_prefix_rank_of_name
-		trigger = {
-		has_reform = steppe_horde
-		tag = AGZ
 		}
 	}
 
@@ -727,7 +329,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_adjective_rank
 		trigger = {
-		OR = { AND = { government_rank = 3 NOT = { OR = { tag = LAT tag = GLH tag = GOL } } } AND = { tag = PLC government_rank = 2 } AND = { government_rank = 1 government = republic primary_culture = frisian } AND = { tag = HSA government = republic } AND = { has_reform = monastic_order_reform OR = { government_rank = 2 government_rank = 1 } NOT = { tag = KNI } } tag = TIM tag = CHG tag = LAT }
+		OR = { AND = { government_rank = 3 NOT = { OR = { tag = LAT tag = GLH tag = GOL } } } AND = { tag = PLC government_rank = 2 } AND = { government_rank = 1 government = republic primary_culture = frisian } AND = { tag = HSA government = republic } AND = { has_reform = monastic_order_reform government_rank = 1 NOT = { tag = KNI } } tag = TIM tag = CHG tag = LAT }
 		}
 	}
 

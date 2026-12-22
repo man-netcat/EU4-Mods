@@ -17,335 +17,40 @@ text = {
 	text = {
 		localisation_key = "rank_county"
 		trigger = {
-			has_reform = monarchy_mechanic
-			is_emperor = yes
-			is_part_of_hre = yes
-			NOT = { total_development = 50 }
+		dti_elected_emperor_trigger = yes
+		NOT = { total_development = 50 }
 		}
 	}
 
 	text = {
 		localisation_key = "rank_duchy"
 		trigger = {
-			has_reform = monarchy_mechanic
-			is_emperor = yes
-			is_part_of_hre = yes
-			total_development = 50
-			NOT = { total_development = 300 }
+		dti_elected_emperor_trigger = yes
+		total_development = 50
+		NOT = { total_development = 300 }
 		}
 	}
 
 	text = {
 		localisation_key = "rank_kingdom"
 		trigger = {
-			has_reform = monarchy_mechanic
-			is_emperor = yes
-			is_part_of_hre = yes
-			total_development = 300
-			NOT = { total_development = 1000 }
+		dti_elected_emperor_trigger = yes
+		total_development = 300
+		NOT = { total_development = 1000 }
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_theocracy_dharmic
 		trigger = {
-		government_rank = 1
-		dti_dharmic_theocracy_trigger = yes
-		NOT = { government_rank = 2 }
+		dti_duchy_theocracy_trigger = yes
+		religion_group = eastern
 		}
 	}
 	text = {
 		localisation_key = METROPOLIS
 		trigger = {
-		tag = AKS
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = ALA
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = ALO
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = ARM
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = BUL
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = BYZ
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = CIL
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = CRT
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = DAM
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = DOB
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = ENA
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = ETH
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = FEO
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = GEO
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = GRE
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = GZR
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = HRZ
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = IME
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = KAF
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = MAK
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = MED
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = MLK
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = MOE
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = MOL
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = MON
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = NBI
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = NOV
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = PRM
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = PSK
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = RMN
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = SER
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = SME
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = TRE
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = UKR
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = VID
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = WAL
-		government_rank = 1
-		government = theocracy
-		}
-	}
-	text = {
-		localisation_key = METROPOLIS
-		trigger = {
-		tag = ZAZ
+		OR = { tag = AKS tag = ALA tag = ALO tag = ARM tag = VID tag = BUL tag = BYZ tag = CIL tag = CRT tag = DAM tag = DOB tag = ENA tag = ETH tag = FEO tag = GEO tag = GRE tag = GZR tag = HRZ tag = IME tag = KAF tag = MAK tag = MED tag = MLK tag = MOE tag = MOL tag = MON tag = NBI tag = NOV tag = PRM tag = PSK tag = RMN tag = SER tag = SME tag = TRE tag = UKR tag = WAL tag = ZAZ }
 		government_rank = 1
 		government = theocracy
 		}
@@ -376,86 +81,73 @@ text = {
 		localisation_key = rank_kingdom_despotate
 		trigger = {
 		dti_despotate_tags_trigger = yes
-		OR = { government_rank = 2 government_rank = 1 }
-		NOT = { government_rank = 3 }
+		government_rank = 1
+		dti_below_empire_trigger = yes
 		}
 	}
 	text = {
 		localisation_key = rank_kingdom_republic_genoa
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = GEN
-		NOT = { government_rank = 3 }
 		}
 	}
 	text = {
 		localisation_key = rank_duchy_united_provinces
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = NED
-		NOT = { government_rank = 3 }
 		}
 	}
 	text = {
 		localisation_key = rank_kingdom_republic_novgorod
 		trigger = {
 		tag = NOV
-		government_rank = 2
-		government = republic
-		NOT = { government_rank = 3 }
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 	text = {
 		localisation_key = rank_kingdom_commonwealth_polish_lithuanian
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		tag = PLC
-		NOT = { government_rank = 3 }
 		}
 	}
 	text = {
 		localisation_key = rank_kingdom_united_states
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = USA
-		NOT = { government_rank = 3 }
 		}
 	}
 	text = {
 		localisation_key = rank_duchy_dauphiny
 		trigger = {
-		OR = { tag = DAU tag = DAV }
-		OR = { government_rank = 1 NOT = { government_rank = 1 } }
-		NOT = { government_rank = 2 }
+		dti_dauphine_tags_trigger = yes
+		dti_below_kingdom_trigger = yes
 		}
 	}
 	text = {
 		localisation_key = rank_duchy_united_provinces
 		trigger = {
-		government_rank = 1
-		government = republic
+		dti_duchy_republic_trigger = yes
 		tag = NED
-		NOT = { government_rank = 2 }
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_bishopric
 		trigger = {
-		tag = ALS
+		dti_county_bishopric_tags_trigger = yes
 		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
+		dti_episcopal_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_bishopric
 		trigger = {
-		tag = ALS
+		dti_county_bishopric_tags_trigger = yes
 		government_rank = 2
 		dti_christian_theocracy_trigger = yes
 		}
@@ -464,510 +156,7 @@ text = {
 	text = {
 		localisation_key = rank_county_bishopric
 		trigger = {
-		tag = ALS
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_empire_bishopric
-		trigger = {
-		tag = AQU
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = AQU
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = AQU
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = AQU
-		NOT = { government_rank = 1 }
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = AUG
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = AUG
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = AUG
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = AVI
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = AVI
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = AVI
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = BAM
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = BAM
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = BAM
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = DOR
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = DOR
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = DOR
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = FDA
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = FDA
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = FDA
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = FRE
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = FRE
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = FRE
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = KOL
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = KOL
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = KOL
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = KRB
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = KRB
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = KRB
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_empire_bishopric
-		trigger = {
-		tag = LIE
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = LIE
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = LIE
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = LIE
-		NOT = { government_rank = 1 }
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_empire_bishopric
-		trigger = {
-		tag = MAG
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = MAG
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = MAG
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = MAG
-		NOT = { government_rank = 1 }
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = MAI
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = MAI
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = MAI
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = MRB
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = MRB
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = MRB
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = MTZ
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = MTZ
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = MTZ
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = MUN
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = MUN
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = MUN
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = OSL
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = OSL
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = OSL
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = OSN
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = OSN
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = OSN
+		dti_county_bishopric_tags_trigger = yes
 		government_rank = 1
 		dti_christian_theocracy_trigger = yes
 		}
@@ -987,360 +176,6 @@ text = {
 		trigger = {
 		tag = PAD
 		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = PSS
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = PSS
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = PSS
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = RIG
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = RIG
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = RIG
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_empire_bishopric
-		trigger = {
-		tag = SLZ
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = SLZ
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = SLZ
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = SLZ
-		NOT = { government_rank = 1 }
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = STG
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = STG
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = STG
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = SYE
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = SYE
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = SYE
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = TNT
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = TNT
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = TNT
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = TRI
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = TRI
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = TRI
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_empire_bishopric
-		trigger = {
-		tag = UTR
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = UTR
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = UTR
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = UTR
-		NOT = { government_rank = 1 }
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = VDN
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = VDN
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = VDN
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = VER
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = VER
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = VER
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = WBG
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = WBG
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = WBG
-		government_rank = 1
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_bishopric
-		trigger = {
-		tag = WRM
-		government_rank = 3
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_bishopric
-		trigger = {
-		tag = WRM
-		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_bishopric
-		trigger = {
-		tag = WRM
-		government_rank = 1
 		dti_christian_theocracy_trigger = yes
 		}
 	}
@@ -1372,9 +207,8 @@ text = {
 	text = {
 		localisation_key = rank_kingdom_timurid_prince
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_timurid_dynasty_trigger = yes
-		NOT = { government_rank = 3 }
 		}
 	}
 
@@ -1382,8 +216,7 @@ text = {
 		localisation_key = rank_kingdom_bishopric
 		trigger = {
 		government_rank = 2
-		dti_christian_theocracy_trigger = yes
-		NOT = { tag = PAP }
+		dti_episcopal_trigger = yes
 		}
 	}
 
@@ -1397,10 +230,9 @@ text = {
 	text = {
 		localisation_key = rank_duchy_timurid_prince
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_timurid_dynasty_trigger = yes
-		NOT = { government_rank = 2 }
-		NOT = { government_rank = 3 }
+		dti_below_empire_trigger = yes
 		}
 	}
 
@@ -1415,17 +247,17 @@ text = {
 	text = {
 		localisation_key = rank_county_timurid_prince
 		trigger = {
-		NOT = { government_rank = 1 }
+		dti_below_duchy_trigger = yes
 		dti_timurid_dynasty_trigger = yes
-		NOT = { government_rank = 2 }
-		NOT = { government_rank = 3 }
+		dti_below_kingdom_trigger = yes
+		dti_below_empire_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_county_bishopric
 		trigger = {
-		NOT = { government_rank = 1 }
+		dti_below_duchy_trigger = yes
 		dti_christian_theocracy_trigger = yes
 		}
 	}

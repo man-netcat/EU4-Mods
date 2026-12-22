@@ -583,6 +583,11 @@ def _shared_triggers():
 
 SHARED_TRIGGERS = {}
 
+def _with_arguments(node, args):
+    if isinstance(node, dict):
+        return {k: [_with_arguments(v, args) for v in vals] for k, vals in node.items()}
+    return args.get(node, node) if isinstance(node, str) else node
+
 def eval_trigger(node, tag, ctx):
     """Evaluate emitted EU4 trigger dict. node: dict of key->[values]."""
     if not isinstance(node, dict):
@@ -616,6 +621,11 @@ def eval_trigger(node, tag, ctx):
             continue
         if kk in _shared_triggers():
             for v in vals:
+                if isinstance(v, dict):  # { tag = ARA province = 213 }
+                    args = {f"${k}$": scalar(x) for k, x in v.items()}
+                    if not eval_trigger(_with_arguments(SHARED_TRIGGERS[kk], args), tag, ctx):
+                        return False
+                    continue
                 want = str(scalar(v)) != "no"
                 if eval_trigger(SHARED_TRIGGERS[kk], tag, ctx) != want:
                     return False
