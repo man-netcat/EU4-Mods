@@ -60,10 +60,17 @@ inline constexpr uintptr_t ADDR_TexWidthImm      = 0x1c333e2; // CEU3Graphics ct
 inline constexpr uintptr_t ADDR_FlagRowDivisor   = 0x1c49405; // CreateTexturesFromDisc idiv register
 inline constexpr uintptr_t ADDR_AddTexture       = 0x22a8504; // texture handler AddTexture
 inline constexpr uintptr_t ADDR_GetTextureByIdx  = 0x22a8a2e; // texture handler GetTexture(idx)
+inline constexpr uintptr_t ADDR_GetRulingDynasty = 0xff9434; // CCountry::GetRulingDynasty() const
+inline constexpr uintptr_t ADDR_NullDynasty      = 0x2fc8100; // CNullDynasty::_pNullDynasty (CDynasty**)
+inline constexpr uintptr_t ADDR_MonarchIsRegent  = 0x1686f6e; // CMonarch::IsRegent(bool) const
+inline constexpr uintptr_t ADDR_MonarchGetDynasty = 0x168cebe; // CMonarch::GetDynasty() const
 
 // CCountry layout offsets (verified in CCountryTag::GetName disassembly)
 inline constexpr size_t OFF_COUNTRY_OVERRIDEKEY  = 0x2638; // CString m_sNameOverrideKey
 inline constexpr size_t OFF_COUNTRY_TAGWORD      = 0x1c;    // CCountryTag word (chars + index)
+inline constexpr size_t OFF_COUNTRY_MONARCH      = 0x1270;  // CMonarch* ruler (verified in GetRulingDynasty)
+inline constexpr size_t OFF_COUNTRY_HEIR         = 0x1288;  // CMonarch* heir (verified in GetRulingDynasty)
+inline constexpr size_t VTABLE_MONARCH_EXISTS_OFF = 0x60;   // CMonarch: false for the placeholder of an empty seat
 inline constexpr size_t OFF_COUNTRY_DEVARRAY     = 0x20c0;  // per-religion dev array ptr (x1000 fixed point)
 inline constexpr size_t OFF_TEXMAP_IN_GRAPHICS   = 0x32608; // CFlagTexturemap embedded in CEU3Graphics
 inline constexpr size_t OFF_GRAPHICS_TEXHANDLER  = 0x458;   // texture handler ptr in CEU3Graphics
@@ -123,6 +130,9 @@ using Fn_AddTexture   = int (*)(void*, const CString&, bool, bool, bool, bool, b
 using Fn_GetTextureByIdx = void* (*)(void*, int);
 using Fn_HasFlag     = bool (*)(const void* texmap, int tagIdx);
 using Fn_ShouldRenderCustomFlag = bool (*)(void* country, bool allowCustom, bool skipRevolution);
+using Fn_GetRulingDynasty = const void* (*)(const void* country);
+using Fn_MonarchIsRegent = bool (*)(const void* monarch, bool);
+using Fn_MonarchGetDynasty = const void* (*)(const void* monarch);
 using Fn_CountryByIndex = void* (*)(int, int*);
 using Fn_CountryDevelopment = int (*)(const void*, int);
 
@@ -159,6 +169,14 @@ struct TextureApi {
 };
 struct RankApi {
     Fn_GetGovernmentName getGovernmentName = reinterpret_cast<Fn_GetGovernmentName>(ADDR_GetGovernmentName);
+};
+
+struct RulerApi {
+    Fn_MonarchIsRegent isRegent = reinterpret_cast<Fn_MonarchIsRegent>(ADDR_MonarchIsRegent);
+    Fn_MonarchGetDynasty getDynasty = reinterpret_cast<Fn_MonarchGetDynasty>(ADDR_MonarchGetDynasty);
+    // The dynasty of whoever rules, under any government: the heir's under a
+    // regent, nullptr when there is nobody.
+    const void* dynasty(const void* country) const;
 };
 
 struct EngineApi {

@@ -11,4 +11,5 @@ inline int g_pass = 0, g_fail = 0;
 void testNames();
 void testLiveRank();
 void testCodeWriter();
+void testRulerDynasty();
 void testGameBinary();

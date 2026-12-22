@@ -845,7 +845,10 @@ class TestConditionalPicks(unittest.TestCase):
                          "TUS_merchant")
 
     def test_TUS_tuscany_flag(self):
-        # A republic has no ruling dynasty in EU4, whoever leads it.
+        # Its own history gives the ruler no dynasty; Florence's does, and
+        # Florence keeps its ruler when it becomes Tuscany.
+        cosimo = sim.history_ctx("LAN")["dynasty"]
+        self.assertEqual(self.pick("TUS", dynasty=cosimo), ('TUS_medici', 'Republic of Tuscany'))
         self.assertEqual(self.pick("TUS"), ('TUS_order', 'Republic of Tuscany'))
 
     def test_BOH_hungary_jagiellon_flag(self):

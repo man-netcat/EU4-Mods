@@ -308,6 +308,7 @@ int main() {
     testNames();
     testLiveRank();
     testCodeWriter();
+    testRulerDynasty();
     testGameBinary();
     std::printf("dynname native tests: %d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;

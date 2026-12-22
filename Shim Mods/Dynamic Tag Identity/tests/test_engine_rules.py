@@ -18,9 +18,10 @@ class TestEngineRules(unittest.TestCase):
         self.assertFalse(eval_trigger({"NOT": [both]}, "FRA", ctx))
         self.assertTrue(eval_trigger({"NOT": [{"government": ["republic"], "tag": ["ENG"]}]}, "FRA", ctx))
 
-    def test_ruling_dynasty(self):  # CCountry::GetRulingDynasty
+    def test_ruling_dynasty(self):  # hook_GetRulingDynasty
         self.assertEqual(history_ctx("FRA")["dynasty"], "de Valois")
-        self.assertIsNone(history_ctx("VEN")["dynasty"])  # a republic
+        florence = history_ctx("LAN")
+        self.assertEqual((florence["gov"], florence["dynasty"]), ("republic", "de' Medici"))
         bohemia = history_ctx("BOH")
         self.assertTrue(bohemia["has_regency"])
         self.assertIsNone(bohemia["dynasty"])  # a regent without an heir
