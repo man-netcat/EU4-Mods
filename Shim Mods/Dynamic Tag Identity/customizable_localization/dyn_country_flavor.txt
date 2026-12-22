@@ -50,7 +50,7 @@ text = {
 	text = {
 		localisation_key = METROPOLIS
 		trigger = {
-		OR = { tag = AKS tag = ALA tag = ALO tag = ARM tag = VID tag = BUL tag = BYZ tag = CIL tag = CRT tag = DAM tag = DOB tag = ENA tag = ETH tag = FEO tag = GEO tag = GRE tag = GZR tag = HRZ tag = IME tag = KAF tag = MAK tag = MED tag = MLK tag = MOE tag = MOL tag = MON tag = NBI tag = NOV tag = PRM tag = PSK tag = RMN tag = SER tag = SME tag = TRE tag = UKR tag = WAL tag = ZAZ }
+		OR = { tag = AKS tag = ALA tag = ALO tag = ARM tag = BUL tag = BYZ tag = CIL tag = CRT tag = DAM tag = DOB tag = ENA tag = ETH tag = FEO tag = GEO tag = GRE tag = GZR tag = HRZ tag = IME tag = KAF tag = MAK tag = MED tag = MLK tag = MOE tag = MOL tag = MON tag = NBI tag = NOV tag = PRM tag = PSK tag = RMN tag = SER tag = SME tag = TRE tag = UKR tag = VID tag = WAL tag = ZAZ }
 		government_rank = 1
 		government = theocracy
 		}

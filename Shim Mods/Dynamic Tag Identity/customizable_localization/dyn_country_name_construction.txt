@@ -36,7 +36,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
-		OR = { tag = DNZ tag = DTT tag = EFR tag = FRI tag = GNV tag = LUC tag = MLH tag = PIS tag = SIE tag = VRN }
+		OR = { tag = DNZ tag = DTT tag = EFR tag = FRI tag = GNV tag = LUC tag = MLH tag = PDV tag = PIS tag = SIE tag = VRN }
 		government = republic
 		government_rank = 1
 		}
@@ -80,7 +80,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
-		OR = { tag = ALS tag = AUG tag = AVI tag = BAM tag = DOR tag = FDA tag = FRE tag = KOL tag = KRB tag = MAI tag = MRB tag = MTZ tag = MUN tag = OSL tag = OSN tag = PSS tag = RIG tag = STG tag = SYE tag = TNT tag = TRI tag = VDN tag = VER tag = WBG tag = WRM tag = PAD }
+		OR = { tag = ALS tag = AUG tag = AVI tag = BAM tag = DOR tag = FDA tag = FRE tag = KOL tag = KRB tag = MAI tag = MRB tag = MTZ tag = MUN tag = OSL tag = OSN tag = PAD tag = PSS tag = RIG tag = STG tag = SYE tag = TNT tag = TRI tag = VDN tag = VER tag = WBG tag = WRM }
 		government_rank = 3
 		}
 	}

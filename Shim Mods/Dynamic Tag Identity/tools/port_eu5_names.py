@@ -98,7 +98,7 @@ def _index_bound():
 _TIER_NAMES = ["county", "duchy", "kingdom", "empire"]
 
 def _construction_probe(tags):
-    """Probe the previously generated entries (via the audit_strings
+    """Probe the first pass of this run (via the audit_strings
     simulator) for the per-tag cases the shim used to special-case in
     code: bishopric tier re-evaluation, setup-county republics and the
     military-order plain guard. The porter re-emits these cases as
@@ -410,21 +410,29 @@ def bind(tags_eu4, eu4_names, eu5_names, entries):
         out[tag] = (pick, entries.get(pick) if pick else None)
     return out
 
-def main():
+def main(probe=None):
+    """One generation pass. Without a probe the per-tag construction cases
+    are left out; generate() probes that output for the second pass."""
     pf.OR_SENTINEL = True  # names only: resurrect texts with unmapped OR branches
     entries = load_entries()
     # construction splitting: assign tag-conditioned texts to per-tag entries
     construction = entries.pop("country_name_construction", None)
     # EU4 vendored name fallback keys are the tag loc keys themselves.
     eu4_names = {}
-    eu4_loc = load_loc(glob.glob(f"{pf.EU4_GAME}/localisation/*_l_english.yml"))
+    eu4_loc = load_loc(sorted(glob.glob(f"{pf.EU4_GAME}/localisation/*_l_english.yml")))
     _het_dir = getattr(pf, "HET_DIR", "")
     if _het_dir:
-        eu4_loc.update(load_loc(glob.glob(f"{_het_dir}/localisation/**/*.yml", recursive=True)))
+        # Companion names only for the companion's own tags: its new names
+        # for vanilla tags (Ingolstadt -> Bavaria-Ingolstadt) would hide the
+        # EU4 name that the ancient-name texts below vary.
+        _het_only = set(getattr(pf, "HISTORICAL_BOUND", []))
+        eu4_loc.update({k: v for k, v in load_loc(sorted(glob.glob(
+            f"{_het_dir}/localisation/**/*.yml", recursive=True))).items()
+            if k.split("_")[0] in _het_only and k not in eu4_loc})
     for line in open(os.path.join(HERE, "tools", "tag_sources.txt")) if os.path.exists(os.path.join(HERE, "tools", "tag_sources.txt")) else []:
         pass
     # EU4 names from loc keys "TAG" + country filename fallback (as in flags gen)
-    for f in glob.glob(f"{pf.EU4_GAME}/common/country_tags/*.txt"):
+    for f in sorted(glob.glob(f"{pf.EU4_GAME}/common/country_tags/*.txt")):
         for line in open(f, errors="ignore"):
             m = re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', line)
             if m:
@@ -441,14 +449,11 @@ def main():
                     t = m.group(1)
                     eu4_names[t] = eu4_loc.get(t, m.group(2).replace("_", " "))
     eu5_names = {}
-    for p in glob.glob(f"{EU5_LOC}/*country_names*_l_english.yml") + glob.glob(f"{MOD_LOC}/*country_names*_l_english.yml"):
+    for p in sorted(glob.glob(f"{EU5_LOC}/*country_names*_l_english.yml")) + sorted(glob.glob(f"{MOD_LOC}/*country_names*_l_english.yml")):
         eu5_names.update(load_loc([p]))
     tags = sorted(eu4_names.keys())
     bindings = bind(tags, eu4_names, eu5_names, entries)
-    # Probe current generated entries for per-tag construction cases.
-    # Must run before this main() mutates pf state (REFORM_APPROX pop
-    # below changes audit trigger evaluation and corrupts the probe).
-    _probe = _construction_probe(tags)
+    _probe = probe if probe is not None else NO_PROBE
     report = []
     # construction texts per tag (prepended)
     constr_texts = {}
@@ -528,12 +533,12 @@ def main():
             prev = cur
         return prev[-1]
     _locnames_norm = set()
-    for _p in glob.glob(f"{pf.EU5_GAME}/main_menu/localization/english/location_names/*.yml") + glob.glob(f"{MOD_LOC}/location_names/*.yml"):
+    for _p in sorted(glob.glob(f"{pf.EU5_GAME}/main_menu/localization/english/location_names/*.yml")) + sorted(glob.glob(f"{MOD_LOC}/location_names/*.yml")):
         for _ln in open(_p, encoding="utf-8", errors="ignore"):
             _m = re.match(r'\s*[a-z][a-z0-9_]*:\d*\s+"((?:[^"\\]|\\.)*)"', _ln)
             if _m: _locnames_norm.add(_norm_nm(_m.group(1)))
     _eu4_real_groups = set()
-    for _p in glob.glob(f"{pf.EU4_GAME}/common/cultures/*.txt"):
+    for _p in sorted(glob.glob(f"{pf.EU4_GAME}/common/cultures/*.txt")):
         try: _d = pf.parse_file(_p)
         except Exception: continue
         for _gname, _gvals in _d.items():
@@ -813,7 +818,7 @@ def main():
         if len(_h) >= 3:
             _rank_heads.add(_h)
     _formable_names = set()
-    for _fp in glob.glob(f"{pf.EU5_GAME}/in_game/common/formable_countries/*.txt") + glob.glob(f"{pf.EU5_MOD}/in_game/common/formable_countries/*.txt"):
+    for _fp in sorted(glob.glob(f"{pf.EU5_GAME}/in_game/common/formable_countries/*.txt")) + sorted(glob.glob(f"{pf.EU5_MOD}/in_game/common/formable_countries/*.txt")):
         try: _ftxt = open(_fp, encoding="utf-8-sig", errors="ignore").read()
         except Exception: continue
         _formable_names.update(re.findall(r"(?m)^\s*name\s*=\s*([A-Za-z0-9_]+)\s*$", _ftxt))
@@ -1172,7 +1177,6 @@ def main():
             _t["trigger"] = [_copy2.deepcopy(_blk)]
             _t["trigger"][0]["has_reform"] = [f"government_reform:{_mech}"]
             report.append(f"flavorprefix: govform guard {_k} requires {_mech}")
-    report.append(f"flavorprefix: per-tag empty texts={len(_prefix_empties)}")
     emit_generic("country_flavor_prefix", prefix_texts, "flavorprefix", not_empire_keys={"rank_sublime_state_prefix"})
     # Flavour entry (dyn_country_flavor.txt): EU5 country_flavor texts
     # filtered to bishopric/daimyo/timurid flavour keys, emitted as the
@@ -1416,9 +1420,26 @@ def main():
     print(f"name entries written: {len([l for l in out_lines if l.startswith(chr(9)+'name =')])}, loc lines: {nloc}")
     print(f"report: tools/port_names_report.txt")
 
+NO_PROBE = {"bishop": [], "countyrep": [], "order": {}, "plain_identity": [],
+            "state_titled": [], "stateless_people": [], "bishop_constr": {},
+            "rank_override": {}, "metropolis": {}, "theocracy": {},
+            "setup": {}, "eu4start": {}}
+
+def generate():
+    """Two passes, each in its own process because a pass changes pf state:
+    the generic entries, then the per-tag cases found by probing them. The
+    result depends on the inputs only, never on the committed output."""
+    import subprocess
+    for step in ("generic", "tagged"):
+        subprocess.run([sys.executable, os.path.abspath(__file__), "--pass", step], check=True)
+    import name_blocks, shared_triggers
+    shared_triggers.share()
+    name_blocks.mark_grades()
+
 if __name__ == "__main__":
-    main()
-    if "--dry-run" not in sys.argv:
-        import name_blocks, shared_triggers
-        name_blocks.mark_grades()
-        shared_triggers.share()
+    if "--pass" not in sys.argv:
+        generate()
+    elif sys.argv[-1] == "generic":
+        main()
+    else:
+        main(_construction_probe(sorted(pf.EU4_TAGS)))

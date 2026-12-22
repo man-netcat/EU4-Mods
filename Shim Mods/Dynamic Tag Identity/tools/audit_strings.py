@@ -72,7 +72,7 @@ PROVINCE_OWNER = {}
 PROV_DEV = {}
 HRE_PROVS = set()
 try:
-    for _pp in glob.glob(f"{EU4}/history/provinces/*.txt"):
+    for _pp in sorted(glob.glob(f"{EU4}/history/provinces/*.txt")):
         if HET_DIR:
             _override = os.path.join(HET_DIR, "history/provinces", os.path.basename(_pp))
             if os.path.isfile(_override):
@@ -99,7 +99,7 @@ except Exception:
 
 HRE_TAGS = set()
 try:
-    for _pp in glob.glob(f"{EU4}/history/countries/*.txt") + (glob.glob(f"{HET_DIR}/history/countries/*.txt") if HET_DIR else []):
+    for _pp in sorted(glob.glob(f"{EU4}/history/countries/*.txt")) + (sorted(glob.glob(f"{HET_DIR}/history/countries/*.txt")) if HET_DIR else []):
         _tm = re.match(r"([A-Z]{3})\s*-\s*", os.path.basename(_pp))
         if not _tm: continue
         _head = re.split(r"(?m)^\d{3,4}\.\d+\.\d+\s*=",
@@ -162,7 +162,7 @@ try:
             if len(_p) == len(_hdr):
                 BOUND[_p[0]] = dict(zip(_hdr, _p)).get("bound", "")
     for _root in (f"{pf.EU5_MOD}/in_game/setup/countries", f"{pf.EU5_GAME}/in_game/setup/countries"):
-        for _path in glob.glob(f"{_root}/*.txt"):
+        for _path in sorted(glob.glob(f"{_root}/*.txt")):
             _cur = None
             for _line in open(_path, errors="ignore"):
                 _m = re.match(r"^(?:REPLACE:)?([A-Z]{3})\s*=\s*\{", _line)
@@ -196,7 +196,7 @@ except Exception:
 
 CULTURE_GROUP = {}
 try:
-    for _p in glob.glob(f"{EU4}/common/cultures/*.txt"):
+    for _p in sorted(glob.glob(f"{EU4}/common/cultures/*.txt")):
         _data = pf.parse_file(_p)
         for _gname, _gvals in _data.items():
             for _gv in _gvals:
@@ -263,7 +263,7 @@ def eu4_govname_key(tag, ctx):
 
 _TAG_FILES = {}
 try:
-    for _p in glob.glob(f"{EU4}/common/country_tags/*.txt"):
+    for _p in sorted(glob.glob(f"{EU4}/common/country_tags/*.txt")):
         for _line in open(_p, errors="ignore"):
             _m = re.match(r'^\s*([A-Z]{3,})\s*=\s*"countries/([^"/]+)\.txt"', _line)
             if _m:
@@ -348,7 +348,7 @@ def virtual_flag_rank(tag, eu4_rank, dev=0):
 # (e.g. MUG: set_government_rank = 3 on forming -> Mughal Empire).
 DECISION_RANKS = {}
 try:
-    for _p in glob.glob(f"{EU4}/decisions/*.txt"):
+    for _p in sorted(glob.glob(f"{EU4}/decisions/*.txt")):
         _s = open(_p, errors="ignore").read()
         for _m in re.finditer(r"set_government_rank\s*=\s*(\d+)", _s):
             _win = _s[max(0, _m.start()-3000):_m.start()]
@@ -367,9 +367,9 @@ PU_SENIOR = {}
 SUBJECT_OF = {}
 SUBJECT_TYPE = {}
 try:
-    _diplomacy = glob.glob(f"{EU4}/history/diplomacy/*.txt")
+    _diplomacy = sorted(glob.glob(f"{EU4}/history/diplomacy/*.txt"))
     if HET_DIR:
-        _diplomacy += glob.glob(f"{HET_DIR}/history/diplomacy/*.txt")
+        _diplomacy += sorted(glob.glob(f"{HET_DIR}/history/diplomacy/*.txt"))
     for _p in _diplomacy:
         _s = open(_p, errors="ignore").read()
         for _m in re.finditer(r"(?m)^(\w+) = \{(.*?)^\}", _s, re.S):
@@ -806,12 +806,12 @@ def load_name_simulator():
                         entries[str(scalar(nm[0])).strip('"')] = v
                     else:
                         entries[name] = v
-    eu4_loc = pn.load_loc(glob.glob(f"{EU4}/localisation/*_l_english.yml"))
+    eu4_loc = pn.load_loc(sorted(glob.glob(f"{EU4}/localisation/*_l_english.yml")))
     if HET_DIR:
-        _het_loc = pn.load_loc(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
+        _het_loc = pn.load_loc(sorted(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True)))
         _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
         # Companion history can also override an existing vanilla country.
-        _bound.update(os.path.basename(p)[:3] for p in glob.glob(f"{HET_DIR}/history/countries/*.txt"))
+        _bound.update(os.path.basename(p)[:3] for p in sorted(glob.glob(f"{HET_DIR}/history/countries/*.txt")))
         eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound or k.split("_")[0] not in (set(pf.EU4_TAGS) - _bound)})
     dyn_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
     zz_loc = pn.load_loc([os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")])
@@ -967,12 +967,12 @@ def main():
                         entries[str(scalar(nm[0])).strip('"')] = v
                     else:
                         entries[name] = v
-    eu4_loc = pn.load_loc(glob.glob(f"{EU4}/localisation/*_l_english.yml"))
+    eu4_loc = pn.load_loc(sorted(glob.glob(f"{EU4}/localisation/*_l_english.yml")))
     if HET_DIR:
-        _het_loc = pn.load_loc(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True))
+        _het_loc = pn.load_loc(sorted(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True)))
         _bound = set(getattr(pf, "HISTORICAL_BOUND", []))
         # Companion history can also override an existing vanilla country.
-        _bound.update(os.path.basename(p)[:3] for p in glob.glob(f"{HET_DIR}/history/countries/*.txt"))
+        _bound.update(os.path.basename(p)[:3] for p in sorted(glob.glob(f"{HET_DIR}/history/countries/*.txt")))
         eu4_loc.update({k: v for k, v in _het_loc.items() if k.split("_")[0] in _bound or k.split("_")[0] not in (set(pf.EU4_TAGS) - _bound)})
     dyn_loc = pn.load_loc([os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml")])
     zz_loc = pn.load_loc([os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")])

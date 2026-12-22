@@ -603,7 +603,7 @@ BDA	Baroda	Barodan	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of
 BST	Bastar	Bastari	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Bastar	hist
 BHU	Lho Mon	Lho Mon	rank_kingdom_theocracy_dharmic	Holy State	country_name_construction_prefix_rank_of_name	Holy State of Lho Mon	hist
 BND	Bundelkhand	Bundelkhandi	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Bundelkhand	hist
-CEY	Kotte	Kotti	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Kotte	hist
+CEY	Kotte	Kotte	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Kotte	hist
 JSL	Jaisalmer	Jaisalmeri	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Jaisalmer	hist
 KAC	Dimasa	Dimasa	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Dimasa	hist
 KMT	Kamata	Kamata	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Kamata	hist
@@ -684,12 +684,12 @@ COM	Comanche	Comanche	rank_duchy	Tribe	country_name_construction_name_tribe	Coma
 FOX	Meskawki	Meskawki	rank_duchy	Tribe	country_name_construction_name_tribe	Meskawki Tribe	hist
 ILL	Illiniwek	Illiniwek	rank_duchy	Tribe	country_name_construction_name_tribe	Illiniwek Tribe	hist
 LEN	Lenape	Lenape	rank_duchy	Tribe	country_name_construction_name_tribe	Lenape Tribe	hist
-MAH	Mahiyan	Mahiyan	rank_duchy	Tribe	country_name_construction_name_tribe	Mahiyan Tribe	hist
+MAH	Mahican	Mahican	rank_duchy	Tribe	country_name_construction_name_tribe	Mahican Tribe	hist
 MIK	Mi'kmaq	Mi'kmaq	rank_duchy	Tribe	country_name_construction_name_tribe	Mi'kmaq Tribe	hist
 MMI	Miami	Miami	rank_duchy	Tribe	country_name_construction_name_tribe	Miami Tribe	hist
 NAH	Navajo	Navajo	rank_duchy	Tribe	country_name_construction_name_tribe	Navajo Tribe	hist
 OJI	Ojibwe	Ojibwe	rank_duchy	Tribe	country_name_construction_name_tribe	Ojibwe Tribe	hist
-OSA	Osaki	Osaki	rank_duchy	Tribe	country_name_construction_name_tribe	Osaki Tribe	hist
+OSA	Osage	Osage	rank_duchy	Tribe	country_name_construction_name_tribe	Osage Tribe	hist
 OTT	Ottawa	Ottawa	rank_duchy	Tribe	country_name_construction_name_tribe	Ottawa Tribe	hist
 PAW	Pawnee	Pawnee	rank_duchy	Tribe	country_name_construction_name_tribe	Pawnee Tribe	hist
 PEQ	Pequot	Pequot	rank_duchy	Tribe	country_name_construction_name_tribe	Pequot Tribe	hist
@@ -743,7 +743,7 @@ ARP	Arapaho	Arapahoan	rank_duchy	Tribe	country_name_construction_name_tribe	Arap
 CLM	Coliman	Coliman	rank_kingdom	Altepetl Federation	country_name_construction_prefix_rank_of_name	Altepetl Federation of Coliman	hist
 CNK	Chinook	Chinook	rank_duchy	Tribe	country_name_construction_name_tribe	Chinook Tribe	hist
 COC	Cocom	Cocom	rank_kingdom	Kuchkabal	country_name_construction_prefix_rank_of_name	Kuchkabal of Cocom	hist
-HDA	Hada	Hada	rank_duchy	Tribe	country_name_construction_name_tribe	Hada Tribe	hist
+HDA	Haida	Haida	rank_duchy	Tribe	country_name_construction_name_tribe	Haida Tribe	hist
 ITZ	Itza	Itza	rank_kingdom	Kuchkabal	country_name_construction_prefix_rank_of_name	Kuchkabal of Itza	hist
 KIC	K'iche'	K'iche'	rank_kingdom	Kuchkabal	country_name_construction_prefix_rank_of_name	Kuchkabal of K'iche'	hist
 KIO	Kaiowá	Kaiowá	rank_duchy	Tribe	country_name_construction_name_tribe	Kaiowá Tribe	hist
@@ -847,7 +847,7 @@ WOL	Pomerania-Wolgast	Wolgaster	rank_county	County	country_name_construction_pre
 STE	Pomerania-Stettin	Stettiner	rank_county	County	country_name_construction_prefix_rank_of_name	County of Pomerania-Stettin	hist
 GOS	Goslar	Goslarian	rank_duchy_free_city	Free City	country_name_construction_prefix_rank_of_name	Free City of Goslar	hist
 SOR	Lusatia	Lusatian	rank_county_margraviate	County	country_name_construction_prefix_rank_of_name	County of Lusatia	hist
-RUG	Rügen	Rügener	rank_county	County	country_name_construction_prefix_rank_of_name	County of Rügen	hist
+RUG	Rügen	Rugian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Rügen	hist
 CLI	Cilli	Cilli	rank_county	County	country_name_construction_prefix_rank_of_name	County of Cilli	hist
 HRZ	Hum	Humite	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Hum	hist
 TNT	Trent	Trentine	rank_duchy_bishopric	Prince-Bishopric	country_name_construction_prefix_rank_of_name	Prince-Bishopric of Trent	hist
@@ -945,7 +945,7 @@ AGG	Attigneenongnahac	Attigneenongnahac	rank_duchy	Tribe	country_name_constructi
 ATW	Attiwandaron	Attiwandaron	rank_duchy	Tribe	country_name_construction_name_tribe	Attiwandaron Tribe	hist
 ARN	Arendaronon	Arendaronon	rank_duchy	Tribe	country_name_construction_name_tribe	Arendaronon Tribe	hist
 TIO	Tionontate	Tionontate	rank_duchy	Tribe	country_name_construction_name_tribe	Tionontate Tribe	hist
-OSH	Osheaga	Osheaga	rank_duchy	Tribe	country_name_construction_name_tribe	Osheaga Tribe	hist
+OSH	Osheaga	Osheagan	rank_duchy	Tribe	country_name_construction_name_tribe	Osheaga Tribe	hist
 STA	Stadacona	Stadaconan	rank_duchy	Tribe	country_name_construction_name_tribe	Stadacona Tribe	hist
 ERI	Erie	Erie	rank_duchy	Tribe	country_name_construction_name_tribe	Erie Tribe	hist
 WEN	Wenro	Wenro	rank_duchy	Tribe	country_name_construction_name_tribe	Wenro Tribe	hist
@@ -959,7 +959,7 @@ KSK	Kaskaskia	Kaskaskia	rank_duchy	Tribe	country_name_construction_name_tribe	Ka
 PEN	Penobscot	Penobscot	rank_duchy	Tribe	country_name_construction_name_tribe	Penobscot Tribe	hist
 MLS	Wolastokwewiyik	Wolastokwewiyik	rank_duchy	Tribe	country_name_construction_name_tribe	Wolastokwewiyik Tribe	hist
 NEH	Nehiyaw	Nehiyaw	rank_duchy	Tribe	country_name_construction_name_tribe	Nehiyaw Tribe	hist
-NAK	Nakajo	Nakajo	rank_duchy	Tribe	country_name_construction_name_tribe	Nakajo Tribe	hist
+NAK	Nakawe	Nakawe	rank_duchy	Tribe	country_name_construction_name_tribe	Nakawe Tribe	hist
 HWK	Hathawekela	Hathawekela	rank_duchy	Tribe	country_name_construction_name_tribe	Hathawekela Tribe	hist
 CLG	Chalahgawtha	Chalahwgawtha	rank_duchy	Tribe	country_name_construction_name_tribe	Chalahgawtha Tribe	hist
 KSP	Kispoko	Kispoko	rank_duchy	Tribe	country_name_construction_name_tribe	Kispoko Tribe	hist
@@ -984,7 +984,7 @@ DOR	Dorpat	Dorpater	rank_duchy_bishopric	Prince-Bishopric	country_name_construct
 ELS	Alsace	Alsatian	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Alsace	nohist
 FDA	Fulda	Fulda	rank_duchy_bishopric	Prince-Bishopric	country_name_construction_prefix_rank_of_name	Prince-Bishopric of Fulda	hist
 FRB	Freiburg	Freiburger	rank_county	County	country_name_construction_prefix_rank_of_name	County of Freiburg	hist
-FRC	Franche-Comté	Franc-Comtois	rank_county	County	country_name_construction_prefix_rank_of_name	County of Franche-Comté	hist
+FRC	Franche-Comté	Franche-Comtois	rank_county	County	country_name_construction_prefix_rank_of_name	County of Franche-Comté	hist
 FRE	Freising	Freisinger	rank_duchy_bishopric	Prince-Bishopric	country_name_construction_prefix_rank_of_name	Prince-Bishopric of Freising	hist
 GOR	Görz	Görz	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Görz	hist
 GRL	Greenland	Greenlandic	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Greenland	hist

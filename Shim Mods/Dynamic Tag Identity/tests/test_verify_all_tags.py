@@ -1428,7 +1428,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('HAW', self.defs)
 
     def test_HDA_1444_start(self):
-        self.assertEqual(self.picks.get('HDA'), ('XDA', 'Hada Tribe'))
+        self.assertEqual(self.picks.get('HDA'), ('XDA', 'Haida Tribe'))
         self.assertIn('XDA', self.defs)
 
     def test_HDR_1444_start(self):
@@ -2269,7 +2269,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MAG', self.defs)
 
     def test_MAH_1444_start(self):
-        self.assertEqual(self.picks.get('MAH'), ('MCN', 'Mahiyan Tribe'))
+        self.assertEqual(self.picks.get('MAH'), ('MCN', 'Mahican Tribe'))
         self.assertIn('MCN', self.defs)
 
     def test_MAI_1444_start(self):
@@ -2682,7 +2682,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('NAJ', self.defs)
 
     def test_NAK_1444_start(self):
-        self.assertEqual(self.picks.get('NAK'), ('NKW', 'Nakajo Tribe'))
+        self.assertEqual(self.picks.get('NAK'), ('NKW', 'Nakawe Tribe'))
         self.assertIn('NKW', self.defs)
 
     def test_NAM_1444_start(self):
@@ -2920,7 +2920,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ORM', self.defs)
 
     def test_OSA_1444_start(self):
-        self.assertEqual(self.picks.get('OSA'), ('WZZ', 'Osaki Tribe'))
+        self.assertEqual(self.picks.get('OSA'), ('WZZ', 'Osage Tribe'))
         self.assertIn('WZZ', self.defs)
 
     def test_OSH_1444_start(self):

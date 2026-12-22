@@ -618,10 +618,49 @@ defined_text = {
 }
 
 defined_text = {
+	name = KHI
+
+	text = {
+		localisation_key = KHI_ancient
+		trigger = {
+		dti_latin_group_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = khiva_khanate
+		trigger = {
+		primary_culture = uzbehk
+		}
+	}
+
+	text = {
+		localisation_key = KHI_local
+	}
+
+}
+
+defined_text = {
 	name = KLK
 
 	text = {
 		localisation_key = KHL
+	}
+
+}
+
+defined_text = {
+	name = KLM
+
+	text = {
+		localisation_key = KLM_ancient
+		trigger = {
+		dti_latin_group_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = KLM_local
 	}
 
 }
@@ -1370,17 +1409,17 @@ defined_text = {
 }
 
 defined_text = {
-	name = KLM
+	name = YZD
 
 	text = {
-		localisation_key = KLM_ancient
+		localisation_key = YZD_ancient
 		trigger = {
 		dti_latin_group_trigger = yes
 		}
 	}
 
 	text = {
-		localisation_key = KLM_local
+		localisation_key = YZD_local
 	}
 
 }
@@ -1397,45 +1436,6 @@ defined_text = {
 
 	text = {
 		localisation_key = ZAF_local
-	}
-
-}
-
-defined_text = {
-	name = KHI
-
-	text = {
-		localisation_key = KHI_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = khiva_khanate
-		trigger = {
-		primary_culture = uzbehk
-		}
-	}
-
-	text = {
-		localisation_key = KHI_local
-	}
-
-}
-
-defined_text = {
-	name = YZD
-
-	text = {
-		localisation_key = YZD_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = YZD_local
 	}
 
 }
@@ -3555,6 +3555,13 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_free_city_prefix
+		trigger = {
+		has_reform = free_city
+		}
+	}
+
+	text = {
 		localisation_key = rank_duchy_lordship_prefix
 		trigger = {
 		government = monarchy
@@ -3623,6 +3630,15 @@ defined_text = {
 		trigger = {
 		dti_below_duchy_trigger = yes
 		dti_free_city_republic_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_republic_venice_prefix
+		trigger = {
+		tag = VEN
+		dti_below_duchy_trigger = yes
+		government = republic
 		}
 	}
 
