@@ -474,6 +474,7 @@ GER_eagle GER_eagle
 GER_tricolor_escutcheon GER_tricolor_escutcheon
 GER_tricolor_revolutionary GER_tricolor_revolutionary
 GHD DJE
+GHJ GHJ
 GHR GWL
 GLE GLE
 GLG GLO
@@ -535,7 +536,7 @@ HES_grand_duchy HES_grand_duchy
 HIN HIN
 HIN_bharat HIN_bharat
 HJA HUA
-HJO HJO_template
+HJO GHJ
 HLR HRE
 HMI HMI
 HNI CAD
@@ -699,6 +700,7 @@ KBU KAB
 KED KED
 KEL KEL_template
 KER KER
+KGM KGM
 KGR KGR
 KHA IMP
 KHD KDH
@@ -840,7 +842,7 @@ LXA MUA
 MAA MAA_template
 MAB ZMR
 MAD MAB
-MAE MAE_template
+MAE KGM
 MAG MAG
 MAH MCN
 MAI MAI
@@ -1700,8 +1702,10 @@ TUN_morocco TUN_morocco
 TUR TUR
 TUR_crescents TUR_crescents
 TUR_crescents_roundel TUR_crescents_roundel
-TUS TUS
+TUS TUS_merchant
 TUS_cross TUS_cross
+TUS_merchant TUS_merchant
+TUS_order TUS_order
 TVE TVE
 TYO TYO_template
 TYR TYR
