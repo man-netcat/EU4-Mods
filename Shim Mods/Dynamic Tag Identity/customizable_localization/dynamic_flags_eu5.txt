@@ -384,7 +384,7 @@ defined_text = {
 	text = {
 		localisation_key = BOH_luxembourg
 		trigger = {
-		dti_luxembourg_dynasty_trigger = yes
+		dti_LUX_ensign_trigger = yes
 		}
 	}
 
@@ -458,9 +458,35 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = BRA_wittelsbach
+		localisation_key = BRA_hohenzollern_kingdom
 		trigger = {
-		dti_wittelsbach_ruler_trigger = yes
+		dti_hohenzollern_dynasty_trigger = yes
+		OR = { government_rank = 2 dti_date_after_1600 = yes }
+		}
+	}
+
+	text = {
+		localisation_key = BRA_hohenzollern_POM_duchy
+		trigger = {
+		dti_pomerania_ownership_trigger = yes
+		dti_hohenzollern_dynasty_trigger = yes
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = BRA_hohenzollern_POM
+		trigger = {
+		dti_hohenzollern_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = BRA_hohenzollern_duchy
+		trigger = {
+		dti_hohenzollern_dynasty_trigger = yes
+		government_rank = 1
 		}
 	}
 
@@ -472,9 +498,92 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = BRA_luxembourg_kingdom
+		trigger = {
+		government_rank = 1
+		OR = { dti_luxembourg_dynasty_trigger = yes dti_LUX_ensign_trigger = yes }
+		OR = { government_rank = 2 dti_date_after_1600 = yes }
+		}
+	}
+
+	text = {
+		localisation_key = BRA_luxembourg_duchy_POM
+		trigger = {
+		OR = { dti_luxembourg_dynasty_trigger = yes dti_LUX_ensign_trigger = yes }
+		government_rank = 1
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = BRA_luxembourg_POM
+		trigger = {
+		OR = { dti_luxembourg_dynasty_trigger = yes dti_LUX_ensign_trigger = yes }
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = BRA_luxembourg_duchy
+		trigger = {
+		OR = { dti_luxembourg_dynasty_trigger = yes dti_LUX_ensign_trigger = yes }
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = BRA_luxembourg
+		trigger = {
+		OR = { dti_luxembourg_dynasty_trigger = yes dti_LUX_ensign_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = BRA_wittelsbach_kingdom
+		trigger = {
+		government_rank = 1
+		OR = { dti_wittelsbach_dynasty_trigger = yes dti_BAV_ensign_trigger = yes }
+		OR = { government_rank = 2 dti_date_after_1600 = yes }
+		}
+	}
+
+	text = {
+		localisation_key = BRA_wittelsbach_duchy_POM
+		trigger = {
+		OR = { dti_wittelsbach_dynasty_trigger = yes dti_BAV_ensign_trigger = yes }
+		government_rank = 1
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = BRA_wittelsbach_POM
+		trigger = {
+		dti_pomerania_ownership_trigger = yes
+		OR = { dti_wittelsbach_dynasty_trigger = yes dti_BAV_ensign_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = BRA_wittelsbach_duchy
+		trigger = {
+		OR = { dti_wittelsbach_dynasty_trigger = yes dti_BAV_ensign_trigger = yes }
+		government_rank = 1
+		}
+	}
+
+	text = {
+		localisation_key = BRA_wittelsbach
+		trigger = {
+		OR = { dti_wittelsbach_dynasty_trigger = yes dti_BAV_ensign_trigger = yes }
+		}
+	}
+
+	text = {
 		localisation_key = BRA_crown_scepter_sword
 		trigger = {
-		government_rank = 2
+		government_rank = 1
+		OR = { government_rank = 2 dti_date_after_1600 = yes }
 		}
 	}
 

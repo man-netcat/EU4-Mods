@@ -519,7 +519,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BNY', self.defs)
 
     def test_BOH_1444_start(self):
-        self.assertEqual(self.picks.get('BOH'), ('BOH_luxembourg', 'Kingdom of Bohemia'))
+        self.assertEqual(self.picks.get('BOH'), ('BOH', 'Kingdom of Bohemia'))
         self.assertIn('BOH_luxembourg', self.defs)
 
     def test_BON_1444_start(self):
@@ -544,7 +544,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BPR', self.defs)
 
     def test_BRA_1444_start(self):
-        self.assertEqual(self.picks.get('BRA'), ('BRA_hohenzollern', 'Electorate of Brandenburg'))
+        self.assertEqual(self.picks.get('BRA'), ('BRA_hohenzollern_duchy', 'Electorate of Brandenburg'))
         self.assertIn('BRA_crown', self.defs)
 
     def test_BRB_1444_start(self):

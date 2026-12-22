@@ -276,4 +276,5 @@ def history_ctx_at(tag, date):
         if START < when <= date:
             _apply(ctx, block)
     ctx["culture_group"] = CULTURE_GROUP.get(ctx["culture"])
+    ctx["year"] = date[0]
     return ctx

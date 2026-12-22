@@ -786,7 +786,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 785	ROT	Rothenburg	ROT	EU5-scripted	ROT	ok	ok	PASS		eu5name='Rothenburg' | def[eu5:pre_scripted_countries.txt:34498]:Rothenburg
 786	RSO	Rostov	RSO	EU5-scripted	RSO	ok	ok	PASS		eu5name='Sretensk Rostov' | def[eu5:pre_scripted_countries.txt:34540]:Rostov (Imperial colours for better difference)
 787	RTT	Ratanpur	RTP	template-EU5	RTP	ok	ok	PASS		eu5name='Ratnapura' | def[eu5:pre_scripted_countries.txt:34614]:Ratnapura
-788	RUG	Rügen	RUG	1444-scripted	RUG	ok	ok	PASS		eu5name='Rügen' | def[1444:zz_1444_coat_of_arms.txt:3722]:Rügen — Or, a lion rampant sable crowned gules, on a base azure/gules masoned (Rugia arms; full-size lion on yellow, brick base overlaid on its lower half) | setup1444[1444_western_europe.txt]:Rügen (releasable)
+788	RUG	Rügen	RUG	1444-scripted	RUG	ok	ok	PASS		eu5name='Rügen' | def[1444:zz_1444_coat_of_arms.txt:3689]:Rügen — Or, a lion rampant sable crowned gules, on a base azure/gules masoned (Rugia arms; full-size lion on yellow, brick base overlaid on its lower half) | setup1444[1444_western_europe.txt]:Rügen (releasable)
 789	RUM	Rûm	RUM	EU5-scripted	RUM	ok	ok	PASS		eu5name='Rûm' | def[eu5:pre_scripted_countries.txt:34649]:Rum
 790	RUP	Ruppin	RUP	EU5-scripted	RUP	ok	ok	PASS		eu5name='Ruppin' | def[eu5:pre_scripted_countries.txt:34663]:Ruppin
 791	RUS	Russia	RUS	EU5-scripted	RUS	ok	ok	PASS		eu5name='Russia' | def[eu5:pre_scripted_countries.txt:34678]:Russia - Tsar flag 18th c.

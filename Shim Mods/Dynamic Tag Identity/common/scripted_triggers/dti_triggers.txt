@@ -10,6 +10,10 @@ dti_ARA_ensign_trigger = {
 	dti_subject_of_trigger = { tag = ARA }
 }
 
+dti_BAV_ensign_trigger = {
+	dti_subject_of_trigger = { tag = BAV }
+}
+
 dti_owns_or_subject_owns_trigger = {
 	OR = { owns = $province$ any_subject_country = { owns = $province$ } }
 }
@@ -74,6 +78,10 @@ dti_ITA_sardinia_trigger = {
 
 dti_LIT_ensign_trigger = {
 	dti_subject_of_trigger = { tag = LIT }
+}
+
+dti_LUX_ensign_trigger = {
+	dti_subject_of_trigger = { tag = LUX }
 }
 
 dti_MOR_ensign_trigger = {

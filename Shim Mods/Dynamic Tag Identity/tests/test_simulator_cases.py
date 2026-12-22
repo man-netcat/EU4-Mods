@@ -340,16 +340,18 @@ class TestConditionalPicks(unittest.TestCase):
         for conds in self._conditions():
             self.assertEqual(folder.conds(S.simplify_list(S.expand(conds, defs))), conds)
 
-    def test_BRA_hohenzollern_dynasty_flag(self):
-        # EU5-1444 REPLACE:BRA prio-9 variant: Hohenzollern ruler/heir.
-        # Wittelsbach (prio 10) still wins over it.
-        self.assertEqual(self.pick("BRA", dynasty="von Hohenzollern")[0],
-                         "BRA_hohenzollern")
-        self.assertEqual(self.pick("BRA", dynasty="von Wittelsbach")[0],
-                         "BRA_wittelsbach")
+    def test_BRA_ruling_house_flags(self):
+        # EU5-1444 REPLACE:BRA: the ruling house picks the arms, the rank and
+        # the year their version. Every EU4 country has at least duchy rank.
+        for house, dynasty in (("hohenzollern", "von Hohenzollern"), ("luxembourg", "von Luxemburg"),
+                               ("wittelsbach", "von Wittelsbach")):
+            with self.subTest(house=house):
+                self.assertEqual(self.pick("BRA", dynasty=dynasty, rank=1, year=1599)[0], f"BRA_{house}_duchy")
+                self.assertEqual(self.pick("BRA", dynasty=dynasty, rank=1, year=1600)[0], f"BRA_{house}_kingdom")
+                self.assertEqual(self.pick("BRA", dynasty=dynasty, rank=2, year=1444)[0], f"BRA_{house}_kingdom")
         # Any other dynasty keeps the plain crowned arms.
-        self.assertEqual(self.pick("BRA", dynasty="von Wettin")[0],
-                         "BRA_crown")
+        self.assertEqual(self.pick("BRA", dynasty="von Wettin", rank=1)[0], "BRA_crown")
+        self.assertEqual(self.pick("BRA", dynasty="von Wettin", rank=1, year=1600)[0], "BRA_crown_scepter_sword")
 
     def test_BEL_flag_follows_government(self):
         self.assertEqual(self.pick("BEL", gov="republic")[0], "BEL")
@@ -395,13 +397,11 @@ class TestConditionalPicks(unittest.TestCase):
                 self.assertEqual(self.pick("NSA", owns=direct, subject_tag=subject,
                                            subject_country_type="personal_union")[0], "NSA")
 
-    def test_BRA_wittelsbach_dynasty_flag(self):
-        # EU5-1444 REPLACE:BRA prio-10 variant: Wittelsbach ruler/heir
-        # dynasty takes the quarterly Wittelsbach-Brandenburg flag.
-        self.assertEqual(self.pick("BRA", dynasty="von Wittelsbach")[0],
-                         "BRA_wittelsbach")
-        self.assertEqual(self.pick("BRA", dynasty="von Wettin")[0],
-                         "BRA_crown")
+    def test_BRA_house_flags_as_subject(self):
+        # A subject of Bavaria or Luxembourg bears its overlord's version.
+        for overlord, house in (("BAV", "wittelsbach"), ("LUX", "luxembourg")):
+            self.assertEqual(self.pick("BRA", dynasty="von Wettin", subject_of=overlord,
+                                       existing_tags={"BRA", overlord})[0], f"BRA_{house}_duchy")
 
     def test_LUX_brandenburg_flag_requires_brandenburg_as_vassal(self):
         for subject, subject_type, expected in (
@@ -821,10 +821,11 @@ class TestConditionalPicks(unittest.TestCase):
                 self.assertEqual(self.pick("BOH", dynasty="Jagiellon", **context)[0], "BOH")
         self.assertEqual(self.pick("BOH", dynasty="von Habsburg", union_senior_tag="HUN")[0], "BOH")
 
-    def test_BOH_luxembourg_dynasty_flag(self):
-        self.assertEqual(self.pick("BOH", dynasty="von Luxemburg")[0], "BOH_luxembourg")
-        self.assertEqual(self.pick("BOH", dynasty="von Luxemburg", religion="hussite")[0],
-                         "BOH_luxembourg")
+    def test_BOH_luxembourg_flag_is_for_a_subject_of_luxembourg(self):
+        # EU5-1444 REPLACE:BOH: the overlord decides, not the dynasty.
+        self.assertEqual(self.pick("BOH", dynasty="z Podebrad", subject_of="LUX",
+                                   existing_tags={"BOH", "LUX"})[0], "BOH_luxembourg")
+        self.assertEqual(self.pick("BOH", dynasty="von Luxemburg")[0], "BOH")
         self.assertEqual(self.pick("BOH", dynasty="z Podebrad", religion="hussite")[0],
                          "BOH_hussite")
         self.assertEqual(self.pick("BOH", dynasty="von Habsburg")[0], "BOH")
