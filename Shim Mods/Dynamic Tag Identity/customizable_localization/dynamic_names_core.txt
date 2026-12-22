@@ -302,22 +302,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = DLI
-
-	text = {
-		localisation_key = DLI_ancient
-		trigger = {
-		OR = { culture_group = latin culture_group = french culture_group = iberian }
-		}
-	}
-
-	text = {
-		localisation_key = DLI_local
-	}
-
-}
-
-defined_text = {
 	name = DMK
 
 	text = {
@@ -726,38 +710,6 @@ defined_text = {
 
 	text = {
 		localisation_key = LBV_local
-	}
-
-}
-
-defined_text = {
-	name = LAI
-
-	text = {
-		localisation_key = LAI_ancient
-		trigger = {
-		OR = { culture_group = latin culture_group = french culture_group = iberian }
-		}
-	}
-
-	text = {
-		localisation_key = LAI_local
-	}
-
-}
-
-defined_text = {
-	name = LEN
-
-	text = {
-		localisation_key = LEN_ancient
-		trigger = {
-		OR = { culture_group = latin culture_group = french culture_group = iberian }
-		}
-	}
-
-	text = {
-		localisation_key = LEN_local
 	}
 
 }

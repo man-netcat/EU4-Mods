@@ -436,7 +436,7 @@ MRA	Maravi	Maravian	rank_kingdom	Tribal Kingdom	country_name_construction_prefix
 LDU	Lundu	Lundu	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Lundu	hist
 TBK	Tumbuka	Tumbukan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Tumbuka	hist
 MKU	Makua	Makuan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Makua	hist
-RZW	Kalanga	Kalanga	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Kalanga	hist
+RZW	Butua	Butuan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Butua	hist
 MIR	Imerina	Imerinan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Imerina	hist
 SKA	Sakalava	Sakalavan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Sakalava	hist
 BTS	Betsimisaraka	Betsimisarakan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Betsimisaraka	hist
@@ -691,14 +691,14 @@ NAH	Navajo	Navajo	rank_duchy	Tribe	country_name_construction_name_tribe	Navajo T
 OJI	Ojibwe	Ojibwe	rank_duchy	Tribe	country_name_construction_name_tribe	Ojibwe Tribe	hist
 OSA	Osaki	Osaki	rank_duchy	Tribe	country_name_construction_name_tribe	Osaki Tribe	hist
 OTT	Ottawa	Ottawa	rank_duchy	Tribe	country_name_construction_name_tribe	Ottawa Tribe	hist
-PAW	Tsawi	Tsawi	rank_duchy	Tribe	country_name_construction_name_tribe	Tsawi Tribe	hist
+PAW	Pawnee	Pawnee	rank_duchy	Tribe	country_name_construction_name_tribe	Pawnee Tribe	hist
 PEQ	Pequot	Pequot	rank_duchy	Tribe	country_name_construction_name_tribe	Pequot Tribe	hist
 PIM	Akimel O'odham	Akimel O'odham	rank_duchy	Tribe	country_name_construction_name_tribe	Akimel O'odham Tribe	hist
 POT	Bodewadomik	Bodewadomik	rank_duchy	Tribe	country_name_construction_name_tribe	Bodewadomik Tribe	hist
 POW	Powhatan	Powhatan	rank_duchy	Tribe	country_name_construction_name_tribe	Powhatan Tribe	hist
 PUE	Pueblo	Puebloans	rank_duchy	Tribe	country_name_construction_name_tribe	Pueblo Tribe	hist
 SHO	Shoshone	Shoshone	rank_duchy	Tribe	country_name_construction_name_tribe	Shoshone Tribe	hist
-SIO	Bdewekhantunwan	Bdewekhantunwan	rank_duchy	Tribe	country_name_construction_name_tribe	Bdewekhantunwan Tribe	hist
+SIO	Sioux	Sioux	rank_duchy	Tribe	country_name_construction_name_tribe	Sioux Tribe	hist
 SUS	Susquehannock	Susquehannock	rank_duchy	Tribe	country_name_construction_name_tribe	Susquehannock Tribe	hist
 WCR	Cree	Cree	rank_duchy	Tribe	country_name_construction_name_tribe	Cree Tribe	hist
 AIR	Kel Aïr	Kel Aïr	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kel Aïr	hist
@@ -735,7 +735,7 @@ KAL	Kale	Kale	rank_kingdom	Mong	country_name_construction_state_of_name	State of
 HSI	Hsipaw	Hsipaw	rank_kingdom	Mong	country_name_construction_name_state	Hsipaw State	hist
 BPR	Prome	Prome	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Prome	hist
 CHU	Chukchi	Chukchi	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Chukchi	hist
-HOD	Yukaghir	Yukaghir	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Yukaghir	hist
+HOD	Khodynt	Khodyntian	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Khodynt	hist
 CHV	Chavchuveny	Chavchuvenian	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Chavchuveny	hist
 KMC	Kamchadals	Kamchadese	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Kamchadals	hist
 BRT	Buryats	Buryat	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of the Buryats	hist
@@ -765,7 +765,7 @@ PSA	Pasai	Pasai	rank_kingdom_muslim	Sultanate	country_name_construction_sultanat
 SAK	Siak	Siakian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Siak	hist
 SUN	Sunda	Sundanese	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Sunda	hist
 KUT	Kutai Kartanegara	Kutai Kartanegara	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Kutai Kartanegara	hist
-BNJ	Kuripan	Kuripan	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Kuripan	hist
+BNJ	Banjar	Banjari	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Banjar	hist
 LFA	Lanfang	Lanfang	rank_kingdom_republic	Republic	country_name_construction_prefix_rank_of_name	Grand Republic of Lanfang	hist
 LNO	Lanao	Lanao	rank_kingdom_republic	Grand Barangay	country_name_construction_sultanate	Grand Barangay of Lanao	hist
 LUW	Luwu	Luwu	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Luwu	hist
@@ -788,7 +788,7 @@ HJA	Huaylas	Huaylas	rank_kingdom	Tribal Kingdom	country_name_construction_prefix
 PTG	Potiguara	Potiguara	rank_duchy	Tribe	country_name_construction_name_tribe	Potiguara Tribe	hist
 TPQ	Tupiniquim	Tupiniquim	rank_duchy	Tribe	country_name_construction_name_tribe	Tupiniquim Tribe	hist
 TPA	Tupinamba	Tupinamba	rank_duchy	Tribe	country_name_construction_name_tribe	Tupinamba Tribe	hist
-TUA	Aimoré	Aimoré	rank_duchy	Tribe	country_name_construction_name_tribe	Aimoré Tribe	hist
+TUA	Tapuia	Tapuian	rank_duchy	Tribe	country_name_construction_name_tribe	Tapuia Tribe	hist
 GUA	Guarani	Guarani	rank_duchy	Tribe	country_name_construction_name_tribe	Guarani Tribe	hist
 CUA	Charrua	Charrua	rank_duchy	Tribe	country_name_construction_name_tribe	Charrua Tribe	hist
 WKA	Wanka	Wanka	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Wanka	hist
@@ -895,7 +895,7 @@ WRU	Wurundjeri	Wurundjeri	rank_duchy	Tribe	country_name_construction_name_tribe	
 NOO	Nyoongah	Nyoongah	rank_duchy	Tribe	country_name_construction_name_tribe	Nyoongah Tribe	hist
 MLG	Malgana	Malgana	rank_duchy	Tribe	country_name_construction_name_tribe	Malgana Tribe	hist
 AOT	Aotearoa	Aotearoan	rank_kingdom_maori	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Aotearoa	hist
-MAA	Ngāi Tūhoe	Ngāi Tūhoe	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngāi Tūhoe	hist
+MAA	Ngati Awa	Ngati Awa	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngati Awa	hist
 TAN	Tainui	Tainui	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Tainui	hist
 TAK	Ngāti Kahungunu	Ngāti Kahungunu	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngāti Kahungunu	hist
 TNK	Ngati Toa	Ngati Toa	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngati Toa	hist
@@ -930,7 +930,7 @@ QUI	Quizquiz	Quizquiz	rank_duchy	Tribe	country_name_construction_name_tribe	Quiz
 CCA	Chisca	Chisca	rank_duchy	Tribe	country_name_construction_name_tribe	Chisca Tribe	hist
 ATA	Atahachi	Atahachi	rank_duchy	Tribe	country_name_construction_name_tribe	Atahachi Tribe	hist
 KSI	Kasihta	Kasihta	rank_duchy	Tribe	country_name_construction_name_tribe	Kasihta Tribe	hist
-OEO	Baxoje	Baxoje	rank_duchy	Tribe	country_name_construction_name_tribe	Baxoje Tribe	hist
+OEO	Oneota	Oneota	rank_duchy	Tribe	country_name_construction_name_tribe	Oneota Tribe	hist
 ANL	Anilco	Anilco	rank_duchy	Tribe	country_name_construction_name_tribe	Anilco Tribe	hist
 NTC	Nashit'ush	Nashit'ush	rank_duchy	Tribe	country_name_construction_name_tribe	Nashit'ush Tribe	hist
 HNI	Hasinai	Hasinai	rank_duchy	Tribe	country_name_construction_name_tribe	Hasinai Tribe	hist
@@ -964,7 +964,7 @@ HWK	Hathawekela	Hathawekela	rank_duchy	Tribe	country_name_construction_name_trib
 CLG	Chalahgawtha	Chalahwgawtha	rank_duchy	Tribe	country_name_construction_name_tribe	Chalahgawtha Tribe	hist
 KSP	Kispoko	Kispoko	rank_duchy	Tribe	country_name_construction_name_tribe	Kispoko Tribe	hist
 MSG	Missisage	Missisage	rank_duchy	Tribe	country_name_construction_name_tribe	Missisage Tribe	hist
-WCY	Ithanktunwanna	Ithanktunwanna	rank_duchy	Tribe	country_name_construction_name_tribe	Ithanktunwanna Tribe	hist
+WCY	Wichiyena	Wichiyena	rank_duchy	Tribe	country_name_construction_name_tribe	Wichiyena Tribe	hist
 LAK	Lakota	Lakota	rank_duchy	Tribe	country_name_construction_name_tribe	Lakota Tribe	hist
 INN	Innu	Innu	rank_duchy	Tribe	country_name_construction_name_tribe	Innu Tribe	hist
 WAM	Wopanaak	Wopanaak	rank_duchy	Tribe	country_name_construction_name_tribe	Wopanaak Tribe	hist

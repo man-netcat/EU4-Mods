@@ -103,7 +103,7 @@ BLO	Beloozero	BLO	BLO	EU5-scripted	exact	group	same	far	none	OK
 BND	Bundelkhand	BND	BND	EU5-scripted	exact	diff	diff	close	none	OK
 BNE	Bone	BNE	BNE	EU5-scripted	exact	diff	diff	close	entry	OK
 BNG	Bengal	BNG	BNG	EU5-scripted	exact	same	same	close	none	OK
-BNJ	Banjar	KRP	KRP	EU5-scripted	diff	diff	diff	-	none	OK-map BNJ -> KRP (Kuripan is the only Banjar-culture state and Banjarmasin's precursor)
+BNJ	Banjar	BNJ		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (KRP Kuripan is the predecessor of Banjar)
 BNY	Bunyoro	BNY	BNY	template-EU5	exact	diff	diff	close	none	OK
 BOH	Bohemia	BOH	BOH	EU5-scripted	exact	same	group	close	entry	OK
 BON	Bonoman	BON	BON	EU5-scripted	exact	diff	diff	close	none	OK
@@ -231,7 +231,7 @@ DGB	Dagbon	DGB	DGB	EU5-scripted	exact	diff	diff	close	none	OK
 DGL	Maldives	DGL	DGL	EU5-scripted	exact	diff	same	close	none	OK
 DHU	Dhundhar	DHU	DHU	EU5-scripted	exact	diff	diff	close	none	OK
 DLH	Delhi	DLH	DLH	EU5-scripted	exact	diff	same	close	entry	OK
-DLI	Deli	ARU	ARU	EU5-scripted	diff	diff	diff	-	none	OK-map DLI -> ARU (Aru owns Deli and ruled it in 1444)
+DLI	Deli	DLI		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (ARU Aru is the predecessor of Deli)
 DMK	Demak	DEM	DEM	EU5-scripted	exact	diff	diff	-	none	OK
 DMS	Desmond	DMS	DMS	EU5-scripted	exact	group	same	close	none	OK
 DNG	Dang	DAG	DAG	1444-scripted	exact	diff	diff	-	none	OK
@@ -341,7 +341,7 @@ HLR	HolyRomanEmpire	HRE	HRE	EU5-scripted	diff	diff	diff	-	none	OK-sweep HLR -> H
 HMI	Kara Del	HMI	HMI	template-1444	exact	diff	diff	-	none	OK
 HNI	Hasinai	CAD	CAD	template-EU5	diff	diff	diff	-	none	OK-rebound HNI->CAD (EU5 CAD Hasinay pop; Hasinai endonym)
 HOB	Hobyo	HOB		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
-HOD	Khodynt	YKG	YKG	EU5-scripted	diff	diff	diff	-	none	OK-map HOD -> YKG (Khodynts are a Yukaghir tribe; EU4 culture is yukagyr)
+HOD	Khodynt	HOD		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (YKG Yukaghir is the whole people; Khodynt is one tribe)
 HOL	Holland	HOL	HOL	EU5-scripted	exact	diff	same	far	none	OK
 HOY	Hoya	HOY	HOY	EU5-scripted	diff	diff	same	-	none	OK
 HRZ	Herzegovina	HUM	HUM	1444-scripted	diff	diff	diff	-	none	OK-rebound HRZ->HUM (EU5-1444 Hum at Trebinje; EU4 Herzegovina Kosaca, capital 1831)
@@ -488,7 +488,7 @@ KZH	Kazakh	KAZ	KAZ	1444-scripted	exact	diff	same	-	none	OK
 KZN	Katzenelnbogen	KTZ	KTZ	EU5-scripted	diff	diff	same	-	none	OK
 LAC	Tzotzil	LAC	LAC	template-EU5	diff	diff	diff	close	none	OK-rebound LAC->LAC (EU5 LAC Sotz'leb pop; Tzotzil endonym+culture)
 LAE	Latin Empire	LAT	LAE	EU5-scripted	diff	diff	diff	-	none	OK-flagtie LAE->LAT (EU5 LAT Latin Empire scripted cross def; EU4 tag is LAE, no EU5 LAE code. Flag-only tie via FLAG_TIE; name bound LAE unchanged)
-LAI	Lau	VBV	VBV	1444-scripted	diff	diff	diff	-	none	OK-map LAI -> VBV (Lomaloma is on Vanua Balavu in the Lau islands)
+LAI	Lau	LAI		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (VBV Lomaloma is one chiefdom of Lau)
 LAK	Lakota	LKT	LKT	template-EU5	diff	diff	diff	-	none	OK-rebound LAK->LKT (EU5 LKT Lakota; EU5 LAK none)
 LAN	Florence	FLO	FLO	EU5-scripted	exact	same	same	-	none	OK
 LAP	La Plata	LAP		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
@@ -499,7 +499,7 @@ LDK	Ladakh	MAR	LDK	template-EU4ctx	exact	diff	diff	-	none	OK-templateEU4ctx name
 LDU	Lundu	LDU	LDU	template-EU5	exact	diff	diff	close	none	OK
 LEB	Lebanon	LEB		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 LEI	Leinster	LEI	LEI	EU5-scripted	exact	same	same	-	none	OK
-LEN	Lenape	UNA	UNA	template-EU5	diff	diff	diff	-	none	OK-map LEN -> UNA (Unami are the Lenape of the lower Delaware)
+LEN	Lenape	LEN		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (UNA Unami is one division of the Lenape)
 LFA	Lanfang	LFA		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 LGN	Liegnitz	LGC	LGC	EU5-scripted	diff	diff	same	-	none	OK
 LIB	Libertatia	LIB	LIB	EU5-scripted	diff	diff	diff	-	none	OK-accepted
@@ -531,7 +531,7 @@ LUX	Luxembourg	LUX	LUX	EU5-scripted	exact	diff	same	close	entry	OK
 LVA	Livonia	LVA	LVA	EU5-scripted	diff	group	diff	far	none	OK-accepted (stem holds plain LVA Livonia arms; LIV Livonian Order keeps LVA def per EU5-1444 setup)
 LWA	Limbuwan	LWA	LWA	EU5-scripted	exact	diff	diff	close	none	OK
 LXA	Lan Xang	MUA	MUA	EU5-scripted	exact	diff	diff	-	none	OK
-MAA	Mataatua	NTH	NTH	template-EU5	diff	diff	diff	far	none	OK-map MAA -> NTH (Ngai Tuhoe are Mataatua descendants; both start in Te Urewera)
+MAA	Mataatua	MAA		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (NTH Ngai Tuhoe is a different iwi from Ngati Awa)
 MAB	Calicut	ZMR	ZMR	EU5-scripted	diff	diff	diff	far	none	OK-sweep MAB -> ZMR (same polity)
 MAD	Madurai	MAB	MAB	EU5-scripted	diff	diff	diff	far	none	OK-rebound MAD->MAB (EU5 MAB Ma'bar capital madurai; Madurai Sultanate)
 MAE	Maeda	KGM	KGM	1444-scripted	diff	diff	diff	far	none	OK-formable KGM (Maeda formable added to EU5-1444; EU5 MAE Marien is a different country)
@@ -677,7 +677,7 @@ OAH	Oahu	OAH	OAH	EU5-scripted	exact	diff	diff	-	none	OK
 OCC	Occitania	OCC	OCC	EU5-scripted	diff	diff	diff	-	none	OK
 ODA	Oda	ODA	ODA	1444-scripted	exact	diff	same	close	none	OK
 ODH	Oudh	ODH		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (BAD Baudh is distinct from Oudh)
-OEO	Oneota	BXJ	BXJ	template-EU5	diff	diff	diff	-	none	OK-map OEO -> BXJ (Baxoje (Ioway) are Chiwere descendants of the Oneota)
+OEO	Oneota	OEO		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (BXJ Baxoje descend from the Oneota with other peoples)
 OGD	Ogaadeen	OGD		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 OGS	Ogasawara	OGS	OGS	1444-scripted	exact	diff	same	close	none	OK
 OHK	Ohkay Owingeh	OHK	OHK	EU5-scripted	diff	diff	diff	close	none	OK-accepted
@@ -711,7 +711,7 @@ PAN	Kalinjar	JJK	JJK	EU5-scripted	exact	diff	diff	far	none	OK
 PAP	The Papal State	PAP	PAP	EU5-scripted	diff	diff	same	-	entry	OK-accepted
 PAR	Parma	PAR	PAR	EU5-scripted	exact	diff	same	-	entry	OK
 PAT	Pattani	PTI	PTI	template-1444	diff	diff	diff	far	none	OK-sweep PAT -> PTI (same polity, EU5 setup template)
-PAW	Pawnee	TSW	TSW	template-EU5	diff	diff	diff	-	none	OK-map PAW -> TSW (Tsawi (Chaui) are the leading Pawnee band; EU4 capital province is Pawnee)
+PAW	Pawnee	PAW		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (TSW Tsawi is one Pawnee band)
 PBH	Pomerania-Barth	BTH	BTH	EU5-scripted	diff	diff	same	-	none	OK
 PCH	Pacaha	PCH	PCH	template-EU5	exact	diff	group	far	none	OK
 PCJ	Pacajes	PCJ	PCJ	template-EU5	diff	diff	same	close	none	OK (EU5 PCJ entity verified same people; reclassified template-EU5)
@@ -795,7 +795,7 @@ RWA	Rwanda	RWA	RWA	template-EU5	exact	diff	diff	close	none	OK
 RYA	Ryazan	RYA	RYA	EU5-scripted	exact	same	same	close	none	OK
 RYU	Ryukyu	RYU	RYU	EU5-scripted	exact	diff	diff	close	none	OK
 RZI	Rozwi	RZI		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
-RZW	Butua	KLG	KLG	EU5-scripted	diff	diff	diff	-	none	OK-map RZW -> KLG (Butua was the Kalanga state of the Torwa)
+RZW	Butua	RZW		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (KLG Kalanga is a people; Butua is the Torwa state)
 SAK	Siak	SAK		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code SAK 'Sakha' is a different country; EU4 name kept)
 SAL	Salish	LHT	LHT	template-EU5	diff	diff	diff	-	none	OK-rebound SAL->LHT (EU5 LHT Lushootseed pop incl duwamish loc)
 SAM	Samoa	SAM	SAM	1444-scripted	exact	diff	diff	-	none	OK
@@ -824,7 +824,7 @@ SIB	Sibir	SBR	SBR	EU5-scripted	diff	diff	diff	far	none	OK-rebound SIB->SBR (EU5-
 SIC	Sicily	SIC_ancient	SIC	EU5-scripted	exact	same	same	-	entry	OK
 SIE	Siena	SIE	SIE	EU5-scripted	exact	same	same	-	entry	OK
 SIL	Silesia	SIL	SIL	EU5-scripted	exact	diff	diff	-	none	OK
-SIO	Sioux	BKT	BKT	template-EU5	diff	diff	diff	-	none	OK-map SIO -> BKT (EU4 Sioux start in Mdewakanton (Bdewekhantunwan))
+SIO	Sioux	SIO		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (BKT Bdewekhantunwan is one Sioux band)
 SIS	Sistan	MIH	MIH	template-EU5	diff	diff	diff	-	none	OK-rebound SIS->MIH (EU5 MIH Mihrabanids, capital zaranj)
 SKA	Sakalava	SKA	SKA	template-EU5	exact	diff	diff	close	none	OK
 SKK	Sikkim	SKK	SKK	EU5-scripted	exact	diff	diff	close	none	OK
@@ -938,7 +938,7 @@ TTI	Tsutsui	TSU	TSU	1444-scripted	diff	diff	diff	-	none	OK-sweep TTI -> TSU (sam
 TTL	Three Leagues	TTL	TTL	1444-scripted	diff	diff	diff	far	none	OK
 TTS	Two Sicilies	TWS	TWS	EU5-scripted	exact	diff	diff	-	none	OK
 TTT	TeTaiTokerau	PUH	PUH	template-EU5	diff	diff	diff	-	none	OK-rebound TTT->PUH (EU5 PUH Ngapuhi; Te Tai Tokerau iwi)
-TUA	Tapuia	AIM	AIM	template-EU5	diff	diff	diff	far	none	OK-map TUA -> AIM (Aimore are the Tapuia of Espirito Santo and Minas Gerais)
+TUA	Tapuia	TUA		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (AIM Aimore is one of the peoples called Tapuia)
 TUN	Tunis	TUN	TUN	EU5-scripted	exact	same	same	close	entry	OK
 TUR	Ottomans	TUR	TUR	EU5-scripted	exact	diff	same	close	entry	OK
 TUS	Tuscany	TUS	TUS	EU5-scripted	exact	diff	diff	-	entry	OK
@@ -982,7 +982,7 @@ WAM	Wampanoag	WMG	WMG	template-1444	diff	diff	diff	-	none	OK-sweep WAM -> WMG (E
 WAR	Warsangali	WAR	WAR	EU5-scripted	exact	diff	same	close	none	OK
 WBG	Wurzburg	WBG	WBG	EU5-scripted	exact	diff	same	-	entry	OK
 WCR	Cree	WCR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
-WCY	Wichiyena	IKW	IKW	template-EU5	diff	diff	diff	-	none	OK-map WCY -> IKW (Wichiyena are the Yankton and Yanktonai; Ithanktunwanna are the Yanktonai)
+WCY	Wichiyena	WCY		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (IKW Ithanktunwanna is one of the two Wichiyena divisions)
 WEI	Saxe-Weimar	WMA	WMA	EU5-scripted	diff	same	same	-	none	OK
 WEN	Wenro	WRO	WRO	template-EU5	diff	diff	diff	-	none	OK-rebound WEN->WRO (EU5 WRO Wenrohronon; Wenro endonym)
 WES	Westfalia	WES	WES	EU5-scripted	diff	diff	diff	-	entry	OK-accepted

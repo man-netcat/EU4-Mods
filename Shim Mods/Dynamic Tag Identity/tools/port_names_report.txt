@@ -5,13 +5,12 @@ construction text country_name_construction_prefix_name: no tag condition, gener
 construction text country_name_construction_prefix_name_horde_empire: no tag condition, generic entry
 construction text country_name_construction_prefix_name_horde: no tag condition, generic entry
 construction text country_name_construction_sultanate: no tag condition, generic entry
-ancient-name tags: ['ABB', 'ABI', 'ALS', 'ALT', 'ARP', 'ARS', 'AST', 'ATA', 'AUG', 'AVI', 'BAD', 'BRE', 'BTL', 'BYT', 'DLI', 'DMK', 'ERI', 'GDW', 'GTN', 'HSA', 'ICH', 'KAA', 'KAF', 'KAZ', 'KHI', 'KLM', 'KND', 'KNO', 'KSI', 'KZB', 'LAI', 'LEN', 'LUN', 'MAD', 'MBA', 'MBL', 'NGA', 'NJR', 'NOV', 'NUM', 'ORM', 'PAT', 'PEG', 'RSO', 'SDY', 'SEN', 'SLO', 'SOK', 'SYO', 'TOR', 'URW', 'VBO', 'VNL', 'YAO', 'YZD', 'ZAF']
+ancient-name tags: ['ABB', 'ABI', 'ALS', 'ALT', 'ARS', 'AST', 'ATA', 'AUG', 'AVI', 'BAD', 'BRE', 'BTL', 'BYT', 'DMK', 'ERI', 'GDW', 'GTN', 'HSA', 'ICH', 'KAA', 'KAF', 'KAZ', 'KND', 'KNO', 'KSI', 'KZB', 'LUN', 'MAD', 'MBA', 'MBL', 'NGA', 'NJR', 'NOV', 'NUM', 'ORM', 'PAT', 'PEG', 'RSO', 'SDY', 'SEN', 'SLO', 'SOK', 'SYO', 'TOR', 'URW', 'VBO', 'VNL', 'YAO']
 ABB: bound=None texts=2
 ABI: bound=None texts=2
 ADU: bound=ADU texts=2
 ALS: bound=None texts=2
 ALT: bound=None texts=2
-ARP: bound=None texts=2
 ARS: bound=None texts=2
 AST: bound=None texts=2
 ATA: bound=None texts=2
@@ -26,9 +25,7 @@ BYT: bound=None texts=2
 BYZ(BYZ): key=country_name_construction_BYZ_greek UNMAPPED (game_rule)
 BYZ: bound=BYZ texts=2
 CHG: bound=CHG texts=2
-DLI: bound=None texts=2
 DMK: bound=None texts=2
-ELS: bound=ELS texts=3
 ENG: bound=ENG texts=2
 ERI: bound=None texts=2
 GBR: bound=GBR texts=5
@@ -45,16 +42,12 @@ IRE: bound=IRE texts=2
 KAA: bound=None texts=2
 KAF: bound=None texts=2
 KAZ: bound=None texts=2
-KHI: bound=KRO texts=4
 KLK(KHL): key=chahar_khalkha UNMAPPED (culture mongolian_culture)
 KLK: bound=KHL texts=1
-KLM: bound=None texts=2
 KND: bound=None texts=2
 KNO: bound=None texts=2
 KSI: bound=None texts=2
 KZB: bound=None texts=2
-LAI: bound=None texts=2
-LEN: bound=None texts=2
 LUN: bound=None texts=2
 MAD: bound=None texts=2
 MBA: bound=None texts=2
@@ -98,10 +91,8 @@ VBO: bound=None texts=2
 VNL: bound=None texts=2
 WLS: bound=WLS texts=3
 YAO: bound=None texts=2
-YZD: bound=None texts=2
-ZAF: bound=None texts=2
 construction: synthesized identity texts=5+tribe
-construction: per-tag order=3 countyrep=11 bishop=26 horde=3 plain_identity=7 state_titled=3 stateless_people=3
+construction: per-tag order=3 countyrep=10 bishop=26 horde=3 plain_identity=7 state_titled=3 stateless_people=3
 govnames: exotic keys=17
 construction: key=polynesian_empire_construction UNMAPPED (or all-unmapped)
 construction: key=oceania_construction PLACEHOLDER-LOC dropped
@@ -111,7 +102,7 @@ construction: key=country_name_vychegda_perm PLACEHOLDER-LOC dropped
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform turkoman_confederation)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform shamkhalate)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform utsmiate)
-construction: texts=93
+construction: texts=92
 rank: key=country_rank_people UNMAPPED (country_type)
 rank: key=country_rank_colony_viceroyalty UNMAPPED (overlord)
 rank: key=rank_county_governorate UNMAPPED (subject_type governorate)
@@ -242,11 +233,7 @@ rank: key=rank_county_barangay UNMAPPED (language  ['language_family:philippine_
 rank: key=rank_county_thai UNMAPPED (group thai_group)
 rank: texts=152
 flavorprefix: govform guard rank_phagmodrupa_prefix requires theocracy_mechanic
-flavorprefix: per-tag empty texts=1075
-flavorprefix: key=rank_prefix_none UNMAPPED (reform nutsaldom)
-flavorprefix: key=rank_prefix_none UNMAPPED (reform shamkhalate)
-flavorprefix: key=rank_prefix_none UNMAPPED (reform utsmiate)
-flavorprefix: key=rank_prefix_none UNMAPPED (reform utsmiate)
+flavorprefix: per-tag empty texts=1067
 flavorprefix: key=rank_prefix_none UNMAPPED (reform nutsaldom)
 flavorprefix: key=rank_prefix_none UNMAPPED (reform shamkhalate)
 flavorprefix: key=rank_prefix_none UNMAPPED (reform utsmiate)
@@ -262,7 +249,7 @@ flavorprefix: key=rank_empire_horde_prefix UNMAPPED (reform utsmiate)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform nutsaldom)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform shamkhalate)
 flavorprefix: key=rank_kingdom_horde_prefix UNMAPPED (reform utsmiate)
-flavorprefix: texts=1216
+flavorprefix: texts=1212
 flavor: per-tag bishopric texts=97 rank_override=16 metropolis=37
 flavor: key=rank_empire_timurid_prince UNMAPPED (character:tim_shahrukh_mirza)
 flavor: key=rank_empire_timurid_prince_gurkani UNMAPPED (character:tim_shahrukh_mirza)

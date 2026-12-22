@@ -436,7 +436,7 @@ MRA	rise_of_the_ottomans	MRA	Tribal Kingdom of Maravi
 LDU	rise_of_the_ottomans	LDU	Chiefdom of Lundu
 TBK	rise_of_the_ottomans	TBK	Tribal Kingdom of Tumbuka
 MKU	rise_of_the_ottomans	MKU	Tribal Kingdom of Makua
-RZW	rise_of_the_ottomans	KLG	Chiefdom of Kalanga
+RZW	rise_of_the_ottomans	RZW	Chiefdom of Butua
 MIR	rise_of_the_ottomans	MIR	Chiefdom of Imerina
 SKA	rise_of_the_ottomans	SKA	Chiefdom of Sakalava
 BTS	rise_of_the_ottomans	BTS	Chiefdom of Betsimisaraka
@@ -683,7 +683,7 @@ CHY	rise_of_the_ottomans	TTS	Cheyenne Tribe
 COM	rise_of_the_ottomans	COM	Comanche Tribe
 FOX	rise_of_the_ottomans	MSK	Meskawki Tribe
 ILL	rise_of_the_ottomans	ILL	Illiniwek Tribe
-LEN	rise_of_the_ottomans	UNA	Lenape Tribe
+LEN	rise_of_the_ottomans	LEN	Lenape Tribe
 MAH	rise_of_the_ottomans	MCN	Mahiyan Tribe
 MIK	rise_of_the_ottomans	MIK	Mi'kmaq Tribe
 MMI	rise_of_the_ottomans	AKG	Miami Tribe
@@ -691,14 +691,14 @@ NAH	rise_of_the_ottomans	DNE	Navajo Tribe
 OJI	rise_of_the_ottomans	OJI	Ojibwe Tribe
 OSA	rise_of_the_ottomans	WZZ	Osaki Tribe
 OTT	rise_of_the_ottomans	ODW	Ottawa Tribe
-PAW	rise_of_the_ottomans	TSW	Tsawi Tribe
+PAW	rise_of_the_ottomans	PAW	Pawnee Tribe
 PEQ	rise_of_the_ottomans	PQT	Pequot Tribe
 PIM	rise_of_the_ottomans	PIM	Akimel O'odham Tribe
 POT	rise_of_the_ottomans	BDK	Bodewadomik Tribe
 POW	rise_of_the_ottomans	TSN	Powhatan Tribe
 PUE	rise_of_the_ottomans	PUE	Pueblo Tribe
 SHO	rise_of_the_ottomans	SHO	Shoshone Tribe
-SIO	rise_of_the_ottomans	BKT	Bdewekhantunwan Tribe
+SIO	rise_of_the_ottomans	SIO	Sioux Tribe
 SUS	rise_of_the_ottomans	AKY	Susquehannock Tribe
 WCR	rise_of_the_ottomans	WCR	Cree Tribe
 AIR	rise_of_the_ottomans	AIR	Sultanate of Kel Aïr
@@ -735,7 +735,7 @@ KAL	rise_of_the_ottomans	KAL	State of Kale
 HSI	rise_of_the_ottomans	HSI	Hsipaw State
 BPR	rise_of_the_ottomans	BPR	Kingdom of Prome
 CHU	rise_of_the_ottomans	CKC	Tribe of Chukchi
-HOD	rise_of_the_ottomans	YKG	Tribe of Yukaghir
+HOD	rise_of_the_ottomans	HOD	Tribe of Khodynt
 CHV	rise_of_the_ottomans	CKC	Tribe of Chavchuveny
 KMC	rise_of_the_ottomans	ITM	Tribe of Kamchadals
 BRT	rise_of_the_ottomans	BRT	Tribe of the Buryats
@@ -765,7 +765,7 @@ PSA	rise_of_the_ottomans	PSA	Sultanate of Pasai
 SAK	rise_of_the_ottomans	SAK	Sultanate of Siak
 SUN	rise_of_the_ottomans	SUN	Kingdom of Sunda
 KUT	rise_of_the_ottomans	KKG	Kingdom of Kutai Kartanegara
-BNJ	rise_of_the_ottomans	KRP	Kingdom of Kuripan
+BNJ	rise_of_the_ottomans	BNJ	Kingdom of Banjar
 LFA	rise_of_the_ottomans	LFA	Grand Republic of Lanfang
 LNO	rise_of_the_ottomans	LNO	Grand Barangay of Lanao
 LUW	rise_of_the_ottomans	LUW	Duchy of Luwu
@@ -788,7 +788,7 @@ HJA	rise_of_the_ottomans	HUA	Tribal Kingdom of Huaylas
 PTG	rise_of_the_ottomans	POT	Potiguara Tribe
 TPQ	rise_of_the_ottomans	TPQ	Tupiniquim Tribe
 TPA	rise_of_the_ottomans	TPA	Tupinamba Tribe
-TUA	rise_of_the_ottomans	AIM	Aimoré Tribe
+TUA	rise_of_the_ottomans	TUA	Tapuia Tribe
 GUA	rise_of_the_ottomans	NDV	Guarani Tribe
 CUA	rise_of_the_ottomans	CUA	Charrua Tribe
 WKA	rise_of_the_ottomans	WAN	Kingdom of Wanka
@@ -871,7 +871,7 @@ BNE	rise_of_the_ottomans	BNE	Duchy of Bone
 BEU	rise_of_the_ottomans	TDG	Princedom of Berau
 SMB	rise_of_the_ottomans	SMB	Kingdom of Sambas
 BRS	rise_of_the_ottomans	BUS	Princedom of Barus
-DLI	rise_of_the_ottomans	ARU	Sultanate of Deli
+DLI	rise_of_the_ottomans	DLI	Sultanate of Deli
 JMB	rise_of_the_ottomans	JMB	Emirate of Jambi
 PAH	rise_of_the_ottomans	PAH	Princedom of Pahang
 KEL	rise_of_the_ottomans	KEL	Emirate of Kelantan
@@ -895,7 +895,7 @@ WRU	rise_of_the_ottomans	WRU	Wurundjeri Tribe
 NOO	rise_of_the_ottomans	NOO	Nyoongah Tribe
 MLG	rise_of_the_ottomans	MLG	Malgana Tribe
 AOT	rise_of_the_ottomans	AOT	Tribal Kingdom of Aotearoa
-MAA	rise_of_the_ottomans	NTH	Chiefdom of Ngāi Tūhoe
+MAA	rise_of_the_ottomans	MAA	Chiefdom of Ngati Awa
 TAN	rise_of_the_ottomans	TNI	Chiefdom of Tainui
 TAK	rise_of_the_ottomans	NKH	Chiefdom of Ngāti Kahungunu
 TNK	rise_of_the_ottomans	RUA	Chiefdom of Ngati Toa
@@ -912,7 +912,7 @@ SAM	rise_of_the_ottomans	SAM	Tribal Kingdom of Samoa
 VIT	rise_of_the_ottomans	VIT	Tribal Kingdom of Viti
 VIL	rise_of_the_ottomans	VIL	Chiefdom of Viti Levu
 VNL	rise_of_the_ottomans	TOV	Chiefdom of Vanua Levu
-LAI	rise_of_the_ottomans	VBV	Chiefdom of Lau
+LAI	rise_of_the_ottomans	LAI	Chiefdom of Lau
 ALT	rise_of_the_ottomans	YMS	Yamasee Tribe
 ICH	rise_of_the_ottomans	OCT	Ichisi Tribe
 COF	rise_of_the_ottomans	CFQ	Cofitachequi Tribe
@@ -930,7 +930,7 @@ QUI	rise_of_the_ottomans	QUZ	Quizquiz Tribe
 CCA	rise_of_the_ottomans	TSO	Chisca Tribe
 ATA	rise_of_the_ottomans	MCG	Atahachi Tribe
 KSI	rise_of_the_ottomans	TUC	Kasihta Tribe
-OEO	rise_of_the_ottomans	BXJ	Baxoje Tribe
+OEO	rise_of_the_ottomans	OEO	Oneota Tribe
 ANL	rise_of_the_ottomans	ANL	Anilco Tribe
 NTC	rise_of_the_ottomans	NST	Nashit'ush Tribe
 HNI	rise_of_the_ottomans	CAD	Hasinai Tribe
@@ -964,7 +964,7 @@ HWK	rise_of_the_ottomans	HAT	Hathawekela Tribe
 CLG	rise_of_the_ottomans	CLG	Chalahgawtha Tribe
 KSP	rise_of_the_ottomans	KPK	Kispoko Tribe
 MSG	rise_of_the_ottomans	MSG	Missisage Tribe
-WCY	rise_of_the_ottomans	IKW	Ithanktunwanna Tribe
+WCY	rise_of_the_ottomans	WCY	Wichiyena Tribe
 LAK	rise_of_the_ottomans	LKT	Lakota Tribe
 INN	rise_of_the_ottomans	INN	Innu Tribe
 WAM	rise_of_the_ottomans	WMG	Wopanaak Tribe
@@ -1468,7 +1468,7 @@ MRA	fall_of_byzantium	MRA	Tribal Kingdom of Maravi
 LDU	fall_of_byzantium	LDU	Chiefdom of Lundu
 TBK	fall_of_byzantium	TBK	Tribal Kingdom of Tumbuka
 MKU	fall_of_byzantium	MKU	Tribal Kingdom of Makua
-RZW	fall_of_byzantium	KLG	Chiefdom of Kalanga
+RZW	fall_of_byzantium	RZW	Chiefdom of Butua
 MIR	fall_of_byzantium	MIR	Chiefdom of Imerina
 SKA	fall_of_byzantium	SKA	Chiefdom of Sakalava
 BTS	fall_of_byzantium	BTS	Chiefdom of Betsimisaraka
@@ -1715,7 +1715,7 @@ CHY	fall_of_byzantium	TTS	Cheyenne Tribe
 COM	fall_of_byzantium	COM	Comanche Tribe
 FOX	fall_of_byzantium	MSK	Meskawki Tribe
 ILL	fall_of_byzantium	ILL	Illiniwek Tribe
-LEN	fall_of_byzantium	UNA	Lenape Tribe
+LEN	fall_of_byzantium	LEN	Lenape Tribe
 MAH	fall_of_byzantium	MCN	Mahiyan Tribe
 MIK	fall_of_byzantium	MIK	Mi'kmaq Tribe
 MMI	fall_of_byzantium	AKG	Miami Tribe
@@ -1723,14 +1723,14 @@ NAH	fall_of_byzantium	DNE	Navajo Tribe
 OJI	fall_of_byzantium	OJI	Ojibwe Tribe
 OSA	fall_of_byzantium	WZZ	Osaki Tribe
 OTT	fall_of_byzantium	ODW	Ottawa Tribe
-PAW	fall_of_byzantium	TSW	Tsawi Tribe
+PAW	fall_of_byzantium	PAW	Pawnee Tribe
 PEQ	fall_of_byzantium	PQT	Pequot Tribe
 PIM	fall_of_byzantium	PIM	Akimel O'odham Tribe
 POT	fall_of_byzantium	BDK	Bodewadomik Tribe
 POW	fall_of_byzantium	TSN	Powhatan Tribe
 PUE	fall_of_byzantium	PUE	Pueblo Tribe
 SHO	fall_of_byzantium	SHO	Shoshone Tribe
-SIO	fall_of_byzantium	BKT	Bdewekhantunwan Tribe
+SIO	fall_of_byzantium	SIO	Sioux Tribe
 SUS	fall_of_byzantium	AKY	Susquehannock Tribe
 WCR	fall_of_byzantium	WCR	Cree Tribe
 AIR	fall_of_byzantium	AIR	Sultanate of Kel Aïr
@@ -1767,7 +1767,7 @@ KAL	fall_of_byzantium	KAL	State of Kale
 HSI	fall_of_byzantium	HSI	Hsipaw State
 BPR	fall_of_byzantium	BPR	Kingdom of Prome
 CHU	fall_of_byzantium	CKC	Tribe of Chukchi
-HOD	fall_of_byzantium	YKG	Tribe of Yukaghir
+HOD	fall_of_byzantium	HOD	Tribe of Khodynt
 CHV	fall_of_byzantium	CKC	Tribe of Chavchuveny
 KMC	fall_of_byzantium	ITM	Tribe of Kamchadals
 BRT	fall_of_byzantium	BRT	Tribe of the Buryats
@@ -1797,7 +1797,7 @@ PSA	fall_of_byzantium	PSA	Sultanate of Pasai
 SAK	fall_of_byzantium	SAK	Emirate of Siak
 SUN	fall_of_byzantium	SUN	Kingdom of Sunda
 KUT	fall_of_byzantium	KKG	Kingdom of Kutai Kartanegara
-BNJ	fall_of_byzantium	KRP	Kingdom of Kuripan
+BNJ	fall_of_byzantium	BNJ	Kingdom of Banjar
 LFA	fall_of_byzantium	LFA	Grand Republic of Lanfang
 LNO	fall_of_byzantium	LNO	Grand Barangay of Lanao
 LUW	fall_of_byzantium	LUW	Duchy of Luwu
@@ -1820,7 +1820,7 @@ HJA	fall_of_byzantium	HUA	Tribal Kingdom of Huaylas
 PTG	fall_of_byzantium	POT	Potiguara Tribe
 TPQ	fall_of_byzantium	TPQ	Tupiniquim Tribe
 TPA	fall_of_byzantium	TPA	Tupinamba Tribe
-TUA	fall_of_byzantium	AIM	Aimoré Tribe
+TUA	fall_of_byzantium	TUA	Tapuia Tribe
 GUA	fall_of_byzantium	NDV	Guarani Tribe
 CUA	fall_of_byzantium	CUA	Charrua Tribe
 WKA	fall_of_byzantium	WAN	Kingdom of Wanka
@@ -1903,7 +1903,7 @@ BNE	fall_of_byzantium	BNE	Duchy of Bone
 BEU	fall_of_byzantium	TDG	Princedom of Berau
 SMB	fall_of_byzantium	SMB	Kingdom of Sambas
 BRS	fall_of_byzantium	BUS	Princedom of Barus
-DLI	fall_of_byzantium	ARU	Sultanate of Deli
+DLI	fall_of_byzantium	DLI	Sultanate of Deli
 JMB	fall_of_byzantium	JMB	Emirate of Jambi
 PAH	fall_of_byzantium	PAH	Princedom of Pahang
 KEL	fall_of_byzantium	KEL	Emirate of Kelantan
@@ -1927,7 +1927,7 @@ WRU	fall_of_byzantium	WRU	Wurundjeri Tribe
 NOO	fall_of_byzantium	NOO	Nyoongah Tribe
 MLG	fall_of_byzantium	MLG	Malgana Tribe
 AOT	fall_of_byzantium	AOT	Tribal Kingdom of Aotearoa
-MAA	fall_of_byzantium	NTH	Chiefdom of Ngāi Tūhoe
+MAA	fall_of_byzantium	MAA	Chiefdom of Ngati Awa
 TAN	fall_of_byzantium	TNI	Chiefdom of Tainui
 TAK	fall_of_byzantium	NKH	Chiefdom of Ngāti Kahungunu
 TNK	fall_of_byzantium	RUA	Chiefdom of Ngati Toa
@@ -1944,7 +1944,7 @@ SAM	fall_of_byzantium	SAM	Tribal Kingdom of Samoa
 VIT	fall_of_byzantium	VIT	Tribal Kingdom of Viti
 VIL	fall_of_byzantium	VIL	Chiefdom of Viti Levu
 VNL	fall_of_byzantium	TOV	Chiefdom of Vanua Levu
-LAI	fall_of_byzantium	VBV	Chiefdom of Lau
+LAI	fall_of_byzantium	LAI	Chiefdom of Lau
 ALT	fall_of_byzantium	YMS	Yamasee Tribe
 ICH	fall_of_byzantium	OCT	Ichisi Tribe
 COF	fall_of_byzantium	CFQ	Cofitachequi Tribe
@@ -1962,7 +1962,7 @@ QUI	fall_of_byzantium	QUZ	Quizquiz Tribe
 CCA	fall_of_byzantium	TSO	Chisca Tribe
 ATA	fall_of_byzantium	MCG	Atahachi Tribe
 KSI	fall_of_byzantium	TUC	Kasihta Tribe
-OEO	fall_of_byzantium	BXJ	Baxoje Tribe
+OEO	fall_of_byzantium	OEO	Oneota Tribe
 ANL	fall_of_byzantium	ANL	Anilco Tribe
 NTC	fall_of_byzantium	NST	Nashit'ush Tribe
 HNI	fall_of_byzantium	CAD	Hasinai Tribe
@@ -1996,7 +1996,7 @@ HWK	fall_of_byzantium	HAT	Hathawekela Tribe
 CLG	fall_of_byzantium	CLG	Chalahgawtha Tribe
 KSP	fall_of_byzantium	KPK	Kispoko Tribe
 MSG	fall_of_byzantium	MSG	Missisage Tribe
-WCY	fall_of_byzantium	IKW	Ithanktunwanna Tribe
+WCY	fall_of_byzantium	WCY	Wichiyena Tribe
 LAK	fall_of_byzantium	LKT	Lakota Tribe
 INN	fall_of_byzantium	INN	Innu Tribe
 WAM	fall_of_byzantium	WMG	Wopanaak Tribe
@@ -2500,7 +2500,7 @@ MRA	a_new_world	MRA	Tribal Kingdom of Maravi
 LDU	a_new_world	LDU	Chiefdom of Lundu
 TBK	a_new_world	TBK	Tribal Kingdom of Tumbuka
 MKU	a_new_world	MKU	Tribal Kingdom of Makua
-RZW	a_new_world	KLG	Chiefdom of Kalanga
+RZW	a_new_world	RZW	Chiefdom of Butua
 MIR	a_new_world	MIR	Chiefdom of Imerina
 SKA	a_new_world	SKA	Chiefdom of Sakalava
 BTS	a_new_world	BTS	Chiefdom of Betsimisaraka
@@ -2747,7 +2747,7 @@ CHY	a_new_world	TTS	Cheyenne Tribe
 COM	a_new_world	COM	Comanche Tribe
 FOX	a_new_world	MSK	Meskawki Tribe
 ILL	a_new_world	ILL	Illiniwek Tribe
-LEN	a_new_world	UNA	Lenape Tribe
+LEN	a_new_world	LEN	Lenape Tribe
 MAH	a_new_world	MCN	Mahiyan Tribe
 MIK	a_new_world	MIK	Mi'kmaq Tribe
 MMI	a_new_world	AKG	Miami Tribe
@@ -2755,14 +2755,14 @@ NAH	a_new_world	DNE	Navajo Tribe
 OJI	a_new_world	OJI	Ojibwe Tribe
 OSA	a_new_world	WZZ	Osaki Tribe
 OTT	a_new_world	ODW	Ottawa Tribe
-PAW	a_new_world	TSW	Tsawi Tribe
+PAW	a_new_world	PAW	Pawnee Tribe
 PEQ	a_new_world	PQT	Pequot Tribe
 PIM	a_new_world	PIM	Akimel O'odham Tribe
 POT	a_new_world	BDK	Bodewadomik Tribe
 POW	a_new_world	TSN	Powhatan Tribe
 PUE	a_new_world	PUE	Pueblo Tribe
 SHO	a_new_world	SHO	Shoshone Tribe
-SIO	a_new_world	BKT	Bdewekhantunwan Tribe
+SIO	a_new_world	SIO	Sioux Tribe
 SUS	a_new_world	AKY	Susquehannock Tribe
 WCR	a_new_world	WCR	Cree Tribe
 AIR	a_new_world	AIR	Sultanate of Kel Aïr
@@ -2799,7 +2799,7 @@ KAL	a_new_world	KAL	State of Kale
 HSI	a_new_world	HSI	Hsipaw State
 BPR	a_new_world	BPR	Kingdom of Prome
 CHU	a_new_world	CKC	Tribe of Chukchi
-HOD	a_new_world	YKG	Tribe of Yukaghir
+HOD	a_new_world	HOD	Tribe of Khodynt
 CHV	a_new_world	CKC	Tribe of Chavchuveny
 KMC	a_new_world	ITM	Tribe of Kamchadals
 BRT	a_new_world	BRT	Tribe of the Buryats
@@ -2829,7 +2829,7 @@ PSA	a_new_world	PSA	Sultanate of Pasai
 SAK	a_new_world	SAK	Sultanate of Siak
 SUN	a_new_world	SUN	Kingdom of Sunda
 KUT	a_new_world	KKG	Kingdom of Kutai Kartanegara
-BNJ	a_new_world	KRP	Kingdom of Kuripan
+BNJ	a_new_world	BNJ	Kingdom of Banjar
 LFA	a_new_world	LFA	Grand Republic of Lanfang
 LNO	a_new_world	LNO	Grand Barangay of Lanao
 LUW	a_new_world	LUW	Duchy of Luwu
@@ -2852,7 +2852,7 @@ HJA	a_new_world	HUA	Tribal Kingdom of Huaylas
 PTG	a_new_world	POT	Potiguara Tribe
 TPQ	a_new_world	TPQ	Tupiniquim Tribe
 TPA	a_new_world	TPA	Tupinamba Tribe
-TUA	a_new_world	AIM	Aimoré Tribe
+TUA	a_new_world	TUA	Tapuia Tribe
 GUA	a_new_world	NDV	Guarani Tribe
 CUA	a_new_world	CUA	Charrua Tribe
 WKA	a_new_world	WAN	Kingdom of Wanka
@@ -2935,7 +2935,7 @@ BNE	a_new_world	BNE	Duchy of Bone
 BEU	a_new_world	TDG	Princedom of Berau
 SMB	a_new_world	SMB	Kingdom of Sambas
 BRS	a_new_world	BUS	Princedom of Barus
-DLI	a_new_world	ARU	Sultanate of Deli
+DLI	a_new_world	DLI	Sultanate of Deli
 JMB	a_new_world	JMB	Emirate of Jambi
 PAH	a_new_world	PAH	Princedom of Pahang
 KEL	a_new_world	KEL	Emirate of Kelantan
@@ -2959,7 +2959,7 @@ WRU	a_new_world	WRU	Wurundjeri Tribe
 NOO	a_new_world	NOO	Nyoongah Tribe
 MLG	a_new_world	MLG	Malgana Tribe
 AOT	a_new_world	AOT	Tribal Kingdom of Aotearoa
-MAA	a_new_world	NTH	Chiefdom of Ngāi Tūhoe
+MAA	a_new_world	MAA	Chiefdom of Ngati Awa
 TAN	a_new_world	TNI	Chiefdom of Tainui
 TAK	a_new_world	NKH	Chiefdom of Ngāti Kahungunu
 TNK	a_new_world	RUA	Chiefdom of Ngati Toa
@@ -2976,7 +2976,7 @@ SAM	a_new_world	SAM	Tribal Kingdom of Samoa
 VIT	a_new_world	VIT	Tribal Kingdom of Viti
 VIL	a_new_world	VIL	Chiefdom of Viti Levu
 VNL	a_new_world	TOV	Chiefdom of Vanua Levu
-LAI	a_new_world	VBV	Chiefdom of Lau
+LAI	a_new_world	LAI	Chiefdom of Lau
 ALT	a_new_world	YMS	Yamasee Tribe
 ICH	a_new_world	OCT	Ichisi Tribe
 COF	a_new_world	CFQ	Cofitachequi Tribe
@@ -2994,7 +2994,7 @@ QUI	a_new_world	QUZ	Quizquiz Tribe
 CCA	a_new_world	TSO	Chisca Tribe
 ATA	a_new_world	MCG	Atahachi Tribe
 KSI	a_new_world	TUC	Kasihta Tribe
-OEO	a_new_world	BXJ	Baxoje Tribe
+OEO	a_new_world	OEO	Oneota Tribe
 ANL	a_new_world	ANL	Anilco Tribe
 NTC	a_new_world	NST	Nashit'ush Tribe
 HNI	a_new_world	CAD	Hasinai Tribe
@@ -3028,7 +3028,7 @@ HWK	a_new_world	HAT	Hathawekela Tribe
 CLG	a_new_world	CLG	Chalahgawtha Tribe
 KSP	a_new_world	KPK	Kispoko Tribe
 MSG	a_new_world	MSG	Missisage Tribe
-WCY	a_new_world	IKW	Ithanktunwanna Tribe
+WCY	a_new_world	WCY	Wichiyena Tribe
 LAK	a_new_world	LKT	Lakota Tribe
 INN	a_new_world	INN	Innu Tribe
 WAM	a_new_world	WMG	Wopanaak Tribe
@@ -3532,7 +3532,7 @@ MRA	league_of_cambrai	MRA	Tribal Kingdom of Maravi
 LDU	league_of_cambrai	LDU	Chiefdom of Lundu
 TBK	league_of_cambrai	TBK	Tribal Kingdom of Tumbuka
 MKU	league_of_cambrai	MKU	Tribal Kingdom of Makua
-RZW	league_of_cambrai	KLG	Chiefdom of Kalanga
+RZW	league_of_cambrai	RZW	Chiefdom of Butua
 MIR	league_of_cambrai	MIR	Chiefdom of Imerina
 SKA	league_of_cambrai	SKA	Chiefdom of Sakalava
 BTS	league_of_cambrai	BTS	Chiefdom of Betsimisaraka
@@ -3779,7 +3779,7 @@ CHY	league_of_cambrai	TTS	Cheyenne Tribe
 COM	league_of_cambrai	COM	Comanche Tribe
 FOX	league_of_cambrai	MSK	Meskawki Tribe
 ILL	league_of_cambrai	ILL	Illiniwek Tribe
-LEN	league_of_cambrai	UNA	Lenape Tribe
+LEN	league_of_cambrai	LEN	Lenape Tribe
 MAH	league_of_cambrai	MCN	Mahiyan Tribe
 MIK	league_of_cambrai	MIK	Mi'kmaq Tribe
 MMI	league_of_cambrai	AKG	Miami Tribe
@@ -3787,14 +3787,14 @@ NAH	league_of_cambrai	DNE	Navajo Tribe
 OJI	league_of_cambrai	OJI	Ojibwe Tribe
 OSA	league_of_cambrai	WZZ	Osaki Tribe
 OTT	league_of_cambrai	ODW	Ottawa Tribe
-PAW	league_of_cambrai	TSW	Tsawi Tribe
+PAW	league_of_cambrai	PAW	Pawnee Tribe
 PEQ	league_of_cambrai	PQT	Pequot Tribe
 PIM	league_of_cambrai	PIM	Akimel O'odham Tribe
 POT	league_of_cambrai	BDK	Bodewadomik Tribe
 POW	league_of_cambrai	TSN	Powhatan Tribe
 PUE	league_of_cambrai	PUE	Pueblo Tribe
 SHO	league_of_cambrai	SHO	Shoshone Tribe
-SIO	league_of_cambrai	BKT	Bdewekhantunwan Tribe
+SIO	league_of_cambrai	SIO	Sioux Tribe
 SUS	league_of_cambrai	AKY	Susquehannock Tribe
 WCR	league_of_cambrai	WCR	Cree Tribe
 AIR	league_of_cambrai	AIR	Sultanate of Kel Aïr
@@ -3831,7 +3831,7 @@ KAL	league_of_cambrai	KAL	State of Kale
 HSI	league_of_cambrai	HSI	Hsipaw State
 BPR	league_of_cambrai	BPR	Kingdom of Prome
 CHU	league_of_cambrai	CKC	Tribe of Chukchi
-HOD	league_of_cambrai	YKG	Tribe of Yukaghir
+HOD	league_of_cambrai	HOD	Tribe of Khodynt
 CHV	league_of_cambrai	CKC	Tribe of Chavchuveny
 KMC	league_of_cambrai	ITM	Tribe of Kamchadals
 BRT	league_of_cambrai	BRT	Tribe of the Buryats
@@ -3861,7 +3861,7 @@ PSA	league_of_cambrai	PSA	Sultanate of Pasai
 SAK	league_of_cambrai	SAK	Sultanate of Siak
 SUN	league_of_cambrai	SUN	Kingdom of Sunda
 KUT	league_of_cambrai	KKG	Kingdom of Kutai Kartanegara
-BNJ	league_of_cambrai	KRP	Kingdom of Kuripan
+BNJ	league_of_cambrai	BNJ	Kingdom of Banjar
 LFA	league_of_cambrai	LFA	Grand Republic of Lanfang
 LNO	league_of_cambrai	LNO	Grand Barangay of Lanao
 LUW	league_of_cambrai	LUW	Duchy of Luwu
@@ -3884,7 +3884,7 @@ HJA	league_of_cambrai	HUA	Tribal Kingdom of Huaylas
 PTG	league_of_cambrai	POT	Potiguara Tribe
 TPQ	league_of_cambrai	TPQ	Tupiniquim Tribe
 TPA	league_of_cambrai	TPA	Tupinamba Tribe
-TUA	league_of_cambrai	AIM	Aimoré Tribe
+TUA	league_of_cambrai	TUA	Tapuia Tribe
 GUA	league_of_cambrai	NDV	Guarani Tribe
 CUA	league_of_cambrai	CUA	Charrua Tribe
 WKA	league_of_cambrai	WAN	Kingdom of Wanka
@@ -3967,7 +3967,7 @@ BNE	league_of_cambrai	BNE	Duchy of Bone
 BEU	league_of_cambrai	TDG	Princedom of Berau
 SMB	league_of_cambrai	SMB	Kingdom of Sambas
 BRS	league_of_cambrai	BUS	Princedom of Barus
-DLI	league_of_cambrai	ARU	Sultanate of Deli
+DLI	league_of_cambrai	DLI	Sultanate of Deli
 JMB	league_of_cambrai	JMB	Emirate of Jambi
 PAH	league_of_cambrai	PAH	Princedom of Pahang
 KEL	league_of_cambrai	KEL	Emirate of Kelantan
@@ -3991,7 +3991,7 @@ WRU	league_of_cambrai	WRU	Wurundjeri Tribe
 NOO	league_of_cambrai	NOO	Nyoongah Tribe
 MLG	league_of_cambrai	MLG	Malgana Tribe
 AOT	league_of_cambrai	AOT	Tribal Kingdom of Aotearoa
-MAA	league_of_cambrai	NTH	Chiefdom of Ngāi Tūhoe
+MAA	league_of_cambrai	MAA	Chiefdom of Ngati Awa
 TAN	league_of_cambrai	TNI	Chiefdom of Tainui
 TAK	league_of_cambrai	NKH	Chiefdom of Ngāti Kahungunu
 TNK	league_of_cambrai	RUA	Chiefdom of Ngati Toa
@@ -4008,7 +4008,7 @@ SAM	league_of_cambrai	SAM	Tribal Kingdom of Samoa
 VIT	league_of_cambrai	VIT	Tribal Kingdom of Viti
 VIL	league_of_cambrai	VIL	Chiefdom of Viti Levu
 VNL	league_of_cambrai	TOV	Chiefdom of Vanua Levu
-LAI	league_of_cambrai	VBV	Chiefdom of Lau
+LAI	league_of_cambrai	LAI	Chiefdom of Lau
 ALT	league_of_cambrai	YMS	Yamasee Tribe
 ICH	league_of_cambrai	OCT	Ichisi Tribe
 COF	league_of_cambrai	CFQ	Cofitachequi Tribe
@@ -4026,7 +4026,7 @@ QUI	league_of_cambrai	QUZ	Quizquiz Tribe
 CCA	league_of_cambrai	TSO	Chisca Tribe
 ATA	league_of_cambrai	MCG	Atahachi Tribe
 KSI	league_of_cambrai	TUC	Kasihta Tribe
-OEO	league_of_cambrai	BXJ	Baxoje Tribe
+OEO	league_of_cambrai	OEO	Oneota Tribe
 ANL	league_of_cambrai	ANL	Anilco Tribe
 NTC	league_of_cambrai	NST	Nashit'ush Tribe
 HNI	league_of_cambrai	CAD	Hasinai Tribe
@@ -4060,7 +4060,7 @@ HWK	league_of_cambrai	HAT	Hathawekela Tribe
 CLG	league_of_cambrai	CLG	Chalahgawtha Tribe
 KSP	league_of_cambrai	KPK	Kispoko Tribe
 MSG	league_of_cambrai	MSG	Missisage Tribe
-WCY	league_of_cambrai	IKW	Ithanktunwanna Tribe
+WCY	league_of_cambrai	WCY	Wichiyena Tribe
 LAK	league_of_cambrai	LKT	Lakota Tribe
 INN	league_of_cambrai	INN	Innu Tribe
 WAM	league_of_cambrai	WMG	Wopanaak Tribe
@@ -4564,7 +4564,7 @@ MRA	eighty_years_war	MRA	Tribal Kingdom of Maravi
 LDU	eighty_years_war	LDU	Chiefdom of Lundu
 TBK	eighty_years_war	TBK	Tribal Kingdom of Tumbuka
 MKU	eighty_years_war	MKU	Tribal Kingdom of Makua
-RZW	eighty_years_war	KLG	Chiefdom of Kalanga
+RZW	eighty_years_war	RZW	Chiefdom of Butua
 MIR	eighty_years_war	MIR	Chiefdom of Imerina
 SKA	eighty_years_war	SKA	Chiefdom of Sakalava
 BTS	eighty_years_war	BTS	Chiefdom of Betsimisaraka
@@ -4811,7 +4811,7 @@ CHY	eighty_years_war	TTS	Cheyenne Tribe
 COM	eighty_years_war	COM	Comanche Tribe
 FOX	eighty_years_war	MSK	Meskawki Tribe
 ILL	eighty_years_war	ILL	Illiniwek Tribe
-LEN	eighty_years_war	UNA	Lenape Tribe
+LEN	eighty_years_war	LEN	Lenape Tribe
 MAH	eighty_years_war	MCN	Mahiyan Tribe
 MIK	eighty_years_war	MIK	Mi'kmaq Tribe
 MMI	eighty_years_war	AKG	Miami Tribe
@@ -4819,14 +4819,14 @@ NAH	eighty_years_war	DNE	Navajo Tribe
 OJI	eighty_years_war	OJI	Ojibwe Tribe
 OSA	eighty_years_war	WZZ	Osaki Tribe
 OTT	eighty_years_war	ODW	Ottawa Tribe
-PAW	eighty_years_war	TSW	Tsawi Tribe
+PAW	eighty_years_war	PAW	Pawnee Tribe
 PEQ	eighty_years_war	PQT	Pequot Tribe
 PIM	eighty_years_war	PIM	Akimel O'odham Tribe
 POT	eighty_years_war	BDK	Bodewadomik Tribe
 POW	eighty_years_war	TSN	Powhatan Tribe
 PUE	eighty_years_war	PUE	Pueblo Tribe
 SHO	eighty_years_war	SHO	Shoshone Tribe
-SIO	eighty_years_war	BKT	Bdewekhantunwan Tribe
+SIO	eighty_years_war	SIO	Sioux Tribe
 SUS	eighty_years_war	AKY	Susquehannock Tribe
 WCR	eighty_years_war	WCR	Cree Tribe
 AIR	eighty_years_war	AIR	Sultanate of Kel Aïr
@@ -4863,7 +4863,7 @@ KAL	eighty_years_war	KAL	State of Kale
 HSI	eighty_years_war	HSI	Hsipaw State
 BPR	eighty_years_war	BPR	Kingdom of Prome
 CHU	eighty_years_war	CKC	Tribe of Chukchi
-HOD	eighty_years_war	YKG	Tribe of Yukaghir
+HOD	eighty_years_war	HOD	Tribe of Khodynt
 CHV	eighty_years_war	CKC	Tribe of Chavchuveny
 KMC	eighty_years_war	ITM	Tribe of Kamchadals
 BRT	eighty_years_war	BRT	Tribe of the Buryats
@@ -4893,7 +4893,7 @@ PSA	eighty_years_war	PSA	Sultanate of Pasai
 SAK	eighty_years_war	SAK	Sultanate of Siak
 SUN	eighty_years_war	SUN	Kingdom of Sunda
 KUT	eighty_years_war	KKG	Kingdom of Kutai Kartanegara
-BNJ	eighty_years_war	KRP	Sultanate of Kuripan
+BNJ	eighty_years_war	BNJ	Sultanate of Banjar
 LFA	eighty_years_war	LFA	Grand Republic of Lanfang
 LNO	eighty_years_war	LNO	Grand Barangay of Lanao
 LUW	eighty_years_war	LUW	Duchy of Luwu
@@ -4916,7 +4916,7 @@ HJA	eighty_years_war	HUA	Tribal Kingdom of Huaylas
 PTG	eighty_years_war	POT	Potiguara Tribe
 TPQ	eighty_years_war	TPQ	Tupiniquim Tribe
 TPA	eighty_years_war	TPA	Tupinamba Tribe
-TUA	eighty_years_war	AIM	Aimoré Tribe
+TUA	eighty_years_war	TUA	Tapuia Tribe
 GUA	eighty_years_war	NDV	Guarani Tribe
 CUA	eighty_years_war	CUA	Charrua Tribe
 WKA	eighty_years_war	WAN	Kingdom of Wanka
@@ -4999,7 +4999,7 @@ BNE	eighty_years_war	BNE	Duchy of Bone
 BEU	eighty_years_war	TDG	Princedom of Berau
 SMB	eighty_years_war	SMB	Kingdom of Sambas
 BRS	eighty_years_war	BUS	Princedom of Barus
-DLI	eighty_years_war	ARU	Sultanate of Deli
+DLI	eighty_years_war	DLI	Sultanate of Deli
 JMB	eighty_years_war	JMB	Emirate of Jambi
 PAH	eighty_years_war	PAH	Princedom of Pahang
 KEL	eighty_years_war	KEL	Emirate of Kelantan
@@ -5023,7 +5023,7 @@ WRU	eighty_years_war	WRU	Wurundjeri Tribe
 NOO	eighty_years_war	NOO	Nyoongah Tribe
 MLG	eighty_years_war	MLG	Malgana Tribe
 AOT	eighty_years_war	AOT	Tribal Kingdom of Aotearoa
-MAA	eighty_years_war	NTH	Chiefdom of Ngāi Tūhoe
+MAA	eighty_years_war	MAA	Chiefdom of Ngati Awa
 TAN	eighty_years_war	TNI	Chiefdom of Tainui
 TAK	eighty_years_war	NKH	Chiefdom of Ngāti Kahungunu
 TNK	eighty_years_war	RUA	Chiefdom of Ngati Toa
@@ -5040,7 +5040,7 @@ SAM	eighty_years_war	SAM	Tribal Kingdom of Samoa
 VIT	eighty_years_war	VIT	Tribal Kingdom of Viti
 VIL	eighty_years_war	VIL	Chiefdom of Viti Levu
 VNL	eighty_years_war	TOV	Chiefdom of Vanua Levu
-LAI	eighty_years_war	VBV	Chiefdom of Lau
+LAI	eighty_years_war	LAI	Chiefdom of Lau
 ALT	eighty_years_war	YMS	Yamasee Tribe
 ICH	eighty_years_war	OCT	Ichisi Tribe
 COF	eighty_years_war	CFQ	Cofitachequi Tribe
@@ -5058,7 +5058,7 @@ QUI	eighty_years_war	QUZ	Quizquiz Tribe
 CCA	eighty_years_war	TSO	Chisca Tribe
 ATA	eighty_years_war	MCG	Atahachi Tribe
 KSI	eighty_years_war	TUC	Kasihta Tribe
-OEO	eighty_years_war	BXJ	Baxoje Tribe
+OEO	eighty_years_war	OEO	Oneota Tribe
 ANL	eighty_years_war	ANL	Anilco Tribe
 NTC	eighty_years_war	NST	Nashit'ush Tribe
 HNI	eighty_years_war	CAD	Hasinai Tribe
@@ -5092,7 +5092,7 @@ HWK	eighty_years_war	HAT	Hathawekela Tribe
 CLG	eighty_years_war	CLG	Chalahgawtha Tribe
 KSP	eighty_years_war	KPK	Kispoko Tribe
 MSG	eighty_years_war	MSG	Missisage Tribe
-WCY	eighty_years_war	IKW	Ithanktunwanna Tribe
+WCY	eighty_years_war	WCY	Wichiyena Tribe
 LAK	eighty_years_war	LKT	Lakota Tribe
 INN	eighty_years_war	INN	Innu Tribe
 WAM	eighty_years_war	WMG	Wopanaak Tribe
@@ -5596,7 +5596,7 @@ MRA	thirty_years_war	MRA	Tribal Kingdom of Maravi
 LDU	thirty_years_war	LDU	Chiefdom of Lundu
 TBK	thirty_years_war	TBK	Tribal Kingdom of Tumbuka
 MKU	thirty_years_war	MKU	Tribal Kingdom of Makua
-RZW	thirty_years_war	KLG	Chiefdom of Kalanga
+RZW	thirty_years_war	RZW	Chiefdom of Butua
 MIR	thirty_years_war	MIR	Chiefdom of Imerina
 SKA	thirty_years_war	SKA	Chiefdom of Sakalava
 BTS	thirty_years_war	BTS	Chiefdom of Betsimisaraka
@@ -5843,7 +5843,7 @@ CHY	thirty_years_war	TTS	Cheyenne Tribe
 COM	thirty_years_war	COM	Comanche Tribe
 FOX	thirty_years_war	MSK	Meskawki Tribe
 ILL	thirty_years_war	ILL	Illiniwek Tribe
-LEN	thirty_years_war	UNA	Lenape Tribe
+LEN	thirty_years_war	LEN	Lenape Tribe
 MAH	thirty_years_war	MCN	Mahiyan Tribe
 MIK	thirty_years_war	MIK	Mi'kmaq Tribe
 MMI	thirty_years_war	AKG	Miami Tribe
@@ -5851,14 +5851,14 @@ NAH	thirty_years_war	DNE	Navajo Tribe
 OJI	thirty_years_war	OJI	Ojibwe Tribe
 OSA	thirty_years_war	WZZ	Osaki Tribe
 OTT	thirty_years_war	ODW	Ottawa Tribe
-PAW	thirty_years_war	TSW	Tsawi Tribe
+PAW	thirty_years_war	PAW	Pawnee Tribe
 PEQ	thirty_years_war	PQT	Pequot Tribe
 PIM	thirty_years_war	PIM	Akimel O'odham Tribe
 POT	thirty_years_war	BDK	Bodewadomik Tribe
 POW	thirty_years_war	TSN	Powhatan Tribe
 PUE	thirty_years_war	PUE	Pueblo Tribe
 SHO	thirty_years_war	SHO	Shoshone Tribe
-SIO	thirty_years_war	BKT	Bdewekhantunwan Tribe
+SIO	thirty_years_war	SIO	Sioux Tribe
 SUS	thirty_years_war	AKY	Susquehannock Tribe
 WCR	thirty_years_war	WCR	Cree Tribe
 AIR	thirty_years_war	AIR	Sultanate of Kel Aïr
@@ -5895,7 +5895,7 @@ KAL	thirty_years_war	KAL	State of Kale
 HSI	thirty_years_war	HSI	Hsipaw State
 BPR	thirty_years_war	BPR	Kingdom of Prome
 CHU	thirty_years_war	CKC	Tribe of Chukchi
-HOD	thirty_years_war	YKG	Tribe of Yukaghir
+HOD	thirty_years_war	HOD	Tribe of Khodynt
 CHV	thirty_years_war	CKC	Tribe of Chavchuveny
 KMC	thirty_years_war	ITM	Tribe of Kamchadals
 BRT	thirty_years_war	BRT	Tribe of the Buryats
@@ -5925,7 +5925,7 @@ PSA	thirty_years_war	PSA	Sultanate of Pasai
 SAK	thirty_years_war	SAK	Sultanate of Siak
 SUN	thirty_years_war	SUN	Kingdom of Sunda
 KUT	thirty_years_war	KKG	Kingdom of Kutai Kartanegara
-BNJ	thirty_years_war	KRP	Sultanate of Kuripan
+BNJ	thirty_years_war	BNJ	Sultanate of Banjar
 LFA	thirty_years_war	LFA	Grand Republic of Lanfang
 LNO	thirty_years_war	LNO	Grand Barangay of Lanao
 LUW	thirty_years_war	LUW	Emirate of Luwu
@@ -5948,7 +5948,7 @@ HJA	thirty_years_war	HUA	Tribal Kingdom of Huaylas
 PTG	thirty_years_war	POT	Potiguara Tribe
 TPQ	thirty_years_war	TPQ	Tupiniquim Tribe
 TPA	thirty_years_war	TPA	Tupinamba Tribe
-TUA	thirty_years_war	AIM	Aimoré Tribe
+TUA	thirty_years_war	TUA	Tapuia Tribe
 GUA	thirty_years_war	NDV	Guarani Tribe
 CUA	thirty_years_war	CUA	Charrua Tribe
 WKA	thirty_years_war	WAN	Kingdom of Wanka
@@ -6031,7 +6031,7 @@ BNE	thirty_years_war	BNE	Duchy of Bone
 BEU	thirty_years_war	TDG	Princedom of Berau
 SMB	thirty_years_war	SMB	Kingdom of Sambas
 BRS	thirty_years_war	BUS	Princedom of Barus
-DLI	thirty_years_war	ARU	Sultanate of Deli
+DLI	thirty_years_war	DLI	Sultanate of Deli
 JMB	thirty_years_war	JMB	Emirate of Jambi
 PAH	thirty_years_war	PAH	Princedom of Pahang
 KEL	thirty_years_war	KEL	Emirate of Kelantan
@@ -6055,7 +6055,7 @@ WRU	thirty_years_war	WRU	Wurundjeri Tribe
 NOO	thirty_years_war	NOO	Nyoongah Tribe
 MLG	thirty_years_war	MLG	Malgana Tribe
 AOT	thirty_years_war	AOT	Tribal Kingdom of Aotearoa
-MAA	thirty_years_war	NTH	Chiefdom of Ngāi Tūhoe
+MAA	thirty_years_war	MAA	Chiefdom of Ngati Awa
 TAN	thirty_years_war	TNI	Chiefdom of Tainui
 TAK	thirty_years_war	NKH	Chiefdom of Ngāti Kahungunu
 TNK	thirty_years_war	RUA	Chiefdom of Ngati Toa
@@ -6072,7 +6072,7 @@ SAM	thirty_years_war	SAM	Tribal Kingdom of Samoa
 VIT	thirty_years_war	VIT	Tribal Kingdom of Viti
 VIL	thirty_years_war	VIL	Chiefdom of Viti Levu
 VNL	thirty_years_war	TOV	Chiefdom of Vanua Levu
-LAI	thirty_years_war	VBV	Chiefdom of Lau
+LAI	thirty_years_war	LAI	Chiefdom of Lau
 ALT	thirty_years_war	YMS	Yamasee Tribe
 ICH	thirty_years_war	OCT	Ichisi Tribe
 COF	thirty_years_war	CFQ	Cofitachequi Tribe
@@ -6090,7 +6090,7 @@ QUI	thirty_years_war	QUZ	Quizquiz Tribe
 CCA	thirty_years_war	TSO	Chisca Tribe
 ATA	thirty_years_war	MCG	Atahachi Tribe
 KSI	thirty_years_war	TUC	Kasihta Tribe
-OEO	thirty_years_war	BXJ	Baxoje Tribe
+OEO	thirty_years_war	OEO	Oneota Tribe
 ANL	thirty_years_war	ANL	Anilco Tribe
 NTC	thirty_years_war	NST	Nashit'ush Tribe
 HNI	thirty_years_war	CAD	Hasinai Tribe
@@ -6124,7 +6124,7 @@ HWK	thirty_years_war	HAT	Hathawekela Tribe
 CLG	thirty_years_war	CLG	Chalahgawtha Tribe
 KSP	thirty_years_war	KPK	Kispoko Tribe
 MSG	thirty_years_war	MSG	Missisage Tribe
-WCY	thirty_years_war	IKW	Ithanktunwanna Tribe
+WCY	thirty_years_war	WCY	Wichiyena Tribe
 LAK	thirty_years_war	LKT	Lakota Tribe
 INN	thirty_years_war	INN	Innu Tribe
 WAM	thirty_years_war	WMG	Wopanaak Tribe
@@ -6628,7 +6628,7 @@ MRA	spanish_succession	MRA	Tribal Kingdom of Maravi
 LDU	spanish_succession	LDU	Chiefdom of Lundu
 TBK	spanish_succession	TBK	Tribal Kingdom of Tumbuka
 MKU	spanish_succession	MKU	Tribal Kingdom of Makua
-RZW	spanish_succession	KLG	Chiefdom of Kalanga
+RZW	spanish_succession	RZW	Chiefdom of Butua
 MIR	spanish_succession	MIR	Chiefdom of Imerina
 SKA	spanish_succession	SKA	Chiefdom of Sakalava
 BTS	spanish_succession	BTS	Chiefdom of Betsimisaraka
@@ -6875,7 +6875,7 @@ CHY	spanish_succession	TTS	Cheyenne Tribe
 COM	spanish_succession	COM	Comanche Tribe
 FOX	spanish_succession	MSK	Meskawki Tribe
 ILL	spanish_succession	ILL	Illiniwek Tribe
-LEN	spanish_succession	UNA	Lenape Tribe
+LEN	spanish_succession	LEN	Lenape Tribe
 MAH	spanish_succession	MCN	Mahiyan Tribe
 MIK	spanish_succession	MIK	Mi'kmaq Tribe
 MMI	spanish_succession	AKG	Miami Tribe
@@ -6883,14 +6883,14 @@ NAH	spanish_succession	DNE	Navajo Tribe
 OJI	spanish_succession	OJI	Ojibwe Tribe
 OSA	spanish_succession	WZZ	Osaki Tribe
 OTT	spanish_succession	ODW	Ottawa Tribe
-PAW	spanish_succession	TSW	Tsawi Tribe
+PAW	spanish_succession	PAW	Pawnee Tribe
 PEQ	spanish_succession	PQT	Pequot Tribe
 PIM	spanish_succession	PIM	Akimel O'odham Tribe
 POT	spanish_succession	BDK	Bodewadomik Tribe
 POW	spanish_succession	TSN	Powhatan Tribe
 PUE	spanish_succession	PUE	Pueblo Tribe
 SHO	spanish_succession	SHO	Shoshone Tribe
-SIO	spanish_succession	BKT	Bdewekhantunwan Tribe
+SIO	spanish_succession	SIO	Sioux Tribe
 SUS	spanish_succession	AKY	Susquehannock Tribe
 WCR	spanish_succession	WCR	Cree Tribe
 AIR	spanish_succession	AIR	Sultanate of Kel Aïr
@@ -6927,7 +6927,7 @@ KAL	spanish_succession	KAL	State of Kale
 HSI	spanish_succession	HSI	Hsipaw State
 BPR	spanish_succession	BPR	Kingdom of Prome
 CHU	spanish_succession	CKC	Tribe of Chukchi
-HOD	spanish_succession	YKG	Tribe of Yukaghir
+HOD	spanish_succession	HOD	Tribe of Khodynt
 CHV	spanish_succession	CKC	Tribe of Chavchuveny
 KMC	spanish_succession	ITM	Tribe of Kamchadals
 BRT	spanish_succession	BRT	Tribe of the Buryats
@@ -6957,7 +6957,7 @@ PSA	spanish_succession	PSA	Sultanate of Pasai
 SAK	spanish_succession	SAK	Sultanate of Siak
 SUN	spanish_succession	SUN	Kingdom of Sunda
 KUT	spanish_succession	KKG	Kingdom of Kutai Kartanegara
-BNJ	spanish_succession	KRP	Sultanate of Kuripan
+BNJ	spanish_succession	BNJ	Sultanate of Banjar
 LFA	spanish_succession	LFA	Grand Republic of Lanfang
 LNO	spanish_succession	LNO	Grand Barangay of Lanao
 LUW	spanish_succession	LUW	Emirate of Luwu
@@ -6980,7 +6980,7 @@ HJA	spanish_succession	HUA	Tribal Kingdom of Huaylas
 PTG	spanish_succession	POT	Potiguara Tribe
 TPQ	spanish_succession	TPQ	Tupiniquim Tribe
 TPA	spanish_succession	TPA	Tupinamba Tribe
-TUA	spanish_succession	AIM	Aimoré Tribe
+TUA	spanish_succession	TUA	Tapuia Tribe
 GUA	spanish_succession	NDV	Guarani Tribe
 CUA	spanish_succession	CUA	Charrua Tribe
 WKA	spanish_succession	WAN	Kingdom of Wanka
@@ -7063,7 +7063,7 @@ BNE	spanish_succession	BNE	Duchy of Bone
 BEU	spanish_succession	TDG	Princedom of Berau
 SMB	spanish_succession	SMB	Kingdom of Sambas
 BRS	spanish_succession	BUS	Princedom of Barus
-DLI	spanish_succession	ARU	Sultanate of Deli
+DLI	spanish_succession	DLI	Sultanate of Deli
 JMB	spanish_succession	JMB	Emirate of Jambi
 PAH	spanish_succession	PAH	Princedom of Pahang
 KEL	spanish_succession	KEL	Emirate of Kelantan
@@ -7087,7 +7087,7 @@ WRU	spanish_succession	WRU	Wurundjeri Tribe
 NOO	spanish_succession	NOO	Nyoongah Tribe
 MLG	spanish_succession	MLG	Malgana Tribe
 AOT	spanish_succession	AOT	Tribal Kingdom of Aotearoa
-MAA	spanish_succession	NTH	Chiefdom of Ngāi Tūhoe
+MAA	spanish_succession	MAA	Chiefdom of Ngati Awa
 TAN	spanish_succession	TNI	Chiefdom of Tainui
 TAK	spanish_succession	NKH	Chiefdom of Ngāti Kahungunu
 TNK	spanish_succession	RUA	Chiefdom of Ngati Toa
@@ -7104,7 +7104,7 @@ SAM	spanish_succession	SAM	Tribal Kingdom of Samoa
 VIT	spanish_succession	VIT	Tribal Kingdom of Viti
 VIL	spanish_succession	VIL	Chiefdom of Viti Levu
 VNL	spanish_succession	TOV	Chiefdom of Vanua Levu
-LAI	spanish_succession	VBV	Chiefdom of Lau
+LAI	spanish_succession	LAI	Chiefdom of Lau
 ALT	spanish_succession	YMS	Yamasee Tribe
 ICH	spanish_succession	OCT	Ichisi Tribe
 COF	spanish_succession	CFQ	Cofitachequi Tribe
@@ -7122,7 +7122,7 @@ QUI	spanish_succession	QUZ	Quizquiz Tribe
 CCA	spanish_succession	TSO	Chisca Tribe
 ATA	spanish_succession	MCG	Atahachi Tribe
 KSI	spanish_succession	TUC	Kasihta Tribe
-OEO	spanish_succession	BXJ	Baxoje Tribe
+OEO	spanish_succession	OEO	Oneota Tribe
 ANL	spanish_succession	ANL	Anilco Tribe
 NTC	spanish_succession	NST	Nashit'ush Tribe
 HNI	spanish_succession	CAD	Hasinai Tribe
@@ -7156,7 +7156,7 @@ HWK	spanish_succession	HAT	Hathawekela Tribe
 CLG	spanish_succession	CLG	Chalahgawtha Tribe
 KSP	spanish_succession	KPK	Kispoko Tribe
 MSG	spanish_succession	MSG	Missisage Tribe
-WCY	spanish_succession	IKW	Ithanktunwanna Tribe
+WCY	spanish_succession	WCY	Wichiyena Tribe
 LAK	spanish_succession	LKT	Lakota Tribe
 INN	spanish_succession	INN	Innu Tribe
 WAM	spanish_succession	WMG	Wopanaak Tribe
@@ -7660,7 +7660,7 @@ MRA	quadruple_alliance	MRA	Tribal Kingdom of Maravi
 LDU	quadruple_alliance	LDU	Chiefdom of Lundu
 TBK	quadruple_alliance	TBK	Tribal Kingdom of Tumbuka
 MKU	quadruple_alliance	MKU	Tribal Kingdom of Makua
-RZW	quadruple_alliance	KLG	Chiefdom of Kalanga
+RZW	quadruple_alliance	RZW	Chiefdom of Butua
 MIR	quadruple_alliance	MIR	Chiefdom of Imerina
 SKA	quadruple_alliance	SKA	Chiefdom of Sakalava
 BTS	quadruple_alliance	BTS	Chiefdom of Betsimisaraka
@@ -7907,7 +7907,7 @@ CHY	quadruple_alliance	TTS	Cheyenne Tribe
 COM	quadruple_alliance	COM	Comanche Tribe
 FOX	quadruple_alliance	MSK	Meskawki Tribe
 ILL	quadruple_alliance	ILL	Illiniwek Tribe
-LEN	quadruple_alliance	UNA	Lenape Tribe
+LEN	quadruple_alliance	LEN	Lenape Tribe
 MAH	quadruple_alliance	MCN	Mahiyan Tribe
 MIK	quadruple_alliance	MIK	Mi'kmaq Tribe
 MMI	quadruple_alliance	AKG	Miami Tribe
@@ -7915,14 +7915,14 @@ NAH	quadruple_alliance	DNE	Navajo Tribe
 OJI	quadruple_alliance	OJI	Ojibwe Tribe
 OSA	quadruple_alliance	WZZ	Osaki Tribe
 OTT	quadruple_alliance	ODW	Ottawa Tribe
-PAW	quadruple_alliance	TSW	Tsawi Tribe
+PAW	quadruple_alliance	PAW	Pawnee Tribe
 PEQ	quadruple_alliance	PQT	Pequot Tribe
 PIM	quadruple_alliance	PIM	Akimel O'odham Tribe
 POT	quadruple_alliance	BDK	Bodewadomik Tribe
 POW	quadruple_alliance	TSN	Powhatan Tribe
 PUE	quadruple_alliance	PUE	Pueblo Tribe
 SHO	quadruple_alliance	SHO	Shoshone Tribe
-SIO	quadruple_alliance	BKT	Bdewekhantunwan Tribe
+SIO	quadruple_alliance	SIO	Sioux Tribe
 SUS	quadruple_alliance	AKY	Susquehannock Tribe
 WCR	quadruple_alliance	WCR	Cree Tribe
 AIR	quadruple_alliance	AIR	Sultanate of Kel Aïr
@@ -7959,7 +7959,7 @@ KAL	quadruple_alliance	KAL	State of Kale
 HSI	quadruple_alliance	HSI	Hsipaw State
 BPR	quadruple_alliance	BPR	Kingdom of Prome
 CHU	quadruple_alliance	CKC	Tribe of Chukchi
-HOD	quadruple_alliance	YKG	Tribe of Yukaghir
+HOD	quadruple_alliance	HOD	Tribe of Khodynt
 CHV	quadruple_alliance	CKC	Tribe of Chavchuveny
 KMC	quadruple_alliance	ITM	Tribe of Kamchadals
 BRT	quadruple_alliance	BRT	Tribe of the Buryats
@@ -7989,7 +7989,7 @@ PSA	quadruple_alliance	PSA	Sultanate of Pasai
 SAK	quadruple_alliance	SAK	Sultanate of Siak
 SUN	quadruple_alliance	SUN	Kingdom of Sunda
 KUT	quadruple_alliance	KKG	Kingdom of Kutai Kartanegara
-BNJ	quadruple_alliance	KRP	Sultanate of Kuripan
+BNJ	quadruple_alliance	BNJ	Sultanate of Banjar
 LFA	quadruple_alliance	LFA	Grand Republic of Lanfang
 LNO	quadruple_alliance	LNO	Grand Barangay of Lanao
 LUW	quadruple_alliance	LUW	Emirate of Luwu
@@ -8012,7 +8012,7 @@ HJA	quadruple_alliance	HUA	Tribal Kingdom of Huaylas
 PTG	quadruple_alliance	POT	Potiguara Tribe
 TPQ	quadruple_alliance	TPQ	Tupiniquim Tribe
 TPA	quadruple_alliance	TPA	Tupinamba Tribe
-TUA	quadruple_alliance	AIM	Aimoré Tribe
+TUA	quadruple_alliance	TUA	Tapuia Tribe
 GUA	quadruple_alliance	NDV	Guarani Tribe
 CUA	quadruple_alliance	CUA	Charrua Tribe
 WKA	quadruple_alliance	WAN	Kingdom of Wanka
@@ -8095,7 +8095,7 @@ BNE	quadruple_alliance	BNE	Duchy of Bone
 BEU	quadruple_alliance	TDG	Princedom of Berau
 SMB	quadruple_alliance	SMB	Kingdom of Sambas
 BRS	quadruple_alliance	BUS	Princedom of Barus
-DLI	quadruple_alliance	ARU	Sultanate of Deli
+DLI	quadruple_alliance	DLI	Sultanate of Deli
 JMB	quadruple_alliance	JMB	Emirate of Jambi
 PAH	quadruple_alliance	PAH	Princedom of Pahang
 KEL	quadruple_alliance	KEL	Emirate of Kelantan
@@ -8119,7 +8119,7 @@ WRU	quadruple_alliance	WRU	Wurundjeri Tribe
 NOO	quadruple_alliance	NOO	Nyoongah Tribe
 MLG	quadruple_alliance	MLG	Malgana Tribe
 AOT	quadruple_alliance	AOT	Tribal Kingdom of Aotearoa
-MAA	quadruple_alliance	NTH	Chiefdom of Ngāi Tūhoe
+MAA	quadruple_alliance	MAA	Chiefdom of Ngati Awa
 TAN	quadruple_alliance	TNI	Chiefdom of Tainui
 TAK	quadruple_alliance	NKH	Chiefdom of Ngāti Kahungunu
 TNK	quadruple_alliance	RUA	Chiefdom of Ngati Toa
@@ -8136,7 +8136,7 @@ SAM	quadruple_alliance	SAM	Tribal Kingdom of Samoa
 VIT	quadruple_alliance	VIT	Tribal Kingdom of Viti
 VIL	quadruple_alliance	VIL	Chiefdom of Viti Levu
 VNL	quadruple_alliance	TOV	Chiefdom of Vanua Levu
-LAI	quadruple_alliance	VBV	Chiefdom of Lau
+LAI	quadruple_alliance	LAI	Chiefdom of Lau
 ALT	quadruple_alliance	YMS	Yamasee Tribe
 ICH	quadruple_alliance	OCT	Ichisi Tribe
 COF	quadruple_alliance	CFQ	Cofitachequi Tribe
@@ -8154,7 +8154,7 @@ QUI	quadruple_alliance	QUZ	Quizquiz Tribe
 CCA	quadruple_alliance	TSO	Chisca Tribe
 ATA	quadruple_alliance	MCG	Atahachi Tribe
 KSI	quadruple_alliance	TUC	Kasihta Tribe
-OEO	quadruple_alliance	BXJ	Baxoje Tribe
+OEO	quadruple_alliance	OEO	Oneota Tribe
 ANL	quadruple_alliance	ANL	Anilco Tribe
 NTC	quadruple_alliance	NST	Nashit'ush Tribe
 HNI	quadruple_alliance	CAD	Hasinai Tribe
@@ -8188,7 +8188,7 @@ HWK	quadruple_alliance	HAT	Hathawekela Tribe
 CLG	quadruple_alliance	CLG	Chalahgawtha Tribe
 KSP	quadruple_alliance	KPK	Kispoko Tribe
 MSG	quadruple_alliance	MSG	Missisage Tribe
-WCY	quadruple_alliance	IKW	Ithanktunwanna Tribe
+WCY	quadruple_alliance	WCY	Wichiyena Tribe
 LAK	quadruple_alliance	LKT	Lakota Tribe
 INN	quadruple_alliance	INN	Innu Tribe
 WAM	quadruple_alliance	WMG	Wopanaak Tribe
@@ -8692,7 +8692,7 @@ MRA	seven_years_war	MRA	Tribal Kingdom of Maravi
 LDU	seven_years_war	LDU	Chiefdom of Lundu
 TBK	seven_years_war	TBK	Tribal Kingdom of Tumbuka
 MKU	seven_years_war	MKU	Tribal Kingdom of Makua
-RZW	seven_years_war	KLG	Chiefdom of Kalanga
+RZW	seven_years_war	RZW	Chiefdom of Butua
 MIR	seven_years_war	MIR	Chiefdom of Imerina
 SKA	seven_years_war	SKA	Chiefdom of Sakalava
 BTS	seven_years_war	BTS	Chiefdom of Betsimisaraka
@@ -8939,7 +8939,7 @@ CHY	seven_years_war	TTS	Cheyenne Tribe
 COM	seven_years_war	COM	Comanche Tribe
 FOX	seven_years_war	MSK	Meskawki Tribe
 ILL	seven_years_war	ILL	Illiniwek Tribe
-LEN	seven_years_war	UNA	Lenape Tribe
+LEN	seven_years_war	LEN	Lenape Tribe
 MAH	seven_years_war	MCN	Mahiyan Tribe
 MIK	seven_years_war	MIK	Mi'kmaq Tribe
 MMI	seven_years_war	AKG	Miami Tribe
@@ -8947,14 +8947,14 @@ NAH	seven_years_war	DNE	Navajo Tribe
 OJI	seven_years_war	OJI	Ojibwe Tribe
 OSA	seven_years_war	WZZ	Osaki Tribe
 OTT	seven_years_war	ODW	Ottawa Tribe
-PAW	seven_years_war	TSW	Tsawi Tribe
+PAW	seven_years_war	PAW	Pawnee Tribe
 PEQ	seven_years_war	PQT	Pequot Tribe
 PIM	seven_years_war	PIM	Akimel O'odham Tribe
 POT	seven_years_war	BDK	Bodewadomik Tribe
 POW	seven_years_war	TSN	Powhatan Tribe
 PUE	seven_years_war	PUE	Pueblo Tribe
 SHO	seven_years_war	SHO	Shoshone Tribe
-SIO	seven_years_war	BKT	Bdewekhantunwan Tribe
+SIO	seven_years_war	SIO	Sioux Tribe
 SUS	seven_years_war	AKY	Susquehannock Tribe
 WCR	seven_years_war	WCR	Cree Tribe
 AIR	seven_years_war	AIR	Sultanate of Kel Aïr
@@ -8991,7 +8991,7 @@ KAL	seven_years_war	KAL	State of Kale
 HSI	seven_years_war	HSI	Hsipaw State
 BPR	seven_years_war	BPR	Kingdom of Prome
 CHU	seven_years_war	CKC	Tribe of Chukchi
-HOD	seven_years_war	YKG	Tribe of Yukaghir
+HOD	seven_years_war	HOD	Tribe of Khodynt
 CHV	seven_years_war	CKC	Tribe of Chavchuveny
 KMC	seven_years_war	ITM	Tribe of Kamchadals
 BRT	seven_years_war	BRT	Tribe of the Buryats
@@ -9021,7 +9021,7 @@ PSA	seven_years_war	PSA	Sultanate of Pasai
 SAK	seven_years_war	SAK	Sultanate of Siak
 SUN	seven_years_war	SUN	Kingdom of Sunda
 KUT	seven_years_war	KKG	Sultanate of Kutai Kartanegara
-BNJ	seven_years_war	KRP	Sultanate of Kuripan
+BNJ	seven_years_war	BNJ	Sultanate of Banjar
 LFA	seven_years_war	LFA	Grand Republic of Lanfang
 LNO	seven_years_war	LNO	Grand Barangay of Lanao
 LUW	seven_years_war	LUW	Emirate of Luwu
@@ -9044,7 +9044,7 @@ HJA	seven_years_war	HUA	Tribal Kingdom of Huaylas
 PTG	seven_years_war	POT	Potiguara Tribe
 TPQ	seven_years_war	TPQ	Tupiniquim Tribe
 TPA	seven_years_war	TPA	Tupinamba Tribe
-TUA	seven_years_war	AIM	Aimoré Tribe
+TUA	seven_years_war	TUA	Tapuia Tribe
 GUA	seven_years_war	NDV	Guarani Tribe
 CUA	seven_years_war	CUA	Charrua Tribe
 WKA	seven_years_war	WAN	Kingdom of Wanka
@@ -9127,7 +9127,7 @@ BNE	seven_years_war	BNE	Duchy of Bone
 BEU	seven_years_war	TDG	Princedom of Berau
 SMB	seven_years_war	SMB	Kingdom of Sambas
 BRS	seven_years_war	BUS	Princedom of Barus
-DLI	seven_years_war	ARU	Sultanate of Deli
+DLI	seven_years_war	DLI	Sultanate of Deli
 JMB	seven_years_war	JMB	Emirate of Jambi
 PAH	seven_years_war	PAH	Princedom of Pahang
 KEL	seven_years_war	KEL	Emirate of Kelantan
@@ -9151,7 +9151,7 @@ WRU	seven_years_war	WRU	Wurundjeri Tribe
 NOO	seven_years_war	NOO	Nyoongah Tribe
 MLG	seven_years_war	MLG	Malgana Tribe
 AOT	seven_years_war	AOT	Tribal Kingdom of Aotearoa
-MAA	seven_years_war	NTH	Chiefdom of Ngāi Tūhoe
+MAA	seven_years_war	MAA	Chiefdom of Ngati Awa
 TAN	seven_years_war	TNI	Chiefdom of Tainui
 TAK	seven_years_war	NKH	Chiefdom of Ngāti Kahungunu
 TNK	seven_years_war	RUA	Chiefdom of Ngati Toa
@@ -9168,7 +9168,7 @@ SAM	seven_years_war	SAM	Tribal Kingdom of Samoa
 VIT	seven_years_war	VIT	Tribal Kingdom of Viti
 VIL	seven_years_war	VIL	Chiefdom of Viti Levu
 VNL	seven_years_war	TOV	Chiefdom of Vanua Levu
-LAI	seven_years_war	VBV	Chiefdom of Lau
+LAI	seven_years_war	LAI	Chiefdom of Lau
 ALT	seven_years_war	YMS	Yamasee Tribe
 ICH	seven_years_war	OCT	Ichisi Tribe
 COF	seven_years_war	CFQ	Cofitachequi Tribe
@@ -9186,7 +9186,7 @@ QUI	seven_years_war	QUZ	Quizquiz Tribe
 CCA	seven_years_war	TSO	Chisca Tribe
 ATA	seven_years_war	MCG	Atahachi Tribe
 KSI	seven_years_war	TUC	Kasihta Tribe
-OEO	seven_years_war	BXJ	Baxoje Tribe
+OEO	seven_years_war	OEO	Oneota Tribe
 ANL	seven_years_war	ANL	Anilco Tribe
 NTC	seven_years_war	NST	Nashit'ush Tribe
 HNI	seven_years_war	CAD	Hasinai Tribe
@@ -9220,7 +9220,7 @@ HWK	seven_years_war	HAT	Hathawekela Tribe
 CLG	seven_years_war	CLG	Chalahgawtha Tribe
 KSP	seven_years_war	KPK	Kispoko Tribe
 MSG	seven_years_war	MSG	Missisage Tribe
-WCY	seven_years_war	IKW	Ithanktunwanna Tribe
+WCY	seven_years_war	WCY	Wichiyena Tribe
 LAK	seven_years_war	LKT	Lakota Tribe
 INN	seven_years_war	INN	Innu Tribe
 WAM	seven_years_war	WMG	Wopanaak Tribe
@@ -9724,7 +9724,7 @@ MRA	american_independence	MRA	Tribal Kingdom of Maravi
 LDU	american_independence	LDU	Chiefdom of Lundu
 TBK	american_independence	TBK	Tribal Kingdom of Tumbuka
 MKU	american_independence	MKU	Tribal Kingdom of Makua
-RZW	american_independence	KLG	Chiefdom of Kalanga
+RZW	american_independence	RZW	Chiefdom of Butua
 MIR	american_independence	MIR	Chiefdom of Imerina
 SKA	american_independence	SKA	Chiefdom of Sakalava
 BTS	american_independence	BTS	Chiefdom of Betsimisaraka
@@ -9971,7 +9971,7 @@ CHY	american_independence	TTS	Cheyenne Tribe
 COM	american_independence	COM	Comanche Tribe
 FOX	american_independence	MSK	Meskawki Tribe
 ILL	american_independence	ILL	Illiniwek Tribe
-LEN	american_independence	UNA	Lenape Tribe
+LEN	american_independence	LEN	Lenape Tribe
 MAH	american_independence	MCN	Mahiyan Tribe
 MIK	american_independence	MIK	Mi'kmaq Tribe
 MMI	american_independence	AKG	Miami Tribe
@@ -9979,14 +9979,14 @@ NAH	american_independence	DNE	Navajo Tribe
 OJI	american_independence	OJI	Ojibwe Tribe
 OSA	american_independence	WZZ	Osaki Tribe
 OTT	american_independence	ODW	Ottawa Tribe
-PAW	american_independence	TSW	Tsawi Tribe
+PAW	american_independence	PAW	Pawnee Tribe
 PEQ	american_independence	PQT	Pequot Tribe
 PIM	american_independence	PIM	Akimel O'odham Tribe
 POT	american_independence	BDK	Bodewadomik Tribe
 POW	american_independence	TSN	Powhatan Tribe
 PUE	american_independence	PUE	Pueblo Tribe
 SHO	american_independence	SHO	Shoshone Tribe
-SIO	american_independence	BKT	Bdewekhantunwan Tribe
+SIO	american_independence	SIO	Sioux Tribe
 SUS	american_independence	AKY	Susquehannock Tribe
 WCR	american_independence	WCR	Cree Tribe
 AIR	american_independence	AIR	Sultanate of Kel Aïr
@@ -10023,7 +10023,7 @@ KAL	american_independence	KAL	State of Kale
 HSI	american_independence	HSI	Hsipaw State
 BPR	american_independence	BPR	Kingdom of Prome
 CHU	american_independence	CKC	Tribe of Chukchi
-HOD	american_independence	YKG	Tribe of Yukaghir
+HOD	american_independence	HOD	Tribe of Khodynt
 CHV	american_independence	CKC	Tribe of Chavchuveny
 KMC	american_independence	ITM	Tribe of Kamchadals
 BRT	american_independence	BRT	Tribe of the Buryats
@@ -10053,7 +10053,7 @@ PSA	american_independence	PSA	Sultanate of Pasai
 SAK	american_independence	SAK	Sultanate of Siak
 SUN	american_independence	SUN	Kingdom of Sunda
 KUT	american_independence	KKG	Sultanate of Kutai Kartanegara
-BNJ	american_independence	KRP	Sultanate of Kuripan
+BNJ	american_independence	BNJ	Sultanate of Banjar
 LFA	american_independence	LFA	Grand Republic of Lanfang
 LNO	american_independence	LNO	Grand Barangay of Lanao
 LUW	american_independence	LUW	Emirate of Luwu
@@ -10076,7 +10076,7 @@ HJA	american_independence	HUA	Tribal Kingdom of Huaylas
 PTG	american_independence	POT	Potiguara Tribe
 TPQ	american_independence	TPQ	Tupiniquim Tribe
 TPA	american_independence	TPA	Tupinamba Tribe
-TUA	american_independence	AIM	Aimoré Tribe
+TUA	american_independence	TUA	Tapuia Tribe
 GUA	american_independence	NDV	Guarani Tribe
 CUA	american_independence	CUA	Charrua Tribe
 WKA	american_independence	WAN	Kingdom of Wanka
@@ -10159,7 +10159,7 @@ BNE	american_independence	BNE	Duchy of Bone
 BEU	american_independence	TDG	Princedom of Berau
 SMB	american_independence	SMB	Kingdom of Sambas
 BRS	american_independence	BUS	Princedom of Barus
-DLI	american_independence	ARU	Sultanate of Deli
+DLI	american_independence	DLI	Sultanate of Deli
 JMB	american_independence	JMB	Emirate of Jambi
 PAH	american_independence	PAH	Princedom of Pahang
 KEL	american_independence	KEL	Emirate of Kelantan
@@ -10183,7 +10183,7 @@ WRU	american_independence	WRU	Wurundjeri Tribe
 NOO	american_independence	NOO	Nyoongah Tribe
 MLG	american_independence	MLG	Malgana Tribe
 AOT	american_independence	AOT	Tribal Kingdom of Aotearoa
-MAA	american_independence	NTH	Chiefdom of Ngāi Tūhoe
+MAA	american_independence	MAA	Chiefdom of Ngati Awa
 TAN	american_independence	TNI	Chiefdom of Tainui
 TAK	american_independence	NKH	Chiefdom of Ngāti Kahungunu
 TNK	american_independence	RUA	Chiefdom of Ngati Toa
@@ -10200,7 +10200,7 @@ SAM	american_independence	SAM	Tribal Kingdom of Samoa
 VIT	american_independence	VIT	Tribal Kingdom of Viti
 VIL	american_independence	VIL	Chiefdom of Viti Levu
 VNL	american_independence	TOV	Chiefdom of Vanua Levu
-LAI	american_independence	VBV	Chiefdom of Lau
+LAI	american_independence	LAI	Chiefdom of Lau
 ALT	american_independence	YMS	Yamasee Tribe
 ICH	american_independence	OCT	Ichisi Tribe
 COF	american_independence	CFQ	Cofitachequi Tribe
@@ -10218,7 +10218,7 @@ QUI	american_independence	QUZ	Quizquiz Tribe
 CCA	american_independence	TSO	Chisca Tribe
 ATA	american_independence	MCG	Atahachi Tribe
 KSI	american_independence	TUC	Kasihta Tribe
-OEO	american_independence	BXJ	Baxoje Tribe
+OEO	american_independence	OEO	Oneota Tribe
 ANL	american_independence	ANL	Anilco Tribe
 NTC	american_independence	NST	Nashit'ush Tribe
 HNI	american_independence	CAD	Hasinai Tribe
@@ -10252,7 +10252,7 @@ HWK	american_independence	HAT	Hathawekela Tribe
 CLG	american_independence	CLG	Chalahgawtha Tribe
 KSP	american_independence	KPK	Kispoko Tribe
 MSG	american_independence	MSG	Missisage Tribe
-WCY	american_independence	IKW	Ithanktunwanna Tribe
+WCY	american_independence	WCY	Wichiyena Tribe
 LAK	american_independence	LKT	Lakota Tribe
 INN	american_independence	INN	Innu Tribe
 WAM	american_independence	WMG	Wopanaak Tribe
@@ -10756,7 +10756,7 @@ MRA	french_revolution	MRA	Tribal Kingdom of Maravi
 LDU	french_revolution	LDU	Chiefdom of Lundu
 TBK	french_revolution	TBK	Tribal Kingdom of Tumbuka
 MKU	french_revolution	MKU	Tribal Kingdom of Makua
-RZW	french_revolution	KLG	Chiefdom of Kalanga
+RZW	french_revolution	RZW	Chiefdom of Butua
 MIR	french_revolution	MIR	Chiefdom of Imerina
 SKA	french_revolution	SKA	Chiefdom of Sakalava
 BTS	french_revolution	BTS	Chiefdom of Betsimisaraka
@@ -11003,7 +11003,7 @@ CHY	french_revolution	TTS	Cheyenne Tribe
 COM	french_revolution	COM	Comanche Tribe
 FOX	french_revolution	MSK	Meskawki Tribe
 ILL	french_revolution	ILL	Illiniwek Tribe
-LEN	french_revolution	UNA	Lenape Tribe
+LEN	french_revolution	LEN	Lenape Tribe
 MAH	french_revolution	MCN	Mahiyan Tribe
 MIK	french_revolution	MIK	Mi'kmaq Tribe
 MMI	french_revolution	AKG	Miami Tribe
@@ -11011,14 +11011,14 @@ NAH	french_revolution	DNE	Navajo Tribe
 OJI	french_revolution	OJI	Ojibwe Tribe
 OSA	french_revolution	WZZ	Osaki Tribe
 OTT	french_revolution	ODW	Ottawa Tribe
-PAW	french_revolution	TSW	Tsawi Tribe
+PAW	french_revolution	PAW	Pawnee Tribe
 PEQ	french_revolution	PQT	Pequot Tribe
 PIM	french_revolution	PIM	Akimel O'odham Tribe
 POT	french_revolution	BDK	Bodewadomik Tribe
 POW	french_revolution	TSN	Powhatan Tribe
 PUE	french_revolution	PUE	Pueblo Tribe
 SHO	french_revolution	SHO	Shoshone Tribe
-SIO	french_revolution	BKT	Bdewekhantunwan Tribe
+SIO	french_revolution	SIO	Sioux Tribe
 SUS	french_revolution	AKY	Susquehannock Tribe
 WCR	french_revolution	WCR	Cree Tribe
 AIR	french_revolution	AIR	Sultanate of Kel Aïr
@@ -11055,7 +11055,7 @@ KAL	french_revolution	KAL	State of Kale
 HSI	french_revolution	HSI	Hsipaw State
 BPR	french_revolution	BPR	Kingdom of Prome
 CHU	french_revolution	CKC	Tribe of Chukchi
-HOD	french_revolution	YKG	Tribe of Yukaghir
+HOD	french_revolution	HOD	Tribe of Khodynt
 CHV	french_revolution	CKC	Tribe of Chavchuveny
 KMC	french_revolution	ITM	Tribe of Kamchadals
 BRT	french_revolution	BRT	Tribe of the Buryats
@@ -11085,7 +11085,7 @@ PSA	french_revolution	PSA	Sultanate of Pasai
 SAK	french_revolution	SAK	Sultanate of Siak
 SUN	french_revolution	SUN	Kingdom of Sunda
 KUT	french_revolution	KKG	Sultanate of Kutai Kartanegara
-BNJ	french_revolution	KRP	Sultanate of Kuripan
+BNJ	french_revolution	BNJ	Sultanate of Banjar
 LFA	french_revolution	LFA	Grand Republic of Lanfang
 LNO	french_revolution	LNO	Grand Barangay of Lanao
 LUW	french_revolution	LUW	Emirate of Luwu
@@ -11108,7 +11108,7 @@ HJA	french_revolution	HUA	Tribal Kingdom of Huaylas
 PTG	french_revolution	POT	Potiguara Tribe
 TPQ	french_revolution	TPQ	Tupiniquim Tribe
 TPA	french_revolution	TPA	Tupinamba Tribe
-TUA	french_revolution	AIM	Aimoré Tribe
+TUA	french_revolution	TUA	Tapuia Tribe
 GUA	french_revolution	NDV	Guarani Tribe
 CUA	french_revolution	CUA	Charrua Tribe
 WKA	french_revolution	WAN	Kingdom of Wanka
@@ -11191,7 +11191,7 @@ BNE	french_revolution	BNE	Duchy of Bone
 BEU	french_revolution	TDG	Princedom of Berau
 SMB	french_revolution	SMB	Kingdom of Sambas
 BRS	french_revolution	BUS	Princedom of Barus
-DLI	french_revolution	ARU	Sultanate of Deli
+DLI	french_revolution	DLI	Sultanate of Deli
 JMB	french_revolution	JMB	Emirate of Jambi
 PAH	french_revolution	PAH	Princedom of Pahang
 KEL	french_revolution	KEL	Emirate of Kelantan
@@ -11215,7 +11215,7 @@ WRU	french_revolution	WRU	Wurundjeri Tribe
 NOO	french_revolution	NOO	Nyoongah Tribe
 MLG	french_revolution	MLG	Malgana Tribe
 AOT	french_revolution	AOT	Tribal Kingdom of Aotearoa
-MAA	french_revolution	NTH	Chiefdom of Ngāi Tūhoe
+MAA	french_revolution	MAA	Chiefdom of Ngati Awa
 TAN	french_revolution	TNI	Chiefdom of Tainui
 TAK	french_revolution	NKH	Chiefdom of Ngāti Kahungunu
 TNK	french_revolution	RUA	Chiefdom of Ngati Toa
@@ -11232,7 +11232,7 @@ SAM	french_revolution	SAM	Tribal Kingdom of Samoa
 VIT	french_revolution	VIT	Tribal Kingdom of Viti
 VIL	french_revolution	VIL	Chiefdom of Viti Levu
 VNL	french_revolution	TOV	Chiefdom of Vanua Levu
-LAI	french_revolution	VBV	Chiefdom of Lau
+LAI	french_revolution	LAI	Chiefdom of Lau
 ALT	french_revolution	YMS	Yamasee Tribe
 ICH	french_revolution	OCT	Ichisi Tribe
 COF	french_revolution	CFQ	Cofitachequi Tribe
@@ -11250,7 +11250,7 @@ QUI	french_revolution	QUZ	Quizquiz Tribe
 CCA	french_revolution	TSO	Chisca Tribe
 ATA	french_revolution	MCG	Atahachi Tribe
 KSI	french_revolution	TUC	Kasihta Tribe
-OEO	french_revolution	BXJ	Baxoje Tribe
+OEO	french_revolution	OEO	Oneota Tribe
 ANL	french_revolution	ANL	Anilco Tribe
 NTC	french_revolution	NST	Nashit'ush Tribe
 HNI	french_revolution	CAD	Hasinai Tribe
@@ -11284,7 +11284,7 @@ HWK	french_revolution	HAT	Hathawekela Tribe
 CLG	french_revolution	CLG	Chalahgawtha Tribe
 KSP	french_revolution	KPK	Kispoko Tribe
 MSG	french_revolution	MSG	Missisage Tribe
-WCY	french_revolution	IKW	Ithanktunwanna Tribe
+WCY	french_revolution	WCY	Wichiyena Tribe
 LAK	french_revolution	LKT	Lakota Tribe
 INN	french_revolution	INN	Innu Tribe
 WAM	french_revolution	WMG	Wopanaak Tribe
@@ -11788,7 +11788,7 @@ MRA	revolutionary_france	MRA	Tribal Kingdom of Maravi
 LDU	revolutionary_france	LDU	Chiefdom of Lundu
 TBK	revolutionary_france	TBK	Tribal Kingdom of Tumbuka
 MKU	revolutionary_france	MKU	Tribal Kingdom of Makua
-RZW	revolutionary_france	KLG	Chiefdom of Kalanga
+RZW	revolutionary_france	RZW	Chiefdom of Butua
 MIR	revolutionary_france	MIR	Chiefdom of Imerina
 SKA	revolutionary_france	SKA	Chiefdom of Sakalava
 BTS	revolutionary_france	BTS	Chiefdom of Betsimisaraka
@@ -12035,7 +12035,7 @@ CHY	revolutionary_france	TTS	Cheyenne Tribe
 COM	revolutionary_france	COM	Comanche Tribe
 FOX	revolutionary_france	MSK	Meskawki Tribe
 ILL	revolutionary_france	ILL	Illiniwek Tribe
-LEN	revolutionary_france	UNA	Lenape Tribe
+LEN	revolutionary_france	LEN	Lenape Tribe
 MAH	revolutionary_france	MCN	Mahiyan Tribe
 MIK	revolutionary_france	MIK	Mi'kmaq Tribe
 MMI	revolutionary_france	AKG	Miami Tribe
@@ -12043,14 +12043,14 @@ NAH	revolutionary_france	DNE	Navajo Tribe
 OJI	revolutionary_france	OJI	Ojibwe Tribe
 OSA	revolutionary_france	WZZ	Osaki Tribe
 OTT	revolutionary_france	ODW	Ottawa Tribe
-PAW	revolutionary_france	TSW	Tsawi Tribe
+PAW	revolutionary_france	PAW	Pawnee Tribe
 PEQ	revolutionary_france	PQT	Pequot Tribe
 PIM	revolutionary_france	PIM	Akimel O'odham Tribe
 POT	revolutionary_france	BDK	Bodewadomik Tribe
 POW	revolutionary_france	TSN	Powhatan Tribe
 PUE	revolutionary_france	PUE	Pueblo Tribe
 SHO	revolutionary_france	SHO	Shoshone Tribe
-SIO	revolutionary_france	BKT	Bdewekhantunwan Tribe
+SIO	revolutionary_france	SIO	Sioux Tribe
 SUS	revolutionary_france	AKY	Susquehannock Tribe
 WCR	revolutionary_france	WCR	Cree Tribe
 AIR	revolutionary_france	AIR	Sultanate of Kel Aïr
@@ -12087,7 +12087,7 @@ KAL	revolutionary_france	KAL	State of Kale
 HSI	revolutionary_france	HSI	Hsipaw State
 BPR	revolutionary_france	BPR	Kingdom of Prome
 CHU	revolutionary_france	CKC	Tribe of Chukchi
-HOD	revolutionary_france	YKG	Tribe of Yukaghir
+HOD	revolutionary_france	HOD	Tribe of Khodynt
 CHV	revolutionary_france	CKC	Tribe of Chavchuveny
 KMC	revolutionary_france	ITM	Tribe of Kamchadals
 BRT	revolutionary_france	BRT	Tribe of the Buryats
@@ -12117,7 +12117,7 @@ PSA	revolutionary_france	PSA	Sultanate of Pasai
 SAK	revolutionary_france	SAK	Sultanate of Siak
 SUN	revolutionary_france	SUN	Kingdom of Sunda
 KUT	revolutionary_france	KKG	Sultanate of Kutai Kartanegara
-BNJ	revolutionary_france	KRP	Sultanate of Kuripan
+BNJ	revolutionary_france	BNJ	Sultanate of Banjar
 LFA	revolutionary_france	LFA	Grand Republic of Lanfang
 LNO	revolutionary_france	LNO	Grand Barangay of Lanao
 LUW	revolutionary_france	LUW	Emirate of Luwu
@@ -12140,7 +12140,7 @@ HJA	revolutionary_france	HUA	Tribal Kingdom of Huaylas
 PTG	revolutionary_france	POT	Potiguara Tribe
 TPQ	revolutionary_france	TPQ	Tupiniquim Tribe
 TPA	revolutionary_france	TPA	Tupinamba Tribe
-TUA	revolutionary_france	AIM	Aimoré Tribe
+TUA	revolutionary_france	TUA	Tapuia Tribe
 GUA	revolutionary_france	NDV	Guarani Tribe
 CUA	revolutionary_france	CUA	Charrua Tribe
 WKA	revolutionary_france	WAN	Kingdom of Wanka
@@ -12223,7 +12223,7 @@ BNE	revolutionary_france	BNE	Duchy of Bone
 BEU	revolutionary_france	TDG	Princedom of Berau
 SMB	revolutionary_france	SMB	Kingdom of Sambas
 BRS	revolutionary_france	BUS	Princedom of Barus
-DLI	revolutionary_france	ARU	Sultanate of Deli
+DLI	revolutionary_france	DLI	Sultanate of Deli
 JMB	revolutionary_france	JMB	Emirate of Jambi
 PAH	revolutionary_france	PAH	Princedom of Pahang
 KEL	revolutionary_france	KEL	Emirate of Kelantan
@@ -12247,7 +12247,7 @@ WRU	revolutionary_france	WRU	Wurundjeri Tribe
 NOO	revolutionary_france	NOO	Nyoongah Tribe
 MLG	revolutionary_france	MLG	Malgana Tribe
 AOT	revolutionary_france	AOT	Tribal Kingdom of Aotearoa
-MAA	revolutionary_france	NTH	Chiefdom of Ngāi Tūhoe
+MAA	revolutionary_france	MAA	Chiefdom of Ngati Awa
 TAN	revolutionary_france	TNI	Chiefdom of Tainui
 TAK	revolutionary_france	NKH	Chiefdom of Ngāti Kahungunu
 TNK	revolutionary_france	RUA	Chiefdom of Ngati Toa
@@ -12264,7 +12264,7 @@ SAM	revolutionary_france	SAM	Tribal Kingdom of Samoa
 VIT	revolutionary_france	VIT	Tribal Kingdom of Viti
 VIL	revolutionary_france	VIL	Chiefdom of Viti Levu
 VNL	revolutionary_france	TOV	Chiefdom of Vanua Levu
-LAI	revolutionary_france	VBV	Chiefdom of Lau
+LAI	revolutionary_france	LAI	Chiefdom of Lau
 ALT	revolutionary_france	YMS	Yamasee Tribe
 ICH	revolutionary_france	OCT	Ichisi Tribe
 COF	revolutionary_france	CFQ	Cofitachequi Tribe
@@ -12282,7 +12282,7 @@ QUI	revolutionary_france	QUZ	Quizquiz Tribe
 CCA	revolutionary_france	TSO	Chisca Tribe
 ATA	revolutionary_france	MCG	Atahachi Tribe
 KSI	revolutionary_france	TUC	Kasihta Tribe
-OEO	revolutionary_france	BXJ	Baxoje Tribe
+OEO	revolutionary_france	OEO	Oneota Tribe
 ANL	revolutionary_france	ANL	Anilco Tribe
 NTC	revolutionary_france	NST	Nashit'ush Tribe
 HNI	revolutionary_france	CAD	Hasinai Tribe
@@ -12316,7 +12316,7 @@ HWK	revolutionary_france	HAT	Hathawekela Tribe
 CLG	revolutionary_france	CLG	Chalahgawtha Tribe
 KSP	revolutionary_france	KPK	Kispoko Tribe
 MSG	revolutionary_france	MSG	Missisage Tribe
-WCY	revolutionary_france	IKW	Ithanktunwanna Tribe
+WCY	revolutionary_france	WCY	Wichiyena Tribe
 LAK	revolutionary_france	LKT	Lakota Tribe
 INN	revolutionary_france	INN	Innu Tribe
 WAM	revolutionary_france	WMG	Wopanaak Tribe

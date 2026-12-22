@@ -131,7 +131,7 @@ BND BND
 BNE BNE
 BNE_sultanate BNE_sultanate
 BNG BNG
-BNJ KRP
+BNJ BNJ_template
 BNY BNY
 BOH BOH
 BOH_emperor BOH_emperor
@@ -347,7 +347,7 @@ DGL DGL
 DHU DHU
 DLH DLH
 DLH_lodi DLH_lodi
-DLI ARU
+DLI DLI_template
 DMK DEM
 DMS DMS
 DNG DAG
@@ -542,7 +542,7 @@ HLR HRE
 HMI HMI
 HNI CAD
 HOB HOB_template
-HOD YKG
+HOD HOD_template
 HOL HOL
 HOL_wittelsbach HOL_wittelsbach
 HOY HOY
@@ -778,7 +778,7 @@ KZH KAZ
 KZN KTZ
 LAC LAC
 LAE LAT
-LAI VBV
+LAI LAI_template
 LAK LKT
 LAN FLO
 LAP LAP_template
@@ -793,7 +793,7 @@ LDK MAR
 LDU LDU
 LEB LEB_template
 LEI LEI
-LEN UNA
+LEN LEN_template
 LFA LFA_template
 LGN LGC
 LIB LIB
@@ -841,7 +841,7 @@ LVA_pagan LVA_pagan
 LVA_republic LVA_republic
 LWA LWA
 LXA MUA
-MAA NTH
+MAA MAA_template
 MAB ZMR
 MAD MAB
 MAE KGM
@@ -1048,7 +1048,7 @@ OAH OAH
 OCC OCC
 ODA ODA
 ODH ODH_template
-OEO BXJ
+OEO OEO_template
 OGD OGD_template
 OGS OGS
 OHK OHK
@@ -1094,7 +1094,7 @@ PAR PAR
 PAR_milanese PAR_milanese
 PAR_revolutionary PAR_revolutionary
 PAT PTI
-PAW TSW
+PAW PAW_template
 PBH BTH
 PCH PCH
 PCJ PCJ
@@ -1261,7 +1261,7 @@ RWA RWA
 RYA RYA
 RYU RYU
 RZI RZI_template
-RZW KLG
+RZW RZW_template
 SAK SAK_template
 SAL LHT
 SAM SAM
@@ -1316,7 +1316,7 @@ SIC_revolutionary_republic SIC_revolutionary_republic
 SIE SIE
 SIE_PAP SIE_PAP
 SIL SIL
-SIO BKT
+SIO SIO_template
 SIS MIH
 SKA SKA
 SKK SKK
@@ -1697,7 +1697,7 @@ TTI TSU
 TTL TTL
 TTS TWS
 TTT PUH
-TUA AIM
+TUA TUA_template
 TUN TUN
 TUN_marinid TUN_marinid
 TUN_morocco TUN_morocco
@@ -1850,7 +1850,7 @@ WAR WAR
 WBG WBG
 WBG_grand_duchy WBG_grand_duchy
 WCR WCR_template
-WCY IKW
+WCY WCY_template
 WEI WMA
 WEN WRO
 WES WES
