@@ -38,7 +38,7 @@ defined_text = {
 		trigger = {
 		OR = { tag = DNZ tag = DTT tag = EFR tag = FRI tag = GNV tag = LUC tag = MLH tag = PDV tag = PIS tag = SIE tag = VRN }
 		government = republic
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -95,18 +95,11 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = country_name_construction_horde_yurt_confederation
-		trigger = {
-		is_emperor = yes
-		primary_culture = nogaybak
-		}
-	}
-
-	text = {
 		localisation_key = country_name_construction_horde_yurt
 		trigger = {
 		has_reform = steppe_horde
 		primary_culture = nogaybak
+		dti_below_kingdom_trigger = yes
 		}
 	}
 
@@ -233,25 +226,16 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = country_name_imperial_yuan
-		trigger = {
-		has_reform = steppe_horde
-		tag = IMP
-		}
-	}
-
-	text = {
 		localisation_key = country_name_great_perm
 		trigger = {
 		tag = PRM
-		NOT = { is_year = 9999 }
 		}
 	}
 
 	text = {
 		localisation_key = country_name_jurchens
 		trigger = {
-		OR = { tag = MJZ tag = MHX tag = YER }
+		OR = { tag = MJZ tag = MHX }
 		}
 	}
 
@@ -263,17 +247,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = uriankhai_tumen
-		trigger = {
-		NOT = { has_reform = steppe_horde }
-		tag = URZ
-		}
-	}
-
-	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank
 		trigger = {
-		OR = { AND = { tag = GBR dti_GBR_uk_trigger = yes } AND = { tag = MAM government_rank = 2 religion_group = muslim } AND = { tag = DAU government_rank = 0 } AND = { tag = PAL government_rank = 0 } }
+		OR = { AND = { tag = GBR dti_GBR_uk_trigger = yes } AND = { tag = MAM government_rank = 2 religion_group = muslim } AND = { tag = DAU dti_below_kingdom_trigger = yes } AND = { tag = PAL dti_below_kingdom_trigger = yes } }
 		}
 	}
 
@@ -297,8 +273,8 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
-		OR = { tag = KAZ tag = AHS tag = AGZ }
 		has_reform = steppe_horde
+		tag = KAZ
 		}
 	}
 
@@ -329,7 +305,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_adjective_rank
 		trigger = {
-		OR = { AND = { government_rank = 3 NOT = { OR = { tag = LAT tag = GLH tag = GOL } } } AND = { tag = PLC government_rank = 2 } AND = { government_rank = 1 government = republic primary_culture = frisian } AND = { tag = HSA government = republic } AND = { has_reform = monastic_order_reform government_rank = 1 NOT = { tag = KNI } } tag = TIM tag = CHG tag = LAT }
+		OR = { AND = { government_rank = 3 NOT = { OR = { tag = GLH tag = GOL } } } AND = { tag = PLC dti_kingdom_rank_trigger = yes } AND = { dti_duchy_rank_trigger = yes government = republic primary_culture = frisian } AND = { tag = HSA government = republic } AND = { has_reform = monastic_order_reform government_rank = 1 dti_below_empire_trigger = yes NOT = { tag = KNI } } tag = TIM tag = CHG }
 		}
 	}
 
@@ -343,7 +319,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_crown
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		OR = { tag = ARA tag = CAS tag = POL }
 		}
 	}

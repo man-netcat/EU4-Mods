@@ -1,6 +1,7 @@
-"""What exists in EU4: tags, cultures, religions, reforms, map areas.
+"""What exists in EU4: tags, cultures, religions, reforms and the map.
 
-Everything is read from the game files (paths: modpaths.py).
+Everything is read from the game files (paths: modpaths.py), so a name that is
+not in these tables does not exist in EU4.
 """
 import glob, json, os, re
 
@@ -9,88 +10,79 @@ import modpaths
 EU4_GAME = modpaths.eu4_game()
 LOC2PROV = modpaths.require("loc2prov")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Companion mod in the same repository.
+HET_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "Historical European Tags"))
 
-def eu4_names(path_glob, key_re=r"(?m)^\s*([a-z][a-z0-9_]*)"):
-    out = set()
-    for p in glob.glob(path_glob):
-        for m in re.finditer(key_re, open(p, encoding="utf-8-sig", errors="ignore").read()):
-            out.add(m.group(1))
+
+def _read(path):
+    with open(path, encoding="utf-8-sig", errors="ignore") as f:
+        return re.sub(r"#[^\n]*", "", f.read())
+
+def _tree(text):
+    """(depth, name, parent name) of every `name = {` block."""
+    path = []
+    for m in re.finditer(r"([A-Za-z0-9_:.]+)\s*=\s*\{|\{|\}", text):
+        if m[0] == "}":
+            if path:
+                path.pop()
+            continue
+        if m[1]:
+            yield len(path), m[1], path[-1] if path else None
+        path.append(m[1])
+
+def _blocks(folder, depth):
+    """name -> parent of the blocks at one depth in the files of a folder."""
+    out = {}
+    for p in sorted(glob.glob(f"{EU4_GAME}/common/{folder}/*.txt")):
+        for d, name, parent in _tree(_read(p)):
+            if d == depth:
+                out[name] = parent
     return out
 
-EU4_TAGS = set()
-for f in glob.glob(f"{EU4_GAME}/common/country_tags/*.txt"):
-    for line in open(f, errors="ignore"):
-        m = re.match(r"^\s*([A-Z]{3,})\s*=", line)
-        if m: EU4_TAGS.add(m.group(1))
-# Historical European Tags companion mod (separate mod in repo root): bound
-# same-entity tags join the tag universe (tools/historical_bound_tags.txt).
-HET_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "Historical European Tags"))
-try:
-    HISTORICAL_BOUND = [ln.strip() for ln in
-                        open(os.path.join(HERE, "tools", "historical_bound_tags.txt"))
-                        if ln.strip() and not ln.startswith("#")]
-except OSError:
-    HISTORICAL_BOUND = []
-if HISTORICAL_BOUND:
-    _het_tags = set()
-    _het_tf = os.path.join(HET_DIR, "common/country_tags/zzz_historical_european_tags.txt")
-    if os.path.exists(_het_tf):
-        for line in open(_het_tf, errors="ignore"):
-            _m = re.match(r"^\s*([A-Z]{3,})\s*=", line)
-            if _m: _het_tags.add(_m.group(1))
-    EU4_TAGS |= {t for t in HISTORICAL_BOUND if t in _het_tags}
+def _country_tags(path):
+    return set(re.findall(r"(?m)^\s*([A-Z]{3,})\s*=", _read(path)))
 
-EU4_CULTURES = eu4_names(f"{EU4_GAME}/common/cultures/*.txt") | eu4_names(f"{EU4_GAME}/common/cultures/**/*.txt")
-EU4_RELIGIONS = eu4_names(f"{EU4_GAME}/common/religions/*.txt")
-EU4_REFORMS = set()
-for p in glob.glob(f"{EU4_GAME}/common/government_reforms/*.txt"):
-    for m in re.finditer(r"(?m)^\s*([a-z][a-z0-9_]*)\s*=\s*\{", open(p, encoding="utf-8-sig", errors="ignore").read()):
-        EU4_REFORMS.add(m.group(1))
-EU4_GROUPS = set()
 
-def eu4_culture_groups():
-    groups = set()
-    for f in glob.glob(f"{EU4_GAME}/common/cultures/*.txt"):
-        s = open(f, encoding="utf-8-sig", errors="ignore").read()
-        s = re.sub(r"#[^\n]*", "", s)
-        depth = 0
-        for m in re.finditer(r"([A-Za-z0-9_:.]+)\s*=\s*\{|\{|\}", s):
-            tok = m.group(0)
-            if tok == "{":
-                depth += 1
-            elif tok == "}":
-                depth -= 1
-            else:
-                name = tok.split("=")[0].strip()
-                if depth == 1 and re.match(r"^[a-z][a-z0-9_]*$", name):
-                    groups.add(name)
-                depth += 1
-    return groups
-EU4_GROUPS = eu4_culture_groups()
+# ---------------- countries ----------------
+def _historical_bound():
+    """Tags of the Historical European Tags mod that this mod covers."""
+    path = os.path.join(HERE, "tools", "historical_bound_tags.txt")
+    tags = os.path.join(HET_DIR, "common/country_tags/zzz_historical_european_tags.txt")
+    if not os.path.exists(path) or not os.path.exists(tags):
+        return []
+    return _read(path).split()
 
-LOC2PROV_DATA = {}
-LOC2PROV_REV = {}
-if os.path.exists(LOC2PROV):
-    try:
-        LOC2PROV_DATA = json.load(open(LOC2PROV))
-    except Exception:
-        LOC2PROV_DATA = {}
-    # Reverse map EU5 location -> EU4 province, preferring the province
-    # where the location is the key/display location (exact city match)
-    # over area-fallback listings that merely contain the location.
-    for _tierpass in (True, False):
-        for pid, entry in LOC2PROV_DATA.items():
-            if not isinstance(entry, dict):
-                continue
-            if _tierpass and entry.get("tier") != "key/display":
-                continue
-            for loc in entry.get("locations", []):
-                LOC2PROV_REV.setdefault(loc, int(pid))
+EU4_TAGS = set().union(*map(_country_tags, glob.glob(f"{EU4_GAME}/common/country_tags/*.txt")))
+HISTORICAL_BOUND = _historical_bound()
+EU4_TAGS |= set(HISTORICAL_BOUND)
 
-# Hand-mapped EU5 location -> EU4 province overrides. They win over the
-# fuzzy loc2prov mapping (LOC2PROV_REV) for places it gets wrong. Each was
-# placed by locating the real town on EU4's provinces.bmp (map calibrated
-# against known province capitals) and checked against the EU5 province:
+# ---------------- cultures, religions, governments ----------------
+_NOT_CULTURES = {"male_names", "female_names", "dynasty_names", "country", "province"}
+_CULTURES = {c: g for c, g in _blocks("cultures", 1).items() if c not in _NOT_CULTURES}
+EU4_CULTURES = set(_CULTURES)
+EU4_GROUPS = set(_CULTURES.values())
+EU4_RELIGIONS = {r for r in _blocks("religions", 1) if r != "religious_schools"}
+EU4_RELIGION_GROUPS = set(_blocks("religions", 0))
+EU4_REFORMS = set(_blocks("government_reforms", 0))
+
+# ---------------- map ----------------
+def _province_lists(fname):
+    text = _read(os.path.join(EU4_GAME, "map", fname))
+    return {m[1]: {int(x) for x in re.findall(r"\b\d+\b", re.sub(r"color\s*=\s*\{[^}]*\}", "", m[2]))}
+            for m in re.finditer(r"(?m)^\s*(\w+)\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}", text)}
+
+def _members(fname, suffix):
+    text = _read(os.path.join(EU4_GAME, "map", fname))
+    return {m[1]: set(re.findall(rf"\w+{suffix}\b", m[2]))
+            for m in re.finditer(r"(?m)^(\w+)\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}", text)}
+
+EU4_AREAS = _province_lists("area.txt")            # area -> provinces
+EU4_REGIONS = _members("region.txt", "_area")      # region -> areas
+EU4_CONTINENTS = _province_lists("continent.txt")
+
+# Hand-mapped EU5 location -> EU4 province. They win over the fuzzy loc2prov
+# mapping for places it gets wrong. Each was placed by locating the real town
+# on EU4's provinces.bmp and checked against the EU5 province:
 #  - katzenelnbogen -> Koblenz 1760: Lower County of Katzenelnbogen
 #    (St Goar / St Goarshausen); also HET KZN's core province.
 #    darmstadt -> Pfalz 78: Upper County (Darmstadt, Russelsheim).
@@ -101,42 +93,21 @@ if os.path.exists(LOC2PROV):
 LOC_OVERRIDES = {"katzenelnbogen": 1760, "darmstadt": 78,
                  "flensburg": 13, "husum": 13, "eckernforde": 13,
                  "tonder": 13, "haderslev": 13, "aabenraa": 13}
-LOC2PROV_REV.update(LOC_OVERRIDES)
-
-# Historical European Tags uses Loon (2974) as the capital and core of LIM.
+# Locations loc2prov does not have. Historical European Tags uses Loon (2974)
+# as the capital and core of LIM.
 LOC_ALIASES = {"duren": 4768, "limbourg": 2974, "schwerin": 46, "sis": 327, "sitges": 213}
 
-_AREA_PROVS_CACHE = None
-def area_provinces():
-    """EU4 area name -> province id set, parsed from map/area.txt."""
-    global _AREA_PROVS_CACHE
-    if _AREA_PROVS_CACHE is not None: return _AREA_PROVS_CACHE
+def _locations():
+    """EU5 location -> EU4 province. The province named after a location wins
+    over one that merely contains it."""
+    with open(LOC2PROV) as f:
+        entries = [(int(pid), e) for pid, e in json.load(f).items() if isinstance(e, dict)]
     out = {}
-    try: _s = open(os.path.join(EU4_GAME, "map", "area.txt"), encoding="utf-8-sig", errors="ignore").read()
-    except OSError:
-        _AREA_PROVS_CACHE = out; return out
-    _s = re.sub(r"(?m)#.*$", "", _s)
-    for _m in re.finditer(r"(?m)^([a-z0-9_]+)\s*=\s*\{", _s):
-        _d = 0; _i = _s.find("{", _m.start()); _j = _i
-        while _j < len(_s):
-            if _s[_j] == "{": _d += 1
-            elif _s[_j] == "}":
-                _d -= 1
-                if _d == 0: break
-            _j += 1
-        out[_m.group(1)] = {int(x) for x in re.findall(r"\d+", _s[_i+1:_j])}
-    _AREA_PROVS_CACHE = out
-    return out
+    for named in (True, False):
+        for pid, e in entries:
+            if not named or e.get("tier") == "key/display":
+                for loc in e.get("locations", []):
+                    out.setdefault(loc, pid)
+    return {**LOC_ALIASES, **out, **LOC_OVERRIDES}
 
-_EU4_MAP_NAMES = None
-def eu4_map_names():
-    """(areas, regions, superregions) name sets from EU4 map/*.txt."""
-    global _EU4_MAP_NAMES
-    if _EU4_MAP_NAMES is not None:
-        return _EU4_MAP_NAMES
-    def keys_of(fname):
-        try: s = open(os.path.join(EU4_GAME, "map", fname), encoding="utf-8-sig", errors="ignore").read()
-        except OSError: return set()
-        return set(re.findall(r"(?m)^([a-z0-9_]+)\s*=\s*\{", s))
-    _EU4_MAP_NAMES = (keys_of("area.txt"), keys_of("region.txt"), keys_of("superregion.txt"))
-    return _EU4_MAP_NAMES
+LOCATION_PROVINCE = _locations()

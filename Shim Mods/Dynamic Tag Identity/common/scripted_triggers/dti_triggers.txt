@@ -56,11 +56,11 @@ dti_irish_trigger = {
 }
 
 dti_GBR_ireland_trigger = {
-	OR = { any_owned_province = { region = ireland_region } any_subject_country = { any_owned_province = { region = ireland_region } } dti_irish_trigger = yes }
+	OR = { any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } } any_subject_country = { any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } } } dti_irish_trigger = yes }
 }
 
 dti_GBR_uk_trigger = {
-	any_owned_province = { region = ireland_region }
+	any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } }
 	dti_irish_trigger = yes
 }
 
@@ -113,24 +113,19 @@ dti_absolutism_age_5_trigger = {
 	is_year = 1637
 }
 
-dti_african_colonies_trigger = {
-	government_rank = 2
-	any_subject_country = { is_colonial_nation = yes capital_scope = { continent = africa } }
-}
-
 dti_all_pomerania_trigger = {
-	owns = 43
 	owns = 47
-	owns = 1841
+	owns = 48
 	owns = 1858
 	owns = 2994
-	owns = 2997
+	owns = 2995
 	owns = 4745
+	owns = 4746
 }
 
 dti_american_colonies_trigger = {
 	government_rank = 2
-	any_subject_country = { is_colonial_nation = yes capital_scope = { continent = america } }
+	any_subject_country = { is_colonial_nation = yes capital_scope = { OR = { continent = north_america continent = south_america } } }
 }
 
 dti_reformation_age_4_trigger = {
@@ -142,12 +137,16 @@ dti_american_empire_trigger = {
 	dti_reformation_age_4_trigger = yes
 }
 
-dti_american_republic_tags_trigger = {
-	OR = { tag = USA tag = MEX }
-}
-
 dti_angevine_trigger = {
 	dynasty = "d'Anjou"
+}
+
+dti_appanage_trigger = {
+	OR = { is_subject_of_type = appanage is_subject_of_type = vassal }
+}
+
+dti_arabian_trigger = {
+	OR = { primary_culture = moroccan primary_culture = algerian primary_culture = tunisian primary_culture = al_misr_arabic primary_culture = al_suryah_arabic primary_culture = al_iraqiya_arabic primary_culture = gulf_arabic primary_culture = bedouin_arabic primary_culture = mahri_culture primary_culture = hejazi_culture primary_culture = omani_culture primary_culture = yemeni_culture }
 }
 
 dti_theocratic_trigger = {
@@ -160,7 +159,7 @@ dti_sunni_theocracy_trigger = {
 }
 
 dti_arabic_country_trigger = {
-	OR = { culture_group = arabic dti_sunni_theocracy_trigger = yes }
+	OR = { dti_arabian_trigger = yes dti_sunni_theocracy_trigger = yes }
 }
 
 dti_aragon_dynasty_trigger = {
@@ -204,10 +203,6 @@ dti_brythonic_trigger = {
 	OR = { primary_culture = welsh primary_culture = cornish primary_culture = breton }
 }
 
-dti_bulgarian_tsardom_tags_trigger = {
-	OR = { tag = VID tag = BUL }
-}
-
 dti_burgundy_dynasty_trigger = {
 	dynasty = "de Bourgogne"
 }
@@ -221,11 +216,11 @@ dti_late_capetian_houses_trigger = {
 }
 
 dti_capetian_navarre_trigger = {
-	OR = { dynasty = "d'Evreux" AND = { is_female = no has_regency = no dti_late_capetian_houses_trigger = yes } }
+	OR = { dynasty = "d'Évreux" AND = { is_female = no has_regency = no dti_late_capetian_houses_trigger = yes } }
 }
 
 dti_capetian_semy_trigger = {
-	OR = { dti_late_capetian_houses_trigger = yes dynasty = "d'Evreux" }
+	OR = { dti_late_capetian_houses_trigger = yes dynasty = "d'Évreux" }
 }
 
 dti_capetian_trigger = {
@@ -273,6 +268,14 @@ dti_county_bishopric_tags_trigger = {
 	OR = { tag = ALS tag = AUG tag = AVI tag = BAM tag = DOR tag = FDA tag = FRE tag = KOL tag = KRB tag = MAI tag = MRB tag = MTZ tag = MUN tag = OSL tag = OSN tag = PSS tag = RIG tag = STG tag = SYE tag = TNT tag = TRI tag = VDN tag = VER tag = WBG tag = WRM }
 }
 
+dti_county_landgraviate_tags_trigger = {
+	OR = { tag = HES tag = THU }
+}
+
+dti_county_margraviate_tags_trigger = {
+	OR = { tag = BRA tag = MEI tag = MFA tag = MVA tag = SAX tag = SOR tag = VBO }
+}
+
 dti_sicily_ownership_trigger = {
 	OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } }
 	dti_no_rival_trigger = { tag = SIC }
@@ -281,10 +284,6 @@ dti_sicily_ownership_trigger = {
 dti_crown_of_aragon_trigger = {
 	dti_aragon_ownership_trigger = yes
 	dti_sicily_ownership_trigger = yes
-}
-
-dti_crown_tags_trigger = {
-	OR = { tag = ARA tag = CAS }
 }
 
 dti_japanese_trigger = {
@@ -300,14 +299,6 @@ dti_date_after_1600 = {
 	is_year = 1600
 }
 
-dti_dauphine_tags_trigger = {
-	OR = { tag = DAU tag = DAV }
-}
-
-dti_despotate_tags_trigger = {
-	OR = { tag = SER tag = EPI tag = MOE tag = LOV tag = DOB }
-}
-
 dti_dharmic_theocracy_trigger = {
 	government = theocracy
 	religion_group = eastern
@@ -315,6 +306,14 @@ dti_dharmic_theocracy_trigger = {
 
 dti_discovery_age_3_trigger = {
 	is_year = 1453
+}
+
+dti_duchy_lordship_tags_trigger = {
+	OR = { tag = LOI tag = KOI }
+}
+
+dti_duchy_principality_tags_trigger = {
+	OR = { primary_culture = welsh primary_culture = armenian tag = WLS tag = CAT tag = ORA tag = ASU tag = WAL tag = MOL tag = MON tag = FEO }
 }
 
 dti_duchy_rank_trigger = {
@@ -386,7 +385,7 @@ dti_guelphs_trigger = {
 }
 
 dti_gustrow_ownership_trigger = {
-	dti_holds_land_trigger = { tag = GWS province = 4749 }
+	dti_owns_or_subject_owns_trigger = { province = 4749 }
 }
 
 dti_habsburg_dynasty_trigger = {
@@ -446,8 +445,13 @@ dti_iberian_trigger = {
 	OR = { primary_culture = castillian primary_culture = catalan primary_culture = galician primary_culture = andalucian primary_culture = portugese }
 }
 
+dti_kingdom_rank_trigger = {
+	government_rank = 2
+	dti_below_empire_trigger = yes
+}
+
 dti_imamate_trigger = {
-	OR = { dti_ibadi_theocracy_trigger = yes AND = { government_rank = 2 dti_sunni_theocracy_trigger = yes } }
+	OR = { dti_ibadi_theocracy_trigger = yes AND = { dti_kingdom_rank_trigger = yes dti_sunni_theocracy_trigger = yes } }
 }
 
 dti_imperial_republic_trigger = {
@@ -463,9 +467,12 @@ dti_jagiellon_dynasty_trigger = {
 	dynasty = "Jagiellon"
 }
 
-dti_kingdom_rank_trigger = {
-	government_rank = 2
-	dti_below_empire_trigger = yes
+dti_kingdom_crown_tags_trigger = {
+	OR = { tag = ARA tag = CAS }
+}
+
+dti_kingdom_despotate_tags_trigger = {
+	OR = { tag = SER tag = EPI tag = MOE tag = DOB }
 }
 
 dti_kingdom_republic_trigger = {
@@ -473,8 +480,12 @@ dti_kingdom_republic_trigger = {
 	government = republic
 }
 
-dti_landgraviate_tags_trigger = {
-	OR = { tag = HES tag = LEU tag = THU }
+dti_kingdom_tsar_tags_trigger = {
+	OR = { tag = VID tag = BUL }
+}
+
+dti_kingdom_united_states_tags_trigger = {
+	OR = { tag = USA tag = MEX }
 }
 
 dti_lang_dynasty_trigger = {
@@ -495,19 +506,11 @@ dti_limburg_ownership_trigger = {
 }
 
 dti_lithuanian_trigger = {
-	OR = { primary_culture = lithuanian primary_culture = prussian }
-}
-
-dti_lordship_tags_trigger = {
-	OR = { tag = LOI tag = KOI tag = PLE tag = VIZ tag = GTS tag = LES tag = AIN }
+	OR = { primary_culture = lithuanian primary_culture = latvian primary_culture = prussian }
 }
 
 dti_luxembourg_dynasty_trigger = {
 	dynasty = "von Luxemburg"
-}
-
-dti_margraviate_tags_trigger = {
-	OR = { tag = BAD tag = BRA tag = LDB tag = MEI tag = MFA tag = MVA tag = SZO tag = SAX tag = SOR tag = VBO }
 }
 
 dti_marinid_dynasty_trigger = {
@@ -544,7 +547,7 @@ dti_ottoman_dynasty_trigger = {
 }
 
 dti_overseas_colonies_trigger = {
-	OR = { dti_american_colonies_trigger = yes dti_african_colonies_trigger = yes }
+	OR = { dti_american_colonies_trigger = yes AND = { government_rank = 2 any_subject_country = { is_colonial_nation = yes capital_scope = { continent = africa } } } }
 }
 
 dti_owns_french_land_trigger = {
@@ -561,15 +564,6 @@ dti_paris_ownership_trigger = {
 
 dti_percy_dynasty_trigger = {
 	dynasty = "Percy"
-}
-
-dti_persian_empire_trigger = {
-	primary_culture = persian
-	OR = { NOT = { religion_group = muslim } tag = PER }
-}
-
-dti_phagmodrupa_tags_trigger = {
-	OR = { tag = PHA tag = UTS }
 }
 
 dti_pirates_trigger = {
@@ -589,10 +583,6 @@ dti_pomerania_ownership_trigger = {
 	dti_no_rival_trigger = { tag = POM }
 }
 
-dti_principality_trigger = {
-	OR = { primary_culture = welsh primary_culture = armenian tag = WLS tag = CAT tag = ANR tag = ORA tag = ASU tag = WAL tag = MOL tag = MON tag = KAT tag = THP tag = MTR tag = ANT tag = MZK tag = DGJ tag = ZHR tag = GUI tag = ODI tag = SVT tag = FEO tag = SLJ tag = PIO tag = RSA tag = TTO }
-}
-
 dti_protestant_trigger = {
 	OR = { religion = protestant religion = reformed religion = anglican }
 }
@@ -610,9 +600,9 @@ dti_rinpungpa_dynasty_trigger = {
 }
 
 dti_ruthenia_trigger = {
-	dti_holds_land_trigger = { tag = HAL province = 2961 }
-	dti_holds_land_trigger = { tag = KIE province = 280 }
-	dti_holds_land_trigger = { tag = VOL province = 1940 }
+	dti_holds_land_trigger = { tag = KIE province = 2961 }
+	dti_holds_land_trigger = { tag = VOL province = 280 }
+	dti_owns_or_subject_owns_trigger = { province = 1940 }
 }
 
 dti_saadi_morocco_trigger = {
@@ -630,7 +620,7 @@ dti_scaglieri_dynasty_trigger = {
 }
 
 dti_schwerin_ownership_trigger = {
-	dti_holds_land_trigger = { tag = SWR province = 46 }
+	dti_owns_or_subject_owns_trigger = { province = 46 }
 }
 
 dti_scottish_country_trigger = {
@@ -699,6 +689,10 @@ dti_visconti_dynasty_trigger = {
 
 dti_wars_of_the_roses_trigger = {
 	is_year = 1455
+}
+
+dti_wattasid_dynasty_trigger = {
+	dynasty = "Wattasid"
 }
 
 dti_welsh_country_trigger = {

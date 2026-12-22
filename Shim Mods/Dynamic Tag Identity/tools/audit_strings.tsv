@@ -20,9 +20,9 @@ ALB	Albania	Albanian	rank_duchy	Princedom	country_name_construction_prefix_rank_
 ATH	Athens	Athenian	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Athens	hist
 BOS	Bosnia	Bosnian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Bosnia	hist
 BUL	Bulgaria	Bulgarian	rank_kingdom_tsar	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Bulgaria	hist
-BYZ	Byzantium	Byzantine	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Byzantine Empire	hist
+BYZ	Byzantium	Byzantine	rank_empire_byzantine	Empire	country_name_construction_prefix_adjective_rank	Byzantine Empire	hist
 LAE	Latin Empire	Latin	rank_empire	Empire	country_name_construction_name	Latin Empire	hist
-CEP	Corfu	Corfiote	rank_county_palatine	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Corfu	hist
+CEP	Corfu	Corfiote	rank_county_bailate	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Corfu	hist
 CRO	Croatia	Croatian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Croatia	hist
 CRT	Candia	Candian	rank_kingdom_candia	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Candia	hist
 CYP	Cyprus	Cypriot	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Cyprus	hist
@@ -134,10 +134,10 @@ AAC	Aachen	Aachener	rank_duchy_free_city	Free City	country_name_construction_pre
 ANH	Anhalt	Anhalter	rank_county	County	country_name_construction_prefix_rank_of_name	County of Anhalt	hist
 ANS	Ansbach	Ansbacher	rank_county	County	country_name_construction_prefix_rank_of_name	County of Ansbach	hist
 AUG	Augsburg	Augsburgian	rank_duchy_bishopric	Prince-Bishopric	country_name_construction_prefix_rank_of_name	Prince-Bishopric of Augsburg	hist
-BAD	Baden	Badish	rank_county_margraviate	County	country_name_construction_prefix_rank_of_name	County of Baden	hist
+BAD	Baden	Badish	rank_county	County	country_name_construction_prefix_rank_of_name	County of Baden	hist
 BAV	Bavaria	Bavarian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Bavaria	hist
 BOH	Bohemia	Bohemian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Bohemia	hist
-BRA	Brandenburg	Brandenburgian	rank_duchy	Electorate	country_name_construction_prefix_rank_of_name	Electorate of Brandenburg	hist
+BRA	Brandenburg	Brandenburgian	rank_duchy_electorate	Electorate	country_name_construction_prefix_rank_of_name	Electorate of Brandenburg	hist
 BRE	Bremen	Bremian	rank_duchy_free_city	Free City	country_name_construction_prefix_rank_of_name	Free City of Bremen	hist
 BRU	Brunswick-Wolfenbüttel	Brunswickian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Brunswick-Wolfenbüttel	hist
 EFR	East Frisia	East Frisian	rank_duchy_republic	Republic	country_name_construction_prefix_rank_of_name	Republic of East Frisia	hist
@@ -162,7 +162,7 @@ MVA	Moravia	Moravian	rank_duchy	Duchy	country_name_construction_prefix_rank_of_n
 OLD	Oldenburg	Oldenburgian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Oldenburg	hist
 PAL	Rhine	Rhine	rank_duchy_palatinate	Electoral Palatinate	country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank	Electoral Palatinate of the Rhine	hist
 POM	Pomerania	Pomeranian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Pomerania	hist
-SAX	Saxony	Saxon	rank_duchy	Electorate	country_name_construction_prefix_rank_of_name	Electorate of Saxony	hist
+SAX	Saxony	Saxon	rank_duchy_electorate	Electorate	country_name_construction_prefix_rank_of_name	Electorate of Saxony	hist
 SIL	Silesia	Silesian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Silesia	hist
 SLZ	Salzburg	Salzburgian	rank_duchy_bishopric	Prince-Archbishopric	country_name_construction_prefix_rank_of_name	Prince-Archbishopric of Salzburg	hist
 STY	Styria	Styrian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Styria	hist
@@ -204,7 +204,7 @@ MAN	Mantua	Mantovan	rank_county	County	country_name_construction_prefix_rank_of_
 MLO	Milan	Milanese	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Milan	hist
 MOD	Modena	Modenese	rank_county	County	country_name_construction_prefix_rank_of_name	County of Modena	hist
 NAP	Naples	Neapolitan	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Naples	hist
-PAP	Papal States	Papal	rank_kingdom_papacy	Prince-Archbishopric	country_name_construction_name	Papal States	hist
+PAP	Papal States	Papal	rank_kingdom_papacy	Papacy	country_name_construction_name	Papal States	hist
 PAR	Parma	Parmesan	rank_county	County	country_name_construction_prefix_rank_of_name	County of Parma	hist
 PIS	Pisa	Pisan	rank_duchy_republic	Republic	country_name_construction_prefix_rank_of_name	Republic of Pisa	hist
 SAR	Sardinia	Sardinian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Sardinia	hist
@@ -243,7 +243,7 @@ RYA	Ryazan	Ryazanian	rank_duchy	Principality	country_name_construction_prefix_ra
 TVE	Tver	Tverian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Tver	hist
 UKR	Ruthenia	Ruthenian	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Ruthenian Empire	hist
 YAR	Yaroslavl	Yaroslavlian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Yaroslavl	hist
-ZAZ	Zaporizhia	Zaporozhian	rank_kingdom_republic	Grand Hetmanate	country_name_construction_prefix_rank_of_name	Grand Hetmanate of Zaporizhia	hist
+ZAZ	Zaporizhia	Zaporozhian	country_rank_cossacks_reform	Grand Hetmanate	country_name_construction_prefix_rank_of_name	Grand Hetmanate of Zaporizhia	hist
 NOG	Nogai	Nogai	rank_kingdom_horde	Khanate	country_name_construction_horde_nogai_horde	Nogai Horde	hist
 SIB	Taibugids	Taibugid	rank_kingdom_horde	Khanate	country_name_construction_prefix_name_horde	Taibugid Khanate	hist
 PLT	Polotsk	Polotskian	rank_duchy	Principality	country_name_construction_prefix_rank_of_name	Principality of Polotsk	hist
@@ -509,7 +509,7 @@ PEG	Hanthawaddy	Hanthawaddy	rank_kingdom	Kingdom	country_name_construction_prefi
 QNG	Qīng	Qīng	rank_empire_dynasty	Empire	country_name_construction_prefix_name	Great Qīng	hist
 RYU	Ryūkyū	Ryūkyū	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Ryūkyū	hist
 SST	Shan States	Shan	rank_kingdom	Mong	country_name_construction_name	Shan States	hist
-SUK	Sukhothai	Sukhothai	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Sukhothai	hist
+SUK	Sukhothai	Sukhothai	rank_duchy_thai	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Sukhothai	hist
 SUL	Lupah Sug	Lupah Sug	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Lupah Sug	hist
 TAU	Toungoo	Toungoo	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Toungoo	hist
 TIB	Tibet	Tibetan	rank_kingdom_republic	Grand Princedom	country_name_construction_prefix_rank_of_name	Grand Princedom of Tibet	hist
@@ -608,7 +608,7 @@ JSL	Jaisalmer	Jaisalmeri	rank_duchy	Princedom	country_name_construction_prefix_r
 KAC	Dimasa	Dimasa	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Dimasa	hist
 KMT	Kamata	Kamata	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Kamata	hist
 KGR	Kangra	Kangri	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Kangra	hist
-KAT	Kutch	Kutchi	rank_duchy_principality	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Kutch	hist
+KAT	Kutch	Kutchi	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Kutch	hist
 KOC	Cochin	Cochi	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Cochin	hist
 MLB	Kangleipak	Kanglei	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Kangleipak	hist
 HAD	Hadoti	Hadoti	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Hadoti	hist
@@ -723,8 +723,8 @@ AVA	Ava	Ava	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	K
 HSE	Hsenwi	Hsenwi	rank_kingdom	Mong	country_name_construction_name_state	Hsenwi State	hist
 JOH	Johor	Johori	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Johor	hist
 KED	Kedah	Kedah	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kedah	hist
-LIG	Ligor	Ligor	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Ligor	hist
-MPH	Muang Phuan	Muang Phuan	rank_duchy	Princedom	country_name_construction_name	Muang Phuan	hist
+LIG	Ligor	Ligor	rank_duchy_thai	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Ligor	hist
+MPH	Muang Phuan	Muang Phuan	rank_duchy_thai	Princedom	country_name_construction_name	Muang Phuan	hist
 MYA	Möng Yang	Möng Yang	rank_kingdom	Mong	country_name_construction_name	Möng Yang	hist
 PRK	Perak	Perakian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Perak	hist
 MMA	Möng Mao	Möng Mao	rank_kingdom	Mong	country_name_construction_name	Möng Mao	hist
@@ -841,7 +841,7 @@ OPL	Opole	Opole	rank_county	County	country_name_construction_prefix_rank_of_name
 GLG	Głogów	Głogówian	rank_county	County	country_name_construction_prefix_rank_of_name	County of Głogów	hist
 BLG	Bologna	Bolognese	rank_duchy_republic	Republic	country_name_construction_prefix_rank_of_name	Republic of Bologna	hist
 PDV	Padua	Paduan	rank_duchy_republic	Republic	country_name_construction_prefix_rank_of_name	Republic of Padua	hist
-SZO	Saluzzo	Saluzzese	rank_county_margraviate	County	country_name_construction_prefix_rank_of_name	County of Saluzzo	hist
+SZO	Saluzzo	Saluzzese	rank_county	County	country_name_construction_prefix_rank_of_name	County of Saluzzo	hist
 SPL	Spoleto	Spoletan	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Spoleto	hist
 WOL	Pomerania-Wolgast	Wolgaster	rank_county	County	country_name_construction_prefix_rank_of_name	County of Pomerania-Wolgast	hist
 STE	Pomerania-Stettin	Stettiner	rank_county	County	country_name_construction_prefix_rank_of_name	County of Pomerania-Stettin	hist

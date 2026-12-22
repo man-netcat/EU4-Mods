@@ -145,6 +145,13 @@ def _construction_probe(tags):
             if A.eval_trigger(A.pf.as_block(A.scalar(trig[0])), tag, ctx):
                 return key, trig
         return "", None
+    def _rank_text_index(key, tag, ctx):
+        """Position in the rank entry of the text with this key that holds."""
+        for i, t in enumerate(x for x in rank_entry.get("text", []) if isinstance(x, dict)):
+            if str(scalar(t["localisation_key"][0])) == key and (
+                    not t.get("trigger") or A.eval_trigger(A.pf.as_block(t["trigger"][0]), tag, ctx)):
+                return i
+        return None
     _src_rank_texts = []
     try:
         _src_rank_texts = texts_of(load_entries().get("country_flavor") or {})
@@ -241,7 +248,6 @@ def _construction_probe(tags):
     bishop_constr = {}
     rank_override = {}
     metropolis_fields = {}
-    theocracy_fields = {}
     for tag in tags:
         base_ctx = A.history_ctx(tag)
         gn0 = A.eu4_govname_key(tag, dict(base_ctx))
@@ -262,18 +268,6 @@ def _construction_probe(tags):
             _mgn = A.eu4_govname_key(tag, _mc)
             if _mgn.startswith("METROPOLIS"):
                 metropolis_fields[(tag, _mf)] = _mgn
-        # Principality-family EU4 govnames for theocracy govform
-        # (Holy Principality etc.) stack with EU5 theocracy prefixes
-        # ("High Holy Principality"); EU5 theocracy rank words apply
-        # per-tag only for this family. Other theocracy govname words
-        # (Imamate/Holy State/Sheikhdom/Metropolis) stand as-is.
-        for _tf in range(4):
-            _tc2 = dict(base_ctx); _tc2["gov"] = "theocracy"; _tc2["reforms"] = set(); _tc2["rank"] = _tf
-            _tgn = A.eu4_govname_key(tag, dict(_tc2))
-            if _tgn in ("PRINCIPALITY", "HOLY_PRINCIPALITY", "GRAND_PRINCIPALITY", "GREAT_PRINCIPALITY", "PRINCEDOM", "GRAND_PRINCEDOM", "GREAT_PRINCEDOM"):
-                for _cand in (f"rank_{_TIER_NAMES[_tf]}_theocracy_dharmic", f"rank_{_TIER_NAMES[_tf]}_theocracy"):
-                    if _dyn_text(_cand):
-                        theocracy_fields[(tag, _tf)] = _cand; break
         if "_bishopric" in rkey0 and not _is_metro and tag in A.SETUP_RANKS and tag in A.EU4_RANKS:
             bishop.append(tag)
         if "_order" in rkey0:
@@ -346,14 +340,17 @@ def _construction_probe(tags):
                 # inside Electoral Palatinate) loses information - skip.
                 if _gt and _dt.strip().lower() in _gt.strip().lower() and not _dyn_text(_rk2 + "_prefix"): continue
                 if _gt and _dt.strip().lower() != _gt.strip().lower():
-                    rank_override[(tag, field)] = _rk2
+                    _rctx = {**_bctx, "rank": field}
+                    if field == 1 and _gn2 == "COUNTY": _rctx["rank"] = 0
+                    _at = _rank_text_index(_rk2, tag, _rctx)
+                    if _at is not None:
+                        rank_override[(tag, field)] = (_rk2, _at)
     return {"bishop": bishop, "countyrep": countyrep, "order": order,
             "plain_identity": plain_identity, "state_titled": state_titled,
             "stateless_people": stateless_people,
             "bishop_constr": bishop_constr,
             "rank_override": rank_override,
             "metropolis": metropolis_fields,
-            "theocracy": theocracy_fields,
             "setup": dict(A.SETUP_RANKS),
             "eu4start": dict(A.EU4_RANKS)}
 
@@ -858,7 +855,7 @@ def main(probe=None):
         _words = re.findall(r"[A-Za-zÀ-ÿ]+", _bn.lower())
         if len(_words) >= 2 and _words[-1] in _rank_heads:
             _synth_identity.append({"localization_key": ['"country_name_construction_name"'],
-                                    "trigger": [{"tag": [_tag]}]})
+                                    "trigger": [{"tag": ["@EU4@" + _tag]}]})
     # Austria stays Archduchy even as HRE emperor (EU4 rank 3): EU5's
     # archduchy flavour text has no rank condition, and the generic
     # adjective construction at empire field would mis-title it
@@ -1286,51 +1283,23 @@ def main(probe=None):
     # the EU4 govname title, with the EU5 entry's full conditions.
     _raw_ins = []
     _core_txt = open(names_path, encoding="utf-8", errors="ignore").read()
-    _sec0 = _core_txt.find("name = country_rank_name")
-    _sec1 = _core_txt.find("\ndefined_text", _sec0 + 10)
-    _sec = _core_txt[_sec0:_sec1 if _sec1 > 0 else len(_core_txt)]
-    _rank_blocks = {}
-    for _m in re.finditer(r"\ttext = \{", _sec):
-        _depth = 0; _j = _m.start()
-        while _j < len(_sec):
-            if _sec[_j] == "{": _depth += 1
-            elif _sec[_j] == "}":
-                _depth -= 1
-                if _depth == 0: break
-            _j += 1
-        _blk = _sec[_m.start():_j + 1]
-        _km = re.search(r"localisation_key\s*=\s*(\S+)", _blk)
-        if _km: _rank_blocks.setdefault(_km.group(1).strip('"'), []).append(_blk)
-    for (_tag, _field), _rk in sorted(_probe.get("theocracy", {}).items(), key=lambda kv: (-kv[0][1], kv[0][0])):
-        _pick = None
-        for _b in _rank_blocks.get(_rk, []):
-            _gm = re.search(r"government_rank\s*=\s*(\d+)", _b)
-            if _gm and int(_gm.group(1)) == _field: _pick = _b; break
-            if _gm is None and _pick is None: _pick = _b
-        if _pick:
-            if _field < 3:
-                _pos = _pick.find("\n\t\t}")
-                if _pos > 0:
-                    _pick = _pick[:_pos] + "\n\t\tNOT = { government_rank = " + str(_field + 1) + " }" + _pick[_pos:]
-            _raw_ins.append(_pick); used_keys.append(_rk)
+    _sec0 = _core_txt.index("name = country_rank_name")
+    _rank_blocks = re.findall(r"(?ms)^\ttext = \{.*?^\t\}", _core_txt[_sec0:_core_txt.index("\n}\n", _sec0)])
+    def _copy_rank_texts(found):
+        done = set()
+        for (_tag, _field), (_key, _at) in sorted(found.items(), key=lambda kv: (-kv[0][1], kv[0][0])):
+            if _at not in done:
+                done.add(_at); _raw_ins.append(_rank_blocks[_at]); used_keys.append(_key)
+    # EU4's word for a dharmic theocracy of duchy rank (High Holy Principality)
+    # already holds the EU5 prefix, so EU5's own title replaces it.
+    for _b in _rank_blocks:
+        _k = re.search(r"localisation_key = (\S+)", _b)[1]
+        if _k == "rank_duchy_theocracy_dharmic":
+            _raw_ins.append(_b); used_keys.append(_k)
     for (_tag, _field), _gnk in sorted(_probe.get("metropolis", {}).items(), key=lambda kv: (-kv[0][1], kv[0][0])):
         _raw_ins.append("\ttext = {\n\t\tlocalisation_key = " + _gnk + "\n\t\ttrigger = {\n\t\ttag = " + _tag + "\n\t\tgovernment_rank = " + str(_field) + "\n\t\tgovernment = theocracy\n\t\t}\n\t}")
         used_keys.append(_gnk)
-    for (_tag, _field), _rk in sorted(_probe.get("rank_override", {}).items(), key=lambda kv: (-kv[0][1], kv[0][0])):
-        _pick = None
-        for _b in _rank_blocks.get(_rk, []):
-            _gm = re.search(r"government_rank\s*=\s*(\d+)", _b)
-            if _gm and int(_gm.group(1)) == _field: _pick = _b; break
-            if _gm is None and _pick is None: _pick = _b
-        if _pick:
-            # Copied triggers use EU4 >=-threshold translation: pin the
-            # exact tier with a NOT-next-tier guard (empire entries
-            # need none), mirroring the timurid flavour guards.
-            if _field < 3:
-                _pos = _pick.find("\n\t\t}")
-                if _pos > 0:
-                    _pick = _pick[:_pos] + "\n\t\tNOT = { government_rank = " + str(_field + 1) + " }" + _pick[_pos:]
-            _raw_ins.append(_pick); used_keys.append(_rk)
+    _copy_rank_texts(_probe.get("rank_override", {}))
     if _raw_ins:
         _ins_at = _first_text + len(_ins) + 1
         _flavour_out[_ins_at:_ins_at] = _raw_ins + [""]
@@ -1437,7 +1406,7 @@ def main(probe=None):
 
 NO_PROBE = {"bishop": [], "countyrep": [], "order": {}, "plain_identity": [],
             "state_titled": [], "stateless_people": [], "bishop_constr": {},
-            "rank_override": {}, "metropolis": {}, "theocracy": {},
+            "rank_override": {}, "metropolis": {},
             "setup": {}, "eu4start": {}}
 
 def generate():

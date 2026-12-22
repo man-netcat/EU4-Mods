@@ -7,7 +7,7 @@ defined_text = {
 	text = {
 		localisation_key = ADU_arabic
 		trigger = {
-		OR = { religion_group = muslim culture_group = arabic }
+		OR = { religion_group = muslim dti_arabian_trigger = yes }
 		}
 	}
 
@@ -239,7 +239,7 @@ defined_text = {
 	text = {
 		localisation_key = ILK_mongol
 		trigger = {
-		OR = { primary_culture = mongol primary_culture = khalkha }
+		OR = { primary_culture = mongol primary_culture = khalkha primary_culture = chahar primary_culture = oirats }
 		}
 	}
 
@@ -370,13 +370,6 @@ defined_text = {
 		localisation_key = zoroastrian_persia
 		trigger = {
 		religion_group = zoroastrian_group
-		}
-	}
-
-	text = {
-		localisation_key = iran_persia_name
-		trigger = {
-		is_year = 9999
 		}
 	}
 
@@ -687,6 +680,14 @@ defined_text = {
 		localisation_key = country_rank_cossacks_reform
 		trigger = {
 		has_reform = cossacks_reform
+		dti_below_empire_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = country_rank_empire_cossacks_reform
+		trigger = {
+		has_reform = cossacks_reform
 		government_rank = 3
 		}
 	}
@@ -700,26 +701,10 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_union
-		trigger = {
-		dti_imperial_republic_trigger = yes
-		tag = EUR
-		}
-	}
-
-	text = {
 		localisation_key = rank_kingdom_united_states
 		trigger = {
 		dti_imperial_republic_trigger = yes
-		dti_american_republic_tags_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_empire_latin_empire
-		trigger = {
-		government_rank = 3
-		tag = LAT
+		dti_kingdom_united_states_tags_trigger = yes
 		}
 	}
 
@@ -794,26 +779,10 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_nu_tireni
-		trigger = {
-		tag = NTR
-		government_rank = 3
-		}
-	}
-
-	text = {
 		localisation_key = rank_empire_jurchen
 		trigger = {
 		government_rank = 3
 		primary_culture = manchu
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_seven_kingdoms
-		trigger = {
-		government_rank = 2
-		tag = MOM
 		}
 	}
 
@@ -836,7 +805,8 @@ defined_text = {
 		localisation_key = rank_empire_persian
 		trigger = {
 		government_rank = 3
-		dti_persian_empire_trigger = yes
+		primary_culture = persian
+		OR = { NOT = { religion_group = muslim } tag = PER }
 		}
 	}
 
@@ -854,6 +824,16 @@ defined_text = {
 		trigger = {
 		dti_marinid_morocco_trigger = yes
 		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_empire_muslim_wattasids
+		trigger = {
+		tag = MOR
+		dti_wattasid_dynasty_trigger = yes
+		government_rank = 3
+		religion_group = muslim
 		}
 	}
 
@@ -908,52 +888,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_athos_monastery
-		trigger = {
-		tag = AHS
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_marquisate
-		trigger = {
-		tag = ORN
-		dti_below_duchy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_diocese
-		trigger = {
-		tag = URG
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_palatine
+		localisation_key = rank_county_bailate
 		trigger = {
 		tag = CEP
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_koinon
-		trigger = {
-		tag = ZGR
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_maona
-		trigger = {
-		tag = CPO
-		}
-	}
-
-	text = {
-		localisation_key = rank_triarchy
-		trigger = {
-		tag = NEG
 		}
 	}
 
@@ -961,13 +898,6 @@ defined_text = {
 		localisation_key = rank_kingdom_candia
 		trigger = {
 		tag = CRT
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_tabasaran
-		trigger = {
-		tag = TBA
 		}
 	}
 
@@ -981,7 +911,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_tsar
 		trigger = {
-		dti_bulgarian_tsardom_tags_trigger = yes
+		dti_kingdom_tsar_tags_trigger = yes
 		}
 	}
 
@@ -996,16 +926,8 @@ defined_text = {
 	text = {
 		localisation_key = rank_phagmodrupa
 		trigger = {
-		dti_phagmodrupa_tags_trigger = yes
+		tag = PHA
 		dti_lang_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_japanese_court
-		trigger = {
-		dti_japanese_trigger = yes
-		tag = YMT
 		}
 	}
 
@@ -1013,6 +935,14 @@ defined_text = {
 		localisation_key = rank_japanese_shogunate
 		trigger = {
 		dti_shogunate_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_empire_byzantine
+		trigger = {
+		government_rank = 3
+		culture_group = byzantine
 		}
 	}
 
@@ -1035,15 +965,14 @@ defined_text = {
 		localisation_key = rank_kingdom_pirate_republic
 		trigger = {
 		dti_pirates_trigger = yes
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_timurid_prince
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_timurid_dynasty_trigger = yes
 		}
 	}
@@ -1051,7 +980,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_maori
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		primary_culture = maori
 		}
 	}
@@ -1059,8 +988,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_united_provinces
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = NED
 		}
 	}
@@ -1068,8 +996,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_united_states
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = USA
 		}
 	}
@@ -1077,8 +1004,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_republic_genoa
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = GEN
 		}
 	}
@@ -1091,26 +1017,17 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_hoa
-		trigger = {
-		tag = ZAQ
-		}
-	}
-
-	text = {
 		localisation_key = rank_kingdom_republic_venice
 		trigger = {
 		tag = VEN
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_commonwealth_british_republic
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		primary_culture = english
 		}
 	}
@@ -1118,8 +1035,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_frisian_freedom
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		primary_culture = frisian
 		tag = FRI
 		}
@@ -1129,31 +1045,30 @@ defined_text = {
 		localisation_key = rank_kingdom_republic_novgorod
 		trigger = {
 		tag = NOV
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_republic
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_despotate
 		trigger = {
-		dti_despotate_tags_trigger = yes
+		dti_kingdom_despotate_tags_trigger = yes
 		government_rank = 1
+		dti_below_empire_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_papacy
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		government = theocracy
 		has_reform = papacy_reform
 		}
@@ -1162,7 +1077,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_order
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_theocracy_military_order_trigger = yes
 		}
 	}
@@ -1170,7 +1085,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_bishopric
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_episcopal_trigger = yes
 		}
 	}
@@ -1178,7 +1093,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_theocracy_dharmic
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_dharmic_theocracy_trigger = yes
 		}
 	}
@@ -1186,7 +1101,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_theocracy
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		government = theocracy
 		}
 	}
@@ -1199,16 +1114,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_nu_tireni
-		trigger = {
-		tag = NTR
-		}
-	}
-
-	text = {
 		localisation_key = rank_kingdom_zimbabwe
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		primary_culture = shona
 		}
 	}
@@ -1216,7 +1124,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_persian
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		primary_culture = persian
 		tag = PER
 		}
@@ -1226,7 +1134,7 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_mamluk
 		trigger = {
 		tag = MAM
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		religion_group = muslim
 		}
 	}
@@ -1235,7 +1143,17 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_marinids
 		trigger = {
 		dti_marinid_morocco_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_muslim_wattasids
+		trigger = {
+		tag = MOR
+		dti_wattasid_dynasty_trigger = yes
+		dti_kingdom_rank_trigger = yes
+		religion_group = muslim
 		}
 	}
 
@@ -1243,7 +1161,7 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_saadis
 		trigger = {
 		dti_saadi_morocco_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
@@ -1251,7 +1169,7 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_zayyanids
 		trigger = {
 		dti_zayyanid_tlemcen_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
@@ -1259,7 +1177,7 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_hafsids
 		trigger = {
 		dti_hafsid_tunis_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
@@ -1267,14 +1185,14 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_nasrids
 		trigger = {
 		dti_nasrid_granada_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_muslim
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		religion_group = muslim
 		}
 	}
@@ -1282,7 +1200,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_commonwealth_polish_lithuanian
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		tag = PLC
 		}
 	}
@@ -1290,7 +1208,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_united_kingdom_british
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		tag = GBR
 		dti_GBR_uk_trigger = yes
 		}
@@ -1299,15 +1217,15 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_crown
 		trigger = {
-		government_rank = 2
-		dti_crown_tags_trigger = yes
+		dti_kingdom_rank_trigger = yes
+		dti_kingdom_crown_tags_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_jurchen
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		primary_culture = manchu
 		}
 	}
@@ -1322,7 +1240,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_russian_city_state
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		tag = PSK
 		}
 	}
@@ -1330,7 +1248,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
@@ -1338,7 +1256,7 @@ defined_text = {
 		localisation_key = rank_duchy_pirate_republic
 		trigger = {
 		dti_pirates_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		}
 	}
@@ -1346,7 +1264,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_united_provinces
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		tag = NED
 		}
@@ -1355,7 +1273,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_timurid_prince
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_timurid_dynasty_trigger = yes
 		}
 	}
@@ -1363,7 +1281,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_republic_genoa
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		tag = GEN
 		}
@@ -1373,7 +1291,7 @@ defined_text = {
 		localisation_key = rank_kingdom_republic_venice
 		trigger = {
 		tag = VEN
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		}
 	}
@@ -1382,14 +1300,14 @@ defined_text = {
 		localisation_key = rank_kingdom_grand_duchy_LIT
 		trigger = {
 		tag = LIT
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_free_city
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_free_city_republic_trigger = yes
 		}
 	}
@@ -1397,7 +1315,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_frisian_freedom
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		primary_culture = frisian
 		tag = FRI
@@ -1407,7 +1325,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_republic_novgorod
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		tag = NOV
 		government = republic
 		}
@@ -1416,7 +1334,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_republic
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		}
 	}
@@ -1432,7 +1350,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_papacy
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = theocracy
 		has_reform = papacy_reform
 		}
@@ -1441,7 +1359,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_order_german
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_theocracy_military_order_trigger = yes
 		culture_group = germanic
 		}
@@ -1450,7 +1368,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_order
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_theocracy_military_order_trigger = yes
 		}
 	}
@@ -1458,7 +1376,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_bishopric
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_christian_theocracy_trigger = yes
 		}
 	}
@@ -1466,7 +1384,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_theocracy_dharmic
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_dharmic_theocracy_trigger = yes
 		}
 	}
@@ -1474,7 +1392,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_theocracy
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = theocracy
 		}
 	}
@@ -1482,24 +1400,15 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_turkish
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_turkish_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_karvuna_despotate
-		trigger = {
-		government_rank = 1
-		tag = KVN
-		is_subject = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_persian
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		primary_culture = persian
 		}
 	}
@@ -1507,9 +1416,9 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_andalusi
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		NOT = { tag = GRA }
-		dti_iberian_trigger = yes
+		OR = { capital_scope = { region = iberia_region } dti_iberian_trigger = yes }
 		religion_group = muslim
 		}
 	}
@@ -1518,7 +1427,17 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_marinids
 		trigger = {
 		dti_marinid_morocco_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_muslim_wattasids
+		trigger = {
+		tag = MOR
+		dti_wattasid_dynasty_trigger = yes
+		dti_duchy_rank_trigger = yes
+		religion_group = muslim
 		}
 	}
 
@@ -1526,7 +1445,7 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_saadis
 		trigger = {
 		dti_saadi_morocco_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -1534,7 +1453,7 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_zayyanids
 		trigger = {
 		dti_zayyanid_tlemcen_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -1542,7 +1461,7 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_hafsids
 		trigger = {
 		dti_hafsid_tunis_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -1550,14 +1469,14 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_nasrids
 		trigger = {
 		dti_nasrid_granada_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_muslim
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		religion_group = muslim
 		}
 	}
@@ -1565,7 +1484,8 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_dauphiny
 		trigger = {
-		dti_dauphine_tags_trigger = yes
+		tag = DAU
+		dti_below_kingdom_trigger = yes
 		}
 	}
 
@@ -1573,13 +1493,15 @@ defined_text = {
 		localisation_key = rank_duchy_palatinate
 		trigger = {
 		tag = PAL
+		dti_below_kingdom_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_principality
 		trigger = {
-		dti_principality_trigger = yes
+		dti_duchy_principality_tags_trigger = yes
+		dti_below_kingdom_trigger = yes
 		}
 	}
 
@@ -1591,32 +1513,41 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_duchy_lordship
+		localisation_key = rank_duchy_electorate
 		trigger = {
-		government = monarchy
-		dti_lordship_tags_trigger = yes
+		is_elector = yes
 		}
 	}
 
 	text = {
-		localisation_key = rank_duchy_grandduchy
+		localisation_key = rank_duchy_lordship
 		trigger = {
-		is_year = 9999
+		government = monarchy
+		dti_below_kingdom_trigger = yes
+		dti_duchy_lordship_tags_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_jurchen
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		primary_culture = manchu
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_thai
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		culture_group = thai_group
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_dukedom
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		primary_culture = portugese
 		}
 	}
@@ -1624,7 +1555,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -1733,7 +1664,7 @@ defined_text = {
 		localisation_key = rank_county_landgraviate
 		trigger = {
 		dti_below_duchy_trigger = yes
-		dti_landgraviate_tags_trigger = yes
+		dti_county_landgraviate_tags_trigger = yes
 		}
 	}
 
@@ -1741,7 +1672,7 @@ defined_text = {
 		localisation_key = rank_county_margraviate
 		trigger = {
 		dti_below_duchy_trigger = yes
-		dti_margraviate_tags_trigger = yes
+		dti_county_margraviate_tags_trigger = yes
 		}
 	}
 
@@ -1756,6 +1687,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_county_arabic
 		trigger = {
+		dti_below_kingdom_trigger = yes
 		dti_arabic_country_trigger = yes
 		}
 	}
@@ -1770,7 +1702,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_imamate
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_ibadi_theocracy_trigger = yes
 		}
 	}
@@ -1798,9 +1730,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_county_bailiwick
+		localisation_key = rank_county_earldom
 		trigger = {
-		tag = JER
+		OR = { capital_scope = { OR = { area = east_anglia_area area = east_midlands_area area = highlands_area area = home_counties_area area = kingdom_of_the_isles_area area = lowlands_area area = scottish_marches_area area = wales_area area = wessex_area area = west_midlands_area area = yorkshire_area area = connacht_area area = leinster_area area = munster_area area = ulster_area } } culture_group = british dti_irish_trigger = yes }
 		}
 	}
 
@@ -1809,6 +1741,14 @@ defined_text = {
 		trigger = {
 		dti_below_duchy_trigger = yes
 		primary_culture = manchu
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_thai
+		trigger = {
+		dti_below_duchy_trigger = yes
+		culture_group = thai_group
 		}
 	}
 
@@ -1833,7 +1773,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_archduchy_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		tag = HAB
 		has_reform = austrian_archduchy_reform
 		}
@@ -1866,6 +1806,14 @@ defined_text = {
 		localisation_key = country_rank_cossacks_reform_prefix
 		trigger = {
 		has_reform = cossacks_reform
+		dti_below_empire_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = country_rank_empire_cossacks_reform_prefix
+		trigger = {
+		has_reform = cossacks_reform
 		government_rank = 3
 		}
 	}
@@ -1879,26 +1827,10 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_union_prefix
-		trigger = {
-		dti_imperial_republic_trigger = yes
-		tag = EUR
-		}
-	}
-
-	text = {
 		localisation_key = rank_kingdom_united_states_prefix
 		trigger = {
 		dti_imperial_republic_trigger = yes
-		dti_american_republic_tags_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_empire_latin_empire_prefix
-		trigger = {
-		government_rank = 3
-		tag = LAT
+		dti_kingdom_united_states_tags_trigger = yes
 		}
 	}
 
@@ -1973,26 +1905,10 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_empire_nu_tireni_prefix
-		trigger = {
-		tag = NTR
-		government_rank = 3
-		}
-	}
-
-	text = {
 		localisation_key = rank_empire_jurchen_prefix
 		trigger = {
 		government_rank = 3
 		primary_culture = manchu
-		}
-	}
-
-	text = {
-		localisation_key = rank_kingdom_seven_kingdoms_prefix
-		trigger = {
-		government_rank = 2
-		tag = MOM
 		}
 	}
 
@@ -2015,7 +1931,8 @@ defined_text = {
 		localisation_key = rank_empire_persian_prefix
 		trigger = {
 		government_rank = 3
-		dti_persian_empire_trigger = yes
+		primary_culture = persian
+		OR = { NOT = { religion_group = muslim } tag = PER }
 		}
 	}
 
@@ -2033,6 +1950,16 @@ defined_text = {
 		trigger = {
 		dti_marinid_morocco_trigger = yes
 		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_empire_muslim_wattasids_prefix
+		trigger = {
+		tag = MOR
+		dti_wattasid_dynasty_trigger = yes
+		government_rank = 3
+		religion_group = muslim
 		}
 	}
 
@@ -2087,52 +2014,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_athos_monastery_prefix
-		trigger = {
-		tag = AHS
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_marquisate_prefix
-		trigger = {
-		tag = ORN
-		dti_below_duchy_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_diocese_prefix
-		trigger = {
-		tag = URG
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_palatine_prefix
+		localisation_key = rank_county_bailate_prefix
 		trigger = {
 		tag = CEP
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_koinon_prefix
-		trigger = {
-		tag = ZGR
-		}
-	}
-
-	text = {
-		localisation_key = rank_county_maona_prefix
-		trigger = {
-		tag = CPO
-		}
-	}
-
-	text = {
-		localisation_key = rank_triarchy_prefix
-		trigger = {
-		tag = NEG
 		}
 	}
 
@@ -2140,13 +2024,6 @@ defined_text = {
 		localisation_key = rank_kingdom_candia_prefix
 		trigger = {
 		tag = CRT
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_tabasaran_prefix
-		trigger = {
-		tag = TBA
 		}
 	}
 
@@ -2160,7 +2037,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_tsar_prefix
 		trigger = {
-		dti_bulgarian_tsardom_tags_trigger = yes
+		dti_kingdom_tsar_tags_trigger = yes
 		}
 	}
 
@@ -2175,17 +2052,9 @@ defined_text = {
 	text = {
 		localisation_key = rank_phagmodrupa_prefix
 		trigger = {
-		dti_phagmodrupa_tags_trigger = yes
+		tag = PHA
 		dti_lang_dynasty_trigger = yes
 		has_reform = theocracy_mechanic
-		}
-	}
-
-	text = {
-		localisation_key = rank_japanese_court_prefix
-		trigger = {
-		dti_japanese_trigger = yes
-		tag = YMT
 		}
 	}
 
@@ -2193,6 +2062,14 @@ defined_text = {
 		localisation_key = rank_japanese_shogunate_prefix
 		trigger = {
 		dti_shogunate_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_empire_byzantine_prefix
+		trigger = {
+		government_rank = 3
+		culture_group = byzantine
 		}
 	}
 
@@ -2215,15 +2092,14 @@ defined_text = {
 		localisation_key = rank_kingdom_pirate_republic_prefix
 		trigger = {
 		dti_pirates_trigger = yes
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_timurid_prince_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_timurid_dynasty_trigger = yes
 		}
 	}
@@ -2231,7 +2107,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_maori_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		primary_culture = maori
 		}
 	}
@@ -2239,8 +2115,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_united_provinces_prefix
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = NED
 		}
 	}
@@ -2248,8 +2123,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_united_states_prefix
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = USA
 		}
 	}
@@ -2257,8 +2131,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_republic_genoa_prefix
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		tag = GEN
 		}
 	}
@@ -2271,26 +2144,17 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_hoa_prefix
-		trigger = {
-		tag = ZAQ
-		}
-	}
-
-	text = {
 		localisation_key = rank_kingdom_republic_venice_prefix
 		trigger = {
 		tag = VEN
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_commonwealth_british_republic_prefix
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		primary_culture = english
 		}
 	}
@@ -2298,8 +2162,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_frisian_freedom_prefix
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		primary_culture = frisian
 		tag = FRI
 		}
@@ -2309,31 +2172,30 @@ defined_text = {
 		localisation_key = rank_kingdom_republic_novgorod_prefix
 		trigger = {
 		tag = NOV
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_republic_grade
 		trigger = {
-		government_rank = 2
-		government = republic
+		dti_kingdom_republic_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_despotate_prefix
 		trigger = {
-		dti_despotate_tags_trigger = yes
+		dti_kingdom_despotate_tags_trigger = yes
 		government_rank = 1
+		dti_below_empire_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_papacy_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		government = theocracy
 		has_reform = papacy_reform
 		}
@@ -2342,7 +2204,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_order_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_theocracy_military_order_trigger = yes
 		}
 	}
@@ -2350,7 +2212,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_bishopric_grade
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_christian_theocracy_trigger = yes
 		}
 	}
@@ -2358,7 +2220,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_theocracy_dharmic_grade
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_dharmic_theocracy_trigger = yes
 		}
 	}
@@ -2366,7 +2228,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_theocracy_grade
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		government = theocracy
 		}
 	}
@@ -2379,16 +2241,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_kingdom_nu_tireni_prefix
-		trigger = {
-		tag = NTR
-		}
-	}
-
-	text = {
 		localisation_key = rank_kingdom_zimbabwe_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		primary_culture = shona
 		}
 	}
@@ -2396,7 +2251,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_persian_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		primary_culture = persian
 		tag = PER
 		}
@@ -2406,7 +2261,7 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_mamluk_prefix
 		trigger = {
 		tag = MAM
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		religion_group = muslim
 		}
 	}
@@ -2415,7 +2270,17 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_marinids_prefix
 		trigger = {
 		dti_marinid_morocco_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_muslim_wattasids_prefix
+		trigger = {
+		tag = MOR
+		dti_wattasid_dynasty_trigger = yes
+		dti_kingdom_rank_trigger = yes
+		religion_group = muslim
 		}
 	}
 
@@ -2423,7 +2288,7 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_saadis_prefix
 		trigger = {
 		dti_saadi_morocco_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
@@ -2431,7 +2296,7 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_zayyanids_prefix
 		trigger = {
 		dti_zayyanid_tlemcen_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
@@ -2439,7 +2304,7 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_hafsids_prefix
 		trigger = {
 		dti_hafsid_tunis_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
@@ -2447,14 +2312,14 @@ defined_text = {
 		localisation_key = rank_kingdom_muslim_nasrids_prefix
 		trigger = {
 		dti_nasrid_granada_trigger = yes
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_muslim_grade
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		religion_group = muslim
 		}
 	}
@@ -2462,7 +2327,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_commonwealth_polish_lithuanian_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		tag = PLC
 		}
 	}
@@ -2470,7 +2335,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_united_kingdom_british_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		tag = GBR
 		dti_GBR_uk_trigger = yes
 		}
@@ -2479,15 +2344,15 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_crown_prefix
 		trigger = {
-		government_rank = 2
-		dti_crown_tags_trigger = yes
+		dti_kingdom_rank_trigger = yes
+		dti_kingdom_crown_tags_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_jurchen_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		primary_culture = manchu
 		}
 	}
@@ -2502,7 +2367,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_russian_city_state_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		tag = PSK
 		}
 	}
@@ -2510,7 +2375,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_grade
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		}
 	}
 
@@ -2518,7 +2383,7 @@ defined_text = {
 		localisation_key = rank_duchy_pirate_republic_prefix
 		trigger = {
 		dti_pirates_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		}
 	}
@@ -2526,7 +2391,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_united_provinces_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		tag = NED
 		}
@@ -2535,7 +2400,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_timurid_prince_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_timurid_dynasty_trigger = yes
 		}
 	}
@@ -2543,7 +2408,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_republic_genoa_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		tag = GEN
 		}
@@ -2553,7 +2418,7 @@ defined_text = {
 		localisation_key = rank_kingdom_republic_venice_prefix
 		trigger = {
 		tag = VEN
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		}
 	}
@@ -2562,14 +2427,14 @@ defined_text = {
 		localisation_key = rank_kingdom_grand_duchy_LIT_prefix
 		trigger = {
 		tag = LIT
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_free_city_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_free_city_republic_trigger = yes
 		}
 	}
@@ -2577,7 +2442,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_frisian_freedom_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		primary_culture = frisian
 		tag = FRI
@@ -2587,7 +2452,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_republic_novgorod_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		tag = NOV
 		government = republic
 		}
@@ -2596,7 +2461,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_republic_grade
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = republic
 		}
 	}
@@ -2612,7 +2477,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_papacy_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = theocracy
 		has_reform = papacy_reform
 		}
@@ -2621,7 +2486,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_order_german_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_theocracy_military_order_trigger = yes
 		culture_group = germanic
 		}
@@ -2630,7 +2495,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_order_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_theocracy_military_order_trigger = yes
 		}
 	}
@@ -2638,7 +2503,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_bishopric_grade
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_christian_theocracy_trigger = yes
 		}
 	}
@@ -2646,7 +2511,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_theocracy_dharmic_grade
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_dharmic_theocracy_trigger = yes
 		}
 	}
@@ -2654,7 +2519,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_theocracy_grade
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		government = theocracy
 		}
 	}
@@ -2662,24 +2527,15 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_turkish_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		dti_turkish_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = rank_duchy_karvuna_despotate_prefix
-		trigger = {
-		government_rank = 1
-		tag = KVN
-		is_subject = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_persian_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		primary_culture = persian
 		}
 	}
@@ -2687,9 +2543,9 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_andalusi_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		NOT = { tag = GRA }
-		dti_iberian_trigger = yes
+		OR = { capital_scope = { region = iberia_region } dti_iberian_trigger = yes }
 		religion_group = muslim
 		}
 	}
@@ -2698,7 +2554,17 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_marinids_prefix
 		trigger = {
 		dti_marinid_morocco_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_muslim_wattasids_prefix
+		trigger = {
+		tag = MOR
+		dti_wattasid_dynasty_trigger = yes
+		dti_duchy_rank_trigger = yes
+		religion_group = muslim
 		}
 	}
 
@@ -2706,7 +2572,7 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_saadis_prefix
 		trigger = {
 		dti_saadi_morocco_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -2714,7 +2580,7 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_zayyanids_prefix
 		trigger = {
 		dti_zayyanid_tlemcen_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -2722,7 +2588,7 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_hafsids_prefix
 		trigger = {
 		dti_hafsid_tunis_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -2730,14 +2596,14 @@ defined_text = {
 		localisation_key = rank_duchy_muslim_nasrids_prefix
 		trigger = {
 		dti_nasrid_granada_trigger = yes
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_muslim_grade
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		religion_group = muslim
 		}
 	}
@@ -2745,7 +2611,8 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_dauphiny_prefix
 		trigger = {
-		dti_dauphine_tags_trigger = yes
+		tag = DAU
+		dti_below_kingdom_trigger = yes
 		}
 	}
 
@@ -2753,13 +2620,15 @@ defined_text = {
 		localisation_key = rank_duchy_palatinate_prefix
 		trigger = {
 		tag = PAL
+		dti_below_kingdom_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_principality_prefix
 		trigger = {
-		dti_principality_trigger = yes
+		dti_duchy_principality_tags_trigger = yes
+		dti_below_kingdom_trigger = yes
 		}
 	}
 
@@ -2771,32 +2640,41 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_duchy_lordship_prefix
+		localisation_key = rank_duchy_electorate_prefix
 		trigger = {
-		government = monarchy
-		dti_lordship_tags_trigger = yes
+		is_elector = yes
 		}
 	}
 
 	text = {
-		localisation_key = rank_duchy_grandduchy_prefix
+		localisation_key = rank_duchy_lordship_prefix
 		trigger = {
-		is_year = 9999
+		government = monarchy
+		dti_below_kingdom_trigger = yes
+		dti_duchy_lordship_tags_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_jurchen_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		primary_culture = manchu
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_thai_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		culture_group = thai_group
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_dukedom_prefix
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		primary_culture = portugese
 		}
 	}
@@ -2804,7 +2682,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_grade
 		trigger = {
-		government_rank = 1
+		dti_duchy_rank_trigger = yes
 		}
 	}
 
@@ -2913,7 +2791,7 @@ defined_text = {
 		localisation_key = rank_county_landgraviate_prefix
 		trigger = {
 		dti_below_duchy_trigger = yes
-		dti_landgraviate_tags_trigger = yes
+		dti_county_landgraviate_tags_trigger = yes
 		}
 	}
 
@@ -2921,7 +2799,7 @@ defined_text = {
 		localisation_key = rank_county_margraviate_prefix
 		trigger = {
 		dti_below_duchy_trigger = yes
-		dti_margraviate_tags_trigger = yes
+		dti_county_margraviate_tags_trigger = yes
 		}
 	}
 
@@ -2936,6 +2814,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_county_arabic_prefix
 		trigger = {
+		dti_below_kingdom_trigger = yes
 		dti_arabic_country_trigger = yes
 		}
 	}
@@ -2950,7 +2829,7 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_imamate_prefix
 		trigger = {
-		government_rank = 2
+		dti_kingdom_rank_trigger = yes
 		dti_ibadi_theocracy_trigger = yes
 		}
 	}
@@ -2978,9 +2857,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = rank_county_bailiwick_prefix
+		localisation_key = rank_county_earldom_prefix
 		trigger = {
-		tag = JER
+		OR = { capital_scope = { OR = { area = east_anglia_area area = east_midlands_area area = highlands_area area = home_counties_area area = kingdom_of_the_isles_area area = lowlands_area area = scottish_marches_area area = wales_area area = wessex_area area = west_midlands_area area = yorkshire_area area = connacht_area area = leinster_area area = munster_area area = ulster_area } } culture_group = british dti_irish_trigger = yes }
 		}
 	}
 
@@ -2989,6 +2868,14 @@ defined_text = {
 		trigger = {
 		dti_below_duchy_trigger = yes
 		primary_culture = manchu
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_thai_prefix
+		trigger = {
+		dti_below_duchy_trigger = yes
+		culture_group = thai_group
 		}
 	}
 

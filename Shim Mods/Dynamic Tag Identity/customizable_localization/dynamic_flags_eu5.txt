@@ -95,28 +95,11 @@ defined_text = {
 		trigger = {
 		dti_valois_anjou_houses_trigger = yes
 		dti_discovery_age_3_trigger = yes
-		NOT = { exists = VLS }
 		}
 	}
 
 	text = {
 		localisation_key = VLS
-		trigger = {
-		dti_valois_anjou_houses_trigger = yes
-		NOT = { exists = VLS }
-		}
-	}
-
-	text = {
-		localisation_key = ANJ_valois_three_fleurs
-		trigger = {
-		dti_valois_anjou_houses_trigger = yes
-		dti_discovery_age_3_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ANJ_valois
 		trigger = {
 		dti_valois_anjou_houses_trigger = yes
 		}
@@ -1018,13 +1001,6 @@ defined_text = {
 
 	text = {
 		localisation_key = SAN
-		trigger = {
-		NOT = { exists = SAN }
-		}
-	}
-
-	text = {
-		localisation_key = CHP
 	}
 
 }
@@ -1075,7 +1051,7 @@ defined_text = {
 	text = {
 		localisation_key = CRI
 		trigger = {
-		OR = { primary_culture = buryat primary_culture = khalkha primary_culture = kirgiz primary_culture = uyghur religion_group = muslim }
+		OR = { primary_culture = buryat primary_culture = khalkha primary_culture = oirats primary_culture = kirgiz primary_culture = uyghur religion_group = muslim }
 		}
 	}
 
@@ -1544,7 +1520,7 @@ defined_text = {
 		localisation_key = GBR_republic_scottish_ireland
 		trigger = {
 		government = republic
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		dti_GBR_ireland_trigger = yes
 		}
 	}
@@ -1553,7 +1529,7 @@ defined_text = {
 		localisation_key = GBR_republic_scottish
 		trigger = {
 		government = republic
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		}
 	}
 
@@ -1600,7 +1576,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_scottish
 		trigger = {
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		dti_date_after_1600 = yes
 		}
 	}
@@ -1723,7 +1699,7 @@ defined_text = {
 		localisation_key = GBR_no_fleurs_scottish_ireland
 		trigger = {
 		NOT = { dti_owns_french_land_trigger = yes }
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		dti_GBR_ireland_trigger = yes
 		}
 	}
@@ -1732,7 +1708,7 @@ defined_text = {
 		localisation_key = GBR_no_fleurs_scottish
 		trigger = {
 		NOT = { dti_owns_french_land_trigger = yes }
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		}
 	}
 
@@ -1769,7 +1745,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_fleurs_scotland
 		trigger = {
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		dti_paris_ownership_trigger = yes
 		}
 	}
@@ -1777,7 +1753,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_fleurs_scotland_no_ireland
 		trigger = {
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		dti_paris_ownership_trigger = yes
 		dti_GBR_ireland_trigger = yes
 		}
@@ -1786,7 +1762,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_1603_SCO_no_ireland
 		trigger = {
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		NOT = { dti_GBR_ireland_trigger = yes }
 		}
 	}
@@ -1801,7 +1777,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_1603_SCO
 		trigger = {
-		dti_scottish_country_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
 		}
 	}
 
@@ -2483,7 +2459,8 @@ defined_text = {
 		localisation_key = ITA_tricolor_savoy_sardinia
 		trigger = {
 		dti_revolutions_age_6_trigger = yes
-		OR = { AND = { dti_ITA_sardinia_trigger = yes dti_savoy_dynasty_trigger = yes } was_tag = PIE }
+		dti_ITA_sardinia_trigger = yes
+		dti_savoy_dynasty_trigger = yes
 		}
 	}
 
@@ -2539,7 +2516,7 @@ defined_text = {
 		localisation_key = ITA_tricolor_genoa
 		trigger = {
 		dti_revolutions_age_6_trigger = yes
-		OR = { was_tag = GEN was_tag = MLO was_tag = BLG was_tag = ASD dti_guelphs_trigger = yes }
+		OR = { was_tag = GEN was_tag = MLO was_tag = BLG dti_guelphs_trigger = yes }
 		}
 	}
 
@@ -2547,7 +2524,7 @@ defined_text = {
 		localisation_key = ITA_tricolor_savoy
 		trigger = {
 		dti_revolutions_age_6_trigger = yes
-		OR = { was_tag = SAV was_tag = PAV dti_ghibellines_trigger = yes was_tag = ATI }
+		OR = { was_tag = SAV dti_ghibellines_trigger = yes }
 		}
 	}
 
@@ -3030,7 +3007,8 @@ defined_text = {
 	text = {
 		localisation_key = CAS_leon_castile
 		trigger = {
-		NOR = { exists = CAS exists = SPA }
+		NOT = { exists = CAS }
+		NOT = { exists = SPA }
 		}
 	}
 
@@ -3262,11 +3240,11 @@ defined_text = {
 		localisation_key = MKL_kingdom
 		trigger = {
 		government_rank = 2
-		dti_schwerin_ownership_trigger = yes
+		dti_holds_land_trigger = { tag = BRA province = 46 }
 		dti_gustrow_ownership_trigger = yes
 		dti_stettin_ownership_trigger = yes
 		dti_wolgast_ownership_trigger = yes
-		dti_holds_land_trigger = { tag = BRA province = 4748 }
+		dti_owns_or_subject_owns_trigger = { province = 4748 }
 		}
 	}
 
@@ -3538,14 +3516,14 @@ defined_text = {
 	text = {
 		localisation_key = NAP
 		trigger = {
-		OR = { primary_culture = french dti_french_arms_trigger = yes }
+		OR = { culture_group = french dti_french_arms_trigger = yes }
 		}
 	}
 
 	text = {
 		localisation_key = NAP_simple
 		trigger = {
-		OR = { dti_iberian_trigger = yes primary_culture = tuscan primary_culture = venetian primary_culture = neapolitan primary_culture = sicilian primary_culture = lombard primary_culture = ligurian primary_culture = piedmontese primary_culture = sardinian }
+		OR = { dti_iberian_trigger = yes primary_culture = tuscan primary_culture = venetian primary_culture = neapolitan primary_culture = sicilian primary_culture = lombard primary_culture = ligurian primary_culture = piedmontese primary_culture = sardinian primary_culture = romagnan primary_culture = umbrian }
 		}
 	}
 
@@ -4146,8 +4124,8 @@ defined_text = {
 		localisation_key = POR_white_late
 		trigger = {
 		dti_late_absolute_monarchy_trigger = yes
-		dti_african_colonies_trigger = yes
-		any_subject_country = { is_colonial_nation = yes capital_scope = { continent = america } }
+		dti_american_colonies_trigger = yes
+		any_subject_country = { is_colonial_nation = yes capital_scope = { continent = africa } }
 		}
 	}
 
@@ -4313,7 +4291,7 @@ defined_text = {
 	text = {
 		localisation_key = RMN_moldavia
 		trigger = {
-		OR = { was_tag = MOL was_tag = BIA was_tag = BLD was_tag = HTN was_tag = IAS was_tag = SRC was_tag = SSI }
+		was_tag = MOL
 		}
 	}
 
@@ -4355,93 +4333,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = RUS_bryansk
-		trigger = {
-		was_tag = BRY
-		}
-	}
-
-	text = {
 		localisation_key = RUS_chernihiv
 		trigger = {
 		was_tag = CHR
-		}
-	}
-
-	text = {
-		localisation_key = RUS_dmitrov
-		trigger = {
-		was_tag = DMI
-		}
-	}
-
-	text = {
-		localisation_key = RUS_fomin
-		trigger = {
-		was_tag = FMB
-		}
-	}
-
-	text = {
-		localisation_key = RUS_galich_mersky
-		trigger = {
-		was_tag = GLM
-		}
-	}
-
-	text = {
-		localisation_key = RUS_gorodets
-		trigger = {
-		was_tag = GRS
-		}
-	}
-
-	text = {
-		localisation_key = RUS_karachev
-		trigger = {
-		was_tag = KCH
-		}
-	}
-
-	text = {
-		localisation_key = RUS_kashin
-		trigger = {
-		is_year = 9999
-		}
-	}
-
-	text = {
-		localisation_key = RUS_kostroma
-		trigger = {
-		was_tag = KOS
-		}
-	}
-
-	text = {
-		localisation_key = RUS_kozelsk
-		trigger = {
-		was_tag = KZK
-		}
-	}
-
-	text = {
-		localisation_key = RUS_mologa
-		trigger = {
-		was_tag = MOG
-		}
-	}
-
-	text = {
-		localisation_key = RUS_mstislavl
-		trigger = {
-		was_tag = MSV
-		}
-	}
-
-	text = {
-		localisation_key = RUS_murom
-		trigger = {
-		was_tag = MRM
 		}
 	}
 
@@ -4456,13 +4350,6 @@ defined_text = {
 		localisation_key = RUS_novosil
 		trigger = {
 		was_tag = OKA
-		}
-	}
-
-	text = {
-		localisation_key = RUS_oreshek
-		trigger = {
-		was_tag = ORE
 		}
 	}
 
@@ -4495,58 +4382,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = RUS_rylsk
-		trigger = {
-		was_tag = RYL
-		}
-	}
-
-	text = {
-		localisation_key = RUS_rzhev
-		trigger = {
-		was_tag = RZH
-		}
-	}
-
-	text = {
 		localisation_key = RUS_smolensk
 		trigger = {
 		was_tag = SMO
-		}
-	}
-
-	text = {
-		localisation_key = RUS_starodub_klyazma
-		trigger = {
-		was_tag = SKY
-		}
-	}
-
-	text = {
-		localisation_key = RUS_starodub_siverskyi
-		trigger = {
-		was_tag = STS
-		}
-	}
-
-	text = {
-		localisation_key = RUS_suzdal
-		trigger = {
-		was_tag = SZL
-		}
-	}
-
-	text = {
-		localisation_key = RUS_toropets
-		trigger = {
-		was_tag = TPS
-		}
-	}
-
-	text = {
-		localisation_key = RUS_trubchevsk
-		trigger = {
-		was_tag = TRB
 		}
 	}
 
@@ -4558,51 +4396,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = RUS_uglich
-		trigger = {
-		was_tag = UGL
-		}
-	}
-
-	text = {
-		localisation_key = RUS_vladimir
-		trigger = {
-		was_tag = VLR
-		}
-	}
-
-	text = {
-		localisation_key = RUS_vyatka
-		trigger = {
-		was_tag = VYT
-		}
-	}
-
-	text = {
-		localisation_key = RUS_vyazma
-		trigger = {
-		was_tag = VYA
-		}
-	}
-
-	text = {
 		localisation_key = RUS_yaroslavl
 		trigger = {
 		was_tag = YAR
-		}
-	}
-
-	text = {
-		localisation_key = RUS_yuryev_polsky
-		trigger = {
-		was_tag = YRV
-		}
-	}
-
-	text = {
-		localisation_key = RUS_zubtsov
-		trigger = {
-		was_tag = ZUB
 		}
 	}
 
@@ -4619,13 +4415,6 @@ defined_text = {
 		localisation_key = SAR_piedmont
 		trigger = {
 		dti_savoy_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SAR_arborea
-		trigger = {
-		is_year = 9999
 		}
 	}
 
@@ -4987,14 +4776,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_cross
-		trigger = {
-		was_tag = ANR
-		dti_american_empire_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_galicia_cross
 		trigger = {
 		was_tag = GAL
@@ -5067,15 +4848,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_aragon_sicily_portugal_navarre_granada
-		trigger = {
-		was_tag = ANR
-		dti_crown_of_aragon_trigger = yes
-		dti_iberian_conquests_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_portugal_navarre_granada
 		trigger = {
 		was_tag = MJO
@@ -5115,15 +4887,6 @@ defined_text = {
 		localisation_key = SPA_leon_aragon_portugal_navarre_granada
 		trigger = {
 		was_tag = LON
-		dti_aragon_ownership_trigger = yes
-		dti_iberian_conquests_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_aragon_portugal_navarre_granada
-		trigger = {
-		was_tag = ANR
 		dti_aragon_ownership_trigger = yes
 		dti_iberian_conquests_trigger = yes
 		}
@@ -5174,14 +4937,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_portugal_navarre_granada
-		trigger = {
-		was_tag = ANR
-		dti_iberian_conquests_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_portugal_navarre_granada
 		trigger = {
 		was_tag = MJO
@@ -5217,16 +4972,6 @@ defined_text = {
 		localisation_key = SPA_leon_aragon_sicily_navarre_granada
 		trigger = {
 		was_tag = LON
-		dti_crown_of_aragon_trigger = yes
-		dti_navarre_ownership_trigger = yes
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra
-		trigger = {
-		was_tag = ANR
 		dti_crown_of_aragon_trigger = yes
 		dti_navarre_ownership_trigger = yes
 		dti_granada_ownership_trigger = yes
@@ -5284,16 +5029,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_aragon_navarre_granada
-		trigger = {
-		was_tag = ANR
-		dti_aragon_ownership_trigger = yes
-		dti_navarre_ownership_trigger = yes
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_aragon_navarre_granada
 		trigger = {
 		was_tag = MJO
@@ -5343,15 +5078,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_navarre_granada
-		trigger = {
-		was_tag = ANR
-		dti_navarre_ownership_trigger = yes
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_navarre_granada
 		trigger = {
 		was_tag = MJO
@@ -5391,16 +5117,6 @@ defined_text = {
 		localisation_key = SPA_leon
 		trigger = {
 		was_tag = LON
-		dti_crown_of_aragon_trigger = yes
-		dti_portugal_ownership_trigger = yes
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_aragon_sicily_portugal_granada
-		trigger = {
-		was_tag = ANR
 		dti_crown_of_aragon_trigger = yes
 		dti_portugal_ownership_trigger = yes
 		dti_granada_ownership_trigger = yes
@@ -5458,16 +5174,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_aragon_portugal_granada
-		trigger = {
-		was_tag = ANR
-		dti_aragon_ownership_trigger = yes
-		dti_portugal_ownership_trigger = yes
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_aragon_portugal_granada
 		trigger = {
 		was_tag = MJO
@@ -5511,15 +5217,6 @@ defined_text = {
 		localisation_key = SPA_leon_portugal_granada
 		trigger = {
 		was_tag = LON
-		dti_portugal_ownership_trigger = yes
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_portugal_granada
-		trigger = {
-		was_tag = ANR
 		dti_portugal_ownership_trigger = yes
 		dti_granada_ownership_trigger = yes
 		}
@@ -5571,15 +5268,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_aragon_sicily_granada
-		trigger = {
-		was_tag = ANR
-		dti_crown_of_aragon_trigger = yes
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_granada
 		trigger = {
 		was_tag = MJO
@@ -5619,15 +5307,6 @@ defined_text = {
 		localisation_key = SPA_leon_aragon_granada
 		trigger = {
 		was_tag = LON
-		dti_aragon_ownership_trigger = yes
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_aragon_granada
-		trigger = {
-		was_tag = ANR
 		dti_aragon_ownership_trigger = yes
 		dti_granada_ownership_trigger = yes
 		}
@@ -5678,14 +5357,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_granada
-		trigger = {
-		was_tag = ANR
-		dti_granada_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_granada
 		trigger = {
 		was_tag = MJO
@@ -5721,16 +5392,6 @@ defined_text = {
 		localisation_key = SPA_leon_aragon_sicily_portugal_navarre
 		trigger = {
 		was_tag = LON
-		dti_crown_of_aragon_trigger = yes
-		dti_portugal_ownership_trigger = yes
-		dti_navarre_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_aragon_sicily_portugal_navarre
-		trigger = {
-		was_tag = ANR
 		dti_crown_of_aragon_trigger = yes
 		dti_portugal_ownership_trigger = yes
 		dti_navarre_ownership_trigger = yes
@@ -5788,16 +5449,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_aragon_portugal_navarre
-		trigger = {
-		was_tag = ANR
-		dti_aragon_ownership_trigger = yes
-		dti_portugal_ownership_trigger = yes
-		dti_navarre_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_aragon_portugal_navarre
 		trigger = {
 		was_tag = MJO
@@ -5841,15 +5492,6 @@ defined_text = {
 		localisation_key = SPA_leon_portugal_navarre
 		trigger = {
 		was_tag = LON
-		dti_portugal_ownership_trigger = yes
-		dti_navarre_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_portugal_navarre
-		trigger = {
-		was_tag = ANR
 		dti_portugal_ownership_trigger = yes
 		dti_navarre_ownership_trigger = yes
 		}
@@ -5901,15 +5543,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_aragon_sicily_navarre
-		trigger = {
-		was_tag = ANR
-		dti_crown_of_aragon_trigger = yes
-		dti_navarre_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_aragon_sicily_navarre
 		trigger = {
 		was_tag = MJO
@@ -5949,15 +5582,6 @@ defined_text = {
 		localisation_key = SPA_leon_aragon_navarre
 		trigger = {
 		was_tag = LON
-		dti_aragon_ownership_trigger = yes
-		dti_navarre_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_aragon_navarre
-		trigger = {
-		was_tag = ANR
 		dti_aragon_ownership_trigger = yes
 		dti_navarre_ownership_trigger = yes
 		}
@@ -6008,14 +5632,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_navarre
-		trigger = {
-		was_tag = ANR
-		dti_navarre_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_navarre
 		trigger = {
 		was_tag = MJO
@@ -6051,15 +5667,6 @@ defined_text = {
 		localisation_key = SPA_leon_aragon_portugal_sicily
 		trigger = {
 		was_tag = LON
-		dti_crown_of_aragon_trigger = yes
-		dti_portugal_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_aragon_sicily_portugal
-		trigger = {
-		was_tag = ANR
 		dti_crown_of_aragon_trigger = yes
 		dti_portugal_ownership_trigger = yes
 		}
@@ -6111,15 +5718,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_aragon_portugal
-		trigger = {
-		was_tag = ANR
-		dti_aragon_ownership_trigger = yes
-		dti_portugal_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_aragon_portugal
 		trigger = {
 		was_tag = MJO
@@ -6164,14 +5762,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA_andorra_portugal
-		trigger = {
-		was_tag = ANR
-		dti_portugal_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = SPA_mallorca_portugal
 		trigger = {
 		was_tag = MJO
@@ -6207,14 +5797,6 @@ defined_text = {
 		localisation_key = SPA_leon_simple_aragon_sicily
 		trigger = {
 		was_tag = LON
-		dti_crown_of_aragon_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_simple_aragon_sicily
-		trigger = {
-		was_tag = ANR
 		dti_crown_of_aragon_trigger = yes
 		}
 	}
@@ -6263,13 +5845,6 @@ defined_text = {
 		localisation_key = SPA_leon_simple_aragon
 		trigger = {
 		was_tag = LON
-		}
-	}
-
-	text = {
-		localisation_key = SPA_andorra_simple_aragon
-		trigger = {
-		was_tag = ANR
 		}
 	}
 
@@ -7337,8 +6912,7 @@ defined_text = {
 	text = {
 		localisation_key = TRA_hungarian
 		trigger = {
-		NOT = { exists = SBN }
-		dti_HUN_ensign_trigger = yes
+		OR = { dti_HUN_ensign_trigger = yes culture_group = germanic }
 		}
 	}
 
@@ -7511,609 +7085,609 @@ defined_text = {
 	text = {
 		localisation_key = USA_100
 		trigger = {
-		owned_provinces > 100
+		num_of_states = 101
 		}
 	}
 
 	text = {
 		localisation_key = USA_99
 		trigger = {
-		owned_provinces > 99
+		num_of_states = 100
 		}
 	}
 
 	text = {
 		localisation_key = USA_98
 		trigger = {
-		owned_provinces > 98
+		num_of_states = 99
 		}
 	}
 
 	text = {
 		localisation_key = USA_97
 		trigger = {
-		owned_provinces > 97
+		num_of_states = 98
 		}
 	}
 
 	text = {
 		localisation_key = USA_96
 		trigger = {
-		owned_provinces > 96
+		num_of_states = 97
 		}
 	}
 
 	text = {
 		localisation_key = USA_95
 		trigger = {
-		owned_provinces > 95
+		num_of_states = 96
 		}
 	}
 
 	text = {
 		localisation_key = USA_94
 		trigger = {
-		owned_provinces > 94
+		num_of_states = 95
 		}
 	}
 
 	text = {
 		localisation_key = USA_93
 		trigger = {
-		owned_provinces > 93
+		num_of_states = 94
 		}
 	}
 
 	text = {
 		localisation_key = USA_92
 		trigger = {
-		owned_provinces > 92
+		num_of_states = 93
 		}
 	}
 
 	text = {
 		localisation_key = USA_91
 		trigger = {
-		owned_provinces > 91
+		num_of_states = 92
 		}
 	}
 
 	text = {
 		localisation_key = USA_90
 		trigger = {
-		owned_provinces > 90
+		num_of_states = 91
 		}
 	}
 
 	text = {
 		localisation_key = USA_89
 		trigger = {
-		owned_provinces > 89
+		num_of_states = 90
 		}
 	}
 
 	text = {
 		localisation_key = USA_88
 		trigger = {
-		owned_provinces > 88
+		num_of_states = 89
 		}
 	}
 
 	text = {
 		localisation_key = USA_87
 		trigger = {
-		owned_provinces > 87
+		num_of_states = 88
 		}
 	}
 
 	text = {
 		localisation_key = USA_86
 		trigger = {
-		owned_provinces > 86
+		num_of_states = 87
 		}
 	}
 
 	text = {
 		localisation_key = USA_85
 		trigger = {
-		owned_provinces > 85
+		num_of_states = 86
 		}
 	}
 
 	text = {
 		localisation_key = USA_84
 		trigger = {
-		owned_provinces > 84
+		num_of_states = 85
 		}
 	}
 
 	text = {
 		localisation_key = USA_83
 		trigger = {
-		owned_provinces > 83
+		num_of_states = 84
 		}
 	}
 
 	text = {
 		localisation_key = USA_82
 		trigger = {
-		owned_provinces > 82
+		num_of_states = 83
 		}
 	}
 
 	text = {
 		localisation_key = USA_81
 		trigger = {
-		owned_provinces > 81
+		num_of_states = 82
 		}
 	}
 
 	text = {
 		localisation_key = USA_80
 		trigger = {
-		owned_provinces > 80
+		num_of_states = 81
 		}
 	}
 
 	text = {
 		localisation_key = USA_79
 		trigger = {
-		owned_provinces > 79
+		num_of_states = 80
 		}
 	}
 
 	text = {
 		localisation_key = USA_78
 		trigger = {
-		owned_provinces > 78
+		num_of_states = 79
 		}
 	}
 
 	text = {
 		localisation_key = USA_77
 		trigger = {
-		owned_provinces > 77
+		num_of_states = 78
 		}
 	}
 
 	text = {
 		localisation_key = USA_76
 		trigger = {
-		owned_provinces > 76
+		num_of_states = 77
 		}
 	}
 
 	text = {
 		localisation_key = USA_75
 		trigger = {
-		owned_provinces > 75
+		num_of_states = 76
 		}
 	}
 
 	text = {
 		localisation_key = USA_74
 		trigger = {
-		owned_provinces > 74
+		num_of_states = 75
 		}
 	}
 
 	text = {
 		localisation_key = USA_73
 		trigger = {
-		owned_provinces > 73
+		num_of_states = 74
 		}
 	}
 
 	text = {
 		localisation_key = USA_72
 		trigger = {
-		owned_provinces > 72
+		num_of_states = 73
 		}
 	}
 
 	text = {
 		localisation_key = USA_71
 		trigger = {
-		owned_provinces > 71
+		num_of_states = 72
 		}
 	}
 
 	text = {
 		localisation_key = USA_70
 		trigger = {
-		owned_provinces > 70
+		num_of_states = 71
 		}
 	}
 
 	text = {
 		localisation_key = USA_69
 		trigger = {
-		owned_provinces > 69
+		num_of_states = 70
 		}
 	}
 
 	text = {
 		localisation_key = USA_68
 		trigger = {
-		owned_provinces > 68
+		num_of_states = 69
 		}
 	}
 
 	text = {
 		localisation_key = USA_67
 		trigger = {
-		owned_provinces > 67
+		num_of_states = 68
 		}
 	}
 
 	text = {
 		localisation_key = USA_66
 		trigger = {
-		owned_provinces > 66
+		num_of_states = 67
 		}
 	}
 
 	text = {
 		localisation_key = USA_65
 		trigger = {
-		owned_provinces > 65
+		num_of_states = 66
 		}
 	}
 
 	text = {
 		localisation_key = USA_64
 		trigger = {
-		owned_provinces > 64
+		num_of_states = 65
 		}
 	}
 
 	text = {
 		localisation_key = USA_63
 		trigger = {
-		owned_provinces > 63
+		num_of_states = 64
 		}
 	}
 
 	text = {
 		localisation_key = USA_62
 		trigger = {
-		owned_provinces > 62
+		num_of_states = 63
 		}
 	}
 
 	text = {
 		localisation_key = USA_61
 		trigger = {
-		owned_provinces > 61
+		num_of_states = 62
 		}
 	}
 
 	text = {
 		localisation_key = USA_60
 		trigger = {
-		owned_provinces > 60
+		num_of_states = 61
 		}
 	}
 
 	text = {
 		localisation_key = USA_59
 		trigger = {
-		owned_provinces > 59
+		num_of_states = 60
 		}
 	}
 
 	text = {
 		localisation_key = USA_58
 		trigger = {
-		owned_provinces > 58
+		num_of_states = 59
 		}
 	}
 
 	text = {
 		localisation_key = USA_57
 		trigger = {
-		owned_provinces > 57
+		num_of_states = 58
 		}
 	}
 
 	text = {
 		localisation_key = USA_56
 		trigger = {
-		owned_provinces > 56
+		num_of_states = 57
 		}
 	}
 
 	text = {
 		localisation_key = USA_55
 		trigger = {
-		owned_provinces > 55
+		num_of_states = 56
 		}
 	}
 
 	text = {
 		localisation_key = USA_54
 		trigger = {
-		owned_provinces > 54
+		num_of_states = 55
 		}
 	}
 
 	text = {
 		localisation_key = USA_53
 		trigger = {
-		owned_provinces > 53
+		num_of_states = 54
 		}
 	}
 
 	text = {
 		localisation_key = USA_52
 		trigger = {
-		owned_provinces > 52
+		num_of_states = 53
 		}
 	}
 
 	text = {
 		localisation_key = USA_51
 		trigger = {
-		owned_provinces > 51
+		num_of_states = 52
 		}
 	}
 
 	text = {
 		localisation_key = USA_50
 		trigger = {
-		owned_provinces > 50
+		num_of_states = 51
 		}
 	}
 
 	text = {
 		localisation_key = USA_49
 		trigger = {
-		owned_provinces > 49
+		num_of_states = 50
 		}
 	}
 
 	text = {
 		localisation_key = USA_48
 		trigger = {
-		owned_provinces > 48
+		num_of_states = 49
 		}
 	}
 
 	text = {
 		localisation_key = USA_47
 		trigger = {
-		owned_provinces > 47
+		num_of_states = 48
 		}
 	}
 
 	text = {
 		localisation_key = USA_46
 		trigger = {
-		owned_provinces > 46
+		num_of_states = 47
 		}
 	}
 
 	text = {
 		localisation_key = USA_45
 		trigger = {
-		owned_provinces > 45
+		num_of_states = 46
 		}
 	}
 
 	text = {
 		localisation_key = USA_44
 		trigger = {
-		owned_provinces > 44
+		num_of_states = 45
 		}
 	}
 
 	text = {
 		localisation_key = USA_43
 		trigger = {
-		owned_provinces > 43
+		num_of_states = 44
 		}
 	}
 
 	text = {
 		localisation_key = USA_42
 		trigger = {
-		owned_provinces > 42
+		num_of_states = 43
 		}
 	}
 
 	text = {
 		localisation_key = USA_41
 		trigger = {
-		owned_provinces > 41
+		num_of_states = 42
 		}
 	}
 
 	text = {
 		localisation_key = USA_40
 		trigger = {
-		owned_provinces > 40
+		num_of_states = 41
 		}
 	}
 
 	text = {
 		localisation_key = USA_39
 		trigger = {
-		owned_provinces > 39
+		num_of_states = 40
 		}
 	}
 
 	text = {
 		localisation_key = USA_38
 		trigger = {
-		owned_provinces > 38
+		num_of_states = 39
 		}
 	}
 
 	text = {
 		localisation_key = USA_37
 		trigger = {
-		owned_provinces > 37
+		num_of_states = 38
 		}
 	}
 
 	text = {
 		localisation_key = USA_36
 		trigger = {
-		owned_provinces > 36
+		num_of_states = 37
 		}
 	}
 
 	text = {
 		localisation_key = USA_35
 		trigger = {
-		owned_provinces > 35
+		num_of_states = 36
 		}
 	}
 
 	text = {
 		localisation_key = USA_34
 		trigger = {
-		owned_provinces > 34
+		num_of_states = 35
 		}
 	}
 
 	text = {
 		localisation_key = USA_33
 		trigger = {
-		owned_provinces > 33
+		num_of_states = 34
 		}
 	}
 
 	text = {
 		localisation_key = USA_32
 		trigger = {
-		owned_provinces > 32
+		num_of_states = 33
 		}
 	}
 
 	text = {
 		localisation_key = USA_31
 		trigger = {
-		owned_provinces > 31
+		num_of_states = 32
 		}
 	}
 
 	text = {
 		localisation_key = USA_30
 		trigger = {
-		owned_provinces > 30
+		num_of_states = 31
 		}
 	}
 
 	text = {
 		localisation_key = USA_29
 		trigger = {
-		owned_provinces > 29
+		num_of_states = 30
 		}
 	}
 
 	text = {
 		localisation_key = USA_28
 		trigger = {
-		owned_provinces > 28
+		num_of_states = 29
 		}
 	}
 
 	text = {
 		localisation_key = USA_27
 		trigger = {
-		owned_provinces > 27
+		num_of_states = 28
 		}
 	}
 
 	text = {
 		localisation_key = USA_26
 		trigger = {
-		owned_provinces > 26
+		num_of_states = 27
 		}
 	}
 
 	text = {
 		localisation_key = USA_25
 		trigger = {
-		owned_provinces > 25
+		num_of_states = 26
 		}
 	}
 
 	text = {
 		localisation_key = USA_24
 		trigger = {
-		owned_provinces > 24
+		num_of_states = 25
 		}
 	}
 
 	text = {
 		localisation_key = USA_23
 		trigger = {
-		owned_provinces > 23
+		num_of_states = 24
 		}
 	}
 
 	text = {
 		localisation_key = USA_22
 		trigger = {
-		owned_provinces > 22
+		num_of_states = 23
 		}
 	}
 
 	text = {
 		localisation_key = USA_21
 		trigger = {
-		owned_provinces > 21
+		num_of_states = 22
 		}
 	}
 
 	text = {
 		localisation_key = USA_20
 		trigger = {
-		owned_provinces > 20
+		num_of_states = 21
 		}
 	}
 
 	text = {
 		localisation_key = USA_19
 		trigger = {
-		owned_provinces > 19
+		num_of_states = 20
 		}
 	}
 
 	text = {
 		localisation_key = USA_18
 		trigger = {
-		owned_provinces > 18
+		num_of_states = 19
 		}
 	}
 
 	text = {
 		localisation_key = USA_17
 		trigger = {
-		owned_provinces > 17
+		num_of_states = 18
 		}
 	}
 
 	text = {
 		localisation_key = USA_16
 		trigger = {
-		owned_provinces > 16
+		num_of_states = 17
 		}
 	}
 
 	text = {
 		localisation_key = USA_15
 		trigger = {
-		owned_provinces > 15
+		num_of_states = 16
 		}
 	}
 
 	text = {
 		localisation_key = USA_14
 		trigger = {
-		owned_provinces > 14
+		num_of_states = 15
 		}
 	}
 
@@ -8306,6 +7880,7 @@ defined_text = {
 		localisation_key = WLS_black_prince
 		trigger = {
 		dti_ENG_ensign_trigger = yes
+		dti_appanage_trigger = yes
 		dti_plantagenet_trigger = yes
 		dti_discovery_age_3_trigger = yes
 		}
@@ -8315,6 +7890,7 @@ defined_text = {
 		localisation_key = WLS_plantagenet
 		trigger = {
 		dti_ENG_ensign_trigger = yes
+		dti_appanage_trigger = yes
 		dti_plantagenet_trigger = yes
 		}
 	}

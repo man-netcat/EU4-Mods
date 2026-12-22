@@ -265,7 +265,7 @@ ENG: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
 ENG: coa=template_colonial_ensign_cross_canton_three_charges prio=9000 MISSING-RENDER skipped
 ENG: coa=template_colonial_ensign_cross_wide_canton_four_charges prio=9000 MISSING-RENDER skipped
 ENG: coa=template_colonial_ordinary_canton prio=500 MISSING-RENDER skipped
-ENG: coa=ENG_commonwealth prio=20 MISSING-RENDER skipped
+ENG: coa=ENG_commonwealth prio=20 UNMAPPED (undefined coa_def_own_ireland)
 EPI: coa=template_pirate_deaths_head_crossed prio=9500 MISSING-RENDER skipped
 EPI: coa=template_english_colonial_cross_charge_in_canton prio=9000 MISSING-RENDER skipped
 EPI: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
@@ -435,7 +435,7 @@ JUL: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
 JUL: coa=template_colonial_ensign_cross_canton_three_charges prio=9000 MISSING-RENDER skipped
 JUL: coa=template_colonial_ensign_cross_wide_canton_four_charges prio=9000 MISSING-RENDER skipped
 JUL: coa=template_colonial_ordinary_canton prio=500 MISSING-RENDER skipped
-JUL: coa=JUL_berg prio=10 UNMAPPED (or all-unmapped)
+JUL: coa=JUL_berg prio=10 UNMAPPED (never true in EU4)
 MAE: coa=template_pirate_deaths_head_crossed prio=9500 MISSING-RENDER skipped
 MAE: coa=template_english_colonial_cross_charge_in_canton prio=9000 MISSING-RENDER skipped
 MAE: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
@@ -762,13 +762,43 @@ RUS: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
 RUS: coa=template_colonial_ensign_cross_canton_three_charges prio=9000 MISSING-RENDER skipped
 RUS: coa=template_colonial_ensign_cross_wide_canton_four_charges prio=9000 MISSING-RENDER skipped
 RUS: coa=template_colonial_ordinary_canton prio=500 MISSING-RENDER skipped
-RUS: coa=RUS_novgorod_seversk prio=10 MISSING-RENDER skipped
+RUS: coa=RUS_bryansk prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_dmitrov prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_fomin prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_galich_mersky prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_gorodets prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_karachev prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_kashin prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_klin prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_kostroma prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_kozelsk prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_mologa prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_mstislavl prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_murom prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_novgorod_seversk prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_oreshek prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_pronsk prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_rylsk prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_rzhev prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_starodub_klyazma prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_starodub_siverskyi prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_suzdal prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_tarusa prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_toropets prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_trubchevsk prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_uglich prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_vladimir prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_vyatka prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_vyazma prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_yuryev_polsky prio=10 UNMAPPED (never true in EU4)
+RUS: coa=RUS_zubtsov prio=10 UNMAPPED (never true in EU4)
 SAR: coa=template_pirate_deaths_head_crossed prio=9500 MISSING-RENDER skipped
 SAR: coa=template_english_colonial_cross_charge_in_canton prio=9000 MISSING-RENDER skipped
 SAR: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
 SAR: coa=template_colonial_ensign_cross_canton_three_charges prio=9000 MISSING-RENDER skipped
 SAR: coa=template_colonial_ensign_cross_wide_canton_four_charges prio=9000 MISSING-RENDER skipped
 SAR: coa=template_colonial_ordinary_canton prio=500 MISSING-RENDER skipped
+SAR: coa=SAR_arborea prio=10 UNMAPPED (never true in EU4)
 SAV: coa=template_pirate_deaths_head_crossed prio=9500 MISSING-RENDER skipped
 SAV: coa=template_english_colonial_cross_charge_in_canton prio=9000 MISSING-RENDER skipped
 SAV: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
@@ -836,6 +866,30 @@ SPA: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped
 SPA: coa=template_colonial_ensign_cross_canton_three_charges prio=9000 MISSING-RENDER skipped
 SPA: coa=template_colonial_ensign_cross_wide_canton_four_charges prio=9000 MISSING-RENDER skipped
 SPA: coa=template_colonial_ordinary_canton prio=500 MISSING-RENDER skipped
+SPA: coa=SPA_andorra_cross prio=108 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_sicily_portugal_navarre_granada prio=81 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_portugal_navarre_granada prio=79 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_portugal_navarre_granada prio=78 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra prio=77 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_navarre_granada prio=75 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_navarre_granada prio=74 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_sicily_portugal_granada prio=73 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_portugal_granada prio=71 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_portugal_granada prio=70 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_sicily_granada prio=69 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_granada prio=67 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_granada prio=66 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_sicily_portugal_navarre prio=65 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_portugal_navarre prio=63 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_portugal_navarre prio=62 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_sicily_navarre prio=61 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_navarre prio=59 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_navarre prio=58 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_sicily_portugal prio=57 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_aragon_portugal prio=55 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_portugal prio=54 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_simple_aragon_sicily prio=53 UNMAPPED (never true in EU4)
+SPA: coa=SPA_andorra_simple_aragon prio=50 UNMAPPED (never true in EU4)
 STE: coa=template_pirate_deaths_head_crossed prio=9500 MISSING-RENDER skipped
 STE: coa=template_english_colonial_cross_charge_in_canton prio=9000 MISSING-RENDER skipped
 STE: coa=template_colonial_ensign_canton prio=9000 MISSING-RENDER skipped

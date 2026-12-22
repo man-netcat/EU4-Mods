@@ -1,67 +1,40 @@
 """Translate EU5 conditions into EU4 conditions.
 
 translate_trigger() turns one EU5 trigger block into EU4 text, or says which
-part has no EU4 equivalent. The words themselves come from eu5_vocabulary.py.
-"""
-import glob, re
+part has no EU4 equivalent. Each EU5 condition has one small function below,
+registered with @on(<name>, ...). The words themselves (cultures, dynasties,
+reforms ...) come from eu5_vocabulary.py.
 
-from eu4_data import *
-from eu5_data import *
-from eu5_vocabulary import *
+Rules every function follows:
+- nothing is dropped silently: what cannot be said in EU4 raises Unmapped,
+  which removes that OR branch, or the whole text;
+- what is impossible in EU4 is NEVER, not a guess;
+- EU5 ranks are exact, EU4 ranks are "at least": see rank().
+"""
+import functools, glob, re
+
+import eu5_vocabulary as W
+from eu4_data import (EU4_AREAS, EU4_CULTURES, EU4_GAME, EU4_GROUPS, EU4_REFORMS,
+                      EU4_RELIGIONS, LOCATION_PROVINCE)
+from eu5_data import AGE_TRIGGER_YEARS, EU5_GAME, EU5_MOD, SCRIPTED
+from parse_eu5 import parse_file
+from places import areas_in, eu4_places
 from tag_bindings import INV_BOUND
 
+NEVER = "is_year = 9999"
+MAX_DEPTH = 8
+# Conditions translated by something close, not exact (for the reports).
 APPROXIMATIONS = []
+# `save_temporary_scope_as`: scope name -> country, and the country in scope.
 SAVED_SCOPES = {}
 CURRENT_CTAG = [None]
 
-_gfx_culture_map_cache = None
-def gfx_culture_map():
-    """EU5 gfx tag -> sorted EU4 culture list, from EU5 culture-entry
-    `tags = { ..._gfx }` lists mapped culture-by-culture to EU4 cultures
-    (strip _culture suffix, CULTURE_ALIASES, membership in EU4_CULTURES).
-    Returns {} entries for tags with no EU4-mappable culture."""
-    global _gfx_culture_map_cache
-    if _gfx_culture_map_cache is not None:
-        return _gfx_culture_map_cache
-    def brace_body(s, start):
-        d = 0; in_str = False
-        for k in range(start, len(s)):
-            c = s[k]
-            if c == '"': in_str = not in_str
-            elif not in_str:
-                if c == "{": d += 1
-                elif c == "}":
-                    d -= 1
-                    if d == 0: return s[start+1:k]
-        return ""
-    raw = {}
-    for root in (f"{EU5_GAME}/in_game/common/cultures", f"{EU5_MOD}/in_game/common/cultures"):
-        for p in sorted(glob.glob(root + "/*.txt")):
-            try: s = open(p, encoding="utf-8-sig", errors="ignore").read()
-            except OSError: continue
-            s = re.sub(r"(?m)#.*$", "", s)
-            for m in re.finditer(r"(?m)^\s*(?:REPLACE:)?([a-z0-9_]+)\s*=\s*\{", s):
-                body = brace_body(s, s.find("{", m.start()))
-                tm = re.search(r"tags\s*=\s*\{([^}]*)\}", body)
-                if not tm: continue
-                for t in tm.group(1).split():
-                    if t.endswith("_gfx"):
-                        raw.setdefault(t, set()).add(m.group(1))
-    out = {}
-    for tag, cultures in raw.items():
-        mapped = set()
-        for c in cultures:
-            base = c[:-8] if c.endswith("_culture") else c
-            base = CULTURE_ALIASES.get(base, base)
-            if base in EU4_CULTURES: mapped.add(base)
-            elif c in EU4_CULTURES: mapped.add(c)
-        out[tag] = sorted(mapped)
-    _gfx_culture_map_cache = out
-    return out
 
 class Unmapped(Exception):
-    pass
+    """This EU5 condition has no EU4 equivalent."""
 
+
+# ---------------- small helpers ----------------
 def scalar(v):
     return v[0] if isinstance(v, list) and v else v
 
@@ -69,847 +42,655 @@ def as_block(v):
     x = scalar(v)
     return x if isinstance(x, dict) else {}
 
+def word(val):
+    """The value without its type: culture:english -> english."""
+    v = str(scalar(val)).strip('"')
+    return v.split(":", 1)[1] if ":" in v else v
 
-_EU4_CULT_BY_NAME = None
-_EU5_CULT_NAMES = None
+def split_key(key):
+    """parse_eu5 stores `a > b` under the key `a@OP@>`."""
+    k, _, op = key.partition("@OP@")
+    return k, op or None
 
-def _culture_loc_names(paths, restrict=None):
-    out = {}
-    for p in paths:
-        for line in open(p, encoding="utf-8-sig", errors="ignore"):
-            m = re.match(r'\s*([A-Za-z0-9_]+):\d*\s+"((?:[^"\\]|\\.)*)"', line)
-            if m and (restrict is None or m.group(1) in restrict):
-                out.setdefault(m.group(1), m.group(2))
-    return out
+def all_of(conds):
+    if NEVER in conds:
+        return [NEVER]
+    return conds if len(conds) <= 1 else ["AND = { " + " ".join(conds) + " }"]
 
-def _eu4_cultures_by_name():
-    """EU4 culture loc name (casefolded) -> culture id, from EU4 loc."""
-    global _EU4_CULT_BY_NAME
-    if _EU4_CULT_BY_NAME is None:
-        by_id = _culture_loc_names(sorted(glob.glob(f"{EU4_GAME}/localisation/*_l_english.yml")), EU4_CULTURES)
-        _EU4_CULT_BY_NAME = {}
-        for cid in sorted(by_id):
-            _EU4_CULT_BY_NAME.setdefault(by_id[cid].casefold(), cid)
-    return _EU4_CULT_BY_NAME
+def any_of(conds):
+    conds = [c for c in conds if c != NEVER] or [NEVER]
+    return conds[0] if len(conds) == 1 else "OR = { " + " ".join(conds) + " }"
 
-def _eu5_culture_names():
-    """EU5 culture id -> loc name, from EU5 (+1444 mod) loc."""
-    global _EU5_CULT_NAMES
-    if _EU5_CULT_NAMES is None:
-        paths = sorted(glob.glob(f"{EU5_GAME}/main_menu/localization/english/*.yml")) \
-            + sorted(glob.glob(f"{EU5_MOD}/main_menu/localization/english/*.yml"))
-        _EU5_CULT_NAMES = _culture_loc_names(paths)
-    return _EU5_CULT_NAMES
+def negate(conds):
+    """NOT (all conds); a double negation cancels out."""
+    if not conds:  # always true
+        return [NEVER]
+    inner, = all_of(conds)
+    if inner == NEVER:
+        return []
+    m = re.fullmatch(r"NOT = \{ (\w+ = \S+) \}", inner)
+    return [m[1]] if m else ["NOT = { " + inner + " }"]
 
-def _map_eu5_culture(name):
-    """EU5 culture id -> EU4 culture id by alias/exact match, else by
-    loc-name equality (EU5 nogai \"Nogai\" <-> EU4 nogaybak \"Nogai\").
-    No per-culture rules: the mapping is derived from both games' loc."""
-    base = name[:-8] if name.endswith("_culture") else name
-    if base in CULTURE_ALIASES and CULTURE_ALIASES[base] in EU4_CULTURES:
-        return CULTURE_ALIASES[base]
-    if name in EU4_CULTURES: return name
-    if base in EU4_CULTURES: return base
-    ename = _eu5_culture_names().get(base) or _eu5_culture_names().get(name)
-    if ename:
-        hit = _eu4_cultures_by_name().get(ename.casefold())
-        if hit: return hit
-    return None
+def yes_no(conds, val):
+    """conds, or their negation for `condition = no`."""
+    return conds if str(scalar(val)) != "no" else negate(conds)
 
-# EU5 countries with no EU4 counterpart whose code is another country in EU4:
-# Arborea/Arabia, Hansca/Gaeldom, Kashin/Yarkand, Klin/Keladi, Pronsk/Perak,
-# Tarusa/Transoxiana. A condition on one of them is always false.
-FOREIGN_CODES = {"ARB", "HSC", "KAS", "KLN", "PRK", "TRS"}
+def rank(tier, highest=None):
+    """EU5 rank_x is exactly that rank; EU4 government_rank is at least it.
+    With `highest`, any rank from tier to highest."""
+    top = tier if highest is None else highest
+    out = [f"government_rank = {tier}"] if tier else []
+    return out + ([f"NOT = {{ government_rank = {top + 1} }}"] if top < 3 else [])
 
-def _tag_leaves(x, kind="tag"):
-    """EU4 leaf conds for an EU5 tag code (remapped via INV_BOUND).
-    A leading "@EU4@" marks an already-EU4 tag: emit it verbatim
-    (used by the name porter for per-tag generated texts)."""
-    if x.startswith("@EU4@"):
-        return [f"{kind} = {x[5:]}"]
-    mapped = INV_BOUND.get(x)
-    if not mapped and x in FOREIGN_CODES:
-        return ["is_year = 9999"]
-    if not mapped or mapped == [x]:
-        return [f"{kind} = {x}"]
-    if len(mapped) == 1:
-        return [f"{kind} = {mapped[0]}"]
-    return ["OR = { " + " ".join(f"{kind} = {t}" for t in mapped) + " }"]
+def join_ranks(branches):
+    """OR branches with neighbouring exact ranks as one range of ranks."""
+    exact = {all_of(rank(t))[0]: t for t in range(4)}
+    tiers = sorted({exact[b] for b in branches if b in exact})
+    if len(tiers) < 2 or tiers != list(range(tiers[0], tiers[-1] + 1)):
+        return branches
+    joined = all_of(rank(tiers[0], tiers[-1])) or ["always = yes"]
+    first = next(i for i, b in enumerate(branches) if b in exact)
+    return branches[:first] + joined + [b for b in branches[first:] if b not in exact]
 
-def translate_block(node, depth=0, seen=None):
-    """node: OrderedDict EU5 -> list of EU4 condition strings (AND semantics). Raises Unmapped."""
-    if seen is None: seen = set()
-    if depth > 8: raise Unmapped("depth")
+
+class Scope:
+    """Where a condition stands: nesting depth and the scripted triggers
+    that are being expanded."""
+    def __init__(self, depth=0, seen=frozenset()):
+        self.depth, self.seen = depth, seen
+
+    def block(self, node, inside=None):
+        """EU4 conditions of a nested EU5 block (AND semantics)."""
+        return translate_block(node, self.depth + 1, self.seen | ({inside} if inside else set()))
+
+
+HANDLERS = {}
+
+def on(*keys):
+    def register(fn):
+        for k in keys:
+            HANDLERS[k] = fn
+        return fn
+    return register
+
+
+def within(scope, conds):
+    """EU4 `scope = { conds }`; false when a condition inside is."""
+    return [NEVER] if NEVER in conds else [f"{scope} = {{ " + " ".join(conds) + " }"]
+
+def translate_block(node, depth=0, seen=frozenset()):
+    if depth > MAX_DEPTH:
+        raise Unmapped("depth")
     out = []
     for key, vals in node.items():
-        op = None
-        k = key
-        if "@OP@" in key:
-            k, op = key.split("@OP@", 1)
+        k, op = split_key(key)
         for val in vals:
-            out.extend(translate_cond(k, op, val, depth, seen))
+            out += translate_cond(k, op, val, depth, seen)
     return out
 
-def wrap_not(conds, negate):
-    if not negate: return conds
-    # EU5 NOT rank_county (via scripted =no) == duchy-or-higher == EU4 >=1.
-    if conds == ["government_rank = 0"]: return ["government_rank = 1"]
-    if not conds: return []
-    if len(conds) == 1: return [f"NOT = {{ {conds[0]} }}"]
-    return ["NOT = { " + " ".join(conds) + " }"]
-
-def group_and(conds):
-    if len(conds) <= 1: return conds
-    return ["AND = { " + " ".join(conds) + " }"]
-
-def translate_cond(key, op, val, depth, seen):
-    # logic blocks
-    if key in ("AND", "OR", "NAND", "NOR", "NOT") and isinstance(val, dict):
-        # ANJ distinguishes both houses. The general dynasty mapping
-        # collapses Valois-Anjou into Valois for vanilla countries.
-        if key == "OR" and val == {"coa_def_valois_dynasty_trigger": ["yes"],
-                                  "coa_def_valois_anjou_dynasty_trigger": ["yes"]}:
-            return ['OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }']
-        if key == "OR":
-            # Per-branch sentinel: an unmapped OR child becomes always-false
-            # (is_year>=9999) instead of dropping the whole text (e.g.
-            # lordship's Wales branch, adjective_rank's pop/clan branches).
-            try:
-                inner = translate_block(val, depth+1, seen)
-            except Unmapped:
-                inner = []
-                for k2, vals2 in val.items():
-                    op2 = None; kk2 = k2
-                    if "@OP@" in k2:
-                        kk2, op2 = k2.split("@OP@", 1)
-                    for v2 in vals2:
-                        try:
-                            inner.extend(translate_cond(kk2, op2, v2, depth+1, seen))
-                        except Unmapped:
-                            inner.append("is_year = 9999")
-            if inner and all(x == "is_year = 9999" for x in inner):
-                raise Unmapped("or all-unmapped")
-            return [f"{key} = {{ " + " ".join(inner) + " }"]
-        inner = translate_block(val, depth+1, seen)
-        # EU4 government_rank is a >= threshold: NOT(rank>=0) is always
-        # false. EU5 NOT rank_county means duchy-or-higher -> rank>=1.
-        if key in ("NOT", "not") and inner == ["government_rank = 0"]:
-            return ["government_rank = 1"]
-        if key == "NOT" and not inner: return []
-        if key == "AND": return ["AND = { " + " ".join(inner) + " }"] if len(inner) != 1 else inner
-        if key == "NOT": return ["NOT = { " + " ".join(inner) + " }"]
-        # NAND/NOR: unmapped children raise (sentinel would invert wrongly)
-        return [f"{key} = {{ " + " ".join(inner) + " }"]
-    if key in ("or", "and", "not"):
-        if key == "or" and isinstance(val, dict):
-            try:
-                inner = translate_block(val, depth+1, seen)
-            except Unmapped:
-                inner = []
-                for k2, vals2 in val.items():
-                    op2 = None; kk2 = k2
-                    if "@OP@" in k2:
-                        kk2, op2 = k2.split("@OP@", 1)
-                    for v2 in vals2:
-                        try:
-                            inner.extend(translate_cond(kk2, op2, v2, depth+1, seen))
-                        except Unmapped:
-                            inner.append("is_year = 9999")
-            if inner and all(x == "is_year = 9999" for x in inner):
-                raise Unmapped("or all-unmapped")
-            return [f"OR = {{ " + " ".join(inner) + " }"]
-        inner = translate_block(val, depth+1, seen) if isinstance(val, dict) else []
-        if key == "not" and inner == ["government_rank = 0"]:
-            return ["government_rank = 1"]
-        if key == "not" and not inner: return []
-        kk = {"or": "OR", "and": "AND", "not": "NOT"}[key]
-        return [f"{kk} = {{ " + " ".join(inner) + " }"]
-    # scripted coa_def calls
-    if key.startswith("coa_def_") or key.startswith("coa_"):
-        base = key
-        truthy = not (isinstance(val, str) and val == "no")
-        if base in AGE_TRIGGER_YEARS and AGE_TRIGGER_YEARS[base]:
-            leaf = f"is_year = {AGE_TRIGGER_YEARS[base]}"
-            return [leaf] if truthy else wrap_not([leaf], True)
-        if base == "coa_def_aragon_dynasty_trigger":
-            # EU5's list (Barcelona/Fadrique/Urgell) omits Trastámara,
-            # yet both 1444 setups seat Trastámara rulers: Alfonso V in
-            # Naples, Juan II in Navarre. EU4's NAV ruler is Juan II
-            # "de Trastámara", so NAV_aragon can only fire in EU4 if
-            # Trastámara is included here.
-            _or = ('OR = { ' + " ".join(_dynasty_cond(d) for d in
-                   ("d'Aragó", "Fadrique", "Urgell", "de Trastámara")) + ' }')
-            return [_or] if truthy else wrap_not([_or], True)
-        if base in ("coa_def_wittelsbach_dynasty_trigger",
-                    "coa_def_wittelsbach_palatinate_dynasty_trigger"):
-            # Kalmar PU: SWE/NOR juniors share DEN's Wittelsbach monarch in
-            # EU5 (own ruler), but in EU4 they have no monarch block of
-            # their own at 1444, so the senior partner's dynasty must count.
-            _or = ('OR = { ' + _dynasty_cond("von Wittelsbach") +
-                   ' overlord = { dynasty = "von Wittelsbach" } }')
-            return [_or] if truthy else wrap_not([_or], True)
-        # Manual definitions for coa_def triggers that EU5/EU5-1444
-        # leave undefined (their own bug list flags these): give them
-        # the obvious EU4 equivalents so the variants can actually fire.
-        _MANUAL_COA = {
-            "coa_def_spanish_cross_trigger": _dynasty_cond("von Habsburg"),
-            "coa_def_SPA_is_monarchy_trigger": "exists = SPA",
-            "coa_def_danish_trigger": "primary_culture = danish",
-            "coa_def_swedish_trigger": "primary_culture = swedish",
-            "coa_def_norwegian_trigger": "primary_culture = norwegian",
-            "coa_def_SKE_trigger": ("AND = { primary_culture = danish "
-                                    "any_owned_province = { area = skaneland_area } }"),
-            "coa_def_own_ireland": ("OR = { any_owned_province = { area = leinster_area } "
-                                    "any_owned_province = { area = ulster_area } "
-                                    "any_owned_province = { area = munster_area } "
-                                    "any_owned_province = { area = connacht_area } }"),
-        }
-        if base in _MANUAL_COA:
-            _m = _MANUAL_COA[base]
-            return [_m] if truthy else wrap_not([_m], True)
-        # *_or_higher: EU5 defines these as NOT exact-lower-tier(s); with
-        # EU4's >= threshold semantics the exact-tier approximation
-        # (>=k for tier k) makes kingdom_or_higher expand to the
-        # contradiction rank>=1 AND NOT rank>=1. Map directly to >=k.
-        if base in ("coa_def_county_or_higher_trigger",
-                    "coa_def_duchy_or_higher_trigger",
-                    "coa_def_kingdom_or_higher_trigger",
-                    "coa_def_empire_or_higher_trigger"):
-            _k = {"coa_def_county_or_higher_trigger": 0,
-                  "coa_def_duchy_or_higher_trigger": 1,
-                  "coa_def_kingdom_or_higher_trigger": 2,
-                  "coa_def_empire_or_higher_trigger": 3}[base]
-            if _k == 0:
-                return [] if truthy else ["is_year = 9999"]
-            _leaf = f"government_rank = {_k}"
-            return [_leaf] if truthy else wrap_not([_leaf], True)
-        if base in seen: raise Unmapped(f"cycle {base}")
-        if base not in SCRIPTED: raise Unmapped(f"undefined {base}")
-        inner = translate_block(as_block(SCRIPTED[base]), depth+1, seen | {base})
-        if truthy: return group_and(inner)
-        return wrap_not(group_and(inner), True)
-    # scopes
-    if key == "scope:actor" or key == "scope:root":
-        if not isinstance(val, dict): raise Unmapped(key)
-        return group_and(translate_block(val, depth+1, seen))
-    if key == "scope:overlord" and isinstance(val, dict):
-        inner = translate_block(val, depth+1, seen)
-        return ["overlord = { " + " ".join(inner) + " }"]
-    if key == "scope:overlord" and isinstance(val, str) and val.startswith("scope:"):
-        ref = val[6:]
-        if ref in SAVED_SCOPES:
-            return [f"overlord = {{ tag = {SAVED_SCOPES[ref]} }}"]
-        raise Unmapped(f"scope:overlord = {val}")
-    if key in ("scope:actor.ruler.dynasty", "ruler.dynasty") or key.endswith(".dynasty"):
-        if isinstance(val, str) and val.startswith("dynasty:"):
-            dkey = val.split(":", 1)[1].split("@OP@")[0]
-            name = DYNASTY_MAP.get(dkey)
-            if not name: raise Unmapped(f"dynasty {dkey}")
-            return [f'dynasty = "{name}"']
-        return translate_dynasty_block(val)
-    if key in ("is_female", "is_subject", "has_heir"):
-        return [f"{key} = {scalar(val)}"]
-    if key == "has_variable":
-        # EU5-internal variables are never set in EU4: condition is always
-        # false here. Sentinel: EU4 is_year is a >= threshold, so 9999 is
-        # always false (NOT wraps it to always-true, correct for
-        # NOT has_variable; OR branches simply never take this path).
-        # Two named variables have direct EU4 equivalents:
-        _vn = str(scalar(val))
-        if _vn == "has_had_war_of_the_roses_disaster":
-            return ["is_year = 1455"]
-        if _vn == "hab_imperial_flag":
-            _y = AGE_TRIGGER_YEARS.get("coa_def_revolutions_age_6_trigger") or 1715
-            return [f"AND = {{ is_emperor = yes is_year = {_y} }}"]
-        return ["is_year = 9999"]
-    if key == "dynasty" and isinstance(val, dict):
-        return translate_dynasty_block(val)
-    # --- reachability fixes for EU5-only trigger shapes ---
-    if key == "this":
-        _tv = str(scalar(val))
-        if _tv.startswith("religion:"):
-            _rn = _tv.split(":", 1)[1]
-            if _rn in EU4_RELIGIONS: return [f"religion = {_rn}"]
-            raise Unmapped(f"religion {_rn}")
-        if _tv.startswith("culture:"):
-            _cn = _tv.split(":", 1)[1]
-            _mapped = _map_eu5_culture(_cn)
-            if _mapped: return [f"primary_culture = {_mapped}"]
-            raise Unmapped(f"culture {_cn}")
-        if _tv.startswith("c:"):
-            return _tag_leaves(_tv[2:], "tag")
-        if _tv.startswith("country_rank:"):
-            _rk = _tv.split(":", 1)[1]
-            if _rk in RANK_MAP: return [f"government_rank = {RANK_MAP[_rk]}"]
-            raise Unmapped(f"rank {_rk}")
-        raise Unmapped(f"this {_tv}")
+def translate_cond(key, op, val, depth=0, seen=frozenset()):
+    at = Scope(depth, seen)
+    if key.startswith("coa_"):
+        return scripted(key, val, at)
+    if key in HANDLERS:
+        return HANDLERS[key](val, op, at)
+    if re.fullmatch(r"c:[A-Z]{3}", key):
+        return in_country(key[2:], val, at)
+    if key.endswith(".dynasty"):
+        return ruler_dynasty(val, op, at)
     if key.endswith("ruler.culture"):
-        _cv = str(scalar(val))
-        _cn = _cv.split(":", 1)[1] if ":" in _cv else _cv
-        _mapped = _map_eu5_culture(_cn)
-        if _mapped: return [f"primary_culture = {_mapped}"]
-        raise Unmapped(f"ruler culture {_cn}")
-    if key in ("is_regent", "has_regent"):
-        return [f"has_regency = {scalar(val)}"]
-    if key == "any_area_with_core" and isinstance(val, dict):
-        for _k, _v in val.items():
-            if _k.startswith("count"):
-                _op = _k.split("@OP@", 1)[1] if "@OP@" in _k else ">"
-                _n = int(str(scalar(_v[0] if isinstance(_v, list) else _v)))
-                return [f"owned_provinces {_op} {_n}"]
-        raise Unmapped("any_area_with_core non-count form")
-    if key == "any_overlord_or_above":
-        _vv = str(scalar(val))
-        return ["is_subject = yes"] if _vv != "no" else ["NOT = { is_subject = yes }"]
-    if key == "has_special_status_in_international_organization":
-        _vv = str(scalar(val))
-        return ["is_elector = yes"] if _vv != "no" else ["NOT = { is_elector = yes }"]
-    if key == "is_country_religion_pagan":
-        _vv = str(scalar(val))
-        _leaf = "religion_group = pagan"
-        return [_leaf] if _vv != "no" else wrap_not([_leaf], True)
-    if key == "own_entire_area":
-        _av = val
-        if isinstance(_av, dict):
-            _av = scalar(_av.get("area", [None])[0]) if _av.get("area") else None
-        _an = str(scalar(_av)) if _av is not None else ""
-        _an = _an.split(":", 1)[1] if ":" in _an else _an
-        _provs = None
-        if _an == "pomerania_area":
-            # EU4 has no pomerania/pomerelia area with provinces
-            # (pomerelia_area is empty in area.txt); Pomerania coats
-            # Vorpommern + West Prussia areas.
-            _provs = set()
-            for _sub in ("vorpommern_area", "west_prussia_area"):
-                _provs |= area_provinces().get(_sub, set())
-        else:
-            _provs = area_provinces().get(_an)
-        if not _provs: raise Unmapped(f"own_entire_area {_an}")
-        return group_and([f"owns = {_p}" for _p in sorted(_provs)])
-    if key == "capital":
-        if isinstance(val, dict) and val.get("continent"):
-            _cont = str(scalar(val["continent"][0] if isinstance(val["continent"], list) else val["continent"]))
-            _cont = _cont.split(":", 1)[1] if ":" in _cont else _cont
-            return [f"capital_scope = {{ continent = {_cont} }}"]
-        if isinstance(val, dict) and val.get("sub_continent"):
-            _sub = str(scalar(val["sub_continent"][0] if isinstance(val["sub_continent"], list) else val["sub_continent"]))
-            _sub = _sub.split(":", 1)[1] if ":" in _sub else _sub
-            if _sub.endswith("_africa"):
-                return ["capital_scope = { continent = africa }"]
-            if "america" in _sub:
-                return ["capital_scope = { continent = america }"]
-            raise Unmapped(f"capital sub_continent {_sub}")
-        if isinstance(val, dict) and val.get("OR"):
-            _conts = []
-            for _blk in val["OR"]:
-                _b = _blk if isinstance(_blk, dict) else {}
-                _sv = _b.get("sub_continent") or _b.get("continent")
-                if not _sv: raise Unmapped("capital OR non-continent branch")
-                _sn = str(scalar(_sv[0] if isinstance(_sv, list) else _sv))
-                _sn = _sn.split(":", 1)[1] if ":" in _sn else _sn
-                _conts.append("africa" if _sn.endswith("_africa") else
-                              "america" if "america" in _sn else _sn)
-            _uniq = sorted(set(_conts))
-            if len(_uniq) == 1:
-                return [f"capital_scope = {{ continent = {_uniq[0]} }}"]
-            return ["OR = { " + " ".join(f"capital_scope = {{ continent = {_c} }}" for _c in _uniq) + " }"]
-        _cv = val
-        if isinstance(_cv, dict):
-            _cv = scalar((_cv.get("location") or _cv.get("province_id") or [None])[0])
-        _cs = str(scalar(_cv)) if _cv is not None else ""
-        if _cs.startswith("location:"): _cs = _cs.split(":", 1)[1]
-        _pid = LOC2PROV_REV.get(_cs) or LOC_ALIASES.get(_cs)
-        if _pid is None and _cs.isdigit(): _pid = int(_cs)
-        if _pid is None: raise Unmapped(f"capital {_cs}")
-        return [f"capital = {_pid}"]
+        return culture_is(word(val), "ruler culture")
+    if key.endswith(".language"):
+        return [language_expr(word(val))]
     if key.startswith("scope:"):
-        raise Unmapped(key)
-    # owns
-    if key == "owns":
-        return [translate_owns(val)]
-    if key in ("any_subject_or_below", "any_subject"):
-        # { this = c:TAG }: the subject is that specific country. In
-        # EU4 that is any_subject_country tag check (dead when the EU5
-        # tag has no EU4 counterpart, e.g. MVA Moravia: EU4 has no MVA
-        # country tag, so the clause correctly never fires in-engine).
-        if isinstance(val, dict) and list(val.keys()) == ["this"]:
-            _tv = str(scalar(val["this"][0]))
-            _tagv = _tv[2:] if _tv.startswith("c:") else _tv
-            return ["any_subject_country = { " + " ".join(_tag_leaves(_tagv)) + " }"]
-        inner = translate_block(val, depth+1, seen)
-        return ["any_subject_country = { " + " ".join(inner) + " }"]
-    if key == "any_union_partner":
-        inner = translate_block(val, depth+1, seen)
-        return ["any_subject_country = { is_subject_of_type = personal_union " + " ".join(inner) + " }"]
-    if key == "in_union_with":
-        # A named crown partner can be either side of an EU4 personal union.
-        # EU5 unions can have multiple peers. Keep the two direct relationships.
-        if not isinstance(val, str) or not re.fullmatch(r"c:[A-Z0-9]{3}", val):
-            raise Unmapped(f"in_union_with {val}")
-        junior, = _tag_leaves(val[2:], "junior_union_with")
-        partner, = _tag_leaves(val[2:])
-        return [f"OR = {{ {junior} any_subject_country = {{ {partner} is_subject_of_type = personal_union }} }}"]
-    if key == "country_exists":
-        v = str(scalar(val))
-        return _tag_leaves(v[2:] if v.startswith("c:") else v, "exists")
-    if key == "has_or_had_tag":
-        v = str(scalar(val))
-        return _tag_leaves(v[2:] if v.startswith("c:") else v, "was_tag")
-    if key == "save_temporary_scope_as":
-        if CURRENT_CTAG[0]:
-            SAVED_SCOPES[str(scalar(val))] = CURRENT_CTAG[0]
-        return []
-    if key.startswith("scope:") and key not in ("scope:actor", "scope:root", "scope:overlord") and isinstance(val, dict):
-        ref = key[6:].split("@OP@")[0]
-        if ref in SAVED_SCOPES:
-            inner = translate_block(val, depth+1, seen)
-            saved = SAVED_SCOPES[ref]
-            return [f"{saved} = {{ " + " ".join(inner) + " }"] if inner else [f"exists = {saved}"]
-        raise Unmapped(key)
-    if key == "scope:overlord" and isinstance(val, str) and val.startswith("scope:"):
-        ref = val[6:]
-        if ref in SAVED_SCOPES:
-            return [f"overlord = {{ tag = {SAVED_SCOPES[ref]} }}"]
-        raise Unmapped(f"scope:overlord = {val}")
-    if re.match(r"^c:[A-Z]{3}$", key):
-        prev = CURRENT_CTAG[0]
-        CURRENT_CTAG[0] = key[2:]
-        try:
-            inner = translate_block(val, depth+1, seen)
-        finally:
-            CURRENT_CTAG[0] = prev
-        if not inner:
-            return [f"exists = {key[2:]}"]
-        return [f"{key[2:]} = {{ " + " ".join(inner) + " }"]
-    if key == "any_area_with_core":
-        # EU5 iterator: { count > N } means at least N+1 matching areas.
-        # Approximate with total province count (EU4 num_of_provinces),
-        # keeping any geography conditions as an additional owned check.
-        conds = []
-        for subk, subv in (val.items() if isinstance(val, dict) else []):
-            sk = subk.split("@OP@")[0]
-            sop = subk.split("@OP@", 1)[1] if "@OP@" in subk else "="
-            if sk == "count":
-                # EU4 defined_text parser rejects num_of_provinces (verified
-                # in error.log): area-count conditions are not expressible.
-                # Skip the entry (-> fallback flag) instead of emitting an
-                # unknown trigger the engine would ignore.
-                raise Unmapped("any_area_with_core count")
-            else:
-                inner = translate_province_block({subk: subv}, depth, seen)
-                conds.append("any_owned_province = { " + " ".join(inner) + " }")
-        if not conds: raise Unmapped("any_area_with_core empty")
-        return conds
-    if key in ("any_owned_location", "any_core_location"):
-        inner = translate_province_block(val, depth, seen)
-        APPROXIMATIONS.append(key)
-        return ["any_owned_province = { " + " ".join(inner) + " }"]
-    if key == "is_leader_of_international_organization":
-        APPROXIMATIONS.append(key)
-        # Emperor of China (middle kingdom) in EU4 = celestial_empire reform
-        # holder (MNG/QNG); other orgs keep the HRE-emperor approximation.
-        if "middle_kingdom" in str(scalar(val)):
-            return ["has_reform = celestial_empire"]
-        return ["is_emperor = yes"]
-    if key == "is_member_of_international_organization":
-        _io = str(scalar(val)).split(":", 1)[-1]
-        if _io not in INTERNATIONAL_ORGANIZATIONS:
-            raise Unmapped(f"{key} {_io}")
-        if _io != "hre":
-            APPROXIMATIONS.append(f"{key} {_io}")
-        return [INTERNATIONAL_ORGANIZATIONS[_io]]
-    if key == "exists":
-        v = scalar(val)
-        if isinstance(v, str) and v == "scope:overlord":
-            # coa_def_ensign_trigger: exists-check is redundant next to the
-            # scope:overlord = scope:custom_overlord assertion that follows.
-            return []
-        if isinstance(v, str) and "middle_kingdom" in v:
-            return ["has_reform = celestial_empire"]
-        if isinstance(v, str) and v.startswith("scope:"):
-            raise Unmapped(f"exists {v}")
-        if isinstance(v, str) and v.startswith("c:") and re.match(r"^c:[A-Z]{3}$", v):
-            return _tag_leaves(v[2:], "exists")
-        if isinstance(v, str) and v.startswith("dynasty:"):
-            # Dynasty-existence gate: implied by the adjacent
-            # ruler/heir dynasty clauses (e.g. KOR JOE Yi trigger).
-            return []
-        if v in ("religion", "culture", "yes"): return []
-        if re.match(r"^[A-Z]{3}$", str(v)): return _tag_leaves(str(v), "exists")
-        raise Unmapped(f"exists={v}")
-    if key == "culture":
-        if isinstance(val, dict):
-            return translate_block(val, depth+1, seen)
-        v = str(scalar(val))
-        name = v.split(":", 1)[1] if ":" in v else v
-        # EU5 culture -> EU4 culture renames (EU4 spellings differ):
-        # portuguese_culture -> portugese, castilian -> castillian.
-        # Without these, EU5 texts keyed on them (POR dukedom rank,
-        # SPA purple tricolor) were dropped as unmapped. (high_alemannic
-        # -> swiss deliberately NOT aliased: it resurrects county-canton
-        # rank texts that mis-title TTL in the offline simulator.)
-        # (CULTURE_ALIASES defined at module level.)
-        _mapped = _map_eu5_culture(name)
-        if _mapped: return [f"primary_culture = {_mapped}"]
-        raise Unmapped(f"culture {name}")
-    if key == "has_culture_group":
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        return [group_expr(name)]
-    if key in ("court_language", "language"):
-        # EU4 has no court language: approximate with primary culture's
-        # language (same culture list as culture.language).
-        APPROXIMATIONS.append(key)
-        if isinstance(val, dict):
-            # { language_family ?= language_family:chinese_language_family }
-            def _find_fam(node):
-                if isinstance(node, dict):
-                    for kk, vv in node.items():
-                        if "language_family" in kk:
-                            return str(scalar(vv[0])) if isinstance(vv, list) and vv else None
-                        r = _find_fam(vv)
-                        if r is not None: return r
-                elif isinstance(node, list):
-                    for vv in node:
-                        r = _find_fam(vv)
-                        if r is not None: return r
-                return None
-            fam = _find_fam(val)
-            if fam:
-                base = fam.split(":", 1)[1] if ":" in fam else fam
-                base = base[:-len("_language_family")] if base.endswith("_language_family") else base
-                for cand in (base, base + "_language", fam):
-                    if cand in LANGUAGE_CULTURES:
-                        return [language_expr(cand, depth, seen)]
-            raise Unmapped(f"language_family {fam}")
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        return [language_expr(name, depth, seen)]
-    if key == "culture.language" or key.endswith(".language"):
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        return [language_expr(name, depth, seen)]
-    if key == "religion.group":
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        g = RELIGION_GROUP_MAP.get(name)
-        if g: return [f"religion_group = {g}"]
-        raise Unmapped(f"religion.group {name}")
-    if key == "religion":
-        if isinstance(val, dict) and "this" in val:
-            return translate_cond("this", op, scalar(val["this"]), depth, seen)
-        if isinstance(val, list):
-            _leaves = []
-            for _x in val:
-                _leaves.extend(translate_cond("religion", op, _x, depth, seen))
-            return ["OR = { " + " ".join(_leaves) + " }"] if len(_leaves) > 1 else _leaves
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        if name in EU4_RELIGIONS: return [f"religion = {name}"]
-        raise Unmapped(f"religion {name}")
-    if key == "government_type":
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        if name in GOV_TYPE_MAP:
-            kk, vv = GOV_TYPE_MAP[name]; return [f"{kk} = {vv}"]
-        raise Unmapped(f"govtype {name}")
-    if key == "country_rank":
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        if name in RANK_MAP: return [f"government_rank = {RANK_MAP[name]}"]
-        raise Unmapped(f"rank {name}")
-    if key == "country_rank_is_county":
-        # EU5 exact county tier; EU4 government_rank is >= threshold, so
-        # exact county == NOT government_rank>=1 (rank field 0).
-        return ["NOT = { government_rank = 1 }"] if not (isinstance(val, str) and val == "no") else ["government_rank = 1"]
-    if key == "country_rank_is_duchy":
-        return ["government_rank = 1"]
-    if key == "country_rank_is_kingdom":
-        return ["government_rank = 2"]
-    if key == "country_rank_is_empire":
-        return ["government_rank = 3"]
-    if key == "has_reform":
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        if name in EU4_REFORMS: return [f"has_reform = {name}"]
-        if name in REFORM_APPROX:
-            APPROXIMATIONS.append(f"reform {name}")
-            return [REFORM_APPROX[name]]
-        # EU5 flavor reforms with no EU4 counterpart: the EU4 tags
-        # whose EU5-1444 setup countries hold the reform (margraviate/
-        # landgraviate county flavor titles, Frisian Freedom).
-        _REFORM_TAGS = {
-            "margraviate": ["BAD", "BRA", "LDB", "MEI", "MFA", "MVA", "SZO", "SAX", "SOR", "VYB"],
-            "landgraviate": ["HES", "LEU", "THU"],
-            "frisian_freedom_reform": ["FRI"],
-        }
-        if name in _REFORM_TAGS:
-            _leaves = []
-            for _t in _REFORM_TAGS[name]:
-                _leaves.extend(_tag_leaves(_t, "tag"))
-            return _leaves if len(_leaves) == 1 else ["OR = { " + " ".join(_leaves) + " }"]
-        raise Unmapped(f"reform {name}")
-    if key == "current_age":
-        # EU5 age triggers use exact-age semantics (NOT age1/age2 for >=3).
-        # age1/age2 never occur in EU4's timeframe: sentinel false condition
-        # (NOT wraps it to always-true, matching EU5 NOT age1/age2).
-        v = str(scalar(val)); name = v.split(":", 1)[1] if ":" in v else v
-        if name in AGE_EXACT:
-            exact = AGE_EXACT[name]
-            if exact is None: return ["is_year = 1"]
-            return [f"current_age = {exact}"]
-        raise Unmapped(f"age {name}")
-    if key == "current_date":
-        v = str(scalar(val))
-        year = v.split(".")[0]
-        if op in (">", ">=", "="): return [f"is_year = {year}"]
-        if op == "<": return [f"NOT = {{ is_year = {year} }}"]
-        raise Unmapped(f"date op {op}")
-    if key == "at_war":
-        return [f"is_at_war = {scalar(val)}"]
-    if key == "is_subject_type":
-        v = str(scalar(val))
-        if v in SUBJECT_TYPE_MAP: return [SUBJECT_TYPE_MAP[v]]
-        if v == "appanage": return []
-        raise Unmapped(f"subject_type {v}")
-    if key == "tag":
-        return _tag_leaves(str(scalar(val)).strip('"'), "tag")
-    if key == "dynasty":
-        raise Unmapped("dynasty bare")
-    if key == "ruler" and isinstance(val, dict):
-        conds = []
-        for subk, subv in val.items():
-            sk = subk.split("@OP@")[0]
-            if sk == "dynasty":
-                conds.extend(translate_dynasty_block(scalar(subv)))
-            else:
-                # other ruler attributes: flatten to country scope (EU4
-                # triggers like is_female evaluate the ruler in country scope)
-                conds.extend(translate_block({subk: subv}, depth+1, seen))
-        return group_and(conds)
-    if key.startswith("heir"):
-        raise Unmapped(key)
-    if key in ("has_regent", "regency_type", "is_rebel_country"):
-        raise Unmapped(key)
-    if key == "capital":
-        if isinstance(val, dict):
-            inner = translate_province_block(val, depth, seen)
-            return ["capital_scope = { " + " ".join(inner) + " }"]
-        v = str(scalar(val))
-        if v.startswith("location:"):
-            loc = v.split(":", 1)[1]
-            pid = LOC2PROV_REV.get(loc) or LOC_ALIASES.get(loc)
-            if pid is None: raise Unmapped(f"capital location {loc}")
-            return [f"capital_scope = {{ province_id = {pid} }}"]
-        if v.startswith("area:"):
-            return [f"capital_scope = {{ area = {v.split(':',1)[1]} }}"]
-        if v.startswith("region:"):
-            return [f"capital_scope = {{ region = {v.split(':',1)[1]} }}"]
-        if v.startswith("sub_continent:"):
-            return [f"capital_scope = {{ superregion = {v.split(':',1)[1]} }}"]
-        raise Unmapped(f"capital {v}")
-    if key == "has_ruler":
-        APPROXIMATIONS.append("has_ruler")
-        return []
-    if key in ("any_primary_or_accepted_culture", "any_primary_culture"):
-        APPROXIMATIONS.append(key)
-        return translate_block(val, depth+1, seen)
-    if key == "has_core":
-        v = str(scalar(val))
-        if v.startswith("location:"):
-            loc = v.split(":", 1)[1]
-            pid = LOC2PROV_REV.get(loc) or LOC_ALIASES.get(loc)
-            if pid is None: raise Unmapped(f"has_core {loc}")
-            # EU4 parser rejects has_core_on in defined_text (error.log);
-            # province-scope is_core = ROOT (core of actor) is equivalent.
-            return [f"any_owned_province = {{ province_id = {pid} is_core = ROOT }}"]
-        raise Unmapped(f"has_core {v}")
-    if key == "has_game_rule":
-        raise Unmapped("game_rule")
-    if key in ("scope_type",):
-        v = scalar(val)
-        if v == "country": return []
-        raise Unmapped(f"scope_type {v}")
-    if key == "gfx_culture_applicable":
-        # EU5: country culture (and religion) gfx tags include the value.
-        # Cultures carry most *_gfx tags; religions carry the rest
-        # (christian_gfx etc). NEVER drop silently: an empty return made
-        # gfx-gated flag texts unconditional (e.g. GRA_spanish firing for
-        # Muslim Granada at 1444). Unmappable -> Unmapped (text dropped).
-        gtag = str(scalar(val)).strip('"')
-        APPROXIMATIONS.append(f"gfx_culture_applicable={gtag}")
-        cultures = gfx_culture_map().get(gtag) or []
-        if cultures:
-            if len(cultures) == 1:
-                return [f"primary_culture = {cultures[0]}"]
-            return ["OR = { " + " ".join(f"primary_culture = {c}" for c in cultures) + " }"]
-        if gtag in GFX_RELIGION_MAP:
-            return [GFX_RELIGION_MAP[gtag]]
-        fb = [c for c in GFX_FALLBACK_CULTURES.get(gtag, []) if c in EU4_CULTURES]
-        if fb:
-            if len(fb) == 1:
-                return [f"primary_culture = {fb[0]}"]
-            return ["OR = { " + " ".join(f"primary_culture = {c}" for c in fb) + " }"]
-        raise Unmapped(f"gfx_culture_applicable={gtag}")
-    if "international_organization" in key or key in ("is_member_of_international_organization",):
-        # EU5 HRE special_status free_city -> EU4 free_city reform only.
-        # Every EU5-1444 setup free city bound here (FREE_CITY_TAGS) carries
-        # the EU4 free_city reform at start, so a tag-list fallback adds
-        # nothing at start and breaks the dynamic case: a tag must gain
-        # Free City on taking the reform and lose it on dropping it.
-        _fc = None
-        if isinstance(val, dict):
-            for _v in val.get("country_has_special_status", []):
-                if isinstance(_v, dict) and "type" in _v:
-                    _fc = str(scalar(_v["type"][0]))
-        if _fc and "free_city" in _fc:
-            return ["has_reform = free_city"]
-        raise Unmapped(key)
-    if key == "this":
-        return []  # ?= this comparisons handled in dynasty context
+        return saved_scope(key[6:], val, at)
     raise Unmapped(key)
 
-def _dynasty_cond(name):
-    # EU5 ruler_or_heir_if_regent.dynasty: a Timurid heir in regency counts
-    # as Timurid on the throne. EU4's ruler during a regency is the heir,
-    # so plain `dynasty =` already covers it mechanically; spell the
-    # regency case out so the generated rule is explicit (and stays
-    # correct if evaluated in a context where the regent is the ruler).
-    return f'OR = {{ dynasty = "{name}" AND = {{ has_regency = yes dynasty = "{name}" }} }}'
-
-def translate_dynasty_block(val):
-    # val: {dynasty:X ?= this} or {OR = {...}}
-    conds = []
-    def walk(node):
-        if isinstance(node, dict):
-            for k, vs in node.items():
-                if k == "this":
-                    # reversed form: this = dynasty:X
-                    for vv in vs:
-                        if isinstance(vv, str) and vv.startswith("dynasty:"):
-                            dkey = vv.split(":", 1)[1].split("@OP@")[0]
-                            name = DYNASTY_MAP.get(dkey)
-                            if not name: raise Unmapped(f"dynasty {dkey}")
-                            conds.append(_dynasty_cond(name))
-                        else:
-                            raise Unmapped(f"dynasty block this={vv}")
-                elif k.startswith("dynasty:"):
-                    dkey = k.split(":", 1)[1].split("@OP@")[0]
-                    name = DYNASTY_MAP.get(dkey)
-                    if not name: raise Unmapped(f"dynasty {dkey}")
-                    conds.append(_dynasty_cond(name))
-                elif k in ("OR", "AND") and isinstance(scalar(vs), dict):
-                    sub = []
-                    save = list(conds)
-                    try:
-                        for vv in vs: walk(vv if isinstance(vv, dict) else {})
-                    except Unmapped:
-                        conds[:] = save; raise
-                    if conds[len(save):]:
-                        conds[len(save):] = [f"{k} = {{ " + " ".join(conds[len(save):]) + " }"]
-                else:
-                    raise Unmapped(f"dynasty block {k}")
-    walk(val if isinstance(val, dict) else {})
-    if not conds: raise Unmapped("dynasty empty")
-    return conds
-
-def group_expr(name):
-    g = GROUP_MAP.get(name)
-    if g and g.startswith("__OR_PRIMARY__:"):
-        lst = g.split(":", 1)[1].split(",")
-        return "OR = { " + " ".join(f"primary_culture = {c}" for c in lst if c in EU4_CULTURES) + " }"
-    if g and g.startswith("__GROUP__:"):
-        gg = g.split(":", 1)[1]
-        return f"culture_group = {gg}" if gg in EU4_GROUPS else (_ for _ in ()).throw(Unmapped(f"group {gg}"))
-    if g:
-        return f"culture_group = {g}" if g in EU4_GROUPS else (_ for _ in ()).throw(Unmapped(f"group {g}"))
-    if name in EU4_GROUPS: return f"culture_group = {name}"
-    raise Unmapped(f"group {name}")
-
-def language_expr(name, depth, seen):
-    lst = LANGUAGE_CULTURES.get(name)
-    if not lst: raise Unmapped(f"language {name}")
-    parts = []
-    for c in lst:
-        if c.startswith("__GROUP__:"):
-            gg = c.split(":", 1)[1]
-            parts.append(f"culture_group = {gg}")
-        elif c in EU4_CULTURES:
-            parts.append(f"primary_culture = {c}")
-    if not parts: raise Unmapped(f"language {name} empty")
-    if len(parts) == 1: return parts[0]
-    return "OR = { " + " ".join(parts) + " }"
-
-def translate_owns(val):
-    v = str(scalar(val))
-    if v.startswith("location:"):
-        loc = v.split(":", 1)[1]
-        pid = LOC2PROV_REV.get(loc) or LOC_ALIASES.get(loc)
-        if pid is None: raise Unmapped(f"owns location {loc}")
-        return f"owns = {pid}"
-    _areas, _regions, _supers = eu4_map_names()
-    if v.startswith("area:"):
-        name = v.split(":", 1)[1]
-        if name in _areas:
-            return "any_owned_province = { area = " + name + " }"
-        if name + "_area" in _areas:
-            return "any_owned_province = { area = " + name + "_area }"
-        raise Unmapped(f"owns area {name}")
-    if v.startswith("region:"):
-        name = v.split(":", 1)[1]
-        if name in EU5_REGION_AREAS:
-            return "OR = { " + " ".join(
-                f"any_owned_province = {{ area = {a} }}" for a in EU5_REGION_AREAS[name]) + " }"
-        if name in _regions:
-            return "any_owned_province = { region = " + name + " }"
-        if name + "_region" in _regions:
-            return "any_owned_province = { region = " + name + "_region }"
-        raise Unmapped(f"owns region {name}")
-    if v.startswith("superregion:") or v.startswith("sub_continent:"):
-        name = v.split(":", 1)[1]
-        if name in _supers:
-            return "any_owned_province = { superregion = " + name + " }"
-        if name + "_superregion" in _supers:
-            return "any_owned_province = { superregion = " + name + "_superregion }"
-        if name in EU5_SUPERREGION_MAP:
-            return "any_owned_province = { superregion = " + EU5_SUPERREGION_MAP[name] + " }"
-        raise Unmapped(f"owns superregion {name}")
-    raise Unmapped(f"owns {v}")
-
-def translate_province_block(val, depth, seen):
-    # capital ?= { sub_continent = sub_continent:x / region = region:y / area = area:z / continent = continent:w }
-    def walk(node):
-        if not isinstance(node, dict): raise Unmapped("capital block")
-        out = []
-        for k, vs in node.items():
-            kk = k.split("@OP@")[0]
-            for v in vs:
-                if kk in ("OR", "AND", "NOT") and isinstance(v, dict):
-                    inner = walk(v)
-                    out.append(f"{kk} = {{ " + " ".join(inner) + " }")
-                    continue
-                vv = str(scalar(v))
-                name = vv.split(":", 1)[1] if ":" in vv else vv
-                if kk == "sub_continent":
-                    out.append(f"superregion = {name}")
-                elif kk == "region":
-                    out.append(f"region = {name}")
-                elif kk == "area":
-                    out.append(f"area = {name}")
-                elif kk == "continent":
-                    if name == "america":
-                        out.append("OR = { continent = north_america continent = south_america }")
-                    else:
-                        out.append(f"continent = {name}")
-                else:
-                    raise Unmapped(f"capital {kk}")
-        return out
-    out = walk(val)
-    if not out: raise Unmapped("capital empty")
-    return out
-
 def translate_trigger(node):
-    """Returns (eu4_text or None if unmapped, reason)."""
+    """(EU4 text, "") or (None, reason)."""
     SAVED_SCOPES.clear()
     CURRENT_CTAG[0] = None
     try:
         conds = translate_block(node)
     except Unmapped as e:
         return None, str(e)
-    if not conds:
-        return "always = yes", ""
-    if len(conds) == 1:
-        return conds[0], ""
-    return "\n".join(conds), ""
+    if NEVER in conds:
+        return None, "never true in EU4"
+    return "\n".join(conds) or "always = yes", ""
+
+
+# ---------------- logic ----------------
+@on("AND", "and")
+def _and(val, op, at):
+    return all_of(at.block(val))
+
+@on("NOT", "not")
+def _not(val, op, at):
+    return negate(at.block(val))
+
+@on("NAND")
+def _nand(val, op, at):
+    return negate(at.block(val))
+
+@on("NOR")
+def _nor(val, op, at):
+    return [c for v in at.block(val) for c in negate([v])]
+
+@on("OR", "or")
+def _or(val, op, at):
+    if val == W.TWO_VALOIS_HOUSES:
+        return [W.TWO_VALOIS_TEXT]
+    if at.depth >= MAX_DEPTH:
+        raise Unmapped("depth")
+    branches = []
+    for key, vals in val.items():
+        k, kop = split_key(key)
+        for v in vals:
+            try:
+                conds = translate_cond(k, kop, v, at.depth + 1, at.seen)
+            except Unmapped:  # this branch cannot happen in EU4
+                continue
+            if not conds:  # a branch that is always true
+                return []
+            branches += all_of(conds)
+    return [any_of(join_ranks(branches))]
+
+
+# ---------------- EU5 scripted triggers ----------------
+def scripted(name, val, at):
+    if AGE_TRIGGER_YEARS.get(name):
+        return yes_no([f"is_year = {AGE_TRIGGER_YEARS[name]}"], val)
+    if name in W.SCRIPTED_TEXT:
+        return yes_no([W.SCRIPTED_TEXT[name]], val)
+    m = re.fullmatch(r"coa_def_(\w+)_or_higher_trigger", name)
+    if m and f"rank_{m[1]}" in W.RANK_MAP:
+        tier = W.RANK_MAP[f"rank_{m[1]}"]
+        if tier:
+            return yes_no([f"government_rank = {tier}"], val)
+        return yes_no([], val)
+    if name in at.seen:
+        raise Unmapped(f"cycle {name}")
+    if name not in SCRIPTED:
+        raise Unmapped(f"undefined {name}")
+    inner = all_of(at.block(as_block(SCRIPTED[name]), inside=name))
+    return yes_no(inner, val)
+
+
+# ---------------- countries and scopes ----------------
+def tag_leaves(code, kind="tag"):
+    """EU4 checks for an EU5 country: every EU4 tag bound to it. An EU5 country
+    that no EU4 tag is bound to does not exist in EU4, even when EU4 uses the
+    same three letters for another one. "@EU4@TAG" is already an EU4 tag
+    (used by the name porter)."""
+    tags = [code[5:]] if code.startswith("@EU4@") else INV_BOUND.get(code, ())
+    return [any_of([f"{kind} = {t}" for t in tags])]
+
+def country(val):
+    """The code of a c:TAG value."""
+    v = str(scalar(val)).strip('"')
+    return v[2:] if v.startswith("c:") else v
+
+@on("tag")
+def _tag(val, op, at):
+    return tag_leaves(country(val))
+
+@on("country_exists")
+def _country_exists(val, op, at):
+    return tag_leaves(country(val), "exists")
+
+@on("has_or_had_tag")
+def _had_tag(val, op, at):
+    return tag_leaves(country(val), "was_tag")
+
+def in_country(code, val, at):
+    before, CURRENT_CTAG[0] = CURRENT_CTAG[0], code
+    try:
+        inner = at.block(val)
+    finally:
+        CURRENT_CTAG[0] = before
+    tags = INV_BOUND.get(code, ())
+    return [any_of([c for t in tags for c in (within(t, inner) if inner else [f"exists = {t}"])])]
+
+@on("scope:actor", "scope:root")
+def _this_country(val, op, at):
+    if not isinstance(val, dict):
+        raise Unmapped("scope:actor")
+    return all_of(at.block(val))
+
+@on("scope:overlord")
+def _overlord(val, op, at):
+    if isinstance(val, dict):
+        return within("overlord", at.block(val))
+    ref = word(val)
+    if ref not in SAVED_SCOPES:
+        raise Unmapped(f"scope:overlord = {val}")
+    return within("overlord", tag_leaves(SAVED_SCOPES[ref]))
+
+def saved_scope(ref, val, at):
+    raise Unmapped(f"scope:{ref}")
+
+@on("save_temporary_scope_as")
+def _save_scope(val, op, at):
+    if CURRENT_CTAG[0]:
+        SAVED_SCOPES[str(scalar(val))] = CURRENT_CTAG[0]
+    return []
+
+@on("any_subject", "any_subject_or_below")
+def _any_subject(val, op, at):
+    if list(val) == ["this"]:
+        inner = tag_leaves(country(val["this"]))
+    else:
+        inner = at.block(val)
+    return within("any_subject_country", inner)
+
+@on("any_union_partner")
+def _union_partner(val, op, at):
+    return within("any_subject_country",
+                  ["is_subject_of_type = personal_union"] + at.block(val))
+
+@on("in_union_with")
+def _in_union_with(val, op, at):
+    # Either side of an EU4 personal union. EU5 unions can have several
+    # peers; the two direct relationships are kept.
+    if not isinstance(val, str) or not re.fullmatch(r"c:[A-Z0-9]{3}", val):
+        raise Unmapped(f"in_union_with {val}")
+    return [any_of(tag_leaves(val[2:], "junior_union_with") +
+                   within("any_subject_country", tag_leaves(val[2:]) +
+                          ["is_subject_of_type = personal_union"]))]
+
+@on("any_overlord_or_above")
+def _any_overlord(val, op, at):
+    return yes_no(["is_subject = yes"], val)
+
+@on("is_subject_type")
+def _subject_type(val, op, at):
+    v = word(val)
+    if v not in W.SUBJECT_TYPE_MAP:
+        raise Unmapped(f"subject_type {v}")
+    return [W.SUBJECT_TYPE_MAP[v]]
+
+@on("exists")
+def _exists(val, op, at):
+    v = str(scalar(val))
+    if v.startswith(("c:",)) or re.fullmatch(r"[A-Z]{3}", v):
+        return tag_leaves(country(v), "exists")
+    if "middle_kingdom" in v:
+        return [W.ORGANIZATION_LEADERS["middle_kingdom"]]
+    # Existence checks that the next condition implies.
+    if v in ("religion", "culture", "yes", "scope:overlord") or v.startswith("dynasty:"):
+        return []
+    raise Unmapped(f"exists {v}")
+
+@on("scope_type")
+def _scope_type(val, op, at):
+    if word(val) != "country":
+        raise Unmapped(f"scope_type {word(val)}")
+    return []
+
+
+# ---------------- international organizations ----------------
+@on("is_leader_of_international_organization")
+def _organization_leader(val, op, at):
+    org = word(val)
+    if org not in W.ORGANIZATION_LEADERS:
+        raise Unmapped(f"leader of {org}")
+    return [W.ORGANIZATION_LEADERS[org]]
+
+@on("is_member_of_international_organization")
+def _organization_member(val, op, at):
+    org = word(val)
+    if org not in W.INTERNATIONAL_ORGANIZATIONS:
+        raise Unmapped(f"member of {org}")
+    return [W.INTERNATIONAL_ORGANIZATIONS[org]]
+
+def status(val):
+    """{ type = special_status:x } or its name."""
+    name = word(val["type"] if isinstance(val, dict) and "type" in val else val)
+    if name not in W.ORGANIZATION_STATUSES:
+        raise Unmapped(f"special status {name}")
+    return [W.ORGANIZATION_STATUSES[name]]
+
+@on("has_special_status_in_international_organization")
+def _special_status(val, op, at):
+    return status(val)
+
+@on("international_organization:hre")
+def _hre(val, op, at):
+    if not isinstance(val, dict) or list(val) != ["country_has_special_status"]:
+        raise Unmapped("international_organization:hre")
+    return [c for v in val["country_has_special_status"] for c in status(v)]
+
+
+# ---------------- ruler ----------------
+def dynasty_is(name):
+    # EU4's country dynasty is the heir's during a regency, as in EU5's
+    # ruler_or_heir_if_regent.
+    return [f'dynasty = "{name}"']
+
+def house(key):
+    name = W.DYNASTY_MAP.get(split_key(word(key))[0])
+    if not name:
+        raise Unmapped(f"dynasty {split_key(word(key))[0]}")
+    return dynasty_is(name)
+
+@on("dynasty", "ruler.dynasty")
+def ruler_dynasty(val, op, at):
+    if isinstance(val, str) and val.startswith("dynasty:"):
+        return house(val)
+    if not isinstance(val, dict):
+        raise Unmapped("dynasty bare")
+    def houses(node):  # { dynasty:x ?= this } or { this = dynasty:x }
+        out = []
+        for key, vals in node.items():
+            k = split_key(key)[0]
+            if k.startswith("dynasty:"):
+                out += house(k)
+            elif k == "this" and all(str(v).startswith("dynasty:") for v in vals):
+                out += [c for v in vals for c in house(v)]
+            elif k in ("OR", "AND"):
+                inner = [c for v in vals for c in houses(v)]
+                out.append(any_of(inner) if k == "OR" else all_of(inner)[0])
+            else:
+                raise Unmapped(f"dynasty block {k}")
+        return out
+    out = houses(val)
+    if not out:
+        raise Unmapped("dynasty empty")
+    return out
+
+@on("ruler")
+def _ruler(val, op, at):
+    # EU4 evaluates the ruler's attributes in country scope.
+    if not isinstance(val, dict):
+        raise Unmapped("ruler")
+    return all_of(at.block(val))
+
+for _k in ("is_female", "is_subject", "has_heir"):
+    HANDLERS[_k] = lambda val, op, at, k=_k: [f"{k} = {scalar(val)}"]
+
+@on("is_regent", "has_regent")
+def _regent(val, op, at):
+    return [f"has_regency = {scalar(val)}"]
+
+@on("has_ruler")
+def _has_ruler(val, op, at):
+    return yes_no([], val)
+
+
+# ---------------- culture, language and religion ----------------
+def culture_is(name, what="culture"):
+    mapped = eu4_culture(name)
+    if not mapped:
+        raise Unmapped(f"{what} {name}")
+    return [f"primary_culture = {mapped}"]
+
+@on("culture")
+def _culture(val, op, at):
+    return at.block(val) if isinstance(val, dict) else culture_is(word(val))
+
+@on("has_culture_group")
+def _culture_group(val, op, at):
+    return [group_expr(word(val))]
+
+@on("any_primary_culture", "any_primary_or_accepted_culture")
+def _primary_culture(val, op, at):
+    APPROXIMATIONS.append("accepted culture")
+    return at.block(val)
+
+@on("court_language", "language")
+def _court_language(val, op, at):
+    # EU4 has no court language: the primary culture's language.
+    APPROXIMATIONS.append("court_language")
+    if not isinstance(val, dict):
+        return [language_expr(word(val))]
+    family = next((word(v) for k, vs in val.items() if "language_family" in k for v in vs), None)
+    name = re.sub(r"_language_family$", "", str(family))
+    for cand in (name, name + "_language"):
+        if cand in W.LANGUAGE_CULTURES:
+            return [language_expr(cand)]
+    raise Unmapped(f"language_family {family}")
+
+def _cultures(names):
+    """EU4 checks for a list of cultures and "group:x" culture groups."""
+    return [f"culture_group = {n[6:]}" if n.startswith("group:") else f"primary_culture = {n}"
+            for n in names]
+
+def group_expr(name):
+    parts = _cultures(W.GROUP_MAP.get(name, []))
+    if not parts and name in EU4_GROUPS:
+        parts = [f"culture_group = {name}"]
+    if not parts:
+        raise Unmapped(f"group {name}")
+    return any_of(parts)
+
+def language_expr(name):
+    parts = _cultures(W.LANGUAGE_CULTURES.get(name, []))
+    if not parts:
+        raise Unmapped(f"language {name}")
+    return any_of(parts)
+
+@on("religion")
+def _religion(val, op, at):
+    if isinstance(val, dict):
+        return at.block(val)
+    if word(val) not in EU4_RELIGIONS:
+        raise Unmapped(f"religion {word(val)}")
+    return [f"religion = {word(val)}"]
+
+@on("religion.group")
+def _religion_group(val, op, at):
+    if word(val) not in W.RELIGION_GROUP_MAP:
+        raise Unmapped(f"religion.group {word(val)}")
+    return [f"religion_group = {W.RELIGION_GROUP_MAP[word(val)]}"]
+
+@on("is_country_religion_pagan")
+def _pagan(val, op, at):
+    return yes_no(["religion_group = pagan"], val)
+
+@on("gfx_culture_applicable")
+def _gfx(val, op, at):
+    # The look of a country's culture (most *_gfx words) or religion.
+    name = word(val)
+    APPROXIMATIONS.append(f"gfx_culture_applicable={name}")
+    parts = _cultures(gfx_culture_map().get(name) or [])
+    if not parts and name in W.GFX_RELIGION_MAP:
+        return [W.GFX_RELIGION_MAP[name]]
+    parts = parts or _cultures(W.GFX_FALLBACK_CULTURES.get(name, []))
+    if not parts:
+        raise Unmapped(f"gfx_culture_applicable={name}")
+    return [any_of(parts)]
+
+@on("this")
+def _this(val, op, at):
+    """{ this = religion:x } and the like, inside a scope block."""
+    kind = str(scalar(val)).split(":", 1)[0]
+    same = {"religion": "religion", "culture": "culture", "c": "tag", "country_rank": "country_rank"}
+    if kind not in same:
+        raise Unmapped(f"this {scalar(val)}")
+    return HANDLERS[same[kind]](val, op, at)
+
+
+# ---------------- government, rank and time ----------------
+@on("government_type")
+def _government(val, op, at):
+    if word(val) not in W.GOV_TYPE_MAP:
+        raise Unmapped(f"govtype {word(val)}")
+    return [W.GOV_TYPE_MAP[word(val)]]
+
+@on("country_rank")
+def _rank(val, op, at):
+    if word(val) not in W.RANK_MAP:
+        raise Unmapped(f"rank {word(val)}")
+    out = rank(W.RANK_MAP[word(val)])
+    return negate(out) if op == "!=" else out
+
+for _name, _tier in (("county", 0), ("duchy", 1), ("kingdom", 2), ("empire", 3)):
+    def _is_rank(val, op, at, tier=_tier):
+        return yes_no(rank(tier), val)
+    HANDLERS[f"country_rank_is_{_name}"] = _is_rank
+
+@on("has_reform")
+def _reform(val, op, at):
+    name = word(val)
+    if name in EU4_REFORMS:
+        return [f"has_reform = {name}"]
+    if name in W.REFORM_APPROX:
+        APPROXIMATIONS.append(f"reform {name}")
+        return [W.REFORM_APPROX[name]]
+    if name in W.REFORM_TAGS:
+        return [any_of([c for t in W.REFORM_TAGS[name] for c in tag_leaves(t)])]
+    raise Unmapped(f"reform {name}")
+
+@on("has_variable")
+def _variable(val, op, at):
+    # EU5's own bookkeeping: never set in EU4, unless it has an equivalent.
+    return [W.VARIABLES.get(word(val), NEVER)]
+
+@on("current_age")
+def _age(val, op, at):
+    name = word(val)
+    if name not in W.AGE_EXACT:
+        raise Unmapped(f"age {name}")
+    if W.AGE_EXACT[name] is None:  # over before 1444
+        return [NEVER]
+    return [f"current_age = {W.AGE_EXACT[name]}"]
+
+@on("current_date")
+def _date(val, op, at):
+    year = f"is_year = {str(scalar(val)).split('.')[0]}"
+    if op in (">", ">=", "=", None):
+        return [year]
+    if op == "<":
+        return negate([year])
+    raise Unmapped(f"date op {op}")
+
+@on("at_war")
+def _at_war(val, op, at):
+    return [f"is_at_war = {scalar(val)}"]
+
+
+# ---------------- land ----------------
+def province(location):
+    """EU4 province of an EU5 location."""
+    pid = LOCATION_PROVINCE.get(location)
+    if pid is None and location.isdigit():
+        pid = int(location)
+    if pid is None:
+        raise Unmapped(f"location {location}")
+    return pid
+
+def place(kind, name):
+    """EU4 province-scope check for an EU5 area, region or continent."""
+    found = eu4_places(kind, name)
+    if not found:
+        raise Unmapped(f"{kind} {name}")
+    return any_of([f"{k} = {n}" for k, n in found])
+
+def in_place(val):
+    """Province-scope conditions of a { region = region:x } block."""
+    out = []
+    for key, vals in val.items():
+        k = split_key(key)[0]
+        for v in vals:
+            if k in ("OR", "AND", "NOT") and isinstance(v, dict):
+                out.append(f"{k} = {{ " + " ".join(in_place(v)) + " }")
+            elif k in ("area", "region", "sub_continent", "continent"):
+                out.append(place(k, word(v)))
+            else:
+                raise Unmapped(f"place {k}")
+    if not out:
+        raise Unmapped("place empty")
+    return out
+
+@on("owns")
+def _owns(val, op, at):
+    kind, _, name = str(scalar(val)).partition(":")
+    if kind == "location":
+        return [f"owns = {province(name)}"]
+    return ["any_owned_province = { " + place(kind, name) + " }"]
+
+@on("any_owned_location", "any_core_location")
+def _any_location(val, op, at):
+    return ["any_owned_province = { " + " ".join(in_place(val)) + " }"]
+
+@on("own_entire_area")
+def _entire_area(val, op, at):
+    name = word(val.get("area", [None]) if isinstance(val, dict) else val)
+    provs = {p for a in areas_in("area", name) for p in EU4_AREAS[a]}
+    if not provs:
+        raise Unmapped(f"own_entire_area {name}")
+    return all_of([f"owns = {p}" for p in sorted(provs)])
+
+@on("has_core")
+def _has_core(val, op, at):
+    # EU4 does not accept has_core_on here (error.log): ask the province.
+    if not str(scalar(val)).startswith("location:"):
+        raise Unmapped(f"has_core {scalar(val)}")
+    return [f"any_owned_province = {{ province_id = {province(word(val))} is_core = ROOT }}"]
+
+@on("any_area_with_core")
+def _core_areas(val, op, at):
+    # { count > N }: EU5 areas are EU4 states.
+    count = [(split_key(k)[1], scalar(v)) for k, v in val.items() if split_key(k)[0] == "count"]
+    if len(val) != 1 or len(count) != 1 or count[0][0] not in (">", ">="):
+        raise Unmapped("any_area_with_core")
+    more, n = count[0]
+    return [f"num_of_states = {int(n) + (more == '>')}"]
+
+@on("capital")
+def _capital(val, op, at):
+    if isinstance(val, dict) and not ("location" in val or "province_id" in val):
+        return ["capital_scope = { " + " ".join(in_place(val)) + " }"]
+    if isinstance(val, dict):
+        val = scalar(val.get("location") or val["province_id"])
+    return [f"capital = {province(word(val))}"]
+
+
+# ---------------- EU5 cultures ----------------
+def _loc_names(paths, only=None):
+    out = {}
+    for p in paths:
+        for line in open(p, encoding="utf-8-sig", errors="ignore"):
+            m = re.match(r'\s*([A-Za-z0-9_]+):\d*\s+"((?:[^"\\]|\\.)*)"', line)
+            if m and (only is None or m.group(1) in only):
+                out.setdefault(m.group(1), m.group(2))
+    return out
+
+@functools.cache
+def _eu4_cultures_by_name():
+    names = _loc_names(sorted(glob.glob(f"{EU4_GAME}/localisation/*_l_english.yml")), EU4_CULTURES)
+    out = {}
+    for culture in sorted(names):
+        out.setdefault(names[culture].casefold(), culture)
+    return out
+
+@functools.cache
+def _eu5_names():
+    return _loc_names([p for root in (EU5_GAME, EU5_MOD)
+                       for p in sorted(glob.glob(f"{root}/main_menu/localization/english/*.yml"))])
+
+def eu4_culture(name):
+    """EU5 culture -> EU4 culture: known respelling, same id, or same English
+    name (EU5 nogai "Nogai" is EU4 nogaybak "Nogai"). None if there is none."""
+    base = name.removesuffix("_culture")
+    for cand in (W.CULTURE_ALIASES.get(base), name, base):
+        if cand in EU4_CULTURES:
+            return cand
+    english = _eu5_names().get(base) or _eu5_names().get(name)
+    return _eu4_cultures_by_name().get(english.casefold()) if english else None
+
+@functools.cache
+def gfx_culture_map():
+    """EU5 *_gfx tag -> EU4 cultures, from the tags of EU5's culture files."""
+    out = {}
+    for root in (EU5_GAME, EU5_MOD):
+        for p in sorted(glob.glob(f"{root}/in_game/common/cultures/*.txt")):
+            for name, bodies in parse_file(p).items():
+                culture = eu4_culture(name.split(":")[-1])
+                for tags in (t for b in bodies if isinstance(b, dict) for t in b.get("tags", [])):
+                    for tag in tags:
+                        if tag.endswith("_gfx"):
+                            out.setdefault(tag, set())
+                            if culture:
+                                out[tag].add(culture)
+    return {tag: sorted(names) for tag, names in out.items()}

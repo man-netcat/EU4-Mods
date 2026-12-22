@@ -16,6 +16,8 @@ TOKEN_RE = re.compile(r'''
   | (?P<word>[^\s{}=<>!"#]+)
 ''', re.X)
 
+COLOR_FUNCTIONS = {"rgb", "hsv", "hsv360", "hex"}
+
 def tokenize(s):
     toks = []
     i = 0
@@ -63,7 +65,11 @@ class Parser:
         if t == "list":
             self.next()
             return ("list", self.next())
-        return self.next()
+        t = self.next()
+        if t in COLOR_FUNCTIONS and self.peek() == "{":  # rgb { 1 2 3 }
+            self.next()
+            self.parse_block()
+        return t
 
 def parse_file(path):
     raw = open(path, "rb").read()

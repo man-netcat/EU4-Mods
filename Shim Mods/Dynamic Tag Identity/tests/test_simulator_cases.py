@@ -40,7 +40,8 @@ class TestConditionalPicks(unittest.TestCase):
         cls.manifest = V.load_manifest()
 
     def pick(self, tag, **ov):
-        ctx = A.history_ctx(tag)
+        # These cases name every other country that matters: nobody else exists.
+        ctx = dict(A.history_ctx(tag), existing_tags=set())
         for k, v in ov.items():
             if k == "add_reform":
                 ctx["reforms"] = set(ctx["reforms"]) | {v}
@@ -85,9 +86,11 @@ class TestConditionalPicks(unittest.TestCase):
         flags = os.path.join(HERE, "gfx", "flags")
         self.assertFalse(any(name.startswith("AVE_") for name in os.listdir(flags)))
         self.assertFalse(any(key.startswith("AVE_") for key in self.manifest))
+        # EU5 gives Anjou other arms while the country of Valois exists. No EU4
+        # tag is that country, so nothing here may depend on one.
         for dynasty in (None, "de Valois", "de Valois-Anjou"):
             for existing in (set(), {"VLS"}):
-                base = "ANJ" if not dynasty else ("ANJ_valois" if existing else "VLS")
+                base = "VLS" if dynasty else "ANJ"
                 for year, suffix in ((1452, ""), (1453, "_three_fleurs")):
                     with self.subTest(dynasty=dynasty, existing=existing, year=year):
                         key = A.entry_key(self.flag_entries["flag_ANJ"], "ANJ", {

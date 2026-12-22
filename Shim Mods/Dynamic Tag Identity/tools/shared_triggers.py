@@ -52,7 +52,6 @@ NAMED = {
     "imperial_republic": "government_rank = 3 government = republic",
     "protestant": "OR = { religion = protestant religion = reformed religion = anglican }",
     "elected_emperor": "is_emperor = yes is_part_of_hre = yes has_reform = monarchy_mechanic",
-    "all_pomerania": "owns = 43 owns = 47 owns = 1841 owns = 1858 owns = 2994 owns = 2997 owns = 4745",
     # EU4 ranks are "at least": these are exactly a duchy or a kingdom
     "duchy_rank": "government_rank = 1 NOT = { government_rank = 2 }",
     "kingdom_rank": "government_rank = 2 NOT = { government_rank = 3 }",
@@ -80,6 +79,7 @@ NAMED = {
     "jagiellon_dynasty": 'dynasty = "Jagiellon"',
     "wittelsbach_ruler": 'dynasty = "von Wittelsbach"',
     "percy_dynasty": 'dynasty = "Percy"',
+    "wattasid_dynasty": 'dynasty = "Wattasid"',
     "lang_dynasty": 'dynasty = "Lang"',
     "rinpungpa_dynasty": 'dynasty = "Rinpungpa"',
     "marinid_morocco": 'tag = MOR dynasty = "Marinid" religion_group = muslim',
@@ -92,27 +92,6 @@ NAMED = {
     "owns_french_land": "any_owned_province = { region = france_region }",
     # groups of countries
     "BYZ_ensign": "exists = BYZ overlord = { tag = BYZ }",
-    "despotate_tags": "OR = { tag = SER tag = EPI tag = MOE tag = LOV tag = DOB }",
-    # bishoprics that EU5 starts as counties: their title is one tier below
-    # their EU4 rank. Every other Christian theocracy needs no list.
-    "county_bishopric_tags": "OR = { tag = ALS tag = AUG tag = AVI tag = BAM tag = DOR tag = FDA tag = FRE tag = KOL"
-                             " tag = KRB tag = MAI tag = MRB tag = MTZ tag = MUN tag = OSL tag = OSN tag = PSS"
-                             " tag = RIG tag = STG tag = SYE tag = TNT tag = TRI tag = VDN tag = VER tag = WBG"
-                             " tag = WRM }",
-    "margraviate_tags": "OR = { tag = BAD tag = BRA tag = LDB tag = MEI tag = MFA tag = MVA"
-                        " tag = SZO tag = SAX tag = SOR tag = VBO }",
-    "landgraviate_tags": "OR = { tag = HES tag = LEU tag = THU }",
-    "lordship_tags": "OR = { tag = LOI tag = KOI tag = PLE tag = VIZ tag = GTS tag = LES tag = AIN }",
-    "principality": "OR = { primary_culture = welsh primary_culture = armenian tag = WLS tag = CAT"
-                    " tag = ANR tag = ORA tag = ASU tag = WAL tag = MOL tag = MON tag = KAT tag = THP"
-                    " tag = MTR tag = ANT tag = MZK tag = DGJ tag = ZHR tag = GUI tag = ODI tag = SVT"
-                    " tag = FEO tag = SLJ tag = PIO tag = RSA tag = TTO }",
-    "dauphine_tags": "OR = { tag = DAU tag = DAV }",
-    "bulgarian_tsardom_tags": "OR = { tag = VID tag = BUL }",
-    "phagmodrupa_tags": "OR = { tag = PHA tag = UTS }",
-    "crown_tags": "OR = { tag = ARA tag = CAS }",
-    "persian_empire": "primary_culture = persian OR = { NOT = { religion_group = muslim } tag = PER }",
-    "american_republic_tags": "OR = { tag = USA tag = MEX }",
 }
 # Repeats built from other shared triggers.
 COMBINED = {
@@ -132,9 +111,9 @@ COMBINED = {
     "crown_of_aragon": "dti_aragon_ownership_trigger = yes dti_sicily_ownership_trigger = yes",
     "iberian_conquests": "dti_granada_ownership_trigger = yes dti_navarre_ownership_trigger = yes"
                          " dti_portugal_ownership_trigger = yes",
-    "arabic_country": "OR = { culture_group = arabic dti_sunni_theocracy_trigger = yes }",
+    "arabic_country": "OR = { dti_arabian_trigger = yes dti_sunni_theocracy_trigger = yes }",
     "imamate": "OR = { dti_ibadi_theocracy_trigger = yes"
-               " AND = { government_rank = 2 dti_sunni_theocracy_trigger = yes } }",
+               " AND = { dti_kingdom_rank_trigger = yes dti_sunni_theocracy_trigger = yes } }",
     "british_subject": "OR = { dti_GBR_ensign_trigger = yes dti_ENG_ensign_trigger = yes"
                        " dti_SCO_ensign_trigger = yes }",
 }
@@ -474,11 +453,43 @@ def refs(conds, library):
         elif c[0] in library:
             yield c[0]
 
-def library():
-    """name -> simplified conditions, from EU5's own triggers and NAMED."""
+def _is_country_list(cond):
+    return (cond[0] == "OR" and len(cond) == 2 and len(cond[1]) > 1
+            and all(len(c) == 3 and c[0] in ("tag", "primary_culture") for c in cond[1])
+            and any(c[0] == "tag" for c in cond[1]))
+
+def country_lists(texts):
+    """Lists of countries in the entries, named after the last (lowest) title
+    that uses them: rank_duchy_margraviate -> duchy_margraviate_tags."""
+    found = []
+    def walk(conds, name):
+        for c in conds:
+            if _is_country_list(c):
+                found.append((name, (c,)))
+            elif len(c) == 2:
+                walk(c[1], name)
+    for text in texts:
+        for _, a, b in _blocks(text, r"\btext\s*=\s*\{"):
+            key = re.search(r"localisation_key\s*=\s*(?:country_)?rank_(\w+)", text[a:b])
+            trig = next(_blocks(text[a:b], r"\btrigger\s*=\s*\{"), None)
+            if key and trig:
+                walk(parse(text[a:b][trig[1]:trig[2]]), key[1].removesuffix("_prefix") + "_tags")
+    out = {}
+    for name, cond in reversed(found):
+        if cond not in out.values():
+            out.setdefault(name, cond)
+    return out
+
+def library(texts=()):
+    """name -> simplified conditions, from EU5's own triggers, NAMED and the
+    lists of countries in the texts."""
     import port_eu5_flags as pf
     lib, by_id = {}, {}
     named = {f"{PREFIX}{n}_trigger": parse(t) for n, t in {**NAMED, **PARAMS}.items()}
+    named[f"{PREFIX}all_pomerania_trigger"] = parse(" ".join(
+        pf.translate_cond("own_entire_area", None, "area:pomerania_area")))
+    for n, conds in country_lists(texts).items():
+        named[f"{PREFIX}{n}_trigger"] = conds
     given = set(named)
     for name in sorted(pf.SCRIPTED, key=lambda n: (len(n), n)):
         if not name.startswith("coa_"):
@@ -511,7 +522,7 @@ def share(report=False):
         texts[path] = _merge_texts(
             _map_triggers(_read(path), lambda c: simplify_list(expand(c, old))))
     trees = [parse(t[a:b]) for t in texts.values() for _, a, b in _blocks(t, r"\btrigger\s*=\s*\{")]
-    lib = library()
+    lib = library(texts.values())
     while True:  # drop triggers that are not shared
         folder = Folder(lib)
         defs = {n: folder.definition(n, c) for n, c in lib.items()}

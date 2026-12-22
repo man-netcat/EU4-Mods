@@ -7,7 +7,7 @@ history/countries files. Writes tools/audit_strings.tsv:
   tag  base_name  adj  rank_key  rank_text  construction_key  final_name
 Usage: python3 tools/audit_strings.py
 """
-import glob, os, re, sys
+import functools, glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import name_blocks
 import port_eu5_names as pn
@@ -398,6 +398,25 @@ except Exception:
     SUBJECT_OF = {}
     SUBJECT_TYPE = {}
 
+@functools.cache
+def _owner_history():
+    """[(date, new owner)] of every EU4 province, in order."""
+    out = []
+    for path in glob.glob(f"{pf.EU4_GAME}/history/provinces/*.txt"):
+        text = re.sub(r"#[^\n]*", "", open(path, encoding="latin-1").read())
+        first = re.search(r"(?m)^\s*\d+\.\d+\.\d+\s*=", text)
+        start = re.search(r"\bowner\s*=\s*(\w+)", text[:first.start()] if first else text)
+        dated = re.findall(r"(?m)^(\d+)\.(\d+)\.(\d+)\s*=\s*\{(?:[^{}]|\{[^{}]*\})*?\bowner\s*=\s*(\w+)", text)
+        out.append(([((0, 0, 0), start[1])] if start else []) +
+                   sorted(((int(y), int(m), int(d)), o) for y, m, d, o in dated))
+    return out
+
+@functools.cache
+def living_tags(year):
+    """Countries that own a province on 11 November of that year."""
+    owners = ([o for date, o in changes if date <= (year, 11, 11)] for changes in _owner_history())
+    return frozenset(o[-1] for o in owners if o)
+
 def history_ctx(tag, _pu_depth=0):
     _owns0 = {pid for pid, t in PROVINCE_OWNER.items() if t == tag}
     ctx = {"rank": 1, "gov": "monarchy", "culture": None, "religion": None,
@@ -405,7 +424,7 @@ def history_ctx(tag, _pu_depth=0):
            "subject_type": SUBJECT_TYPE.get(tag),
            "is_elector": False,
            "reforms": set(), "found": False, "culture_group": None,
-           "owns": _owns0,
+           "owns": _owns0, "existing_tags": living_tags(1444),
            "dev": sum(PROV_DEV.get(_p, 0) for _p in _owns0)}
     cands = _hist_cands(tag)
     # Disambiguate same-prefix files (LUB - Lubeck vs LUB - Luba) via the
@@ -715,8 +734,8 @@ def eval_trigger(node, tag, ctx):
                 ok &= (ctx.get("culture_group") == sv)
             elif kk == "has_reform":
                 ok &= (sv in ctx["reforms"])
-            elif kk == "exists" and "existing_tags" in ctx:
-                ok &= sv in ctx["existing_tags"]
+            elif kk == "exists":
+                ok &= sv in ctx.get("existing_tags", ())
             elif kk == "is_year":
                 try: ok &= (ctx.get("year", 1444) >= int(sv))
                 except Exception: ok = False

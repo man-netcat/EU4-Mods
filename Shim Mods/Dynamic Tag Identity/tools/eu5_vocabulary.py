@@ -1,8 +1,10 @@
 """EU5 word -> EU4 word: the hand-checked part of the translation.
 
 Knowledge that neither game's files hold. tests/test_vocabulary.py checks that
-every EU4 name used here exists.
+every EU4 name used here exists. A culture list may hold "group:x" for a
+whole EU4 culture group.
 """
+from eu5_data import AGE_YEARS
 
 
 REFORM_APPROX = {
@@ -27,16 +29,16 @@ AGE_EXACT = {
 }
 RELIGION_GROUP_MAP = {
     "buddhist": "eastern", "dharmic": "eastern", "christian": "christian",
-    "muslim": "muslim", "pagan": "pagan", "eastern": "eastern", "jewish": "pagan",
+    "muslim": "muslim", "pagan": "pagan", "eastern": "eastern", "jewish": "jewish_group",
     "zoroastrian_group": "zoroastrian_group",
 }
 GOV_TYPE_MAP = {
-    "monarchy": ("government", "monarchy"),
-    "republic": ("government", "republic"),
-    "theocracy": ("government", "theocracy"),
-    "steppe_horde": ("has_reform", "steppe_horde"),
-    "tribal": ("government", "tribal"),
-    "native": ("government", "native"),
+    "monarchy": "government = monarchy",
+    "republic": "government = republic",
+    "theocracy": "government = theocracy",
+    "steppe_horde": "has_reform = steppe_horde",
+    "tribal": "government = tribal",
+    "native": "government = native",
 }
 # EU5 ranks are one higher than EU4's (EU5 county=1 ~ EU4 local=0).
 RANK_MAP = {"rank_empire": 3, "rank_kingdom": 2, "rank_duchy": 1, "rank_county": 0, "rank_principality": 0}
@@ -80,154 +82,240 @@ GFX_RELIGION_MAP = {
     "muslim_gfx": "religion_group = muslim",
     "abrahamic_gfx": "OR = { religion_group = christian religion_group = muslim religion = jewish }",
     "dharmic_gfx": "religion_group = dharmic",
-    "buddhist_gfx": "religion = buddhist",
+    "buddhist_gfx": "religion_group = eastern",
     "judaism_gfx": "religion = jewish",
     "shinto_gfx": "religion = shinto",
-    "sikhism_gfx": "religion = sikh",
+    "sikhism_gfx": "religion = sikhism",
     "folk_european_coa_gfx": "religion_group = pagan",
     "folk_african_gfx": "religion_group = pagan",
 }
-# Obscure religion-gfx tags (andean/argentinian/... coa families): EU4
-# culture approximations (filtered to real EU4 cultures at use).
+# *_gfx tags that no EU5 culture carries: the peoples they were drawn for.
 GFX_FALLBACK_CULTURES = {
-    "andean_coa_gfx": ["aimara", "quechua", "inca", "chimu", "chachapoya", "huanca", "chanchan"],
-    "argentinian_coa_gfx": ["mapuche", "tehuelche", "guarani"],
-    "colombian_coa_gfx": ["muisca", "chibcha", "panama", "zenu"],
-    "ecuadorian_coa_gfx": ["cara", "quitu", "canari"],
+    "andean_coa_gfx": ["aimara", "inca", "chimuan", "chachapoyan"],
+    "argentinian_coa_gfx": ["mapuche", "guarani"],
+    "colombian_coa_gfx": ["muisca"],
+    "ecuadorian_coa_gfx": ["cara"],
 }
 
-# EU5 language -> EU4 OR of primary_culture
+_ARABIC = ["moroccan", "algerian", "tunisian", "al_misr_arabic", "al_suryah_arabic",
+           "al_iraqiya_arabic", "gulf_arabic", "bedouin_arabic", "mahri_culture",
+           "hejazi_culture", "omani_culture", "yemeni_culture"]
+_JAPANESE = ["japanese", "togoku", "kyushuan"]
+_GOIDELIC = ["irish", "highland_scottish"]
+_FRENCH = ["cosmopolitan_french", "normand", "wallonian", "burgundian"]
+
+# EU5 language -> EU4 cultures.
 LANGUAGE_CULTURES = {
     "brythonic_language": ["welsh", "cornish", "breton"],
-    "hibernian_language": ["irish", "highland_scottish"],
-    "gaelic_language": ["irish", "highland_scottish"],
-    "latin_language": ["__GROUP__:latin"],
+    "hibernian_language": _GOIDELIC,
+    "gaelic_language": _GOIDELIC,
+    "latin_language": ["group:latin"],
     "greek_language": ["greek"],
-    "arabic_language": ["__GROUP__:arabic"],
-    "spanish_language": ["castilian", "catalan", "galician", "asturian"],
-    "french_language": ["cosmopolitan_french", "normand", "wallonian", "burgundian"],
-    "occitan_language": ["occitan", "gascon", "provencal"],
-    "german_language": ["__GROUP__:germanic"],
-    "dutch_language": ["dutch", "flemish", "frisian", "gelrian", "hollander", "brabander"],
+    "arabic_language": _ARABIC,
+    "spanish_language": ["castillian", "leonese", "catalan", "galician"],
+    "castilian_language": ["castillian", "leonese"],
+    "portuguese_language": ["portugese", "galician"],
+    "french_language": _FRENCH,
+    "occitan_language": ["occitain", "gascon"],
+    "italian_language": ["group:latin"],
+    "german_language": ["group:germanic"],
+    "dutch_language": ["dutch", "flemish", "frisian"],
     "flemish_language": ["flemish", "dutch"],
-    "english_language": ["english", "anglois", "northumbrian"],
-    "scottish_language": ["highland_scottish", "lowlander"],
+    "english_language": ["english", "anglois"],
+    "scottish_language": ["scottish"],
     "danish_language": ["danish"],
-    "scandinavian_language": ["__GROUP__:scandinavian"],
+    "scandinavian_language": ["group:scandinavian"],
     "swedish_language": ["swedish"],
     "norwegian_language": ["norwegian"],
     "finnish_language": ["finnish"],
-    "portuguese_language": ["portugeuse", "galician"],
-    "italian_language": ["__GROUP__:latin"],
-    "castilian_language": ["castilian"],
-    "chinese_language": ["__GROUP__:east_asian"],
+    "chinese_language": ["group:east_asian"],
     "kipchak_language": ["kirgiz", "crimean"],
-    "japanese_language": ["japanese"],
-    # EU5 turkish_language dialects: turkish_dialect (turkish_culture ->
-    # EU4 turkish) + turkmen_dialect (turkmen/turkoman/qashqai cultures
-    # -> EU4 turkmeni). Azeri is a separate EU5 language, excluded.
-    # Missing here previously made rank_duchy_turkish untranslatable, so
-    # it fell to the is_year=9999 sentinel and Anatolian Beyliks showed
-    # as Emirate (CND/KAR/...).
+    "japanese_language": _JAPANESE,
+    # Turkish and Turkmen dialects; Azeri is a language of its own in EU5.
     "turkish_language": ["turkish", "turkmeni"],
     "persian_language": ["persian"],
 }
-# EU5 culture group name -> EU4 expression (list of trigger texts, OR-ed by caller if needed)
+# EU5 culture group -> EU4 cultures.
 GROUP_MAP = {
-    "british_group": "british", "netherlandish_group": "__OR_PRIMARY__:dutch,flemish,frisian",
-    "celtic_group": "__OR_PRIMARY__:welsh,cornish,breton,irish,highland_scottish",
-    "hibernian_group": "__OR_PRIMARY__:irish,highland_scottish",
-    "scottish_group": "__OR_PRIMARY__:highland_scottish,lowlander",
-    "spanish_group": "iberian", "germanic_group": "germanic",
-    "german_group": "germanic",
-    "japanese_group": "__OR_PRIMARY__:japanese,togoku,kyushuan",
-    "slavic_group": "slavic", "east_slavic_group": "east_slavic", "west_slavic_group": "west_slavic",
-    "south_slavic_group": "south_slavic", "byzantine_group": "byzantine",
-    "greek_group": "byzantine", "arabic_group": "__GROUP__:arabic",
-    "iberian_group": "__OR_PRIMARY__:castillian,catalan,galician,andalucian,portugese",
-    "french_group": "__OR_PRIMARY__:french",
-    "hungarian_group": "__OR_PRIMARY__:hungarian",
-    "mongolian_group": "__OR_PRIMARY__:mongol,khalkha",
-    "italian_group": "__OR_PRIMARY__:tuscan,venetian,neapolitan,sicilian,lombard,ligurian,piedmontese,sardinian",
-    "latin_group": "latin",
-    "lithuanian_group": "__OR_PRIMARY__:lithuanian,latgalian,prussian",
+    "british_group": ["group:british"],
+    "netherlandish_group": ["dutch", "flemish", "frisian"],
+    "celtic_group": ["welsh", "cornish", "breton", "irish", "highland_scottish"],
+    "hibernian_group": _GOIDELIC,
+    "scottish_group": ["highland_scottish", "scottish"],
+    "spanish_group": ["group:iberian"],
+    "iberian_group": ["castillian", "catalan", "galician", "andalucian", "portugese"],
+    "germanic_group": ["group:germanic"],
+    "german_group": ["group:germanic"],
+    "japanese_group": _JAPANESE,
+    # EU4's own `slavic` group holds only cultures that no province has.
+    "slavic_group": ["group:east_slavic", "group:west_slavic", "group:south_slavic"],
+    "east_slavic_group": ["group:east_slavic"],
+    "west_slavic_group": ["group:west_slavic"],
+    "south_slavic_group": ["group:south_slavic"],
+    "byzantine_group": ["group:byzantine"],
+    "greek_group": ["group:byzantine"],
+    "arabic_group": _ARABIC,
+    "french_group": ["group:french"],
+    "hungarian_group": ["hungarian"],
+    "mongolian_group": ["mongol", "khalkha", "chahar", "oirats"],
+    "italian_group": ["tuscan", "venetian", "neapolitan", "sicilian", "lombard", "ligurian",
+                      "piedmontese", "sardinian", "romagnan", "umbrian"],
+    "latin_group": ["group:latin"],
+    "lithuanian_group": ["lithuanian", "latvian", "prussian"],
 }
-# EU5 dynasty key -> EU4 dynasty display name (checked against EU4 usage)
-DYNASTY_MAP = {
-    "anjou_dynasty": "d'Anjou", "valois_anjou_dynasty": "de Valois", "valois_dynasty": "de Valois",
-    "valois_burgundy_dynasty": "de Bourgogne", "burgundy_dynasty": "de Bourgogne",
-    "dampierre_dynasty": "Dampierre", "capet_dynasty": "Capetian", "capetian_dynasty": "Capetian",
-    "barcelona_dynasty": "d'Aragó", "fadrique_dynasty": "Fadrique", "urgell_dynasty": "Urgell",
-    "aragon_dynasty": "Barcelona", "castile_dynasty": "de Trastámara", "transtamara_dynasty": "de Trastámara",
-    "avis_dynasty": "de Avis", "bourgogne_dynasty": "de Bourgogne", "habsburg_dynasty": "von Habsburg",
-    "medici_dynasty": "de' Medici", "scala_dynasty": "della Scala", "pepoli_dynasty": "Pepoli",
-    "basarab_dynasty": "Basarab", "bjalbo_dynasty": "Bjälbo", "askanier_dynasty": "Askanier",
-    "ascania_dynasty": "Askanier", "wittelsbach_dynasty": "von Wittelsbach", "wettin_dynasty": "von Wettin",
-    "balliol_dynasty": "Balliol", "o_conchobair_dynasty": "O'Conor", "hetumids_dynasty": "Het'umids",
-    "schauenburg_dynasty": "von Schauenburg", "mecklenburg_dynasty": "von Mecklenburg",
-    "megas_komnenos_dynasty": "Komnenos", "marinid_dynasty": "Marinid",
-    "palaeologos_dynasty": "Palaiologos", "palaiologos_monferrato_dynasty": "Palaiologos",
-    "ottoman_dynasty": "Osmanoglu", "tudor_dynasty": "Tudor",
-    "plantagenet_dynasty": "Plantagenet", "york_dynasty": "York", "lancaster_dynasty": "Lancaster",
-    "stewart_dynasty": "Stuart", "bruce_dynasty": "Bruce", "oldenburg_dynasty": "von Oldenburg",
-    "vasa_dynasty": "Vasa", "jagiellon_dynasty": "Jagiellon", "luxembourg_dynasty": "von Luxemburg",
-    "nassau_dynasty": "von Nassau",
-    "egmond_dynasty": "van Egmond", "julich_dynasty": "van Jülich-Hengebach",
-    "piast_dynasty": "Piast", "premyslid_dynasty": "Premyslid", "aragonese_dynasty": "Barcelona",
-    "navarre_dynasty": "Jimenez", "jimenez_dynasty": "Jimenez", "trgstamara_dynasty": "de Trastámara",
-    "savoy_dynasty": "di Savoia", "dreux_dynasty": "de Dreux", "artois_dynasty": "Artois",
-    "savoie_carignan_dynasty": "Savoy-Carignan", "visconti_dynasty": "Visconti",
-    "savoie_vaud_dynasty": "Savoy", "tocco_dynasty": "Tocco", "cerda_dynasty": "Cerda",
-    "lodi_dynasty": "Lodi", "yamato_dynasty": "Yamato",
-    "savoie_vaud_dynasty": "Savoy", "tocco_dynasty": "Tocco", "cerda_dynasty": "Cerda",
-    "lodi_dynasty": "Lodi", "yamato_dynasty": "Yamato",
-    "langah_dynasty": "Langa",
-    "ashikaga_dynasty": "Ashikaga",
-    "burgundy_castile_dynasty": "Burgundy-Castile",
-    "trastamara_dynasty": "de Trastámara", "manuel_dynasty": "Manuel",
-    "valencia_campos_dynasty": "Valencia", "enriquez_dynasty": "Enriquez",
-    "enriquez_castile_dynasty": "Enriquez", "castile_ponthieu_dynasty": "Ponthieu",
-    "sanchez_castile_dynasty": "Sanchez", "tellez_castile_dynasty": "Tellez",
-    "savoy_achaia_dynasty": "Savoy", "deste_dynasty": "d'Este", "palaiologos_dynasty": "Palaiologos",
-    "hunyadi_dynasty": "Hunyadi", "gediminid_dynasty": "Jagiellon", "percy_dynasty": "Percy",
-    "o_brien_dynasty": "O'Brien",
-    "bourbon_dynasty": "de Bourbon", "capet_dynasty": "Capetian", "de_evreux_dynasty": "d'Evreux",
-    "valois_orleans_dynasty": "de Valois", "valois_alencon_dynasty": "de Valois",
-    "nasser_dynasty": "Nasrid", "merinid_dynasty": "Marinid", "hafsids_dynasty": "Hafsid",
-    "yi_dynasty": "Yi", "wang_dynasty": "Wang", "jochi_dynasty": "Genghisid",
-    "wattasid_dynasty": "Marinid", "hafsid_dynasty": "Hafsid",
-    "zayyanid_dynasty": "Zayyanid", "nasrid_dynasty": "Nasrid",
-    "giray_dynasty": "Giray", "ottomans_dynasty": "Osmanoglu",
-    "rinpungpa_dynasty": "Rinpungpa", "phagmodrupa_dynasty": "Lang",
-    # Added from audit_dynasties evidence (EU4 1444 ruler dynasty strings):
-    "burgundy_portuguese_dynasty": "de Avis", "gryf_dynasty": "Gryf",
-    "rasulid_dynasty": "Rasulid", "lusignan_dynasty": "de Lusignan",
-    "borjigin_dynasty": "Borjigin", "timurid_dynasty": "Timurid",
-    "o_donnell_dynasty": "Ó Domhnaill", "o_neill_dynasty": "O'Neill",
-    "wittelsbach_palatinate_dynasty": "von Wittelsbach",
-    "saadi_dynasty": "Saadi", "saadiid_dynasty": "Saadi", "saedisid_dynasty": "Saadi",
-    "dughlat_dynasty": "Dughlat", "frankopan_dynasty": "Frankopan",
-    "hohenzollern_dynasty": "von Hohenzollern",
-    "hohenzollern_brandenburg_dynasty": "von Hohenzollern",
-    "hohenzollern_nurnberg_dynasty": "von Hohenzollern",
+# EU4 dynasty name -> the EU5 houses it stands for (tools/audit_dynasties.py
+# checks them against the rulers of both games).
+EU4_DYNASTIES = {
+    "Artois": "artois",
+    "Ashikaga": "ashikaga",
+    "Askanier": "ascania askanier",
+    "Balliol": "balliol",
+    "Barcelona": "aragon aragonese",
+    "Basarab": "basarab",
+    "Bjälbo": "bjalbo",
+    "Borjigin": "borjigin",
+    "Bruce": "bruce",
+    "Burgundy-Castile": "burgundy_castile",
+    "Capetian": "capet capetian",
+    "Cerda": "cerda",
+    "d'Anjou": "anjou",
+    "d'Aragó": "barcelona",
+    "d'Este": "deste",
+    "d'Évreux": "de_evreux",
+    "Dampierre": "dampierre",
+    "de Avis": "avis burgundy_portuguese",
+    "de Bourbon": "bourbon",
+    "de Bourgogne": "bourgogne burgundy valois_burgundy",
+    "de Dreux": "dreux",
+    "de Lusignan": "lusignan",
+    "de Trastámara": "castile transtamara trastamara trgstamara",
+    "de Valois": "valois valois_alencon valois_anjou valois_orleans",
+    "de' Medici": "medici",
+    "della Scala": "scala",
+    "di Savoia": "savoy",
+    "Dughlat": "dughlat",
+    "Enriquez": "enriquez enriquez_castile",
+    "Fadrique": "fadrique",
+    "Frankopan": "frankopan",
+    "Genghisid": "jochi",
+    "Giray": "giray",
+    "Gryf": "gryf",
+    "Hafsid": "hafsid hafsids",
+    "Het'umids": "hetumids",
+    "Hunyadi": "hunyadi",
+    "Jagiellon": "gediminid jagiellon",
+    "Jimenez": "jimenez navarre",
+    "Komnenos": "megas_komnenos",
+    "Lancaster": "lancaster",
+    "Lang": "phagmodrupa",
+    "Langa": "langah",
+    "Lodi": "lodi",
+    "Manuel": "manuel",
+    "Marinid": "marinid merinid",
+    "Wattasid": "wattasid",
+    "Nasrid": "nasrid nasser",
+    "O'Brien": "o_brien",
+    "O'Conor": "o_conchobair",
+    "O'Neill": "o_neill",
+    "Osmanoglu": "ottoman ottomans",
+    "Palaiologos": "palaeologos palaiologos palaiologos_monferrato",
+    "Pepoli": "pepoli",
+    "Percy": "percy",
+    "Piast": "piast",
+    "Plantagenet": "plantagenet",
+    "Ponthieu": "castile_ponthieu",
+    "Premyslid": "premyslid",
+    "Rasulid": "rasulid",
+    "Rinpungpa": "rinpungpa",
+    "Saadi": "saadi saadiid saedisid",
+    "Sanchez": "sanchez_castile",
+    "Savoy": "savoie_vaud savoy_achaia",
+    "Savoy-Carignan": "savoie_carignan",
+    "Stuart": "stewart",
+    "Tellez": "tellez_castile",
+    "Timurid": "timurid",
+    "Tocco": "tocco",
+    "Tudor": "tudor",
+    "Urgell": "urgell",
+    "Valencia": "valencia_campos",
+    "van Egmond": "egmond",
+    "van Jülich-Hengebach": "julich",
+    "Vasa": "vasa",
+    "Visconti": "visconti",
+    "von Habsburg": "habsburg",
+    "von Hohenzollern": "hohenzollern hohenzollern_brandenburg hohenzollern_nurnberg",
+    "von Luxemburg": "luxembourg",
+    "von Mecklenburg": "mecklenburg",
+    "von Nassau": "nassau",
+    "von Oldenburg": "oldenburg",
+    "von Schauenburg": "schauenburg",
+    "von Wettin": "wettin",
+    "von Wittelsbach": "wittelsbach wittelsbach_palatinate",
+    "Wang": "wang",
+    "Yamato": "yamato",
+    "Yi": "yi",
+    "York": "york",
+    "Zayyanid": "zayyanid",
+    "Ó Domhnaill": "o_donnell",
 }
+DYNASTY_MAP = {f"{house}_dynasty": name for name, houses in EU4_DYNASTIES.items() for house in houses.split()}
 SUBJECT_TYPE_MAP = {
     "vassal": "is_subject_of_type = vassal",
+    # A subject ruled by a member of the overlord's house. Only France grants
+    # EU4's appanages; elsewhere such a subject is a vassal.
+    "appanage": "OR = { is_subject_of_type = appanage is_subject_of_type = vassal }",
     "colonial_nation": "is_colonial_nation = yes",
     "conquistador": "is_colonial_nation = yes",
     "trade_company": "has_reform = trade_company_government",
 }
 
-# EU5 regions with no EU4 region counterpart -> OR of their EU4 areas
-# (areas of british_isles_region in EU4 map/region.txt).
-EU5_REGION_AREAS = {
-    "ireland_region": ["leinster_area", "munster_area", "connacht_area", "ulster_area"],
-    "great_britain_region": ["east_midlands_area", "west_midlands_area", "yorkshire_area",
-                             "scottish_marches_area", "wessex_area", "home_counties_area",
-                             "east_anglia_area", "wales_area", "lowlands_area",
-                             "highlands_area", "kingdom_of_the_isles_area"],
+# ---------------- EU5 concepts with one EU4 condition ----------------
+# Leaders of international organizations.
+ORGANIZATION_LEADERS = {
+    "hre": "is_emperor = yes",
+    "middle_kingdom": "has_reform = celestial_empire",
+    "timurid_empire": "is_emperor = yes",
 }
-EU5_SUPERREGION_MAP = {
-    "west_africa": "africa_superregion", "east_africa": "africa_superregion",
-    "central_africa": "africa_superregion", "southern_africa": "africa_superregion",
+# Special statuses in international organizations.
+ORGANIZATION_STATUSES = {
+    # A country gains the status with the reform and loses it with the reform.
+    "free_city": "has_reform = free_city",
+    "elector": "is_elector = yes",
+    "archbishop_elector": "is_elector = yes",
 }
+# Country variables (EU5's own bookkeeping) with an EU4 equivalent.
+VARIABLES = {
+    "has_had_war_of_the_roses_disaster": "is_year = 1455",
+    "hab_imperial_flag": f"AND = {{ is_emperor = yes is_year = {AGE_YEARS['age_6_revolutions']} }}",
+}
+# EU5 reforms with no EU4 counterpart: the EU4 countries that hold them in the
+# EU5-1444 setup.
+REFORM_TAGS = {
+    "margraviate": ["BAD", "BRA", "LDB", "MEI", "MFA", "MVA", "SZO", "SAX", "SOR", "VYB"],
+    "landgraviate": ["HES", "LEU", "THU"],
+    "frisian_freedom_reform": ["FRI"],
+}
+# Scripted triggers that mean something else in EU4, or that EU5 and EU5-1444
+# use but never define.
+SCRIPTED_TEXT = {
+    # EU5 lists Barcelona, Fadrique and Urgell. The rulers of 1444 in Naples
+    # and Navarre are Trastamaras in both games.
+    "coa_def_aragon_dynasty_trigger":
+        'OR = { dynasty = "d\'Aragó" dynasty = "Fadrique" dynasty = "Urgell" dynasty = "de Trastámara" }',
+    # Sweden and Norway share Denmark's king. EU4 gives them no ruler of
+    # their own, so the senior partner's house counts.
+    **dict.fromkeys(("coa_def_wittelsbach_dynasty_trigger",
+                     "coa_def_wittelsbach_palatinate_dynasty_trigger"),
+                    'OR = { dynasty = "von Wittelsbach" overlord = { dynasty = "von Wittelsbach" } }'),
+    "coa_def_spanish_cross_trigger": 'dynasty = "von Habsburg"',
+    "coa_def_SPA_is_monarchy_trigger": "exists = SPA",
+    "coa_def_danish_trigger": "primary_culture = danish",
+    "coa_def_swedish_trigger": "primary_culture = swedish",
+    "coa_def_norwegian_trigger": "primary_culture = norwegian",
+    "coa_def_SKE_trigger": "AND = { primary_culture = danish any_owned_province = { area = skaneland_area } }",
+}
+# DYNASTY_MAP joins Valois-Anjou to Valois for vanilla countries. Anjou itself
+# tells the two houses apart.
+TWO_VALOIS_HOUSES = {"coa_def_valois_dynasty_trigger": ["yes"],
+                     "coa_def_valois_anjou_dynasty_trigger": ["yes"]}
+TWO_VALOIS_TEXT = 'OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }'
