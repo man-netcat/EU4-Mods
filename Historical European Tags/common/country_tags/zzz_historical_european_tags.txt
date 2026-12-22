@@ -1,7 +1,6 @@
 #Historical European Tags - new releasable nations inside the Holy Roman Empire
 # Formable-only tags
 BEL = "countries/Belgium.txt"
-LUD = "countries/Ludowingia.txt"
 JUL = "countries/Julich.txt"
 RAV = "countries/Ravensberg.txt"
 OCC = "countries/Occitania.txt"
@@ -55,21 +54,14 @@ KRB = "countries/Courland.txt"
 REV = "countries/Reval.txt"
 GZR = "countries/Gazaria.txt"
 CIL = "countries/Cilicia.txt"
-BRL = "countries/BrunswickLuneburg.txt"
 ATN = "countries/Antioch.txt"
 TPL = "countries/Tripoli.txt"
 WEI = "countries/SaxeWeimar.txt"
 ARS = "countries/Arles.txt"
-# Luxembourg-Moravia: formable union of the two seats of the House of Luxembourg
-LXM = "countries/LuxembourgMoravia.txt"
-# Görz-Tirol: formable union of the two seats of the House of Meinhardin
-GTY = "countries/GorzTirol.txt"
 # Carniola: Duchy of Krain, Inner Austria
 KRN = "countries/Carniola.txt"
 # Carinthia: the Slovene duchy of the Klagenfurt basin
 KTN = "countries/Carinthia.txt"
-# Navarre-Normandy: formable union of the two seats of the House of Évreux
-NVO = "countries/NavarreNormandy.txt"
 ZEM = "countries/Samogitia.txt"
 VBO = "countries/Viborg.txt"
 # Kuyavia: the Piast duchy of the middle Vistula, cradle of the reunited

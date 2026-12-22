@@ -97,7 +97,8 @@ LOC_OVERRIDES = {"katzenelnbogen": 1760, "darmstadt": 78,
                  "tonder": 13, "haderslev": 13, "aabenraa": 13}
 # Locations loc2prov does not have. Historical European Tags uses Loon (2974)
 # as the capital and core of LIM.
-LOC_ALIASES = {"duren": 4768, "limbourg": 2974, "schwerin": 46, "sis": 327, "sitges": 213}
+LOC_ALIASES = {"duren": 4768, "limbourg": 2974, "schwerin": 46, "sis": 327, "sitges": 213,
+               "evreux": 167}
 
 def _locations():
     """EU5 location -> EU4 province. The province named after a location wins

@@ -224,11 +224,11 @@ dti_late_capetian_houses_trigger = {
 }
 
 dti_capetian_navarre_trigger = {
-	OR = { dynasty = "d'Évreux" AND = { is_female = no has_regency = no dti_late_capetian_houses_trigger = yes } }
+	OR = { dynasty = "de Évreux" AND = { is_female = no has_regency = no dti_late_capetian_houses_trigger = yes } }
 }
 
 dti_capetian_semy_trigger = {
-	OR = { dti_late_capetian_houses_trigger = yes dynasty = "d'Évreux" }
+	OR = { dti_late_capetian_houses_trigger = yes dynasty = "de Évreux" }
 }
 
 dti_capetian_trigger = {

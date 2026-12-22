@@ -186,7 +186,7 @@ EU4_DYNASTIES = {
     "d'Anjou": "anjou",
     "d'Aragó": "barcelona",
     "d'Este": "deste",
-    "d'Évreux": "de_evreux",
+    "de Évreux": "de_evreux",  # Navarre's kings; "d'Évreux" is only a queen of Brittany
     "Dampierre": "dampierre",
     "de Avis": "avis burgundy_portuguese",
     "de Bourbon": "bourbon",

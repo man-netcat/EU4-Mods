@@ -116,7 +116,6 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 115	BRE	Bremen	BRM	EU5-scripted	BRM	ok	ok	PASS		eu5name='Bremen' | def[eu5:pre_scripted_countries.txt:5540]:Bremen (Town)
 116	BRG	Berg	BRG	1444-scripted	BRG	ok	ok	PASS		eu5name='Berg' | def[eu5:pre_scripted_countries.txt:5318]:Berg
 117	BRI	Brittany	BRI	EU5-scripted	BRI	ok	ok	PASS		eu5name='Brittany' | def[eu5:pre_scripted_countries.txt:5374]:Brittany
-118	BRL	Brunswick-Lüneburg		template-EU4ctx	BRL	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 119	BRR	Berar		template-EU4ctx	BRR	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 120	BRS	Barus	BUS	EU5-scripted	BUS	ok	ok	PASS		eu5name='Barus' | def[eu5:pre_scripted_countries.txt:6111]:Barus
 121	BRT	Buryatia	BRT	EU5-scripted	BRT	ok	ok	PASS		eu5name='Buryats' | def[eu5:pre_scripted_countries.txt:5634]:Buryat | BIND verified via def/setup/name token similarity

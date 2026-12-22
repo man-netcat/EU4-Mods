@@ -3755,6 +3755,13 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = NAV_evreux
+		trigger = {
+		OR = { dti_owns_or_subject_owns_trigger = { province = 167 } dynasty = "de Évreux" }
+		}
+	}
+
+	text = {
 		localisation_key = NAV_aragon
 		trigger = {
 		dti_aragon_dynasty_trigger = yes

@@ -116,7 +116,6 @@ BRB	Brabant	BRB	BRB	EU5-scripted	exact	group	same	close	entry	OK
 BRE	Bremen	BRM	BRM	EU5-scripted	exact	same	same	-	none	OK
 BRG	Berg	BRG	BRG	1444-scripted	exact	diff	same	-	entry	OK
 BRI	Brittany	BRI	BRI	EU5-scripted	exact	group	same	close	entry	OK
-BRL	Brunswick-Lüneburg	BRL		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (BRL is Barlas in EU5; no country there unites Brunswick and Luneburg)
 BRR	Berar	BRR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code BRR 'Bearn' is France; EU4 Berar kept)
 BRS	Barus	BUS	BUS	EU5-scripted	exact	diff	diff	close	none	OK
 BRT	Buryatia	BRT	BRT	EU5-scripted	diff	diff	diff	close	none	OK-accepted

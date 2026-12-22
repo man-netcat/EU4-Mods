@@ -41,7 +41,7 @@ adds a core for it:
 - `history/provinces/<province id> - <Name>.txt` adds `add_core = TAG`.
 - `gfx/flags/<TAG>.tga` provides the flag.
 - `localisation/*.yml` provides the name and adjective.
-- `common/ideas/*.txt` provides the national ideas (8 of 74 so far; the rest
+- `common/ideas/*.txt` provides the national ideas (60 of 72 so far; the rest
   fall back to the generic groups named in their country file).
 
 When you remove a country, remove it from every file above, including
@@ -65,32 +65,27 @@ do not strip the BOM or transliterate names.
 
 ## Tags in this mod
 
-76 tags are registered in `common/country_tags/zzz_historical_european_tags.txt`.
+72 tags are registered in `common/country_tags/zzz_historical_european_tags.txt`.
 All are unique to the base game and to this mod.
 
 ```
-ALV ARS ATN BRL CGR CIL DOB DOR FAE FDA FRB FRC FRE GOR GRL GRN GTN GTY
-GZR HLS HOY JMT JUL KAK KRB KRN KTN KUY KZN LGN LIM LUD LXM MRB MST MTZ
-NAM NMB NVO OCC ORA ORK OSL OST OVS PBH PSG PST RAV RCB REV SKN SLA SML STG
+ALV ARS ATN CGR CIL DOB DOR FAE FDA FRB FRC FRE GOR GRL GRN GTN
+GZR HLS HOY JMT JUL KAK KRB KRN KTN KUY KZN LGN LIM MRB MST MTZ
+NAM NMB OCC ORA ORK OSL OST OVS PBH PSG PST RAV RCB REV SKN SLA SML STG
 STR SXN SYE TCK TPL TSR URG URW VBO VBT VDN VGL VID WEI WRC WRM ZEA ZEM
 ZUR ZWE
 ```
 
 67 of the 75 have at least one core province and are therefore releasable.
 
-Ten tags have no core and exist only as the target of a form decision:
+Five tags have no core and exist only as the target of a form decision:
 
 | Tag | Decision | Notes |
 |-----|----------|-------|
 | ARS | `FormArles.txt` | Kingdom of Arles |
-| BRL | `FormBrunswickLuneburg.txt` | Brunswick-Lüneburg |
 | OCC | `FormOccitania.txt` | Occitania |
 | ELS | `FormAlsace.txt` | Alsace (EU5-1444 `ELS_f`) |
 | SXN | `FormSaxony.txt` | Saxony formable |
-| GTY | `FormGorzTirol.txt` | Gorz-Tirol |
-| LUD | `FormLudowingia.txt` | Ludowingia |
-| LXM | `FormLuxembourgMoravia.txt` | Luxembourg-Moravia |
-| NVO | `FormNavarreNormandy.txt` | Navarre-Normandy |
 | CGR | `FormCatholicGranada.txt` | dormant; see CGR below |
 
 `CGR` is deliberately odd: it has a country file, flag, history and
@@ -134,18 +129,11 @@ and `tools/FLAG_NOTES.md`.
 
 These are unfinished, not intentional. Fix them when touching the file.
 
-- **Only 8 of 75 tags have a national idea group.** `CGR`, `FAE`, `GRL`,
-  `KAK`, `ORK`, `REV`, `SLA` and `URG` have a `<TAG>_ideas = {` block in
-  `common/ideas/historical_european_tags_country_ideas.txt`. The other 67
-  have `<TAG>_ideas:` localisation but no block, so they fall back to the
-  generic idea groups listed in their `common/countries/` file. An idea
-  group is not required for the game to load, so this is cosmetic.
+- **60 of 72 tags have their own national idea group** in
+  `common/ideas/historical_european_tags_country_ideas.txt`. `LGN`, `RCB`
+  and `WRC` share `SILESIAN_ideas` there, through their culture. The other
+  9 use a base-game group through their culture, or generic ideas.
 - **`VBO` has no flag.** `gfx/flags/VBO.tga` is missing.
-- **Orphan flags**: `BRU.tga`, `CEU.tga`, `DPH.tga`, `HBS.tga`, `MKR.tga`,
-  `RZB.tga` exist with no registered tag.
-- **Orphan country files**: `FAE - Faroe.txt`, `GRL - Greenland.txt` and
-  `ORK - Orkney.txt` duplicate the correct `Faroe.txt`, `Greenland.txt` and
-  `Orkney.txt` and are dead weight.
 - **Two mission trees.** `missions/EMP_Saxony_Missions.txt` and
   `missions/HET_FrancheComte_Missions.txt`. Every other tag has none. The
   FRC tree is DLC-free on purpose, because `FormArles.txt` is DLC-free.
@@ -338,4 +326,4 @@ checks that guard the mod's own rules (decision cultures exist, culture
 keys are real, decision areas exist, palette indices in range) all pass.
 
 The verifier does not yet check `region =` references, and it still reports
-five genuine primary RGB collisions: `LUD`, `MST`, `DOR`, `OSL` and `KRB`.
+four genuine primary RGB collisions: `MST`, `DOR`, `OSL` and `KRB`.

@@ -122,6 +122,13 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("SCA", former_tags={"SKN"})[0], "SCA_skane")
         self.assertEqual(self.pick("SCA", culture="danish")[0], "SCA_denmark")
 
+    def test_NAV_evreux(self):
+        """The House of Evreux quartered Navarre with Evreux, in EU4 part of Caux (167)."""
+        self.assertEqual(self.pick("NAV")[0], "NAV_aragon")
+        self.assertEqual(self.pick("NAV", owns=sim.history_ctx("NAV")["owns"] | {167})[0], "NAV_evreux")
+        king = sim.history_ctx_at("NAV", (1400, 1, 1))["dynasty"]  # as EU4 spells it
+        self.assertEqual(self.pick("NAV", dynasty=king)[0], "NAV_evreux")
+
     # --- rank tiers -------------------------------------------------
     def test_ANH_ascanian_flag_after_1458(self):
         self.assertEqual(self.pick("ANH", year=1458)[0], "ANH")

@@ -32,7 +32,7 @@ class BookmarkBase(unittest.TestCase):
     def assert_bookmark(self, label, ymd):
         self.assertEqual(golden.DATES[label], ymd)
         rows = {tag: pick for (tag, mark), pick in self.golden.items() if mark == label}
-        self.assertEqual(len(rows), 1032)
+        self.assertEqual(len(rows), 1031)
         for tag, expected in rows.items():
             with self.subTest(tag=tag):
                 self.assertEqual(golden.picks_at(tag, label), expected,

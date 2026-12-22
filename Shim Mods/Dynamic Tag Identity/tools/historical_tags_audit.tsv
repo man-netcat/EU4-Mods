@@ -4,7 +4,6 @@ ANJ	Anjou	1-bind-now	8	10	ANJ - Anjou.txt	1	178	cosmopolitan_french	catholic		ye
 ARS	Arles	1-bind-now	8	7							yes	yes	yes	arras,bapaume,bethune,hesdin,lens,saint_omer			vanilla	yes	NO	NO	NO	yes	
 ATN	Antioch	2-bind-with-work	2	4	ATN - Antioch.txt	1	2313	cosmopolitan_french	catholic	yes	yes								yes	yes	yes	yes	4
 BEL	Belgium	2-bind-with-work	4	3							yes						vanilla		NO	NO	NO	yes	
-BRL	Brunswick-Lüneburg	1-bind-now	8	7							yes	yes	yes			Barlas	vanilla	yes	NO	NO	NO	yes	
 CGR	Granada	2-bind-with-work	2	4	CGR - Catholic Granada.txt	2	223	castillian	catholic	yes	yes								yes	yes	yes	yes	1
 CIL	Cilicia	1-bind-now	8	10	CIL - Cilicia.txt	2	327	armenian	coptic	yes	yes	yes	yes		rank_kingdom		vanilla	yes	yes	yes	yes	yes	3
 DOB	Dobruja	2-bind-with-work	2	4	DOB - Dobruja.txt	1	159	bulgarian	orthodox	yes	yes								yes	yes	yes	yes	0
@@ -19,7 +18,6 @@ GOR	Görz	1-bind-now	8	10	GOR - Gorz.txt	1	1769	slovene	catholic	yes	yes	yes	yes
 GRL	Greenland	1-bind-now	8	10	GRL - Greenland.txt	1	1104	icelandic	catholic	yes	yes	yes	yes	gardr		Societal Values	vanilla	yes	yes	yes	yes	yes	0
 GRN	Groningen	2-bind-with-work	2	4	GRN - Groningen.txt	1	4382	frisian	catholic	yes	yes								yes	yes	yes	yes	0
 GTN	Göttingen	2-bind-with-work	6	8	GTN - Gottingen.txt	1	4773	lower_saxon	catholic	yes	yes		yes	gostynin,gabin	rank_duchy	Gostynin		yes	yes	yes	yes	yes	0
-GTY	Görz–Tirol	3-keep-unbound	2	2	GTY - GorzTirol.txt	1	73	german	catholic		yes								yes	NO	yes	yes	0
 GZR	Gazaria	2-bind-with-work	2	4	GZR - Gazaria.txt	1	285	pontic_greek	orthodox		yes								yes	yes	yes	yes	1
 HLS	Hälsingland	2-bind-with-work	2	4	HLS - Halsingland.txt	1	9	swedish	catholic	yes	yes								yes	yes	yes	yes	0
 HOY	Hoya	1-bind-now	8	10	HOY - Hoya.txt	1	2971	hannoverian	catholic	yes	yes	yes	yes	hoya	rank_county	Hoya	vanilla	yes	yes	yes	yes	yes	0
@@ -33,14 +31,11 @@ KUY	Kuyavia	1-bind-now	8	10	KUY - Kuyavia.txt	1	4528	polish	catholic		yes	yes	ye
 KZN	Katzenelnbogen	1-bind-now	8	10	KZN - Katzenelnbogen.txt	1	1760	hessian	catholic	yes	yes		yes	kazan,laish,calli,mamadysh,bogatye_saby,dobyaz	rank_kingdom	Kazan	1444	yes	yes	yes	yes	yes	0
 LGN	Liegnitz	2-bind-with-work	2	4	LGN - Liegnitz.txt	1	4238	schlesian	catholic		yes								yes	yes	yes	yes	1
 LIM	Limburg	1-bind-now	8	10	LIM - Limburg.txt	1	2974	flemish	catholic	yes	yes	yes	yes	limbourg	rank_duchy	Limbourg - PU under Brabant	1444	yes	yes	yes	yes	yes	0
-LUD	Ludowingia	2-bind-with-work	2	4	LUD - Ludowingia.txt	1	4743	saxon	catholic		yes								yes	yes	yes	yes	0
-LXM	Luxembourg-Moravia	2-bind-with-work	2	4	LXM - LuxembourgMoravia.txt	1	94	wallonian	catholic		yes								yes	yes	yes	yes	0
 MRB	Merseburg	1-bind-now	8	10	MRB - Merseburg.txt	1	4741	saxon	catholic	yes	yes	yes	yes	merseburg	rank_county	Merseburg	vanilla	yes	yes	yes	yes	yes	1
 MST	Mecklenburg-Stargard	2-bind-with-work	2	4	MST - Mecklenburg-Stargard.txt	1	4749	pommeranian	catholic	yes	yes								yes	yes	yes	yes	1
 MTZ	Metz	1-bind-now	8	10	MTZ - Metz.txt	1	188	burgundian	catholic	yes	yes	yes	yes	metz,epinal,sarrebourg,vic_sur_seille,saint_avold	rank_county	Metz	vanilla	yes	yes	yes	yes	yes	1
 NAM	Namur	1-bind-now	8	10	NAM - Namur.txt	1	1866	wallonian	catholic	yes	yes	yes	yes	namur	rank_county	Namur	vanilla	yes	yes	yes	yes	yes	0
 NMB	Upper Palatinate	1-bind-now	8	10	NMB - Oberpfalz.txt	1	1757	bavarian	catholic	yes	yes	yes	yes	naumburg	rank_county	Naumburg	vanilla	yes	yes	yes	yes	yes	0
-NVO	Navarre-Normandy	2-bind-with-work	2	4	NVO - NavarreNormandy.txt	2	210	basque	catholic		yes								yes	yes	yes	yes	0
 OCC	Occitania	2-bind-with-work	4	3							yes						vanilla		NO	NO	NO	yes	
 ORA	Orange	1-bind-now	8	10	ORA - Orange.txt	1	202	occitain	catholic	yes	yes	yes	yes	orange	rank_county		vanilla	yes	yes	yes	yes	yes	0
 ORK	Orkney	1-bind-now	8	10	ORK - Orkney.txt	1	369	norwegian	catholic	yes	yes	yes	yes	orkney,shetland,torshavn		Orkney	vanilla	yes	yes	yes	yes	yes	1

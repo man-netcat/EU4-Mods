@@ -116,7 +116,6 @@ BRB	Brabant	Brabantian	rank_duchy	Duchy	country_name_construction_prefix_rank_of
 BRE	Bremen	Bremian	rank_duchy_free_city	Free City	country_name_construction_prefix_rank_of_name	Free City of Bremen	gov=republic rank=1 culture=lower_saxon religion=catholic dynasty=None reforms=[free_city]
 BRG	Berg	Berger	rank_county	County	country_name_construction_prefix_rank_of_name	County of Berg	gov=monarchy rank=1 culture=hessian religion=catholic dynasty=von Jülich-Berg reforms=[feudalism_reform]
 BRI	Brittany	Breton	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Brittany	gov=monarchy rank=1 culture=breton religion=catholic dynasty=de Dreux reforms=[feudalism_reform]
-BRL	Brunswick-Lüneburg	Brunswickian	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Brunswick-Lüneburg	gov=monarchy rank=1 culture=None religion=None dynasty=None reforms=[]
 BRR	Berar	Berari	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Berar	gov=monarchy rank=2 culture=marathi religion=shiite dynasty=Imad Shahi reforms=[indian_sultanate_reform]
 BRS	Barus	Barus	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Barus	gov=monarchy rank=1 culture=sumatran religion=hinduism dynasty=Barus reforms=[mandala_reform]
 BRT	Buryats	Buryat	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of the Buryats	gov=tribal rank=1 culture=buryat religion=tengri_pagan_reformed dynasty=None reforms=[siberian_tribe]
