@@ -51,6 +51,7 @@ substitute fakes):
 - `VfsApi` — VFSGetFileLocation2 (mod-root discovery)
 - `TextureApi` — AddTexture / GetTextureByIndex
 - `RankApi` — GetGovernmentName
+- `RulerApi` — the dynasty of the ruler, or of the heir under a regent
 
 Hard rule: every engine address/offset literal lives in `engine_api.h`.
 Logic files use named constants only.
@@ -76,6 +77,10 @@ For revolutionary interface flags, `ShouldRenderCustomFlag` delegates to
 the atlas/standalone path when an explicit `flag_revolutionary_<TAG>` entry
 matches a shipped banner. Verified caller addresses limit the change to
 country shields and inline flags. The map binds its flag atlas separately.
+
+EU4's `dynasty` condition is never true in a republic, but its ruler has a
+dynasty and EU5 looks at that. `hook_GetRulingDynasty` gives it to our own
+entries (`HookGuard::inHook`); the rest of the game gets EU4's answer.
 
 ## State, locking, loading
 

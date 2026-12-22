@@ -1,4 +1,5 @@
 #include "hooks.h"
+#include "guard.h"
 #include "log.h"
 #include <cstdlib>
 #include <cstring>
@@ -19,6 +20,7 @@ Fn_GetName orig_GetName = nullptr;
 Fn_GetAdjective orig_GetAdjective = nullptr;
 Fn_GetDisplayedNameAndRank orig_GetDisplayedNameAndRank = nullptr;
 Fn_OnDailyUpdate orig_OnDailyUpdate = nullptr;
+Fn_GetRulingDynasty orig_GetRulingDynasty = nullptr;
 Fn_ShouldRenderCustomFlag orig_ShouldRenderCustomFlag = nullptr;
 
 bool hook_ShouldRenderCustomFlag(void* country, bool allowCustom, bool skipRevolution) {
@@ -96,6 +98,16 @@ void hook_OnDailyUpdate(void* self) {
     }
 }
 
+// EU4 says that a republic has no dynasty, although its ruler has one ("Cosimo
+// de' Medici"). EU5 asks the ruler, so our own entries do too; events, royal
+// marriages and everything else in the game keep EU4's answer.
+const void* hook_GetRulingDynasty(const void* country) {
+    const void* native = orig_GetRulingDynasty(country);
+    if (!HookGuard::inHook || native != *reinterpret_cast<const void* const*>(ADDR_NullDynasty)) return native;
+    const void* own = RulerApi{}.dynasty(country);
+    return own ? own : native;
+}
+
 template <typename F> void* code(F* f) { return reinterpret_cast<void*>(f); }
 
 } // namespace
@@ -111,6 +123,8 @@ std::vector<HookSpec> nameHooks() {
         {"CCountryDiplomacyView::OnDailyUpdate", ADDR_DiploView_OnDailyUpdate,
          {0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55},
          code(hook_OnDailyUpdate), reinterpret_cast<void**>(&orig_OnDailyUpdate)},
+        {"CCountry::GetRulingDynasty", ADDR_GetRulingDynasty, {0x41, 0x56, 0x53, 0x50, 0x48, 0x89, 0xfb},
+         code(hook_GetRulingDynasty), reinterpret_cast<void**>(&orig_GetRulingDynasty)},
     };
 }
 

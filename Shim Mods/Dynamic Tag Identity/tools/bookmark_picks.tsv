@@ -4223,7 +4223,7 @@ WSI	eighty_years_war	WSI	Commonwealth of West Indies
 CUB	eighty_years_war	CUB	Grand Republic of Cuba
 DNZ	eighty_years_war	DZG	Republic of Danzig
 KRA	eighty_years_war	KRA	Serene Republic of Krakow
-LIT	eighty_years_war	LIT_jagiellon	Princedom of Lithuania
+LIT	eighty_years_war	LIT	Princedom of Lithuania
 LIV	eighty_years_war	LIV	Livonian Order
 MAZ	eighty_years_war	MAZ	Duchy of Mazovia
 POL	eighty_years_war	POL	Kingdom of Poland
@@ -5255,7 +5255,7 @@ WSI	thirty_years_war	WSI	Commonwealth of West Indies
 CUB	thirty_years_war	CUB	Grand Republic of Cuba
 DNZ	thirty_years_war	DZG	Republic of Danzig
 KRA	thirty_years_war	KRA	Serene Republic of Krakow
-LIT	thirty_years_war	LIT_jagiellon	Princedom of Lithuania
+LIT	thirty_years_war	LIT	Princedom of Lithuania
 LIV	thirty_years_war	LIV	Livonian Order
 MAZ	thirty_years_war	MAZ	Duchy of Mazovia
 POL	thirty_years_war	POL	Kingdom of Poland
@@ -5383,7 +5383,7 @@ FLA	thirty_years_war	FLA	County of Flanders
 FRI	thirty_years_war	FRI	Republic of Frisia
 GEL	thirty_years_war	GEL	County of Guelders
 HAI	thirty_years_war	HAI_wittelsbach	County of Hainaut
-HOL	thirty_years_war	HOL	Republic of Holland
+HOL	thirty_years_war	HOL_wittelsbach	Republic of Holland
 LIE	thirty_years_war	LIE	Prince-Archbishopric of Liege
 LUX	thirty_years_war	LUX	County of Luxembourg
 NED	thirty_years_war	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -6287,7 +6287,7 @@ WSI	spanish_succession	WSI	Commonwealth of West Indies
 CUB	spanish_succession	CUB	Grand Republic of Cuba
 DNZ	spanish_succession	DZG	Republic of Danzig
 KRA	spanish_succession	KRA	Serene Republic of Krakow
-LIT	spanish_succession	LIT_jagiellon	Princedom of Lithuania
+LIT	spanish_succession	LIT	Princedom of Lithuania
 LIV	spanish_succession	LIV	Livonian Order
 MAZ	spanish_succession	MAZ	Duchy of Mazovia
 POL	spanish_succession	POL	Kingdom of Poland
@@ -6415,7 +6415,7 @@ FLA	spanish_succession	FLA	County of Flanders
 FRI	spanish_succession	FRI	Republic of Frisia
 GEL	spanish_succession	GEL	Duchy of Guelders
 HAI	spanish_succession	HAI_wittelsbach	County of Hainaut
-HOL	spanish_succession	HOL	Republic of Holland
+HOL	spanish_succession	HOL_wittelsbach	Republic of Holland
 LIE	spanish_succession	LIE	Prince-Archbishopric of Liege
 LUX	spanish_succession	LUX	County of Luxembourg
 NED	spanish_succession	NED_republic	United Provinces of the Netherlands
@@ -7319,7 +7319,7 @@ WSI	quadruple_alliance	WSI	Commonwealth of West Indies
 CUB	quadruple_alliance	CUB	Grand Republic of Cuba
 DNZ	quadruple_alliance	DZG	Republic of Danzig
 KRA	quadruple_alliance	KRA	Serene Republic of Krakow
-LIT	quadruple_alliance	LIT_jagiellon	Princedom of Lithuania
+LIT	quadruple_alliance	LIT	Princedom of Lithuania
 LIV	quadruple_alliance	LIV	Livonian Order
 MAZ	quadruple_alliance	MAZ	Duchy of Mazovia
 POL	quadruple_alliance	POL	Kingdom of Poland
@@ -7447,7 +7447,7 @@ FLA	quadruple_alliance	FLA	County of Flanders
 FRI	quadruple_alliance	FRI	Republic of Frisia
 GEL	quadruple_alliance	GEL	Duchy of Guelders
 HAI	quadruple_alliance	HAI_wittelsbach	County of Hainaut
-HOL	quadruple_alliance	HOL	Republic of Holland
+HOL	quadruple_alliance	HOL_wittelsbach	Republic of Holland
 LIE	quadruple_alliance	LIE	Prince-Archbishopric of Liege
 LUX	quadruple_alliance	LUX	County of Luxembourg
 NED	quadruple_alliance	NED_republic	United Provinces of the Netherlands
@@ -8351,7 +8351,7 @@ WSI	seven_years_war	WSI	Commonwealth of West Indies
 CUB	seven_years_war	CUB	Grand Republic of Cuba
 DNZ	seven_years_war	DZG	Republic of Danzig
 KRA	seven_years_war	KRA	Serene Republic of Krakow
-LIT	seven_years_war	LIT_jagiellon	Princedom of Lithuania
+LIT	seven_years_war	LIT	Princedom of Lithuania
 LIV	seven_years_war	LIV	Livonian Order
 MAZ	seven_years_war	MAZ	Duchy of Mazovia
 POL	seven_years_war	POL	Kingdom of Poland
@@ -8479,7 +8479,7 @@ FLA	seven_years_war	FLA	County of Flanders
 FRI	seven_years_war	FRI	Republic of Frisia
 GEL	seven_years_war	GEL	Duchy of Guelders
 HAI	seven_years_war	HAI_wittelsbach	County of Hainaut
-HOL	seven_years_war	HOL	Republic of Holland
+HOL	seven_years_war	HOL_wittelsbach	Republic of Holland
 LIE	seven_years_war	LIE	Prince-Archbishopric of Liege
 LUX	seven_years_war	LUX	County of Luxembourg
 NED	seven_years_war	NED	Kingdom of the Netherlands
@@ -9383,7 +9383,7 @@ WSI	american_independence	WSI	Commonwealth of West Indies
 CUB	american_independence	CUB	Grand Republic of Cuba
 DNZ	american_independence	DZG	Republic of Danzig
 KRA	american_independence	KRA	Serene Republic of Krakow
-LIT	american_independence	LIT_jagiellon	Princedom of Lithuania
+LIT	american_independence	LIT	Princedom of Lithuania
 LIV	american_independence	LIV	Livonian Order
 MAZ	american_independence	MAZ	Duchy of Mazovia
 POL	american_independence	POL	Kingdom of Poland
@@ -9511,7 +9511,7 @@ FLA	american_independence	FLA	County of Flanders
 FRI	american_independence	FRI	Republic of Frisia
 GEL	american_independence	GEL	Duchy of Guelders
 HAI	american_independence	HAI_wittelsbach	County of Hainaut
-HOL	american_independence	HOL	Republic of Holland
+HOL	american_independence	HOL_wittelsbach	Republic of Holland
 LIE	american_independence	LIE	Prince-Archbishopric of Liege
 LUX	american_independence	LUX	County of Luxembourg
 NED	american_independence	NED	Kingdom of the Netherlands
@@ -10415,7 +10415,7 @@ WSI	french_revolution	WSI	Commonwealth of West Indies
 CUB	french_revolution	CUB	Grand Republic of Cuba
 DNZ	french_revolution	DZG	Republic of Danzig
 KRA	french_revolution	KRA	Serene Republic of Krakow
-LIT	french_revolution	LIT_jagiellon	Princedom of Lithuania
+LIT	french_revolution	LIT	Princedom of Lithuania
 LIV	french_revolution	LIV	Livonian Order
 MAZ	french_revolution	MAZ	Duchy of Mazovia
 POL	french_revolution	POL	Kingdom of Poland
@@ -10543,7 +10543,7 @@ FLA	french_revolution	FLA	County of Flanders
 FRI	french_revolution	FRI	Republic of Frisia
 GEL	french_revolution	GEL	Duchy of Guelders
 HAI	french_revolution	HAI_wittelsbach	County of Hainaut
-HOL	french_revolution	HOL	Republic of Holland
+HOL	french_revolution	HOL_wittelsbach	Republic of Holland
 LIE	french_revolution	LIE	Prince-Archbishopric of Liege
 LUX	french_revolution	LUX	County of Luxembourg
 NED	french_revolution	NED	Kingdom of the Netherlands
@@ -11447,7 +11447,7 @@ WSI	revolutionary_france	WSI	Commonwealth of West Indies
 CUB	revolutionary_france	CUB	Grand Republic of Cuba
 DNZ	revolutionary_france	DZG	Republic of Danzig
 KRA	revolutionary_france	KRA	Serene Republic of Krakow
-LIT	revolutionary_france	LIT_jagiellon	Princedom of Lithuania
+LIT	revolutionary_france	LIT	Princedom of Lithuania
 LIV	revolutionary_france	LIV	Livonian Order
 MAZ	revolutionary_france	MAZ	Duchy of Mazovia
 POL	revolutionary_france	POL	Kingdom of Poland
@@ -11575,7 +11575,7 @@ FLA	revolutionary_france	FLA	County of Flanders
 FRI	revolutionary_france	FRI	Republic of Frisia
 GEL	revolutionary_france	GEL	Duchy of Guelders
 HAI	revolutionary_france	HAI_wittelsbach	County of Hainaut
-HOL	revolutionary_france	HOL	Republic of Holland
+HOL	revolutionary_france	HOL_wittelsbach	Republic of Holland
 LIE	revolutionary_france	LIE	Prince-Archbishopric of Liege
 LUX	revolutionary_france	LUX	County of Luxembourg
 NED	revolutionary_france	NED	Kingdom of the Netherlands

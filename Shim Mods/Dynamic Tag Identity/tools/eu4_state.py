@@ -76,16 +76,6 @@ def _reform_ranks():
 
 REFORM_RANK = _reform_ranks()
 
-def _dynastic_reforms():
-    """The reforms that give a ruling dynasty: a monarchy's or devotion."""
-    return {name for path in glob.glob(f"{EU4_GAME}/common/government_reforms/*.txt")
-            for name, blocks in parse_file(path).items() for b in blocks if isinstance(b, dict)
-            and "yes" in (scalar(b.get("monarchy")), scalar(b.get("has_devotion")))}
-
-DYNASTIC_REFORMS = _dynastic_reforms()
-BASIC_REFORMS = {gov: scalar(b["basic_reform"]) for path in glob.glob(f"{EU4_GAME}/common/governments/*.txt")
-                 for gov, blocks in parse_file(path).items() for b in blocks
-                 if isinstance(b, dict) and "basic_reform" in b}
 COLONIAL_SUBJECTS = {name for path in glob.glob(f"{EU4_GAME}/common/subject_types/*.txt")
                      for name, blocks in parse_file(path).items() for b in blocks
                      if isinstance(b, dict) and scalar(b.get("has_colonial_parent")) == "yes"}
@@ -314,15 +304,11 @@ def _apply(ctx, block):
     if isinstance(heir := scalar(block.get("heir")), dict):
         ctx["heir"] = heir
 
-def _has_dynasty(gov, reforms):
-    """CCountry::GetRulingDynasty: monarchies, tribes and theocracies have one."""
-    basic = BASIC_REFORMS.get(gov)
-    return any(r in DYNASTIC_REFORMS for r in (basic, *reforms))
-
 def ruling_dynasty(ctx):
-    """The ruler's dynasty; the heir's while a regent rules; None without one."""
+    """The ruler's dynasty; the heir's while a regent rules; None without one.
+    The shim asks under every government (hook_GetRulingDynasty)."""
     who = ctx["heir"] if _yes(ctx["ruler"], "regent") else ctx["ruler"]
-    return text_value(who.get("dynasty")) if who and _has_dynasty(ctx["gov"], ctx["reforms"]) else None
+    return text_value(who.get("dynasty")) if who else None
 
 def _yes(character, key):
     return bool(character) and scalar(character.get(key)) == "yes"

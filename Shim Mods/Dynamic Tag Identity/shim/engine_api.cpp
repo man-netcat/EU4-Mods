@@ -27,4 +27,18 @@ int countryDevelopmentImpl(const void* country, int religionCount) {
     return (int)(sum / 1000);
 }
 
+// CCountry::GetRulingDynasty without its question for the government.
+const void* RulerApi::dynasty(const void* country) const {
+    const auto seat = [country](size_t offset) -> const void* {
+        const void* m = country ? *reinterpret_cast<const void* const*>((const char*)country + offset) : nullptr;
+        if (!m) return nullptr;
+        using Fn_Exists = bool (*)(const void*);
+        const char* vtable = *reinterpret_cast<const char* const*>(m);
+        return (*reinterpret_cast<const Fn_Exists*>(vtable + VTABLE_MONARCH_EXISTS_OFF))(m) ? m : nullptr;
+    };
+    const void* who = seat(OFF_COUNTRY_MONARCH);
+    if (!who || isRegent(who, false)) who = seat(OFF_COUNTRY_HEIR);
+    return who ? getDynasty(who) : nullptr;
+}
+
 } // namespace dynname

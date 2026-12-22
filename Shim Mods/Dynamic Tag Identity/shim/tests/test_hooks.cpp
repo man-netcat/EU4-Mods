@@ -53,6 +53,37 @@ void testCodeWriter() {
 }
 
 namespace {
+struct Person {
+    const void* const* vtable;
+    bool exists, regent;
+    const char* dynasty;
+};
+bool personExists(const void* p) { return static_cast<const Person*>(p)->exists; }
+} // namespace
+
+void testRulerDynasty() {
+    const void* vtable[VTABLE_MONARCH_EXISTS_OFF / sizeof(void*) + 1] = {};
+    vtable[VTABLE_MONARCH_EXISTS_OFF / sizeof(void*)] = reinterpret_cast<const void*>(&personExists);
+    RulerApi rulers;
+    rulers.isRegent = [](const void* p, bool) { return static_cast<const Person*>(p)->regent; };
+    rulers.getDynasty = [](const void* p) -> const void* { return static_cast<const Person*>(p)->dynasty; };
+
+    static const char medici[] = "de' Medici", valois[] = "de Valois";
+    Person ruler{vtable, true, false, medici}, heir{vtable, true, false, valois};
+    std::vector<char> country(OFF_COUNTRY_HEIR + sizeof(void*));
+    const auto seat = [&](size_t offset, const Person* p) { std::memcpy(&country[offset], &p, sizeof p); };
+    CHECK(rulers.dynasty(nullptr) == nullptr);
+    CHECK(rulers.dynasty(country.data()) == nullptr);
+    seat(OFF_COUNTRY_MONARCH, &ruler);
+    seat(OFF_COUNTRY_HEIR, &heir);
+    CHECK(rulers.dynasty(country.data()) == medici);
+    ruler.regent = true;
+    CHECK(rulers.dynasty(country.data()) == valois);
+    heir.exists = false;
+    CHECK(rulers.dynasty(country.data()) == nullptr);
+}
+
+namespace {
 struct Binary {
     std::string bytes;
     std::multimap<uintptr_t, std::string> symbols;
@@ -135,6 +166,9 @@ void testGameBinary() {
         {ADDR_ShouldUseCustom, "CCountry::ShouldUseCustomName"},
         {ADDR_IsRevolutionary, "CCountry::IsRevolutionary"},
         {ADDR_GetGovernmentName, "CCountry::GetGovernmentName"},
+        {ADDR_NullDynasty, "CNullDynasty::_pNullDynasty"},
+        {ADDR_MonarchIsRegent, "CMonarch::IsRegent"},
+        {ADDR_MonarchGetDynasty, "CMonarch::GetDynasty"},
         {ADDR_VFSGetLoc2, "VFSGetFileLocation"},
         {ADDR_AddTexture, "CTextureHandler::AddTexture"},
         {ADDR_GetTextureByIdx, "CTextureHandler::GetTexture"},
