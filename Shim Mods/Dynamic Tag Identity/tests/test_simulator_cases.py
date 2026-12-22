@@ -801,7 +801,8 @@ class TestConditionalPicks(unittest.TestCase):
                          "TUS_merchant")
 
     def test_TUS_tuscany_flag(self):
-        self.assertEqual(self.pick("TUS"), ('TUS_medici', 'Republic of Tuscany'))
+        # A republic has no ruling dynasty in EU4, whoever leads it.
+        self.assertEqual(self.pick("TUS"), ('TUS_order', 'Republic of Tuscany'))
 
     def test_BOH_hungary_jagiellon_flag(self):
         for context in (

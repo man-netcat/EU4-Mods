@@ -2,12 +2,12 @@
 
 The country is a dictionary as eu4_state.history_ctx() makes it; tests change
 it to describe other situations. A condition that is not known here is false
-and is noted in UNKNOWN.
+and is noted in UNKNOWN (for EU4's own titles: modifiers, ideas, ruler flags).
 """
 import functools, os
 
 from eu4_data import EU4_AREAS, EU4_CONTINENTS, EU4_REGIONS, HERE
-from eu4_state import RELIGION_GROUP, SUBJECT_OF, SUBJECT_TYPE, scalar
+from eu4_state import CULTURE_GROUP, RELIGION_GROUP, START, history_ctx_at, provinces, scalar, subjects_of
 from parse_eu5 import parse_file
 
 UNKNOWN = []
@@ -63,7 +63,6 @@ def _member(field):
 
 CONDITIONS.update(
     government=_same("gov"), dynasty=_same("dynasty"), primary_culture=_same("culture"),
-    religion=_same("religion"), culture_group=_same("culture_group"),
     is_subject_of_type=_same("subject_type"), junior_union_with=_same("union_senior_tag"),
     government_rank=_at_least("rank"), is_year=_at_least("year", 1444),
     total_development=_at_least("dev"), num_of_states=_at_least("states"),
@@ -74,9 +73,17 @@ CONDITIONS.update(
                                "is_papal_controller", "is_female", "is_colonial_nation",
                                "is_revolutionary_republic_trigger", "is_march")})
 
+def _date(ctx):
+    return ctx.get("date", START)
+
 def _tag(name, ctx):
-    """`emperor` is whoever leads the HRE; ctx["emperor"] = None: nobody."""
-    return ctx.get("emperor", "HAB") if name == "emperor" else name
+    """`emperor` is whoever leads the HRE, None for nobody."""
+    return ctx.get("emperor") if name == "emperor" else name
+
+def _of_scope(field, ctx):
+    """The culture or religion of the province in a province scope, else of the country."""
+    province = provinces(_date(ctx)).get(ctx["province"]) if "province" in ctx else None
+    return getattr(province, field) if province else ctx.get(field)
 
 @condition("always")
 def _always(value, tag, ctx):
@@ -96,7 +103,21 @@ def _owns(value, tag, ctx):
 
 @condition("religion_group")
 def _religion_group(value, tag, ctx):
-    return RELIGION_GROUP.get(ctx["religion"]) == value
+    return RELIGION_GROUP.get(_of_scope("religion", ctx)) == value
+
+@condition("religion")
+def _religion(value, tag, ctx):
+    return _of_scope("religion", ctx) == value
+
+@condition("culture")
+def _culture(value, tag, ctx):
+    return _of_scope("culture", ctx) == value
+
+@condition("culture_group")
+def _culture_group(value, tag, ctx):
+    if "province" in ctx:
+        return CULTURE_GROUP.get(_of_scope("culture", ctx)) == value
+    return ctx.get("culture_group") == value
 
 @condition("hre_size")
 def _hre_size(value, tag, ctx):
@@ -104,7 +125,7 @@ def _hre_size(value, tag, ctx):
 
 @condition("is_subject_of")
 def _subject_of(value, tag, ctx):
-    return bool(ctx.get("is_subject")) and ctx.get("subject_of", SUBJECT_OF.get(tag)) == _tag(value, ctx)
+    return bool(ctx.get("is_subject")) and ctx.get("subject_of") == _tag(value, ctx) is not None
 
 @condition("has_opinion")
 def _opinion(value, tag, ctx):
@@ -122,25 +143,41 @@ def _or(value, tag, ctx):
 
 @condition("NOT")
 def _not(value, tag, ctx):
-    return not eval_trigger(value, tag, ctx)
+    """CNotTrigger::Evaluate: none of the conditions holds."""
+    return not _or(value, tag, ctx)
 
 # ---------------- other countries ----------------
+# Another country is read from the history at the same date. A test can
+# describe it with overlord_*, subject_tag, subject_owns, subject_country_type.
+def _other(other, tag, ctx, **changes):
+    world = {k: ctx[k] for k in ("existing_tags", "emperor", "year") if k in ctx}
+    return {**history_ctx_at(other, _date(ctx)), **world, "root": ctx.get("root", tag), **changes}
+
 @condition("overlord")
 def _overlord(value, tag, ctx):
-    return eval_trigger(value, ctx.get("subject_of", SUBJECT_OF.get(tag)),
-                        {**ctx, "dynasty": ctx.get("overlord_dynasty")})
+    overlord = ctx.get("subject_of")
+    changes = {k[9:]: v for k, v in ctx.items() if k.startswith("overlord_") and k != "overlord_tag"}
+    return overlord is not None and eval_trigger(value, overlord, _other(overlord, tag, ctx, **changes))
 
 @condition("any_subject_country")
 def _subjects(value, tag, ctx):
-    subject = ctx.get("subject_tag")
-    kind = ctx.get("subject_country_type", SUBJECT_TYPE.get(subject))
-    return subject is not None and eval_trigger(
-        value, subject, {**ctx, "owns": ctx.get("subject_owns", set()), "subject_type": kind})
+    if "subject_tag" in ctx:
+        subject = ctx["subject_tag"]
+        world = _other(subject, tag, ctx)
+        return eval_trigger(value, subject, {**world, "owns": ctx.get("subject_owns", set()),
+                                             "subject_type": ctx.get("subject_country_type", world["subject_type"])})
+    return any(eval_trigger(value, s, _other(s, tag, ctx)) for s in subjects_of(tag, _date(ctx))
+               if s in ctx["existing_tags"])
 
 # ---------------- provinces ----------------
 @condition("any_owned_province")
 def _owned_province(value, tag, ctx):
     return any(eval_trigger(value, tag, {**ctx, "province": p}) for p in ctx.get("owns", ()))
+
+@condition("is_core")
+def _is_core(value, tag, ctx):
+    province = provinces(_date(ctx)).get(ctx.get("province"))
+    return province is not None and (ctx.get("root", tag) if value == "ROOT" else value) in province.cores
 
 @condition("capital_scope")
 def _capital_scope(value, tag, ctx):

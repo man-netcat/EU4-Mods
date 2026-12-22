@@ -134,7 +134,7 @@ BTU	BTU	Barangay of Butuan
 BUG	BUG	Tribal Kingdom of Buganda
 BUK	BUK	Sultanate of Bukhara
 BUL	BUL	Kingdom of Bulgaria
-BUR	BUR_Valois	Duchy of Burgundy
+BUR	BUR_valois_flander	Duchy of Burgundy
 BUU	BUU	Tribal Kingdom of Burundi
 BYT	KUL_brandenburg	County of Kulmbach
 BYZ	BYZ	Byzantine Empire
@@ -165,7 +165,7 @@ CHG	CHG	Moghul Khanate
 CHH	CHH	Chahari Khanate
 CHI	CHS	Chickasha Tribe
 CHK	CHK	Kingdom of Champasak
-CHL	CHL	Imperial Chilean Republic
+CHL	CHL	Grand Republic of Chile
 CHM	CHM	Kingdom of Chimu
 CHO	CHC	Chahta Tribe
 CHP	SAN	Appanage of Champagne
@@ -342,7 +342,7 @@ HMI	HMI	Kara Del Horde
 HNI	CAD	Hasíinay Tribe
 HOB	HOB	Sultanate of Hobyo
 HOD	HOD	Tribe of Khodynt
-HOL	HOL_wittelsbach	County of Holland
+HOL	HOL	County of Holland
 HOY	HOY	County of Hoya
 HRZ	HUM	Duchy of Hum
 HSA	HSA	Hanseatic League
@@ -516,7 +516,7 @@ LNO	LNO	Grand Barangay of Lanao
 LOA	LOA	Chiefdom of Loango
 LOI	LOI	Lordship of the Isles
 LON	LON	Kingdom of León
-LOR	LOR	County of Lorraine
+LOR	LOR_capetian	County of Lorraine
 LOT	LOT	Kingdom of Lotharingia
 LOU	LOU	Grand Republic of Louisiana
 LPP	LPP	County of Lippe
@@ -639,15 +639,15 @@ NAH	DNE	Diné Tribe
 NAJ	NAJ	Emirate of Najd
 NAK	NKW	Nakawe Tribe
 NAM	NAM	County of Namur
-NAP	NAP_valois	Kingdom of Naples
+NAP	NAP_aragonese_quarterly	Kingdom of Naples
 NAT	NAT	Kingdom of Natives
 NAV	NAV_aragon	Kingdom of Navarre
 NAX	NAX	Duchy of Naxos
 NBI	NUB	Tribal Kingdom of Nubia
 NDO	NDO	Chiefdom of Ndongo
-NED	NED_lion	Duchy of the Netherlands
+NED	NED_lion	Kingdom of the Netherlands
 NEH	NEH	Nehiyaw Tribe
-NEV	NEV	Duchy of Nevers
+NEV	NEV_Valois	Duchy of Nevers
 NGA	NAU	Sultanate of Nagaur
 NGP	KKR	Chiefdom of Khokhra
 NHX	ORC	Orochoni Khanate
@@ -758,7 +758,7 @@ PTG	POT	Potiguara Tribe
 PTL	PLT	Princedom of Palitana
 PTT	PTN	Chiefdom of Patna
 PUE	PUE	Pueblo Tribe
-PUN	PUN	Kingdom of Punjab
+PUN	PUN	Sultanate of Punjab
 QAR	QAR	Sultanate of Qara Qoyunlu
 QAS	QAM	Qasim Horde
 QIC	CQI	Kingdom of Qí
@@ -827,7 +827,7 @@ SIL	SIL	County of Silesia
 SIO	SIO	Sioux Tribe
 SIS	MIH	Malikate of the Mihrabanids
 SKA	SKA	Chiefdom of Sakalava
-SKK	SKK	Kingdom of Sikkim
+SKK	SKK	Tribal Kingdom of Sikkim
 SKN	SKE	Duchy of Scania
 SLA	SVN	Princedom of Slavonia
 SLE	SLE	Sultanate of Salé
@@ -854,7 +854,7 @@ SPA	SPA_base	Kingdom of Spain
 SPI	SAR_piedmont	Kingdom of Sardinia-Piedmont
 SPL	SPL	Duchy of Spoleto
 SRG	RKS	Chiefdom of Raksel
-SRH	SRH	Princedom of Sirhind
+SRH	SRH	Nawabate of Sirhind
 SRM	SRM	Kingdom of Sirmur
 SRU	SRU	Beylik of the Saruhanids
 SRV	SRV	Shahdom of Shirvan
@@ -941,7 +941,7 @@ TTT	PUH	Chiefdom of Ngāpuhi
 TUA	TUA	Tapuia Tribe
 TUN	TUN	Hafsid Sultanate of Tunis
 TUR	TUR	Sublime Ottoman Sultanate
-TUS	TUS_medici	Republic of Tuscany
+TUS	TUS_order	Republic of Tuscany
 TVE	TVE	Principality of Tver
 TYO	TKE	Tribal Kingdom of Bateke
 TYR	TYR	Kingdom of Tyrone

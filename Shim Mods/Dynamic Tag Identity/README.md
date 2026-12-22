@@ -242,10 +242,17 @@ square flag cells).
 | Interface assets | `build_mapfont.py`, `wide_masks.py`, `apply_flag_frame.py`, `gen_vic18_table.py` |
 
 `golden.py` compares the flag and name of every country at the start and at
-every bookmark with the reviewed ones. `golden_situations.tsv` lists the rows
-that were recorded with a wrong fact (Thuringia no elector in 1492) and what
-the history files say. `golden.py --write` records the
-picks again; with `--forget-facts` also those rows, from the history files.
+every bookmark with the reviewed ones. `golden.py --write` records the
+picks again.
+
+The simulator follows the engine: conditions as `C...Trigger::Evaluate` in the
+binary does them, countries as the history files leave them at the date. To
+check it against the game, launch with `DYN_VERIFY_ALL=1`, start a bookmark,
+stay paused and run `python3 tools/verify_all_tags.py <log> <bookmark>`: it
+lists every living country whose flag or name differs. Not modelled: what
+happens after day one, rulers that the game makes up, bookmark and start-up
+events, modifiers, ideas and ruler flags (taken as absent), opinions, the
+curia controller, and the exact number of states (counted as areas).
 
 Paths for EU5 / EU5-1444 / EU4 / lexicography map live in `paths.ini`
 (env vars override, see `tools/modpaths.py`). The mod directory in this

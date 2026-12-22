@@ -6,7 +6,7 @@ The Historical European Tags companion overrides vanilla files of one name.
 """
 import functools, glob, os, re
 
-from eu4_data import EU4_GAME, HERE, HET_DIR
+from eu4_data import EU4_AREAS, EU4_GAME, HERE, HET_DIR
 from parse_eu5 import Parser, parse_file, tokenize
 
 START = (1444, 11, 11)
@@ -76,6 +76,20 @@ def _reform_ranks():
 
 REFORM_RANK = _reform_ranks()
 
+def _dynastic_reforms():
+    """The reforms that give a ruling dynasty: a monarchy's or devotion."""
+    return {name for path in glob.glob(f"{EU4_GAME}/common/government_reforms/*.txt")
+            for name, blocks in parse_file(path).items() for b in blocks if isinstance(b, dict)
+            and "yes" in (scalar(b.get("monarchy")), scalar(b.get("has_devotion")))}
+
+DYNASTIC_REFORMS = _dynastic_reforms()
+BASIC_REFORMS = {gov: scalar(b["basic_reform"]) for path in glob.glob(f"{EU4_GAME}/common/governments/*.txt")
+                 for gov, blocks in parse_file(path).items() for b in blocks
+                 if isinstance(b, dict) and "basic_reform" in b}
+COLONIAL_SUBJECTS = {name for path in glob.glob(f"{EU4_GAME}/common/subject_types/*.txt")
+                     for name, blocks in parse_file(path).items() for b in blocks
+                     if isinstance(b, dict) and scalar(b.get("has_colonial_parent")) == "yes"}
+
 def _government_lists():
     """(reform -> the reforms of its tier, one of which replaces the others;
     old government name -> government, for set_legacy_government)."""
@@ -111,59 +125,129 @@ CULTURE_GROUP = _groups("cultures/*.txt")
 RELIGION_GROUP = _groups("religions/*.txt")
 
 # ---------------- provinces ----------------
+class Province:
+    """A province at a date."""
+    __slots__ = ("owner", "culture", "religion", "hre", "cores", "base")
+
+    def __init__(self):
+        self.owner = self.culture = self.religion = None
+        self.hre, self.cores = False, set()
+        self.base = dict.fromkeys(("base_tax", "base_production", "base_manpower"), 0)
+
+    def apply(self, block):
+        for key in ("owner", "culture", "religion"):
+            if key in block:
+                setattr(self, key, scalar(block[key][-1:]))
+        if "hre" in block:
+            self.hre = scalar(block["hre"][-1:]) == "yes"
+        self.cores = (self.cores | set(filter(_is_text, block.get("add_core", [])))) - set(
+            filter(_is_text, block.get("remove_core", [])))
+        for key in self.base:
+            if key in block:
+                self.base[key] = int(float(scalar(block[key][-1:]) or 0))
+
+    @property
+    def development(self):
+        return sum(self.base.values())
+
+def _is_text(v):
+    return isinstance(v, str)
+
 @functools.cache
-def _provinces():
-    """province id -> (development, in the HRE, [(date, owner)])."""
+def _province_files():
+    """province id -> [(date, block)] in time order, the undated part first."""
     out = {}
     for name, path in _folder("history/provinces").items():
-        pid = re.match(r"\s*(\d+)", name)
-        if not pid:
-            continue
-        with open(path, encoding="latin-1") as f:
-            block = Parser(tokenize(f.read())).parse_block()
-        number = lambda key: int(float(scalar(block.get(key, ["0"])) or 0))
-        owners = [((0, 0, 0), o) for o in block.get("owner", [])[-1:]]
-        owners += [(date, o) for date, b in _dated(block) for o in b.get("owner", [])[-1:]]
-        out[int(pid[1])] = (sum(map(number, ("base_tax", "base_production", "base_manpower"))),
-                            scalar(block.get("hre")) == "yes", owners)
+        if pid := re.match(r"\s*(\d+)", name):
+            with open(path, encoding="latin-1") as f:
+                block = Parser(tokenize(f.read())).parse_block()
+            out[int(pid[1])] = [((0, 0, 0), block)] + _dated(block)
     return out
 
-def _owner_at(changes, date):
-    return next((o for when, o in reversed(changes) if when <= date), None)
-
 @functools.cache
-def living_tags(year):
-    """Countries that own a province on 11 November of that year."""
-    owners = (_owner_at(changes, (year, 11, 11)) for _, _, changes in _provinces().values())
-    return frozenset(filter(None, owners))
-
-@functools.cache
-def _owned():
+def provinces(date):
+    """province id -> Province"""
     out = {}
-    for pid, (_, _, changes) in _provinces().items():
-        out.setdefault(_owner_at(changes, START), set()).add(pid)
+    for pid, blocks in _province_files().items():
+        out[pid] = Province()
+        for when, block in blocks:
+            if when <= date:
+                out[pid].apply(block)
     return out
+
+@functools.cache
+def owned(date):
+    """tag -> the ids of its provinces"""
+    out = {}
+    for pid, province in provinces(date).items():
+        if province.owner:
+            out.setdefault(province.owner, set()).add(pid)
+    return out
+
+def living_tags(date):
+    return frozenset(owned(date))
 
 # ---------------- diplomacy ----------------
+def _date(value):
+    m = DATE.match(text_value(value) or "")
+    return tuple(map(int, m.groups())) if m else None
+
 @functools.cache
 def _treaties():
-    """[(start, end, junior, overlord, subject type)]"""
+    """[(start, end, first, second, kind)]; a subject comes second."""
     out = []
     for path in _folder("history/diplomacy").values():
         for kind, blocks in parse_file(path).items():
-            for b in blocks if kind in ("union", "vassal", "march", "dependency") else ():
-                dates = (DATE.match(text_value(b.get(k)) or "") for k in ("start_date", "end_date"))
-                begin, end = (tuple(map(int, d.groups())) if d else None for d in dates)
+            for b in blocks if kind in ("union", "vassal", "march", "dependency", "alliance") else ():
                 name = {"union": "personal_union", "dependency": text_value(b.get("subject_type"))}
-                out.append((begin or (0, 0, 0), end or (9999, 1, 1), scalar(b["second"]),
-                            scalar(b["first"]), name.get(kind, kind)))
+                out.append((_date(b.get("start_date")) or (0, 0, 0), _date(b.get("end_date")) or (9999, 1, 1),
+                            scalar(b["first"]), scalar(b["second"]), name.get(kind, kind)))
     return out
+
+def _treaties_at(date):
+    """Both countries exist and the treaty runs (the game drops the others)."""
+    living = living_tags(date)
+    return [(first, second, kind) for begin, end, first, second, kind in _treaties()
+            if begin <= date < end and first in living and second in living]
 
 @functools.cache
 def subjects(date):
     """junior -> (overlord, subject type)"""
-    return {junior: (overlord, kind) for begin, end, junior, overlord, kind in _treaties()
-            if begin <= date < end}
+    return {second: (first, kind) for first, second, kind in _treaties_at(date) if kind != "alliance"}
+
+@functools.cache
+def subjects_of(tag, date):
+    return sorted(junior for junior, (overlord, _) in subjects(date).items() if overlord == tag)
+
+@functools.cache
+def _allies(date):
+    out = {}
+    for first, second, kind in _treaties_at(date):
+        if kind == "alliance":
+            out.setdefault(first, set()).add(second)
+            out.setdefault(second, set()).add(first)
+    return out
+
+@functools.cache
+def emperor(date):
+    """Who leads the HRE, or None."""
+    changes = _dated(parse_file(_folder("history/diplomacy")["hre.txt"]))
+    tag = next((scalar(b["emperor"]) for when, b in reversed(changes) if when <= date), None)
+    return tag if tag in living_tags(date) else None
+
+@functools.cache
+def at_war(date):
+    """The countries in a war at the date."""
+    out = set()
+    for path in _folder("history/wars").values():
+        with open(path, encoding="latin-1") as f:
+            war, fighting = Parser(tokenize(f.read())).parse_block(), set()
+        for when, block in _dated(war):
+            if when <= date:
+                fighting |= {t for k in ("add_attacker", "add_defender") for t in block.get(k, []) if _is_text(t)}
+                fighting -= {t for k in ("rem_attacker", "rem_defender") for t in block.get(k, []) if _is_text(t)}
+        out |= fighting
+    return frozenset(out & living_tags(date))
 
 SUBJECT_OF = {tag: overlord for tag, (overlord, _) in subjects(START).items()}
 SUBJECT_TYPE = {tag: kind for tag, (_, kind) in subjects(START).items()}
@@ -204,17 +288,6 @@ def _country_history(tag):
     with open(path, encoding="latin-1") as f:
         return Parser(tokenize(f.read())).parse_block()
 
-def _ruler_house(block):
-    """The dynasty of a new monarch; of the heir while a regent rules."""
-    monarch = scalar(block.get("monarch"))
-    if not isinstance(monarch, dict):
-        return None
-    if scalar(monarch.get("regent")) == "yes" and "heir" in block:
-        heir = text_value(scalar(block["heir"]).get("dynasty"))
-        if heir:
-            return heir
-    return text_value(monarch.get("dynasty"))
-
 FIELDS = {"government": "gov", "primary_culture": "culture", "religion": "religion"}
 
 def _apply(ctx, block):
@@ -233,48 +306,68 @@ def _apply(ctx, block):
     for reform in block.get("add_government_reform", []):
         ctx["reforms"] = (ctx["reforms"] - REFORM_GROUPS.get(reform, set())) | {reform}
     ctx["reforms"] = ctx["reforms"] - set(block.get("remove_government_reform", []))
-    ctx["dynasty"] = _ruler_house(block) or ctx["dynasty"]
+    ctx["country_flags"] = (ctx["country_flags"] | set(filter(_is_text, block.get("set_country_flag", [])))) - set(
+        filter(_is_text, block.get("clr_country_flag", [])))
+    # CMonarchChange::Execute takes the heir away, CHeirChange gives one.
+    if isinstance(monarch := scalar(block.get("monarch")), dict):
+        ctx["ruler"], ctx["heir"] = monarch, None
+    if isinstance(heir := scalar(block.get("heir")), dict):
+        ctx["heir"] = heir
+
+def _has_dynasty(gov, reforms):
+    """CCountry::GetRulingDynasty: monarchies, tribes and theocracies have one."""
+    basic = BASIC_REFORMS.get(gov)
+    return any(r in DYNASTIC_REFORMS for r in (basic, *reforms))
+
+def ruling_dynasty(ctx):
+    """The ruler's dynasty; the heir's while a regent rules; None without one."""
+    who = ctx["heir"] if _yes(ctx["ruler"], "regent") else ctx["ruler"]
+    return text_value(who.get("dynasty")) if who and _has_dynasty(ctx["gov"], ctx["reforms"]) else None
+
+def _yes(character, key):
+    return bool(character) and scalar(character.get(key)) == "yes"
+
+@functools.cache
+def _country(tag, date):
+    history, land = _country_history(tag), owned(date).get(tag, set())
+    ctx = {"date": date, "year": date[0], "found": history is not None,
+           "rank": None, "gov": "monarchy", "culture": None, "religion": None, "capital": None,
+           "reforms": set(), "country_flags": set(), "is_elector": False, "ruler": None, "heir": None,
+           "owns": land, "dev": sum(provinces(date)[p].development for p in land),
+           "states": len({a for a, ids in EU4_AREAS.items() if land.intersection(ids)}),
+           "existing_tags": living_tags(date), "allies": _allies(date).get(tag, set()),
+           "is_at_war": tag in at_war(date), "emperor": emperor(date), "is_emperor": tag == emperor(date)}
+    for when, block in [((0, 0, 0), history or {})] + _dated(history or {}):
+        if when <= date:
+            _apply(ctx, block)
+    overlord, kind = subjects(date).get(tag, (None, None))
+    ctx.update(is_subject=overlord is not None, subject_of=overlord, subject_type=kind,
+               is_march=kind == "march", is_colonial_nation=kind in COLONIAL_SUBJECTS)
+    if kind == "personal_union":  # the junior partner has the overlord's ruler and no heir
+        senior = _country(overlord, date)
+        ctx.update(ruler=senior["ruler"], heir=senior["heir"], union_senior_tag=overlord)
+    ctx["rank"] = _start_rank(tag, ctx, land) if date <= START else _later_rank(tag, ctx, land)
+    ctx.update(dynasty=ruling_dynasty(ctx), has_regency=_yes(ctx["ruler"], "regent"),
+               is_female=_yes(ctx["ruler"], "female"), culture_group=CULTURE_GROUP.get(ctx["culture"]),
+               in_hre=ctx["capital"] in provinces(date) and provinces(date)[ctx["capital"]].hre)
+    return ctx
+
+def _start_rank(tag, ctx, land):
+    fixed = [REFORM_RANK[r] for r in ctx["reforms"] if r in REFORM_RANK]
+    if not land and tag in _formed_ranks():
+        return _formed_ranks()[tag]
+    return EU4_RANKS.get(tag) or ctx["rank"] or max(fixed, default=1)
+
+def _later_rank(tag, ctx, land):
+    """The starting rank until the history gives another."""
+    given = [b["government_rank"] for when, b in _dated(_country_history(tag) or {})
+             if START < when <= ctx["date"] and "government_rank" in b]
+    return ctx["rank"] if given else _country(tag, START)["rank"]
+
+def history_ctx_at(tag, date):
+    """The country at a date; the caller may change its copy."""
+    return dict(_country(tag, date))
 
 def history_ctx(tag):
     """The country at the start of the game."""
-    history = _country_history(tag)
-    owned = _owned().get(tag, set())
-    ctx = {"rank": None, "gov": "monarchy", "culture": None, "religion": None, "dynasty": None,
-           "reforms": set(), "is_elector": False, "found": history is not None,
-           "owns": owned, "dev": sum(_provinces()[p][0] for p in owned),
-           "existing_tags": living_tags(START[0]),
-           **_overlord(tag, START)}
-    if history:
-        _apply(ctx, history)
-        for date, block in _dated(history):
-            if date <= START:
-                _apply(ctx, block)
-        if ctx["dynasty"] is None:  # not yet ruled: its first ruler
-            ctx["dynasty"] = next(filter(None, (_ruler_house(b) for _, b in _dated(history))), None)
-    fixed = [REFORM_RANK[r] for r in ctx["reforms"] if r in REFORM_RANK]
-    ctx["rank"] = EU4_RANKS.get(tag) or ctx["rank"] or max(fixed, default=1)
-    if not owned and tag in _formed_ranks():
-        ctx["rank"] = _formed_ranks()[tag]
-    ctx["culture_group"] = CULTURE_GROUP.get(ctx["culture"])
-    ctx["in_hre"] = _in_hre(ctx.get("capital"))
-    return ctx
-
-def _overlord(tag, date):
-    overlord, kind = subjects(date).get(tag, (None, None))
-    house = history_ctx_at(overlord, date)["dynasty"] if kind == "personal_union" else None
-    return {"is_subject": overlord is not None, "subject_of": overlord, "subject_type": kind,
-            "overlord_dynasty": house}
-
-def _in_hre(capital):
-    return capital in _provinces() and _provinces()[capital][1]
-
-def history_ctx_at(tag, date):
-    """history_ctx with the later history blocks up to a date. The provinces
-    stay as they are in 1444."""
-    ctx = {**history_ctx(tag), **(_overlord(tag, date) if date > START else {})}
-    for when, block in _dated(_country_history(tag) or {}):
-        if START < when <= date:
-            _apply(ctx, block)
-    ctx["culture_group"] = CULTURE_GROUP.get(ctx["culture"])
-    ctx["year"] = date[0]
-    return ctx
+    return history_ctx_at(tag, START)

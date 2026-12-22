@@ -69,7 +69,7 @@ LOI	rise_of_the_ottomans	LOI	Lordship of the Isles
 EIC	rise_of_the_ottomans	EIC	Trade Company of East India Company
 BRZ	rise_of_the_ottomans	BRZ	Kingdom of Brazil
 CAN	rise_of_the_ottomans	CAN	Commonwealth of Canada
-CHL	rise_of_the_ottomans	CHL	Imperial Chilean Republic
+CHL	rise_of_the_ottomans	CHL	Grand Republic of Chile
 COL	rise_of_the_ottomans	COL	Grand Republic of Colombia
 HAT	rise_of_the_ottomans	HAT	Kingdom of Haiti
 LAP	rise_of_the_ottomans	LAP	Grand Dictatorship of La Plata
@@ -115,14 +115,14 @@ AUV	rise_of_the_ottomans	AUV	Duchy of Auvergne
 AVI	rise_of_the_ottomans	VNS	Prince-Bishopric of Venaissin
 BOU	rise_of_the_ottomans	BOU	Appanage of Bourbon
 BRI	rise_of_the_ottomans	BRI	Duchy of Brittany
-BUR	rise_of_the_ottomans	BUR_Valois	Duchy of Burgundy
+BUR	rise_of_the_ottomans	BUR_valois_flander	Duchy of Burgundy
 CHP	rise_of_the_ottomans	SAN	Appanage of Champagne
 COR	rise_of_the_ottomans	COR	County of Corsica
 DAU	rise_of_the_ottomans	DAU	Dauphinate of Viennois
 FOI	rise_of_the_ottomans	FOI	Appanage of Foix
 FRA	rise_of_the_ottomans	FRA_renaissance	Kingdom of France
 GUY	rise_of_the_ottomans	GUY	Appanage of Gascony
-NEV	rise_of_the_ottomans	NEV	Duchy of Nevers
+NEV	rise_of_the_ottomans	NEV_Valois	Duchy of Nevers
 NRM	rise_of_the_ottomans	NRM	Appanage of Normandy
 ORL	rise_of_the_ottomans	ORL	Appanage of Orleans
 PIC	rise_of_the_ottomans	PIC	Duchy of Picardy
@@ -151,7 +151,7 @@ HLR	rise_of_the_ottomans	HRE	Holy Rome
 KLE	rise_of_the_ottomans	KLE	County of Cleves
 KOL	rise_of_the_ottomans	KOL	Prince-Archbishopric of Cologne
 LAU	rise_of_the_ottomans	LAU_askanier	County of Saxe-Lauenburg
-LOR	rise_of_the_ottomans	LOR	County of Lorraine
+LOR	rise_of_the_ottomans	LOR_capetian	County of Lorraine
 LUN	rise_of_the_ottomans	LUN	County of Brunswick-Lüneburg
 MAG	rise_of_the_ottomans	MAG	Prince-Archbishopric of Magdeburg
 MAI	rise_of_the_ottomans	MAI	Prince-Archbishopric of Mainz
@@ -203,7 +203,7 @@ ITA	rise_of_the_ottomans	ITA_guelph	Kingdom of Italy
 MAN	rise_of_the_ottomans	MAN_duchy	County of Mantua
 MLO	rise_of_the_ottomans	MLO_duchy	Duchy of Milan
 MOD	rise_of_the_ottomans	MOD	County of Modena
-NAP	rise_of_the_ottomans	NAP_valois	Kingdom of Naples
+NAP	rise_of_the_ottomans	NAP_aragonese_quarterly	Kingdom of Naples
 PAP	rise_of_the_ottomans	PAP	Papal States
 PAR	rise_of_the_ottomans	PAR	County of Parma
 PIS	rise_of_the_ottomans	PIS	Republic of Pisa
@@ -211,7 +211,7 @@ SAR	rise_of_the_ottomans	SAR	Kingdom of Sardinia
 SAV	rise_of_the_ottomans	SAV	Duchy of Savoy
 SIC	rise_of_the_ottomans	SIC	Kingdom of Sicily
 SIE	rise_of_the_ottomans	SIE	Republic of Siena
-TUS	rise_of_the_ottomans	TUS_medici	Republic of Tuscany
+TUS	rise_of_the_ottomans	TUS_order	Republic of Tuscany
 URB	rise_of_the_ottomans	URB	Duchy of Urbino
 VEN	rise_of_the_ottomans	VEN_peace	Most Serene Republic of Venice
 MFA	rise_of_the_ottomans	MFA_paleologos	County of Montferrat
@@ -223,10 +223,10 @@ FLA	rise_of_the_ottomans	FLA	Duchy of Flanders
 FRI	rise_of_the_ottomans	FRI	Republic of Frisia
 GEL	rise_of_the_ottomans	GEL_julich	County of Guelders
 HAI	rise_of_the_ottomans	HAI_wittelsbach	County of Hainaut
-HOL	rise_of_the_ottomans	HOL_wittelsbach	County of Holland
+HOL	rise_of_the_ottomans	HOL	County of Holland
 LIE	rise_of_the_ottomans	LIE	Prince-Archbishopric of Liege
 LUX	rise_of_the_ottomans	LUX	County of Luxembourg
-NED	rise_of_the_ottomans	NED_lion	Duchy of the Netherlands
+NED	rise_of_the_ottomans	NED_lion	Kingdom of the Netherlands
 UTR	rise_of_the_ottomans	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	rise_of_the_ottomans	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	rise_of_the_ottomans	ARM_kingdom	Kingdom of Armenia
@@ -583,7 +583,7 @@ MUL	rise_of_the_ottomans	MLA	Sultanate of Langah
 NAG	rise_of_the_ottomans	NAG	Kingdom of Nagpur
 NPL	rise_of_the_ottomans	NPL	Kingdom of Nepal
 ORI	rise_of_the_ottomans	ORI	Kingdom of Orissa
-PUN	rise_of_the_ottomans	PUN	Kingdom of Punjab
+PUN	rise_of_the_ottomans	PUN	Sultanate of Punjab
 SND	rise_of_the_ottomans	SND	Kingdom of Sindh
 BRR	rise_of_the_ottomans	BRR	Sultanate of Berar
 JAN	rise_of_the_ottomans	JAN	Chiefdom of Jangladesh
@@ -631,7 +631,7 @@ BHA	rise_of_the_ottomans	BHA	Bharathi Empire
 YOR	rise_of_the_ottomans	RDY	Princedom of Reddi
 DGL	rise_of_the_ottomans	DGL	Sultanate of the Maldives
 MBL	rise_of_the_ottomans	BHP	Chiefdom of Mallabhum
-SKK	rise_of_the_ottomans	SKK	Kingdom of Sikkim
+SKK	rise_of_the_ottomans	SKK	Tribal Kingdom of Sikkim
 IDR	rise_of_the_ottomans	IDR	Princedom of Idar
 JLV	rise_of_the_ottomans	JLW	Chiefdom of Jhalawad
 PTL	rise_of_the_ottomans	PLT	Princedom of Palitana
@@ -663,7 +663,7 @@ KTU	rise_of_the_ottomans	KTU	Kingdom of Kathmandu
 KMN	rise_of_the_ottomans	KMN	Kingdom of Kumaon
 GNG	rise_of_the_ottomans	GNG	Kingdom of Gingee
 TNJ	rise_of_the_ottomans	TNJ	Kingdom of Tanjore
-SRH	rise_of_the_ottomans	SRH	Princedom of Sirhind
+SRH	rise_of_the_ottomans	SRH	Nawabate of Sirhind
 RJP	rise_of_the_ottomans	RJP	Rajputani Empire
 BAR	rise_of_the_ottomans	BAR	Duchy of Bar
 HSA	rise_of_the_ottomans	HSA	Hanseatic League
@@ -1034,11 +1034,11 @@ ZWE	rise_of_the_ottomans	ZWE	County of Zweibrücken
 REB	fall_of_byzantium	REB	Kingdom of Rebels
 PIR	fall_of_byzantium	PIR	Kingdom of Pirates
 NAT	fall_of_byzantium	NAT	Kingdom of Natives
-SWE	fall_of_byzantium	SWE_wittelsbach	Kingdom of Sweden
+SWE	fall_of_byzantium	SWE	Kingdom of Sweden
 DAN	fall_of_byzantium	DAN_lions	Kingdom of Denmark
 FIN	fall_of_byzantium	FIN	Grand Duchy of Finland
 GOT	fall_of_byzantium	GOT	Duchy of Gotland
-NOR	fall_of_byzantium	NOR_wittelsbach	Kingdom of Norway
+NOR	fall_of_byzantium	NOR_late	Kingdom of Norway
 SHL	fall_of_byzantium	SHL	County of Holstein
 SCA	fall_of_byzantium	SCA_sweden	Kingdom of Scandinavia
 EST	fall_of_byzantium	EST	Duchy of Estonia
@@ -1052,7 +1052,7 @@ ALB	fall_of_byzantium	ALB	Princedom of Albania
 ATH	fall_of_byzantium	ATH	Duchy of Athens
 BOS	fall_of_byzantium	BOS_late	Kingdom of Bosnia
 BUL	fall_of_byzantium	BUL	Kingdom of Bulgaria
-BYZ	fall_of_byzantium	BYZ	Byzantine Empire
+BYZ	fall_of_byzantium	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	fall_of_byzantium	LAT	Latin Empire
 CEP	fall_of_byzantium	CFU	Duchy of Corfu
 CRO	fall_of_byzantium	CRO	Kingdom of Croatia
@@ -1101,7 +1101,7 @@ LOI	fall_of_byzantium	LOI	Lordship of the Isles
 EIC	fall_of_byzantium	EIC	Trade Company of East India Company
 BRZ	fall_of_byzantium	BRZ	Kingdom of Brazil
 CAN	fall_of_byzantium	CAN	Commonwealth of Canada
-CHL	fall_of_byzantium	CHL	Imperial Chilean Republic
+CHL	fall_of_byzantium	CHL	Grand Republic of Chile
 COL	fall_of_byzantium	COL	Grand Republic of Colombia
 HAT	fall_of_byzantium	HAT	Kingdom of Haiti
 LAP	fall_of_byzantium	LAP	Grand Dictatorship of La Plata
@@ -1154,7 +1154,7 @@ DAU	fall_of_byzantium	DAU	Dauphinate of Viennois
 FOI	fall_of_byzantium	FOI	Appanage of Foix
 FRA	fall_of_byzantium	FRA_renaissance	Kingdom of France
 GUY	fall_of_byzantium	GUY	Appanage of Gascony
-NEV	fall_of_byzantium	NEV	Duchy of Nevers
+NEV	fall_of_byzantium	NEV_Valois	Duchy of Nevers
 NRM	fall_of_byzantium	NRM	Appanage of Normandy
 ORL	fall_of_byzantium	ORL_three_fleurs	Appanage of Orleans
 PIC	fall_of_byzantium	PIC	Duchy of Picardy
@@ -1197,7 +1197,7 @@ POM	fall_of_byzantium	POM	County of Pomerania
 SAX	fall_of_byzantium	SAX	Electorate of Saxony
 SIL	fall_of_byzantium	SIL	County of Silesia
 SLZ	fall_of_byzantium	SLZ	Prince-Archbishopric of Salzburg
-STY	fall_of_byzantium	STY	County of Styria
+STY	fall_of_byzantium	STY	Duchy of Styria
 SWI	fall_of_byzantium	SWI	Republic of Switzerland
 THU	fall_of_byzantium	THU_wettin	County of Thuringia
 TIR	fall_of_byzantium	TIR	County of Tyrol
@@ -1235,7 +1235,7 @@ ITA	fall_of_byzantium	ITA_guelph	Kingdom of Italy
 MAN	fall_of_byzantium	MAN_duchy	County of Mantua
 MLO	fall_of_byzantium	MLO_cross_ambrosian	Republic of Milan
 MOD	fall_of_byzantium	MOD	County of Modena
-NAP	fall_of_byzantium	NAP_valois	Kingdom of Naples
+NAP	fall_of_byzantium	NAP_aragonese_quarterly	Kingdom of Naples
 PAP	fall_of_byzantium	PAP	Papal States
 PAR	fall_of_byzantium	PAR	County of Parma
 PIS	fall_of_byzantium	PIS	Republic of Pisa
@@ -1243,9 +1243,9 @@ SAR	fall_of_byzantium	SAR	Kingdom of Sardinia
 SAV	fall_of_byzantium	SAV	Duchy of Savoy
 SIC	fall_of_byzantium	SIC	Kingdom of Sicily
 SIE	fall_of_byzantium	SIE	Republic of Siena
-TUS	fall_of_byzantium	TUS_medici	Republic of Tuscany
+TUS	fall_of_byzantium	TUS_order	Republic of Tuscany
 URB	fall_of_byzantium	URB	Duchy of Urbino
-VEN	fall_of_byzantium	VEN_peace	Most Serene Republic of Venice
+VEN	fall_of_byzantium	VEN	Most Serene Republic of Venice
 MFA	fall_of_byzantium	MFA_paleologos	County of Montferrat
 LUC	fall_of_byzantium	LUC	Republic of Lucca
 LAN	fall_of_byzantium	FLO	Republic of Florence
@@ -1255,10 +1255,10 @@ FLA	fall_of_byzantium	FLA	Duchy of Flanders
 FRI	fall_of_byzantium	FRI	Republic of Frisia
 GEL	fall_of_byzantium	GEL_julich	County of Guelders
 HAI	fall_of_byzantium	HAI_wittelsbach	County of Hainaut
-HOL	fall_of_byzantium	HOL_wittelsbach	County of Holland
+HOL	fall_of_byzantium	HOL	County of Holland
 LIE	fall_of_byzantium	LIE	Prince-Archbishopric of Liege
 LUX	fall_of_byzantium	LUX	County of Luxembourg
-NED	fall_of_byzantium	NED_lion	Duchy of the Netherlands
+NED	fall_of_byzantium	NED_lion	Kingdom of the Netherlands
 UTR	fall_of_byzantium	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	fall_of_byzantium	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	fall_of_byzantium	ARM_kingdom	Kingdom of Armenia
@@ -1615,7 +1615,7 @@ MUL	fall_of_byzantium	MLA	Sultanate of Langah
 NAG	fall_of_byzantium	NAG	Kingdom of Nagpur
 NPL	fall_of_byzantium	NPL	Kingdom of Nepal
 ORI	fall_of_byzantium	ORI	Kingdom of Orissa
-PUN	fall_of_byzantium	PUN	Kingdom of Punjab
+PUN	fall_of_byzantium	PUN	Sultanate of Punjab
 SND	fall_of_byzantium	SND	Kingdom of Sindh
 BRR	fall_of_byzantium	BRR	Sultanate of Berar
 JAN	fall_of_byzantium	JAN	Chiefdom of Jangladesh
@@ -1663,7 +1663,7 @@ BHA	fall_of_byzantium	BHA	Bharathi Empire
 YOR	fall_of_byzantium	RDY	Princedom of Reddi
 DGL	fall_of_byzantium	DGL	Sultanate of the Maldives
 MBL	fall_of_byzantium	BHP	Chiefdom of Mallabhum
-SKK	fall_of_byzantium	SKK	Kingdom of Sikkim
+SKK	fall_of_byzantium	SKK	Tribal Kingdom of Sikkim
 IDR	fall_of_byzantium	IDR	Princedom of Idar
 JLV	fall_of_byzantium	JLW	Chiefdom of Jhalawad
 PTL	fall_of_byzantium	PLT	Princedom of Palitana
@@ -1695,7 +1695,7 @@ KTU	fall_of_byzantium	KTU	Kingdom of Kathmandu
 KMN	fall_of_byzantium	KMN	Kingdom of Kumaon
 GNG	fall_of_byzantium	GNG	Kingdom of Gingee
 TNJ	fall_of_byzantium	TNJ	Kingdom of Tanjore
-SRH	fall_of_byzantium	SRH	Princedom of Sirhind
+SRH	fall_of_byzantium	SRH	Nawabate of Sirhind
 RJP	fall_of_byzantium	RJP	Rajputani Empire
 BAR	fall_of_byzantium	BAR	Duchy of Bar
 HSA	fall_of_byzantium	HSA	Hanseatic League
@@ -2066,11 +2066,11 @@ ZWE	fall_of_byzantium	ZWE	County of Zweibrücken
 REB	a_new_world	REB	Kingdom of Rebels
 PIR	a_new_world	PIR	Kingdom of Pirates
 NAT	a_new_world	NAT	Kingdom of Natives
-SWE	a_new_world	SWE_wittelsbach	Grand Princedom of Sweden
+SWE	a_new_world	SWE_cross	Grand Princedom of Sweden
 DAN	a_new_world	DAN_lions	Kingdom of Denmark
 FIN	a_new_world	FIN	Grand Duchy of Finland
 GOT	a_new_world	GOT	Duchy of Gotland
-NOR	a_new_world	NOR_wittelsbach	Kingdom of Norway
+NOR	a_new_world	NOR_late	Kingdom of Norway
 SHL	a_new_world	SHL	County of Holstein
 SCA	a_new_world	SCA_sweden	Kingdom of Scandinavia
 EST	a_new_world	EST	Duchy of Estonia
@@ -2084,7 +2084,7 @@ ALB	a_new_world	ALB	Princedom of Albania
 ATH	a_new_world	ATH	Duchy of Athens
 BOS	a_new_world	BOS_late	Kingdom of Bosnia
 BUL	a_new_world	BUL	Kingdom of Bulgaria
-BYZ	a_new_world	BYZ	Byzantine Empire
+BYZ	a_new_world	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	a_new_world	LAT	Latin Empire
 CEP	a_new_world	CFU	Duchy of Corfu
 CRO	a_new_world	CRO	Kingdom of Croatia
@@ -2133,7 +2133,7 @@ LOI	a_new_world	LOI	Lordship of the Isles
 EIC	a_new_world	EIC	Trade Company of East India Company
 BRZ	a_new_world	BRZ	Kingdom of Brazil
 CAN	a_new_world	CAN	Commonwealth of Canada
-CHL	a_new_world	CHL	Imperial Chilean Republic
+CHL	a_new_world	CHL	Grand Republic of Chile
 COL	a_new_world	COL	Grand Republic of Colombia
 HAT	a_new_world	HAT	Kingdom of Haiti
 LAP	a_new_world	LAP	Grand Dictatorship of La Plata
@@ -2200,7 +2200,7 @@ ANS	a_new_world	ANS	County of Ansbach
 AUG	a_new_world	AUG	Prince-Bishopric of Augsburg
 BAD	a_new_world	BDE	County of Baden
 BAV	a_new_world	BAV	Kingdom of Bavaria
-BOH	a_new_world	BOH	Kingdom of Bohemia
+BOH	a_new_world	BOH_hungary_jagiellon	Kingdom of Bohemia
 BRA	a_new_world	BRA_hohenzollern_duchy	Electorate of Brandenburg
 BRE	a_new_world	BRM	Free City of Bremen
 BRU	a_new_world	BRU	County of Brunswick-Wolfenbüttel
@@ -2215,7 +2215,7 @@ HLR	a_new_world	HRE	Holy Rome
 KLE	a_new_world	KLE	County of Cleves
 KOL	a_new_world	KOL	Prince-Archbishopric of Cologne
 LAU	a_new_world	LAU_askanier	County of Saxe-Lauenburg
-LOR	a_new_world	LOR	County of Lorraine
+LOR	a_new_world	LOR	Duchy of Lorraine
 LUN	a_new_world	LUN	County of Brunswick-Lüneburg
 MAG	a_new_world	MAG	Prince-Archbishopric of Magdeburg
 MAI	a_new_world	MAI	Prince-Archbishopric of Mainz
@@ -2226,12 +2226,12 @@ MVA	a_new_world	MVA	Duchy of Moravia
 OLD	a_new_world	OLD	County of Oldenburg
 PAL	a_new_world	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	a_new_world	POM	County of Pomerania
-SAX	a_new_world	SAX	Electorate of Saxony
+SAX	a_new_world	SAX	County of Saxony
 SIL	a_new_world	SIL	County of Silesia
 SLZ	a_new_world	SLZ	Prince-Archbishopric of Salzburg
 STY	a_new_world	STY	County of Styria
 SWI	a_new_world	SWI	Republic of Switzerland
-THU	a_new_world	THU_wettin	County of Thuringia
+THU	a_new_world	THU_wettin	Electorate of Thuringia
 TIR	a_new_world	TIR	County of Tyrol
 TRI	a_new_world	TRI	Prince-Archbishopric of Trier
 ULM	a_new_world	ULM	Free City of Ulm
@@ -2275,14 +2275,14 @@ SAR	a_new_world	SAR	Kingdom of Sardinia
 SAV	a_new_world	SAV	Duchy of Savoy
 SIC	a_new_world	SIC	Kingdom of Sicily
 SIE	a_new_world	SIE	Republic of Siena
-TUS	a_new_world	TUS_medici	Republic of Tuscany
+TUS	a_new_world	TUS_order	Republic of Tuscany
 URB	a_new_world	URB	Duchy of Urbino
 VEN	a_new_world	VEN_peace	Most Serene Republic of Venice
 MFA	a_new_world	MFA_paleologos	County of Montferrat
 LUC	a_new_world	LUC	Republic of Lucca
 LAN	a_new_world	FLO	Republic of Florence
 JAI	a_new_world	MTX	Duchy of Malta
-BRB	a_new_world	BRB_valois	Duchy of Brabant
+BRB	a_new_world	BRB_valois	County of Brabant
 FLA	a_new_world	FLA	Duchy of Flanders
 FRI	a_new_world	FRI	Republic of Frisia
 GEL	a_new_world	GEL_julich	County of Guelders
@@ -2290,12 +2290,12 @@ HAI	a_new_world	HAI_wittelsbach	County of Hainaut
 HOL	a_new_world	HOL_wittelsbach	County of Holland
 LIE	a_new_world	LIE	Prince-Archbishopric of Liege
 LUX	a_new_world	LUX	County of Luxembourg
-NED	a_new_world	NED_lion	Duchy of the Netherlands
+NED	a_new_world	NED_lion	Kingdom of the Netherlands
 UTR	a_new_world	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	a_new_world	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	a_new_world	ARM_kingdom	Kingdom of Armenia
 AST	a_new_world	ATR	Astrakhani Khanate
-CRI	a_new_world	CRI	Crimean Horde
+CRI	a_new_world	CRI	Crimean Pashalik
 GEO	a_new_world	GEO	Kingdom of Georgia
 KAZ	a_new_world	KZN	Khanate of Kazan
 MOS	a_new_world	MOS	Grand Principality of Muscovy
@@ -2322,7 +2322,7 @@ ADE	a_new_world	TAH	Emirate of the Tahirids
 ALH	a_new_world	ALH	Emirate of Haasa
 ANZ	a_new_world	ANZ	Emirate of Anizah
 ARB	a_new_world	ARB	Sultanate of Arabia
-ARD	a_new_world	ARD	Sheikhdom of Ardalan
+ARD	a_new_world	ARD	Beylik of Ardalan
 BHT	a_new_world	BHT	Sheikhdom of Soran
 DAW	a_new_world	DWS	Emirate of Dawasir
 ERE	a_new_world	ERE	Beylik of the Eretnids
@@ -2360,8 +2360,8 @@ RAM	a_new_world	RAM	Beylik of the Ramazanids
 AVR	a_new_world	AVR	Khanate of Avaria
 MLK	a_new_world	KCN	Duchy of Khachen
 SME	a_new_world	SME	Duchy of Samtskhe
-ARL	a_new_world	ABL	Sheikhdom of Ardabil
-MSY	a_new_world	MSS	Sheikhdom of Musha'sha'
+ARL	a_new_world	ABL	Beylik of Ardabil
+MSY	a_new_world	MSS	Beylik of Musha'sha'
 RUM	a_new_world	RUM	Sultanate of Rûm
 ALG	a_new_world	ALG	Sultanate of Algiers
 FEZ	a_new_world	FEZ	Sultanate of Fez
@@ -2606,7 +2606,7 @@ SYG	a_new_world	SRY	Yugur Khanate
 UTS	a_new_world	RIN	Chiefdom of the Rinpungpa
 KAM	a_new_world	KHP	Chiefdom of Kham
 GUG	a_new_world	GUG	Tribal Kingdom of Guge
-PHA	a_new_world	PHA	Chiefdom of the Phagmodrupa
+PHA	a_new_world	PHA	Chiefdom of Phagmodrupa
 CDL	a_new_world	CDL	Dali
 CYI	a_new_world	CYI	Kingdom of Yí
 CMI	a_new_world	CMI	Kingdom of Miáo
@@ -2647,10 +2647,10 @@ MUL	a_new_world	MLA	Sultanate of Langah
 NAG	a_new_world	NAG	Kingdom of Nagpur
 NPL	a_new_world	NPL	Kingdom of Nepal
 ORI	a_new_world	ORI	Kingdom of Orissa
-PUN	a_new_world	PUN	Kingdom of Punjab
+PUN	a_new_world	PUN	Sultanate of Punjab
 SND	a_new_world	SND	Kingdom of Sindh
 BRR	a_new_world	BRR	Sultanate of Berar
-JAN	a_new_world	JAN	Chiefdom of Jangladesh
+JAN	a_new_world	JAN	Princedom of Jangladesh
 KRK	a_new_world	KRK	Nawabate of Carnatic
 GDW	a_new_world	GHR	Chiefdom of Garha
 GRJ	a_new_world	GRJ	Chiefdom of Garjat
@@ -2695,7 +2695,7 @@ BHA	a_new_world	BHA	Bharathi Empire
 YOR	a_new_world	RDY	Princedom of Reddi
 DGL	a_new_world	DGL	Sultanate of the Maldives
 MBL	a_new_world	BHP	Chiefdom of Mallabhum
-SKK	a_new_world	SKK	Kingdom of Sikkim
+SKK	a_new_world	SKK	Tribal Kingdom of Sikkim
 IDR	a_new_world	IDR	Princedom of Idar
 JLV	a_new_world	JLW	Chiefdom of Jhalawad
 PTL	a_new_world	PLT	Princedom of Palitana
@@ -2727,7 +2727,7 @@ KTU	a_new_world	KTU	Kingdom of Kathmandu
 KMN	a_new_world	KMN	Kingdom of Kumaon
 GNG	a_new_world	GNG	Kingdom of Gingee
 TNJ	a_new_world	TNJ	Kingdom of Tanjore
-SRH	a_new_world	SRH	Princedom of Sirhind
+SRH	a_new_world	SRH	Nawabate of Sirhind
 RJP	a_new_world	RJP	Rajputani Empire
 BAR	a_new_world	BAR	Duchy of Bar
 HSA	a_new_world	HSA	Hanseatic League
@@ -3098,11 +3098,11 @@ ZWE	a_new_world	ZWE	County of Zweibrücken
 REB	league_of_cambrai	REB	Kingdom of Rebels
 PIR	league_of_cambrai	PIR	Kingdom of Pirates
 NAT	league_of_cambrai	NAT	Kingdom of Natives
-SWE	league_of_cambrai	SWE_wittelsbach	Grand Princedom of Sweden
+SWE	league_of_cambrai	SWE_cross	Grand Princedom of Sweden
 DAN	league_of_cambrai	DAN_lions	Kingdom of Denmark
 FIN	league_of_cambrai	FIN	Grand Duchy of Finland
 GOT	league_of_cambrai	GOT	Duchy of Gotland
-NOR	league_of_cambrai	NOR_wittelsbach	Kingdom of Norway
+NOR	league_of_cambrai	NOR_late	Kingdom of Norway
 SHL	league_of_cambrai	SHL	County of Holstein
 SCA	league_of_cambrai	SCA_sweden	Kingdom of Scandinavia
 EST	league_of_cambrai	EST	Duchy of Estonia
@@ -3116,7 +3116,7 @@ ALB	league_of_cambrai	ALB	Princedom of Albania
 ATH	league_of_cambrai	ATH	Duchy of Athens
 BOS	league_of_cambrai	BOS_late	Kingdom of Bosnia
 BUL	league_of_cambrai	BUL	Kingdom of Bulgaria
-BYZ	league_of_cambrai	BYZ	Byzantine Empire
+BYZ	league_of_cambrai	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	league_of_cambrai	LAT	Latin Empire
 CEP	league_of_cambrai	CFU	Duchy of Corfu
 CRO	league_of_cambrai	CRO	Kingdom of Croatia
@@ -3165,7 +3165,7 @@ LOI	league_of_cambrai	LOI	Lordship of the Isles
 EIC	league_of_cambrai	EIC	Trade Company of East India Company
 BRZ	league_of_cambrai	BRZ	Kingdom of Brazil
 CAN	league_of_cambrai	CAN	Commonwealth of Canada
-CHL	league_of_cambrai	CHL	Imperial Chilean Republic
+CHL	league_of_cambrai	CHL	Grand Republic of Chile
 COL	league_of_cambrai	COL	Grand Republic of Colombia
 HAT	league_of_cambrai	HAT	Kingdom of Haiti
 LAP	league_of_cambrai	LAP	Grand Dictatorship of La Plata
@@ -3213,7 +3213,7 @@ BOU	league_of_cambrai	BOU_three_fleurs	Appanage of Bourbon
 BRI	league_of_cambrai	BRI	Duchy of Brittany
 BUR	league_of_cambrai	BUR_cross	Duchy of Burgundy
 CHP	league_of_cambrai	SAN	Appanage of Champagne
-COR	league_of_cambrai	COR	County of Corsica
+COR	league_of_cambrai	COR	Duchy of Corsica
 DAU	league_of_cambrai	DAU	Dauphinate of Viennois
 FOI	league_of_cambrai	FOI	Appanage of Foix
 FRA	league_of_cambrai	FRA_renaissance	Kingdom of France
@@ -3232,7 +3232,7 @@ ANS	league_of_cambrai	ANS	County of Ansbach
 AUG	league_of_cambrai	AUG	Prince-Bishopric of Augsburg
 BAD	league_of_cambrai	BDE	County of Baden
 BAV	league_of_cambrai	BAV	Kingdom of Bavaria
-BOH	league_of_cambrai	BOH	Kingdom of Bohemia
+BOH	league_of_cambrai	BOH_hungary_jagiellon	Kingdom of Bohemia
 BRA	league_of_cambrai	BRA_hohenzollern_duchy	Electorate of Brandenburg
 BRE	league_of_cambrai	BRM	Free City of Bremen
 BRU	league_of_cambrai	BRU	County of Brunswick-Wolfenbüttel
@@ -3247,7 +3247,7 @@ HLR	league_of_cambrai	HRE	Holy Rome
 KLE	league_of_cambrai	KLE	County of Cleves
 KOL	league_of_cambrai	KOL	Prince-Archbishopric of Cologne
 LAU	league_of_cambrai	LAU_askanier	County of Saxe-Lauenburg
-LOR	league_of_cambrai	LOR	County of Lorraine
+LOR	league_of_cambrai	LOR	Duchy of Lorraine
 LUN	league_of_cambrai	LUN	County of Brunswick-Lüneburg
 MAG	league_of_cambrai	MAG	Prince-Archbishopric of Magdeburg
 MAI	league_of_cambrai	MAI	Prince-Archbishopric of Mainz
@@ -3258,12 +3258,12 @@ MVA	league_of_cambrai	MVA	Duchy of Moravia
 OLD	league_of_cambrai	OLD	County of Oldenburg
 PAL	league_of_cambrai	PAL_wittelsbach	Electoral Palatinate of the Rhine
 POM	league_of_cambrai	POM	County of Pomerania
-SAX	league_of_cambrai	SAX	Electorate of Saxony
+SAX	league_of_cambrai	SAX	Duchy of Saxony
 SIL	league_of_cambrai	SIL	County of Silesia
 SLZ	league_of_cambrai	SLZ	Prince-Archbishopric of Salzburg
 STY	league_of_cambrai	STY	County of Styria
 SWI	league_of_cambrai	SWI	Republic of Switzerland
-THU	league_of_cambrai	THU_wettin	County of Thuringia
+THU	league_of_cambrai	THU_wettin	Electorate of Thuringia
 TIR	league_of_cambrai	TIR	County of Tyrol
 TRI	league_of_cambrai	TRI	Prince-Archbishopric of Trier
 ULM	league_of_cambrai	ULM	Free City of Ulm
@@ -3293,28 +3293,28 @@ ASU	league_of_cambrai	ATS	Kingdom of Asturias
 MJO	league_of_cambrai	MLL_castle	Kingdom of Mallorca
 AQU	league_of_cambrai	AQU	Prince-Archbishopric of Aquileia
 ETR	league_of_cambrai	ETR	Kingdom of Etruria
-FER	league_of_cambrai	FER_quarterly	County of Ferrara
+FER	league_of_cambrai	FER_quarterly	Duchy of Ferrara
 GEN	league_of_cambrai	GEN	Superb Republic of Genoa
 ITA	league_of_cambrai	ITA_guelph	Kingdom of Italy
-MAN	league_of_cambrai	MAN_duchy	County of Mantua
+MAN	league_of_cambrai	MAN_duchy	Duchy of Mantua
 MLO	league_of_cambrai	MLO_cross_ambrosian	Republic of Milan
-MOD	league_of_cambrai	MOD	County of Modena
+MOD	league_of_cambrai	MOD	Duchy of Modena
 NAP	league_of_cambrai	NAP_aragonese_quarterly	Kingdom of Naples
 PAP	league_of_cambrai	PAP	Papal States
-PAR	league_of_cambrai	PAR	County of Parma
+PAR	league_of_cambrai	PAR	Duchy of Parma
 PIS	league_of_cambrai	PIS	Republic of Pisa
 SAR	league_of_cambrai	SAR	Kingdom of Sardinia
 SAV	league_of_cambrai	SAV	Duchy of Savoy
 SIC	league_of_cambrai	SIC	Kingdom of Sicily
 SIE	league_of_cambrai	SIE	Republic of Siena
-TUS	league_of_cambrai	TUS_medici	Republic of Tuscany
+TUS	league_of_cambrai	TUS_order	Republic of Tuscany
 URB	league_of_cambrai	URB	Duchy of Urbino
-VEN	league_of_cambrai	VEN_peace	Most Serene Republic of Venice
-MFA	league_of_cambrai	MFA_paleologos	County of Montferrat
+VEN	league_of_cambrai	VEN	Most Serene Republic of Venice
+MFA	league_of_cambrai	MFA_paleologos	Duchy of Montferrat
 LUC	league_of_cambrai	LUC	Republic of Lucca
 LAN	league_of_cambrai	FLO	Republic of Florence
 JAI	league_of_cambrai	MTX	Duchy of Malta
-BRB	league_of_cambrai	BRB_valois	Duchy of Brabant
+BRB	league_of_cambrai	BRB_valois	County of Brabant
 FLA	league_of_cambrai	FLA	Duchy of Flanders
 FRI	league_of_cambrai	FRI	Republic of Frisia
 GEL	league_of_cambrai	GEL_julich	County of Guelders
@@ -3322,12 +3322,12 @@ HAI	league_of_cambrai	HAI_wittelsbach	County of Hainaut
 HOL	league_of_cambrai	HOL_wittelsbach	County of Holland
 LIE	league_of_cambrai	LIE	Prince-Archbishopric of Liege
 LUX	league_of_cambrai	LUX	County of Luxembourg
-NED	league_of_cambrai	NED_lion	Duchy of the Netherlands
+NED	league_of_cambrai	NED_lion	Kingdom of the Netherlands
 UTR	league_of_cambrai	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	league_of_cambrai	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	league_of_cambrai	ARM_kingdom	Kingdom of Armenia
 AST	league_of_cambrai	ATR	Astrakhani Khanate
-CRI	league_of_cambrai	CRI	Crimean Horde
+CRI	league_of_cambrai	CRI	Crimean Pashalik
 GEO	league_of_cambrai	GEO	Kingdom of Georgia
 KAZ	league_of_cambrai	KZN	Horde of Kazan
 MOS	league_of_cambrai	MOS	Grand Principality of Muscovy
@@ -3679,10 +3679,10 @@ MUL	league_of_cambrai	MLA	Sultanate of Langah
 NAG	league_of_cambrai	NAG	Kingdom of Nagpur
 NPL	league_of_cambrai	NPL	Kingdom of Nepal
 ORI	league_of_cambrai	ORI	Kingdom of Orissa
-PUN	league_of_cambrai	PUN	Kingdom of Punjab
+PUN	league_of_cambrai	PUN	Sultanate of Punjab
 SND	league_of_cambrai	SND	Kingdom of Sindh
 BRR	league_of_cambrai	BRR	Sultanate of Berar
-JAN	league_of_cambrai	JAN	Chiefdom of Jangladesh
+JAN	league_of_cambrai	JAN	Princedom of Jangladesh
 KRK	league_of_cambrai	KRK	Nawabate of Carnatic
 GDW	league_of_cambrai	GHR	Chiefdom of Garha
 GRJ	league_of_cambrai	GRJ	Chiefdom of Garjat
@@ -3727,7 +3727,7 @@ BHA	league_of_cambrai	BHA	Bharathi Empire
 YOR	league_of_cambrai	RDY	Princedom of Reddi
 DGL	league_of_cambrai	DGL	Sultanate of the Maldives
 MBL	league_of_cambrai	BHP	Chiefdom of Mallabhum
-SKK	league_of_cambrai	SKK	Kingdom of Sikkim
+SKK	league_of_cambrai	SKK	Tribal Kingdom of Sikkim
 IDR	league_of_cambrai	IDR	Princedom of Idar
 JLV	league_of_cambrai	JLW	Chiefdom of Jhalawad
 PTL	league_of_cambrai	PLT	Princedom of Palitana
@@ -3759,7 +3759,7 @@ KTU	league_of_cambrai	KTU	Kingdom of Kathmandu
 KMN	league_of_cambrai	KMN	Kingdom of Kumaon
 GNG	league_of_cambrai	GNG	Kingdom of Gingee
 TNJ	league_of_cambrai	TNJ	Kingdom of Tanjore
-SRH	league_of_cambrai	SRH	Princedom of Sirhind
+SRH	league_of_cambrai	SRH	Nawabate of Sirhind
 RJP	league_of_cambrai	RJP	Rajputani Empire
 BAR	league_of_cambrai	BAR	Duchy of Bar
 HSA	league_of_cambrai	HSA	Hanseatic League
@@ -3937,7 +3937,7 @@ OPL	league_of_cambrai	OPL	County of Opole
 GLG	league_of_cambrai	GLO	County of Głogów
 BLG	league_of_cambrai	BLG	Republic of Bologna
 PDV	league_of_cambrai	PAD	Republic of Padua
-SZO	league_of_cambrai	SAL	County of Saluzzo
+SZO	league_of_cambrai	SAL	Duchy of Saluzzo
 SPL	league_of_cambrai	SPL	Duchy of Spoleto
 WOL	league_of_cambrai	WOL	County of Pomerania-Wolgast
 STE	league_of_cambrai	STE	County of Pomerania-Stettin
@@ -4134,7 +4134,7 @@ SWE	eighty_years_war	SWE_cross	Grand Princedom of Sweden
 DAN	eighty_years_war	DAN	Kingdom of Denmark
 FIN	eighty_years_war	FIN_cross	Grand Duchy of Finland
 GOT	eighty_years_war	GOT	Duchy of Gotland
-NOR	eighty_years_war	NOR_wittelsbach	Kingdom of Norway
+NOR	eighty_years_war	NOR_late	Kingdom of Norway
 SHL	eighty_years_war	SHL	County of Holstein
 SCA	eighty_years_war	SCA	Kingdom of Scandinavia
 EST	eighty_years_war	EST	Duchy of Estonia
@@ -4148,7 +4148,7 @@ ALB	eighty_years_war	ALB	Princedom of Albania
 ATH	eighty_years_war	ATH	Duchy of Athens
 BOS	eighty_years_war	BOS_late	Kingdom of Bosnia
 BUL	eighty_years_war	BUL	Kingdom of Bulgaria
-BYZ	eighty_years_war	BYZ	Byzantine Empire
+BYZ	eighty_years_war	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	eighty_years_war	LAT	Latin Empire
 CEP	eighty_years_war	CFU	Duchy of Corfu
 CRO	eighty_years_war	CRO	Kingdom of Croatia
@@ -4197,7 +4197,7 @@ LOI	eighty_years_war	LOI	Lordship of the Isles
 EIC	eighty_years_war	EIC	Trade Company of East India Company
 BRZ	eighty_years_war	BRZ	Kingdom of Brazil
 CAN	eighty_years_war	CAN	Commonwealth of Canada
-CHL	eighty_years_war	CHL	Imperial Chilean Republic
+CHL	eighty_years_war	CHL	Grand Republic of Chile
 COL	eighty_years_war	COL	Grand Republic of Colombia
 HAT	eighty_years_war	HAT	Kingdom of Haiti
 LAP	eighty_years_war	LAP	Grand Dictatorship of La Plata
@@ -4222,14 +4222,14 @@ SNA	eighty_years_war	SNA	Grand Republic of Sonora
 WSI	eighty_years_war	WSI	Commonwealth of West Indies
 CUB	eighty_years_war	CUB	Grand Republic of Cuba
 DNZ	eighty_years_war	DZG	Republic of Danzig
-KRA	eighty_years_war	KRA	Kingdom of Krakow
-LIT	eighty_years_war	LIT	Princedom of Lithuania
+KRA	eighty_years_war	KRA	Serene Republic of Krakow
+LIT	eighty_years_war	LIT_jagiellon	Princedom of Lithuania
 LIV	eighty_years_war	LIV	Livonian Order
 MAZ	eighty_years_war	MAZ	Duchy of Mazovia
 POL	eighty_years_war	POL	Kingdom of Poland
 PRU	eighty_years_war	PRU	Kingdom of Prussia
 KUR	eighty_years_war	KUR	Duchy of Courland
-RIG	eighty_years_war	RIG	Kingdom of Riga
+RIG	eighty_years_war	RIG	Grand Republic of Riga
 TEU	eighty_years_war	TEU	Teutonic Order
 PLC	eighty_years_war	PLC	Polish-Lithuanian Commonwealth
 VOL	eighty_years_war	VOL	Grand Principality of Volhynia
@@ -4243,9 +4243,9 @@ AUV	eighty_years_war	AUV	Duchy of Auvergne
 AVI	eighty_years_war	VNS	Prince-Bishopric of Venaissin
 BOU	eighty_years_war	BOU_three_fleurs	Appanage of Bourbon
 BRI	eighty_years_war	BRI	Duchy of Brittany
-BUR	eighty_years_war	BUR_cross	Duchy of Burgundy
+BUR	eighty_years_war	BUR_cross_split	Duchy of Burgundy
 CHP	eighty_years_war	SAN	Duchy of Champagne
-COR	eighty_years_war	COR	County of Corsica
+COR	eighty_years_war	COR	Duchy of Corsica
 DAU	eighty_years_war	DAU	Dauphinate of Viennois
 FOI	eighty_years_war	FOI	Duchy of Foix
 FRA	eighty_years_war	FRA_renaissance	Kingdom of France
@@ -4271,7 +4271,7 @@ BRU	eighty_years_war	BRU	County of Brunswick-Wolfenbüttel
 EFR	eighty_years_war	EFR	Republic of East Frisia
 FRN	eighty_years_war	FRN	Free City of Frankfurt
 GER	eighty_years_war	GER_eagle	German Kaiserreich
-HAB	eighty_years_war	HAB	Austrian Empire
+HAB	eighty_years_war	HAB	Kingdom of Austria
 HAM	eighty_years_war	HAM	Free City of Hamburg
 HAN	eighty_years_war	HAN	Kingdom of Hanover
 HES	eighty_years_war	HES	County of Hesse
@@ -4295,16 +4295,16 @@ SIL	eighty_years_war	SIL	County of Silesia
 SLZ	eighty_years_war	SLZ	Prince-Archbishopric of Salzburg
 STY	eighty_years_war	STY	County of Styria
 SWI	eighty_years_war	SWI	Republic of Switzerland
-THU	eighty_years_war	THU_wettin	County of Thuringia
+THU	eighty_years_war	THU	County of Thuringia
 TIR	eighty_years_war	TIR	County of Tyrol
 TRI	eighty_years_war	TRI	Prince-Archbishopric of Trier
 ULM	eighty_years_war	ULM	Free City of Ulm
-WBG	eighty_years_war	WBG	Prince-Bishopric of Würzburg
+WBG	eighty_years_war	WBG	County of Würzburg
 WES	eighty_years_war	WES_late	Grand Republic of Westphalia
 WUR	eighty_years_war	WUR	County of Württemberg
 NUM	eighty_years_war	NUR	Free City of Nuremberg
 MEM	eighty_years_war	MEM	Free City of Memmingen
-VER	eighty_years_war	VRD	Prince-Bishopric of Verden
+VER	eighty_years_war	VRD	County of Verden
 NSA	eighty_years_war	NSA	County of Nassau
 RVA	eighty_years_war	DTM	Free City of Dortmund
 DTT	eighty_years_war	DIT	Peasant Republic of Dithmarschen
@@ -4314,7 +4314,7 @@ ARA	eighty_years_war	ARA	Kingdom of Aragon
 CAS	eighty_years_war	CAS_castile_leon	Kingdom of Castile
 CAT	eighty_years_war	CAT_sitges	Kingdom of Catalonia
 GRA	eighty_years_war	GRA	Nasrid Emirate of Granada
-NAV	eighty_years_war	NAV	Kingdom of Navarre
+NAV	eighty_years_war	NAV_capetian	Kingdom of Navarre
 POR	eighty_years_war	POR_late	Kingdom of Portugal
 SPA	eighty_years_war	SPA_base	Kingdom of Spain
 GAL	eighty_years_war	GLC	Kingdom of Galicia
@@ -4325,29 +4325,29 @@ ASU	eighty_years_war	ATS	Kingdom of Asturias
 MJO	eighty_years_war	MLL_castle	Kingdom of Mallorca
 AQU	eighty_years_war	AQU	Prince-Archbishopric of Aquileia
 ETR	eighty_years_war	ETR	Kingdom of Etruria
-FER	eighty_years_war	FER_quarterly	County of Ferrara
+FER	eighty_years_war	FER_quarterly	Duchy of Ferrara
 GEN	eighty_years_war	GEN	Superb Republic of Genoa
 ITA	eighty_years_war	ITA_guelph	Kingdom of Italy
-MAN	eighty_years_war	MAN_duchy	County of Mantua
+MAN	eighty_years_war	MAN_duchy	Duchy of Mantua
 MLO	eighty_years_war	MLO_cross_ambrosian	Republic of Milan
-MOD	eighty_years_war	MOD	County of Modena
+MOD	eighty_years_war	MOD	Duchy of Modena
 NAP	eighty_years_war	NAP_aragonese_quarterly	Kingdom of Naples
 PAP	eighty_years_war	PAP	Papal States
-PAR	eighty_years_war	PAR	County of Parma
+PAR	eighty_years_war	PAR	Duchy of Parma
 PIS	eighty_years_war	PIS	Republic of Pisa
 SAR	eighty_years_war	SAR	Kingdom of Sardinia
 SAV	eighty_years_war	SAV	Duchy of Savoy
 SIC	eighty_years_war	SIC	Kingdom of Sicily
 SIE	eighty_years_war	SIE	Republic of Siena
-TUS	eighty_years_war	TUS_medici	Republic of Tuscany
+TUS	eighty_years_war	TUS_medici	Grand Duchy of Tuscany
 URB	eighty_years_war	URB	Duchy of Urbino
 VEN	eighty_years_war	VEN_peace	Most Serene Republic of Venice
-MFA	eighty_years_war	MFA	County of Montferrat
+MFA	eighty_years_war	MFA	Duchy of Montferrat
 LUC	eighty_years_war	LUC	Republic of Lucca
-LAN	eighty_years_war	FLO	Republic of Florence
+LAN	eighty_years_war	FLO	Duchy of Florence
 JAI	eighty_years_war	MTX	Duchy of Malta
-BRB	eighty_years_war	BRB_valois	Duchy of Brabant
-FLA	eighty_years_war	FLA	Duchy of Flanders
+BRB	eighty_years_war	BRB_valois	County of Brabant
+FLA	eighty_years_war	FLA	County of Flanders
 FRI	eighty_years_war	FRI	Republic of Frisia
 GEL	eighty_years_war	GEL	County of Guelders
 HAI	eighty_years_war	HAI_wittelsbach	County of Hainaut
@@ -4359,7 +4359,7 @@ UTR	eighty_years_war	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	eighty_years_war	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	eighty_years_war	ARM_kingdom	Kingdom of Armenia
 AST	eighty_years_war	ATR	Astrakhani Khanate
-CRI	eighty_years_war	CRI	Crimean Horde
+CRI	eighty_years_war	CRI	Crimean Pashalik
 GEO	eighty_years_war	GEO	Kingdom of Georgia
 KAZ	eighty_years_war	KZN	Horde of Kazan
 MOS	eighty_years_war	MOS	Grand Principality of Muscovy
@@ -4393,7 +4393,7 @@ ERE	eighty_years_war	ERE	Beylik of the Eretnids
 FAD	eighty_years_war	FDL	Sheikhdom of Āl Faḍl
 GRM	eighty_years_war	GRM	Beylik of the Germiyanids
 HDR	eighty_years_war	KTH	Sultanate of Kathiri
-HED	eighty_years_war	MEC	Sharifate of Mecca
+HED	eighty_years_war	MEC	Beylik of Mecca
 LEB	eighty_years_war	LEB	Sultanate of Lebanon
 MAK	eighty_years_war	MAK_cross	Tribal Kingdom of Makuria
 MDA	eighty_years_war	MDA	Sharifate of Medina
@@ -4692,7 +4692,7 @@ BAL	eighty_years_war	BAL	Malikate of Balochistan
 BNG	eighty_years_war	BNG	Sultanate of Bengal
 BIJ	eighty_years_war	BIJ	Sultanate of Bijapur
 BAH	eighty_years_war	BAH	Sultanate of Bahmanis
-DLH	eighty_years_war	DLH	Kingdom of Delhi
+DLH	eighty_years_war	DLH	Sultanate of Delhi
 GOC	eighty_years_war	GOC	Sultanate of Golkonda
 DEC	eighty_years_war	DEC	Deccani Empire
 MAR	eighty_years_war	MHR	Kingdom of Marathas
@@ -4714,7 +4714,7 @@ ORI	eighty_years_war	ORI	Kingdom of Orissa
 PUN	eighty_years_war	PUN	Sultanate of Punjab
 SND	eighty_years_war	SND	Kingdom of Sindh
 BRR	eighty_years_war	BRR	Sultanate of Berar
-JAN	eighty_years_war	JAN	Chiefdom of Jangladesh
+JAN	eighty_years_war	JAN	Princedom of Jangladesh
 KRK	eighty_years_war	KRK	Nawabate of Carnatic
 GDW	eighty_years_war	GHR	Chiefdom of Garha
 GRJ	eighty_years_war	GRJ	Chiefdom of Garjat
@@ -4759,7 +4759,7 @@ BHA	eighty_years_war	BHA	Bharathi Empire
 YOR	eighty_years_war	RDY	Princedom of Reddi
 DGL	eighty_years_war	DGL	Sultanate of the Maldives
 MBL	eighty_years_war	BHP	Chiefdom of Mallabhum
-SKK	eighty_years_war	SKK	Kingdom of Sikkim
+SKK	eighty_years_war	SKK	Tribal Kingdom of Sikkim
 IDR	eighty_years_war	IDR	Princedom of Idar
 JLV	eighty_years_war	JLW	Chiefdom of Jhalawad
 PTL	eighty_years_war	PLT	Princedom of Palitana
@@ -4969,7 +4969,7 @@ OPL	eighty_years_war	OPL	County of Opole
 GLG	eighty_years_war	GLO	County of Głogów
 BLG	eighty_years_war	BLG	Republic of Bologna
 PDV	eighty_years_war	PAD	Republic of Padua
-SZO	eighty_years_war	SAL	County of Saluzzo
+SZO	eighty_years_war	SAL	Duchy of Saluzzo
 SPL	eighty_years_war	SPL	Duchy of Spoleto
 WOL	eighty_years_war	WOL	County of Pomerania-Wolgast
 STE	eighty_years_war	STE	County of Pomerania-Stettin
@@ -4979,7 +4979,7 @@ RUG	eighty_years_war	RUG	County of Rügen
 CLI	eighty_years_war	CLI_late	County of Cilli
 HRZ	eighty_years_war	HUM	Duchy of Hum
 TNT	eighty_years_war	TNT	Prince-Bishopric of Trent
-BRG	eighty_years_war	BRG_julich	County of Berg
+BRG	eighty_years_war	BRG	County of Berg
 MLH	eighty_years_war	MUL	Republic of Mulhouse
 BAM	eighty_years_war	BAM	Prince-Bishopric of Bamberg
 RUP	eighty_years_war	RUP	County of Ruppin
@@ -5166,7 +5166,7 @@ SWE	thirty_years_war	SWE_cross	Grand Princedom of Sweden
 DAN	thirty_years_war	DAN	Kingdom of Denmark
 FIN	thirty_years_war	FIN_cross	Grand Duchy of Finland
 GOT	thirty_years_war	GOT	Duchy of Gotland
-NOR	thirty_years_war	NOR_wittelsbach	Kingdom of Norway
+NOR	thirty_years_war	NOR_late	Kingdom of Norway
 SHL	thirty_years_war	SHL	County of Holstein
 SCA	thirty_years_war	SCA	Kingdom of Scandinavia
 EST	thirty_years_war	EST	Duchy of Estonia
@@ -5180,7 +5180,7 @@ ALB	thirty_years_war	ALB	Princedom of Albania
 ATH	thirty_years_war	ATH	Duchy of Athens
 BOS	thirty_years_war	BOS_late	Kingdom of Bosnia
 BUL	thirty_years_war	BUL	Kingdom of Bulgaria
-BYZ	thirty_years_war	BYZ	Byzantine Empire
+BYZ	thirty_years_war	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	thirty_years_war	LAT	Latin Empire
 CEP	thirty_years_war	CFU	Duchy of Corfu
 CRO	thirty_years_war	CRO	Kingdom of Croatia
@@ -5208,7 +5208,7 @@ ENG	thirty_years_war	ENG	Kingdom of England
 LEI	thirty_years_war	LEI	Kingdom of Leinster
 IRE	thirty_years_war	IRE_green	Kingdom of Éire
 MNS	thirty_years_war	THO	Kingdom of Thomond
-SCO	thirty_years_war	SCO_monarchy	Kingdom of Scotland
+SCO	thirty_years_war	SCO_per_pale_plantagenet	Kingdom of Scotland
 TYR	thirty_years_war	TYR	Kingdom of Tyrone
 WLS	thirty_years_war	WLS_cross	Duchy of Cymru
 NOL	thirty_years_war	NOL_ancient	Kingdom of Northumberland
@@ -5229,7 +5229,7 @@ LOI	thirty_years_war	LOI	Lordship of the Isles
 EIC	thirty_years_war	EIC	Trade Company of East India Company
 BRZ	thirty_years_war	BRZ	Kingdom of Brazil
 CAN	thirty_years_war	CAN	Commonwealth of Canada
-CHL	thirty_years_war	CHL	Imperial Chilean Republic
+CHL	thirty_years_war	CHL	Grand Republic of Chile
 COL	thirty_years_war	COL	Grand Republic of Colombia
 HAT	thirty_years_war	HAT	Kingdom of Haiti
 LAP	thirty_years_war	LAP	Grand Dictatorship of La Plata
@@ -5254,14 +5254,14 @@ SNA	thirty_years_war	SNA	Grand Republic of Sonora
 WSI	thirty_years_war	WSI	Commonwealth of West Indies
 CUB	thirty_years_war	CUB	Grand Republic of Cuba
 DNZ	thirty_years_war	DZG	Republic of Danzig
-KRA	thirty_years_war	KRA	Kingdom of Krakow
-LIT	thirty_years_war	LIT	Princedom of Lithuania
+KRA	thirty_years_war	KRA	Serene Republic of Krakow
+LIT	thirty_years_war	LIT_jagiellon	Princedom of Lithuania
 LIV	thirty_years_war	LIV	Livonian Order
 MAZ	thirty_years_war	MAZ	Duchy of Mazovia
 POL	thirty_years_war	POL	Kingdom of Poland
 PRU	thirty_years_war	PRU	Kingdom of Prussia
 KUR	thirty_years_war	KUR	Duchy of Courland
-RIG	thirty_years_war	RIG	Kingdom of Riga
+RIG	thirty_years_war	RIG	Grand Republic of Riga
 TEU	thirty_years_war	TEU	Teutonic Order
 PLC	thirty_years_war	PLC	Polish-Lithuanian Commonwealth
 VOL	thirty_years_war	VOL	Grand Principality of Volhynia
@@ -5275,9 +5275,9 @@ AUV	thirty_years_war	AUV	Duchy of Auvergne
 AVI	thirty_years_war	VNS	Prince-Bishopric of Venaissin
 BOU	thirty_years_war	BOU_three_fleurs	Appanage of Bourbon
 BRI	thirty_years_war	BRI	Duchy of Brittany
-BUR	thirty_years_war	BUR_cross	Duchy of Burgundy
+BUR	thirty_years_war	BUR_cross_split	Duchy of Burgundy
 CHP	thirty_years_war	SAN	Duchy of Champagne
-COR	thirty_years_war	COR	County of Corsica
+COR	thirty_years_war	COR	Duchy of Corsica
 DAU	thirty_years_war	DAU	Dauphinate of Viennois
 FOI	thirty_years_war	FOI	Duchy of Foix
 FRA	thirty_years_war	FRA_renaissance	Kingdom of France
@@ -5303,7 +5303,7 @@ BRU	thirty_years_war	BRU	County of Brunswick-Wolfenbüttel
 EFR	thirty_years_war	EFR	Republic of East Frisia
 FRN	thirty_years_war	FRN	Free City of Frankfurt
 GER	thirty_years_war	GER_eagle	German Kaiserreich
-HAB	thirty_years_war	HAB	Austrian Empire
+HAB	thirty_years_war	HAB	Kingdom of Austria
 HAM	thirty_years_war	HAM	Free City of Hamburg
 HAN	thirty_years_war	HAN	Kingdom of Hanover
 HES	thirty_years_war	HES	County of Hesse
@@ -5331,12 +5331,12 @@ THU	thirty_years_war	THU_wettin	County of Thuringia
 TIR	thirty_years_war	TIR	County of Tyrol
 TRI	thirty_years_war	TRI	Prince-Archbishopric of Trier
 ULM	thirty_years_war	ULM	Free City of Ulm
-WBG	thirty_years_war	WBG	Prince-Bishopric of Würzburg
+WBG	thirty_years_war	WBG	County of Würzburg
 WES	thirty_years_war	WES_late	Grand Republic of Westphalia
 WUR	thirty_years_war	WUR	County of Württemberg
 NUM	thirty_years_war	NUR	Free City of Nuremberg
 MEM	thirty_years_war	MEM	Free City of Memmingen
-VER	thirty_years_war	VRD	Prince-Bishopric of Verden
+VER	thirty_years_war	VRD	County of Verden
 NSA	thirty_years_war	NSA	County of Nassau
 RVA	thirty_years_war	DTM	Free City of Dortmund
 DTT	thirty_years_war	DIT	Peasant Republic of Dithmarschen
@@ -5346,7 +5346,7 @@ ARA	thirty_years_war	ARA	Kingdom of Aragon
 CAS	thirty_years_war	CAS_castile_leon	Kingdom of Castile
 CAT	thirty_years_war	CAT_sitges	Kingdom of Catalonia
 GRA	thirty_years_war	GRA	Nasrid Emirate of Granada
-NAV	thirty_years_war	NAV	Kingdom of Navarre
+NAV	thirty_years_war	NAV_capetian	Kingdom of Navarre
 POR	thirty_years_war	POR_late	Kingdom of Portugal
 SPA	thirty_years_war	SPA_base	Kingdom of Spain
 GAL	thirty_years_war	GLC	Kingdom of Galicia
@@ -5357,33 +5357,33 @@ ASU	thirty_years_war	ATS	Kingdom of Asturias
 MJO	thirty_years_war	MLL_castle	Kingdom of Mallorca
 AQU	thirty_years_war	AQU	Prince-Archbishopric of Aquileia
 ETR	thirty_years_war	ETR	Kingdom of Etruria
-FER	thirty_years_war	FER_quarterly	County of Ferrara
+FER	thirty_years_war	FER_quarterly	Duchy of Ferrara
 GEN	thirty_years_war	GEN	Superb Republic of Genoa
 ITA	thirty_years_war	ITA_guelph	Kingdom of Italy
-MAN	thirty_years_war	MAN_duchy	County of Mantua
+MAN	thirty_years_war	MAN_duchy	Duchy of Mantua
 MLO	thirty_years_war	MLO_cross_ambrosian	Republic of Milan
-MOD	thirty_years_war	MOD	County of Modena
+MOD	thirty_years_war	MOD	Duchy of Modena
 NAP	thirty_years_war	NAP_aragonese_quarterly	Kingdom of Naples
 PAP	thirty_years_war	PAP	Papal States
-PAR	thirty_years_war	PAR	County of Parma
+PAR	thirty_years_war	PAR	Duchy of Parma
 PIS	thirty_years_war	PIS	Republic of Pisa
 SAR	thirty_years_war	SAR	Kingdom of Sardinia
 SAV	thirty_years_war	SAV	Duchy of Savoy
 SIC	thirty_years_war	SIC	Kingdom of Sicily
 SIE	thirty_years_war	SIE	Republic of Siena
-TUS	thirty_years_war	TUS_medici	Republic of Tuscany
+TUS	thirty_years_war	TUS_medici	Grand Duchy of Tuscany
 URB	thirty_years_war	URB	Duchy of Urbino
 VEN	thirty_years_war	VEN_peace	Most Serene Republic of Venice
-MFA	thirty_years_war	MFA	County of Montferrat
+MFA	thirty_years_war	MFA	Duchy of Montferrat
 LUC	thirty_years_war	LUC	Republic of Lucca
-LAN	thirty_years_war	FLO	Republic of Florence
+LAN	thirty_years_war	FLO	Duchy of Florence
 JAI	thirty_years_war	MTX	Duchy of Malta
-BRB	thirty_years_war	BRB_valois	Duchy of Brabant
-FLA	thirty_years_war	FLA	Duchy of Flanders
+BRB	thirty_years_war	BRB_valois	County of Brabant
+FLA	thirty_years_war	FLA	County of Flanders
 FRI	thirty_years_war	FRI	Republic of Frisia
 GEL	thirty_years_war	GEL	County of Guelders
 HAI	thirty_years_war	HAI_wittelsbach	County of Hainaut
-HOL	thirty_years_war	HOL_wittelsbach	County of Holland
+HOL	thirty_years_war	HOL	Republic of Holland
 LIE	thirty_years_war	LIE	Prince-Archbishopric of Liege
 LUX	thirty_years_war	LUX	County of Luxembourg
 NED	thirty_years_war	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -5391,7 +5391,7 @@ UTR	thirty_years_war	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	thirty_years_war	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	thirty_years_war	ARM_kingdom	Kingdom of Armenia
 AST	thirty_years_war	ATR	Astrakhani Khanate
-CRI	thirty_years_war	CRI	Crimean Horde
+CRI	thirty_years_war	CRI	Crimean Pashalik
 GEO	thirty_years_war	GEO	Kingdom of Georgia
 KAZ	thirty_years_war	KZN	Horde of Kazan
 MOS	thirty_years_war	MOS	Grand Principality of Muscovy
@@ -5425,7 +5425,7 @@ ERE	thirty_years_war	ERE	Beylik of the Eretnids
 FAD	thirty_years_war	FDL	Sheikhdom of Āl Faḍl
 GRM	thirty_years_war	GRM	Beylik of the Germiyanids
 HDR	thirty_years_war	KTH	Sultanate of Kathiri
-HED	thirty_years_war	MEC	Sharifate of Mecca
+HED	thirty_years_war	MEC	Beylik of Mecca
 LEB	thirty_years_war	LEB	Sultanate of Lebanon
 MAK	thirty_years_war	MAK_cross	Tribal Kingdom of Makuria
 MDA	thirty_years_war	MDA	Sharifate of Medina
@@ -5464,7 +5464,7 @@ FEZ	thirty_years_war	FEZ	Sultanate of Fez
 MAM	thirty_years_war	MAM	Mamlūk Sultanate of Egypt
 MOR	thirty_years_war	MOR	Saadi Sultanate of Morocco
 TRP	thirty_years_war	TRP	Grand Republic of Tripoli
-TUN	thirty_years_war	TUN	Republic of Tunis
+TUN	thirty_years_war	TUN	Pashalik of Tunis
 EGY	thirty_years_war	EGY	Sultanate of Egypt
 KBA	thirty_years_war	AIT	Malikate of Ait Abbas
 TFL	thirty_years_war	TFL	Malikate of Tafilalt
@@ -5503,7 +5503,7 @@ KRM	thirty_years_war	KRM	Sheikhdom of Kerman
 YZD	thirty_years_war	MZF	Sheikhdom of the Muzaffarids
 ISF	thirty_years_war	TIP	Sheikhdom of Isfahān
 TBR	thirty_years_war	TBR	Sheikhdom of Tabriz
-BSR	thirty_years_war	BSR	Emirate of Basra
+BSR	thirty_years_war	BSR	Beylik of Basra
 MGR	thirty_years_war	MGR	Sheikhdom of Maregheh
 QOM	thirty_years_war	TII	Timurid Emirate of Irāq-e Ajam
 AZT	thirty_years_war	AZT	Altepetl of the Aztecs
@@ -5724,7 +5724,7 @@ BAL	thirty_years_war	BAL	Malikate of Balochistan
 BNG	thirty_years_war	BNG	Sultanate of Bengal
 BIJ	thirty_years_war	BIJ	Sultanate of Bijapur
 BAH	thirty_years_war	BAH	Sultanate of Bahmanis
-DLH	thirty_years_war	DLH	Kingdom of Delhi
+DLH	thirty_years_war	DLH	Sultanate of Delhi
 GOC	thirty_years_war	GOC	Sultanate of Golkonda
 DEC	thirty_years_war	DEC	Deccani Empire
 MAR	thirty_years_war	MHR	Kingdom of Marathas
@@ -5746,7 +5746,7 @@ ORI	thirty_years_war	ORI	Kingdom of Orissa
 PUN	thirty_years_war	PUN	Sultanate of Punjab
 SND	thirty_years_war	SND	Kingdom of Sindh
 BRR	thirty_years_war	BRR	Sultanate of Berar
-JAN	thirty_years_war	JAN	Chiefdom of Jangladesh
+JAN	thirty_years_war	JAN	Princedom of Jangladesh
 KRK	thirty_years_war	KRK	Nawabate of Carnatic
 GDW	thirty_years_war	GHR	Chiefdom of Garha
 GRJ	thirty_years_war	GRJ	Chiefdom of Garjat
@@ -5791,7 +5791,7 @@ BHA	thirty_years_war	BHA	Bharathi Empire
 YOR	thirty_years_war	RDY	Princedom of Reddi
 DGL	thirty_years_war	DGL	Sultanate of the Maldives
 MBL	thirty_years_war	BHP	Chiefdom of Mallabhum
-SKK	thirty_years_war	SKK	Kingdom of Sikkim
+SKK	thirty_years_war	SKK	Tribal Kingdom of Sikkim
 IDR	thirty_years_war	IDR	Princedom of Idar
 JLV	thirty_years_war	JLW	Chiefdom of Jhalawad
 PTL	thirty_years_war	PLT	Princedom of Palitana
@@ -6001,7 +6001,7 @@ OPL	thirty_years_war	OPL	County of Opole
 GLG	thirty_years_war	GLO	County of Głogów
 BLG	thirty_years_war	BLG	Republic of Bologna
 PDV	thirty_years_war	PAD	Republic of Padua
-SZO	thirty_years_war	SAL	County of Saluzzo
+SZO	thirty_years_war	SAL	Duchy of Saluzzo
 SPL	thirty_years_war	SPL	Duchy of Spoleto
 WOL	thirty_years_war	WOL	County of Pomerania-Wolgast
 STE	thirty_years_war	STE	County of Pomerania-Stettin
@@ -6011,7 +6011,7 @@ RUG	thirty_years_war	RUG	County of Rügen
 CLI	thirty_years_war	CLI_late	County of Cilli
 HRZ	thirty_years_war	HUM	Duchy of Hum
 TNT	thirty_years_war	TNT	Prince-Bishopric of Trent
-BRG	thirty_years_war	BRG_julich	County of Berg
+BRG	thirty_years_war	BRG	County of Berg
 MLH	thirty_years_war	MUL	Republic of Mulhouse
 BAM	thirty_years_war	BAM	Prince-Bishopric of Bamberg
 RUP	thirty_years_war	RUP	County of Ruppin
@@ -6198,7 +6198,7 @@ SWE	spanish_succession	SWE_cross	Grand Princedom of Sweden
 DAN	spanish_succession	DAN	Kingdom of Denmark
 FIN	spanish_succession	FIN_cross	Grand Duchy of Finland
 GOT	spanish_succession	GOT	Duchy of Gotland
-NOR	spanish_succession	NOR_wittelsbach	Kingdom of Norway
+NOR	spanish_succession	NOR_late	Kingdom of Norway
 SHL	spanish_succession	SHL	County of Holstein
 SCA	spanish_succession	SCA	Kingdom of Scandinavia
 EST	spanish_succession	EST	Duchy of Estonia
@@ -6212,7 +6212,7 @@ ALB	spanish_succession	ALB	Princedom of Albania
 ATH	spanish_succession	ATH	Duchy of Athens
 BOS	spanish_succession	BOS_late	Kingdom of Bosnia
 BUL	spanish_succession	BUL	Kingdom of Bulgaria
-BYZ	spanish_succession	BYZ	Byzantine Empire
+BYZ	spanish_succession	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	spanish_succession	LAT	Latin Empire
 CEP	spanish_succession	CFU	Duchy of Corfu
 CRO	spanish_succession	CRO	Kingdom of Croatia
@@ -6261,7 +6261,7 @@ LOI	spanish_succession	LOI	Lordship of the Isles
 EIC	spanish_succession	EIC	Trade Company of East India Company
 BRZ	spanish_succession	BRZ	Kingdom of Brazil
 CAN	spanish_succession	CAN	Commonwealth of Canada
-CHL	spanish_succession	CHL	Imperial Chilean Republic
+CHL	spanish_succession	CHL	Grand Republic of Chile
 COL	spanish_succession	COL	Grand Republic of Colombia
 HAT	spanish_succession	HAT	Kingdom of Haiti
 LAP	spanish_succession	LAP	Grand Dictatorship of La Plata
@@ -6271,7 +6271,7 @@ PEU	spanish_succession	PEU	Grand Republic of Peru
 PRG	spanish_succession	PRG	Grand Dictatorship of Paraguay
 QUE	spanish_succession	QUE	Grand Republic of Quebec
 CAM	spanish_succession	CAM	Grand Republic of United Central America
-USA	spanish_succession	USA	Kingdom of America
+USA	spanish_succession	USA	United States of America
 VNZ	spanish_succession	VNZ	Grand Dictatorship of Venezuela
 AUS	spanish_succession	AUS	Commonwealth of Australia
 CAL	spanish_succession	CAL	Grand Republic of California
@@ -6286,14 +6286,14 @@ SNA	spanish_succession	SNA	Grand Republic of Sonora
 WSI	spanish_succession	WSI	Commonwealth of West Indies
 CUB	spanish_succession	CUB	Grand Republic of Cuba
 DNZ	spanish_succession	DZG	Republic of Danzig
-KRA	spanish_succession	KRA	Kingdom of Krakow
-LIT	spanish_succession	LIT	Princedom of Lithuania
+KRA	spanish_succession	KRA	Serene Republic of Krakow
+LIT	spanish_succession	LIT_jagiellon	Princedom of Lithuania
 LIV	spanish_succession	LIV	Livonian Order
 MAZ	spanish_succession	MAZ	Duchy of Mazovia
 POL	spanish_succession	POL	Kingdom of Poland
 PRU	spanish_succession	PRU	Kingdom of Prussia
 KUR	spanish_succession	KUR	Duchy of Courland
-RIG	spanish_succession	RIG	Kingdom of Riga
+RIG	spanish_succession	RIG	Grand Republic of Riga
 TEU	spanish_succession	TEU	Teutonic Order
 PLC	spanish_succession	PLC	Polish-Lithuanian Commonwealth
 VOL	spanish_succession	VOL	Grand Principality of Volhynia
@@ -6307,9 +6307,9 @@ AUV	spanish_succession	AUV	Duchy of Auvergne
 AVI	spanish_succession	VNS	Prince-Bishopric of Venaissin
 BOU	spanish_succession	BOU_three_fleurs	Duchy of Bourbon
 BRI	spanish_succession	BRI	Duchy of Brittany
-BUR	spanish_succession	BUR_cross	Duchy of Burgundy
+BUR	spanish_succession	BUR_cross_split	Duchy of Burgundy
 CHP	spanish_succession	SAN	Duchy of Champagne
-COR	spanish_succession	COR	County of Corsica
+COR	spanish_succession	COR	Duchy of Corsica
 DAU	spanish_succession	DAU	Dauphinate of Viennois
 FOI	spanish_succession	FOI	Duchy of Foix
 FRA	spanish_succession	FRA_white	Kingdom of France
@@ -6329,13 +6329,13 @@ AUG	spanish_succession	AUG	Prince-Bishopric of Augsburg
 BAD	spanish_succession	BDE	County of Baden
 BAV	spanish_succession	BAV	Kingdom of Bavaria
 BOH	spanish_succession	BOH	Kingdom of Bohemia
-BRA	spanish_succession	BRA_hohenzollern_kingdom	Electorate of Brandenburg
+BRA	spanish_succession	BRA_hohenzollern_kingdom	County of Brandenburg
 BRE	spanish_succession	BRM	Free City of Bremen
 BRU	spanish_succession	BRU	County of Brunswick-Wolfenbüttel
 EFR	spanish_succession	EFR	Republic of East Frisia
 FRN	spanish_succession	FRN	Free City of Frankfurt
 GER	spanish_succession	GER_eagle	German Kaiserreich
-HAB	spanish_succession	HAB	Austrian Empire
+HAB	spanish_succession	HAB	Kingdom of Austria
 HAM	spanish_succession	HAM	Free City of Hamburg
 HAN	spanish_succession	HAN	Kingdom of Hanover
 HES	spanish_succession	HES	County of Hesse
@@ -6363,12 +6363,12 @@ THU	spanish_succession	THU_wettin	County of Thuringia
 TIR	spanish_succession	TIR	County of Tyrol
 TRI	spanish_succession	TRI	Prince-Archbishopric of Trier
 ULM	spanish_succession	ULM	Free City of Ulm
-WBG	spanish_succession	WBG	Prince-Bishopric of Würzburg
+WBG	spanish_succession	WBG	County of Würzburg
 WES	spanish_succession	WES_late	Grand Republic of Westphalia
 WUR	spanish_succession	WUR_late	County of Württemberg
 NUM	spanish_succession	NUR	Free City of Nuremberg
 MEM	spanish_succession	MEM	Free City of Memmingen
-VER	spanish_succession	VRD	Prince-Bishopric of Verden
+VER	spanish_succession	VRD	County of Verden
 NSA	spanish_succession	NSA	County of Nassau
 RVA	spanish_succession	DTM	Free City of Dortmund
 DTT	spanish_succession	DIT	Peasant Republic of Dithmarschen
@@ -6378,7 +6378,7 @@ ARA	spanish_succession	ARA	Kingdom of Aragon
 CAS	spanish_succession	CAS_castile_leon	Kingdom of Castile
 CAT	spanish_succession	CAT_sitges	Kingdom of Catalonia
 GRA	spanish_succession	GRA	Nasrid Emirate of Granada
-NAV	spanish_succession	NAV	Kingdom of Navarre
+NAV	spanish_succession	NAV_capetian	Kingdom of Navarre
 POR	spanish_succession	POR_white_blue	Kingdom of Portugal
 SPA	spanish_succession	SPA_base	Kingdom of Spain
 GAL	spanish_succession	GLC	Kingdom of Galicia
@@ -6389,33 +6389,33 @@ ASU	spanish_succession	ATS	Kingdom of Asturias
 MJO	spanish_succession	MLL_castle	Kingdom of Mallorca
 AQU	spanish_succession	AQU	Prince-Archbishopric of Aquileia
 ETR	spanish_succession	ETR	Kingdom of Etruria
-FER	spanish_succession	FER_quarterly	County of Ferrara
+FER	spanish_succession	FER_quarterly	Duchy of Ferrara
 GEN	spanish_succession	GEN	Superb Republic of Genoa
 ITA	spanish_succession	ITA_guelph	Kingdom of Italy
-MAN	spanish_succession	MAN_duchy	County of Mantua
+MAN	spanish_succession	MAN_duchy	Duchy of Mantua
 MLO	spanish_succession	MLO_cross_ambrosian	Republic of Milan
-MOD	spanish_succession	MOD	County of Modena
+MOD	spanish_succession	MOD	Duchy of Modena
 NAP	spanish_succession	NAP_aragonese_quarterly	Kingdom of Naples
 PAP	spanish_succession	PAP	Papal States
-PAR	spanish_succession	PAR	County of Parma
+PAR	spanish_succession	PAR	Duchy of Parma
 PIS	spanish_succession	PIS	Republic of Pisa
 SAR	spanish_succession	SAR	Kingdom of Sardinia
 SAV	spanish_succession	SAV	Duchy of Savoy
 SIC	spanish_succession	SIC	Kingdom of Sicily
 SIE	spanish_succession	SIE	Republic of Siena
-TUS	spanish_succession	TUS_medici	Republic of Tuscany
+TUS	spanish_succession	TUS_medici	Grand Duchy of Tuscany
 URB	spanish_succession	URB	Duchy of Urbino
 VEN	spanish_succession	VEN_peace	Most Serene Republic of Venice
-MFA	spanish_succession	MFA	County of Montferrat
+MFA	spanish_succession	MFA	Duchy of Montferrat
 LUC	spanish_succession	LUC	Republic of Lucca
-LAN	spanish_succession	FLO	Republic of Florence
+LAN	spanish_succession	FLO	Duchy of Florence
 JAI	spanish_succession	MTX	Duchy of Malta
-BRB	spanish_succession	BRB_valois	Duchy of Brabant
-FLA	spanish_succession	FLA	Duchy of Flanders
+BRB	spanish_succession	BRB_valois	County of Brabant
+FLA	spanish_succession	FLA	County of Flanders
 FRI	spanish_succession	FRI	Republic of Frisia
-GEL	spanish_succession	GEL	County of Guelders
+GEL	spanish_succession	GEL	Duchy of Guelders
 HAI	spanish_succession	HAI_wittelsbach	County of Hainaut
-HOL	spanish_succession	HOL_wittelsbach	County of Holland
+HOL	spanish_succession	HOL	Republic of Holland
 LIE	spanish_succession	LIE	Prince-Archbishopric of Liege
 LUX	spanish_succession	LUX	County of Luxembourg
 NED	spanish_succession	NED_republic	United Provinces of the Netherlands
@@ -6423,7 +6423,7 @@ UTR	spanish_succession	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	spanish_succession	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	spanish_succession	ARM_kingdom	Kingdom of Armenia
 AST	spanish_succession	ATR	Astrakhani Khanate
-CRI	spanish_succession	CRI	Crimean Horde
+CRI	spanish_succession	CRI	Crimean Pashalik
 GEO	spanish_succession	GEO	Kingdom of Georgia
 KAZ	spanish_succession	KZN	Horde of Kazan
 MOS	spanish_succession	MOS	Grand Principality of Muscovy
@@ -6457,7 +6457,7 @@ ERE	spanish_succession	ERE	Beylik of the Eretnids
 FAD	spanish_succession	FDL	Sheikhdom of Āl Faḍl
 GRM	spanish_succession	GRM	Beylik of the Germiyanids
 HDR	spanish_succession	KTH	Sultanate of Kathiri
-HED	spanish_succession	MEC	Sharifate of Mecca
+HED	spanish_succession	MEC	Beylik of Mecca
 LEB	spanish_succession	LEB	Sultanate of Lebanon
 MAK	spanish_succession	MAK_cross	Tribal Kingdom of Makuria
 MDA	spanish_succession	MDA	Sharifate of Medina
@@ -6496,7 +6496,7 @@ FEZ	spanish_succession	FEZ	Sultanate of Fez
 MAM	spanish_succession	MAM	Mamlūk Sultanate of Egypt
 MOR	spanish_succession	MOR	Sultanate of Morocco
 TRP	spanish_succession	TRP	Grand Republic of Tripoli
-TUN	spanish_succession	TUN	Emirate of Tunis
+TUN	spanish_succession	TUN	Pashalik of Tunis
 EGY	spanish_succession	EGY	Sultanate of Egypt
 KBA	spanish_succession	AIT	Malikate of Ait Abbas
 TFL	spanish_succession	TFL	Malikate of Tafilalt
@@ -6756,7 +6756,7 @@ BAL	spanish_succession	BAL	Sheikhdom of Balochistan
 BNG	spanish_succession	BNG	Sultanate of Bengal
 BIJ	spanish_succession	BIJ	Sultanate of Bijapur
 BAH	spanish_succession	BAH	Sultanate of Bahmanis
-DLH	spanish_succession	DLH	Kingdom of Delhi
+DLH	spanish_succession	DLH	Sultanate of Delhi
 GOC	spanish_succession	GOC	Sultanate of Golkonda
 DEC	spanish_succession	DEC	Deccani Empire
 MAR	spanish_succession	MHR	Marathi Empire
@@ -6778,7 +6778,7 @@ ORI	spanish_succession	ORI	Kingdom of Orissa
 PUN	spanish_succession	PUN	Sultanate of Punjab
 SND	spanish_succession	SND	Kingdom of Sindh
 BRR	spanish_succession	BRR	Sultanate of Berar
-JAN	spanish_succession	JAN	Chiefdom of Jangladesh
+JAN	spanish_succession	JAN	Princedom of Jangladesh
 KRK	spanish_succession	KRK	Nawabate of Carnatic
 GDW	spanish_succession	GHR	Chiefdom of Garha
 GRJ	spanish_succession	GRJ	Chiefdom of Garjat
@@ -7033,7 +7033,7 @@ OPL	spanish_succession	OPL	County of Opole
 GLG	spanish_succession	GLO	County of Głogów
 BLG	spanish_succession	BLG	Republic of Bologna
 PDV	spanish_succession	PAD	Republic of Padua
-SZO	spanish_succession	SAL	County of Saluzzo
+SZO	spanish_succession	SAL	Duchy of Saluzzo
 SPL	spanish_succession	SPL	Duchy of Spoleto
 WOL	spanish_succession	WOL	County of Pomerania-Wolgast
 STE	spanish_succession	STE	County of Pomerania-Stettin
@@ -7043,7 +7043,7 @@ RUG	spanish_succession	RUG	County of Rügen
 CLI	spanish_succession	CLI_late	County of Cilli
 HRZ	spanish_succession	HUM	Duchy of Hum
 TNT	spanish_succession	TNT	Prince-Bishopric of Trent
-BRG	spanish_succession	BRG_julich	County of Berg
+BRG	spanish_succession	BRG	County of Berg
 MLH	spanish_succession	MUL	Republic of Mulhouse
 BAM	spanish_succession	BAM	Prince-Bishopric of Bamberg
 RUP	spanish_succession	RUP	County of Ruppin
@@ -7180,7 +7180,7 @@ FRC	spanish_succession	FCB	County of Franche-Comté
 FRE	spanish_succession	FRE	Prince-Bishopric of Freising
 GOR	spanish_succession	GOR	Princedom of Görz
 GRL	spanish_succession	GRL	Duchy of Greenland
-GRN	spanish_succession	GRO	County of Groningen
+GRN	spanish_succession	GRO	Duchy of Groningen
 GTN	spanish_succession	GGN	County of Göttingen
 GZR	spanish_succession	GAZ	Republic of Gazaria
 HOY	spanish_succession	HOY	County of Hoya
@@ -7219,7 +7219,7 @@ VID	spanish_succession	VID	Princedom of Vidin
 WEI	spanish_succession	WMA	County of Saxe-Weimar
 WRC	spanish_succession	WRC	County of Wrocław
 WRM	spanish_succession	WRM	Prince-Bishopric of Worms
-ZEA	spanish_succession	ZEE	County of Zeeland
+ZEA	spanish_succession	ZEE	Duchy of Zeeland
 ZEM	spanish_succession	SXM	Duchy of Samogitia
 ZUR	spanish_succession	ZUR	Free City of Zürich
 ZWE	spanish_succession	ZWE	County of Zweibrücken
@@ -7230,7 +7230,7 @@ SWE	quadruple_alliance	SWE_cross	Grand Princedom of Sweden
 DAN	quadruple_alliance	DAN	Kingdom of Denmark
 FIN	quadruple_alliance	FIN_cross	Grand Duchy of Finland
 GOT	quadruple_alliance	GOT	Duchy of Gotland
-NOR	quadruple_alliance	NOR_wittelsbach	Kingdom of Norway
+NOR	quadruple_alliance	NOR_late	Kingdom of Norway
 SHL	quadruple_alliance	SHL	County of Holstein
 SCA	quadruple_alliance	SCA	Kingdom of Scandinavia
 EST	quadruple_alliance	EST	Duchy of Estonia
@@ -7244,7 +7244,7 @@ ALB	quadruple_alliance	ALB	Princedom of Albania
 ATH	quadruple_alliance	ATH	Duchy of Athens
 BOS	quadruple_alliance	BOS_late	Kingdom of Bosnia
 BUL	quadruple_alliance	BUL	Kingdom of Bulgaria
-BYZ	quadruple_alliance	BYZ	Byzantine Empire
+BYZ	quadruple_alliance	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	quadruple_alliance	LAT	Latin Empire
 CEP	quadruple_alliance	CFU	Duchy of Corfu
 CRO	quadruple_alliance	CRO	Kingdom of Croatia
@@ -7293,7 +7293,7 @@ LOI	quadruple_alliance	LOI	Lordship of the Isles
 EIC	quadruple_alliance	EIC	Trade Company of East India Company
 BRZ	quadruple_alliance	BRZ	Kingdom of Brazil
 CAN	quadruple_alliance	CAN	Commonwealth of Canada
-CHL	quadruple_alliance	CHL	Imperial Chilean Republic
+CHL	quadruple_alliance	CHL	Grand Republic of Chile
 COL	quadruple_alliance	COL	Grand Republic of Colombia
 HAT	quadruple_alliance	HAT	Kingdom of Haiti
 LAP	quadruple_alliance	LAP	Grand Dictatorship of La Plata
@@ -7303,7 +7303,7 @@ PEU	quadruple_alliance	PEU	Grand Republic of Peru
 PRG	quadruple_alliance	PRG	Grand Dictatorship of Paraguay
 QUE	quadruple_alliance	QUE	Grand Republic of Quebec
 CAM	quadruple_alliance	CAM	Grand Republic of United Central America
-USA	quadruple_alliance	USA	Kingdom of America
+USA	quadruple_alliance	USA	United States of America
 VNZ	quadruple_alliance	VNZ	Grand Dictatorship of Venezuela
 AUS	quadruple_alliance	AUS	Commonwealth of Australia
 CAL	quadruple_alliance	CAL	Grand Republic of California
@@ -7318,14 +7318,14 @@ SNA	quadruple_alliance	SNA	Grand Republic of Sonora
 WSI	quadruple_alliance	WSI	Commonwealth of West Indies
 CUB	quadruple_alliance	CUB	Grand Republic of Cuba
 DNZ	quadruple_alliance	DZG	Republic of Danzig
-KRA	quadruple_alliance	KRA	Kingdom of Krakow
-LIT	quadruple_alliance	LIT	Princedom of Lithuania
+KRA	quadruple_alliance	KRA	Serene Republic of Krakow
+LIT	quadruple_alliance	LIT_jagiellon	Princedom of Lithuania
 LIV	quadruple_alliance	LIV	Livonian Order
 MAZ	quadruple_alliance	MAZ	Duchy of Mazovia
 POL	quadruple_alliance	POL	Kingdom of Poland
 PRU	quadruple_alliance	PRU	Kingdom of Prussia
 KUR	quadruple_alliance	KUR	Duchy of Courland
-RIG	quadruple_alliance	RIG	Kingdom of Riga
+RIG	quadruple_alliance	RIG	Grand Republic of Riga
 TEU	quadruple_alliance	TEU	Teutonic Order
 PLC	quadruple_alliance	PLC	Polish-Lithuanian Commonwealth
 VOL	quadruple_alliance	VOL	Grand Principality of Volhynia
@@ -7339,9 +7339,9 @@ AUV	quadruple_alliance	AUV	Duchy of Auvergne
 AVI	quadruple_alliance	VNS	Prince-Bishopric of Venaissin
 BOU	quadruple_alliance	BOU_three_fleurs	Duchy of Bourbon
 BRI	quadruple_alliance	BRI	Duchy of Brittany
-BUR	quadruple_alliance	BUR_cross	Duchy of Burgundy
+BUR	quadruple_alliance	BUR_cross_split	Duchy of Burgundy
 CHP	quadruple_alliance	SAN	Duchy of Champagne
-COR	quadruple_alliance	COR	County of Corsica
+COR	quadruple_alliance	COR	Duchy of Corsica
 DAU	quadruple_alliance	DAU	Dauphinate of Viennois
 FOI	quadruple_alliance	FOI	Duchy of Foix
 FRA	quadruple_alliance	FRA_white	Kingdom of France
@@ -7361,7 +7361,7 @@ AUG	quadruple_alliance	AUG	Prince-Bishopric of Augsburg
 BAD	quadruple_alliance	BDE	County of Baden
 BAV	quadruple_alliance	BAV	Kingdom of Bavaria
 BOH	quadruple_alliance	BOH	Kingdom of Bohemia
-BRA	quadruple_alliance	BRA_hohenzollern_kingdom	Electorate of Brandenburg
+BRA	quadruple_alliance	BRA_hohenzollern_kingdom	County of Brandenburg
 BRE	quadruple_alliance	BRM	Free City of Bremen
 BRU	quadruple_alliance	BRU	County of Brunswick-Wolfenbüttel
 EFR	quadruple_alliance	EFR	Republic of East Frisia
@@ -7395,12 +7395,12 @@ THU	quadruple_alliance	THU_wettin	County of Thuringia
 TIR	quadruple_alliance	TIR	County of Tyrol
 TRI	quadruple_alliance	TRI	Prince-Archbishopric of Trier
 ULM	quadruple_alliance	ULM	Free City of Ulm
-WBG	quadruple_alliance	WBG	Prince-Bishopric of Würzburg
+WBG	quadruple_alliance	WBG	County of Würzburg
 WES	quadruple_alliance	WES_late	Grand Republic of Westphalia
 WUR	quadruple_alliance	WUR_late	County of Württemberg
 NUM	quadruple_alliance	NUR	Free City of Nuremberg
 MEM	quadruple_alliance	MEM	Free City of Memmingen
-VER	quadruple_alliance	VRD	Prince-Bishopric of Verden
+VER	quadruple_alliance	VRD	County of Verden
 NSA	quadruple_alliance	NSA	County of Nassau
 RVA	quadruple_alliance	DTM	Free City of Dortmund
 DTT	quadruple_alliance	DIT	Peasant Republic of Dithmarschen
@@ -7410,7 +7410,7 @@ ARA	quadruple_alliance	ARA	Kingdom of Aragon
 CAS	quadruple_alliance	CAS_castile_leon	Kingdom of Castile
 CAT	quadruple_alliance	CAT_sitges	Kingdom of Catalonia
 GRA	quadruple_alliance	GRA	Nasrid Emirate of Granada
-NAV	quadruple_alliance	NAV	Kingdom of Navarre
+NAV	quadruple_alliance	NAV_capetian	Kingdom of Navarre
 POR	quadruple_alliance	POR_white_blue	Kingdom of Portugal
 SPA	quadruple_alliance	SPA_base	Kingdom of Spain
 GAL	quadruple_alliance	GLC	Kingdom of Galicia
@@ -7421,33 +7421,33 @@ ASU	quadruple_alliance	ATS	Kingdom of Asturias
 MJO	quadruple_alliance	MLL_castle	Kingdom of Mallorca
 AQU	quadruple_alliance	AQU	Prince-Archbishopric of Aquileia
 ETR	quadruple_alliance	ETR	Kingdom of Etruria
-FER	quadruple_alliance	FER_quarterly	County of Ferrara
+FER	quadruple_alliance	FER_quarterly	Duchy of Ferrara
 GEN	quadruple_alliance	GEN	Superb Republic of Genoa
 ITA	quadruple_alliance	ITA_guelph	Kingdom of Italy
-MAN	quadruple_alliance	MAN_duchy	County of Mantua
+MAN	quadruple_alliance	MAN_duchy	Duchy of Mantua
 MLO	quadruple_alliance	MLO_cross_ambrosian	Republic of Milan
-MOD	quadruple_alliance	MOD	County of Modena
+MOD	quadruple_alliance	MOD	Duchy of Modena
 NAP	quadruple_alliance	NAP_simple	Kingdom of Naples
 PAP	quadruple_alliance	PAP	Papal States
-PAR	quadruple_alliance	PAR	County of Parma
+PAR	quadruple_alliance	PAR	Duchy of Parma
 PIS	quadruple_alliance	PIS	Republic of Pisa
 SAR	quadruple_alliance	SAR	Kingdom of Sardinia
 SAV	quadruple_alliance	SAV	Duchy of Savoy
 SIC	quadruple_alliance	SIC_ancient	Kingdom of Sicily
 SIE	quadruple_alliance	SIE	Republic of Siena
-TUS	quadruple_alliance	TUS_medici	Republic of Tuscany
+TUS	quadruple_alliance	TUS_medici	Grand Duchy of Tuscany
 URB	quadruple_alliance	URB	Duchy of Urbino
 VEN	quadruple_alliance	VEN_peace	Most Serene Republic of Venice
-MFA	quadruple_alliance	MFA	County of Montferrat
+MFA	quadruple_alliance	MFA	Duchy of Montferrat
 LUC	quadruple_alliance	LUC	Republic of Lucca
-LAN	quadruple_alliance	FLO	Republic of Florence
+LAN	quadruple_alliance	FLO	Duchy of Florence
 JAI	quadruple_alliance	MTX	Duchy of Malta
-BRB	quadruple_alliance	BRB_valois	Duchy of Brabant
-FLA	quadruple_alliance	FLA	Duchy of Flanders
+BRB	quadruple_alliance	BRB_valois	County of Brabant
+FLA	quadruple_alliance	FLA	County of Flanders
 FRI	quadruple_alliance	FRI	Republic of Frisia
-GEL	quadruple_alliance	GEL	County of Guelders
+GEL	quadruple_alliance	GEL	Duchy of Guelders
 HAI	quadruple_alliance	HAI_wittelsbach	County of Hainaut
-HOL	quadruple_alliance	HOL_wittelsbach	County of Holland
+HOL	quadruple_alliance	HOL	Republic of Holland
 LIE	quadruple_alliance	LIE	Prince-Archbishopric of Liege
 LUX	quadruple_alliance	LUX	County of Luxembourg
 NED	quadruple_alliance	NED_republic	United Provinces of the Netherlands
@@ -7455,7 +7455,7 @@ UTR	quadruple_alliance	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	quadruple_alliance	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	quadruple_alliance	ARM_kingdom	Kingdom of Armenia
 AST	quadruple_alliance	ATR	Astrakhani Khanate
-CRI	quadruple_alliance	CRI	Crimean Horde
+CRI	quadruple_alliance	CRI	Crimean Pashalik
 GEO	quadruple_alliance	GEO	Kingdom of Georgia
 KAZ	quadruple_alliance	KZN	Horde of Kazan
 MOS	quadruple_alliance	MOS	Grand Principality of Muscovy
@@ -7489,7 +7489,7 @@ ERE	quadruple_alliance	ERE	Beylik of the Eretnids
 FAD	quadruple_alliance	FDL	Sheikhdom of Āl Faḍl
 GRM	quadruple_alliance	GRM	Beylik of the Germiyanids
 HDR	quadruple_alliance	KTH	Sultanate of Kathiri
-HED	quadruple_alliance	MEC	Sharifate of Mecca
+HED	quadruple_alliance	MEC	Beylik of Mecca
 LEB	quadruple_alliance	LEB	Sultanate of Lebanon
 MAK	quadruple_alliance	MAK_cross	Tribal Kingdom of Makuria
 MDA	quadruple_alliance	MDA	Sharifate of Medina
@@ -7788,7 +7788,7 @@ BAL	quadruple_alliance	BAL	Sheikhdom of Balochistan
 BNG	quadruple_alliance	BNG	Nawabate of Bengal
 BIJ	quadruple_alliance	BIJ	Sultanate of Bijapur
 BAH	quadruple_alliance	BAH	Sultanate of Bahmanis
-DLH	quadruple_alliance	DLH	Kingdom of Delhi
+DLH	quadruple_alliance	DLH	Sultanate of Delhi
 GOC	quadruple_alliance	GOC	Sultanate of Golkonda
 DEC	quadruple_alliance	DEC	Deccani Empire
 MAR	quadruple_alliance	MHR	Marathi Empire
@@ -7810,7 +7810,7 @@ ORI	quadruple_alliance	ORI	Kingdom of Orissa
 PUN	quadruple_alliance	PUN	Sultanate of Punjab
 SND	quadruple_alliance	SND	Kingdom of Sindh
 BRR	quadruple_alliance	BRR	Sultanate of Berar
-JAN	quadruple_alliance	JAN	Chiefdom of Jangladesh
+JAN	quadruple_alliance	JAN	Princedom of Jangladesh
 KRK	quadruple_alliance	KRK	Nawabate of Carnatic
 GDW	quadruple_alliance	GHR	Chiefdom of Garha
 GRJ	quadruple_alliance	GRJ	Chiefdom of Garjat
@@ -8065,7 +8065,7 @@ OPL	quadruple_alliance	OPL	County of Opole
 GLG	quadruple_alliance	GLO	County of Głogów
 BLG	quadruple_alliance	BLG	Republic of Bologna
 PDV	quadruple_alliance	PAD	Republic of Padua
-SZO	quadruple_alliance	SAL	County of Saluzzo
+SZO	quadruple_alliance	SAL	Duchy of Saluzzo
 SPL	quadruple_alliance	SPL	Duchy of Spoleto
 WOL	quadruple_alliance	WOL	County of Pomerania-Wolgast
 STE	quadruple_alliance	STE	County of Pomerania-Stettin
@@ -8075,7 +8075,7 @@ RUG	quadruple_alliance	RUG	County of Rügen
 CLI	quadruple_alliance	CLI_late	County of Cilli
 HRZ	quadruple_alliance	HUM	Duchy of Hum
 TNT	quadruple_alliance	TNT	Prince-Bishopric of Trent
-BRG	quadruple_alliance	BRG_julich	County of Berg
+BRG	quadruple_alliance	BRG	County of Berg
 MLH	quadruple_alliance	MUL	Republic of Mulhouse
 BAM	quadruple_alliance	BAM	Prince-Bishopric of Bamberg
 RUP	quadruple_alliance	RUP	County of Ruppin
@@ -8212,7 +8212,7 @@ FRC	quadruple_alliance	FCB	County of Franche-Comté
 FRE	quadruple_alliance	FRE	Prince-Bishopric of Freising
 GOR	quadruple_alliance	GOR	Princedom of Görz
 GRL	quadruple_alliance	GRL	Duchy of Greenland
-GRN	quadruple_alliance	GRO	County of Groningen
+GRN	quadruple_alliance	GRO	Duchy of Groningen
 GTN	quadruple_alliance	GGN	County of Göttingen
 GZR	quadruple_alliance	GAZ	Republic of Gazaria
 HOY	quadruple_alliance	HOY	County of Hoya
@@ -8251,7 +8251,7 @@ VID	quadruple_alliance	VID	Princedom of Vidin
 WEI	quadruple_alliance	WMA	County of Saxe-Weimar
 WRC	quadruple_alliance	WRC	County of Wrocław
 WRM	quadruple_alliance	WRM	Prince-Bishopric of Worms
-ZEA	quadruple_alliance	ZEE	County of Zeeland
+ZEA	quadruple_alliance	ZEE	Duchy of Zeeland
 ZEM	quadruple_alliance	SXM	Duchy of Samogitia
 ZUR	quadruple_alliance	ZUR	Free City of Zürich
 ZWE	quadruple_alliance	ZWE	County of Zweibrücken
@@ -8262,7 +8262,7 @@ SWE	seven_years_war	SWE_cross	Grand Princedom of Sweden
 DAN	seven_years_war	DAN	Kingdom of Denmark
 FIN	seven_years_war	FIN_cross	Grand Duchy of Finland
 GOT	seven_years_war	GOT	Duchy of Gotland
-NOR	seven_years_war	NOR_wittelsbach	Kingdom of Norway
+NOR	seven_years_war	NOR_late	Kingdom of Norway
 SHL	seven_years_war	SHL	County of Holstein
 SCA	seven_years_war	SCA	Kingdom of Scandinavia
 EST	seven_years_war	EST	Duchy of Estonia
@@ -8276,7 +8276,7 @@ ALB	seven_years_war	ALB	Princedom of Albania
 ATH	seven_years_war	ATH	Duchy of Athens
 BOS	seven_years_war	BOS_late	Kingdom of Bosnia
 BUL	seven_years_war	BUL	Kingdom of Bulgaria
-BYZ	seven_years_war	BYZ	Byzantine Empire
+BYZ	seven_years_war	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	seven_years_war	LAT	Latin Empire
 CEP	seven_years_war	CFU	Duchy of Corfu
 CRO	seven_years_war	CRO	Kingdom of Croatia
@@ -8325,7 +8325,7 @@ LOI	seven_years_war	LOI	Lordship of the Isles
 EIC	seven_years_war	EIC	Trade Company of East India Company
 BRZ	seven_years_war	BRZ	Kingdom of Brazil
 CAN	seven_years_war	CAN	Commonwealth of Canada
-CHL	seven_years_war	CHL	Imperial Chilean Republic
+CHL	seven_years_war	CHL	Grand Republic of Chile
 COL	seven_years_war	COL	Grand Republic of Colombia
 HAT	seven_years_war	HAT	Kingdom of Haiti
 LAP	seven_years_war	LAP	Grand Dictatorship of La Plata
@@ -8335,7 +8335,7 @@ PEU	seven_years_war	PEU	Grand Republic of Peru
 PRG	seven_years_war	PRG	Grand Dictatorship of Paraguay
 QUE	seven_years_war	QUE	Grand Republic of Quebec
 CAM	seven_years_war	CAM	Grand Republic of United Central America
-USA	seven_years_war	USA	Kingdom of America
+USA	seven_years_war	USA	United States of America
 VNZ	seven_years_war	VNZ	Grand Dictatorship of Venezuela
 AUS	seven_years_war	AUS	Commonwealth of Australia
 CAL	seven_years_war	CAL	Grand Republic of California
@@ -8350,14 +8350,14 @@ SNA	seven_years_war	SNA	Grand Republic of Sonora
 WSI	seven_years_war	WSI	Commonwealth of West Indies
 CUB	seven_years_war	CUB	Grand Republic of Cuba
 DNZ	seven_years_war	DZG	Republic of Danzig
-KRA	seven_years_war	KRA	Kingdom of Krakow
-LIT	seven_years_war	LIT	Princedom of Lithuania
+KRA	seven_years_war	KRA	Serene Republic of Krakow
+LIT	seven_years_war	LIT_jagiellon	Princedom of Lithuania
 LIV	seven_years_war	LIV	Livonian Order
 MAZ	seven_years_war	MAZ	Duchy of Mazovia
 POL	seven_years_war	POL	Kingdom of Poland
 PRU	seven_years_war	PRU_late	Kingdom of Prussia
 KUR	seven_years_war	KUR	Duchy of Courland
-RIG	seven_years_war	RIG	Kingdom of Riga
+RIG	seven_years_war	RIG	Grand Republic of Riga
 TEU	seven_years_war	TEU	Teutonic Order
 PLC	seven_years_war	PLC	Polish-Lithuanian Commonwealth
 VOL	seven_years_war	VOL	Grand Principality of Volhynia
@@ -8371,9 +8371,9 @@ AUV	seven_years_war	AUV	Duchy of Auvergne
 AVI	seven_years_war	VNS	Prince-Bishopric of Venaissin
 BOU	seven_years_war	BOU_three_fleurs	Duchy of Bourbon
 BRI	seven_years_war	BRI	Duchy of Brittany
-BUR	seven_years_war	BUR_cross	Duchy of Burgundy
+BUR	seven_years_war	BUR_cross_split	Duchy of Burgundy
 CHP	seven_years_war	SAN	Duchy of Champagne
-COR	seven_years_war	COR	County of Corsica
+COR	seven_years_war	COR	Republic of Corsica
 DAU	seven_years_war	DAU	Dauphinate of Viennois
 FOI	seven_years_war	FOI	Duchy of Foix
 FRA	seven_years_war	FRA_white	Kingdom of France
@@ -8393,12 +8393,12 @@ AUG	seven_years_war	AUG	Prince-Bishopric of Augsburg
 BAD	seven_years_war	BDE	County of Baden
 BAV	seven_years_war	BAV	Kingdom of Bavaria
 BOH	seven_years_war	BOH	Kingdom of Bohemia
-BRA	seven_years_war	BRA_hohenzollern_kingdom	Electorate of Brandenburg
+BRA	seven_years_war	BRA_hohenzollern_kingdom	County of Brandenburg
 BRE	seven_years_war	BRM_merchant	Free City of Bremen
 BRU	seven_years_war	BRU	County of Brunswick-Wolfenbüttel
 EFR	seven_years_war	EFR	Republic of East Frisia
 FRN	seven_years_war	FRN	Free City of Frankfurt
-GER	seven_years_war	GER_tricolor_escutcheon	German Kaiserreich
+GER	seven_years_war	GER	German Federal Republic
 HAB	seven_years_war	HAB	Austrian Empire
 HAM	seven_years_war	HAM	Free City of Hamburg
 HAN	seven_years_war	HAN	Kingdom of Hanover
@@ -8427,12 +8427,12 @@ THU	seven_years_war	THU_wettin	County of Thuringia
 TIR	seven_years_war	TIR	County of Tyrol
 TRI	seven_years_war	TRI	Prince-Archbishopric of Trier
 ULM	seven_years_war	ULM	Free City of Ulm
-WBG	seven_years_war	WBG	Prince-Bishopric of Würzburg
+WBG	seven_years_war	WBG	County of Würzburg
 WES	seven_years_war	WES_late	Grand Republic of Westphalia
 WUR	seven_years_war	WUR_late	County of Württemberg
 NUM	seven_years_war	NUR	Free City of Nuremberg
 MEM	seven_years_war	MEM	Free City of Memmingen
-VER	seven_years_war	VRD	Prince-Bishopric of Verden
+VER	seven_years_war	VRD	County of Verden
 NSA	seven_years_war	NSA	County of Nassau
 RVA	seven_years_war	DTM	Free City of Dortmund
 DTT	seven_years_war	DIT	Peasant Republic of Dithmarschen
@@ -8442,7 +8442,7 @@ ARA	seven_years_war	ARA	Kingdom of Aragon
 CAS	seven_years_war	CAS_castile_leon	Kingdom of Castile
 CAT	seven_years_war	CAT_sitges	Kingdom of Catalonia
 GRA	seven_years_war	GRA	Nasrid Emirate of Granada
-NAV	seven_years_war	NAV	Kingdom of Navarre
+NAV	seven_years_war	NAV_capetian	Kingdom of Navarre
 POR	seven_years_war	POR_white_blue	Kingdom of Portugal
 SPA	seven_years_war	SPA_republic_crowned	Kingdom of Spain
 GAL	seven_years_war	GLC	Kingdom of Galicia
@@ -8453,41 +8453,41 @@ ASU	seven_years_war	ATS	Kingdom of Asturias
 MJO	seven_years_war	MLL_castle	Kingdom of Mallorca
 AQU	seven_years_war	AQU	Prince-Archbishopric of Aquileia
 ETR	seven_years_war	ETR	Kingdom of Etruria
-FER	seven_years_war	FER_quarterly	County of Ferrara
+FER	seven_years_war	FER_quarterly	Duchy of Ferrara
 GEN	seven_years_war	GEN	Superb Republic of Genoa
 ITA	seven_years_war	ITA_tricolor	Kingdom of Italy
-MAN	seven_years_war	MAN_duchy	County of Mantua
+MAN	seven_years_war	MAN_duchy	Duchy of Mantua
 MLO	seven_years_war	MLO_cross_ambrosian	Republic of Milan
-MOD	seven_years_war	MOD	County of Modena
+MOD	seven_years_war	MOD	Duchy of Modena
 NAP	seven_years_war	NAP	Duchy of Naples
 PAP	seven_years_war	PAP_white	Papal States
-PAR	seven_years_war	PAR	County of Parma
+PAR	seven_years_war	PAR	Duchy of Parma
 PIS	seven_years_war	PIS	Republic of Pisa
 SAR	seven_years_war	SAR	Kingdom of Sardinia
 SAV	seven_years_war	SAV	Duchy of Savoy
 SIC	seven_years_war	SIC_ancient	Kingdom of Sicily
 SIE	seven_years_war	SIE	Republic of Siena
-TUS	seven_years_war	TUS_order	Republic of Tuscany
+TUS	seven_years_war	TUS_merchant	Grand Duchy of Tuscany
 URB	seven_years_war	URB	Duchy of Urbino
 VEN	seven_years_war	VEN_peace	Most Serene Republic of Venice
-MFA	seven_years_war	MFA	County of Montferrat
+MFA	seven_years_war	MFA	Duchy of Montferrat
 LUC	seven_years_war	LUC	Republic of Lucca
-LAN	seven_years_war	FLO	Republic of Florence
+LAN	seven_years_war	FLO	Duchy of Florence
 JAI	seven_years_war	MTX	Duchy of Malta
-BRB	seven_years_war	BRB_valois	Duchy of Brabant
-FLA	seven_years_war	FLA	Duchy of Flanders
+BRB	seven_years_war	BRB_valois	County of Brabant
+FLA	seven_years_war	FLA	County of Flanders
 FRI	seven_years_war	FRI	Republic of Frisia
-GEL	seven_years_war	GEL	County of Guelders
+GEL	seven_years_war	GEL	Duchy of Guelders
 HAI	seven_years_war	HAI_wittelsbach	County of Hainaut
-HOL	seven_years_war	HOL_wittelsbach	County of Holland
+HOL	seven_years_war	HOL	Republic of Holland
 LIE	seven_years_war	LIE	Prince-Archbishopric of Liege
 LUX	seven_years_war	LUX	County of Luxembourg
-NED	seven_years_war	NED_republic	United Provinces of the Netherlands
+NED	seven_years_war	NED	Kingdom of the Netherlands
 UTR	seven_years_war	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	seven_years_war	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	seven_years_war	ARM_kingdom	Sultanate of Armenia
 AST	seven_years_war	ATR	Astrakhani Khanate
-CRI	seven_years_war	CRI	Crimean Horde
+CRI	seven_years_war	CRI	Crimean Pashalik
 GEO	seven_years_war	GEO	Kingdom of Georgia
 KAZ	seven_years_war	KZN	Horde of Kazan
 MOS	seven_years_war	MOS	Grand Principality of Muscovy
@@ -8521,7 +8521,7 @@ ERE	seven_years_war	ERE	Beylik of the Eretnids
 FAD	seven_years_war	FDL	Sheikhdom of Āl Faḍl
 GRM	seven_years_war	GRM	Beylik of the Germiyanids
 HDR	seven_years_war	KTH	Sultanate of Kathiri
-HED	seven_years_war	MEC	Sharifate of Mecca
+HED	seven_years_war	MEC	Beylik of Mecca
 LEB	seven_years_war	LEB	Sultanate of Lebanon
 MAK	seven_years_war	MAK_cross	Tribal Kingdom of Makuria
 MDA	seven_years_war	MDA	Sharifate of Medina
@@ -8820,7 +8820,7 @@ BAL	seven_years_war	BAL	Sheikhdom of Balochistan
 BNG	seven_years_war	BNG	Nawabate of Bengal
 BIJ	seven_years_war	BIJ	Sultanate of Bijapur
 BAH	seven_years_war	BAH	Sultanate of Bahmanis
-DLH	seven_years_war	DLH	Kingdom of Delhi
+DLH	seven_years_war	DLH	Sultanate of Delhi
 GOC	seven_years_war	GOC	Sultanate of Golkonda
 DEC	seven_years_war	DEC	Deccani Empire
 MAR	seven_years_war	MHR	Marathi Empire
@@ -8842,7 +8842,7 @@ ORI	seven_years_war	ORI	Kingdom of Orissa
 PUN	seven_years_war	PUN	Sultanate of Punjab
 SND	seven_years_war	SND	Princedom of Sindh
 BRR	seven_years_war	BRR	Sultanate of Berar
-JAN	seven_years_war	JAN	Chiefdom of Jangladesh
+JAN	seven_years_war	JAN	Princedom of Jangladesh
 KRK	seven_years_war	KRK	Nawabate of Carnatic
 GDW	seven_years_war	GHR	Chiefdom of Garha
 GRJ	seven_years_war	GRJ	Malikate of Garjat
@@ -9097,7 +9097,7 @@ OPL	seven_years_war	OPL	County of Opole
 GLG	seven_years_war	GLO	County of Głogów
 BLG	seven_years_war	BLG	Republic of Bologna
 PDV	seven_years_war	PAD	Republic of Padua
-SZO	seven_years_war	SAL	County of Saluzzo
+SZO	seven_years_war	SAL	Duchy of Saluzzo
 SPL	seven_years_war	SPL	Duchy of Spoleto
 WOL	seven_years_war	WOL	County of Pomerania-Wolgast
 STE	seven_years_war	STE	County of Pomerania-Stettin
@@ -9107,7 +9107,7 @@ RUG	seven_years_war	RUG	County of Rügen
 CLI	seven_years_war	CLI_late	County of Cilli
 HRZ	seven_years_war	HUM	Duchy of Hum
 TNT	seven_years_war	TNT	Prince-Bishopric of Trent
-BRG	seven_years_war	BRG_julich	County of Berg
+BRG	seven_years_war	BRG	County of Berg
 MLH	seven_years_war	MUL	Republic of Mulhouse
 BAM	seven_years_war	BAM	Prince-Bishopric of Bamberg
 RUP	seven_years_war	RUP	County of Ruppin
@@ -9244,7 +9244,7 @@ FRC	seven_years_war	FCB	County of Franche-Comté
 FRE	seven_years_war	FRE	Prince-Bishopric of Freising
 GOR	seven_years_war	GOR	Princedom of Görz
 GRL	seven_years_war	GRL	Duchy of Greenland
-GRN	seven_years_war	GRO	County of Groningen
+GRN	seven_years_war	GRO	Duchy of Groningen
 GTN	seven_years_war	GGN	County of Göttingen
 GZR	seven_years_war	GAZ	Republic of Gazaria
 HOY	seven_years_war	HOY	County of Hoya
@@ -9283,7 +9283,7 @@ VID	seven_years_war	VID	Princedom of Vidin
 WEI	seven_years_war	WMA	County of Saxe-Weimar
 WRC	seven_years_war	WRC	County of Wrocław
 WRM	seven_years_war	WRM	Prince-Bishopric of Worms
-ZEA	seven_years_war	ZEE	County of Zeeland
+ZEA	seven_years_war	ZEE	Duchy of Zeeland
 ZEM	seven_years_war	SXM	Duchy of Samogitia
 ZUR	seven_years_war	ZUR	Free City of Zürich
 ZWE	seven_years_war	ZWE	County of Zweibrücken
@@ -9294,7 +9294,7 @@ SWE	american_independence	SWE_cross	Grand Princedom of Sweden
 DAN	american_independence	DAN	Kingdom of Denmark
 FIN	american_independence	FIN_cross	Grand Duchy of Finland
 GOT	american_independence	GOT	Duchy of Gotland
-NOR	american_independence	NOR_wittelsbach	Kingdom of Norway
+NOR	american_independence	NOR_late	Kingdom of Norway
 SHL	american_independence	SHL	County of Holstein
 SCA	american_independence	SCA	Kingdom of Scandinavia
 EST	american_independence	EST	Duchy of Estonia
@@ -9308,7 +9308,7 @@ ALB	american_independence	ALB	Princedom of Albania
 ATH	american_independence	ATH	Duchy of Athens
 BOS	american_independence	BOS_late	Kingdom of Bosnia
 BUL	american_independence	BUL	Kingdom of Bulgaria
-BYZ	american_independence	BYZ	Byzantine Empire
+BYZ	american_independence	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	american_independence	LAT	Latin Empire
 CEP	american_independence	CFU	Duchy of Corfu
 CRO	american_independence	CRO	Kingdom of Croatia
@@ -9357,7 +9357,7 @@ LOI	american_independence	LOI	Lordship of the Isles
 EIC	american_independence	EIC	Trade Company of East India Company
 BRZ	american_independence	BRZ	Kingdom of Brazil
 CAN	american_independence	CAN	Commonwealth of Canada
-CHL	american_independence	CHL	Imperial Chilean Republic
+CHL	american_independence	CHL	Grand Republic of Chile
 COL	american_independence	COL	Grand Republic of Colombia
 HAT	american_independence	HAT	Kingdom of Haiti
 LAP	american_independence	LAP	Grand Dictatorship of La Plata
@@ -9367,7 +9367,7 @@ PEU	american_independence	PEU	Grand Republic of Peru
 PRG	american_independence	PRG	Grand Dictatorship of Paraguay
 QUE	american_independence	QUE	Grand Republic of Quebec
 CAM	american_independence	CAM	Grand Republic of United Central America
-USA	american_independence	USA	Kingdom of America
+USA	american_independence	USA_22	United States of America
 VNZ	american_independence	VNZ	Grand Dictatorship of Venezuela
 AUS	american_independence	AUS	Commonwealth of Australia
 CAL	american_independence	CAL	Grand Republic of California
@@ -9382,14 +9382,14 @@ SNA	american_independence	SNA	Grand Republic of Sonora
 WSI	american_independence	WSI	Commonwealth of West Indies
 CUB	american_independence	CUB	Grand Republic of Cuba
 DNZ	american_independence	DZG	Republic of Danzig
-KRA	american_independence	KRA	Kingdom of Krakow
-LIT	american_independence	LIT	Princedom of Lithuania
+KRA	american_independence	KRA	Serene Republic of Krakow
+LIT	american_independence	LIT_jagiellon	Princedom of Lithuania
 LIV	american_independence	LIV	Livonian Order
 MAZ	american_independence	MAZ	Duchy of Mazovia
 POL	american_independence	POL	Kingdom of Poland
 PRU	american_independence	PRU_late	Kingdom of Prussia
 KUR	american_independence	KUR	Duchy of Courland
-RIG	american_independence	RIG	Kingdom of Riga
+RIG	american_independence	RIG	Grand Republic of Riga
 TEU	american_independence	TEU	Teutonic Order
 PLC	american_independence	PLC	Polish-Lithuanian Commonwealth
 VOL	american_independence	VOL	Grand Principality of Volhynia
@@ -9403,9 +9403,9 @@ AUV	american_independence	AUV	Duchy of Auvergne
 AVI	american_independence	VNS	Prince-Bishopric of Venaissin
 BOU	american_independence	BOU_three_fleurs	Duchy of Bourbon
 BRI	american_independence	BRI	Duchy of Brittany
-BUR	american_independence	BUR_cross	Duchy of Burgundy
+BUR	american_independence	BUR_cross_split	Duchy of Burgundy
 CHP	american_independence	SAN	Duchy of Champagne
-COR	american_independence	COR	County of Corsica
+COR	american_independence	COR	Republic of Corsica
 DAU	american_independence	DAU	Dauphinate of Viennois
 FOI	american_independence	FOI	Duchy of Foix
 FRA	american_independence	FRA_white	Kingdom of France
@@ -9425,13 +9425,13 @@ AUG	american_independence	AUG	Prince-Bishopric of Augsburg
 BAD	american_independence	BDE	County of Baden
 BAV	american_independence	BAV	Kingdom of Bavaria
 BOH	american_independence	BOH	Kingdom of Bohemia
-BRA	american_independence	BRA_hohenzollern_kingdom	Electorate of Brandenburg
+BRA	american_independence	BRA_hohenzollern_kingdom	County of Brandenburg
 BRE	american_independence	BRM_merchant	Free City of Bremen
 BRU	american_independence	BRU	County of Brunswick-Wolfenbüttel
 EFR	american_independence	EFR	Republic of East Frisia
 FRN	american_independence	FRN	Free City of Frankfurt
-GER	american_independence	GER_tricolor_escutcheon	German Kaiserreich
-HAB	american_independence	HAB	Austrian Empire
+GER	american_independence	GER	German Federal Republic
+HAB	american_independence	HAB_IMPERIAL	Kingdom of Austria
 HAM	american_independence	HAM	Free City of Hamburg
 HAN	american_independence	HAN	Kingdom of Hanover
 HES	american_independence	HES	County of Hesse
@@ -9455,16 +9455,16 @@ SIL	american_independence	SIL	County of Silesia
 SLZ	american_independence	SLZ	Prince-Archbishopric of Salzburg
 STY	american_independence	STY	County of Styria
 SWI	american_independence	SWI	Republic of Switzerland
-THU	american_independence	THU_wettin	County of Thuringia
+THU	american_independence	THU	County of Thuringia
 TIR	american_independence	TIR	County of Tyrol
 TRI	american_independence	TRI	Prince-Archbishopric of Trier
 ULM	american_independence	ULM	Free City of Ulm
-WBG	american_independence	WBG	Prince-Bishopric of Würzburg
+WBG	american_independence	WBG	County of Würzburg
 WES	american_independence	WES_late	Grand Republic of Westphalia
 WUR	american_independence	WUR_late	County of Württemberg
 NUM	american_independence	NUR	Free City of Nuremberg
 MEM	american_independence	MEM	Free City of Memmingen
-VER	american_independence	VRD	Prince-Bishopric of Verden
+VER	american_independence	VRD	County of Verden
 NSA	american_independence	NSA	County of Nassau
 RVA	american_independence	DTM	Free City of Dortmund
 DTT	american_independence	DIT	Peasant Republic of Dithmarschen
@@ -9474,7 +9474,7 @@ ARA	american_independence	ARA	Kingdom of Aragon
 CAS	american_independence	CAS_castile_leon	Kingdom of Castile
 CAT	american_independence	CAT_sitges	Kingdom of Catalonia
 GRA	american_independence	GRA	Nasrid Emirate of Granada
-NAV	american_independence	NAV	Kingdom of Navarre
+NAV	american_independence	NAV_capetian	Kingdom of Navarre
 POR	american_independence	POR_white_blue	Kingdom of Portugal
 SPA	american_independence	SPA_republic_crowned	Kingdom of Spain
 GAL	american_independence	GLC	Kingdom of Galicia
@@ -9485,36 +9485,36 @@ ASU	american_independence	ATS	Kingdom of Asturias
 MJO	american_independence	MLL_castle	Kingdom of Mallorca
 AQU	american_independence	AQU	Prince-Archbishopric of Aquileia
 ETR	american_independence	ETR	Kingdom of Etruria
-FER	american_independence	FER_quarterly	County of Ferrara
+FER	american_independence	FER_quarterly	Duchy of Ferrara
 GEN	american_independence	GEN	Superb Republic of Genoa
 ITA	american_independence	ITA_tricolor	Kingdom of Italy
-MAN	american_independence	MAN_duchy	County of Mantua
+MAN	american_independence	MAN_duchy	Duchy of Mantua
 MLO	american_independence	MLO_cross_ambrosian	Republic of Milan
-MOD	american_independence	MOD	County of Modena
+MOD	american_independence	MOD	Duchy of Modena
 NAP	american_independence	NAP	Kingdom of Naples
 PAP	american_independence	PAP_white	Papal States
-PAR	american_independence	PAR	County of Parma
+PAR	american_independence	PAR	Duchy of Parma
 PIS	american_independence	PIS	Republic of Pisa
 SAR	american_independence	SAR	Kingdom of Sardinia
 SAV	american_independence	SAV	Duchy of Savoy
 SIC	american_independence	SIC_ancient	Kingdom of Sicily
 SIE	american_independence	SIE	Republic of Siena
-TUS	american_independence	TUS_order	Republic of Tuscany
+TUS	american_independence	TUS_merchant	Grand Duchy of Tuscany
 URB	american_independence	URB	Duchy of Urbino
 VEN	american_independence	VEN_peace	Most Serene Republic of Venice
-MFA	american_independence	MFA	County of Montferrat
+MFA	american_independence	MFA	Duchy of Montferrat
 LUC	american_independence	LUC	Republic of Lucca
-LAN	american_independence	FLO	Republic of Florence
+LAN	american_independence	FLO	Duchy of Florence
 JAI	american_independence	MTX	Duchy of Malta
-BRB	american_independence	BRB_valois	Duchy of Brabant
-FLA	american_independence	FLA	Duchy of Flanders
+BRB	american_independence	BRB_valois	County of Brabant
+FLA	american_independence	FLA	County of Flanders
 FRI	american_independence	FRI	Republic of Frisia
-GEL	american_independence	GEL	County of Guelders
+GEL	american_independence	GEL	Duchy of Guelders
 HAI	american_independence	HAI_wittelsbach	County of Hainaut
-HOL	american_independence	HOL_wittelsbach	County of Holland
+HOL	american_independence	HOL	Republic of Holland
 LIE	american_independence	LIE	Prince-Archbishopric of Liege
 LUX	american_independence	LUX	County of Luxembourg
-NED	american_independence	NED_republic	United Provinces of the Netherlands
+NED	american_independence	NED	Kingdom of the Netherlands
 UTR	american_independence	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	american_independence	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	american_independence	ARM_kingdom	Sultanate of Armenia
@@ -9852,7 +9852,7 @@ BAL	american_independence	BAL	Sheikhdom of Balochistan
 BNG	american_independence	BNG	Nawabate of Bengal
 BIJ	american_independence	BIJ	Sultanate of Bijapur
 BAH	american_independence	BAH	Sultanate of Bahmanis
-DLH	american_independence	DLH	Kingdom of Delhi
+DLH	american_independence	DLH	Sultanate of Delhi
 GOC	american_independence	GOC	Sultanate of Golkonda
 DEC	american_independence	DEC	Deccani Empire
 MAR	american_independence	MHR	Marathi Empire
@@ -9874,7 +9874,7 @@ ORI	american_independence	ORI	Kingdom of Orissa
 PUN	american_independence	PUN	Kingdom of Punjab
 SND	american_independence	SND	Princedom of Sindh
 BRR	american_independence	BRR	Sultanate of Berar
-JAN	american_independence	JAN	Chiefdom of Jangladesh
+JAN	american_independence	JAN	Princedom of Jangladesh
 KRK	american_independence	KRK	Nawabate of Carnatic
 GDW	american_independence	GHR	Chiefdom of Garha
 GRJ	american_independence	GRJ	Malikate of Garjat
@@ -10129,7 +10129,7 @@ OPL	american_independence	OPL	County of Opole
 GLG	american_independence	GLO	County of Głogów
 BLG	american_independence	BLG	Republic of Bologna
 PDV	american_independence	PAD	Republic of Padua
-SZO	american_independence	SAL	County of Saluzzo
+SZO	american_independence	SAL	Duchy of Saluzzo
 SPL	american_independence	SPL	Duchy of Spoleto
 WOL	american_independence	WOL	County of Pomerania-Wolgast
 STE	american_independence	STE	County of Pomerania-Stettin
@@ -10139,7 +10139,7 @@ RUG	american_independence	RUG	County of Rügen
 CLI	american_independence	CLI_late	County of Cilli
 HRZ	american_independence	HUM	Duchy of Hum
 TNT	american_independence	TNT	Prince-Bishopric of Trent
-BRG	american_independence	BRG_julich	County of Berg
+BRG	american_independence	BRG	County of Berg
 MLH	american_independence	MUL	Republic of Mulhouse
 BAM	american_independence	BAM	Prince-Bishopric of Bamberg
 RUP	american_independence	RUP	County of Ruppin
@@ -10276,7 +10276,7 @@ FRC	american_independence	FCB	County of Franche-Comté
 FRE	american_independence	FRE	Prince-Bishopric of Freising
 GOR	american_independence	GOR	Princedom of Görz
 GRL	american_independence	GRL	Duchy of Greenland
-GRN	american_independence	GRO	County of Groningen
+GRN	american_independence	GRO	Duchy of Groningen
 GTN	american_independence	GGN	County of Göttingen
 GZR	american_independence	GAZ	Republic of Gazaria
 HOY	american_independence	HOY	County of Hoya
@@ -10315,7 +10315,7 @@ VID	american_independence	VID	Princedom of Vidin
 WEI	american_independence	WMA	County of Saxe-Weimar
 WRC	american_independence	WRC	County of Wrocław
 WRM	american_independence	WRM	Prince-Bishopric of Worms
-ZEA	american_independence	ZEE	County of Zeeland
+ZEA	american_independence	ZEE	Duchy of Zeeland
 ZEM	american_independence	SXM	Duchy of Samogitia
 ZUR	american_independence	ZUR	Free City of Zürich
 ZWE	american_independence	ZWE	County of Zweibrücken
@@ -10326,7 +10326,7 @@ SWE	french_revolution	SWE_cross	Grand Princedom of Sweden
 DAN	french_revolution	DAN	Kingdom of Denmark
 FIN	french_revolution	FIN_cross	Grand Duchy of Finland
 GOT	french_revolution	GOT	Duchy of Gotland
-NOR	french_revolution	NOR_wittelsbach	Kingdom of Norway
+NOR	french_revolution	NOR_late	Kingdom of Norway
 SHL	french_revolution	SHL	County of Holstein
 SCA	french_revolution	SCA	Kingdom of Scandinavia
 EST	french_revolution	EST	Duchy of Estonia
@@ -10340,7 +10340,7 @@ ALB	french_revolution	ALB	Princedom of Albania
 ATH	french_revolution	ATH	Duchy of Athens
 BOS	french_revolution	BOS_late	Kingdom of Bosnia
 BUL	french_revolution	BUL	Kingdom of Bulgaria
-BYZ	french_revolution	BYZ	Byzantine Empire
+BYZ	french_revolution	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	french_revolution	LAT	Latin Empire
 CEP	french_revolution	CFU	Duchy of Corfu
 CRO	french_revolution	CRO	Kingdom of Croatia
@@ -10389,7 +10389,7 @@ LOI	french_revolution	LOI	Lordship of the Isles
 EIC	french_revolution	EIC	Trade Company of East India Company
 BRZ	french_revolution	BRZ	Kingdom of Brazil
 CAN	french_revolution	CAN	Commonwealth of Canada
-CHL	french_revolution	CHL	Imperial Chilean Republic
+CHL	french_revolution	CHL	Grand Republic of Chile
 COL	french_revolution	COL	Grand Republic of Colombia
 HAT	french_revolution	HAT	Kingdom of Haiti
 LAP	french_revolution	LAP	Grand Dictatorship of La Plata
@@ -10399,7 +10399,7 @@ PEU	french_revolution	PEU	Grand Republic of Peru
 PRG	french_revolution	PRG	Grand Dictatorship of Paraguay
 QUE	french_revolution	QUE	Grand Republic of Quebec
 CAM	french_revolution	CAM	Grand Republic of United Central America
-USA	french_revolution	USA	Kingdom of America
+USA	french_revolution	USA_29	United States of America
 VNZ	french_revolution	VNZ	Grand Dictatorship of Venezuela
 AUS	french_revolution	AUS	Commonwealth of Australia
 CAL	french_revolution	CAL	Grand Republic of California
@@ -10414,14 +10414,14 @@ SNA	french_revolution	SNA	Grand Republic of Sonora
 WSI	french_revolution	WSI	Commonwealth of West Indies
 CUB	french_revolution	CUB	Grand Republic of Cuba
 DNZ	french_revolution	DZG	Republic of Danzig
-KRA	french_revolution	KRA	Kingdom of Krakow
-LIT	french_revolution	LIT	Princedom of Lithuania
+KRA	french_revolution	KRA	Serene Republic of Krakow
+LIT	french_revolution	LIT_jagiellon	Princedom of Lithuania
 LIV	french_revolution	LIV	Livonian Order
 MAZ	french_revolution	MAZ	Duchy of Mazovia
 POL	french_revolution	POL	Kingdom of Poland
 PRU	french_revolution	PRU_late	Kingdom of Prussia
 KUR	french_revolution	KUR	Duchy of Courland
-RIG	french_revolution	RIG	Kingdom of Riga
+RIG	french_revolution	RIG	Grand Republic of Riga
 TEU	french_revolution	TEU	Teutonic Order
 PLC	french_revolution	PLC	Polish-Lithuanian Commonwealth
 VOL	french_revolution	VOL	Grand Principality of Volhynia
@@ -10435,9 +10435,9 @@ AUV	french_revolution	AUV	Duchy of Auvergne
 AVI	french_revolution	VNS	Prince-Bishopric of Venaissin
 BOU	french_revolution	BOU_three_fleurs	Duchy of Bourbon
 BRI	french_revolution	BRI	Duchy of Brittany
-BUR	french_revolution	BUR_cross	Duchy of Burgundy
+BUR	french_revolution	BUR_cross_split	Duchy of Burgundy
 CHP	french_revolution	SAN	Duchy of Champagne
-COR	french_revolution	COR	County of Corsica
+COR	french_revolution	COR	Republic of Corsica
 DAU	french_revolution	DAU	Dauphinate of Viennois
 FOI	french_revolution	FOI	Duchy of Foix
 FRA	french_revolution	FRA_white	Kingdom of France
@@ -10457,13 +10457,13 @@ AUG	french_revolution	AUG	Prince-Bishopric of Augsburg
 BAD	french_revolution	BDE	County of Baden
 BAV	french_revolution	BAV	Kingdom of Bavaria
 BOH	french_revolution	BOH	Kingdom of Bohemia
-BRA	french_revolution	BRA_hohenzollern_kingdom	Electorate of Brandenburg
+BRA	french_revolution	BRA_hohenzollern_kingdom	County of Brandenburg
 BRE	french_revolution	BRM_merchant	Free City of Bremen
 BRU	french_revolution	BRU	County of Brunswick-Wolfenbüttel
 EFR	french_revolution	EFR	Republic of East Frisia
 FRN	french_revolution	FRN	Free City of Frankfurt
-GER	french_revolution	GER_tricolor_escutcheon	German Kaiserreich
-HAB	french_revolution	HAB	Austrian Empire
+GER	french_revolution	GER	German Federal Republic
+HAB	french_revolution	HAB_IMPERIAL	Kingdom of Austria
 HAM	french_revolution	HAM	Free City of Hamburg
 HAN	french_revolution	HAN	Kingdom of Hanover
 HES	french_revolution	HES	County of Hesse
@@ -10480,23 +10480,23 @@ MKL	french_revolution	MKL	County of Mecklenburg
 MUN	french_revolution	MUN	Prince-Bishopric of Münster
 MVA	french_revolution	MVA	Duchy of Moravia
 OLD	french_revolution	OLD	County of Oldenburg
-PAL	french_revolution	PAL_wittelsbach	Electoral Palatinate of the Rhine
+PAL	french_revolution	PAL_wittelsbach	County Palatine of the Rhine
 POM	french_revolution	POM	County of Pomerania
 SAX	french_revolution	SAX	Electorate of Saxony
 SIL	french_revolution	SIL	County of Silesia
 SLZ	french_revolution	SLZ	Prince-Archbishopric of Salzburg
 STY	french_revolution	STY	County of Styria
 SWI	french_revolution	SWI	Republic of Switzerland
-THU	french_revolution	THU_wettin	County of Thuringia
+THU	french_revolution	THU	County of Thuringia
 TIR	french_revolution	TIR	County of Tyrol
 TRI	french_revolution	TRI	Prince-Archbishopric of Trier
 ULM	french_revolution	ULM	Free City of Ulm
-WBG	french_revolution	WBG	Prince-Bishopric of Würzburg
+WBG	french_revolution	WBG	County of Würzburg
 WES	french_revolution	WES_late	Grand Republic of Westphalia
 WUR	french_revolution	WUR_late	County of Württemberg
 NUM	french_revolution	NUR	Free City of Nuremberg
 MEM	french_revolution	MEM	Free City of Memmingen
-VER	french_revolution	VRD	Prince-Bishopric of Verden
+VER	french_revolution	VRD	County of Verden
 NSA	french_revolution	NSA	County of Nassau
 RVA	french_revolution	DTM	Free City of Dortmund
 DTT	french_revolution	DIT	Peasant Republic of Dithmarschen
@@ -10506,7 +10506,7 @@ ARA	french_revolution	ARA	Kingdom of Aragon
 CAS	french_revolution	CAS_castile_leon	Kingdom of Castile
 CAT	french_revolution	CAT_sitges	Kingdom of Catalonia
 GRA	french_revolution	GRA	Nasrid Emirate of Granada
-NAV	french_revolution	NAV	Kingdom of Navarre
+NAV	french_revolution	NAV_capetian	Kingdom of Navarre
 POR	french_revolution	POR_white_blue	Kingdom of Portugal
 SPA	french_revolution	SPA_republic_crowned	Kingdom of Spain
 GAL	french_revolution	GLC	Kingdom of Galicia
@@ -10517,36 +10517,36 @@ ASU	french_revolution	ATS	Kingdom of Asturias
 MJO	french_revolution	MLL_castle	Kingdom of Mallorca
 AQU	french_revolution	AQU	Prince-Archbishopric of Aquileia
 ETR	french_revolution	ETR	Kingdom of Etruria
-FER	french_revolution	FER_quarterly	County of Ferrara
+FER	french_revolution	FER_quarterly	Duchy of Ferrara
 GEN	french_revolution	GEN	Superb Republic of Genoa
 ITA	french_revolution	ITA_tricolor	Kingdom of Italy
-MAN	french_revolution	MAN_duchy	County of Mantua
+MAN	french_revolution	MAN_duchy	Duchy of Mantua
 MLO	french_revolution	MLO_cross_ambrosian	Republic of Milan
-MOD	french_revolution	MOD	County of Modena
+MOD	french_revolution	MOD	Duchy of Modena
 NAP	french_revolution	NAP	Kingdom of Naples
 PAP	french_revolution	PAP_white	Papal States
-PAR	french_revolution	PAR	County of Parma
+PAR	french_revolution	PAR	Duchy of Parma
 PIS	french_revolution	PIS	Republic of Pisa
 SAR	french_revolution	SAR	Kingdom of Sardinia
 SAV	french_revolution	SAV	Duchy of Savoy
 SIC	french_revolution	SIC_ancient	Kingdom of Sicily
 SIE	french_revolution	SIE	Republic of Siena
-TUS	french_revolution	TUS_order	Republic of Tuscany
+TUS	french_revolution	TUS_merchant	Grand Duchy of Tuscany
 URB	french_revolution	URB	Duchy of Urbino
 VEN	french_revolution	VEN_peace	Most Serene Republic of Venice
-MFA	french_revolution	MFA	County of Montferrat
+MFA	french_revolution	MFA	Duchy of Montferrat
 LUC	french_revolution	LUC	Republic of Lucca
-LAN	french_revolution	FLO	Republic of Florence
+LAN	french_revolution	FLO	Duchy of Florence
 JAI	french_revolution	MTX	Duchy of Malta
-BRB	french_revolution	BRB_valois	Duchy of Brabant
-FLA	french_revolution	FLA	Duchy of Flanders
+BRB	french_revolution	BRB_valois	County of Brabant
+FLA	french_revolution	FLA	County of Flanders
 FRI	french_revolution	FRI	Republic of Frisia
-GEL	french_revolution	GEL	County of Guelders
+GEL	french_revolution	GEL	Duchy of Guelders
 HAI	french_revolution	HAI_wittelsbach	County of Hainaut
-HOL	french_revolution	HOL_wittelsbach	County of Holland
+HOL	french_revolution	HOL	Republic of Holland
 LIE	french_revolution	LIE	Prince-Archbishopric of Liege
 LUX	french_revolution	LUX	County of Luxembourg
-NED	french_revolution	NED_republic	United Provinces of the Netherlands
+NED	french_revolution	NED	Kingdom of the Netherlands
 UTR	french_revolution	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	french_revolution	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	french_revolution	ARM_kingdom	Sultanate of Armenia
@@ -10884,7 +10884,7 @@ BAL	french_revolution	BAL	Sheikhdom of Balochistan
 BNG	french_revolution	BNG	Nawabate of Bengal
 BIJ	french_revolution	BIJ	Sultanate of Bijapur
 BAH	french_revolution	BAH	Sultanate of Bahmanis
-DLH	french_revolution	DLH	Kingdom of Delhi
+DLH	french_revolution	DLH	Sultanate of Delhi
 GOC	french_revolution	GOC	Sultanate of Golkonda
 DEC	french_revolution	DEC	Deccani Empire
 MAR	french_revolution	MHR	Marathi Empire
@@ -10906,7 +10906,7 @@ ORI	french_revolution	ORI	Kingdom of Orissa
 PUN	french_revolution	PUN	Kingdom of Punjab
 SND	french_revolution	SND	Princedom of Sindh
 BRR	french_revolution	BRR	Sultanate of Berar
-JAN	french_revolution	JAN	Chiefdom of Jangladesh
+JAN	french_revolution	JAN	Princedom of Jangladesh
 KRK	french_revolution	KRK	Nawabate of Carnatic
 GDW	french_revolution	GHR	Chiefdom of Garha
 GRJ	french_revolution	GRJ	Malikate of Garjat
@@ -11161,7 +11161,7 @@ OPL	french_revolution	OPL	County of Opole
 GLG	french_revolution	GLO	County of Głogów
 BLG	french_revolution	BLG	Republic of Bologna
 PDV	french_revolution	PAD	Republic of Padua
-SZO	french_revolution	SAL	County of Saluzzo
+SZO	french_revolution	SAL	Duchy of Saluzzo
 SPL	french_revolution	SPL	Duchy of Spoleto
 WOL	french_revolution	WOL	County of Pomerania-Wolgast
 STE	french_revolution	STE	County of Pomerania-Stettin
@@ -11171,7 +11171,7 @@ RUG	french_revolution	RUG	County of Rügen
 CLI	french_revolution	CLI_late	County of Cilli
 HRZ	french_revolution	HUM	Duchy of Hum
 TNT	french_revolution	TNT	Prince-Bishopric of Trent
-BRG	french_revolution	BRG_julich	County of Berg
+BRG	french_revolution	BRG	County of Berg
 MLH	french_revolution	MUL	Republic of Mulhouse
 BAM	french_revolution	BAM	Prince-Bishopric of Bamberg
 RUP	french_revolution	RUP	County of Ruppin
@@ -11308,7 +11308,7 @@ FRC	french_revolution	FCB	County of Franche-Comté
 FRE	french_revolution	FRE	Prince-Bishopric of Freising
 GOR	french_revolution	GOR	Princedom of Görz
 GRL	french_revolution	GRL	Duchy of Greenland
-GRN	french_revolution	GRO	County of Groningen
+GRN	french_revolution	GRO	Duchy of Groningen
 GTN	french_revolution	GGN	County of Göttingen
 GZR	french_revolution	GAZ	Republic of Gazaria
 HOY	french_revolution	HOY	County of Hoya
@@ -11347,7 +11347,7 @@ VID	french_revolution	VID	Princedom of Vidin
 WEI	french_revolution	WMA	County of Saxe-Weimar
 WRC	french_revolution	WRC	County of Wrocław
 WRM	french_revolution	WRM	Prince-Bishopric of Worms
-ZEA	french_revolution	ZEE	County of Zeeland
+ZEA	french_revolution	ZEE	Duchy of Zeeland
 ZEM	french_revolution	SXM	Duchy of Samogitia
 ZUR	french_revolution	ZUR	Free City of Zürich
 ZWE	french_revolution	ZWE	County of Zweibrücken
@@ -11358,7 +11358,7 @@ SWE	revolutionary_france	SWE_cross	Grand Princedom of Sweden
 DAN	revolutionary_france	DAN	Kingdom of Denmark
 FIN	revolutionary_france	FIN_cross	Grand Duchy of Finland
 GOT	revolutionary_france	GOT	Duchy of Gotland
-NOR	revolutionary_france	NOR_wittelsbach	Kingdom of Norway
+NOR	revolutionary_france	NOR_late	Kingdom of Norway
 SHL	revolutionary_france	SHL	County of Holstein
 SCA	revolutionary_france	SCA	Kingdom of Scandinavia
 EST	revolutionary_france	EST	Duchy of Estonia
@@ -11372,7 +11372,7 @@ ALB	revolutionary_france	ALB	Princedom of Albania
 ATH	revolutionary_france	ATH	Duchy of Athens
 BOS	revolutionary_france	BOS_late	Kingdom of Bosnia
 BUL	revolutionary_france	BUL	Kingdom of Bulgaria
-BYZ	revolutionary_france	BYZ	Byzantine Empire
+BYZ	revolutionary_france	BYZ_eagle_imperial_crown	Byzantine Empire
 LAE	revolutionary_france	LAT	Latin Empire
 CEP	revolutionary_france	CFU	Duchy of Corfu
 CRO	revolutionary_france	CRO	Kingdom of Croatia
@@ -11421,7 +11421,7 @@ LOI	revolutionary_france	LOI	Lordship of the Isles
 EIC	revolutionary_france	EIC	Trade Company of East India Company
 BRZ	revolutionary_france	BRZ	Kingdom of Brazil
 CAN	revolutionary_france	CAN	Commonwealth of Canada
-CHL	revolutionary_france	CHL	Imperial Chilean Republic
+CHL	revolutionary_france	CHL	Grand Republic of Chile
 COL	revolutionary_france	COL	Grand Republic of Colombia
 HAT	revolutionary_france	HAT	Kingdom of Haiti
 LAP	revolutionary_france	LAP	Grand Dictatorship of La Plata
@@ -11431,7 +11431,7 @@ PEU	revolutionary_france	PEU	Grand Republic of Peru
 PRG	revolutionary_france	PRG	Grand Dictatorship of Paraguay
 QUE	revolutionary_france	QUE	Grand Republic of Quebec
 CAM	revolutionary_france	CAM	Grand Republic of United Central America
-USA	revolutionary_france	USA	Kingdom of America
+USA	revolutionary_france	USA_29	United States of America
 VNZ	revolutionary_france	VNZ	Grand Dictatorship of Venezuela
 AUS	revolutionary_france	AUS	Commonwealth of Australia
 CAL	revolutionary_france	CAL	Grand Republic of California
@@ -11446,14 +11446,14 @@ SNA	revolutionary_france	SNA	Grand Republic of Sonora
 WSI	revolutionary_france	WSI	Commonwealth of West Indies
 CUB	revolutionary_france	CUB	Grand Republic of Cuba
 DNZ	revolutionary_france	DZG	Republic of Danzig
-KRA	revolutionary_france	KRA	Kingdom of Krakow
-LIT	revolutionary_france	LIT	Princedom of Lithuania
+KRA	revolutionary_france	KRA	Serene Republic of Krakow
+LIT	revolutionary_france	LIT_jagiellon	Princedom of Lithuania
 LIV	revolutionary_france	LIV	Livonian Order
 MAZ	revolutionary_france	MAZ	Duchy of Mazovia
 POL	revolutionary_france	POL	Kingdom of Poland
 PRU	revolutionary_france	PRU_late	Kingdom of Prussia
 KUR	revolutionary_france	KUR	Duchy of Courland
-RIG	revolutionary_france	RIG	Kingdom of Riga
+RIG	revolutionary_france	RIG	Grand Republic of Riga
 TEU	revolutionary_france	TEU	Teutonic Order
 PLC	revolutionary_france	PLC	Polish-Lithuanian Commonwealth
 VOL	revolutionary_france	VOL	Grand Principality of Volhynia
@@ -11467,9 +11467,9 @@ AUV	revolutionary_france	AUV	Duchy of Auvergne
 AVI	revolutionary_france	VNS	Prince-Bishopric of Venaissin
 BOU	revolutionary_france	BOU_three_fleurs	Duchy of Bourbon
 BRI	revolutionary_france	BRI	Duchy of Brittany
-BUR	revolutionary_france	BUR_cross	Duchy of Burgundy
+BUR	revolutionary_france	BUR_cross_split	Duchy of Burgundy
 CHP	revolutionary_france	SAN	Duchy of Champagne
-COR	revolutionary_france	COR	County of Corsica
+COR	revolutionary_france	COR	Republic of Corsica
 DAU	revolutionary_france	DAU	Dauphinate of Viennois
 FOI	revolutionary_france	FOI	Duchy of Foix
 FRA	revolutionary_france	FRA_republic	Imperial French Republic
@@ -11489,13 +11489,13 @@ AUG	revolutionary_france	AUG	Prince-Bishopric of Augsburg
 BAD	revolutionary_france	BDE	County of Baden
 BAV	revolutionary_france	BAV	Kingdom of Bavaria
 BOH	revolutionary_france	BOH	Kingdom of Bohemia
-BRA	revolutionary_france	BRA_hohenzollern_kingdom	Electorate of Brandenburg
+BRA	revolutionary_france	BRA_hohenzollern_kingdom	County of Brandenburg
 BRE	revolutionary_france	BRM_merchant	Free City of Bremen
 BRU	revolutionary_france	BRU	County of Brunswick-Wolfenbüttel
 EFR	revolutionary_france	EFR	Republic of East Frisia
 FRN	revolutionary_france	FRN	Free City of Frankfurt
-GER	revolutionary_france	GER_tricolor_escutcheon	German Kaiserreich
-HAB	revolutionary_france	HAB	Austrian Empire
+GER	revolutionary_france	GER	German Federal Republic
+HAB	revolutionary_france	HAB_IMPERIAL	Kingdom of Austria
 HAM	revolutionary_france	HAM	Free City of Hamburg
 HAN	revolutionary_france	HAN	Kingdom of Hanover
 HES	revolutionary_france	HES	County of Hesse
@@ -11512,23 +11512,23 @@ MKL	revolutionary_france	MKL	County of Mecklenburg
 MUN	revolutionary_france	MUN	Prince-Bishopric of Münster
 MVA	revolutionary_france	MVA	Duchy of Moravia
 OLD	revolutionary_france	OLD	County of Oldenburg
-PAL	revolutionary_france	PAL_wittelsbach	Electoral Palatinate of the Rhine
+PAL	revolutionary_france	PAL_wittelsbach	County Palatine of the Rhine
 POM	revolutionary_france	POM	County of Pomerania
 SAX	revolutionary_france	SAX	Electorate of Saxony
 SIL	revolutionary_france	SIL	County of Silesia
 SLZ	revolutionary_france	SLZ	Prince-Archbishopric of Salzburg
 STY	revolutionary_france	STY	County of Styria
 SWI	revolutionary_france	SWI	Republic of Switzerland
-THU	revolutionary_france	THU_wettin	County of Thuringia
+THU	revolutionary_france	THU	County of Thuringia
 TIR	revolutionary_france	TIR	County of Tyrol
 TRI	revolutionary_france	TRI	Prince-Archbishopric of Trier
 ULM	revolutionary_france	ULM	Free City of Ulm
-WBG	revolutionary_france	WBG	Prince-Bishopric of Würzburg
+WBG	revolutionary_france	WBG	County of Würzburg
 WES	revolutionary_france	WES_late	Grand Republic of Westphalia
 WUR	revolutionary_france	WUR_late	County of Württemberg
 NUM	revolutionary_france	NUR	Free City of Nuremberg
 MEM	revolutionary_france	MEM	Free City of Memmingen
-VER	revolutionary_france	VRD	Prince-Bishopric of Verden
+VER	revolutionary_france	VRD	County of Verden
 NSA	revolutionary_france	NSA	County of Nassau
 RVA	revolutionary_france	DTM	Free City of Dortmund
 DTT	revolutionary_france	DIT	Peasant Republic of Dithmarschen
@@ -11538,7 +11538,7 @@ ARA	revolutionary_france	ARA	Kingdom of Aragon
 CAS	revolutionary_france	CAS_castile_leon	Kingdom of Castile
 CAT	revolutionary_france	CAT_sitges	Kingdom of Catalonia
 GRA	revolutionary_france	GRA	Nasrid Emirate of Granada
-NAV	revolutionary_france	NAV	Kingdom of Navarre
+NAV	revolutionary_france	NAV_capetian	Kingdom of Navarre
 POR	revolutionary_france	POR_white_blue	Kingdom of Portugal
 SPA	revolutionary_france	SPA_republic_crowned	Kingdom of Spain
 GAL	revolutionary_france	GLC	Kingdom of Galicia
@@ -11549,36 +11549,36 @@ ASU	revolutionary_france	ATS	Kingdom of Asturias
 MJO	revolutionary_france	MLL_castle	Kingdom of Mallorca
 AQU	revolutionary_france	AQU	Prince-Archbishopric of Aquileia
 ETR	revolutionary_france	ETR	Kingdom of Etruria
-FER	revolutionary_france	FER_quarterly	County of Ferrara
+FER	revolutionary_france	FER_quarterly	Duchy of Ferrara
 GEN	revolutionary_france	GEN	Superb Republic of Genoa
 ITA	revolutionary_france	ITA_tricolor	Kingdom of Italy
-MAN	revolutionary_france	MAN_duchy	County of Mantua
+MAN	revolutionary_france	MAN_duchy	Duchy of Mantua
 MLO	revolutionary_france	MLO_cross_ambrosian	Republic of Milan
-MOD	revolutionary_france	MOD	County of Modena
+MOD	revolutionary_france	MOD	Duchy of Modena
 NAP	revolutionary_france	NAP	Kingdom of Naples
 PAP	revolutionary_france	PAP_white	Papal States
-PAR	revolutionary_france	PAR	County of Parma
+PAR	revolutionary_france	PAR	Duchy of Parma
 PIS	revolutionary_france	PIS	Republic of Pisa
 SAR	revolutionary_france	SAR	Kingdom of Sardinia
 SAV	revolutionary_france	SAV	Duchy of Savoy
 SIC	revolutionary_france	SIC_ancient	Kingdom of Sicily
 SIE	revolutionary_france	SIE	Republic of Siena
-TUS	revolutionary_france	TUS_order	Republic of Tuscany
+TUS	revolutionary_france	TUS_merchant	Grand Duchy of Tuscany
 URB	revolutionary_france	URB	Duchy of Urbino
 VEN	revolutionary_france	VEN_peace	Most Serene Republic of Venice
-MFA	revolutionary_france	MFA	County of Montferrat
+MFA	revolutionary_france	MFA	Duchy of Montferrat
 LUC	revolutionary_france	LUC	Republic of Lucca
-LAN	revolutionary_france	FLO	Republic of Florence
+LAN	revolutionary_france	FLO	Duchy of Florence
 JAI	revolutionary_france	MTX	Duchy of Malta
-BRB	revolutionary_france	BRB_valois	Duchy of Brabant
-FLA	revolutionary_france	FLA	Duchy of Flanders
+BRB	revolutionary_france	BRB_valois	County of Brabant
+FLA	revolutionary_france	FLA	County of Flanders
 FRI	revolutionary_france	FRI	Republic of Frisia
-GEL	revolutionary_france	GEL	County of Guelders
+GEL	revolutionary_france	GEL	Duchy of Guelders
 HAI	revolutionary_france	HAI_wittelsbach	County of Hainaut
-HOL	revolutionary_france	HOL_wittelsbach	County of Holland
+HOL	revolutionary_france	HOL	Republic of Holland
 LIE	revolutionary_france	LIE	Prince-Archbishopric of Liege
 LUX	revolutionary_france	LUX	County of Luxembourg
-NED	revolutionary_france	NED_republic	United Provinces of the Netherlands
+NED	revolutionary_france	NED	Kingdom of the Netherlands
 UTR	revolutionary_france	UTR_bishopric	Prince-Archbishopric of Utrecht
 VOC	revolutionary_france	VOC	Trade Company of Vereenigde Oostindische Compagnie
 ARM	revolutionary_france	ARM_kingdom	Sultanate of Armenia
@@ -11916,7 +11916,7 @@ BAL	revolutionary_france	BAL	Sheikhdom of Balochistan
 BNG	revolutionary_france	BNG	Nawabate of Bengal
 BIJ	revolutionary_france	BIJ	Sultanate of Bijapur
 BAH	revolutionary_france	BAH	Sultanate of Bahmanis
-DLH	revolutionary_france	DLH	Kingdom of Delhi
+DLH	revolutionary_france	DLH	Sultanate of Delhi
 GOC	revolutionary_france	GOC	Sultanate of Golkonda
 DEC	revolutionary_france	DEC	Deccani Empire
 MAR	revolutionary_france	MHR	Marathi Empire
@@ -11938,7 +11938,7 @@ ORI	revolutionary_france	ORI	Kingdom of Orissa
 PUN	revolutionary_france	PUN	Kingdom of Punjab
 SND	revolutionary_france	SND	Princedom of Sindh
 BRR	revolutionary_france	BRR	Sultanate of Berar
-JAN	revolutionary_france	JAN	Chiefdom of Jangladesh
+JAN	revolutionary_france	JAN	Princedom of Jangladesh
 KRK	revolutionary_france	KRK	Nawabate of Carnatic
 GDW	revolutionary_france	GHR	Chiefdom of Garha
 GRJ	revolutionary_france	GRJ	Malikate of Garjat
@@ -12193,7 +12193,7 @@ OPL	revolutionary_france	OPL	County of Opole
 GLG	revolutionary_france	GLO	County of Głogów
 BLG	revolutionary_france	BLG	Republic of Bologna
 PDV	revolutionary_france	PAD	Republic of Padua
-SZO	revolutionary_france	SAL	County of Saluzzo
+SZO	revolutionary_france	SAL	Duchy of Saluzzo
 SPL	revolutionary_france	SPL	Duchy of Spoleto
 WOL	revolutionary_france	WOL	County of Pomerania-Wolgast
 STE	revolutionary_france	STE	County of Pomerania-Stettin
@@ -12203,7 +12203,7 @@ RUG	revolutionary_france	RUG	County of Rügen
 CLI	revolutionary_france	CLI_late	County of Cilli
 HRZ	revolutionary_france	HUM	Duchy of Hum
 TNT	revolutionary_france	TNT	Prince-Bishopric of Trent
-BRG	revolutionary_france	BRG_julich	County of Berg
+BRG	revolutionary_france	BRG	County of Berg
 MLH	revolutionary_france	MUL	Republic of Mulhouse
 BAM	revolutionary_france	BAM	Prince-Bishopric of Bamberg
 RUP	revolutionary_france	RUP	County of Ruppin
@@ -12340,7 +12340,7 @@ FRC	revolutionary_france	FCB	County of Franche-Comté
 FRE	revolutionary_france	FRE	Prince-Bishopric of Freising
 GOR	revolutionary_france	GOR	Princedom of Görz
 GRL	revolutionary_france	GRL	Duchy of Greenland
-GRN	revolutionary_france	GRO	County of Groningen
+GRN	revolutionary_france	GRO	Duchy of Groningen
 GTN	revolutionary_france	GGN	County of Göttingen
 GZR	revolutionary_france	GAZ	Republic of Gazaria
 HOY	revolutionary_france	HOY	County of Hoya
@@ -12379,7 +12379,7 @@ VID	revolutionary_france	VID	Princedom of Vidin
 WEI	revolutionary_france	WMA	County of Saxe-Weimar
 WRC	revolutionary_france	WRC	County of Wrocław
 WRM	revolutionary_france	WRM	Prince-Bishopric of Worms
-ZEA	revolutionary_france	ZEE	County of Zeeland
+ZEA	revolutionary_france	ZEE	Duchy of Zeeland
 ZEM	revolutionary_france	SXM	Duchy of Samogitia
 ZUR	revolutionary_france	ZUR	Free City of Zürich
 ZWE	revolutionary_france	ZWE	County of Zweibrücken

@@ -24,11 +24,10 @@ class BookmarkBase(unittest.TestCase):
         cls.flag_entries = sim.flag_entries()
         cls.manifest = sim.flag_manifest()
         cls.golden = golden.bookmark_picks()
-        cls.facts = golden.recorded_facts()
 
     def name_at(self, tag, ymd):
         mark = next(m for m, d in golden.BOOKMARKS if d == ymd)
-        return sim.name_of(tag, golden.situation(tag, mark, self.facts)).full
+        return sim.name_of(tag, sim.history_ctx_at(tag, golden.DATES[mark])).full
 
     def assert_bookmark(self, label, ymd):
         self.assertEqual(golden.DATES[label], ymd)
@@ -36,7 +35,7 @@ class BookmarkBase(unittest.TestCase):
         self.assertEqual(len(rows), 1032)
         for tag, expected in rows.items():
             with self.subTest(tag=tag):
-                self.assertEqual(sim.picks(tag, golden.situation(tag, label, self.facts)), expected,
+                self.assertEqual(golden.picks_at(tag, label), expected,
                                  f"{tag} @{label}: flag/name pick changed")
 
 
@@ -101,10 +100,11 @@ class TestBookmark1792Spots(BookmarkBase):
         self.assertEqual(self.name_at("QNG", (1792, 9, 21)), "Great Qīng")
         self.assertEqual(self.manifest.get("QNG"), "CHI")
 
-    def test_ned_united_provinces_1792(self):
+    def test_ned_united_provinces_1701(self):
         # EU5-1444 entry rank_duchy_united_provinces (tag=NED,
-        # republic): prefix "United" + rank "Provinces".
-        self.assertEqual(self.name_at("NED", (1792, 9, 21)),
+        # republic): prefix "United" + rank "Provinces". EU4's history
+        # makes the country a monarchy in 1747.
+        self.assertEqual(self.name_at("NED", (1701, 9, 1)),
                          "United Provinces of the Netherlands")
 
     def test_tkg_matsudaira_shogunate_1792(self):
@@ -114,11 +114,14 @@ class TestBookmark1792Spots(BookmarkBase):
         self.assertEqual(self.name_at("TKG", (1792, 9, 21)),
                          "Matsudaira Shogunate")
 
-    def test_pal_electoral_palatinate_1792(self):
+    def test_pal_electoral_palatinate_1756(self):
         # EU4 govname ELECTORAL_PALATINATE stands (EU5 palatinate
         # prefix loc is empty upstream; no specific-rank override).
-        self.assertEqual(self.name_at("PAL", (1792, 9, 21)),
+        self.assertEqual(self.name_at("PAL", (1756, 5, 15)),
                          "Electoral Palatinate of the Rhine")
+        # It is no elector any more once Bavaria is inherited in 1777.
+        self.assertEqual(self.name_at("PAL", (1792, 9, 21)),
+                         "County Palatine of the Rhine")
 
     def test_uts_feudal_theocracy_title(self):
         # EU5-1444 calls every Tibetan theocracy a monastery.
