@@ -37,8 +37,7 @@ def _own_construction(key):
     return code if key.startswith(CONSTRUCTION) and code in L.eu5_loc() and code.isupper() else None
 
 def _with_rules(picks):
-    return [Pick(p.key, rules.OWN_CONDITIONS.get(p.key, p.condition)).also(rules.EXTRA_CONDITIONS.get(p.key))
-            for p in picks]
+    return [p.also(rules.EXTRA_CONDITIONS.get(p.key)) for p in picks]
 
 def country_names(report):
     """EU4 tag -> picks between its names."""

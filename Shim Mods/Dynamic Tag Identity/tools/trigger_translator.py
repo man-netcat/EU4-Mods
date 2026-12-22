@@ -18,7 +18,6 @@ import eu5_vocabulary as W
 from eu4_data import (cultures_of, EU4_AREAS, EU4_CULTURES, EU4_GAME, EU4_GROUPS, EU4_REFORMS,
                       EU4_RELIGIONS, LOCATION_PROVINCE)
 from eu5_data import AGE_TRIGGER_YEARS, EU5_GAME, EU5_MOD, SCRIPTED, setup_country_info
-from parse_eu5 import parse_file
 from places import areas_in, eu4_places
 from tag_bindings import INV_BOUND
 
@@ -467,13 +466,16 @@ def _eu5_cultures():
                 holders.setdefault(word_, set()).add(culture)
     return known, holders
 
+def _members(name, table):
+    """The cultures that a table gives for an EU5 language or group."""
+    return {c for n in table.get(name, ()) for c in (cultures_of(n[6:]) if n.startswith("group:") else [n])}
+
 def _speakers(name, table):
     """EU4 cultures of an EU5 language or culture group. EU5's files decide for
     the cultures that both games have. The table adds those that only EU4 has,
     and stands alone for a word that no such culture carries."""
     known, holders = _eu5_cultures()
-    ours = table.get(name) or ([f"group:{name}"] if name in EU4_GROUPS else [])
-    kept = {c for n in ours for c in (cultures_of(n[6:]) if n.startswith("group:") else [n])}
+    kept = _members(name, table) or cultures_of(name)
     if name in holders and name not in W.COURT_LANGUAGES:
         kept = kept - known | holders[name]
     out = []
@@ -709,16 +711,20 @@ def eu4_culture(name):
 
 @functools.cache
 def gfx_culture_map():
-    """EU5 *_gfx tag -> EU4 cultures, from the tags of EU5's culture files."""
-    out = {}
-    for root in (EU5_GAME, EU5_MOD):
-        for p in sorted(glob.glob(f"{root}/in_game/common/cultures/*.txt")):
-            for name, bodies in parse_file(p).items():
-                culture = eu4_culture(name.split(":")[-1])
-                for tags in (t for b in bodies if isinstance(b, dict) for t in b.get("tags", [])):
-                    for tag in tags:
-                        if tag.endswith("_gfx"):
-                            out.setdefault(tag, set())
-                            if culture:
-                                out[tag].add(culture)
-    return {tag: sorted(names) for tag, names in out.items()}
+    """EU5 *_gfx tag -> EU4 cultures, from the tags of EU5's culture files. A
+    culture that only EU4 has takes the tags that most of its EU5 group has."""
+    out, groups = {}, {}
+    for name, block in eu5_countries.things("cultures").items():
+        tags = {tag for tag in eu5_countries.names(block, "tags") if tag.endswith("_gfx")}
+        for tag in tags:
+            out.setdefault(tag, set())
+            if culture := eu4_culture(name):
+                out[tag].add(culture)
+        for group in eu5_countries.names(block, "culture_groups"):
+            groups.setdefault(group, []).append(tags)
+    known, _ = _eu5_cultures()
+    for group, members in groups.items():
+        for tag in set().union(*members):
+            if 2 * sum(tag in tags for tags in members) > len(members):
+                out[tag] |= _members(group, W.GROUP_MAP) - known
+    return {tag: sorted(cultures) for tag, cultures in out.items()}

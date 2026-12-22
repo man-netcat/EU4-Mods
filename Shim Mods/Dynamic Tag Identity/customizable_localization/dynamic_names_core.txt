@@ -33,22 +33,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = AUG
-
-	text = {
-		localisation_key = AUG_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = AUG_local
-	}
-
-}
-
-defined_text = {
 	name = BAL
 
 	text = {
@@ -231,7 +215,7 @@ defined_text = {
 	text = {
 		localisation_key = ILK_mongol
 		trigger = {
-		OR = { dti_mongolian_trigger = yes primary_culture = chahar primary_culture = mongol }
+		dti_mongolian_trigger = yes
 		}
 	}
 
@@ -490,7 +474,7 @@ defined_text = {
 	text = {
 		localisation_key = SMI_scandinavian
 		trigger = {
-		culture_group = scandinavian
+		OR = { primary_culture = danish primary_culture = icelandic primary_culture = norse primary_culture = norwegian primary_culture = swedish }
 		}
 	}
 

@@ -244,7 +244,8 @@ square flag cells).
 `golden.py` compares the flag and name of every country at the start and at
 every bookmark with the reviewed ones. `golden_situations.tsv` lists the rows
 that were recorded with a wrong fact (Thuringia no elector in 1492) and what
-the history files say. `golden.py --write` records everything anew.
+the history files say. `golden.py --write` records the
+picks again; with `--forget-facts` also those rows, from the history files.
 
 Paths for EU5 / EU5-1444 / EU4 / lexicography map live in `paths.ini`
 (env vars override, see `tools/modpaths.py`). The mod directory in this

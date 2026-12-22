@@ -532,7 +532,7 @@ dti_medici_dynasty_trigger = {
 }
 
 dti_mongolian_trigger = {
-	OR = { primary_culture = buryat primary_culture = khalkha primary_culture = oirats }
+	OR = { primary_culture = altaic_new primary_culture = buryat primary_culture = chahar primary_culture = khalkha primary_culture = mongol primary_culture = oirats }
 }
 
 dti_nasrid_granada_trigger = {

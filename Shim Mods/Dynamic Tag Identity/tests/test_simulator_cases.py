@@ -129,7 +129,7 @@ class TestConditionalPicks(unittest.TestCase):
         # Both EU4 flag picks use BYT stems. The manifest supplies the
         # matching Kulmbach arms from EU5-1444.
         self.assertEqual(self.pick("BYT", dynasty="von Hohenzollern")[0],
-                         "BYT_brandenburg")
+                         "KUL_brandenburg")
         ctx = dict(sim.history_ctx("BYT"), dynasty="von Wettin")
         self.assertEqual(sim.entry_key(self.flag_entries["flag_BYT"], "BYT", ctx), "BYT")
         self.assertEqual(self.manifest["BYT"], "KUL")
@@ -298,6 +298,11 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertNotIn("finnish", T.language_expr("scandinavian_language"))
         self.assertEqual(T.language_expr("latin_language"), "culture_group = latin")
 
+    def test_eu4_only_cultures_take_the_arms_of_their_group(self):
+        for culture in ("mongol", "chahar", "altaic_new"):
+            self.assertEqual(self.pick("YUA", culture=culture)[0], "CHI_Yuan")
+        self.assertEqual(self.pick("YUA", culture="manchu")[0], "CHI")
+
     def test_starting_reforms_come_from_the_setup(self):
         import trigger_translator as T
         margraves = T.translate_cond("has_reform", None, "government_reform:margraviate")[0]
@@ -456,12 +461,11 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("HUN"), ('HUN', 'Kingdom of Hungary'))
 
     def test_PHA_tribal_chiefdom(self):
-        # EU5-1444's rank_phagmodrupa prefix ("Theocratic") is authored
-        # for a theocratic PHA; EU4 PHA/UTS are tribal, so the govform
-        # guard suppresses the prefix unless theocracy_mechanic held.
+        # EU4's PHA is tribal. As a theocracy it is a monastery, like every
+        # Tibetan theocracy in EU5-1444.
         self.assertEqual(self.pick("PHA"), ('PHA', 'Chiefdom of the Phagmodrupa'))
         themed = self.pick("PHA", gov="theocracy", set_reforms={"theocracy_mechanic"})
-        self.assertTrue(themed[1].startswith("Theocracy of "), themed)
+        self.assertEqual(themed[1], "Phagmodrupa Monastery")
 
     def test_rival_plain_base_names(self):
         # resolveShortName (rival selection list) returns the plain
@@ -771,10 +775,10 @@ class TestConditionalPicks(unittest.TestCase):
         # EU4 ALS = Strasbourg; county bishopric via EU5 setup rank.
         # Vernacular name at 1444 (Swabian culture); the ancient Latin
         # form Strasbourgum returns under a Latin culture group.
-        self.assertEqual(self.pick("ALS"), ('ALS_bishopric', 'Prince-Bishopric of Strasbourg'))
+        self.assertEqual(self.pick("ALS"), ('SFC_bishopric', 'Prince-Bishopric of Strasbourg'))
         self.assertEqual(
             self.pick("ALS", culture="tuscan", culture_group="latin"),
-            ('ALS_bishopric', 'Prince-Bishopric of Strasbourgum'))
+            ('SFC_bishopric', 'Prince-Bishopric of Strasbourgum'))
 
     def test_ALS_free_city_uses_civic_arms(self):
         ctx = dict(sim.history_ctx("ALS"), gov="republic", reforms={"free_city"})

@@ -91,7 +91,7 @@ defined_text = {
 	name = flag_ALS
 
 	text = {
-		localisation_key = ALS_bishopric
+		localisation_key = SFC_bishopric
 		trigger = {
 		government = theocracy
 		}
@@ -820,7 +820,7 @@ defined_text = {
 	name = flag_BYT
 
 	text = {
-		localisation_key = BYT_brandenburg
+		localisation_key = KUL_brandenburg
 		trigger = {
 		dti_hohenzollern_dynasty_trigger = yes
 		}
@@ -1903,6 +1903,14 @@ defined_text = {
 
 defined_text = {
 	name = flag_GLH
+
+	text = {
+		localisation_key = KNS
+		trigger = {
+		OR = { dti_tatar_trigger = yes primary_culture = bashkir primary_culture = khazak primary_culture = kirgiz primary_culture = uzbehk }
+		OR = { dti_tatar_trigger = yes primary_culture = bashkir primary_culture = khazak primary_culture = kirgiz }
+		}
+	}
 
 	text = {
 		localisation_key = GLH
@@ -3578,7 +3586,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = NAP_civic
+		localisation_key = NAP_NAP
 		trigger = {
 		OR = { culture_group = french dti_french_arms_trigger = yes }
 		}
@@ -4001,7 +4009,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = IRA
+		localisation_key = IRA_early_red
 	}
 
 }
@@ -7144,7 +7152,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = TWS
+		localisation_key = TWS_angevine
 	}
 
 }
@@ -8202,7 +8210,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = YUA
+		localisation_key = YUA_CHI
 	}
 
 }

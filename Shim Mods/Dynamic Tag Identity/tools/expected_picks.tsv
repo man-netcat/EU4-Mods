@@ -25,7 +25,7 @@ ALE	ALE	Duchy of Alençon
 ALG	ALG	Sultanate of Algiers
 ALH	ALH	Emirate of Haasa
 ALO	ALO	Tribal Kingdom of Alodia
-ALS	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	SFC_bishopric	Prince-Bishopric of Strasbourg
 ALT	ALT	Altamaha Tribe
 ALV	ALV	Kingdom of the Algarve
 AMA	AMO	Domain of the Amago
@@ -93,7 +93,7 @@ BGA	BGL	Princedom of Baglana
 BGL	BGK	Princedom of Bagelkhand
 BHA	BHA	Bharathi Empire
 BHT	BHT	Sheikhdom of Soran
-BHU	LMN	Holy State of Lho Mon
+BHU	LMN	Lho Mon Monastery
 BIJ	BIJ	Sultanate of Bijapur
 BLA	BLA	Blackfoot Tribe
 BLG	BLG	Republic of Bologna
@@ -136,7 +136,7 @@ BUK	BUK	Sultanate of Bukhara
 BUL	BUL	Kingdom of Bulgaria
 BUR	BUR_Valois	Duchy of Burgundy
 BUU	BUU	Tribal Kingdom of Burundi
-BYT	BYT_brandenburg	County of Kulmbach
+BYT	KUL_brandenburg	County of Kulmbach
 BYZ	BYZ	Byzantine Empire
 CAB	CAB	Carib Tribe
 CAD	KDW	Kadawdaachuh Tribe
@@ -294,7 +294,7 @@ GHD	DJE	Malikate of Djerid
 GHR	GWL	Princedom of Garhwal
 GLE	GLE	Sultanate of Geledi
 GLG	GLO	County of Głogów
-GLH	GLH	Kipchak Khāghānate
+GLH	KNS	Great Kipchak Khaganate
 GMA	GMA	Kingdom of Great Moravia
 GMI	GMI	Kamilaroi Tribe
 GNG	GNG	Kingdom of Gingee
@@ -720,7 +720,7 @@ PEG	PEG	Kingdom of Hanthawaddy
 PEN	PEN	Penobscot Tribe
 PEO	PEO	Peewareewa Tribe
 PEQ	PQT	Pequot Tribe
-PER	IRA	Persian Empire
+PER	IRA_early_red	Persian Empire
 PEU	PEU	Grand Republic of Peru
 PGA	PEA	Republic of Perugia
 PGR	PGR	Princedom of Pagarruyung
@@ -836,7 +836,7 @@ SLO	SLO	Duchy of Slovakia
 SLZ	SLZ	Prince-Archbishopric of Salzburg
 SMB	SMB	Kingdom of Sambas
 SME	SME	Duchy of Samtskhe
-SMI	SMI	Chiefdom of Lappland
+SMI	SMI	Chiefdom of Sápmi
 SMO	SMO	Principality of Smolensk
 SMZ	SMZ	Domain of the Shimazu
 SNA	SNA	Grand Republic of Sonora
@@ -930,13 +930,13 @@ TRE	TRE	Trapezuntine Empire
 TRI	TRI	Prince-Archbishopric of Trier
 TRP	TRP	Sultanate of Tripoli
 TRS	TIS	Timurid Emirate of Samarqand
-TRT	ONW	Princedom of Tirhuti
+TRT	ONW	Princedom of Tirhut Sarkar
 TRY	TRY	Kingdom of Tyrconnell
 TSC	SKR	Skarùre Tribe
 TSR	TTE	County of Trieste
 TTI	TSU	Domain of the Tsutsui
 TTL	TTL	Republic of the Three Leagues
-TTS	TWS	Kingdom of the Two Sicilies
+TTS	TWS_angevine	Kingdom of the Two Sicilies
 TTT	PUH	Chiefdom of Ngāpuhi
 TUA	TUA	Tapuia Tribe
 TUN	TUN	Hafsid Sultanate of Tunis
@@ -1014,7 +1014,7 @@ YNU	YNU	Yanuwa Tribe
 YOK	YOK	Kuchkabal of Yoko t'aanob
 YOL	YOL	Yolngu Tribe
 YOR	RDY	Princedom of Reddi
-YUA	YUA	Great Yuan
+YUA	CHI_Yuan	Great Yuan
 YUE	CYU	Kingdom of Yuè
 YZD	MZF	Sheikhdom of the Muzaffarids
 ZAF	MSQ	Sultanate of Massina

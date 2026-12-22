@@ -195,7 +195,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ALO', self.defs)
 
     def test_ALS_1444_start(self):
-        self.assertEqual(self.picks.get('ALS'), ('ALS_bishopric', 'Prince-Bishopric of Strasbourg'))
+        self.assertEqual(self.picks.get('ALS'), ('SFC_bishopric', 'Prince-Bishopric of Strasbourg'))
         self.assertIn('SFC', self.defs)
 
     def test_ALT_1444_start(self):
@@ -471,7 +471,7 @@ class TestEveryTag1444Start(unittest.TestCase):
 
     def test_BHU_1444_start(self):
         # Bhutan is EU5 LMN "Lho Mon" (own country, scripted def).
-        self.assertEqual(self.picks.get('BHU'), ('LMN', 'Holy State of Lho Mon'))
+        self.assertEqual(self.picks.get('BHU'), ('LMN', 'Lho Mon Monastery'))
         self.assertIn('LMN', self.defs)
 
     def test_BIJ_1444_start(self):
@@ -646,8 +646,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BUU', self.defs)
 
     def test_BYT_1444_start(self):
-        self.assertEqual(self.picks.get('BYT'), ('BYT_brandenburg', 'County of Kulmbach'))
-        self.assertEqual(sim.flag_manifest()['BYT_brandenburg'], 'KUL_brandenburg')
+        self.assertEqual(self.picks.get('BYT'), ('KUL_brandenburg', 'County of Kulmbach'))
+        self.assertEqual(sim.flag_manifest()['KUL_brandenburg'], 'KUL_brandenburg')
 
     def test_BYZ_1444_start(self):
         self.assertEqual(self.picks.get('BYZ'), ('BYZ', 'Byzantine Empire'))
@@ -1289,7 +1289,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GLO', self.defs)
 
     def test_GLH_1444_start(self):
-        self.assertEqual(self.picks.get("GLH"), ('GLH', 'Kipchak Khāghānate'))
+        self.assertEqual(self.picks.get("GLH"), ('KNS', 'Great Kipchak Khaganate'))
         self.assertIn('GLH', self.defs)
 
     def test_GMA_1444_start(self):
@@ -3021,7 +3021,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('PQT', self.defs)
 
     def test_PER_1444_start(self):
-        self.assertEqual(self.picks.get('PER'), ('IRA', 'Persian Empire'))
+        self.assertEqual(self.picks.get('PER'), ('IRA_early_red', 'Persian Empire'))
         self.assertIn('IRA', self.defs)
 
     def test_PEU_1444_start(self):
@@ -3492,7 +3492,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SME', self.defs)
 
     def test_SMI_1444_start(self):
-        self.assertEqual(self.picks.get('SMI'), ('SMI', 'Chiefdom of Lappland'))
+        self.assertEqual(self.picks.get('SMI'), ('SMI', 'Chiefdom of Sápmi'))
         self.assertIn('SMI', self.defs)
 
     def test_SMO_1444_start(self):
@@ -3877,7 +3877,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('TIS', self.defs)
 
     def test_TRT_1444_start(self):
-        self.assertEqual(self.picks.get('TRT'), ('ONW', 'Princedom of Tirhuti'))
+        self.assertEqual(self.picks.get('TRT'), ('ONW', 'Princedom of Tirhut Sarkar'))
         self.assertIn('ONW', self.defs)
 
     def test_TRY_1444_start(self):
@@ -3901,7 +3901,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('TTL', self.defs)
 
     def test_TTS_1444_start(self):
-        self.assertEqual(self.picks.get("TTS"), ('TWS', 'Kingdom of the Two Sicilies'))
+        self.assertEqual(self.picks.get("TTS"), ('TWS_angevine', 'Kingdom of the Two Sicilies'))
         self.assertIn('TWS', self.defs)
 
     def test_TTT_1444_start(self):
@@ -4216,7 +4216,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('RDY', self.defs)
 
     def test_YUA_1444_start(self):
-        self.assertEqual(self.picks.get('YUA'), ('YUA', 'Great Yuan'))
+        self.assertEqual(self.picks.get('YUA'), ('CHI_Yuan', 'Great Yuan'))
         self.assertIn('YUA', self.defs)
 
     def test_YUE_1444_start(self):

@@ -1,6 +1,5 @@
 ADU: bound=ADU texts=2
 ALS: bound=None texts=2
-AUG: bound=None texts=2
 BAL(BAL): key=baluchi_kalat UNMAPPED (culture brahui_culture)
 BAL: bound=BAL texts=1
 BRE: bound=None texts=2
@@ -45,6 +44,10 @@ construction: key=oceania_construction UNMAPPED (never true in EU4)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform warring_state)
 construction: key=country_name_imperial_yuan UNMAPPED (never true in EU4)
 construction: key=country_name_uriankhai UNMAPPED (govtype tribe)
+construction: key=tusi_guard UNMAPPED (is_subject_of)
+construction: key=tusi_chieftancy_kingdom UNMAPPED (subject_type tusi)
+construction: key=tusi_chieftancy_duchy UNMAPPED (subject_type tusi)
+construction: key=tusi_chieftancy_county UNMAPPED (subject_type tusi)
 construction: key=country_name_vychegda_perm UNMAPPED (never true in EU4)
 construction: key=uriankhai_tumen UNMAPPED (never true in EU4)
 construction: key=country_name_construction_prefix_name_rank UNMAPPED (reform turkoman_confederation)
@@ -85,7 +88,6 @@ rank: key=rank_sheep_confederation UNMAPPED (reform turkoman_confederation)
 rank: key=rank_empire_warring_state UNMAPPED (reform warring_state)
 rank: key=rank_warring_state UNMAPPED (reform warring_state)
 rank: key=rank_empire_kanem UNMAPPED (culture kanembu_culture)
-rank: key=rank_tibetan_monastery UNMAPPED (reform gelugpa_institution)
 rank: key=rank_athos_monastery UNMAPPED (never true in EU4)
 rank: key=rank_county_marquisate UNMAPPED (never true in EU4)
 rank: key=rank_county_diocese UNMAPPED (never true in EU4)

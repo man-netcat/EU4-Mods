@@ -4,11 +4,12 @@
 
 golden_situations.tsv holds facts that an earlier history reader got wrong when
 the picks were recorded (it took Thuringia for no elector in 1492). The golden
-rows are checked with the facts they were recorded with; --write records them
-anew from the history files, and empties that list.
+rows are checked and written with the facts they were recorded with;
+--forget-facts takes the history files for those too, and empties that list.
 
 Usage: python3 tools/golden.py           compare
-       python3 tools/golden.py --write   record again, after reviewing the changes
+       python3 tools/golden.py --write [--forget-facts]
+                                         record again, after reviewing the changes
 """
 import json, os, sys
 
@@ -79,14 +80,21 @@ def changes():
         now[tag, mark] = sim.picks(tag, situation(tag, mark, facts))
     return [(where, pick, now[tag, mark]) for where, tag, mark, pick in golden if now[tag, mark] != pick]
 
-def write():
+def _in_order(old, now):
+    """The keys of now; those of the old file keep their place."""
+    return [k for k in old if k in now] + [k for k in now if k not in old]
+
+def write(facts):
+    first, tags = BOOKMARKS[0][0], eu4_names()
     start, marks = ["tag\tflag_key\tfinal_name"], ["tag\tbookmark\tflag\tname"]
-    for tag in eu4_names():
-        start.append("\t".join((tag, *sim.picks(tag, sim.history_ctx(tag)))))
-    for mark, date in BOOKMARKS:
-        marks += ["\t".join((tag, mark, *sim.picks(tag, sim.history_ctx_at(tag, date)))) for tag in eu4_names()]
-    for path, lines in ((START_PICKS, start), (BOOKMARK_PICKS, marks),
-                        (SITUATIONS, ["tag\tbookmarks\trecorded as\thistory files"])):
+    for tag in _in_order(start_picks(), tags):
+        start.append("\t".join((tag, *sim.picks(tag, situation(tag, first, facts)))))
+    for tag, mark in _in_order(bookmark_picks(), {(tag, mark): 0 for mark, _ in BOOKMARKS for tag in tags}):
+        marks.append("\t".join((tag, mark, *sim.picks(tag, situation(tag, mark, facts)))))
+    files = [(START_PICKS, start), (BOOKMARK_PICKS, marks)]
+    if not facts:
+        files.append((SITUATIONS, ["tag\tbookmarks\trecorded as\thistory files"]))
+    for path, lines in files:
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines) + "\n")
 
@@ -96,7 +104,7 @@ def main():
         print(*where, old, "->", new)
     print(f"{len(differing)} of {len(start_picks()) + len(bookmark_picks())} golden picks differ")
     if "--write" in sys.argv:
-        write()
+        write({} if "--forget-facts" in sys.argv else recorded_facts())
         return 0
     return bool(differing)
 

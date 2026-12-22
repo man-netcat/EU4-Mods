@@ -3,8 +3,6 @@
 flag_exceptions.tsv changes one entry of a country's list; every row says why:
   priority  another place in the list
   trigger   another condition, in EU5's words
-  arms      another coat of arms under the same condition
-  file      another name for the flag file
 """
 import csv, os, re
 
@@ -22,19 +20,16 @@ EXCEPTIONS = _exceptions()
 
 def apply(code, coa, priority, trigger):
     """(coa, priority, trigger) of an entry in the list of an EU5 country."""
-    change = {key: EXCEPTIONS.get((code, coa, key)) for key in ("priority", "trigger", "arms")}
+    change = {key: EXCEPTIONS.get((code, coa, key)) for key in ("priority", "trigger")}
     if change["trigger"]:
         trigger = Parser(tokenize(change["trigger"])).parse_block()
-    return change["arms"] or coa, int(change["priority"] or priority), trigger
+    return coa, int(change["priority"] or priority), trigger
 
 def file_name(tag, coa):
     """The flag file of a coa in the tag's list: named after the coa. But
     <TAG>.tga always holds the base arms of that EU4 tag, because the 3D flags
     on the map show nothing else. So arms named like a tag that starts with
     others (ENG is St George's cross, FLO is Florida in EU4) get a longer name."""
-    row = TAG_INDEX[tag]
-    if (row["bound"], coa, "file") in EXCEPTIONS:
-        return EXCEPTIONS[row["bound"], coa, "file"]
     if coa not in TAG_INDEX or base_arms(coa) == coa:
         return coa
     return tag if coa == base_arms(tag) else f"{tag}_{coa}"

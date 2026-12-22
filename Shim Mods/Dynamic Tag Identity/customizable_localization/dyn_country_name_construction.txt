@@ -97,16 +97,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = country_name_construction_prefix_name_horde_empire
-		trigger = {
-		tag = GLH
-		has_reform = steppe_horde
-		government_rank = 3
-		NOT = { dti_genghisid_houses_trigger = yes }
-		}
-	}
-
-	text = {
 		localisation_key = country_name_construction_tre_empire
 		trigger = {
 		tag = TRE
@@ -233,6 +223,14 @@ defined_text = {
 		trigger = {
 		has_reform = steppe_horde
 		tag = YUA
+		}
+	}
+
+	text = {
+		localisation_key = rank_tibetan_monastery
+		trigger = {
+		culture_group = tibetan_group
+		government = theocracy
 		}
 	}
 

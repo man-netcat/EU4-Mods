@@ -32,7 +32,6 @@ ALG ALG
 ALH ALH
 ALO ALO
 ALS SFC
-ALS_bishopric SFC_bishopric
 ALT ALT
 ALV ALV
 AMA AMO
@@ -213,7 +212,6 @@ BUR_valois_BRB_LIM BUR_valois_BRB_LIM
 BUR_valois_flander BUR_valois_flander
 BUU BUU
 BYT KUL
-BYT_brandenburg KUL_brandenburg
 BYZ BYZ
 BYZ_angevine BYZ_angevine
 BYZ_capetian BYZ_capetian
@@ -607,6 +605,7 @@ ING ING
 INN INN
 IRA IRA
 IRA_early_green IRA_early_green
+IRA_early_red IRA_early_red
 IRE IRE
 IRE_green IRE_green
 IRE_revolutionary_republic IRE_revolutionary_republic
@@ -743,6 +742,7 @@ KND KAY
 KNG KNG
 KNI KNI
 KNO KOO
+KNS KNS
 KNZ KNZ
 KOC PDU
 KOH KOH
@@ -780,6 +780,7 @@ KTS KTS
 KTU KTU
 KUB KUB
 KUL KUL
+KUL_brandenburg KUL_brandenburg
 KUR KUR
 KUT KKG
 KZB KZB
@@ -986,6 +987,7 @@ NAM_bend NAM_bend
 NAM_no_bend NAM_no_bend
 NAM_tricolor NAM_tricolor
 NAP NAP_civic
+NAP_NAP NAP
 NAP_anjou_hungary NAP_anjou_hungary
 NAP_aragonese_quarterly NAP_aragonese_quarterly
 NAP_civic NAP_civic
@@ -1286,6 +1288,7 @@ SER_empire SER_empire
 SER_firesteels SER_firesteels
 SFA SFA
 SFC SFC
+SFC_bishopric SFC_bishopric
 SHA SHA
 SHL SHL
 SHM SHM
@@ -1685,7 +1688,7 @@ TUS_medici TUS_medici
 TUS_merchant TUS_merchant
 TUS_order TUS_order
 TVE TVE
-TWS TWS
+TWS_angevine TWS_angevine
 TWS_aragonese TWS_aragonese
 TWS_revolutionary TWS_revolutionary
 TYO TKE
@@ -1880,6 +1883,7 @@ YOK YOK
 YOL YOL
 YOR RDY
 YUA YUA
+YUA_CHI CHI
 YUE CYU
 YZD MZF
 ZAF MSQ

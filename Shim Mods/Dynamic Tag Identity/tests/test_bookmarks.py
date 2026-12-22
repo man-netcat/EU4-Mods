@@ -121,15 +121,11 @@ class TestBookmark1792Spots(BookmarkBase):
                          "Electoral Palatinate of the Rhine")
 
     def test_uts_feudal_theocracy_title(self):
-        # EU5 RIN is monarchy + feudal_theocracy reform; under a
-        # theocracy govform the EU5 theocracy rank word applies
-        # (principality-family EU4 govnames take the EU5 theocracy
-        # title per-tag). Simulator base is EU5 loc "Rinpungpa";
-        # shipped zz base name is EU5-1444 "Tsang".
+        # EU5-1444 calls every Tibetan theocracy a monastery.
         ctx = sim.history_ctx("UTS")
         ctx.update(gov="theocracy", reforms=set(), rank=1)
         name = sim.name_of("UTS", ctx).full
-        self.assertEqual(name, "Theocracy of the Rinpungpa")
+        self.assertEqual(name, "Rinpungpa Monastery")
 
     def test_uts_1444_tribal_chiefdom(self):
         # EU4 UTS is tribal in 1444: EU5 theocracy/rinpungpa rank

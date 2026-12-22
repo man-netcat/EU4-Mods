@@ -12,7 +12,7 @@ SCA	rise_of_the_ottomans	SCA_sweden	Kingdom of Scandinavia
 EST	rise_of_the_ottomans	EST	Duchy of Estonia
 LVA	rise_of_the_ottomans	LVA_cross	Duchy of the Latvia
 LTG	rise_of_the_ottomans	LTG	Duchy of Latgalia
-SMI	rise_of_the_ottomans	SMI	Chiefdom of Lappland
+SMI	rise_of_the_ottomans	SMI	Chiefdom of Sápmi
 KRL	rise_of_the_ottomans	KRL	Chiefdom of Karelia
 ICE	rise_of_the_ottomans	ICE	Grand Republic of Iceland
 ACH	rise_of_the_ottomans	ACH	Duchy of Achaea
@@ -109,7 +109,7 @@ KIE	rise_of_the_ottomans	KIE	Principality of Kyiv
 CHR	rise_of_the_ottomans	CHR	Principality of Chernihiv
 OKA	rise_of_the_ottomans	NSL	Principality of Odoyev
 ALE	rise_of_the_ottomans	ALE	Duchy of Alençon
-ALS	rise_of_the_ottomans	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	rise_of_the_ottomans	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	rise_of_the_ottomans	AMG	Appanage of Armagnac
 AUV	rise_of_the_ottomans	AUV	Duchy of Auvergne
 AVI	rise_of_the_ottomans	VNS	Prince-Bishopric of Venaissin
@@ -253,7 +253,7 @@ BSH	rise_of_the_ottomans	BKA	Bashkir Khanate
 BLO	rise_of_the_ottomans	BLO	Principality of Beloozero
 RSO	rise_of_the_ottomans	RSO	Principality of Sretensk Rostov
 GOL	rise_of_the_ottomans	GTH	Great Horde
-GLH	rise_of_the_ottomans	GLH	Kipchak Khāghānate
+GLH	rise_of_the_ottomans	KNS	Great Kipchak Khaganate
 ADE	rise_of_the_ottomans	TAH	Emirate of the Tahirids
 ALH	rise_of_the_ottomans	ALH	Emirate of Haasa
 ANZ	rise_of_the_ottomans	ANZ	Emirate of Anizah
@@ -324,7 +324,7 @@ KOK	rise_of_the_ottomans	TIA	Sultanate of Fergāna
 BUK	rise_of_the_ottomans	BUK	Sultanate of Bukhara
 AFG	rise_of_the_ottomans	TIK	Timurid Emirate of Kabul
 KHO	rise_of_the_ottomans	TIG	Timurid Emirate of Nīshāpūr
-PER	rise_of_the_ottomans	IRA	Persian Empire
+PER	rise_of_the_ottomans	IRA_early_red	Persian Empire
 ERS	rise_of_the_ottomans	ERA	Shahdom of Ērānšahr
 QAR	rise_of_the_ottomans	QAR	Sultanate of Qara Qoyunlu
 TIM	rise_of_the_ottomans	TIM	Timurid Empire
@@ -518,7 +518,7 @@ VIE	rise_of_the_ottomans	VTN	Kingdom of Vientiane
 CZH	rise_of_the_ottomans	CZH	Kingdom of Zhou
 CSH	rise_of_the_ottomans	CSH	Kingdom of Shùn
 CXI	rise_of_the_ottomans	CXI	Kingdom of Xī
-YUA	rise_of_the_ottomans	YUA	Great Yuan
+YUA	rise_of_the_ottomans	CHI_Yuan	Great Yuan
 FRM	rise_of_the_ottomans	CTG	Kingdom of Tûng-nèn
 ILK	rise_of_the_ottomans	ILK	Sultanate of the Hülegü Ulus
 KLM	rise_of_the_ottomans	KLM	Kalmyk Khanate
@@ -601,7 +601,7 @@ MAB	rise_of_the_ottomans	ZMR	Princedom of Kozhikode
 MEW	rise_of_the_ottomans	MEA	Nawabate of Mewat
 BDA	rise_of_the_ottomans	BDA	Kingdom of Baroda
 BST	rise_of_the_ottomans	BST	Chiefdom of Bastar
-BHU	rise_of_the_ottomans	LMN	Holy State of Lho Mon
+BHU	rise_of_the_ottomans	LMN	Lho Mon Monastery
 BND	rise_of_the_ottomans	BND	Princedom of Bundelkhand
 CEY	rise_of_the_ottomans	KTE	Kingdom of Kotte
 JSL	rise_of_the_ottomans	JSL	Princedom of Jaisalmer
@@ -622,7 +622,7 @@ GHR	rise_of_the_ottomans	GWL	Princedom of Garhwal
 CHD	rise_of_the_ottomans	CHD	Chiefdom of Chanda
 NGP	rise_of_the_ottomans	KKR	Chiefdom of Khokhra
 JAJ	rise_of_the_ottomans	JAJ	Nawabate of Habsan
-TRT	rise_of_the_ottomans	ONW	Princedom of Tirhuti
+TRT	rise_of_the_ottomans	ONW	Princedom of Tirhut Sarkar
 CMP	rise_of_the_ottomans	CMN	Princedom of Champaner
 BGA	rise_of_the_ottomans	BGL	Princedom of Baglana
 TPR	rise_of_the_ottomans	TWI	Chiefdom of Twipra
@@ -833,7 +833,7 @@ PSS	rise_of_the_ottomans	PSS	Prince-Bishopric of Passau
 MBZ	rise_of_the_ottomans	MBZ	County of Bregenz
 KNZ	rise_of_the_ottomans	KNZ	Free City of Konstanz
 ROT	rise_of_the_ottomans	ROT	Free City of Rothenburg
-BYT	rise_of_the_ottomans	BYT_brandenburg	County of Kulmbach
+BYT	rise_of_the_ottomans	KUL_brandenburg	County of Kulmbach
 REG	rise_of_the_ottomans	REG	Free City of Regensburg
 GNV	rise_of_the_ottomans	GNV	Republic of Genève
 TTL	rise_of_the_ottomans	TTL	Republic of the Three Leagues
@@ -864,7 +864,7 @@ VRN	rise_of_the_ottomans	VER	Republic of Verona
 COB	rise_of_the_ottomans	CBR	County of Coburg
 LOT	rise_of_the_ottomans	LOT	Kingdom of Lotharingia
 PGA	rise_of_the_ottomans	PEA	Republic of Perugia
-TTS	rise_of_the_ottomans	TWS	Kingdom of the Two Sicilies
+TTS	rise_of_the_ottomans	TWS_angevine	Kingdom of the Two Sicilies
 FKN	rise_of_the_ottomans	FKN	Kingdom of Franconia
 SWA	rise_of_the_ottomans	SWA	Kingdom of Swabia
 BNE	rise_of_the_ottomans	BNE	Duchy of Bone
@@ -1044,7 +1044,7 @@ SCA	fall_of_byzantium	SCA_sweden	Kingdom of Scandinavia
 EST	fall_of_byzantium	EST	Duchy of Estonia
 LVA	fall_of_byzantium	LVA_cross	Duchy of the Latvia
 LTG	fall_of_byzantium	LTG	Duchy of Latgalia
-SMI	fall_of_byzantium	SMI	Chiefdom of Lappland
+SMI	fall_of_byzantium	SMI	Chiefdom of Sápmi
 KRL	fall_of_byzantium	KRL	Chiefdom of Karelia
 ICE	fall_of_byzantium	ICE	Grand Republic of Iceland
 ACH	fall_of_byzantium	ACH	Duchy of Achaea
@@ -1141,7 +1141,7 @@ KIE	fall_of_byzantium	KIE	Principality of Kyiv
 CHR	fall_of_byzantium	CHR	Principality of Chernihiv
 OKA	fall_of_byzantium	NSL	Principality of Odoyev
 ALE	fall_of_byzantium	ALE	Duchy of Alençon
-ALS	fall_of_byzantium	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	fall_of_byzantium	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	fall_of_byzantium	AMG	Appanage of Armagnac
 AUV	fall_of_byzantium	AUV	Duchy of Auvergne
 AVI	fall_of_byzantium	VNS	Prince-Bishopric of Venaissin
@@ -1285,7 +1285,7 @@ BSH	fall_of_byzantium	BKA	Bashkir Khanate
 BLO	fall_of_byzantium	BLO	Principality of Beloozero
 RSO	fall_of_byzantium	RSO	Principality of Sretensk Rostov
 GOL	fall_of_byzantium	GTH	Great Horde
-GLH	fall_of_byzantium	GLH	Kipchak Khāghānate
+GLH	fall_of_byzantium	KNS	Great Kipchak Khaganate
 ADE	fall_of_byzantium	TAH	Emirate of the Tahirids
 ALH	fall_of_byzantium	ALH	Emirate of Haasa
 ANZ	fall_of_byzantium	ANZ	Emirate of Anizah
@@ -1356,7 +1356,7 @@ KOK	fall_of_byzantium	TIA	Sultanate of Fergāna
 BUK	fall_of_byzantium	BUK	Sultanate of Bukhara
 AFG	fall_of_byzantium	TIK	Timurid Emirate of Kabul
 KHO	fall_of_byzantium	TIG	Timurid Emirate of Nīshāpūr
-PER	fall_of_byzantium	IRA	Persian Empire
+PER	fall_of_byzantium	IRA_early_red	Persian Empire
 ERS	fall_of_byzantium	ERA	Shahdom of Ērānšahr
 QAR	fall_of_byzantium	QAR	Sultanate of Qara Qoyunlu
 TIM	fall_of_byzantium	TIM	Timurid Empire
@@ -1550,7 +1550,7 @@ VIE	fall_of_byzantium	VTN	Kingdom of Vientiane
 CZH	fall_of_byzantium	CZH	Kingdom of Zhou
 CSH	fall_of_byzantium	CSH	Kingdom of Shùn
 CXI	fall_of_byzantium	CXI	Kingdom of Xī
-YUA	fall_of_byzantium	YUA	Great Yuan
+YUA	fall_of_byzantium	CHI_Yuan	Great Yuan
 FRM	fall_of_byzantium	CTG	Kingdom of Tûng-nèn
 ILK	fall_of_byzantium	ILK	Sultanate of the Hülegü Ulus
 KLM	fall_of_byzantium	KLM	Kalmyk Khanate
@@ -1633,7 +1633,7 @@ MAB	fall_of_byzantium	ZMR	Princedom of Kozhikode
 MEW	fall_of_byzantium	MEA	Nawabate of Mewat
 BDA	fall_of_byzantium	BDA	Kingdom of Baroda
 BST	fall_of_byzantium	BST	Chiefdom of Bastar
-BHU	fall_of_byzantium	LMN	Holy State of Lho Mon
+BHU	fall_of_byzantium	LMN	Lho Mon Monastery
 BND	fall_of_byzantium	BND	Princedom of Bundelkhand
 CEY	fall_of_byzantium	KTE	Kingdom of Kotte
 JSL	fall_of_byzantium	JSL	Princedom of Jaisalmer
@@ -1654,7 +1654,7 @@ GHR	fall_of_byzantium	GWL	Princedom of Garhwal
 CHD	fall_of_byzantium	CHD	Chiefdom of Chanda
 NGP	fall_of_byzantium	KKR	Chiefdom of Khokhra
 JAJ	fall_of_byzantium	JAJ	Nawabate of Habsan
-TRT	fall_of_byzantium	ONW	Princedom of Tirhuti
+TRT	fall_of_byzantium	ONW	Princedom of Tirhut Sarkar
 CMP	fall_of_byzantium	CMN	Princedom of Champaner
 BGA	fall_of_byzantium	BGL	Princedom of Baglana
 TPR	fall_of_byzantium	TWI	Chiefdom of Twipra
@@ -1865,7 +1865,7 @@ PSS	fall_of_byzantium	PSS	Prince-Bishopric of Passau
 MBZ	fall_of_byzantium	MBZ	County of Bregenz
 KNZ	fall_of_byzantium	KNZ	Free City of Konstanz
 ROT	fall_of_byzantium	ROT	Free City of Rothenburg
-BYT	fall_of_byzantium	BYT_brandenburg	County of Kulmbach
+BYT	fall_of_byzantium	KUL_brandenburg	County of Kulmbach
 REG	fall_of_byzantium	REG	Free City of Regensburg
 GNV	fall_of_byzantium	GNV	Republic of Genève
 TTL	fall_of_byzantium	TTL	Republic of the Three Leagues
@@ -1896,7 +1896,7 @@ VRN	fall_of_byzantium	VER	Republic of Verona
 COB	fall_of_byzantium	CBR	County of Coburg
 LOT	fall_of_byzantium	LOT	Kingdom of Lotharingia
 PGA	fall_of_byzantium	PEA	Republic of Perugia
-TTS	fall_of_byzantium	TWS	Kingdom of the Two Sicilies
+TTS	fall_of_byzantium	TWS_angevine	Kingdom of the Two Sicilies
 FKN	fall_of_byzantium	FKN	Kingdom of Franconia
 SWA	fall_of_byzantium	SWA	Kingdom of Swabia
 BNE	fall_of_byzantium	BNE	Duchy of Bone
@@ -2076,7 +2076,7 @@ SCA	a_new_world	SCA_sweden	Kingdom of Scandinavia
 EST	a_new_world	EST	Duchy of Estonia
 LVA	a_new_world	LVA_cross	Duchy of the Latvia
 LTG	a_new_world	LTG	Duchy of Latgalia
-SMI	a_new_world	SMI	Chiefdom of Lappland
+SMI	a_new_world	SMI	Chiefdom of Sápmi
 KRL	a_new_world	KRL	Chiefdom of Karelia
 ICE	a_new_world	ICE	Grand Republic of Iceland
 ACH	a_new_world	ACH	Duchy of Achaea
@@ -2173,7 +2173,7 @@ KIE	a_new_world	KIE	Principality of Kyiv
 CHR	a_new_world	CHR	Principality of Chernihiv
 OKA	a_new_world	NSL	Principality of Odoyev
 ALE	a_new_world	ALE	Duchy of Alençon
-ALS	a_new_world	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	a_new_world	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	a_new_world	AMG	Appanage of Armagnac
 AUV	a_new_world	AUV	Duchy of Auvergne
 AVI	a_new_world	VNS	Prince-Bishopric of Venaissin
@@ -2317,7 +2317,7 @@ BSH	a_new_world	BKA	Bashkir Khanate
 BLO	a_new_world	BLO	Principality of Beloozero
 RSO	a_new_world	RSO	Principality of Sretensk Rostov
 GOL	a_new_world	GTH	Great Horde
-GLH	a_new_world	GLH	Kipchak Khāghānate
+GLH	a_new_world	KNS	Great Kipchak Khaganate
 ADE	a_new_world	TAH	Emirate of the Tahirids
 ALH	a_new_world	ALH	Emirate of Haasa
 ANZ	a_new_world	ANZ	Emirate of Anizah
@@ -2388,7 +2388,7 @@ KOK	a_new_world	TIA	Sultanate of Fergāna
 BUK	a_new_world	BUK	Sultanate of Bukhara
 AFG	a_new_world	TIK	Timurid Emirate of Kabul
 KHO	a_new_world	TIG	Timurid Emirate of Nīshāpūr
-PER	a_new_world	IRA	Persian Empire
+PER	a_new_world	IRA_early_red	Persian Empire
 ERS	a_new_world	ERA	Shahdom of Ērānšahr
 QAR	a_new_world	QAR	Sultanate of Qara Qoyunlu
 TIM	a_new_world	TIM	Timurid Empire
@@ -2582,7 +2582,7 @@ VIE	a_new_world	VTN	Kingdom of Vientiane
 CZH	a_new_world	CZH	Kingdom of Zhou
 CSH	a_new_world	CSH	Kingdom of Shùn
 CXI	a_new_world	CXI	Kingdom of Xī
-YUA	a_new_world	YUA	Great Yuan
+YUA	a_new_world	CHI_Yuan	Great Yuan
 FRM	a_new_world	CTG	Kingdom of Tûng-nèn
 ILK	a_new_world	ILK	Sultanate of the Hülegü Ulus
 KLM	a_new_world	KLM	Kalmyk Khanate
@@ -2665,7 +2665,7 @@ MAB	a_new_world	ZMR	Princedom of Kozhikode
 MEW	a_new_world	MEA	Nawabate of Mewat
 BDA	a_new_world	BDA	Kingdom of Baroda
 BST	a_new_world	BST	Chiefdom of Bastar
-BHU	a_new_world	LMN	Holy State of Lho Mon
+BHU	a_new_world	LMN	Lho Mon Monastery
 BND	a_new_world	BND	Princedom of Bundelkhand
 CEY	a_new_world	KTE	Kingdom of Kotte
 JSL	a_new_world	JSL	Princedom of Jaisalmer
@@ -2686,7 +2686,7 @@ GHR	a_new_world	GWL	Princedom of Garhwal
 CHD	a_new_world	CHD	Chiefdom of Chanda
 NGP	a_new_world	KKR	Chiefdom of Khokhra
 JAJ	a_new_world	JAJ	Nawabate of Habsan
-TRT	a_new_world	ONW	Princedom of Tirhuti
+TRT	a_new_world	ONW	Princedom of Tirhut Sarkar
 CMP	a_new_world	CMN	Princedom of Champaner
 BGA	a_new_world	BGL	Princedom of Baglana
 TPR	a_new_world	TWI	Chiefdom of Twipra
@@ -2897,7 +2897,7 @@ PSS	a_new_world	PSS	Prince-Bishopric of Passau
 MBZ	a_new_world	MBZ	County of Bregenz
 KNZ	a_new_world	KNZ	Free City of Konstanz
 ROT	a_new_world	ROT	Free City of Rothenburg
-BYT	a_new_world	BYT_brandenburg	County of Kulmbach
+BYT	a_new_world	KUL_brandenburg	County of Kulmbach
 REG	a_new_world	REG	Free City of Regensburg
 GNV	a_new_world	GNV	Republic of Genève
 TTL	a_new_world	TTL	Republic of the Three Leagues
@@ -2928,7 +2928,7 @@ VRN	a_new_world	VER	Republic of Verona
 COB	a_new_world	CBR	County of Coburg
 LOT	a_new_world	LOT	Kingdom of Lotharingia
 PGA	a_new_world	PEA	Republic of Perugia
-TTS	a_new_world	TWS	Kingdom of the Two Sicilies
+TTS	a_new_world	TWS_angevine	Kingdom of the Two Sicilies
 FKN	a_new_world	FKN	Kingdom of Franconia
 SWA	a_new_world	SWA	Kingdom of Swabia
 BNE	a_new_world	BNE	Duchy of Bone
@@ -3108,7 +3108,7 @@ SCA	league_of_cambrai	SCA_sweden	Kingdom of Scandinavia
 EST	league_of_cambrai	EST	Duchy of Estonia
 LVA	league_of_cambrai	LVA_cross	Duchy of the Latvia
 LTG	league_of_cambrai	LTG	Duchy of Latgalia
-SMI	league_of_cambrai	SMI	Chiefdom of Lappland
+SMI	league_of_cambrai	SMI	Chiefdom of Sápmi
 KRL	league_of_cambrai	KRL	Chiefdom of Karelia
 ICE	league_of_cambrai	ICE	Grand Republic of Iceland
 ACH	league_of_cambrai	ACH	Duchy of Achaea
@@ -3205,7 +3205,7 @@ KIE	league_of_cambrai	KIE	Principality of Kyiv
 CHR	league_of_cambrai	CHR	Principality of Chernihiv
 OKA	league_of_cambrai	NSL	Principality of Odoyev
 ALE	league_of_cambrai	ALE	Duchy of Alençon
-ALS	league_of_cambrai	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	league_of_cambrai	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	league_of_cambrai	AMG	Appanage of Armagnac
 AUV	league_of_cambrai	AUV	Duchy of Auvergne
 AVI	league_of_cambrai	VNS	Prince-Bishopric of Venaissin
@@ -3349,7 +3349,7 @@ BSH	league_of_cambrai	BKA	Bashkir Khanate
 BLO	league_of_cambrai	BLO	Principality of Beloozero
 RSO	league_of_cambrai	RSO	Principality of Sretensk Rostov
 GOL	league_of_cambrai	GTH	Great Horde
-GLH	league_of_cambrai	GLH	Kipchak Khāghānate
+GLH	league_of_cambrai	KNS	Great Kipchak Khaganate
 ADE	league_of_cambrai	TAH	Emirate of the Tahirids
 ALH	league_of_cambrai	ALH	Emirate of Haasa
 ANZ	league_of_cambrai	ANZ	Emirate of Anizah
@@ -3420,7 +3420,7 @@ KOK	league_of_cambrai	TIA	Sultanate of Fergāna
 BUK	league_of_cambrai	BUK	Sultanate of Bukhara
 AFG	league_of_cambrai	TIK	Timurid Emirate of Kabul
 KHO	league_of_cambrai	TIG	Timurid Emirate of Nīshāpūr
-PER	league_of_cambrai	IRA	Persian Empire
+PER	league_of_cambrai	IRA_early_red	Persian Empire
 ERS	league_of_cambrai	ERA	Shahdom of Ērānšahr
 QAR	league_of_cambrai	QAR	Sultanate of Qara Qoyunlu
 TIM	league_of_cambrai	TIM	Timurid Empire
@@ -3614,7 +3614,7 @@ VIE	league_of_cambrai	VTN	Kingdom of Vientiane
 CZH	league_of_cambrai	CZH	Kingdom of Zhou
 CSH	league_of_cambrai	CSH	Kingdom of Shùn
 CXI	league_of_cambrai	CXI	Kingdom of Xī
-YUA	league_of_cambrai	YUA	Great Yuan
+YUA	league_of_cambrai	CHI_Yuan	Great Yuan
 FRM	league_of_cambrai	CTG	Kingdom of Tûng-nèn
 ILK	league_of_cambrai	ILK	Sultanate of the Hülegü Ulus
 KLM	league_of_cambrai	KLM	Kalmyk Khanate
@@ -3697,7 +3697,7 @@ MAB	league_of_cambrai	ZMR	Princedom of Kozhikode
 MEW	league_of_cambrai	MEA	Nawabate of Mewat
 BDA	league_of_cambrai	BDA	Kingdom of Baroda
 BST	league_of_cambrai	BST	Chiefdom of Bastar
-BHU	league_of_cambrai	LMN	Holy State of Lho Mon
+BHU	league_of_cambrai	LMN	Lho Mon Monastery
 BND	league_of_cambrai	BND	Princedom of Bundelkhand
 CEY	league_of_cambrai	KTE	Kingdom of Kotte
 JSL	league_of_cambrai	JSL	Princedom of Jaisalmer
@@ -3718,7 +3718,7 @@ GHR	league_of_cambrai	GWL	Princedom of Garhwal
 CHD	league_of_cambrai	CHD	Chiefdom of Chanda
 NGP	league_of_cambrai	KKR	Chiefdom of Khokhra
 JAJ	league_of_cambrai	JAJ	Nawabate of Habsan
-TRT	league_of_cambrai	ONW	Princedom of Tirhuti
+TRT	league_of_cambrai	ONW	Princedom of Tirhut Sarkar
 CMP	league_of_cambrai	CMN	Princedom of Champaner
 BGA	league_of_cambrai	BGL	Princedom of Baglana
 TPR	league_of_cambrai	TWI	Chiefdom of Twipra
@@ -3929,7 +3929,7 @@ PSS	league_of_cambrai	PSS	Prince-Bishopric of Passau
 MBZ	league_of_cambrai	MBZ	County of Bregenz
 KNZ	league_of_cambrai	KNZ	Free City of Konstanz
 ROT	league_of_cambrai	ROT	Free City of Rothenburg
-BYT	league_of_cambrai	BYT_brandenburg	County of Kulmbach
+BYT	league_of_cambrai	KUL_brandenburg	County of Kulmbach
 REG	league_of_cambrai	REG	Free City of Regensburg
 GNV	league_of_cambrai	GNV	Republic of Genève
 TTL	league_of_cambrai	TTL	Republic of the Three Leagues
@@ -3960,7 +3960,7 @@ VRN	league_of_cambrai	VER	Republic of Verona
 COB	league_of_cambrai	CBR	County of Coburg
 LOT	league_of_cambrai	LOT	Kingdom of Lotharingia
 PGA	league_of_cambrai	PEA	Republic of Perugia
-TTS	league_of_cambrai	TWS	Kingdom of the Two Sicilies
+TTS	league_of_cambrai	TWS_angevine	Kingdom of the Two Sicilies
 FKN	league_of_cambrai	FKN	Kingdom of Franconia
 SWA	league_of_cambrai	SWA	Kingdom of Swabia
 BNE	league_of_cambrai	BNE	Duchy of Bone
@@ -4140,7 +4140,7 @@ SCA	eighty_years_war	SCA_sweden	Kingdom of Scandinavia
 EST	eighty_years_war	EST	Duchy of Estonia
 LVA	eighty_years_war	LVA_cross	Duchy of the Latvia
 LTG	eighty_years_war	LTG	Duchy of Latgalia
-SMI	eighty_years_war	SMI	Chiefdom of Lappland
+SMI	eighty_years_war	SMI	Chiefdom of Sápmi
 KRL	eighty_years_war	KRL	Chiefdom of Karelia
 ICE	eighty_years_war	ICE	Grand Republic of Iceland
 ACH	eighty_years_war	ACH	Duchy of Achaea
@@ -4237,7 +4237,7 @@ KIE	eighty_years_war	KIE	Principality of Kyiv
 CHR	eighty_years_war	CHR	Principality of Chernihiv
 OKA	eighty_years_war	NSL	Principality of Odoyev
 ALE	eighty_years_war	ALE	Duchy of Alençon
-ALS	eighty_years_war	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	eighty_years_war	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	eighty_years_war	AMG	Duchy of Armagnac
 AUV	eighty_years_war	AUV	Duchy of Auvergne
 AVI	eighty_years_war	VNS	Prince-Bishopric of Venaissin
@@ -4381,7 +4381,7 @@ BSH	eighty_years_war	BKA	Bashkir Khanate
 BLO	eighty_years_war	BLO	Principality of Beloozero
 RSO	eighty_years_war	RSO	Principality of Sretensk Rostov
 GOL	eighty_years_war	GTH	Great Horde
-GLH	eighty_years_war	GLH	Kipchak Khāghānate
+GLH	eighty_years_war	KNS	Great Kipchak Khaganate
 ADE	eighty_years_war	TAH	Emirate of the Tahirids
 ALH	eighty_years_war	ALH	Emirate of Haasa
 ANZ	eighty_years_war	ANZ	Emirate of Anizah
@@ -4452,7 +4452,7 @@ KOK	eighty_years_war	TIA	Sultanate of Fergāna
 BUK	eighty_years_war	BUK	Sultanate of Bukhara
 AFG	eighty_years_war	TIK	Timurid Emirate of Kabul
 KHO	eighty_years_war	TIG	Timurid Emirate of Nīshāpūr
-PER	eighty_years_war	IRA	Persian Empire
+PER	eighty_years_war	IRA_early_red	Persian Empire
 ERS	eighty_years_war	ERA	Shahdom of Ērānšahr
 QAR	eighty_years_war	QAR	Sultanate of Qara Qoyunlu
 TIM	eighty_years_war	TIM	Timurid Empire
@@ -4646,7 +4646,7 @@ VIE	eighty_years_war	VTN	Kingdom of Vientiane
 CZH	eighty_years_war	CZH	Kingdom of Zhou
 CSH	eighty_years_war	CSH	Kingdom of Shùn
 CXI	eighty_years_war	CXI	Kingdom of Xī
-YUA	eighty_years_war	YUA	Great Yuan
+YUA	eighty_years_war	CHI_Yuan	Great Yuan
 FRM	eighty_years_war	CTG	Kingdom of Tûng-nèn
 ILK	eighty_years_war	ILK	Sultanate of the Hülegü Ulus
 KLM	eighty_years_war	KLM	Kalmyk Khanate
@@ -4729,7 +4729,7 @@ MAB	eighty_years_war	ZMR	Princedom of Kozhikode
 MEW	eighty_years_war	MEA	Nawabate of Mewat
 BDA	eighty_years_war	BDA	Kingdom of Baroda
 BST	eighty_years_war	BST	Chiefdom of Bastar
-BHU	eighty_years_war	LMN	Holy State of Lho Mon
+BHU	eighty_years_war	LMN	Lho Mon Monastery
 BND	eighty_years_war	BND	Princedom of Bundelkhand
 CEY	eighty_years_war	KTE	Kingdom of Kotte
 JSL	eighty_years_war	JSL	Princedom of Jaisalmer
@@ -4750,7 +4750,7 @@ GHR	eighty_years_war	GWL	Princedom of Garhwal
 CHD	eighty_years_war	CHD	Chiefdom of Chanda
 NGP	eighty_years_war	KKR	Chiefdom of Khokhra
 JAJ	eighty_years_war	JAJ	Nawabate of Habsan
-TRT	eighty_years_war	ONW	Princedom of Tirhuti
+TRT	eighty_years_war	ONW	Princedom of Tirhut Sarkar
 CMP	eighty_years_war	CMN	Princedom of Champaner
 BGA	eighty_years_war	BGL	Princedom of Baglana
 TPR	eighty_years_war	TWI	Chiefdom of Twipra
@@ -4961,7 +4961,7 @@ PSS	eighty_years_war	PSS	Prince-Bishopric of Passau
 MBZ	eighty_years_war	MBZ	County of Bregenz
 KNZ	eighty_years_war	KNZ	Free City of Konstanz
 ROT	eighty_years_war	ROT	Free City of Rothenburg
-BYT	eighty_years_war	BYT_brandenburg	County of Kulmbach
+BYT	eighty_years_war	KUL_brandenburg	County of Kulmbach
 REG	eighty_years_war	REG	Free City of Regensburg
 GNV	eighty_years_war	GNV	Republic of Genève
 TTL	eighty_years_war	TTL	Republic of the Three Leagues
@@ -4992,7 +4992,7 @@ VRN	eighty_years_war	VER	Republic of Verona
 COB	eighty_years_war	CBR	County of Coburg
 LOT	eighty_years_war	LOT	Kingdom of Lotharingia
 PGA	eighty_years_war	PEA	Republic of Perugia
-TTS	eighty_years_war	TWS	Kingdom of the Two Sicilies
+TTS	eighty_years_war	TWS_angevine	Kingdom of the Two Sicilies
 FKN	eighty_years_war	FKN	Kingdom of Franconia
 SWA	eighty_years_war	SWA	Kingdom of Swabia
 BNE	eighty_years_war	BNE	Duchy of Bone
@@ -5172,7 +5172,7 @@ SCA	thirty_years_war	SCA_sweden	Kingdom of Scandinavia
 EST	thirty_years_war	EST	Duchy of Estonia
 LVA	thirty_years_war	LVA_cross	Duchy of the Latvia
 LTG	thirty_years_war	LTG	Duchy of Latgalia
-SMI	thirty_years_war	SMI	Chiefdom of Lappland
+SMI	thirty_years_war	SMI	Chiefdom of Sápmi
 KRL	thirty_years_war	KRL	Chiefdom of Karelia
 ICE	thirty_years_war	ICE	Grand Republic of Iceland
 ACH	thirty_years_war	ACH	Duchy of Achaea
@@ -5269,7 +5269,7 @@ KIE	thirty_years_war	KIE	Principality of Kyiv
 CHR	thirty_years_war	CHR	Principality of Chernihiv
 OKA	thirty_years_war	NSL	Principality of Odoyev
 ALE	thirty_years_war	ALE	Duchy of Alençon
-ALS	thirty_years_war	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	thirty_years_war	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	thirty_years_war	AMG	Duchy of Armagnac
 AUV	thirty_years_war	AUV	Duchy of Auvergne
 AVI	thirty_years_war	VNS	Prince-Bishopric of Venaissin
@@ -5413,7 +5413,7 @@ BSH	thirty_years_war	BKA	Bashkir Khanate
 BLO	thirty_years_war	BLO	Principality of Beloozero
 RSO	thirty_years_war	RSO	Principality of Sretensk Rostov
 GOL	thirty_years_war	GTH	Great Horde
-GLH	thirty_years_war	GLH	Kipchak Khāghānate
+GLH	thirty_years_war	KNS	Great Kipchak Khaganate
 ADE	thirty_years_war	TAH	Emirate of the Tahirids
 ALH	thirty_years_war	ALH	Emirate of Haasa
 ANZ	thirty_years_war	ANZ	Emirate of Anizah
@@ -5484,7 +5484,7 @@ KOK	thirty_years_war	TIA	Sultanate of Fergāna
 BUK	thirty_years_war	BUK	Sultanate of Bukhara
 AFG	thirty_years_war	TIK	Timurid Emirate of Kabul
 KHO	thirty_years_war	TIG	Timurid Emirate of Nīshāpūr
-PER	thirty_years_war	IRA	Persian Empire
+PER	thirty_years_war	IRA_early_red	Persian Empire
 ERS	thirty_years_war	ERA	Shahdom of Ērānšahr
 QAR	thirty_years_war	QAR	Sultanate of Qara Qoyunlu
 TIM	thirty_years_war	TIM	Timurid Empire
@@ -5678,7 +5678,7 @@ VIE	thirty_years_war	VTN	Kingdom of Vientiane
 CZH	thirty_years_war	CZH	Kingdom of Zhou
 CSH	thirty_years_war	CSH	Kingdom of Shùn
 CXI	thirty_years_war	CXI	Kingdom of Xī
-YUA	thirty_years_war	YUA	Great Yuan
+YUA	thirty_years_war	CHI_Yuan	Great Yuan
 FRM	thirty_years_war	CTG	Kingdom of Tûng-nèn
 ILK	thirty_years_war	ILK	Sultanate of the Hülegü Ulus
 KLM	thirty_years_war	KLM	Kalmyk Khanate
@@ -5761,7 +5761,7 @@ MAB	thirty_years_war	ZMR	Princedom of Kozhikode
 MEW	thirty_years_war	MEA	Nawabate of Mewat
 BDA	thirty_years_war	BDA	Kingdom of Baroda
 BST	thirty_years_war	BST	Chiefdom of Bastar
-BHU	thirty_years_war	LMN	Holy State of Lho Mon
+BHU	thirty_years_war	LMN	Lho Mon Monastery
 BND	thirty_years_war	BND	Princedom of Bundelkhand
 CEY	thirty_years_war	KTE	Kingdom of Kotte
 JSL	thirty_years_war	JSL	Princedom of Jaisalmer
@@ -5782,7 +5782,7 @@ GHR	thirty_years_war	GWL	Princedom of Garhwal
 CHD	thirty_years_war	CHD	Chiefdom of Chanda
 NGP	thirty_years_war	KKR	Chiefdom of Khokhra
 JAJ	thirty_years_war	JAJ	Nawabate of Habsan
-TRT	thirty_years_war	ONW	Princedom of Tirhuti
+TRT	thirty_years_war	ONW	Princedom of Tirhut Sarkar
 CMP	thirty_years_war	CMN	Princedom of Champaner
 BGA	thirty_years_war	BGL	Princedom of Baglana
 TPR	thirty_years_war	TWI	Chiefdom of Twipra
@@ -5993,7 +5993,7 @@ PSS	thirty_years_war	PSS	Prince-Bishopric of Passau
 MBZ	thirty_years_war	MBZ	County of Bregenz
 KNZ	thirty_years_war	KNZ	Free City of Konstanz
 ROT	thirty_years_war	ROT	Free City of Rothenburg
-BYT	thirty_years_war	BYT_brandenburg	County of Kulmbach
+BYT	thirty_years_war	KUL_brandenburg	County of Kulmbach
 REG	thirty_years_war	REG	Free City of Regensburg
 GNV	thirty_years_war	GNV	Republic of Genève
 TTL	thirty_years_war	TTL	Republic of the Three Leagues
@@ -6024,7 +6024,7 @@ VRN	thirty_years_war	VER	Republic of Verona
 COB	thirty_years_war	CBR	County of Coburg
 LOT	thirty_years_war	LOT	Kingdom of Lotharingia
 PGA	thirty_years_war	PEA	Republic of Perugia
-TTS	thirty_years_war	TWS	Kingdom of the Two Sicilies
+TTS	thirty_years_war	TWS_angevine	Kingdom of the Two Sicilies
 FKN	thirty_years_war	FKN	Kingdom of Franconia
 SWA	thirty_years_war	SWA	Kingdom of Swabia
 BNE	thirty_years_war	BNE	Duchy of Bone
@@ -6204,7 +6204,7 @@ SCA	spanish_succession	SCA_sweden	Kingdom of Scandinavia
 EST	spanish_succession	EST	Duchy of Estonia
 LVA	spanish_succession	LVA_cross	Duchy of the Latvia
 LTG	spanish_succession	LTG	Duchy of Latgalia
-SMI	spanish_succession	SMI	Chiefdom of Lappland
+SMI	spanish_succession	SMI	Chiefdom of Sápmi
 KRL	spanish_succession	KRL	Chiefdom of Karelia
 ICE	spanish_succession	ICE	Grand Republic of Iceland
 ACH	spanish_succession	ACH	Duchy of Achaea
@@ -6301,7 +6301,7 @@ KIE	spanish_succession	KIE	Principality of Kyiv
 CHR	spanish_succession	CHR	Principality of Chernihiv
 OKA	spanish_succession	NSL	Principality of Odoyev
 ALE	spanish_succession	ALE	Duchy of Alençon
-ALS	spanish_succession	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	spanish_succession	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	spanish_succession	AMG	Duchy of Armagnac
 AUV	spanish_succession	AUV	Duchy of Auvergne
 AVI	spanish_succession	VNS	Prince-Bishopric of Venaissin
@@ -6445,7 +6445,7 @@ BSH	spanish_succession	BKA	Bashkir Khanate
 BLO	spanish_succession	BLO	Principality of Beloozero
 RSO	spanish_succession	RSO	Principality of Sretensk Rostov
 GOL	spanish_succession	GTH	Great Horde
-GLH	spanish_succession	GLH	Kipchak Khāghānate
+GLH	spanish_succession	KNS	Great Kipchak Khaganate
 ADE	spanish_succession	TAH	Emirate of the Tahirids
 ALH	spanish_succession	ALH	Emirate of Haasa
 ANZ	spanish_succession	ANZ	Emirate of Anizah
@@ -6516,7 +6516,7 @@ KOK	spanish_succession	TIA	Sultanate of Fergāna
 BUK	spanish_succession	BUK	Sultanate of Bukhara
 AFG	spanish_succession	TIK	Timurid Emirate of Kabul
 KHO	spanish_succession	TIG	Timurid Emirate of Nīshāpūr
-PER	spanish_succession	IRA	Persian Empire
+PER	spanish_succession	IRA_early_red	Persian Empire
 ERS	spanish_succession	ERA	Shahdom of Ērānšahr
 QAR	spanish_succession	QAR	Sultanate of Qara Qoyunlu
 TIM	spanish_succession	TIM	Timurid Empire
@@ -6704,13 +6704,13 @@ SST	spanish_succession	SHA	Shan States
 SUK	spanish_succession	SUK	Princedom of Sukhothai
 SUL	spanish_succession	SUL	Sultanate of Lupah Sug
 TAU	spanish_succession	TNG	Kingdom of Toungoo
-TIB	spanish_succession	TIB	Grand Princedom of Tibet
+TIB	spanish_succession	TIB	Tibet Monastery
 TOK	spanish_succession	TOK	Kingdom of Tonkin
 VIE	spanish_succession	VTN	Kingdom of Vientiane
 CZH	spanish_succession	CZH	Kingdom of Zhou
 CSH	spanish_succession	CSH	Kingdom of Shùn
 CXI	spanish_succession	CXI	Kingdom of Xī
-YUA	spanish_succession	YUA	Great Yuan
+YUA	spanish_succession	CHI_Yuan	Great Yuan
 FRM	spanish_succession	CTG	Kingdom of Tûng-nèn
 ILK	spanish_succession	ILK	Sultanate of the Hülegü Ulus
 KLM	spanish_succession	KLM	Kalmyk Khanate
@@ -6731,7 +6731,7 @@ KAS	spanish_succession	YKD	Emirate of Yarkand
 CHH	spanish_succession	CHH	Chahari Khanate
 KSD	spanish_succession	KHO	Khoshut Khanate
 SYG	spanish_succession	SRY	Yugur Khanate
-UTS	spanish_succession	RIN	High Theocracy of Tsang
+UTS	spanish_succession	RIN	Tsang Monastery
 KAM	spanish_succession	KHP	Chiefdom of Kham
 GUG	spanish_succession	GUG	Tribal Kingdom of Guge
 PHA	spanish_succession	PHA	Chiefdom of the Phagmodrupa
@@ -6793,7 +6793,7 @@ MAB	spanish_succession	ZMR	Princedom of Kozhikode
 MEW	spanish_succession	MEA	Princedom of Mewat
 BDA	spanish_succession	BDA	Kingdom of Baroda
 BST	spanish_succession	BST	Chiefdom of Bastar
-BHU	spanish_succession	LMN	Holy State of Lho Mon
+BHU	spanish_succession	LMN	Lho Mon Monastery
 BND	spanish_succession	BND	Princedom of Bundelkhand
 CEY	spanish_succession	KTE	Kingdom of Kotte
 JSL	spanish_succession	JSL	Princedom of Jaisalmer
@@ -6814,7 +6814,7 @@ GHR	spanish_succession	GWL	Princedom of Garhwal
 CHD	spanish_succession	CHD	Chiefdom of Chanda
 NGP	spanish_succession	KKR	Chiefdom of Khokhra
 JAJ	spanish_succession	JAJ	Nawabate of Habsan
-TRT	spanish_succession	ONW	Princedom of Tirhuti
+TRT	spanish_succession	ONW	Princedom of Tirhut Sarkar
 CMP	spanish_succession	CMN	Princedom of Champaner
 BGA	spanish_succession	BGL	Princedom of Baglana
 TPR	spanish_succession	TWI	Chiefdom of Twipra
@@ -7025,7 +7025,7 @@ PSS	spanish_succession	PSS	Prince-Bishopric of Passau
 MBZ	spanish_succession	MBZ	County of Bregenz
 KNZ	spanish_succession	KNZ	Free City of Konstanz
 ROT	spanish_succession	ROT	Free City of Rothenburg
-BYT	spanish_succession	BYT_brandenburg	County of Kulmbach
+BYT	spanish_succession	KUL_brandenburg	County of Kulmbach
 REG	spanish_succession	REG	Free City of Regensburg
 GNV	spanish_succession	GNV	Republic of Genève
 TTL	spanish_succession	TTL	Republic of the Three Leagues
@@ -7056,7 +7056,7 @@ VRN	spanish_succession	VER	Republic of Verona
 COB	spanish_succession	CBR	County of Coburg
 LOT	spanish_succession	LOT	Kingdom of Lotharingia
 PGA	spanish_succession	PEA	Republic of Perugia
-TTS	spanish_succession	TWS	Kingdom of the Two Sicilies
+TTS	spanish_succession	TWS_angevine	Kingdom of the Two Sicilies
 FKN	spanish_succession	FKN	Kingdom of Franconia
 SWA	spanish_succession	SWA	Kingdom of Swabia
 BNE	spanish_succession	BNE	Duchy of Bone
@@ -7236,7 +7236,7 @@ SCA	quadruple_alliance	SCA_sweden	Kingdom of Scandinavia
 EST	quadruple_alliance	EST	Duchy of Estonia
 LVA	quadruple_alliance	LVA_cross	Duchy of the Latvia
 LTG	quadruple_alliance	LTG	Duchy of Latgalia
-SMI	quadruple_alliance	SMI	Chiefdom of Lappland
+SMI	quadruple_alliance	SMI	Chiefdom of Sápmi
 KRL	quadruple_alliance	KRL	Chiefdom of Karelia
 ICE	quadruple_alliance	ICE	Grand Republic of Iceland
 ACH	quadruple_alliance	ACH	Duchy of Achaea
@@ -7333,7 +7333,7 @@ KIE	quadruple_alliance	KIE	Principality of Kyiv
 CHR	quadruple_alliance	CHR	Principality of Chernihiv
 OKA	quadruple_alliance	NSL	Principality of Odoyev
 ALE	quadruple_alliance	ALE	Duchy of Alençon
-ALS	quadruple_alliance	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	quadruple_alliance	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	quadruple_alliance	AMG	Duchy of Armagnac
 AUV	quadruple_alliance	AUV	Duchy of Auvergne
 AVI	quadruple_alliance	VNS	Prince-Bishopric of Venaissin
@@ -7477,7 +7477,7 @@ BSH	quadruple_alliance	BKA	Bashkir Khanate
 BLO	quadruple_alliance	BLO	Principality of Beloozero
 RSO	quadruple_alliance	RSO	Principality of Sretensk Rostov
 GOL	quadruple_alliance	GTH	Great Horde
-GLH	quadruple_alliance	GLH	Kipchak Khāghānate
+GLH	quadruple_alliance	KNS	Great Kipchak Khaganate
 ADE	quadruple_alliance	TAH	Emirate of the Tahirids
 ALH	quadruple_alliance	ALH	Emirate of Haasa
 ANZ	quadruple_alliance	ANZ	Emirate of Anizah
@@ -7548,7 +7548,7 @@ KOK	quadruple_alliance	TIA	Sultanate of Fergāna
 BUK	quadruple_alliance	BUK	Sultanate of Bukhara
 AFG	quadruple_alliance	TIK	Sheikhdom of Kabul
 KHO	quadruple_alliance	TIG	Timurid Emirate of Nīshāpūr
-PER	quadruple_alliance	IRA	Persian Empire
+PER	quadruple_alliance	IRA_early_red	Persian Empire
 ERS	quadruple_alliance	ERA	Shahdom of Ērānšahr
 QAR	quadruple_alliance	QAR	Sultanate of Qara Qoyunlu
 TIM	quadruple_alliance	TIM	Timurid Empire
@@ -7736,13 +7736,13 @@ SST	quadruple_alliance	SHA	Shan States
 SUK	quadruple_alliance	SUK	Princedom of Sukhothai
 SUL	quadruple_alliance	SUL	Sultanate of Lupah Sug
 TAU	quadruple_alliance	TNG	Kingdom of Toungoo
-TIB	quadruple_alliance	TIB	Grand Princedom of Tibet
+TIB	quadruple_alliance	TIB	Tibet Monastery
 TOK	quadruple_alliance	TOK	Kingdom of Tonkin
 VIE	quadruple_alliance	VTN	Kingdom of Vientiane
 CZH	quadruple_alliance	CZH	Kingdom of Zhou
 CSH	quadruple_alliance	CSH	Kingdom of Shùn
 CXI	quadruple_alliance	CXI	Kingdom of Xī
-YUA	quadruple_alliance	YUA	Great Yuan
+YUA	quadruple_alliance	CHI_Yuan	Great Yuan
 FRM	quadruple_alliance	CTG	Kingdom of Tûng-nèn
 ILK	quadruple_alliance	ILK	Sultanate of the Hülegü Ulus
 KLM	quadruple_alliance	KLM	Kalmyk Khanate
@@ -7763,7 +7763,7 @@ KAS	quadruple_alliance	YKD	Emirate of Yarkand
 CHH	quadruple_alliance	CHH	Chahari Khanate
 KSD	quadruple_alliance	KHO	Khoshut Khanate
 SYG	quadruple_alliance	SRY	Yugur Khanate
-UTS	quadruple_alliance	RIN	High Theocracy of Tsang
+UTS	quadruple_alliance	RIN	Tsang Monastery
 KAM	quadruple_alliance	KHP	Chiefdom of Kham
 GUG	quadruple_alliance	GUG	Tribal Kingdom of Guge
 PHA	quadruple_alliance	PHA	Chiefdom of the Phagmodrupa
@@ -7825,7 +7825,7 @@ MAB	quadruple_alliance	ZMR	Princedom of Kozhikode
 MEW	quadruple_alliance	MEA	Princedom of Mewat
 BDA	quadruple_alliance	BDA	Kingdom of Baroda
 BST	quadruple_alliance	BST	Chiefdom of Bastar
-BHU	quadruple_alliance	LMN	Holy State of Lho Mon
+BHU	quadruple_alliance	LMN	Lho Mon Monastery
 BND	quadruple_alliance	BND	Princedom of Bundelkhand
 CEY	quadruple_alliance	KTE	Kingdom of Kotte
 JSL	quadruple_alliance	JSL	Kingdom of Jaisalmer
@@ -7846,7 +7846,7 @@ GHR	quadruple_alliance	GWL	Princedom of Garhwal
 CHD	quadruple_alliance	CHD	Chiefdom of Chanda
 NGP	quadruple_alliance	KKR	Chiefdom of Khokhra
 JAJ	quadruple_alliance	JAJ	Nawabate of Habsan
-TRT	quadruple_alliance	ONW	Princedom of Tirhuti
+TRT	quadruple_alliance	ONW	Princedom of Tirhut Sarkar
 CMP	quadruple_alliance	CMN	Princedom of Champaner
 BGA	quadruple_alliance	BGL	Princedom of Baglana
 TPR	quadruple_alliance	TWI	Chiefdom of Twipra
@@ -8057,7 +8057,7 @@ PSS	quadruple_alliance	PSS	Prince-Bishopric of Passau
 MBZ	quadruple_alliance	MBZ	County of Bregenz
 KNZ	quadruple_alliance	KNZ	Free City of Konstanz
 ROT	quadruple_alliance	ROT	Free City of Rothenburg
-BYT	quadruple_alliance	BYT_brandenburg	County of Kulmbach
+BYT	quadruple_alliance	KUL_brandenburg	County of Kulmbach
 REG	quadruple_alliance	REG	Free City of Regensburg
 GNV	quadruple_alliance	GNV	Republic of Genève
 TTL	quadruple_alliance	TTL	Republic of the Three Leagues
@@ -8088,7 +8088,7 @@ VRN	quadruple_alliance	VER	Republic of Verona
 COB	quadruple_alliance	CBR	County of Coburg
 LOT	quadruple_alliance	LOT	Kingdom of Lotharingia
 PGA	quadruple_alliance	PEA	Republic of Perugia
-TTS	quadruple_alliance	TWS	Kingdom of the Two Sicilies
+TTS	quadruple_alliance	TWS_angevine	Kingdom of the Two Sicilies
 FKN	quadruple_alliance	FKN	Kingdom of Franconia
 SWA	quadruple_alliance	SWA	Kingdom of Swabia
 BNE	quadruple_alliance	BNE	Duchy of Bone
@@ -8268,7 +8268,7 @@ SCA	seven_years_war	SCA_sweden	Kingdom of Scandinavia
 EST	seven_years_war	EST	Duchy of Estonia
 LVA	seven_years_war	LVA_cross	Duchy of the Latvia
 LTG	seven_years_war	LTG	Duchy of Latgalia
-SMI	seven_years_war	SMI	Chiefdom of Lappland
+SMI	seven_years_war	SMI	Chiefdom of Sápmi
 KRL	seven_years_war	KRL	Chiefdom of Karelia
 ICE	seven_years_war	ICE	Grand Republic of Iceland
 ACH	seven_years_war	ACH	Duchy of Achaea
@@ -8365,7 +8365,7 @@ KIE	seven_years_war	KIE	Principality of Kyiv
 CHR	seven_years_war	CHR	Principality of Chernihiv
 OKA	seven_years_war	NSL	Principality of Odoyev
 ALE	seven_years_war	ALE	Duchy of Alençon
-ALS	seven_years_war	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	seven_years_war	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	seven_years_war	AMG	Duchy of Armagnac
 AUV	seven_years_war	AUV	Duchy of Auvergne
 AVI	seven_years_war	VNS	Prince-Bishopric of Venaissin
@@ -8459,7 +8459,7 @@ ITA	seven_years_war	ITA_guelph	Kingdom of Italy
 MAN	seven_years_war	MAN_duchy	County of Mantua
 MLO	seven_years_war	MLO_cross_ambrosian	Republic of Milan
 MOD	seven_years_war	MOD	County of Modena
-NAP	seven_years_war	NAP_civic	Duchy of Naples
+NAP	seven_years_war	NAP	Duchy of Naples
 PAP	seven_years_war	PAP	Papal States
 PAR	seven_years_war	PAR	County of Parma
 PIS	seven_years_war	PIS	Republic of Pisa
@@ -8509,7 +8509,7 @@ BSH	seven_years_war	BKA	Bashkir Khanate
 BLO	seven_years_war	BLO	Principality of Beloozero
 RSO	seven_years_war	RSO	Principality of Sretensk Rostov
 GOL	seven_years_war	GTH	Great Horde
-GLH	seven_years_war	GLH	Kipchak Khāghānate
+GLH	seven_years_war	KNS	Great Kipchak Khaganate
 ADE	seven_years_war	TAH	Emirate of the Tahirids
 ALH	seven_years_war	ALH	Emirate of Haasa
 ANZ	seven_years_war	ANZ	Emirate of Anizah
@@ -8580,7 +8580,7 @@ KOK	seven_years_war	TIA	Sultanate of Fergāna
 BUK	seven_years_war	BUK	Sultanate of Bukhara
 AFG	seven_years_war	TIK	Sheikhdom of Kabul
 KHO	seven_years_war	TIG	Sheikhdom of Nīshāpūr
-PER	seven_years_war	IRA	Persian Empire
+PER	seven_years_war	IRA_early_red	Persian Empire
 ERS	seven_years_war	ERA	Shahdom of Ērānšahr
 QAR	seven_years_war	QAR	Sultanate of Qara Qoyunlu
 TIM	seven_years_war	TIM	Timurid Empire
@@ -8768,13 +8768,13 @@ SST	seven_years_war	SHA	Shan States
 SUK	seven_years_war	SUK	Princedom of Sukhothai
 SUL	seven_years_war	SUL	Sultanate of Lupah Sug
 TAU	seven_years_war	TNG	Kingdom of Toungoo
-TIB	seven_years_war	TIB	Grand Princedom of Tibet
+TIB	seven_years_war	TIB	Tibet Monastery
 TOK	seven_years_war	TOK	Kingdom of Tonkin
 VIE	seven_years_war	VTN	Kingdom of Vientiane
 CZH	seven_years_war	CZH	Kingdom of Zhou
 CSH	seven_years_war	CSH	Kingdom of Shùn
 CXI	seven_years_war	CXI	Kingdom of Xī
-YUA	seven_years_war	YUA	Great Yuan
+YUA	seven_years_war	CHI_Yuan	Great Yuan
 FRM	seven_years_war	CTG	Kingdom of Tûng-nèn
 ILK	seven_years_war	ILK	Sultanate of the Hülegü Ulus
 KLM	seven_years_war	KLM	Kalmyk Khanate
@@ -8795,7 +8795,7 @@ KAS	seven_years_war	YKD	Emirate of Yarkand
 CHH	seven_years_war	CHH	Chahari Khanate
 KSD	seven_years_war	KHO	Khoshut Khanate
 SYG	seven_years_war	SRY	Yugur Khanate
-UTS	seven_years_war	RIN	High Theocracy of Tsang
+UTS	seven_years_war	RIN	Tsang Monastery
 KAM	seven_years_war	KHP	Chiefdom of Kham
 GUG	seven_years_war	GUG	Tribal Kingdom of Guge
 PHA	seven_years_war	PHA	Chiefdom of the Phagmodrupa
@@ -8857,7 +8857,7 @@ MAB	seven_years_war	ZMR	Princedom of Kozhikode
 MEW	seven_years_war	MEA	Princedom of Mewat
 BDA	seven_years_war	BDA	Kingdom of Baroda
 BST	seven_years_war	BST	Chiefdom of Bastar
-BHU	seven_years_war	LMN	Holy State of Lho Mon
+BHU	seven_years_war	LMN	Lho Mon Monastery
 BND	seven_years_war	BND	Princedom of Bundelkhand
 CEY	seven_years_war	KTE	Kingdom of Kotte
 JSL	seven_years_war	JSL	Kingdom of Jaisalmer
@@ -8878,7 +8878,7 @@ GHR	seven_years_war	GWL	Princedom of Garhwal
 CHD	seven_years_war	CHD	Chiefdom of Chanda
 NGP	seven_years_war	KKR	Chiefdom of Khokhra
 JAJ	seven_years_war	JAJ	Nawabate of Habsan
-TRT	seven_years_war	ONW	Princedom of Tirhuti
+TRT	seven_years_war	ONW	Princedom of Tirhut Sarkar
 CMP	seven_years_war	CMN	Princedom of Champaner
 BGA	seven_years_war	BGL	Princedom of Baglana
 TPR	seven_years_war	TWI	Chiefdom of Twipra
@@ -9089,7 +9089,7 @@ PSS	seven_years_war	PSS	Prince-Bishopric of Passau
 MBZ	seven_years_war	MBZ	County of Bregenz
 KNZ	seven_years_war	KNZ	Free City of Konstanz
 ROT	seven_years_war	ROT	Free City of Rothenburg
-BYT	seven_years_war	BYT_brandenburg	County of Kulmbach
+BYT	seven_years_war	KUL_brandenburg	County of Kulmbach
 REG	seven_years_war	REG	Free City of Regensburg
 GNV	seven_years_war	GNV	Republic of Genève
 TTL	seven_years_war	TTL	Republic of the Three Leagues
@@ -9120,7 +9120,7 @@ VRN	seven_years_war	VER	Republic of Verona
 COB	seven_years_war	CBR	County of Coburg
 LOT	seven_years_war	LOT	Kingdom of Lotharingia
 PGA	seven_years_war	PEA	Republic of Perugia
-TTS	seven_years_war	TWS	Kingdom of the Two Sicilies
+TTS	seven_years_war	TWS_angevine	Kingdom of the Two Sicilies
 FKN	seven_years_war	FKN	Kingdom of Franconia
 SWA	seven_years_war	SWA	Kingdom of Swabia
 BNE	seven_years_war	BNE	Duchy of Bone
@@ -9300,7 +9300,7 @@ SCA	american_independence	SCA_sweden	Kingdom of Scandinavia
 EST	american_independence	EST	Duchy of Estonia
 LVA	american_independence	LVA_cross	Duchy of the Latvia
 LTG	american_independence	LTG	Duchy of Latgalia
-SMI	american_independence	SMI	Chiefdom of Lappland
+SMI	american_independence	SMI	Chiefdom of Sápmi
 KRL	american_independence	KRL	Chiefdom of Karelia
 ICE	american_independence	ICE	Grand Republic of Iceland
 ACH	american_independence	ACH	Duchy of Achaea
@@ -9397,7 +9397,7 @@ KIE	american_independence	KIE	Principality of Kyiv
 CHR	american_independence	CHR	Principality of Chernihiv
 OKA	american_independence	NSL	Principality of Odoyev
 ALE	american_independence	ALE	Duchy of Alençon
-ALS	american_independence	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	american_independence	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	american_independence	AMG	Duchy of Armagnac
 AUV	american_independence	AUV	Duchy of Auvergne
 AVI	american_independence	VNS	Prince-Bishopric of Venaissin
@@ -9491,7 +9491,7 @@ ITA	american_independence	ITA_guelph	Kingdom of Italy
 MAN	american_independence	MAN_duchy	County of Mantua
 MLO	american_independence	MLO_cross_ambrosian	Republic of Milan
 MOD	american_independence	MOD	County of Modena
-NAP	american_independence	NAP_civic	Kingdom of Naples
+NAP	american_independence	NAP	Kingdom of Naples
 PAP	american_independence	PAP	Papal States
 PAR	american_independence	PAR	County of Parma
 PIS	american_independence	PIS	Republic of Pisa
@@ -9541,7 +9541,7 @@ BSH	american_independence	BKA	Bashkir Khanate
 BLO	american_independence	BLO	Principality of Beloozero
 RSO	american_independence	RSO	Principality of Sretensk Rostov
 GOL	american_independence	GTH	Great Horde
-GLH	american_independence	GLH	Kipchak Khāghānate
+GLH	american_independence	KNS	Great Kipchak Khaganate
 ADE	american_independence	TAH	Emirate of the Tahirids
 ALH	american_independence	ALH	Emirate of Haasa
 ANZ	american_independence	ANZ	Emirate of Anizah
@@ -9612,7 +9612,7 @@ KOK	american_independence	TIA	Sultanate of Fergāna
 BUK	american_independence	BUK	Sultanate of Bukhara
 AFG	american_independence	TIK	Sheikhdom of Kabul
 KHO	american_independence	TIG	Sheikhdom of Nīshāpūr
-PER	american_independence	IRA	Persian Empire
+PER	american_independence	IRA_early_red	Persian Empire
 ERS	american_independence	ERA	Shahdom of Ērānšahr
 QAR	american_independence	QAR	Sultanate of Qara Qoyunlu
 TIM	american_independence	TIM	Timurid Empire
@@ -9800,13 +9800,13 @@ SST	american_independence	SHA	Shan States
 SUK	american_independence	SUK	Princedom of Sukhothai
 SUL	american_independence	SUL	Sultanate of Lupah Sug
 TAU	american_independence	TNG	Kingdom of Toungoo
-TIB	american_independence	TIB	Grand Princedom of Tibet
+TIB	american_independence	TIB	Tibet Monastery
 TOK	american_independence	TOK	Kingdom of Tonkin
 VIE	american_independence	VTN	Kingdom of Vientiane
 CZH	american_independence	CZH	Kingdom of Zhou
 CSH	american_independence	CSH	Kingdom of Shùn
 CXI	american_independence	CXI	Kingdom of Xī
-YUA	american_independence	YUA	Great Yuan
+YUA	american_independence	CHI_Yuan	Great Yuan
 FRM	american_independence	CTG	Kingdom of Tûng-nèn
 ILK	american_independence	ILK	Sultanate of the Hülegü Ulus
 KLM	american_independence	KLM	Kalmyk Khanate
@@ -9827,7 +9827,7 @@ KAS	american_independence	YKD	Emirate of Yarkand
 CHH	american_independence	CHH	Chahari Khanate
 KSD	american_independence	KHO	Khoshut Khanate
 SYG	american_independence	SRY	Yugur Khanate
-UTS	american_independence	RIN	High Theocracy of Tsang
+UTS	american_independence	RIN	Tsang Monastery
 KAM	american_independence	KHP	Chiefdom of Kham
 GUG	american_independence	GUG	Tribal Kingdom of Guge
 PHA	american_independence	PHA	Chiefdom of the Phagmodrupa
@@ -9889,7 +9889,7 @@ MAB	american_independence	ZMR	Princedom of Kozhikode
 MEW	american_independence	MEA	Princedom of Mewat
 BDA	american_independence	BDA	Kingdom of Baroda
 BST	american_independence	BST	Chiefdom of Bastar
-BHU	american_independence	LMN	Holy State of Lho Mon
+BHU	american_independence	LMN	Lho Mon Monastery
 BND	american_independence	BND	Princedom of Bundelkhand
 CEY	american_independence	KTE	Kingdom of Kotte
 JSL	american_independence	JSL	Kingdom of Jaisalmer
@@ -9910,7 +9910,7 @@ GHR	american_independence	GWL	Princedom of Garhwal
 CHD	american_independence	CHD	Chiefdom of Chanda
 NGP	american_independence	KKR	Chiefdom of Khokhra
 JAJ	american_independence	JAJ	Nawabate of Habsan
-TRT	american_independence	ONW	Princedom of Tirhuti
+TRT	american_independence	ONW	Princedom of Tirhut Sarkar
 CMP	american_independence	CMN	Princedom of Champaner
 BGA	american_independence	BGL	Princedom of Baglana
 TPR	american_independence	TWI	Chiefdom of Twipra
@@ -10121,7 +10121,7 @@ PSS	american_independence	PSS	Prince-Bishopric of Passau
 MBZ	american_independence	MBZ	County of Bregenz
 KNZ	american_independence	KNZ	Free City of Konstanz
 ROT	american_independence	ROT	Free City of Rothenburg
-BYT	american_independence	BYT_brandenburg	County of Kulmbach
+BYT	american_independence	KUL_brandenburg	County of Kulmbach
 REG	american_independence	REG	Free City of Regensburg
 GNV	american_independence	GNV	Republic of Genève
 TTL	american_independence	TTL	Republic of the Three Leagues
@@ -10152,7 +10152,7 @@ VRN	american_independence	VER	Republic of Verona
 COB	american_independence	CBR	County of Coburg
 LOT	american_independence	LOT	Kingdom of Lotharingia
 PGA	american_independence	PEA	Republic of Perugia
-TTS	american_independence	TWS	Kingdom of the Two Sicilies
+TTS	american_independence	TWS_angevine	Kingdom of the Two Sicilies
 FKN	american_independence	FKN	Kingdom of Franconia
 SWA	american_independence	SWA	Kingdom of Swabia
 BNE	american_independence	BNE	Duchy of Bone
@@ -10332,7 +10332,7 @@ SCA	french_revolution	SCA_sweden	Kingdom of Scandinavia
 EST	french_revolution	EST	Duchy of Estonia
 LVA	french_revolution	LVA_cross	Duchy of the Latvia
 LTG	french_revolution	LTG	Duchy of Latgalia
-SMI	french_revolution	SMI	Chiefdom of Lappland
+SMI	french_revolution	SMI	Chiefdom of Sápmi
 KRL	french_revolution	KRL	Chiefdom of Karelia
 ICE	french_revolution	ICE	Grand Republic of Iceland
 ACH	french_revolution	ACH	Duchy of Achaea
@@ -10429,7 +10429,7 @@ KIE	french_revolution	KIE	Principality of Kyiv
 CHR	french_revolution	CHR	Principality of Chernihiv
 OKA	french_revolution	NSL	Principality of Odoyev
 ALE	french_revolution	ALE	Duchy of Alençon
-ALS	french_revolution	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	french_revolution	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	french_revolution	AMG	Duchy of Armagnac
 AUV	french_revolution	AUV	Duchy of Auvergne
 AVI	french_revolution	VNS	Prince-Bishopric of Venaissin
@@ -10523,7 +10523,7 @@ ITA	french_revolution	ITA_guelph	Kingdom of Italy
 MAN	french_revolution	MAN_duchy	County of Mantua
 MLO	french_revolution	MLO_cross_ambrosian	Republic of Milan
 MOD	french_revolution	MOD	County of Modena
-NAP	french_revolution	NAP_civic	Kingdom of Naples
+NAP	french_revolution	NAP	Kingdom of Naples
 PAP	french_revolution	PAP	Papal States
 PAR	french_revolution	PAR	County of Parma
 PIS	french_revolution	PIS	Republic of Pisa
@@ -10573,7 +10573,7 @@ BSH	french_revolution	BKA	Bashkir Khanate
 BLO	french_revolution	BLO	Principality of Beloozero
 RSO	french_revolution	RSO	Principality of Sretensk Rostov
 GOL	french_revolution	GTH	Great Horde
-GLH	french_revolution	GLH	Kipchak Khāghānate
+GLH	french_revolution	KNS	Great Kipchak Khaganate
 ADE	french_revolution	TAH	Emirate of the Tahirids
 ALH	french_revolution	ALH	Emirate of Haasa
 ANZ	french_revolution	ANZ	Emirate of Anizah
@@ -10644,7 +10644,7 @@ KOK	french_revolution	TIA	Sultanate of Fergāna
 BUK	french_revolution	BUK	Sultanate of Bukhara
 AFG	french_revolution	TIK	Sheikhdom of Kabul
 KHO	french_revolution	TIG	Sheikhdom of Nīshāpūr
-PER	french_revolution	IRA	Persian Empire
+PER	french_revolution	IRA_early_red	Persian Empire
 ERS	french_revolution	ERA	Shahdom of Ērānšahr
 QAR	french_revolution	QAR	Sultanate of Qara Qoyunlu
 TIM	french_revolution	TIM	Timurid Empire
@@ -10832,13 +10832,13 @@ SST	french_revolution	SHA	Shan States
 SUK	french_revolution	SUK	Princedom of Sukhothai
 SUL	french_revolution	SUL	Sultanate of Lupah Sug
 TAU	french_revolution	TNG	Kingdom of Toungoo
-TIB	french_revolution	TIB	Grand Princedom of Tibet
+TIB	french_revolution	TIB	Tibet Monastery
 TOK	french_revolution	TOK	Kingdom of Tonkin
 VIE	french_revolution	VTN	Princedom of Vientiane
 CZH	french_revolution	CZH	Kingdom of Zhou
 CSH	french_revolution	CSH	Kingdom of Shùn
 CXI	french_revolution	CXI	Kingdom of Xī
-YUA	french_revolution	YUA	Great Yuan
+YUA	french_revolution	CHI_Yuan	Great Yuan
 FRM	french_revolution	CTG	Kingdom of Tûng-nèn
 ILK	french_revolution	ILK	Sultanate of the Hülegü Ulus
 KLM	french_revolution	KLM	Kalmyk Khanate
@@ -10859,7 +10859,7 @@ KAS	french_revolution	YKD	Emirate of Yarkand
 CHH	french_revolution	CHH	Chahari Khanate
 KSD	french_revolution	KHO	Khoshut Khanate
 SYG	french_revolution	SRY	Yugur Khanate
-UTS	french_revolution	RIN	High Theocracy of Tsang
+UTS	french_revolution	RIN	Tsang Monastery
 KAM	french_revolution	KHP	Chiefdom of Kham
 GUG	french_revolution	GUG	Tribal Kingdom of Guge
 PHA	french_revolution	PHA	Chiefdom of the Phagmodrupa
@@ -10921,7 +10921,7 @@ MAB	french_revolution	ZMR	Princedom of Kozhikode
 MEW	french_revolution	MEA	Princedom of Mewat
 BDA	french_revolution	BDA	Kingdom of Baroda
 BST	french_revolution	BST	Chiefdom of Bastar
-BHU	french_revolution	LMN	Holy State of Lho Mon
+BHU	french_revolution	LMN	Lho Mon Monastery
 BND	french_revolution	BND	Princedom of Bundelkhand
 CEY	french_revolution	KTE	Kingdom of Kotte
 JSL	french_revolution	JSL	Kingdom of Jaisalmer
@@ -10942,7 +10942,7 @@ GHR	french_revolution	GWL	Princedom of Garhwal
 CHD	french_revolution	CHD	Chiefdom of Chanda
 NGP	french_revolution	KKR	Chiefdom of Khokhra
 JAJ	french_revolution	JAJ	Nawabate of Habsan
-TRT	french_revolution	ONW	Princedom of Tirhuti
+TRT	french_revolution	ONW	Princedom of Tirhut Sarkar
 CMP	french_revolution	CMN	Princedom of Champaner
 BGA	french_revolution	BGL	Princedom of Baglana
 TPR	french_revolution	TWI	Chiefdom of Twipra
@@ -11153,7 +11153,7 @@ PSS	french_revolution	PSS	Prince-Bishopric of Passau
 MBZ	french_revolution	MBZ	County of Bregenz
 KNZ	french_revolution	KNZ	Free City of Konstanz
 ROT	french_revolution	ROT	Free City of Rothenburg
-BYT	french_revolution	BYT_brandenburg	County of Kulmbach
+BYT	french_revolution	KUL_brandenburg	County of Kulmbach
 REG	french_revolution	REG	Free City of Regensburg
 GNV	french_revolution	GNV	Republic of Genève
 TTL	french_revolution	TTL	Republic of the Three Leagues
@@ -11184,7 +11184,7 @@ VRN	french_revolution	VER	Republic of Verona
 COB	french_revolution	CBR	County of Coburg
 LOT	french_revolution	LOT	Kingdom of Lotharingia
 PGA	french_revolution	PEA	Republic of Perugia
-TTS	french_revolution	TWS	Kingdom of the Two Sicilies
+TTS	french_revolution	TWS_angevine	Kingdom of the Two Sicilies
 FKN	french_revolution	FKN	Kingdom of Franconia
 SWA	french_revolution	SWA	Kingdom of Swabia
 BNE	french_revolution	BNE	Duchy of Bone
@@ -11364,7 +11364,7 @@ SCA	revolutionary_france	SCA_sweden	Kingdom of Scandinavia
 EST	revolutionary_france	EST	Duchy of Estonia
 LVA	revolutionary_france	LVA_cross	Duchy of the Latvia
 LTG	revolutionary_france	LTG	Duchy of Latgalia
-SMI	revolutionary_france	SMI	Chiefdom of Lappland
+SMI	revolutionary_france	SMI	Chiefdom of Sápmi
 KRL	revolutionary_france	KRL	Chiefdom of Karelia
 ICE	revolutionary_france	ICE	Grand Republic of Iceland
 ACH	revolutionary_france	ACH	Duchy of Achaea
@@ -11461,7 +11461,7 @@ KIE	revolutionary_france	KIE	Principality of Kyiv
 CHR	revolutionary_france	CHR	Principality of Chernihiv
 OKA	revolutionary_france	NSL	Principality of Odoyev
 ALE	revolutionary_france	ALE	Duchy of Alençon
-ALS	revolutionary_france	ALS_bishopric	Prince-Bishopric of Strasbourg
+ALS	revolutionary_france	SFC_bishopric	Prince-Bishopric of Strasbourg
 AMG	revolutionary_france	AMG	Duchy of Armagnac
 AUV	revolutionary_france	AUV	Duchy of Auvergne
 AVI	revolutionary_france	VNS	Prince-Bishopric of Venaissin
@@ -11555,7 +11555,7 @@ ITA	revolutionary_france	ITA_guelph	Kingdom of Italy
 MAN	revolutionary_france	MAN_duchy	County of Mantua
 MLO	revolutionary_france	MLO_cross_ambrosian	Republic of Milan
 MOD	revolutionary_france	MOD	County of Modena
-NAP	revolutionary_france	NAP_civic	Kingdom of Naples
+NAP	revolutionary_france	NAP	Kingdom of Naples
 PAP	revolutionary_france	PAP	Papal States
 PAR	revolutionary_france	PAR	County of Parma
 PIS	revolutionary_france	PIS	Republic of Pisa
@@ -11605,7 +11605,7 @@ BSH	revolutionary_france	BKA	Bashkir Khanate
 BLO	revolutionary_france	BLO	Principality of Beloozero
 RSO	revolutionary_france	RSO	Principality of Sretensk Rostov
 GOL	revolutionary_france	GTH	Great Horde
-GLH	revolutionary_france	GLH	Kipchak Khāghānate
+GLH	revolutionary_france	KNS	Great Kipchak Khaganate
 ADE	revolutionary_france	TAH	Emirate of the Tahirids
 ALH	revolutionary_france	ALH	Emirate of Haasa
 ANZ	revolutionary_france	ANZ	Emirate of Anizah
@@ -11676,7 +11676,7 @@ KOK	revolutionary_france	TIA	Sultanate of Fergāna
 BUK	revolutionary_france	BUK	Sultanate of Bukhara
 AFG	revolutionary_france	TIK	Sheikhdom of Kabul
 KHO	revolutionary_france	TIG	Sheikhdom of Nīshāpūr
-PER	revolutionary_france	IRA	Persian Empire
+PER	revolutionary_france	IRA_early_red	Persian Empire
 ERS	revolutionary_france	ERA	Shahdom of Ērānšahr
 QAR	revolutionary_france	QAR	Sultanate of Qara Qoyunlu
 TIM	revolutionary_france	TIM	Timurid Empire
@@ -11864,13 +11864,13 @@ SST	revolutionary_france	SHA	Shan States
 SUK	revolutionary_france	SUK	Princedom of Sukhothai
 SUL	revolutionary_france	SUL	Sultanate of Lupah Sug
 TAU	revolutionary_france	TNG	Kingdom of Toungoo
-TIB	revolutionary_france	TIB	Grand Princedom of Tibet
+TIB	revolutionary_france	TIB	Tibet Monastery
 TOK	revolutionary_france	TOK	Kingdom of Tonkin
 VIE	revolutionary_france	VTN	Princedom of Vientiane
 CZH	revolutionary_france	CZH	Kingdom of Zhou
 CSH	revolutionary_france	CSH	Kingdom of Shùn
 CXI	revolutionary_france	CXI	Kingdom of Xī
-YUA	revolutionary_france	YUA	Great Yuan
+YUA	revolutionary_france	CHI_Yuan	Great Yuan
 FRM	revolutionary_france	CTG	Kingdom of Tûng-nèn
 ILK	revolutionary_france	ILK	Sultanate of the Hülegü Ulus
 KLM	revolutionary_france	KLM	Kalmyk Khanate
@@ -11891,7 +11891,7 @@ KAS	revolutionary_france	YKD	Emirate of Yarkand
 CHH	revolutionary_france	CHH	Chahari Khanate
 KSD	revolutionary_france	KHO	Khoshut Khanate
 SYG	revolutionary_france	SRY	Yugur Khanate
-UTS	revolutionary_france	RIN	High Theocracy of Tsang
+UTS	revolutionary_france	RIN	Tsang Monastery
 KAM	revolutionary_france	KHP	Chiefdom of Kham
 GUG	revolutionary_france	GUG	Tribal Kingdom of Guge
 PHA	revolutionary_france	PHA	Chiefdom of the Phagmodrupa
@@ -11953,7 +11953,7 @@ MAB	revolutionary_france	ZMR	Princedom of Kozhikode
 MEW	revolutionary_france	MEA	Princedom of Mewat
 BDA	revolutionary_france	BDA	Kingdom of Baroda
 BST	revolutionary_france	BST	Chiefdom of Bastar
-BHU	revolutionary_france	LMN	Holy State of Lho Mon
+BHU	revolutionary_france	LMN	Lho Mon Monastery
 BND	revolutionary_france	BND	Princedom of Bundelkhand
 CEY	revolutionary_france	KTE	Kingdom of Kotte
 JSL	revolutionary_france	JSL	Kingdom of Jaisalmer
@@ -11974,7 +11974,7 @@ GHR	revolutionary_france	GWL	Princedom of Garhwal
 CHD	revolutionary_france	CHD	Chiefdom of Chanda
 NGP	revolutionary_france	KKR	Chiefdom of Khokhra
 JAJ	revolutionary_france	JAJ	Nawabate of Habsan
-TRT	revolutionary_france	ONW	Princedom of Tirhuti
+TRT	revolutionary_france	ONW	Princedom of Tirhut Sarkar
 CMP	revolutionary_france	CMN	Princedom of Champaner
 BGA	revolutionary_france	BGL	Princedom of Baglana
 TPR	revolutionary_france	TWI	Chiefdom of Twipra
@@ -12185,7 +12185,7 @@ PSS	revolutionary_france	PSS	Prince-Bishopric of Passau
 MBZ	revolutionary_france	MBZ	County of Bregenz
 KNZ	revolutionary_france	KNZ	Free City of Konstanz
 ROT	revolutionary_france	ROT	Free City of Rothenburg
-BYT	revolutionary_france	BYT_brandenburg	County of Kulmbach
+BYT	revolutionary_france	KUL_brandenburg	County of Kulmbach
 REG	revolutionary_france	REG	Free City of Regensburg
 GNV	revolutionary_france	GNV	Republic of Genève
 TTL	revolutionary_france	TTL	Republic of the Three Leagues
@@ -12216,7 +12216,7 @@ VRN	revolutionary_france	VER	Republic of Verona
 COB	revolutionary_france	CBR	County of Coburg
 LOT	revolutionary_france	LOT	Kingdom of Lotharingia
 PGA	revolutionary_france	PEA	Republic of Perugia
-TTS	revolutionary_france	TWS	Kingdom of the Two Sicilies
+TTS	revolutionary_france	TWS_angevine	Kingdom of the Two Sicilies
 FKN	revolutionary_france	FKN	Kingdom of Franconia
 SWA	revolutionary_france	SWA	Kingdom of Swabia
 BNE	revolutionary_france	BNE	Duchy of Bone

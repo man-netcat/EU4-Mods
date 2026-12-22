@@ -161,7 +161,8 @@ GROUP_MAP = {
     "arabic_group": _ARABIC,
     "french_group": ["group:french"],
     "hungarian_group": ["hungarian"],
-    "mongolian_group": ["mongol", "khalkha", "chahar", "oirats"],
+    # altaic_new: the sinicized Mongols of EU4's Yuan.
+    "mongolian_group": ["mongol", "khalkha", "chahar", "oirats", "altaic_new"],
     "italian_group": ["tuscan", "venetian", "neapolitan", "sicilian", "lombard", "ligurian",
                       "piedmontese", "sardinian", "romagnan", "umbrian"],
     "latin_group": ["group:latin"],

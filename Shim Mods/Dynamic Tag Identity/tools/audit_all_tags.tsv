@@ -63,7 +63,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 62	ATJ	Aceh	ATJ	EU5-scripted	ATJ	ok	ok	PASS		eu5name='Aceh' | def[eu5:pre_scripted_countries.txt:2528]:Aceh
 63	ATT	Attignawantan	AGW	template-EU5	AGW	ok	ok	PASS		eu5name='Attignawantan'
 64	ATW	Attiwandaron		template-EU4ctx	ATW	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
-65	AUG	Augsburg	AUG	EU5-scripted	AUG	ok	ok	PASS		eu5name='Augusta Vindelicorum' | def[eu5:pre_scripted_countries.txt:2713]:Augsburg | BIND verified via def/setup/name token similarity
+65	AUG	Augsburg	AUG	EU5-scripted	AUG	ok	ok	PASS		eu5name='Augsburg' | def[eu5:pre_scripted_countries.txt:2713]:Augsburg
 66	AUH	Austria-Hungary		template-EU4ctx	AUH	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 67	AUS	Australia		template-EU4ctx	AUS	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 68	AUV	Auvergne	AUV	EU5-scripted	AUV	ok	ok	PASS		eu5name='Auvergne' | def[eu5:pre_scripted_countries.txt:2741]:Auvergne
@@ -572,7 +572,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 571	MGE	Mongol Empire	MGE	template-EU5	MGE	ok	ok	PASS		eu5name='Mongolia' | def[eu5:pre_scripted_countries.txt:24753]:Mongol Empire
 572	MGR	Maregheh		template-EU4ctx	MGR	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 573	MHR	Mahra	DHF	EU5-scripted	DHF	ok	ok	PASS		eu5name='Mahra' | def[eu5:pre_scripted_countries.txt:11040]:Dhofar
-574	MHX	Haixi	HXI	1444-scripted	HXI	ok	ok	PASS		eu5name='Haixi' | def[1444:zz_1444_coat_of_arms.txt:236]: | setup1444[1444_east_asia.txt]:
+574	MHX	Haixi	HXI	1444-scripted	HXI	ok	ok	PASS		eu5name='Haixi' | def[1444:zz_1444_coat_of_arms.txt:236]: | setup1444[1444_east_asia.txt]:Haixi
 575	MIA	Mianjin		template-EU4ctx	MIA	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 576	MIK	Mikmaq	MIK	template-EU5	MIK	ok	ok	PASS		eu5name='Mi'kmaq'
 577	MIN	Min	CMM	1444-scripted	CMM	ok	ok	PASS		eu5name='Mǐn' | def[1444:zz_1444_chinese_revolters.txt:184]: | setup1444[1444_chinese_revolters.txt]:Min
@@ -581,7 +581,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 580	MIX	Mixtec	MIX	template-EU5	MIX	ok	ok	PASS		eu5name='Yucu Dzaa' | def[eu5:pre_scripted_countries.txt:25068]:Tototepec Yucu Dzaa
 581	MJE	Majeerteen	MJE	template-EU5	MJE	ok	ok	PASS		eu5name='Majerteen' | setup1444[1444_africa.txt]:Majeerteen
 582	MJO	Majorca	MLL	EU5-scripted	MLL_castle	ok	ok	PASS		eu5name='Mallorca' | def[eu5:pre_scripted_countries.txt:25530]:Mallorca
-583	MJZ	Jianzhou	JNZ	1444-scripted	JNZ	ok	ok	PASS		eu5name='Jianzhou' | def[1444:zz_1444_coat_of_arms.txt:258]: | setup1444[1444_east_asia.txt]:
+583	MJZ	Jianzhou	JNZ	1444-scripted	JNZ	ok	ok	PASS		eu5name='Jianzhou' | def[1444:zz_1444_coat_of_arms.txt:258]: | setup1444[1444_east_asia.txt]:Jianzhou
 584	MKA	Mong Kawng	MKA	EU5-scripted	MKA	ok	ok	PASS		eu5name='Möng Kawng' | def[eu5:pre_scripted_countries.txt:25099]:Mong Kawng
 585	MKL	Mecklenburg	MKL	EU5-scripted	MKL	ok	ok	PASS		eu5name='Mecklenburg' | def[eu5:pre_scripted_countries.txt:25119]:Mecklenburg
 586	MKP	Makwanpur		template-EU4ctx	MKP	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
@@ -793,7 +793,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 792	RVA	Dortmund	DTM	EU5-scripted	DTM	ok	ok	PASS		eu5name='Dortmund' | def[eu5:pre_scripted_countries.txt:11649]:Dortmund
 793	RWA	Rwanda	RWA	template-EU5	RWA	ok	ok	PASS		eu5name='Rwanda'
 794	RYA	Ryazan	RYA	EU5-scripted	RYA	ok	ok	PASS		eu5name='Ryazan' | def[eu5:pre_scripted_countries.txt:34765]:Ryazan
-795	RYU	Ryukyu	RYU	EU5-scripted	RYU	ok	ok	PASS		eu5name='Ryūkyū' | def[eu5:pre_scripted_countries.txt:34795]:Ryuku | setup1444[1444_east_asia.txt]:
+795	RYU	Ryukyu	RYU	EU5-scripted	RYU	ok	ok	PASS		eu5name='Ryūkyū' | def[eu5:pre_scripted_countries.txt:34795]:Ryuku | setup1444[1444_east_asia.txt]:Ryukyu
 796	RZI	Rozwi Empire		template-EU4ctx	RZI	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 797	RZW	Butua		template-EU4ctx	RZW	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 798	SAK	Siak		template-EU4ctx	SAK	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
@@ -930,7 +930,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 929	TRI	Trier	TRI_cross	EU5-scripted	TRI	ok	ok	PASS		
 930	TRP	Tripoli	TRP	EU5-scripted	TRP	ok	ok	PASS		eu5name='Tripoli' | def[eu5:pre_scripted_countries.txt:41199]:Tripoli
 931	TRS	Transoxiana	TIS	1444-scripted	TIS	ok	ok	PASS		eu5name='Samarqand' | def[1444:zz_1444_persia.txt:45]:Samarkand Timurids | setup1444[1444_persia.txt]:Samarkand Timurids
-932	TRT	Tirhut	ONW	EU5-scripted	ONW	ok	ok	PASS		eu5name='Tirhuti' | def[eu5:pre_scripted_countries.txt:30228]:Oniwar/Anwar (Rough description so simplified)
+932	TRT	Tirhut	ONW	EU5-scripted	ONW	ok	ok	PASS		eu5name='Tirhut Sarkar' | def[eu5:pre_scripted_countries.txt:30228]:Oniwar/Anwar (Rough description so simplified)
 933	TRY	Tyrconnell	TRY	EU5-scripted	TRY	ok	ok	PASS		eu5name='Tyrconnell' | def[eu5:pre_scripted_countries.txt:41286]:Tyrconnell
 934	TSC	Tuscarora	SKR	template-EU5	SKR	ok	ok	PASS		eu5name='Skarùre'
 935	TSR	Trieste	TTE	EU5-scripted	TTE	ok	ok	PASS		eu5name='Trieste' | def[eu5:pre_scripted_countries.txt:41419]:Trieste

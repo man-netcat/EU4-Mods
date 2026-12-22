@@ -70,11 +70,6 @@ EXTRA_CONDITIONS = {
     # The emperor's Japan has the shogunate reform in EU4 but is no shogunate.
     "rank_japanese_shogunate": "NOT = { tag = JAP }",
 }
-# Conditions used in place of EU5's.
-OWN_CONDITIONS = {
-    # Golden pick (Lappland). EU4 counts the Sami as Scandinavians, EU5 does not.
-    "SMI_scandinavian": "culture_group = scandinavian",
-}
 # A prefix that names a government needs that government: EU5's Phagmodrupa is
 # a theocracy, EU4's a tribal kingdom.
 GOVERNMENT_PREFIXES = {"Theocratic": "has_reform = theocracy_mechanic"}
@@ -152,11 +147,6 @@ def construction_picks(eu5_flavour):
         # A bishopric raised to empire rank is still below it in EU5.
         Pick(of_name, _lines(any_tag(shifted_bishoprics()), "government_rank = 3")),
         *_horde_picks(eu5_flavour),
-        # Golden pick (Kipchak Khaghanate). EU5 says Great Kipchak Khaganate
-        # while the Golden Horde speaks Kipchak.
-        Pick(f"{C}_prefix_name_horde_empire", _lines(
-            "tag = GLH", "has_reform = steppe_horde", "government_rank = 3",
-            'NOT = { OR = { dynasty = "Genghisid" dynasty = "Giray" } }')),
         Pick(f"{C}_tre_empire", "tag = TRE"),
         Pick(f"{C}_ashikaga_shogunate",
              'dynasty = "Ashikaga"\nhas_reform = shogunate\nNOT = { tag = JAP }'),
