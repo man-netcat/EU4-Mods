@@ -98,11 +98,5 @@ URG = "countries/Urgell.txt"
 # in history/diplomacy
 ALV = "countries/Algarve.txt"
 
-# Catholic Granada: the Alhambra kingdom reborn as a junior crown, released by
-# whoever holds all four of the old Nasrid provinces with cores. Not
-# independent in 1444; decisions/FormCatholicGranada.txt grants the cores,
-# releases it and declares the personal union. Spain cannot form it.
-CGR = "countries/CatholicGranada.txt"
-
 # Anjou: Valois-Anjou appanage of France (EU5-1444 ANJ mirror)
 ANJ = "countries/Anjou.txt"

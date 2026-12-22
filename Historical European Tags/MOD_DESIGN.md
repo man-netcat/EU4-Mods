@@ -41,7 +41,7 @@ adds a core for it:
 - `history/provinces/<province id> - <Name>.txt` adds `add_core = TAG`.
 - `gfx/flags/<TAG>.tga` provides the flag.
 - `localisation/*.yml` provides the name and adjective.
-- `common/ideas/*.txt` provides the national ideas (60 of 72 so far; the rest
+- `common/ideas/*.txt` provides the national ideas (59 of 71 so far; the rest
   fall back to the generic groups named in their country file).
 
 When you remove a country, remove it from every file above, including
@@ -65,11 +65,11 @@ do not strip the BOM or transliterate names.
 
 ## Tags in this mod
 
-72 tags are registered in `common/country_tags/zzz_historical_european_tags.txt`.
+71 tags are registered in `common/country_tags/zzz_historical_european_tags.txt`.
 All are unique to the base game and to this mod.
 
 ```
-ALV ARS ATN CGR CIL DOB DOR FAE FDA FRB FRC FRE GOR GRL GRN GTN
+ALV ARS ATN CIL DOB DOR FAE FDA FRB FRC FRE GOR GRL GRN GTN
 GZR HLS HOY JMT JUL KAK KRB KRN KTN KUY KZN LGN LIM MRB MST MTZ
 NAM NMB OCC ORA ORK OSL OST OVS PBH PSG PST RAV RCB REV SKN SLA SML STG
 STR SXN SYE TCK TPL TSR URG URW VBO VBT VDN VGL VID WEI WRC WRM ZEA ZEM
@@ -78,7 +78,7 @@ ZUR ZWE
 
 67 of the 75 have at least one core province and are therefore releasable.
 
-Five tags have no core and exist only as the target of a form decision:
+Four tags have no core and exist only as the target of a form decision:
 
 | Tag | Decision | Notes |
 |-----|----------|-------|
@@ -86,11 +86,6 @@ Five tags have no core and exist only as the target of a form decision:
 | OCC | `FormOccitania.txt` | Occitania |
 | ELS | `FormAlsace.txt` | Alsace (EU5-1444 `ELS_f`) |
 | SXN | `FormSaxony.txt` | Saxony formable |
-| CGR | `FormCatholicGranada.txt` | dormant; see CGR below |
-
-`CGR` is deliberately odd: it has a country file, flag, history and
-localisation, but no core. It is not releasable and does not exist at the
-start. It is created only by `decisions/FormCatholicGranada.txt`.
 
 14 tags hold more than one core province, which is allowed - a release
 gives the vassal all of them:
@@ -129,7 +124,7 @@ and `tools/FLAG_NOTES.md`.
 
 These are unfinished, not intentional. Fix them when touching the file.
 
-- **60 of 72 tags have their own national idea group** in
+- **59 of 71 tags have their own national idea group** in
   `common/ideas/historical_european_tags_country_ideas.txt`. `LGN`, `RCB`
   and `WRC` share `SILESIAN_ideas` there, through their culture. The other
   9 use a base-game group through their culture, or generic ideas.
@@ -267,37 +262,7 @@ re-implement the formation - the player still takes the decision.
 
 To add a tree for another tag, follow `.opencode/skills/eu4-mission-trees/SKILL.md`.
 
-## CGR: dormant Catholic Granada
-
-`CGR` is a special case: a fully defined country (file, flag, history,
-localisation, `CGR_ideas`) that does not exist at the start and has no core.
-
-`decisions/FormCatholicGranada.txt` creates it. The potential allows any
-country whose capital province is in vanilla's `iberia_region`, with these
-exceptions:
-
-- `NOT = { exists = CGR }` - one crown only.
-- `NOT = { tag = SPA }` - Spain is Castile's client, not a Spanish release.
-- `NOT = { government = republic }`.
-- The root must be free or tributary, own and core 222 (Almeria), 223
-  (Granada), 226 (Gibraltar) and 4546 (Malaga), and be at peace. `release`
-  cannot hand over an existing tag, hence the `exists` gate.
-
-The effect changes the tag to `CGR`, releases it from the root, grants a
-personal union, sets religion catholic, and copies the senior's primary
-culture and colour with `change_primary_culture = ROOT` and
-`change_country_color = { country = ROOT }`. It accepts `andalucian`.
-
-`decisions/GranadaConfession.txt` handles the two identity shifts in each
-direction. Both call `on_change_tag_effect` and require the target tag to
-be free:
-
-- `roots_of_the_alhambra`: CGR + Muslim -> `change_tag = GRA`, religion
-  sunni, primary culture `andalucian`, accepts `castillian`.
-- `embrace_iberian_identity`: GRA + Christian -> `change_tag = CGR`,
-  religion catholic, primary culture left alone, accepts `andalucian`.
-
-Notes and gotchas learned while building this:
+## Notes on tag-changing decisions
 
 - Culture effects must use bare values: `change_primary_culture = andalucian`,
   never `= { andalucian }`. Vanilla uses the bare form throughout.
@@ -306,7 +271,7 @@ Notes and gotchas learned while building this:
   tag-changing decision needs a `NOT = { exists = ... }` gate.
 - A national idea group does not follow `change_tag`. `FormArles` works
   around this with `swap_non_generic_missions = yes` plus an
-  `ideagroups.1` event; the CGR decisions do not swap idea groups yet.
+  `ideagroups.1` event.
 - Eyelet-style colour handling may also want `has_eyalet_color`. Untested
   in game.
 

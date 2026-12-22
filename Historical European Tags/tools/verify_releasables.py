@@ -119,14 +119,6 @@ KNOWN_EXCEPTIONS: dict[str, dict[str, str]] = {
         "landed_vassal": "ALV holds its own provinces at 1444 rather than being released from a liege, so the landed_vassal rules do not apply. It is a separate crown in personal union with POR, declared in history/diplomacy",
         "ideas": "no national ideas yet - the Algarve is a duplicate Portuguese crown in personal union, the same gap CIL and ATN carry",
     },
-    "CGR": {
-        "province_file": "dormant by design: the crown holds no land in 1444 and overrides no province, so 222, 223, 226 and 4546 stay pure vanilla until decisions/FormCatholicGranada.txt grants the cores and releases them",
-        "add_core": "dormant by design: the crown carries no core in 1444 so it only ever enters the game through decisions/FormCatholicGranada.txt, which grants the cores on 222, 223, 226 and 4546 just before releasing them",
-        "culture": "the stub's castillian is only a placeholder: capital province 223 is andalucian in vanilla, and decisions/FormCatholicGranada.txt overwrites the crown's culture with the senior's own via change_primary_culture = ROOT (portuguese / catalan / castillian, depending on which of the four releases it), while accepting andalucian so the moriscos are assimilated rather than exiled, the same arrangement as CIL over Turkified provinces",
-        "religion": "the crown is catholic by design and is not gated on the provinces converting: whichever Iberian power releases it supplies the Catholic faith for the junior crown, the same arrangement as KOJ and ATN (a Catholic crown over still-Muslim land)",
-        "color": "deliberately identical to vanilla Granada's sage: CGR is dormant and holds no land in 1444, so this value is not on the map at all until decisions/FormCatholicGranada.txt releases it, and that decision recolours the new crown to its senior's colour in the same effect (change_country_color = { country = ROOT }, the eyalet mechanism vanilla uses for released eyalets). The shared value is a fallback for a country that does not yet exist, and is never seen in play",
-        "not_releasable": "GRA holds 223 as its 1444 capital and the Nasrid kingdom keeps all three provinces, so CGR cannot exist at the start date; decisions/FormCatholicGranada.txt releases it as soon as Portugal, Aragon, Castile or Spain holds 222, 223, 226 and 4546 with cores",
-    },
 }
 
 # Tags defined purely as formable titles (Form*.txt decisions grant their cores).
