@@ -537,12 +537,12 @@ class TestConditionalPicks(unittest.TestCase):
     def test_TUS_medici_arms_only_for_medici_ruler(self):
         # EU5 vanilla: the Medici arms (TUS) need a Medici ruler; other
         # Tuscany rulers fall back to TUS_merchant / TUS_order.
-        self.assertEqual(self.pick("TUS", dynasty="de' Medici")[0], "TUS")
+        self.assertEqual(self.pick("TUS", dynasty="de' Medici")[0], "TUS_medici")
         self.assertEqual(self.pick("TUS", dynasty="von Wettin", gov="monarchy")[0],
                          "TUS_merchant")
 
     def test_TUS_tuscany_flag(self):
-        self.assertEqual(self.pick("TUS"), ('TUS', 'Republic of Tuscany'))
+        self.assertEqual(self.pick("TUS"), ('TUS_medici', 'Republic of Tuscany'))
 
     def test_BOH_hungary_jagiellon_flag(self):
         for context in (

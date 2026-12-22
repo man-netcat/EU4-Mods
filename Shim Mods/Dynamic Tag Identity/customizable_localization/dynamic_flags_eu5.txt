@@ -7751,7 +7751,7 @@ defined_text = {
 	name = flag_TUS
 
 	text = {
-		localisation_key = TUS
+		localisation_key = TUS_medici
 		trigger = {
 		OR = { dynasty = "de' Medici" AND = { has_regency = yes dynasty = "de' Medici" } }
 		}
