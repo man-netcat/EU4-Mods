@@ -1,0 +1,12 @@
+country	coa	change	value	reason
+ANJ	ANJ_valois	priority	3	EU5's own order. EU5-1444 raises it above the version with three fleurs, which then never shows
+BLG	BLG_guelphs	trigger	coa_def_guelphs_trigger = yes	EU5 gives the Guelph arms (Angevin chief) to Ghibellines
+PLC	PLC_ruthenia	trigger	AND = { any_subject_or_below = { owns = location:kyiv } any_subject_or_below = { this = c:KIE } }	Kiev as a subject joins the arms. Owning the land, as EU5 asks, is the normal state of EU4's Commonwealth
+PLC	PLC_lithuania_ruthenia	trigger	AND = { any_subject_or_below = { owns = location:kyiv } any_subject_or_below = { this = c:KIE } }	Kiev as a subject joins the arms. Owning the land, as EU5 asks, is the normal state of EU4's Commonwealth
+PLC	PLC_lithuania_ruthenia_novgorod	trigger	AND = { any_subject_or_below = { owns = location:kyiv } any_subject_or_below = { this = c:KIE } } coa_def_novgorod_ownership_trigger = yes	Kiev as a subject joins the arms. Owning the land, as EU5 asks, is the normal state of EU4's Commonwealth
+IRA	IRA_early_red	arms	IRA	Golden pick at the start; EU5 has a plain red field until 1537
+TWS	TWS_angevine	arms	TWS	Golden pick at the start; EU5 has the arms of Anjou
+YUA	CHI	arms	YUA	Golden pick at the start; EU5 has the dragon of the Qing
+NAP	NAP	arms	NAP_civic	Golden pick of 1756-1792 under de Bourbon; EU5 has the French arms of Naples
+SFC	SFC_bishopric	file	ALS_bishopric	Golden pick; named after Alsace
+KUL	KUL_brandenburg	file	BYT_brandenburg	Golden pick; named after Bayreuth

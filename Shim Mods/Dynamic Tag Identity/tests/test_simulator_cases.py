@@ -175,11 +175,11 @@ class TestConditionalPicks(unittest.TestCase):
                     self.assertEqual(self.party_flag(tag, **ctx), ghibelline)
 
     def test_VEN_sword_when_at_war(self):
-        self.assertEqual(self.party_flag("VEN", is_at_war=True), "VEN_war")
+        self.assertEqual(self.party_flag("VEN", is_at_war=True), "VEN_VEN")
         self.assertEqual(self.party_flag("VEN", is_at_war=True, allies={"HAB"}),
                          "VEN_eagle_sword")
         # The base stem VEN holds the peacetime arms.
-        self.assertEqual(self.manifest["VEN_war"], "VEN")
+        self.assertEqual(self.manifest["VEN_VEN"], "VEN")
 
     def test_ghibelline_limits(self):
         for case, ctx in {
@@ -213,7 +213,7 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.party_flag("ITA", **ctx), "ITA_guelph")
         for tie, tied in self.GHIBELLINE.items():
             with self.subTest(tie):
-                self.assertEqual(self.party_flag("ITA", **ctx, **tied), "ITA_ghibelline")
+                self.assertEqual(self.party_flag("ITA", **ctx, **tied), "ITA_ITA")
         for founder, arms in (("LAN", "florence"), ("VRN", "verona"), ("MLO", "milano"),
                               ("VEN", "venice"), ("GEN", "genoa"), ("PIS", "pisa")):
             with self.subTest(founder=founder):
@@ -222,7 +222,7 @@ class TestConditionalPicks(unittest.TestCase):
                 self.assertEqual(self.party_flag("ITA", **was, allies={"HAB"}),
                                  f"ITA_{arms}_ghibelline")
         # The base stem ITA holds the Guelph arms.
-        self.assertEqual(self.manifest["ITA_ghibelline"], "ITA")
+        self.assertEqual(self.manifest["ITA_ITA"], "ITA")
 
     def test_flag_conditions_use_eu4_country_codes(self):
         """EU5 codes that are another country, or none, in EU4."""
@@ -324,7 +324,8 @@ class TestConditionalPicks(unittest.TestCase):
                          "BRA_crown")
 
     def test_BEL_flag_follows_government(self):
-        self.assertEqual(self.pick("BEL", gov="republic")[0], "BEL_tricolor")
+        self.assertEqual(self.pick("BEL", gov="republic")[0], "BEL")
+        self.assertEqual(self.manifest["BEL_BEL"], "BEL")
         for government in ("monarchy", "theocracy"):
             with self.subTest(government=government):
                 self.assertEqual(self.pick("BEL", gov=government)[0], "BEL_brabant")
@@ -754,7 +755,8 @@ class TestConditionalPicks(unittest.TestCase):
 
     def test_ALS_free_city_uses_civic_arms(self):
         ctx = dict(sim.history_ctx("ALS"), gov="republic", reforms={"free_city"})
-        self.assertEqual(sim.entry_key(self.flag_entries["flag_ALS"], "ALS", ctx), "ALS")
+        self.assertEqual(sim.entry_key(self.flag_entries["flag_ALS"], "ALS", ctx), "SFC")
+        self.assertEqual(self.manifest["SFC"], "SFC")
         self.assertEqual(self.manifest["ALS"], "SFC")
         self.assertEqual(self.manifest["ELS"], "ELS")
 

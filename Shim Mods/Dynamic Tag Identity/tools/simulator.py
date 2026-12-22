@@ -183,7 +183,11 @@ def flag_of(tag, ctx):
     """The EU5 arms the country shows."""
     ctx = {**ctx, "rank": virtual_flag_rank(tag, ctx["rank"], ctx.get("dev", 0))}
     key = entry_key(flag_entries().get("flag_" + tag), tag, ctx)
-    return key if key and key != tag else flag_manifest().get(tag, tag)
+    shipped = flag_manifest()
+    if key in (None, "", tag):
+        return shipped.get(tag, tag)
+    # Arms named like another tag are in a longer file (flag_rules.file_name).
+    return shipped[key] if key == f"{tag}_{shipped.get(key)}" else key
 
 def picks(tag, ctx):
     """(flag, full name)"""

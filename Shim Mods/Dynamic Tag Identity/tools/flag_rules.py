@@ -1,54 +1,48 @@
-"""Where the flags differ from EU5's own list, and the names of flag files."""
-import re
+"""Reading EU5's flag lists: reviewed exceptions, file names, ruling houses.
 
+flag_exceptions.tsv changes one entry of a country's list; every row says why:
+  priority  another place in the list
+  trigger   another condition, in EU5's words
+  arms      another coat of arms under the same condition
+  file      another name for the flag file
+"""
+import csv, os, re
+
+from eu4_data import HERE
 from eu5_vocabulary import DYNASTY_MAP
+from parse_eu5 import Parser, tokenize
 from tag_bindings import TAG_INDEX
 
-# EU5-1444 raises the Valois arms above their version with three fleurs, which
-# then never shows. This is EU5's own order.
-PRIORITIES = {"ANJ_valois": 3}
 
-_KIEV_SUBJECT = {"AND": [{"any_subject_or_below": [{"owns": ["location:kyiv"]}]},
-                         {"any_subject_or_below": [{"this": ["c:KIE"]}]}]}
-# coa -> EU5 trigger that replaces its own.
-TRIGGERS = {
-    # EU5 gives Bologna's Guelph arms (Angevin chief) to Ghibellines.
-    "BLG_guelphs": {"coa_def_guelphs_trigger": ["yes"]},
-    # Ruthenia joins the Commonwealth's arms when Kiev is its subject. Owning
-    # the land, as EU5 asks, is the normal state of EU4's Commonwealth.
-    "PLC_ruthenia": _KIEV_SUBJECT,
-    "PLC_lithuania_ruthenia": _KIEV_SUBJECT,
-    "PLC_lithuania_ruthenia_novgorod": {**_KIEV_SUBJECT, "coa_def_novgorod_ownership_trigger": ["yes"]},
-}
+def _exceptions():
+    with open(os.path.join(HERE, "tools", "flag_exceptions.tsv"), encoding="utf-8") as f:
+        return {(row["country"], row["coa"], row["change"]): row["value"] for row in csv.DictReader(f, delimiter="\t")}
 
-# ---------------- kept for the golden picks (tools/golden.py) ----------------
-# EU5's list would give these another flag at the start than the reviewed one:
-# Persia a plain red field, the Two Sicilies Anjou's arms, the Yuan the dragon
-# of the Qing. They keep the arms of tag_index.tsv.
-ONE_FLAG = {"PER", "TTS", "YUA"}
-# coa -> coa shown instead. EU5 gives Naples under a French house its French
-# arms; the reviewed picks of 1756-1792 (de Bourbon) have the civic ones.
-ARMS = {"NAP": "NAP_civic"}
+EXCEPTIONS = _exceptions()
 
-# EU4 tag -> {coa: file name}, where the arms named like the tag are not the
-# ones it starts with (EU5's VEN is Venice at war), or where a readable name helps.
-FILE_NAMES = {
-    "ALS": {"SFC": "ALS", "SFC_bishopric": "ALS_bishopric"},
-    "BEL": {"BEL_brabant": "BEL", "BEL": "BEL_tricolor"},
-    "BYT": {"KUL": "BYT", "KUL_brandenburg": "BYT_brandenburg"},
-    "ITA": {"ITA": "ITA_ghibelline"},
-    "VEN": {"VEN": "VEN_war"},
-}
+def apply(code, coa, priority, trigger):
+    """(coa, priority, trigger) of an entry in the list of an EU5 country."""
+    change = {key: EXCEPTIONS.get((code, coa, key)) for key in ("priority", "trigger", "arms")}
+    if change["trigger"]:
+        trigger = Parser(tokenize(change["trigger"])).parse_block()
+    return change["arms"] or coa, int(change["priority"] or priority), trigger
 
 def file_name(tag, coa):
-    """The flag file of a coa in the tag's list: named after the coa, unless
-    that is an EU4 tag for another country (FLO is Florida in EU4)."""
-    if coa in FILE_NAMES.get(tag, ()):
-        return FILE_NAMES[tag][coa]
-    if coa != tag and coa in TAG_INDEX and TAG_INDEX[coa]["bound"] != coa:
-        return tag if coa == TAG_INDEX[tag]["defkey"] else f"{tag}_{coa}"
-    return coa
+    """The flag file of a coa in the tag's list: named after the coa. But
+    <TAG>.tga always holds the base arms of that EU4 tag, because the 3D flags
+    on the map show nothing else. So arms named like a tag that starts with
+    others (ENG is St George's cross, FLO is Florida in EU4) get a longer name."""
+    row = TAG_INDEX[tag]
+    if (row["bound"], coa, "file") in EXCEPTIONS:
+        return EXCEPTIONS[row["bound"], coa, "file"]
+    if coa not in TAG_INDEX or base_arms(coa) == coa:
+        return coa
+    return tag if coa == base_arms(tag) else f"{tag}_{coa}"
 
+def base_arms(tag):
+    """The arms on <TAG>.tga, or None where EU4's own flag stays."""
+    row = TAG_INDEX[tag]
+    return None if row["source"] == "template-EU4ctx" and row["defkey"] == tag else row["defkey"]
 
 def ruling_house(trigger):
     """EU5 asks for the ruler's house, or the heir's while there is no ruler.

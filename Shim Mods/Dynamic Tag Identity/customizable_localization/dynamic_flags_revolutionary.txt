@@ -600,6 +600,18 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_revolutionary_TTS
+
+	text = {
+		localisation_key = TWS_revolutionary
+		trigger = {
+		dti_revolutionary_trigger = yes
+		}
+	}
+
+}
+
+defined_text = {
 	name = flag_revolutionary_TUS
 
 	text = {

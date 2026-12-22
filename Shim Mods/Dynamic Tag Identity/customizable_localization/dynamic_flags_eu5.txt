@@ -98,7 +98,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = ALS
+		localisation_key = SFC
 	}
 
 }
@@ -280,14 +280,14 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = BEL_tricolor
+		localisation_key = BEL_BEL
 		trigger = {
 		government = republic
 		}
 	}
 
 	text = {
-		localisation_key = BEL
+		localisation_key = BEL_brabant
 	}
 
 }
@@ -1000,7 +1000,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = CAS
+		localisation_key = CAS_CAS
 		trigger = {
 		is_subject = yes
 		}
@@ -1055,7 +1055,7 @@ defined_text = {
 	name = flag_CIL
 
 	text = {
-		localisation_key = CIL
+		localisation_key = CIL_CIL
 		trigger = {
 		dti_hetumids_dynasty_trigger = yes
 		government_rank = 2
@@ -1197,7 +1197,7 @@ defined_text = {
 	name = flag_DAN
 
 	text = {
-		localisation_key = DAN
+		localisation_key = DAN_DAN
 		trigger = {
 		dti_early_modern_republic_trigger = yes
 		}
@@ -1306,7 +1306,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = ENG
+		localisation_key = ENG_ENG
 		trigger = {
 		OR = { dti_date_after_1600 = yes government = republic }
 		}
@@ -1646,7 +1646,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = GBR
+		localisation_key = GBR_GBR
 		trigger = {
 		dti_date_after_1600 = yes
 		}
@@ -1877,7 +1877,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = GER
+		localisation_key = GER_GER
 		trigger = {
 		dti_revolutions_age_6_trigger = yes
 		}
@@ -2746,7 +2746,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = ITA_ghibelline
+		localisation_key = ITA_ITA
 		trigger = {
 		dti_ghibellines_trigger = yes
 		}
@@ -2922,7 +2922,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = KOR
+		localisation_key = KOR_KOR
 		trigger = {
 		dynasty = "Wang"
 		}
@@ -3684,7 +3684,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = NED
+		localisation_key = NED_NED
 		trigger = {
 		dti_absolutism_age_5_trigger = yes
 		}
@@ -3738,7 +3738,7 @@ defined_text = {
 	name = flag_NOL
 
 	text = {
-		localisation_key = NOL
+		localisation_key = NOL_NOL
 		trigger = {
 		government = republic
 		}
@@ -4003,6 +4003,29 @@ defined_text = {
 
 	text = {
 		localisation_key = PDV
+	}
+
+}
+
+defined_text = {
+	name = flag_PER
+
+	text = {
+		localisation_key = IRA
+		trigger = {
+		dti_revolutions_age_6_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = IRA_early_green
+		trigger = {
+		dti_reformation_age_4_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = IRA
 	}
 
 }
@@ -4390,7 +4413,7 @@ defined_text = {
 	name = flag_RMN
 
 	text = {
-		localisation_key = RMN
+		localisation_key = RMN_RMN
 		trigger = {
 		government = republic
 		}
@@ -4589,7 +4612,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SCA
+		localisation_key = SCA_SCA
 		trigger = {
 		dti_early_modern_republic_trigger = yes
 		NOT = { dti_absolute_monarchy_trigger = yes }
@@ -4940,7 +4963,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = SPA
+		localisation_key = SPA_SPA
 		trigger = {
 		dti_american_empire_trigger = yes
 		}
@@ -7128,6 +7151,29 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_TTS
+
+	text = {
+		localisation_key = TWS_revolutionary
+		trigger = {
+		has_reform = revolutionary_republic
+		}
+	}
+
+	text = {
+		localisation_key = TWS_aragonese
+		trigger = {
+		dti_spanish_arms_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = TWS
+	}
+
+}
+
+defined_text = {
 	name = flag_TUN
 
 	text = {
@@ -7904,7 +7950,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = VEN_war
+		localisation_key = VEN_VEN
 		trigger = {
 		is_at_war = yes
 		}
@@ -8165,6 +8211,22 @@ defined_text = {
 
 	text = {
 		localisation_key = YEM
+	}
+
+}
+
+defined_text = {
+	name = flag_YUA
+
+	text = {
+		localisation_key = CHI_Yuan
+		trigger = {
+		dti_mongolian_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = YUA
 	}
 
 }

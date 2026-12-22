@@ -116,8 +116,10 @@ mod. Rules:
 - Variant key = EU5 CoA def key, e.g. `WLS_welsh` (its own pre-rendered
   file `gfx/flags/WLS_welsh.tga`).
 - Texts are priority-ordered (first match wins); the last one always holds.
-  `<TAG>.tga` holds the arms that the entry calls so, else those of the last
-  text.
+  `<TAG>.tga` always holds the country's base arms (`defkey` in
+  `tag_index.tsv`), because the 3D flags on the map show nothing else. Arms
+  that EU5 names like a tag but that are not its base have a longer file name
+  (`ENG_ENG.tga` is St George's cross).
 - The country interface and inline flags use a revolutionary banner when its
   entry in `dynamic_flags_revolutionary.txt` matches and its asset
   exists. EU4 supplies the other revolutionary flags, including 3D map flags.
@@ -148,8 +150,8 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - `tools/tag_index.tsv` is reviewed by hand and is the only place that says
   which EU5 country an EU4 tag is. Names, flags and ranks all read it.
 - `port_eu5_flags.py` gives a tag the flag list of its EU5 country, with the
-  priorities and conditions of EU5. `flag_rules.py` holds the exceptions and
-  the file names. The porter stops when two countries need the same file.
+  priorities and conditions of EU5. The few exceptions are in
+  `flag_exceptions.tsv`, each with its reason. The porter stops when two countries need the same file.
 - A country without scripted arms gets the kind of flag that EU5's template
   lists choose for its culture, religion and government. The exact charge is
   random in EU5 and fixed by the tag here.
@@ -231,7 +233,7 @@ square flag cells).
 | Game data | `eu4_data.py`, `eu5_data.py`, `localisation.py`, `places.py`, `parse_eu5.py`, `modpaths.py` |
 | EU5 conditions to EU4 | `trigger_translator.py`, `eu5_vocabulary.py`, `shared_triggers.py` |
 | Names | `port_eu5_names.py`, `name_sources.py`, `name_entries.py`, `name_rules.py`, `conditional_names.py`, `name_loc.py`, `name_blocks.py`, `make_eu5_base_names.py` |
-| Flags | `port_eu5_flags.py`, `flag_rules.py`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
+| Flags | `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
 | Ranks, read by the shim | `make_setup_ranks.py`, `make_eu4_ranks.py` (from a `DYN_RANK_DUMP` log) |
 | Simulator | `eu4_state.py` (history files), `trigger_eval.py` (conditions), `simulator.py` (the shim's steps) |
 | Checks | `check_generated.py`, `golden.py`, `verify_names.py`, `audit_all_tags.py`, `audit_dynasties.py`, `verify_all_tags.py` (against a game log) |

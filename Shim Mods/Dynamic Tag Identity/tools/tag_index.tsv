@@ -21,7 +21,7 @@ AKS	Aksumite Empire	AKS		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unveri
 AKT	Ando	AKT	AKT	1444-scripted	exact	diff	same	close	none	OK
 ALA	Alaska	ALA		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code ALA 'Albaamaha' is a different country; EU4 name kept)
 ALB	Albania	ALB	ALB	EU5-scripted	exact	same	same	far	entry	OK
-ALE	Alencon	ALE_ancient	ALE	EU5-scripted	exact	group	same	-	entry	OK
+ALE	Alencon	ALE	ALE	EU5-scripted	exact	group	same	-	entry	OK
 ALG	Algiers	ALG	ALG	EU5-scripted	exact	same	same	close	none	OK
 ALH	Haasa	ALH		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (JRW Jarwanids precede the Jabrids who rule Haasa)
 ALO	Alodia	ALO	ALO	EU5-scripted	exact	same	diff	close	none	OK
@@ -108,7 +108,7 @@ BNY	Bunyoro	BNY	BNY	template-EU5	exact	diff	diff	close	none	OK
 BOH	Bohemia	BOH	BOH	EU5-scripted	exact	same	group	close	entry	OK
 BON	Bonoman	BON	BON	EU5-scripted	exact	diff	diff	close	none	OK
 BOS	Bosnia	BOS	BOS	EU5-scripted	exact	same	group	close	entry	OK
-BOU	Bourbonnais	BOU_ancient	BOU	EU5-scripted	substr	group	same	close	entry	OK
+BOU	Bourbonnais	BOU	BOU	EU5-scripted	substr	group	same	close	entry	OK
 BPI	Biapas	BIP	BIP	template-EU5	diff	diff	diff	-	none	OK-rebound BPI->BIP (EU5 BIP Biya-pas; loc rasht)
 BPR	Prome	BPR	BPR	EU5-scripted	exact	diff	diff	close	none	OK
 BRA	Brandenburg	BRA	BRA	EU5-scripted	exact	group	same	close	entry	OK
@@ -137,7 +137,7 @@ BUL	Bulgaria	BUL	BUL	1444-scripted	exact	same	same	far	entry	OK
 BUR	Burgundy	BUR	BUR	EU5-scripted	exact	same	same	close	entry	OK
 BUU	Burundi	BUU	BUU	template-EU5	exact	diff	diff	close	none	OK
 BYT	Bayreuth	KUL	KUL	1444-scripted	diff	diff	diff	-	none	OK
-BYZ	ByzantineEmpire	BYZ_eagle	BYZ	EU5-scripted	diff	group	same	close	entry	OK
+BYZ	ByzantineEmpire	BYZ	BYZ	EU5-scripted	diff	group	same	close	entry	OK
 CAB	Carib	CAB		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (KGN Kalinago are the island Caribs; EU4 Carib start on the Orinoco)
 CAD	Caddo	KDW	KDW	template-EU5	diff	diff	group	close	none	OK-rebound CAD->KDW (EU5 KDW Kadawdaachuh Caddo endonym; capital pid = EU4 cap 894)
 CAL	California	CAL		template-EU4ctx	diff	diff	same	-	none	OK-nobound-collision (EU5code CAL 'Charolais' is a different country; EU4 name kept)
@@ -175,7 +175,7 @@ CHU	Chukchi	CKC	CKC	1444-scripted	exact	diff	diff	far	none	OK
 CHV	Chavchuveny	CHV		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (CKC Chukchi is a different people with its own EU4 tag)
 CHY	Cheyenne	TTS	TTS	template-EU5	diff	diff	diff	-	none	OK-rebound CHY->TTS (EU5 TTS Tsetsehesahese; Cheyenne endonym)
 CIA	Chiaha	CIA		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (OTL Otali are Overhill Cherokee; Chiaha is a chiefdom EU4 counts as Yuchi)
-CIL	Cilicia	CIL	CIL	EU5-scripted	diff	diff	diff	-	none	OK
+CIL	Cilicia	CIL_rampant	CIL	EU5-scripted	diff	diff	diff	-	none	OK
 CIR	Circassia	CIR	CIR	EU5-scripted	exact	diff	same	close	none	OK
 CJA	Cajamarca	CUI	CUI	EU5-scripted	diff	diff	diff	-	none	OK-map CJA -> CUI (Cuismancu owns Kaxa Marca, the Cajamarca basin)
 CKW	Chokwe	CHO	CHO	EU5-scripted	exact	same	diff	far	none	OK
@@ -202,7 +202,7 @@ COW	Coweta	COW	COW	template-EU5	exact	diff	group	far	none	OK
 CRA	Charca	CRA	CRA	template-EU5	diff	diff	diff	close	none	OK (EU5 CRA entity verified same people; reclassified template-EU5)
 CRB	Cirebon	CRB		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code CRB 'Carbery' is a different country; EU4 name kept)
 CRE	Creek	MCG	MCG	template-EU5	diff	diff	diff	-	none	OK-rebound CRE->MCG (EU5 MCG Muscogee; Creek confederacy)
-CRI	Crimea	CRI_griffin	CRI_griffin	EU5-scripted	exact	same	same	close	entry	OK
+CRI	Crimea	CRI	CRI_griffin	EU5-scripted	exact	same	same	close	entry	OK
 CRN	Cornwall	CRN	CRN	EU5-scripted	exact	same	same	far	entry	OK
 CRO	Croatia	CRO	CRO	EU5-scripted	exact	same	same	far	none	OK
 CRT	Crete	CRT	CRT	EU5-scripted	diff	diff	group	close	none	OK
@@ -357,7 +357,7 @@ HUA	Huai	CAI	CAI	1444-scripted	exact	diff	diff	close	none	OK
 HUN	Hungary	HUN	HUN	EU5-scripted	exact	same	same	close	entry	OK
 HUR	Huron	HUR		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code HUR 'Hurga' is Manchurian, bound EJZ; EU4 name kept)
 HWK	Hathawekela	HAT	HAT	template-EU5	diff	diff	diff	-	none	OK-rebound HWK->HAT (EU5 HAT Hathawekela pop; name exact)
-ICE	Iceland	ICE_lion	ICE	EU5-scripted	exact	same	same	close	entry	OK
+ICE	Iceland	ICE	ICE	EU5-scripted	exact	same	same	close	entry	OK
 ICH	Ichisi	ICH		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (OCT Ocute is a different chiefdom)
 ICM	Ichma	ICM	ICM	EU5-scripted	exact	diff	same	far	none	OK
 IDR	Idar	IDR	IDR	EU5-scripted	exact	same	diff	close	none	OK
@@ -457,7 +457,7 @@ KOH	Koho	KOH		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5cod
 KOI	Mann	MNN	MNN	EU5-scripted	exact	diff	same	close	none	OK
 KOJ	Jerusalem	KOJ	KOJ	EU5-scripted	exact	group	same	close	entry	OK
 KOK	Ferghana	TIA	TIA	template-1444	diff	diff	diff	far	none	OK-sweep KOK -> TIA (same polity, EU5 setup template)
-KOL	Cologne	KOL_civic	KOL_civic	EU5-scripted	exact	diff	same	-	entry	OK
+KOL	Cologne	KOL	KOL_civic	EU5-scripted	exact	diff	same	-	entry	OK
 KON	Kongo	KON	KON	EU5-scripted	exact	group	diff	close	none	OK
 KOR	Korea	JOE	JOE	1444-scripted	diff	diff	diff	-	entry	OK
 KRA	Krakow	KRA		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code KRA 'Kira' is a different country; EU4 name kept)
@@ -580,7 +580,7 @@ MIR	Imerina	MIR	MIR	EU5-scripted	exact	diff	diff	close	none	OK
 MIS	Miskito	MIS		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code MIS 'Minsk' is a different country; EU4 name kept)
 MIX	Mixtec	MIX	MIX	template-EU5	diff	diff	group	close	none	OK (EU5 MIX pop verified same people; reclassified template-EU5)
 MJE	Majeerteen	MJE	MJE	template-EU5	diff	diff	same	-	none	OK (EU5 MJE entity verified same people; reclassified template-EU5)
-MJO	Majorca	MLL	MLL	EU5-scripted	diff	diff	diff	-	entry	OK-sweep MJO -> MLL (same polity)
+MJO	Majorca	MLL_castle	MLL	EU5-scripted	diff	diff	diff	-	entry	OK-sweep MJO -> MLL (same polity)
 MJZ	Jianzhou	JNZ	JNZ	1444-scripted	exact	diff	diff	close	none	OK
 MKA	Mong Kawng	MKA	MKA	EU5-scripted	exact	diff	diff	far	none	OK
 MKL	Mecklenburg	MKL	MKL	EU5-scripted	exact	diff	same	close	entry	OK
@@ -628,7 +628,7 @@ MTR	Mataram	MTR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5
 MTZ	Metz	MTZ	MTZ	EU5-scripted	diff	diff	same	-	none	OK
 MUG	Mughals	MUG	MUG	EU5-scripted	substr	diff	diff	-	none	OK-accepted
 MUL	Multan	MLA	MLA	1444-scripted	exact	diff	same	-	none	OK
-MUN	Münster	MUN_red	MUN	EU5-scripted	exact	diff	same	-	entry	OK
+MUN	Münster	MUN	MUN	EU5-scripted	exact	diff	same	-	entry	OK
 MVA	Moravia	MVA	MVA	EU5-scripted	exact	group	group	close	none	OK
 MYA	Mong Yang	MYA	MYA	EU5-scripted	exact	diff	diff	close	none	OK
 MYR	Xibe	MYR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (YER Yeren is the Wild Jurchen as a whole)
@@ -821,7 +821,7 @@ SHU	Shu	CUN	CUN	1444-scripted	exact	diff	diff	close	none	OK
 SHY	Uzbek	UZB	UZB	1444-scripted	diff	diff	diff	-	none	OK
 SIA	Siam	SIA	SIA	EU5-scripted	exact	diff	diff	-	none	OK
 SIB	Sibir	SBR	SBR	EU5-scripted	diff	diff	diff	far	none	OK-rebound SIB->SBR (EU5-1444 SBR Taibugids capital chimgi_tura; Sibir ruling clan)
-SIC	Sicily	SIC_ancient	SIC	EU5-scripted	exact	same	same	-	entry	OK
+SIC	Sicily	SIC	SIC	EU5-scripted	exact	same	same	-	entry	OK
 SIE	Siena	SIE	SIE	EU5-scripted	exact	same	same	-	entry	OK
 SIL	Silesia	SIL	SIL	EU5-scripted	exact	diff	diff	-	none	OK
 SIO	Sioux	SIO		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (BKT Bdewekhantunwan is one Sioux band)
@@ -927,7 +927,7 @@ TPQ	Tupiniquim	TPQ	TPQ	EU5-scripted	exact	diff	diff	far	none	OK
 TPR	Tripura	TWI	TWI	EU5-scripted	diff	diff	diff	-	none	OK-sweep TPR -> TWI (same polity)
 TRA	Transylvania	TRA	TRA	EU5-scripted	exact	group	same	close	entry	OK
 TRE	Trebizond	TRE	TRE	EU5-scripted	exact	group	same	close	entry	OK
-TRI	Trier	TRI_cross	TRI_cross	EU5-scripted	exact	diff	same	-	entry	OK
+TRI	Trier	TRI	TRI_cross	EU5-scripted	exact	diff	same	-	entry	OK
 TRP	Tripoli	TRP	TRP	EU5-scripted	exact	diff	same	far	none	OK
 TRS	Transoxiana	TIS	TIS	1444-scripted	diff	diff	same	-	none	OK-remap
 TRT	Tirhut	ONW	ONW	EU5-scripted	diff	diff	diff	far	none	OK-sweep TRT -> ONW (same polity)
@@ -941,7 +941,7 @@ TTT	TeTaiTokerau	PUH	PUH	template-EU5	diff	diff	diff	-	none	OK-rebound TTT->PUH 
 TUA	Tapuia	TUA		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (AIM Aimore is one of the peoples called Tapuia)
 TUN	Tunis	TUN	TUN	EU5-scripted	exact	same	same	close	entry	OK
 TUR	Ottomans	TUR	TUR	EU5-scripted	exact	diff	same	close	entry	OK
-TUS	Tuscany	TUS	TUS	EU5-scripted	exact	diff	diff	-	entry	OK
+TUS	Tuscany	TUS_merchant	TUS	EU5-scripted	exact	diff	diff	-	entry	OK
 TVE	Tver	TVE	TVE	EU5-scripted	exact	diff	same	close	none	OK
 TYO	Tyo	TKE	TKE	template-EU5	diff	diff	diff	-	none	OK-map TYO -> TKE (Bateke are the Tyo (Anziku) kingdom)
 TYR	Tyrone	TYR	TYR	EU5-scripted	exact	same	same	-	none	OK

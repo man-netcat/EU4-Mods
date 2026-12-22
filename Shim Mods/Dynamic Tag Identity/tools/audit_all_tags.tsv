@@ -56,7 +56,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 55	ASI	Assiniboine	NDA	template-1444	NDA	ok	ok	PASS		eu5name='Nakoda'
 56	ASK	Ashikaga	ASK	1444-scripted	ASK	ok	ok	PASS		eu5name='Ashikaga' | def[eu5:pre_scripted_countries_japanese_clans.txt:170]:Ashikaga
 57	ASS	Assam	AHO	EU5-scripted	AHO	ok	ok	PASS		eu5name='Ahom' | def[eu5:pre_scripted_countries.txt:565]:Tai-Ahom
-58	AST	Astrakhan	ATR	EU5-scripted	ATR_crown	ok	ok	PASS		eu5name='Astrakhan' | def[eu5:pre_scripted_countries.txt:2620]:Astrakhan - Kuchuk tamgha
+58	AST	Astrakhan	ATR	EU5-scripted	ATR	ok	ok	PASS		eu5name='Astrakhan' | def[eu5:pre_scripted_countries.txt:2620]:Astrakhan - Kuchuk tamgha
 59	ASU	Asturias	ATS	1444-scripted	ATS	ok	ok	PASS		eu5name='Asturias' | def[1444:zz_1444_coat_of_arms.txt:1779]:Asturias | setup1444[1444_western_europe.txt]:Asturias
 60	ATA	Atahachi		template-EU4ctx	ATA	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 61	ATH	Athens	ATH	EU5-scripted	ATH	ok	ok	PASS		eu5name='Athens' | def[eu5:pre_scripted_countries.txt:2459]:Athens
@@ -145,7 +145,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 144	CAN	Canada	CAN	EU5-scripted	CAN	ok	ok	PASS		eu5name='Canada' | def[eu5:pre_scripted_countries.txt:6756]:Canada
 145	CAO	Cahokia	CHK	template-EU5	CHK	ok	ok	PASS		eu5name='Cahokia'
 146	CAQ	Casqui	CSQ	template-EU5	CSQ	ok	ok	PASS		eu5name='Casqui'
-147	CAS	Castile	CAS_castile_leon	EU5-scripted	CAS	ok	ok	PASS		
+147	CAS	Castile	CAS_castile_leon	EU5-scripted	CAS_castile_leon	ok	ok	PASS		
 148	CAT	Catalonia	CAT	EU5-scripted	CAT	ok	ok	PASS		eu5name='Catalonia' | def[eu5:pre_scripted_countries.txt:7141]:Catalonia
 149	CAY	Cayuga	GYO	template-EU5	GYO	ok	ok	PASS		eu5name='Gayogohono'
 150	CBA	Chiba	CBA	1444-scripted	CBA	ok	ok	PASS		eu5name='Chiba' | def[eu5:pre_scripted_countries_japanese_clans.txt:243]:Chiba
@@ -168,14 +168,14 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 167	CHL	Chile		template-EU4ctx	CHL	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 168	CHM	Chimu	CHM	EU5-scripted	CHM	ok	ok	PASS		eu5name='Chimu' | def[eu5:pre_scripted_countries.txt:8201]:Chimu
 169	CHO	Choctaw	CHC	template-EU5	CHC	ok	ok	PASS		eu5name='Chahta'
-170	CHP	Champagne	CHP	EU5-scripted	SAN	ok	ok	PASS		eu5name='Champagne' | def[eu5:pre_scripted_countries.txt:8278]:Champagne - Using the ancient design for difference with Sancerre
+170	CHP	Champagne	CHP	EU5-scripted	CHP	ok	ok	PASS		eu5name='Champagne' | def[eu5:pre_scripted_countries.txt:8278]:Champagne - Using the ancient design for difference with Sancerre
 171	CHR	Chernigov	CHR	template-EU5	CHR	ok	ok	PASS		eu5name='Chernihiv' | def[eu5:pre_scripted_countries.txt:8291]:Chernigov
 172	CHT	Chorti	CHT	EU5-scripted	CHT	ok	ok	PASS		eu5name='Chorti' | def[eu5:pre_scripted_countries.txt:8355]:Chorti
 173	CHU	Chukchi	CKC	1444-scripted	CKC	ok	ok	PASS		eu5name='Chukchi' | setup1444[1444_oceania_australia_and_siberia.txt]:
 174	CHV	Chavchuveny		template-EU4ctx	CHV	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 175	CHY	Cheyenne	TTS	template-EU5	TTS	ok	ok	PASS		eu5name='Tsetsehesahese'
 176	CIA	Chiaha		template-EU4ctx	CIA	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
-177	CIL	Cilicia	CIL	EU5-scripted	CIL	ok	ok	PASS		eu5name='Cilicia' | def[eu5:pre_scripted_countries.txt:8405]:Armenia-Cilicia 14th c. using the lion passant guardant, as featured on coins, armorials and portolans (composition varies a lot)
+177	CIL	Cilicia	CIL	EU5-scripted	CIL_rampant	ok	ok	PASS		eu5name='Cilicia' | def[eu5:pre_scripted_countries.txt:8405]:Armenia-Cilicia 14th c. using the lion passant guardant, as featured on coins, armorials and portolans (composition varies a lot)
 178	CIR	Circassia	CIR	EU5-scripted	CIR	ok	ok	PASS		eu5name='Circassia' | def[eu5:pre_scripted_countries.txt:8488]:Circassia
 179	CJA	Cajamarca	CUI	EU5-scripted	CUI	ok	ok	PASS		eu5name='Cuismancu' | def[eu5:pre_scripted_countries.txt:10200]:Cuismancu
 180	CKW	Chokwe	CHO	EU5-scripted	CHO	ok	ok	PASS		eu5name='Chokwe' | def[eu5:pre_scripted_countries.txt:8257]:Chokwe
@@ -222,7 +222,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 221	DAI	Dai Viet	DAI	EU5-scripted	DAI	ok	ok	PASS		eu5name='Đại Việt' | def[eu5:pre_scripted_countries.txt:10539]:Dai Viet
 222	DAL	Dalmatia	DAL	EU5-scripted	DAL	ok	ok	PASS		eu5name='Dalmatia' | def[eu5:pre_scripted_countries.txt:10586]:Dalmatia | setup1444[1444_eastern_europe.txt]:Dalmatia
 223	DAM	Damot	DAM	EU5-scripted	DAM	ok	ok	PASS		eu5name='Damot' | def[eu5:pre_scripted_countries.txt:10603]:Damot
-224	DAN	Denmark	DAN	EU5-scripted	DAN	ok	ok	PASS		eu5name='Denmark' | def[eu5:pre_scripted_countries.txt:10617]:Denmark
+224	DAN	Denmark	DAN	EU5-scripted	DAN_lions	ok	ok	PASS		eu5name='Denmark' | def[eu5:pre_scripted_countries.txt:10617]:Denmark
 225	DAR	Darfur		template-EU4ctx	DAR	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 226	DAU	Dauphine	DAU	EU5-scripted	DAU	ok	ok	PASS		eu5name='Viennois' | def[eu5:pre_scripted_countries.txt:10682]:Dauphiné of Viennois | BIND verified via def/setup/name token similarity
 227	DAW	Dawasir	DWS	EU5-scripted	DWS	ok	ok	PASS		eu5name='Dawasir' | def[eu5:pre_scripted_countries.txt:11730]:Dawasir
@@ -249,7 +249,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 248	EJZ	Nanai	HUR	template-EU5	HUR	ok	ok	PASS		eu5name='Hūrga'
 249	ELS	Alsace	ELS	1444-scripted	ELS	ok	ok	PASS		eu5name='Alsace' | def[1444:zz_1444_coat_of_arms.txt:2891]:Alsace - gules, a bend argent cotised fleury (own def; vanilla ALS stays as is)
 250	ENA	Ennarea	ENN	EU5-scripted	ENN	ok	ok	PASS		eu5name='Ennarea' | def[eu5:pre_scripted_countries.txt:12234]:Ennarea
-251	ENG	England	ENG	EU5-scripted	ENG	ok	ok	PASS		eu5name='England' | def[eu5:pre_scripted_countries.txt:11864]:St George Cross
+251	ENG	England	ENG	EU5-scripted	ENG_quarterly_france_ancient	ok	ok	PASS		eu5name='England' | def[eu5:pre_scripted_countries.txt:11864]:St George Cross
 252	EOR	Eora		template-EU4ctx	EOR	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 253	EPI	Epirus	EPI	EU5-scripted	EPI	ok	ok	PASS		eu5name='Epirus' | def[eu5:pre_scripted_countries.txt:12249]:Epirus
 254	ERE	Eretna	ERE	template-EU5	ERE	ok	ok	PASS		eu5name='Eretnids' | def[eu5:pre_scripted_countries.txt:12300]:Eretnid
@@ -271,7 +271,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 270	FLY	Offaly	FLY	EU5-scripted	FLY	ok	ok	PASS		eu5name='Offaly' | def[eu5:pre_scripted_countries.txt:13294]:Offaly
 271	FOI	Foix	FOI	EU5-scripted	FOI	ok	ok	PASS		eu5name='Foix' | def[eu5:pre_scripted_countries.txt:13342]:Foix
 272	FOX	Fox	MSK	template-1444	MSK	ok	ok	PASS		eu5name='Meskawki'
-273	FRA	France	FRA	EU5-scripted	FRA_renaissance	ok	ok	PASS		eu5name='France' | def[eu5:pre_scripted_countries.txt:13423]:France
+273	FRA	France	FRA	EU5-scripted	FRA	ok	ok	PASS		eu5name='France' | def[eu5:pre_scripted_countries.txt:13423]:France
 274	FRB	Freiburg	FBG	EU5-scripted	FBG	ok	ok	PASS		eu5name='Freiburg' | def[eu5:pre_scripted_countries.txt:12867]:Freiburg - Zähringen eagle without border for difference with Fürstenberg
 275	FRC	Franche-Comté	FCB	EU5-scripted	FCB	ok	ok	PASS		eu5name='Franche-Comté' | def[eu5:pre_scripted_countries.txt:12883]:Counts Palatine of Burgundy
 276	FRE	Freising	FRE	EU5-scripted	FRE	ok	ok	PASS		eu5name='Freising' | def[eu5:pre_scripted_countries.txt:13354]:Freising
@@ -284,12 +284,12 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 283	GAL	Galicia	GLC	EU5-scripted	GLC	ok	ok	PASS		eu5name='Galicia' | def[eu5:pre_scripted_countries.txt:14785]:Galicia
 284	GAM	Guamar	GAM	EU5-scripted	GAM	ok	ok	PASS		eu5name='Guamar' | def[eu5:pre_scripted_countries.txt:13668]:Guamares (Penxamu)
 285	GAZ	Gazikumukh	GZK	1444-scripted	GZK	ok	ok	PASS		eu5name='Gazikumukh' | def[1444:zz_1444_coat_of_arms.txt:1339]: | setup1444[1444_caucasus.txt]:Gazikumukh
-286	GBR	Great Britain	GBR	EU5-scripted	GBR	ok	ok	PASS		eu5name='Great Britain' | def[eu5:pre_scripted_countries.txt:13733]:Great Britain
+286	GBR	Great Britain	GBR	EU5-scripted	GBR_1603	ok	ok	PASS		eu5name='Great Britain' | def[eu5:pre_scripted_countries.txt:13733]:Great Britain
 287	GDW	Garha	GHR	EU5-scripted	GHR	ok	ok	PASS		eu5name='Garha' | def[eu5:pre_scripted_countries.txt:14750]:Garha
 288	GEL	Gelre	GEL	EU5-scripted	GEL	ok	ok	PASS		eu5name='Guelders' | def[eu5:pre_scripted_countries.txt:14507]:Guelders | ADJUDICATED BIND: def[eu5:pre_scripted_countries.txt:14507]:Guelders - English exonym of Gelre, same duchy
 289	GEN	Genoa	GEN	EU5-scripted	GEN	ok	ok	PASS		eu5name='Genoa' | def[eu5:pre_scripted_countries.txt:14522]:Genoa
 290	GEO	Georgia	GEO	EU5-scripted	GEO	ok	ok	PASS		eu5name='Georgia' | def[eu5:pre_scripted_countries.txt:14576]:Georgia
-291	GER	Germany	GER	EU5-scripted	GER	ok	ok	PASS		eu5name='Germany' | def[eu5:pre_scripted_countries.txt:14598]:Germany
+291	GER	Germany	GER	EU5-scripted	GER_cross	ok	ok	PASS		eu5name='Germany' | def[eu5:pre_scripted_countries.txt:14598]:Germany
 292	GHD	Djerid	DJE	EU5-scripted	DJE	ok	ok	PASS		eu5name='Djerid' | def[eu5:pre_scripted_countries.txt:11210]:Djerid
 293	GHR	Garhwal	GWL	EU5-scripted	GWL	ok	ok	PASS		eu5name='Garhwal' | def[eu5:pre_scripted_countries.txt:15747]:Garhwal
 294	GLE	Geledi	GLE	template-EU5	GLE	ok	ok	PASS		eu5name='Geledi'
@@ -459,7 +459,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 458	KOK	Ferghana	TIA	template-1444	TIA	ok	ok	PASS		eu5name='Fergāna' | setup1444[1444_persia.txt]:Fergana Timurids
 459	KOL	Cologne	KOL_civic	EU5-scripted	KOL	ok	ok	PASS		
 460	KON	Kongo	KON	EU5-scripted	KON	ok	ok	PASS		eu5name='Kongo' | def[eu5:pre_scripted_countries.txt:21483]:Kongo | setup1444[1444_africa.txt]:Kongo
-461	KOR	Korea	JOE	1444-scripted	KOR	ok	ok	PASS		eu5name='Joseon' | def[eu5:pre_scripted_countries.txt:19662]:Joseon Korea | ADJUDICATED BIND: tied to JOE per EU5-1444 flag_definitions KOR.coa=JOE (000_1444_flag_definitions.txt:1149, Yi condition); generic KOR def (pre_scripted:21497) is Goryeo/Wang
+461	KOR	Korea	JOE	1444-scripted	JOE	ok	ok	PASS		eu5name='Joseon' | def[eu5:pre_scripted_countries.txt:19662]:Joseon Korea | ADJUDICATED BIND: tied to JOE per EU5-1444 flag_definitions KOR.coa=JOE (000_1444_flag_definitions.txt:1149, Yi condition); generic KOR def (pre_scripted:21497) is Goryeo/Wang
 462	KRA	Krakow		template-EU4ctx	KRA	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 463	KRB	Courland	KUR	EU5-scripted	KUR	ok	ok	PASS		eu5name='Courland' | def[eu5:pre_scripted_countries.txt:21914]:Kurland (Duchy)
 464	KRC	Korchin	KHA	1444-scripted	KHA	ok	ok	PASS		eu5name='Kharchin (Not Khorchin??)' | def[1444:zz_1444_coat_of_arms.txt:553]:Khorchin
@@ -645,7 +645,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 644	NAX	Naxos	NAX	EU5-scripted	NAX	ok	ok	PASS		eu5name='Naxos' | def[eu5:pre_scripted_countries.txt:28063]:Naxos
 645	NBI	Nubia	NUB	EU5-scripted	NUB	ok	ok	PASS		eu5name='Nubia' | def[eu5:pre_scripted_countries.txt:29494]:Nubia
 646	NDO	Ndongo	NDO	template-1444	NDO	ok	ok	PASS		eu5name='Ndongo' | setup1444[1444_africa.txt]:Ndongo
-647	NED	Netherlands	NED	EU5-scripted	NED	ok	ok	PASS		eu5name='Netherlands' | def[eu5:pre_scripted_countries.txt:28119]:Seven United Provinces/Netherlands - Prinsenvlag
+647	NED	Netherlands	NED	EU5-scripted	NED_lion	ok	ok	PASS		eu5name='Netherlands' | def[eu5:pre_scripted_countries.txt:28119]:Seven United Provinces/Netherlands - Prinsenvlag
 648	NEH	Nehiyaw		template-EU4ctx	NEH	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 649	NEV	Nevers	NEV	EU5-scripted	NEV	ok	ok	PASS		eu5name='Nevers' | def[eu5:pre_scripted_countries.txt:28278]:Nevers - Original design from Nevers dynasty (only own arms for the county)
 650	NGA	Nagaur	NAU	1444-scripted	NAU	ok	ok	PASS		eu5name='Nagaur' | def[1444:zz_1444_India.txt:63]:Nagaur | setup1444[1444_india.txt]:Nagaur
@@ -656,7 +656,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 655	NMB	Upper Palatinate	NMK	1444-scripted	NMK	ok	ok	PASS		eu5name='Neumarkt' | def[1444:zz_1444_coat_of_arms.txt:3041]:Christopher III Neumarkt | setup1444[1444_western_europe.txt]:Neumarkt
 656	NNG	Ning	CNG	1444-scripted	CNG	ok	ok	PASS		eu5name='Níng' | def[1444:zz_1444_chinese_revolters.txt:254]: | setup1444[1444_chinese_revolters.txt]:Ning
 657	NOG	Nogai	NOG	1444-scripted	NOG	ok	ok	PASS		eu5name='Nogai' | def[eu5:pre_scripted_countries.txt:28652]:Nogai - Nogay tamgha
-658	NOL	Northumberland	NOL	EU5-scripted	NOL	ok	ok	PASS		eu5name='Northumberland' | def[eu5:pre_scripted_countries.txt:28672]:Northumberland - Modern design
+658	NOL	Northumberland	NOL	EU5-scripted	NOL_ancient	ok	ok	PASS		eu5name='Northumberland' | def[eu5:pre_scripted_countries.txt:28672]:Northumberland - Modern design
 659	NOO	Nyoongah		template-EU4ctx	NOO	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 660	NOR	Norway	NOR	EU5-scripted	NOR	ok	ok	PASS		eu5name='Norway' | def[eu5:pre_scripted_countries.txt:28752]:Norway 14th c. (& modern) design with the regular axe
 661	NOV	Novgorod	NOV	EU5-scripted	NOV	ok	ok	PASS		eu5name='Velikiy Novgorod' | def[eu5:pre_scripted_countries.txt:28853]:Novgorod - Cross calvary from seal & banners
@@ -780,7 +780,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 779	RIG	Riga	RIG	EU5-scripted	RIG	ok	ok	PASS		eu5name='Riga' | def[eu5:pre_scripted_countries.txt:34189]:Riga - 15th c.
 780	RJK	Rajkot		template-EU4ctx	RJK	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 781	RJP	Rajputana	RJP	EU5-scripted	RJP	ok	ok	PASS		eu5name='Rajputana' | def[eu5:pre_scripted_countries.txt:34302]:Rajputana
-782	RMN	Romania	RMN	EU5-scripted	RMN	ok	ok	PASS		eu5name='Romania' | def[eu5:pre_scripted_countries.txt:34381]:Romania - Modern tricolor
+782	RMN	Romania	RMN	EU5-scripted	RMN_wallachia	ok	ok	PASS		eu5name='Romania' | def[eu5:pre_scripted_countries.txt:34381]:Romania - Modern tricolor
 783	RMP	Rohilkhand		template-EU4ctx	RMP	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 784	ROM	Roman Empire	ROM	EU5-scripted	ROM	ok	ok	PASS		eu5name='Rome' | def[eu5:pre_scripted_countries.txt:34440]:Roman Empire | BIND verified via def/setup/name token similarity
 785	ROT	Rothenburg	ROT	EU5-scripted	ROT	ok	ok	PASS		eu5name='Rothenburg' | def[eu5:pre_scripted_countries.txt:34498]:Rothenburg
@@ -805,7 +805,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 804	SAX	Saxony	SAX	EU5-scripted	SAX	ok	ok	PASS		eu5name='Saxony' | def[eu5:pre_scripted_countries.txt:35241]:Saxony | setup1444[1444_western_europe.txt]:Saxony
 805	SBA	Shiba	SBA	1444-scripted	SBA	ok	ok	PASS		eu5name='Shiba' | def[eu5:pre_scripted_countries_japanese_clans.txt:1442]:Shiba
 806	SBP	Sambalpur		template-EU4ctx	SBP	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
-807	SCA	Scandinavia	SCA	EU5-scripted	SCA	ok	ok	PASS		eu5name='Scandinavia' | def[eu5:pre_scripted_countries.txt:35403]:Scandinavia
+807	SCA	Scandinavia	SCA	EU5-scripted	SCA_denmark	ok	ok	PASS		eu5name='Scandinavia' | def[eu5:pre_scripted_countries.txt:35403]:Scandinavia
 808	SCO	Scotland	SCO	EU5-scripted	SCO_monarchy	ok	ok	PASS		eu5name='Scotland'
 809	SDY	Sadiya	CUT	template-EU5	CUT	ok	ok	PASS		eu5name='Chutia' | def[eu5:pre_scripted_countries.txt:10242]:Chutia
 810	SEN	Seneca	ONN	template-EU5	ONN	ok	ok	PASS		eu5name='Onondowa'ga'
@@ -850,7 +850,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 849	SOO	So	SOU	1444-scripted	SOU	ok	ok	PASS		eu5name='Sō' | def[eu5:pre_scripted_countries_japanese_clans.txt:1546]:So
 850	SOR	Lusatia	SOR	EU5-scripted	SOR	ok	ok	PASS		eu5name='Lusatia' | def[eu5:pre_scripted_countries.txt:37352]:Lusatia
 851	SOS	Sus	SOS	EU5-scripted	SOS	ok	ok	PASS		eu5name='Sus' | def[eu5:pre_scripted_countries.txt:37380]:Sus
-852	SPA	Spain	SPA	EU5-scripted	SPA	ok	ok	PASS		eu5name='Spain' | def[eu5:pre_scripted_countries.txt:37394]:Spain - Cross of Burgundy
+852	SPA	Spain	SPA	EU5-scripted	SPA_base	ok	ok	PASS		eu5name='Spain' | def[eu5:pre_scripted_countries.txt:37394]:Spain - Cross of Burgundy
 853	SPI	Sardinia-Piedmont	SAR_piedmont	EU5-scripted	SAR_piedmont	ok	ok	PASS		eu5name='Sardinia-Piedmont'
 854	SPL	Spoleto	SPL	EU5-scripted	SPL	ok	ok	PASS		eu5name='Spoleto' | def[eu5:pre_scripted_countries.txt:37769]:Spoleto
 855	SRG	Surguja	RKS	EU5-scripted	RKS	ok	ok	PASS		eu5name='Raksel' | def[eu5:pre_scripted_countries.txt:34343]:Raksel

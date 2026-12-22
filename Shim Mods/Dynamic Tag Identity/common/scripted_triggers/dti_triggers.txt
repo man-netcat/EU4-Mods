@@ -527,6 +527,10 @@ dti_medici_dynasty_trigger = {
 	dynasty = "de' Medici"
 }
 
+dti_mongolian_trigger = {
+	OR = { primary_culture = buryat primary_culture = khalkha primary_culture = oirats }
+}
+
 dti_nasrid_granada_trigger = {
 	tag = GRA
 	dynasty = "Nasrid"
@@ -650,7 +654,7 @@ dti_subject_holds_land_trigger = {
 }
 
 dti_tamgha_trigger = {
-	OR = { primary_culture = buryat primary_culture = khalkha primary_culture = oirats primary_culture = kirgiz primary_culture = uyghur }
+	OR = { dti_mongolian_trigger = yes primary_culture = kirgiz primary_culture = uyghur }
 }
 
 dti_tatar_trigger = {

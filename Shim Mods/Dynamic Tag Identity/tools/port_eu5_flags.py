@@ -4,7 +4,8 @@
 EU5 shows the definition with the highest priority whose trigger holds. The
 entry flag_<TAG> lists them in that order, with the conditions translated to
 EU4 (trigger_translator.py). tag_index.tsv says which EU5 country a tag is and
-which arms it has without a list; flag_rules.py has the exceptions.
+which arms it has without a list; flag_exceptions.tsv has the
+exceptions.
 
 Outputs:
   customizable_localization/dynamic_flags_eu5.txt
@@ -71,11 +72,10 @@ def _flag(definition, code, report) -> Optional[Flag]:
     coa = scalar(definition.get("coa"))
     if not isinstance(coa, str):
         return None
-    coa = coa.strip('"')
-    coa = rules.ARMS.get(coa, coa)
-    priority = rules.PRIORITIES.get(coa, int(scalar(definition.get("priority", ["0"]))))
-    trigger = rules.TRIGGERS.get(coa, as_block(definition.get("trigger", [])))
-    if coa not in coa_defs.load_defs():
+    coa, priority, trigger = rules.apply(code, coa.strip('"'), int(scalar(definition.get("priority", ["0"]))),
+                                         as_block(definition.get("trigger", [])))
+    # Only a country's own arms may be missing: EU5 makes them up.
+    if coa != code and coa not in coa_defs.load_defs():
         report.append(f"{code}: coa={coa} prio={priority} has no arms in EU5")
         return None
     house = rules.ruling_house(trigger)
@@ -91,10 +91,10 @@ def list_code(tag, lists):
     Yuan, not those of its EU5 namesake, and Sardinia-Piedmont is only one
     version of Sardinia."""
     row = TAG_INDEX[tag]
-    if not row["bound"] or tag in rules.ONE_FLAG:
+    if not row["bound"]:
         return None
     code = row["bound"] if row["bound"] in lists else row["bound"].split("_")[0]
-    if code in lists and (row["defkey"] == code or code == tag == row["defkey"].split("_")[0]):
+    if code in lists and code in (tag, row["bound"]) and code in (row["defkey"], row["defkey"].split("_")[0]):
         return code
     # Joseon's arms are in the list of Korea.
     return tag if any(f.coa == row["defkey"] for f in lists.get(tag, ())) else None
@@ -130,19 +130,13 @@ def revolutionary(texts):
             for file, condition in texts if REVOLUTION in map(str.strip, condition.split("\n"))]
 
 def flag_files(entries):
-    """flag file -> coa, of all entries and all tags. <TAG>.tga holds the arms
-    that an entry calls so, else those that show when no condition holds."""
-    files = {}
-    def add(file, coa, tag):
-        if files.setdefault(file, coa) != coa:
-            raise SystemExit(f"{tag}: {file}.tga would hold {files[file]} and {coa}: see flag_rules.FILE_NAMES")
+    """flag file -> coa: the base arms of every tag and the arms in the lists."""
+    files = {tag: row["defkey"] for tag, row in TAG_INDEX.items()}
     for tag, texts in entries.items():
         for file, flag in texts:
-            add(file, flag.coa, tag)
-    for tag, row in TAG_INDEX.items():
-        texts = entries[tag]
-        if all(file != tag for file, _ in texts) and files.get(tag) != row["defkey"]:
-            add(tag, texts[-1][1].coa if texts else row["defkey"], tag)
+            if files.setdefault(file, flag.coa) != flag.coa:
+                raise SystemExit(f"{tag}: {file}.tga would hold {files[file]} and {flag.coa}: "
+                                 "add a file row to flag_exceptions.tsv")
     return files
 
 def write(path, text):
