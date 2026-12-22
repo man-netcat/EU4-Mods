@@ -1,172 +1,105 @@
 #!/usr/bin/env python3
-"""Pre-render every shipped flag TGA from EU5/EU5-1444 CoA defs.
+"""Render the flags that ship, gfx/flags/<file>.tga (192x128).
 
-Flags ship ONLY as pre-rendered gfx/flags/<stem>.tga files (192x128,
-wide atlas). There is no runtime composition and no component blocks
-in the mod: this tool renders each manifest stem offline with the
-Python composer (tools/coa_compose.py) and writes the TGA.
+tools/flag_keys.txt says which coat of arms each file holds. The files in
+tools/eu4ctx_stems.txt keep EU4's own flag, converted to the wide format.
+A file is made again when its definition, the templates, the renderer or EU4's
+flag changed (tools/.flag_cache.json). It does not notice changed textures.
 
-Manifest pairs (stem -> defkey) come from tools/flag_keys.txt (written
-by port_eu5_flags.py). Resolution mirrors the old force-template rule:
-a stem equal to its defkey and listed in tools/force_template.txt
-renders the EU4-context template def under key "<CODE>_template";
-remap stems (stem != defkey, e.g. SZO->SAL, TUS->FLO) render the real
-scripted def. EU4ctx stems (tools/eu4ctx_stems.txt) are NOT composed:
-their shipped file is the vanilla EU4 art converted 128x128 -> 192x128.
+Also writes tools/flag_manifest.txt, the list the shim reads.
 
-Also writes tools/flag_manifest.txt (stem -> resolution key), the only
-manifest the shim reads at runtime.
-
-Usage:
-  python3 tools/port_eu5_flags.py && python3 tools/build_flag_tgas.py
-  python3 tools/build_flag_tgas.py SAL SZO   # only these stems
-  python3 tools/build_flag_tgas.py --force   # ignore the cache
-
-Generation is cached per stem in tools/.flag_cache.json: a stem is
-re-rendered only when its cache key changes (def body + transitive sub
-def bodies, template lists for template defs, composer/tool sources,
-or the vanilla source file for EU4ctx conversions).
+Usage: python3 tools/build_flag_tgas.py [--force] [FILE...]   (~4 minutes for all)
 """
-import glob, hashlib, json, os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import coa_compose as cc
-import modpaths
+import argparse, functools, hashlib, json, os, re, sys
+from multiprocessing import Pool
+
 from PIL import Image
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(HERE, "gfx", "flags")
+import coa_compose, coa_defs
+from eu4_data import EU4_GAME, HERE, HET_DIR
 
-def write_tga(rgb192, path):
-    small = rgb192.convert("RGB")
-    w, h = small.size
-    hdr = bytes([0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, w & 255, w >> 8, h & 255, h >> 8, 24, 0])
-    px = small.load()
-    out = bytearray(hdr)
-    for y in range(h - 1, -1, -1):
-        for x in range(w):
-            r, g, b = px[x, y]
-            out += bytes([b, g, r])
-    open(path, "wb").write(bytes(out))
+FLAGS = os.path.join(HERE, "gfx", "flags")
+CACHE = os.path.join(HERE, "tools", ".flag_cache.json")
+RENDERER = ("coa_compose.py", "coa_defs.py", "coa_templates.py", "eu5_countries.py", "build_flag_tgas.py")
 
-def _sha_bytes(b):
-    return hashlib.sha256(b).hexdigest()
 
-def _file_sha(path):
-    try:
-        return _sha_bytes(open(path, "rb").read())
-    except OSError:
-        return "missing"
+def tool_file(name):
+    return os.path.join(HERE, "tools", name)
 
-def eu4_flag(eu4_game, stem):
-    """The EU4 flag of a tag: vanilla, or the companion mod's for its own tags."""
-    path = os.path.join(eu4_game, "gfx", "flags", stem + ".tga")
-    if os.path.exists(path):
-        return path
-    return os.path.join(HERE, "..", "..", "Historical European Tags", "gfx", "flags", stem + ".tga")
+def words(name):
+    with open(tool_file(name)) as f:
+        return [line.split() for line in f]
 
-def stem_cache_key(stem, defkey, rk, force_template, eu4ctx, eu4_game):
-    """Cache key for one stem's pre-rendered TGA (see module docstring)."""
-    h = hashlib.sha256()
-    h.update(rk.encode())
-    here = os.path.dirname(os.path.abspath(__file__))
-    h.update(_file_sha(os.path.join(here, "coa_compose.py")).encode())
-    h.update(_file_sha(os.path.join(here, "build_flag_tgas.py")).encode())
-    if stem in eu4ctx:
-        h.update(_file_sha(eu4_flag(eu4_game, stem)).encode())
-        return h.hexdigest()
-    defs = cc.load_defs()
-    if rk.endswith("_template") and defkey in force_template:
-        # template generation depends on template lists + template defs
-        for p in sorted(glob.glob(cc._TL_DIR + "/*.txt") +
-                        glob.glob(os.path.join(cc.EU5MOD, "common/coat_of_arms/template_lists/*.txt"))):
-            h.update(_file_sha(p).encode())
-        for p in (os.path.join(cc.EU5, "common/coat_of_arms/coat_of_arms/00_random_countries.txt"),):
-            h.update(_file_sha(p).encode())
-    seen = set()
-    stack = [defkey]
-    while stack:
-        name = stack.pop()
-        if name in seen:
-            continue
-        seen.add(name)
-        ent = defs.get(name)
-        if ent:
-            h.update(repr(ent[0]).encode())
-            try:
-                d = cc.parse_def(name, force_real=True)
-                for emb in d.get("sub", []) if isinstance(d, dict) else []:
-                    if isinstance(emb, dict) and "parent" in emb:
-                        stack.append(str(cc.scalar(emb["parent"][0])).strip('"'))
-            except Exception:
-                pass
-    return h.hexdigest()
+def eu4_flag(tag):
+    """EU4's flag, or the companion mod's for its own tags."""
+    paths = [os.path.join(root, "gfx", "flags", tag + ".tga") for root in (EU4_GAME, HET_DIR)]
+    return next((p for p in paths if os.path.exists(p)), paths[0])
+
+def digest(*parts):
+    out = hashlib.sha256()
+    for part in parts:
+        out.update(part if isinstance(part, bytes) else str(part).encode())
+    return out.hexdigest()
+
+def contents(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+@functools.cache
+def renderer():
+    return digest(*(contents(tool_file(name)) for name in RENDERER))
+
+@functools.cache
+def template_sources():
+    paths = coa_defs.files("coat_of_arms/template_lists") + \
+        [p for p in coa_defs.files("coat_of_arms/coat_of_arms") if p.endswith("00_random_countries.txt")]
+    return digest(*map(contents, paths))
+
+def sources(coa):
+    """The bodies of a definition and of the sub-flags in it."""
+    found, todo = {}, [coa]
+    while todo:
+        name = todo.pop()
+        if name not in found and name in coa_defs.load_defs():
+            body, variables, _ = coa_defs.load_defs()[name]
+            found[name] = body + repr(sorted(variables.items()))
+            todo += re.findall(r'\bparent\s*=\s*"?(\w+)', body)
+    return repr(sorted(found.items())) if found else template_sources()
+
+def picture(job):
+    file, coa, own_art = job
+    return file, Image.open(eu4_flag(file)).convert("RGB").resize(coa_compose.SHIPPED, Image.LANCZOS) \
+        if own_art else coa_compose.flag(coa)
+
+def write_tga(image, path):
+    """24-bit, bottom row first: the layout EU4's loader takes."""
+    w, h = image.size
+    header = bytes([0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, w & 255, w >> 8, h & 255, h >> 8, 24, 0])
+    with open(path, "wb") as f:
+        f.write(header + image.transpose(Image.FLIP_TOP_BOTTOM).tobytes("raw", "BGR"))
 
 def main():
-    force_all = "--force" in sys.argv[1:]
-    only = {a for a in sys.argv[1:] if not a.startswith("--")}
-    pairs = []
-    for line in open(os.path.join(HERE, "tools", "flag_keys.txt")):
-        p = line.split()
-        if len(p) == 2:
-            pairs.append((p[0], p[1]))
-    force_path = os.path.join(HERE, "tools", "force_template.txt")
-    force_template = set(open(force_path).read().split()) if os.path.exists(force_path) else set()
-    eu4ctx = set()
-    ex_path = os.path.join(HERE, "tools", "eu4ctx_stems.txt")
-    if os.path.exists(ex_path):
-        eu4ctx = {ln.strip() for ln in open(ex_path) if ln.strip()}
-    eu4_game = modpaths.eu4_game()
-    os.makedirs(OUT, exist_ok=True)
-    cache_path = os.path.join(HERE, "tools", ".flag_cache.json")
-    try:
-        stem_cache = json.load(open(cache_path))
-    except Exception:
-        stem_cache = {}
-    resolved = []
-    cache = {}
-    n = 0
-    skipped = 0
-    for stem, defkey in pairs:
-        rk = f"{defkey}_template" if (stem == defkey and defkey in force_template) else defkey
-        resolved.append((stem, rk))
-        if only and stem not in only:
-            continue
-        path = os.path.join(OUT, stem + ".tga")
-        ckey = stem_cache_key(stem, defkey, rk, force_template, eu4ctx, eu4_game)
-        if (not force_all and stem_cache.get(stem) == ckey and os.path.exists(path)
-                and os.path.getsize(path) == 18 + 192 * 128 * 3):
-            skipped += 1
-            continue
-        stem_cache[stem] = ckey
-        if stem in eu4ctx:
-            src = eu4_flag(eu4_game, stem)
-            try:
-                im = Image.open(src).convert("RGB").resize((192, 128), Image.LANCZOS)
-            except Exception as e:
-                print(f"SKIP eu4ctx {stem}: cannot read vanilla art ({e})")
-                continue
-            write_tga(im, path)
-            n += 1
-            continue
-        # force_real semantics: remap stems render the real scripted def;
-        # own-stem force-template codes render the EU4-context template.
-        force_real = not (stem == defkey and defkey in force_template)
-        ckey = (defkey, force_real)
-        if ckey not in cache:
-            try:
-                cache[ckey] = cc.flag_final(cc.render(defkey, 384, 256, force_real=force_real))
-            except Exception as e:
-                print(f"SKIP {stem}->{defkey}: render failed ({e})")
-                continue
-        write_tga(cache[ckey], path)
-        n += 1
-    man_path = os.path.join(HERE, "tools", "flag_manifest.txt")
-    with open(man_path, "w") as f:
-        for stem, rk in resolved:
-            f.write(f"{stem} {rk}\n")
-    with open(cache_path, "w") as f:
-        json.dump(stem_cache, f, indent=0, sort_keys=True)
-    print(f"wrote {n} flag TGAs ({skipped} cached/skipped) -> {OUT}; manifest {len(resolved)} -> {man_path}")
+    args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    args.add_argument("--force", action="store_true", help="ignore the cache")
+    args.add_argument("files", nargs="*", help="only these")
+    args = args.parse_args()
+    keys, own_art = words("flag_keys.txt"), {tag for tag, in words("eu4ctx_stems.txt")}
+    cache = json.loads(contents(CACHE)) if os.path.exists(CACHE) else {}
+    now = {file: digest(renderer(), contents(eu4_flag(file)) if file in own_art else sources(coa) + coa)
+           for file, coa in keys}
+    jobs = [(file, coa, file in own_art) for file, coa in keys
+            if (not args.files or file in args.files)
+            and (args.force or cache.get(file) != now[file] or not os.path.exists(os.path.join(FLAGS, file + ".tga")))]
+    os.makedirs(FLAGS, exist_ok=True)
+    with Pool() as pool:
+        for file, image in pool.imap_unordered(picture, jobs, chunksize=8):
+            write_tga(image, os.path.join(FLAGS, file + ".tga"))
+            cache[file] = now[file]
+    with open(tool_file("flag_manifest.txt"), "w", newline="\n") as f:
+        f.writelines(f"{file} {coa}\n" for file, coa in keys)
+    with open(CACHE, "w", newline="\n") as f:
+        json.dump({file: cache[file] for file in sorted(now) if file in cache}, f, indent=0)
+    print(f"rendered {len(jobs)} of {len(keys)} flags -> {FLAGS}")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

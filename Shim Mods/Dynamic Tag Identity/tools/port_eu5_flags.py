@@ -10,7 +10,7 @@ Outputs:
   customizable_localization/dynamic_flags_eu5.txt
   customizable_localization/dynamic_flags_revolutionary.txt  flags of a revolution
   tools/flag_keys.txt       flag file -> coat of arms; input of build_flag_tgas.py
-  tools/force_template.txt  tags whose arms are not in EU5
+  tools/eu4ctx_stems.txt    tags whose arms are not in EU5: EU4's own art stays
   tools/tag_sources.txt     tag -> 1444 / vanilla / template
   tools/port_report.txt     what could not be ported
 
@@ -19,7 +19,7 @@ Usage: python3 tools/port_eu5_flags.py
 import os
 from typing import NamedTuple, Optional
 
-import coa_compose
+import coa_defs
 import flag_rules as rules
 import shared_triggers
 from eu4_data import HERE
@@ -75,7 +75,7 @@ def _flag(definition, code, report) -> Optional[Flag]:
     coa = rules.ARMS.get(coa, coa)
     priority = rules.PRIORITIES.get(coa, int(scalar(definition.get("priority", ["0"]))))
     trigger = rules.TRIGGERS.get(coa, as_block(definition.get("trigger", [])))
-    if coa not in coa_compose.load_defs():
+    if coa not in coa_defs.load_defs():
         report.append(f"{code}: coa={coa} prio={priority} has no arms in EU5")
         return None
     house = rules.ruling_house(trigger)
@@ -166,11 +166,11 @@ def main():
     write("customizable_localization/dynamic_flags_eu5.txt", HEADER + "".join(normal))
     write("customizable_localization/dynamic_flags_revolutionary.txt", HEADER + "".join(revolutions))
     write("tools/flag_keys.txt", "".join(f"{file} {coa}\n" for file, coa in sorted(files.items())))
-    write("tools/force_template.txt", "".join(
-        f"{tag}\n" for tag, row in sorted(TAG_INDEX.items()) 
+    write("tools/eu4ctx_stems.txt", "".join(
+        f"{tag}\n" for tag, row in sorted(TAG_INDEX.items())
         if row["source"] == "template-EU4ctx" and row["defkey"] == tag))
     write("tools/tag_sources.txt", "".join(
-        f"{tag} {coa_compose.def_origin(files[tag]) or 'template'}\n" for tag in sorted(TAG_INDEX)))
+        f"{tag} {coa_defs.def_origin(files[tag]) or 'template'}\n" for tag in sorted(TAG_INDEX)))
     write("tools/port_report.txt", "\n".join(sorted(report)) + "\n")
     shared_triggers.share()
     print(f"flag entries: {len(normal)}, flag files: {len(files)}, not ported: {len(report)}")

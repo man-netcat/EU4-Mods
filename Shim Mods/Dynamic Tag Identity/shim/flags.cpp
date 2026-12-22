@@ -130,23 +130,12 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx,
             logline("rank-dump: %s %d", tagStr.c_str(), rank);
         }
     }
-    // Pre-rendered files first: a variant dynKey loads its own per-def
-    // file; the base pick (dynKey empty, == tag, or == the manifest's
-    // resolved def for this tag) loads the tag stem file (correct
-    // per-stem artwork, e.g. SZO.tga holds scripted SAL art for Saluzzo
-    // while SAL.tga holds Salish template art). EU4ctx stems keep their
-    // pre-rendered vanilla-art disc files.
-    std::string want;
-    {
-        std::string resolvedDef = manifest_.count(tagStr) ? manifest_[tagStr] : "";
-        std::string tsuffix = config_.str("template_suffix", "_template");
-        if (resolvedDef.size() > tsuffix.size() &&
-            resolvedDef.compare(resolvedDef.size() - tsuffix.size(), tsuffix.size(), tsuffix) == 0)
-            resolvedDef = resolvedDef.substr(0, resolvedDef.size() - tsuffix.size());
-        if (!dynKey.empty() && dynKey != tagStr && dynKey != resolvedDef) want = dynKey;
-        else if (manifest_.count(tagStr)) want = tagStr;
-        else if (!dynKey.empty() && dynKey != tagStr) want = dynKey;
-    }
+    // <TAG>.tga holds the country's base arms, so a pick of those arms by
+    // their own name is that file too (Saluzzo's SAL is in SZO.tga).
+    const auto shipped = manifest_.find(tagStr);
+    const bool base = dynKey.empty() || dynKey == tagStr ||
+                      (shipped != manifest_.end() && dynKey == shipped->second);
+    const std::string want = !base ? dynKey : shipped != manifest_.end() ? tagStr : std::string();
     // The wide disc atlas already holds the tag-stem artwork for base picks.
     // Use the texture handler for variants, or when that atlas cell is missing.
     if (wideAtlasReady_ && want == tagStr && hasAtlasFlag(texmap, tagIdx) && dynflag_arr30Ok(texmap, tagIdx)) {

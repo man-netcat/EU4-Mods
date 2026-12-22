@@ -2614,10 +2614,10 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MSI', self.defs)
 
     def test_MST_1444_start(self):
-        import coa_compose
+        import coa_defs
 
         self.assertEqual(self.picks.get('MST'), ('SAD', 'County of Mecklenburg-Stargard'))
-        self.assertEqual(coa_compose.def_origin('SAD'), '1444')
+        self.assertEqual(coa_defs.def_origin('SAD'), '1444')
 
     def test_MSY_1444_start(self):
         self.assertEqual(self.picks.get('MSY'), ('MSS', "Sheikhdom of Musha'sha'"))
@@ -4495,23 +4495,23 @@ class TestPathsConfig(unittest.TestCase):
 
 class TestTagIndexIntegrity(unittest.TestCase):
     def test_indexed_flags_use_reviewed_sources(self):
-        import coa_compose as cc
-        defs = cc.load_defs()
-        setup = cc._setup_contexts()
+        import coa_defs
+        import eu5_countries
+        defs = coa_defs.load_defs()
+        setup = eu5_countries.setup()
         manifest = sim.flag_manifest()
         entries = sim.flag_entries()
-        with open(os.path.join(HERE, "tools", "force_template.txt")) as f:
-            forced = set(f.read().split())
         with open(os.path.join(HERE, "tools", "eu4ctx_stems.txt")) as f:
             atlas = set(f.read().split())
         for tag, row in TAG_INDEX.items():
             with self.subTest(tag=tag):
-                self.assertEqual(tag in forced, tag in atlas)
+                own_art = row["source"] == "template-EU4ctx" and row["defkey"] == tag
+                self.assertEqual(own_art, tag in atlas)
                 # The shim shows no variants for a flag that is EU4's own art.
                 self.assertFalse(tag in atlas and "flag_" + tag in entries)
                 if row["source"] == "template-EU4ctx":
                     continue
-                self.assertNotIn(tag, forced)
+                self.assertNotIn(tag, atlas)
                 # Flag lists may deliberately select a different base variant.
                 if "flag_" + tag in entries:
                     continue
@@ -4522,7 +4522,8 @@ class TestTagIndexIntegrity(unittest.TestCase):
                     self.assertTrue(row["defkey"] in defs or row["defkey"] in setup)
 
     def test_hanover_and_malaya_use_vanilla_arms(self):
-        import coa_compose as cc
+        import coa_defs as cc
+        import eu5_countries
 
         manifest = sim.flag_manifest()
         self.assertEqual(manifest["HAN"], "HAN")
@@ -4531,16 +4532,17 @@ class TestTagIndexIntegrity(unittest.TestCase):
         self.assertEqual(cc.def_origin("MSA"), "vanilla")
         self.assertEqual(cc.def_origin("HNW"), "1444")
         self.assertEqual(manifest["ZAF"], "MSQ")
-        self.assertIn("MSQ", cc._setup_contexts())
+        self.assertIn("MSQ", eu5_countries.setup())
 
     def test_musikot_does_not_override_mossi(self):
-        import coa_compose as cc
+        import coa_defs as cc
+        import eu5_countries
 
         self.assertEqual(TAG_INDEX["MSI"]["bound"], "MSI")
-        self.assertEqual(sim.flag_manifest()["MSI"], "MSI_template")
+        self.assertEqual(sim.flag_manifest()["MSI"], "MSI")
         self.assertEqual(cc.def_origin("MKX"), "1444")
         self.assertNotEqual(cc.def_origin("MSI"), "1444")
-        self.assertIn("MKX", cc._setup_contexts())
+        self.assertIn("MKX", eu5_countries.setup())
 
     def test_index_rows_and_verdicts(self):
         import csv as _csv

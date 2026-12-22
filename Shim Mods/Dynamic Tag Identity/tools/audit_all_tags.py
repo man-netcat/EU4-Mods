@@ -6,25 +6,24 @@ tools/audit_all_tags.tsv (one row per tag, EU4 file order).
 Checks per tag:
  BIND  index bound code identity vs EU4 name (same-code name mismatch,
        possible missed EU5-1444/EU5 binding under a different code)
- FLAG  components-only: bound def exists in gfx/coa_blocks/defs.txt and
-       renders non-blank via the Python composer, or (template-EU4ctx)
-       tag is in tools/eu4ctx_stems.txt keeping vanilla disc art. No
-       shipped gfx/flags/*.tga files exist. Dynamic flag_<TAG> keys in
-       manifest/defs.
+ FLAG  gfx/flags/<TAG>.tga holds the arms of the manifest and is not blank,
+       or the tag is in tools/eu4ctx_stems.txt (EU4's own art). The flags of
+       its list exist.
  NAME  verify_names.name_problems()
 
 Usage: python3 tools/audit_all_tags.py   (exit 0 iff no REVIEW/FAIL)
 """
 import glob, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import coa_compose as cc
+import coa_compose
+import coa_defs
 import localisation as L
 import simulator as sim
 from name_sources import eu4_names
 from verify_names import name_problems
 from eu5_data import EU5_GAME, EU5_MOD
 from tag_bindings import TAG_INDEX
-from PIL import Image, ImageChops, ImageStat
+from PIL import Image, ImageStat
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -119,12 +118,12 @@ def main():
         "HSN": "EU5-1444 HSN setup capital hasankeyf + EU4 HSN capital 4295 Hisn Kayfa, dynasty Ayyubid both sides: same Ayyubid emirate, EU5 name Ayyubids",
     }
     manifest = sim.flag_manifest()
-    defkeys = set(cc.load_defs().keys())
+    defkeys = set(coa_defs.load_defs().keys())
     eu4ctx_stems = set()
     _eu4ctx_p = os.path.join(HERE, "tools", "eu4ctx_stems.txt")
     if os.path.exists(_eu4ctx_p):
         eu4ctx_stems = {ln.strip() for ln in open(_eu4ctx_p) if ln.strip()}
-    _render_cache = {}
+    _renders = {}
     dynflags = {name[5:]: [sim.text_value(t["localisation_key"]) for t in entry["text"]]
                 for name, entry in sim.flag_entries().items()}
 
@@ -202,35 +201,24 @@ def main():
             flag_verdict = f"FAIL defkey {defkey} not in EU5 defs and not in manifest"
             problems.append(flag_verdict)
         else:
-            ckey = (defkey, tag != defkey)
-            try:
-                if ckey not in _render_cache:
-                    _render_cache[ckey] = cc.flag_final(cc.render(defkey, 384, 256, force_real=(tag != defkey)))
-                disc = Image.open(flagpath).convert("RGB")
-                if disc.size != (192, 128):
-                    flag_verdict = f"FAIL size {disc.size}"
-                    problems.append(flag_verdict)
-                else:
-                    mad = sum(ImageStat.Stat(ImageChops.difference(disc, _render_cache[ckey])).mean) / 3
-                    if mad > 2.0:
-                        flag_verdict = f"REVIEW MAD {mad:.2f} vs {defkey} render"
-                        problems.append(flag_verdict)
-                    # Blank check only where the def should have detail:
-                    # solid EU5 defs (pattern_solid, <=1 layer, e.g.
-                    # BEI/KDH/NAU/TMB) legitimately render as one colour.
-                    _pd = cc.parse_def(defkey, force_real=(tag != defkey))
-                    _layers = sum(len(_pd.get(kk, [])) for kk in ("colored_emblem", "textured_emblem", "sub"))
-                    _solid = str(cc.scalar(_pd["pattern"][0])).strip('"') == "pattern_solid.dds" and _layers <= 1 if _pd.get("pattern") else _layers == 0
-                    if not _solid and sum(ImageStat.Stat(_render_cache[ckey]).stddev) < 5:
-                        flag_verdict = "FAIL blank-ish render"
-                        problems.append(flag_verdict)
-            except Exception as e:
-                flag_verdict = f"REVIEW render {defkey} failed: {e}"
+            if defkey not in _renders:
+                _renders[defkey] = coa_compose.flag(defkey)
+            disc = Image.open(flagpath).convert("RGB")
+            if disc.size != coa_compose.SHIPPED:
+                flag_verdict = f"FAIL size {disc.size}"
+                problems.append(flag_verdict)
+            elif disc.tobytes() != _renders[defkey].tobytes():
+                flag_verdict = f"REVIEW not the arms of {defkey}: run build_flag_tgas.py"
+                problems.append(flag_verdict)
+            # A field of one colour is meant to look blank (BEI, KDH, NAU).
+            arms = coa_compose.arms(defkey)
+            plain = len(arms["layers"]) <= 1 and coa_defs.word(arms.get("pattern", "")) in ("", "pattern_solid.dds")
+            if not plain and sum(ImageStat.Stat(_renders[defkey]).stddev) < 5:
+                flag_verdict = "FAIL blank-ish render"
                 problems.append(flag_verdict)
         # dynamic flag keys resolve (plain defkey or stem in manifest)
-        _man_plain = {v[:-9] if v.endswith("_template") else v for v in manifest.values()}
         for k in dynflags.get(tag, []):
-            if k not in manifest and k not in _man_plain and k not in defkeys:
+            if k not in manifest and k not in manifest.values() and k not in defkeys:
                 problems.append(f"FLAG dynkey {k} unresolvable")
                 flag_verdict = "FAIL dynkey"
         # --- NAME ---

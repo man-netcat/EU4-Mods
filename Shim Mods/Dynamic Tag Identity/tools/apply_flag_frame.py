@@ -77,6 +77,16 @@ GLOWS = {
     "GFX_shield_fancy_great_power_glow": ("GFX_shield_fancy", (152, 152)),
 }
 
+def edited(path, generated):
+    """Whether someone changed more than positions in an interface file. Such
+    a file is never replaced (countrydiplomacyview.gui has its own layout)."""
+    def layout(text):
+        return re.sub(r"\s+", " ", re.sub(r"position\s*=\s*\{[^}]*\}", "position", text))
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="latin-1") as f:
+        return layout(f.read()) != layout(generated)
+
 def scaled_size(w, h):
     return (int(w * FRAME_SCALE + 0.5), int(h * FRAME_SCALE + 0.5))
 
@@ -196,7 +206,9 @@ def main():
                 out_txt, nsub = pat.subn(lambda m: m.group(1) + f"{{ x= {nx} y = {ny} }}", out_txt, count=1)
                 print(f"interface/{fn}: anchored {nm} -> ({nx},{ny}) sub={nsub}")
         out = os.path.join(HERE, "interface", fn)
-        if patched:
+        if edited(out, out_txt):
+            print(f"interface/{fn}: SKIP, edited by hand")
+        elif patched:
             open(out, "w", encoding="latin-1").write(out_txt)
             print(f"interface/{fn}: {patched} elements recentered")
         elif os.path.exists(out):

@@ -121,7 +121,7 @@ mod. Rules:
 - The country interface and inline flags use a revolutionary banner when its
   entry in `dynamic_flags_revolutionary.txt` matches and its asset
   exists. EU4 supplies the other revolutionary flags, including 3D map flags.
-- Tags in `tools/eu4ctx_stems.txt` have no EU5 def: their shipped file
+- Tags in `tools/eu4ctx_stems.txt` have no EU5 arms: their shipped file
   is the vanilla EU4 art converted to 192x128, packed by the wide disc
   atlas (`DYNFLAGS_WIDE=0` restores vanilla square cells).
 - Machine paths (EU5 / EU5-1444 / EU4 installs) live in `paths.ini` at the
@@ -150,6 +150,9 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - `port_eu5_flags.py` gives a tag the flag list of its EU5 country, with the
   priorities and conditions of EU5. `flag_rules.py` holds the exceptions and
   the file names. The porter stops when two countries need the same file.
+- A country without scripted arms gets the kind of flag that EU5's template
+  lists choose for its culture, religion and government. The exact charge is
+  random in EU5 and fixed by the tag here.
 - What EU5 draws at runtime from templates (colonial ensigns, pirates) has no
   file and is not ported. `tools/port_report.txt` lists other arms and
   conditions that EU4 cannot express.
@@ -176,8 +179,7 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - `build_flag_tgas.py` renders every stem in `tools/flag_keys.txt` to
   `gfx/flags/<stem>.tga` (192x128, 24-bit) and writes `tools/flag_manifest.txt`.
   Pass stems to rebuild only those files, or `--force` to ignore the cache.
-  A full `--force` rebuild is slow (roughly a few stems per second; run it in
-  the background and check the log).
+  A full rebuild takes about a minute on four cores.
 
 ## Known limits
 
@@ -229,7 +231,7 @@ square flag cells).
 | Game data | `eu4_data.py`, `eu5_data.py`, `localisation.py`, `places.py`, `parse_eu5.py`, `modpaths.py` |
 | EU5 conditions to EU4 | `trigger_translator.py`, `eu5_vocabulary.py`, `shared_triggers.py` |
 | Names | `port_eu5_names.py`, `name_sources.py`, `name_entries.py`, `name_rules.py`, `conditional_names.py`, `name_loc.py`, `name_blocks.py`, `make_eu5_base_names.py` |
-| Flags | `port_eu5_flags.py`, `flag_rules.py`, `build_flag_tgas.py`, `coa_compose.py`, `make_eu4ctx_list.py` |
+| Flags | `port_eu5_flags.py`, `flag_rules.py`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
 | Ranks, read by the shim | `make_setup_ranks.py`, `make_eu4_ranks.py` (from a `DYN_RANK_DUMP` log) |
 | Simulator | `eu4_state.py` (history files), `trigger_eval.py` (conditions), `simulator.py` (the shim's steps) |
 | Checks | `check_generated.py`, `golden.py`, `verify_names.py`, `audit_all_tags.py`, `audit_dynasties.py`, `verify_all_tags.py` (against a game log) |

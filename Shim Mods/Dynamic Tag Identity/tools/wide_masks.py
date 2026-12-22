@@ -45,7 +45,6 @@ FILES = [
     "small_trade_flags.dds", "small_trade_flags_mask.dds",
     # plain frame/glow sprites drawn over masked shields in GUI:
     "shield_thin_glow.dds", "shield_great_power_frame.dds", "shield_frame_plus.dds",
-    "shield_frame.dds",
 ]
 # .gfx references .tga but vanilla ships .dds for these two masks:
 ALT_SOURCE = {
@@ -89,13 +88,6 @@ MASKS = set(PAIR_MASK.values())
 
 def band_size(w):
     return (w, int(round(w / 1.5)))
-
-def mask_band(mask_name):
-    src = find(ALT_SOURCE.get(mask_name, mask_name))
-    if not src:
-        return None
-    w, _h = Image.open(src).size
-    return band_size(w)
 
 def main():
     os.makedirs(OUT, exist_ok=True)

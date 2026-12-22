@@ -1,13 +1,16 @@
 code	name	tier	A	E	het_hist	het_rank	het_capital	het_culture	het_religion	releasable	het_tga	eu5_vanilla_setup	eu5_1444_setup	setup_locations	setup_rank	setup_comment	coat_def	setup_ctx	cap_ok	cult_ok	rel_ok	ref_ok	dated_blocks
 ALV	Algarve	1-bind-now	8	10	ALV - Algarve.txt	2	230	portugese	catholic		yes	yes	yes		rank_kingdom		vanilla	yes	yes	yes	yes	yes	4
+ANJ	Anjou	1-bind-now	8	10	ANJ - Anjou.txt	1	178	cosmopolitan_french	catholic		yes	yes	yes	angers,chateau_gontier,bauge,saumur,beaupreau,le_lude	rank_duchy		vanilla	yes	yes	yes	yes	yes	2
 ARS	Arles	1-bind-now	8	7							yes	yes	yes	arras,bapaume,bethune,hesdin,lens,saint_omer			vanilla	yes	NO	NO	NO	yes	
 ATN	Antioch	2-bind-with-work	2	4	ATN - Antioch.txt	1	2313	cosmopolitan_french	catholic	yes	yes								yes	yes	yes	yes	4
+BEL	Belgium	2-bind-with-work	4	3							yes						vanilla		NO	NO	NO	yes	
 BRL	Brunswick-Lüneburg	1-bind-now	8	7							yes	yes	yes			Barlas	vanilla	yes	NO	NO	NO	yes	
 CGR	Granada	2-bind-with-work	2	4	CGR - Catholic Granada.txt	2	223	castillian	catholic	yes	yes								yes	yes	yes	yes	1
 CIL	Cilicia	1-bind-now	8	10	CIL - Cilicia.txt	2	327	armenian	coptic	yes	yes	yes	yes		rank_kingdom		vanilla	yes	yes	yes	yes	yes	3
 DOB	Dobruja	2-bind-with-work	2	4	DOB - Dobruja.txt	1	159	bulgarian	orthodox	yes	yes								yes	yes	yes	yes	0
 DOR	Dorpat	2-bind-with-work	2	4	DOR - Dorpat.txt	1	1834	estonian	catholic	yes	yes								yes	yes	yes	yes	1
-FAE	Faroe	1-bind-now	8	10	FAE - Faroe.txt	1	1979	icelandic	catholic	yes	yes	yes	yes	faenza			vanilla	yes	yes	yes	yes	yes	0
+ELS	Alsace	4-exclude	3	3													1444		NO	NO	NO	yes	
+FAE	Faroe Islands	1-bind-now	8	10	FAE - Faroe.txt	1	1979	icelandic	catholic	yes	yes	yes	yes	faenza			vanilla	yes	yes	yes	yes	yes	0
 FDA	Fulda	2-bind-with-work	2	4	FDA - Fulda.txt	1	4774	hessian	catholic	yes	yes								yes	yes	yes	yes	1
 FRB	Freiburg	2-bind-with-work	2	4	FRB - Freiburg.txt	1	72	swabian	catholic	yes	yes								yes	yes	yes	yes	0
 FRC	Franche-Comté	2-bind-with-work	2	4	FRC - Franche-Comte.txt	1	193	burgundian	catholic	yes	yes								yes	yes	yes	yes	0
@@ -29,7 +32,7 @@ KTN	Carinthia	2-bind-with-work	6	8	KTN - Carinthia.txt	1	128	austrian	catholic		
 KUY	Kuyavia	1-bind-now	8	10	KUY - Kuyavia.txt	1	4528	polish	catholic		yes	yes	yes			Kuy	vanilla	yes	yes	yes	yes	yes	0
 KZN	Katzenelnbogen	1-bind-now	8	10	KZN - Katzenelnbogen.txt	1	1760	hessian	catholic	yes	yes		yes	kazan,laish,calli,mamadysh,bogatye_saby,dobyaz	rank_kingdom	Kazan	1444	yes	yes	yes	yes	yes	0
 LGN	Liegnitz	2-bind-with-work	2	4	LGN - Liegnitz.txt	1	4238	schlesian	catholic		yes								yes	yes	yes	yes	1
-LIM	Limburg	1-bind-now	8	10	LIM - Limburg.txt	1	2974	flemish	catholic	yes	yes	yes	yes	limbourg	rank_duchy	Limbourg - PU under Brabant	vanilla	yes	yes	yes	yes	yes	0
+LIM	Limburg	1-bind-now	8	10	LIM - Limburg.txt	1	2974	flemish	catholic	yes	yes	yes	yes	limbourg	rank_duchy	Limbourg - PU under Brabant	1444	yes	yes	yes	yes	yes	0
 LUD	Ludowingia	2-bind-with-work	2	4	LUD - Ludowingia.txt	1	4743	saxon	catholic		yes								yes	yes	yes	yes	0
 LXM	Luxembourg-Moravia	2-bind-with-work	2	4	LXM - LuxembourgMoravia.txt	1	94	wallonian	catholic		yes								yes	yes	yes	yes	0
 MRB	Merseburg	1-bind-now	8	10	MRB - Merseburg.txt	1	4741	saxon	catholic	yes	yes	yes	yes	merseburg	rank_county	Merseburg	vanilla	yes	yes	yes	yes	yes	1
@@ -55,12 +58,11 @@ SLA	Slavonia	2-bind-with-work	6	8	SLA - Slavonia.txt	1	1767	croatian	catholic	ye
 SML	Småland	2-bind-with-work	6	8	SML - Smaland.txt	1	3	swedish	catholic		yes	yes	yes	samboangan,dapitan,panaon,sibugay,sindangan,siocon		Sanmalan		yes	yes	yes	yes	yes	0
 STG	St. Gallen	1-bind-now	8	10	STG - StGallen.txt	1	1870	swiss	catholic	yes	yes	yes	yes	st_gallen	rank_county	St. Gallen	vanilla	yes	yes	yes	yes	yes	1
 STR	Bavaria-Straubing	1-bind-now	8	10	STR - Straubing.txt	1	2956	bavarian	catholic	yes	yes	yes	yes	karkala		https://en.wikipedia.org/wiki/Santara_dynasty	vanilla	yes	yes	yes	yes	yes	0
-SXN	Saxony	4-exclude	2	1							yes								NO	NO	NO	yes	
 SYE	Speyer	1-bind-now	8	10	SYE - Speyer.txt	1	1761	hessian	catholic	yes	yes	yes	yes	speyer	rank_county	Speyer	vanilla	yes	yes	yes	yes	yes	0
 TCK	Tecklenburg	1-bind-now	8	10	TCK - Tecklenburg.txt	1	56	hannoverian	catholic	yes	yes	yes	yes	tecklenburg,lingen	rank_county	Tecklenburg	vanilla	yes	yes	yes	yes	yes	0
 TPL	Tripoli	1-bind-now	8	10	TPL - Tripoli.txt	1	378	cosmopolitan_french	catholic	yes	yes	yes	yes	yucundaa			vanilla	yes	yes	yes	yes	yes	3
 TSR	Trieste	2-bind-with-work	2	4	TSR - Trieste.txt	1	4738	venetian	catholic	yes	yes								yes	yes	yes	yes	0
-URG	Urgell	1-bind-now	8	10	URG - Urgell.txt	1	2987	catalan	catholic	yes	yes		yes	seu_durgell	rank_county		1444	yes	yes	yes	yes	yes	0
+URG	Urgell	2-bind-with-work	4	7	URG - Urgell.txt	1	2987	catalan	catholic	yes	yes						1444	yes	yes	yes	yes	yes	0
 URW	Urach	2-bind-with-work	2	4	URW - Urach.txt	1	4713	swabian	catholic	yes	yes								yes	yes	yes	yes	0
 VBO	Viborg	2-bind-with-work	1	4	VBO - Viborg.txt	1	30	finnish	catholic										yes	yes	yes	yes	0
 VBT	Västerbotten	2-bind-with-work	2	4	VBT - Vasterbotten.txt	1	11	swedish	catholic	yes	yes								yes	yes	yes	yes	0

@@ -133,7 +133,7 @@ class TestConditionalPicks(unittest.TestCase):
         ctx = dict(sim.history_ctx("BYT"), dynasty="von Wettin")
         self.assertEqual(sim.entry_key(self.flag_entries["flag_BYT"], "BYT", ctx), "BYT")
         self.assertEqual(self.manifest["BYT"], "KUL")
-        self.assertEqual(self.manifest["KUL"], "KUL_template")
+        self.assertEqual(self.manifest["KUL"], "KUL")
 
     # Ties that vanilla's Shadow Kingdom counts as loyalty to the emperor.
     GHIBELLINE = {

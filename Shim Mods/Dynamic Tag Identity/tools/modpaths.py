@@ -3,7 +3,7 @@
 
 Reads paths.ini at the mod root (override location with DYN_PATHS_INI).
 Environment variables override ini values:
-  EU5_GAME, EU5_1444_MOD, EU4_GAME, EU5FLAGS_DIR, LOC2PROV, ICONIC_DIR
+  EU5_GAME, EU5_1444_MOD, EU4_GAME, LOC2PROV, ICONIC_DIR
 No absolute machine paths are hardcoded in tool code; edit paths.ini
 (or set env vars) when installs move.
 """
@@ -37,7 +37,6 @@ def load_paths():
         "eu5_1444_mod": "EU5_1444_MOD",
         "eu4_game": "EU4_GAME",
         "loc2prov": "LOC2PROV",
-        "eu5flags_dir": "EU5FLAGS_DIR",
         "iconic_dir": "ICONIC_DIR",
     }
     for key, env in envmap.items():

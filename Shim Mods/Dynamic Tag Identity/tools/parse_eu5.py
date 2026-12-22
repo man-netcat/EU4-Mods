@@ -48,11 +48,11 @@ class Parser:
             op = ""
             while self.peek() and all(c in "<>=!?" for c in self.peek()):
                 op += self.next()
-            if not op:
+            if not op and self.peek() != "{":  # EU5 reads mask { 1 } like mask = { 1 }
                 out.setdefault(key, []).append(None)
                 continue
             val = self.parse_value()
-            if op != "=":
+            if op not in ("", "="):
                 key = key + "@OP@" + op
             out.setdefault(key, []).append(val)
         return out
@@ -69,6 +69,26 @@ class Parser:
             self.next()
             self.parse_block()
         return t
+
+# ---------------- text level, for files the parser cannot take whole ----------------
+def read(path):
+    """A script file without its comments."""
+    with open(path, encoding="utf-8-sig") as f:
+        return re.sub(r'("[^"\n]*")|#[^\n]*', lambda m: m[1] or "", f.read())
+
+def block_at(text, brace):
+    """The body of the block whose brace opens at this place."""
+    depth = 0
+    for m in re.compile(r'"[^"\n]*"|[{}]').finditer(text, brace):
+        depth += {"{": 1, "}": -1}.get(m[0], 0)
+        if depth == 0:
+            return text[brace + 1:m.start()]
+    return text[brace + 1:]
+
+def blocks(text, name=r"[A-Za-z0-9_]+", indent=""):
+    """(name, body) of the blocks at the start of a line."""
+    for m in re.finditer(rf"(?m)^{indent}(?:REPLACE:)?({name})\s*=\s*\{{", text):
+        yield m[1], block_at(text, m.end() - 1)
 
 def parse_file(path):
     raw = open(path, "rb").read()

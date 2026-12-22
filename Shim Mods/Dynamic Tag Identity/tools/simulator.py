@@ -173,19 +173,17 @@ def flag_manifest():
 
 def known_arms():
     """Every name that flag_of() may give."""
-    import coa_compose  # needs Pillow
-    scripted = set(coa_compose.load_defs())
+    import coa_defs  # needs numpy
+    scripted = set(coa_defs.load_defs())
     shipped = flag_manifest()
     return (scripted | {stem for stem, arms in shipped.items() if arms in scripted}
-            | {arms.removesuffix("_template") for arms in shipped.values()})
+            | set(shipped.values()))
 
 def flag_of(tag, ctx):
-    """The EU5 arms the country shows (without the `_template` ending, which
-    only says that the arms come from a generated template)."""
+    """The EU5 arms the country shows."""
     ctx = {**ctx, "rank": virtual_flag_rank(tag, ctx["rank"], ctx.get("dev", 0))}
     key = entry_key(flag_entries().get("flag_" + tag), tag, ctx)
-    arms = key if key and key != tag else flag_manifest().get(tag, tag)
-    return arms.removesuffix("_template")
+    return key if key and key != tag else flag_manifest().get(tag, tag)
 
 def picks(tag, ctx):
     """(flag, full name)"""

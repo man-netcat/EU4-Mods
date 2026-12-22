@@ -19,12 +19,13 @@ Writes tools/historical_tags_audit.tsv and prints tier lists.
 """
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import coa_compose as cc
+import coa_defs
+import eu5_countries
+from parse_eu5 import block_at
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HET = os.path.normpath(os.path.join(HERE, "..", "..", "..", "Historical European Tags"))
-EU5_GAME = cc.EU5
-EU5_MOD = cc.EU5MOD
+EU5_GAME, EU5_MOD = coa_defs.VANILLA, coa_defs.MOD
 import modpaths
 EU4_GAME = modpaths.eu4_game()
 
@@ -82,7 +83,7 @@ def setup_entries(path):
         m = re.search(rf"(?m)^[ \t]*{code} = \{{", s)
         if not m:
             continue
-        body = cc._extract_block(s, s.find("{", m.start()))
+        body = block_at(s, s.find("{", m.start()))
         locs = []
         lm = re.search(r"own_control_core\s*=\s*\{([^}]*)\}", body)
         if lm:
@@ -101,8 +102,8 @@ def setup_entries(path):
 
 van_setup = setup_entries(os.path.join(EU5_GAME, "setup/1337/10_countries.txt"))
 mod_setup = setup_entries(os.path.join(EU5_MOD, "setup/1337/10_countries.txt"))
-defs = cc.load_defs()
-ctxs = cc._setup_contexts()
+defs = coa_defs.load_defs()
+ctxs = eu5_countries.setup()
 
 # ---- EU4 validity ----------------------------------------------------------
 prov_ids = set()
@@ -167,7 +168,7 @@ for code in CODES:
         "setup_locations": ",".join((ms or vs or {}).get("locations", [])[:6]),
         "setup_rank": (ms or vs or {}).get("rank", ""),
         "setup_comment": (ms or vs or {}).get("comment", ""),
-        "coat_def": ("1444" if has_def and cc.def_origin(code) == "1444" else "vanilla") if has_def else "",
+        "coat_def": ("1444" if has_def and coa_defs.def_origin(code) == "1444" else "vanilla") if has_def else "",
         "setup_ctx": "yes" if has_ctx else "",
         "cap_ok": "yes" if cap_ok else "NO", "cult_ok": "yes" if cult_ok else "NO",
         "rel_ok": "yes" if rel_ok else "NO", "ref_ok": "yes" if ref_ok else "NO",
