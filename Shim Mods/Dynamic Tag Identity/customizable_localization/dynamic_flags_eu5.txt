@@ -1623,7 +1623,6 @@ defined_text = {
 	text = {
 		localisation_key = GBR_uk_black
 		trigger = {
-		dti_celtic_group_trigger = yes
 		dti_date_after_1600 = yes
 		dti_GBR_uk_trigger = yes
 		}
@@ -1633,14 +1632,6 @@ defined_text = {
 		localisation_key = GBR_black
 		trigger = {
 		dti_celtic_group_trigger = yes
-		dti_date_after_1600 = yes
-		}
-	}
-
-	text = {
-		localisation_key = GBR_uk
-		trigger = {
-		dti_GBR_uk_trigger = yes
 		dti_date_after_1600 = yes
 		}
 	}
@@ -1914,14 +1905,6 @@ defined_text = {
 	name = flag_GLH
 
 	text = {
-		localisation_key = KNS
-		trigger = {
-		dti_tatar_trigger = yes
-		OR = { dti_tatar_trigger = yes primary_culture = kazani primary_culture = astrakhani primary_culture = bashkir primary_culture = mishary primary_culture = nogaybak primary_culture = khazak }
-		}
-	}
-
-	text = {
 		localisation_key = GLH
 	}
 
@@ -2113,13 +2096,6 @@ defined_text = {
 
 defined_text = {
 	name = flag_HIN
-
-	text = {
-		localisation_key = HIN_bharat
-		trigger = {
-		religion_group = eastern
-		}
-	}
 
 	text = {
 		localisation_key = HIN
@@ -3611,7 +3587,7 @@ defined_text = {
 	text = {
 		localisation_key = NAP_simple
 		trigger = {
-		OR = { dti_iberian_trigger = yes primary_culture = tuscan primary_culture = venetian primary_culture = neapolitan primary_culture = sicilian primary_culture = lombard primary_culture = ligurian primary_culture = piedmontese primary_culture = sardinian primary_culture = romagnan primary_culture = umbrian }
+		OR = { dti_iberian_trigger = yes culture_group = latin primary_culture = roman }
 		}
 	}
 
@@ -4848,7 +4824,7 @@ defined_text = {
 		localisation_key = SPA_tricolor_purple
 		trigger = {
 		has_reform = revolutionary_republic
-		dti_castilian_trigger = yes
+		OR = { primary_culture = castillian primary_culture = leonese }
 		}
 	}
 
@@ -7075,7 +7051,7 @@ defined_text = {
 	text = {
 		localisation_key = TRA_hungarian
 		trigger = {
-		OR = { dti_HUN_ensign_trigger = yes culture_group = germanic }
+		OR = { dti_HUN_ensign_trigger = yes culture_group = germanic primary_culture = czech primary_culture = wallonian }
 		}
 	}
 

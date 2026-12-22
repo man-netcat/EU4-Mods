@@ -46,6 +46,15 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_theocracy
+		trigger = {
+		government = theocracy
+		religion_group = eastern
+		dti_duchy_rank_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = METROPOLIS
 		trigger = {
 		OR = { religion = orthodox religion = coptic }

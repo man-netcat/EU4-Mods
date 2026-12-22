@@ -13,10 +13,11 @@ Rules every function follows:
 """
 import functools, glob, re
 
+import eu5_countries
 import eu5_vocabulary as W
-from eu4_data import (EU4_AREAS, EU4_CULTURES, EU4_GAME, EU4_GROUPS, EU4_REFORMS,
+from eu4_data import (cultures_of, EU4_AREAS, EU4_CULTURES, EU4_GAME, EU4_GROUPS, EU4_REFORMS,
                       EU4_RELIGIONS, LOCATION_PROVINCE)
-from eu5_data import AGE_TRIGGER_YEARS, EU5_GAME, EU5_MOD, SCRIPTED
+from eu5_data import AGE_TRIGGER_YEARS, EU5_GAME, EU5_MOD, SCRIPTED, setup_country_info
 from parse_eu5 import parse_file
 from places import areas_in, eu4_places
 from tag_bindings import INV_BOUND
@@ -455,16 +456,42 @@ def _cultures(names):
     return [f"culture_group = {n[6:]}" if n.startswith("group:") else f"primary_culture = {n}"
             for n in names]
 
+@functools.cache
+def _eu5_cultures():
+    """(EU4 cultures that EU5 has too, language or group -> those that have it)"""
+    known, holders = set(), {}
+    for name, block in eu5_countries.things("cultures").items():
+        if culture := eu4_culture(name):
+            known.add(culture)
+            for word_ in eu5_countries.languages_of(block) | eu5_countries.names(block, "culture_groups"):
+                holders.setdefault(word_, set()).add(culture)
+    return known, holders
+
+def _speakers(name, table):
+    """EU4 cultures of an EU5 language or culture group. EU5's files decide for
+    the cultures that both games have. The table adds those that only EU4 has,
+    and stands alone for a word that no such culture carries."""
+    known, holders = _eu5_cultures()
+    ours = table.get(name) or ([f"group:{name}"] if name in EU4_GROUPS else [])
+    kept = {c for n in ours for c in (cultures_of(n[6:]) if n.startswith("group:") else [n])}
+    if name in holders and name not in W.COURT_LANGUAGES:
+        kept = kept - known | holders[name]
+    out = []
+    for group in sorted(EU4_GROUPS):  # a whole group is one condition
+        members = cultures_of(group)
+        if members and kept >= members:
+            out.append(f"group:{group}")
+            kept -= members
+    return out + sorted(kept)
+
 def group_expr(name):
-    parts = _cultures(W.GROUP_MAP.get(name, []))
-    if not parts and name in EU4_GROUPS:
-        parts = [f"culture_group = {name}"]
+    parts = _cultures(_speakers(name, W.GROUP_MAP))
     if not parts:
         raise Unmapped(f"group {name}")
     return any_of(parts)
 
 def language_expr(name):
-    parts = _cultures(W.LANGUAGE_CULTURES.get(name, []))
+    parts = _cultures(_speakers(name, W.LANGUAGE_CULTURES))
     if not parts:
         raise Unmapped(f"language {name}")
     return any_of(parts)
@@ -537,8 +564,9 @@ def _reform(val, op, at):
     if name in W.REFORM_APPROX:
         APPROXIMATIONS.append(f"reform {name}")
         return [W.REFORM_APPROX[name]]
-    if name in W.REFORM_TAGS:
-        return [any_of([c for t in W.REFORM_TAGS[name] for c in tag_leaves(t)])]
+    if name in W.STARTING_REFORMS:
+        holders = [code for code, country in sorted(setup_country_info().items()) if name in country["reforms"]]
+        return [any_of([c for code in holders for c in tag_leaves(code)])]
     raise Unmapped(f"reform {name}")
 
 @on("has_variable")

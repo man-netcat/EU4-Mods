@@ -205,7 +205,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 204	CRI	Crimea	CRI_griffin	EU5-scripted	CRI	ok	ok	PASS		
 205	CRN	Cornwall	CRN	EU5-scripted	CRN	ok	ok	PASS		eu5name='Cornwall' | def[eu5:pre_scripted_countries.txt:9585]:Cornwall - St Piran flag
 206	CRO	Croatia	CRO	EU5-scripted	CRO	ok	ok	PASS		eu5name='Croatia' | def[eu5:pre_scripted_countries.txt:9717]:Croatia - 16th c. - Before that Dalmatia = three lion's (or leopard's) head & Croatia = dextrochere holding dagger - with Dalmatian arms mostly representing both
-207	CRT	Crete	CRT	EU5-scripted	CRT	ok	ok	PASS		eu5name='Candia' | def[eu5:pre_scripted_countries.txt:9824]:Candia | ADJUDICATED BIND: def[eu5:pre_scripted_countries.txt:9824]:Candia - Venetian name for Crete, same polity; not in EU5-1444 setup, EU5 vanilla def authoritative
+207	CRT	Crete	CRT	EU5-scripted	CRT	ok	ok	PASS		eu5name='Candia' | def[eu5:pre_scripted_countries.txt:9824]:Candia | ADJUDICATED BIND: Candia is the Venetian name of Crete; same country
 208	CSC	Cascadia		template-EU4ctx	CSC	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 209	CSH	Shun	CSH	1444-scripted	CSH	ok	ok	PASS		eu5name='Shùn' | def[eu5:pre_scripted_countries.txt:9856]:Shun
 210	CSK	Chosokabe	CSK	1444-scripted	CSK	ok	ok	PASS		eu5name='Chōsokabe' | def[eu5:pre_scripted_countries_japanese_clans.txt:269]:Chosokabe
@@ -286,7 +286,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 285	GAZ	Gazikumukh	GZK	1444-scripted	GZK	ok	ok	PASS		eu5name='Gazikumukh' | def[1444:zz_1444_coat_of_arms.txt:1339]: | setup1444[1444_caucasus.txt]:Gazikumukh
 286	GBR	Great Britain	GBR	EU5-scripted	GBR_1603	ok	ok	PASS		eu5name='Great Britain' | def[eu5:pre_scripted_countries.txt:13733]:Great Britain
 287	GDW	Garha	GHR	EU5-scripted	GHR	ok	ok	PASS		eu5name='Garha' | def[eu5:pre_scripted_countries.txt:14750]:Garha
-288	GEL	Gelre	GEL	EU5-scripted	GEL	ok	ok	PASS		eu5name='Guelders' | def[eu5:pre_scripted_countries.txt:14507]:Guelders | ADJUDICATED BIND: def[eu5:pre_scripted_countries.txt:14507]:Guelders - English exonym of Gelre, same duchy
+288	GEL	Gelre	GEL	EU5-scripted	GEL	ok	ok	PASS		eu5name='Guelders' | def[eu5:pre_scripted_countries.txt:14507]:Guelders | ADJUDICATED BIND: Guelders is the English name of Gelre; same duchy
 289	GEN	Genoa	GEN	EU5-scripted	GEN	ok	ok	PASS		eu5name='Genoa' | def[eu5:pre_scripted_countries.txt:14522]:Genoa
 290	GEO	Georgia	GEO	EU5-scripted	GEO	ok	ok	PASS		eu5name='Georgia' | def[eu5:pre_scripted_countries.txt:14576]:Georgia
 291	GER	Germany	GER	EU5-scripted	GER_cross	ok	ok	PASS		eu5name='Germany' | def[eu5:pre_scripted_countries.txt:14598]:Germany
@@ -345,12 +345,12 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 344	HOL	Holland	HOL	EU5-scripted	HOL	ok	ok	PASS		eu5name='Holland' | def[eu5:pre_scripted_countries.txt:17043]:Holland
 345	HOY	Hoya	HOY	EU5-scripted	HOY	ok	ok	PASS		eu5name='Hoya' | def[eu5:pre_scripted_countries.txt:17107]:Hoya
 346	HRZ	Herzegovina	HUM	1444-scripted	HUM	ok	ok	PASS		eu5name='Hum' | def[eu5:pre_scripted_countries.txt:46318]:Hum
-347	HSA	Lübeck	HSA	EU5-scripted	HSA	ok	ok	PASS		eu5name='Hansa' | def[eu5:pre_scripted_countries.txt:17319]:Hanseatic League | ADJUDICATED BIND: def[eu5:pre_scripted_countries.txt:17319]:Hanseatic League - EU4 display name Lubeck is the Hansa city-state, same polity
+347	HSA	Lübeck	HSA	EU5-scripted	HSA	ok	ok	PASS		eu5name='Hansa' | def[eu5:pre_scripted_countries.txt:17319]:Hanseatic League | ADJUDICATED BIND: EU4 names the Hanseatic League after its capital Lubeck
 348	HSC	Gaeldom		template-EU4ctx	HSC	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 349	HSE	Hsenwi	HSE	EU5-scripted	HSE	ok	ok	PASS		eu5name='Hsenwi' | def[eu5:pre_scripted_countries.txt:17346]:Hsenwi
 350	HSI	Hsipaw	HSI	EU5-scripted	HSI	ok	ok	PASS		eu5name='Hsipaw' | def[eu5:pre_scripted_countries.txt:17378]:Hsipaw
 351	HSK	Hosokawa	HSK	1444-scripted	HSK	ok	ok	PASS		eu5name='Hosokawa' | def[eu5:pre_scripted_countries_japanese_clans.txt:440]:Hosokawa
-352	HSN	Hisn Kayfa	HSN	EU5-scripted	HSN	ok	ok	PASS		eu5name='Ayyubids' | def[eu5:pre_scripted_countries.txt:17414]:Ayyubids Hasankeyf | ADJUDICATED BIND: EU5-1444 HSN setup capital hasankeyf + EU4 HSN capital 4295 Hisn Kayfa, dynasty Ayyubid both sides: same Ayyubid emirate, EU5 name Ayyubids
+352	HSN	Hisn Kayfa	HSN	EU5-scripted	HSN	ok	ok	PASS		eu5name='Ayyubids' | def[eu5:pre_scripted_countries.txt:17414]:Ayyubids Hasankeyf | ADJUDICATED BIND: Both are the Ayyubid emirate of Hisn Kayfa (Hasankeyf)
 353	HST	Huastec	TZH	template-EU5	TZH	ok	ok	PASS		eu5name='Tziuhcoac' | def[eu5:pre_scripted_countries.txt:42143]:Xiuhcoac
 354	HTK	Hatakeyama	HTK	1444-scripted	HTK	ok	ok	PASS		eu5name='Hatakeyama' | def[eu5:pre_scripted_countries_japanese_clans.txt:479]:Hatakeyama
 355	HUA	Huai	CAI	1444-scripted	CAI	ok	ok	PASS		eu5name='Huái' | def[1444:zz_1444_chinese_revolters.txt:306]: | setup1444[1444_chinese_revolters.txt]:Huai
@@ -430,7 +430,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 429	KHO	Khorasan	TIG	1444-scripted	TIG	ok	ok	PASS		eu5name='Nīshāpūr' | def[1444:zz_1444_persia.txt:109]:Khurasan Timurids | setup1444[1444_persia.txt]:Nishapur Timurids
 430	KIC	Kiche	KIC	EU5-scripted	KIC	ok	ok	PASS		eu5name='K'iche'' | def[eu5:pre_scripted_countries.txt:20632]:Kiche/Pismachi | BIND verified via def/setup/name token similarity
 431	KID	Kildare	KID	EU5-scripted	KID	ok	ok	PASS		eu5name='Kildare' | def[eu5:pre_scripted_countries.txt:20646]:Kildare
-432	KIE	Kiev	KIE	EU5-scripted	KIE	ok	ok	PASS		eu5name='Kyiv' | def[eu5:pre_scripted_countries.txt:20658]:Kyiv | ADJUDICATED BIND: def[eu5:pre_scripted_countries.txt:20658]:Kyiv - transliteration variant of Kiev, same polity
+432	KIE	Kiev	KIE	EU5-scripted	KIE	ok	ok	PASS		eu5name='Kyiv' | def[eu5:pre_scripted_countries.txt:20658]:Kyiv | ADJUDICATED BIND: Kyiv is another transliteration of Kiev
 433	KIK	Kikondja		template-EU4ctx	KIK	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 434	KIO	Kiowa		template-EU4ctx	KIO	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 435	KIT	Kitara	KIT	EU5-scripted	KIT	ok	ok	PASS		eu5name='Kitara' | def[eu5:pre_scripted_countries.txt:20755]:Kitara
@@ -459,7 +459,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 458	KOK	Ferghana	TIA	template-1444	TIA	ok	ok	PASS		eu5name='Fergāna' | setup1444[1444_persia.txt]:Fergana Timurids
 459	KOL	Cologne	KOL_civic	EU5-scripted	KOL	ok	ok	PASS		
 460	KON	Kongo	KON	EU5-scripted	KON	ok	ok	PASS		eu5name='Kongo' | def[eu5:pre_scripted_countries.txt:21483]:Kongo | setup1444[1444_africa.txt]:Kongo
-461	KOR	Korea	JOE	1444-scripted	JOE	ok	ok	PASS		eu5name='Joseon' | def[eu5:pre_scripted_countries.txt:19662]:Joseon Korea | ADJUDICATED BIND: tied to JOE per EU5-1444 flag_definitions KOR.coa=JOE (000_1444_flag_definitions.txt:1149, Yi condition); generic KOR def (pre_scripted:21497) is Goryeo/Wang
+461	KOR	Korea	JOE	1444-scripted	JOE	ok	ok	PASS		eu5name='Joseon' | def[eu5:pre_scripted_countries.txt:19662]:Joseon Korea | ADJUDICATED BIND: EU5-1444 gives KOR the Yi arms (JOE); EU5's KOR arms are those of Goryeo
 462	KRA	Krakow		template-EU4ctx	KRA	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 463	KRB	Courland	KUR	EU5-scripted	KUR	ok	ok	PASS		eu5name='Courland' | def[eu5:pre_scripted_countries.txt:21914]:Kurland (Duchy)
 464	KRC	Korchin	KHA	1444-scripted	KHA	ok	ok	PASS		eu5name='Kharchin (Not Khorchin??)' | def[1444:zz_1444_coat_of_arms.txt:553]:Khorchin
@@ -494,7 +494,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 493	LAP	La Plata		template-EU4ctx	LAP	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 494	LAR	Larrakia		template-EU4ctx	LAR	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
 495	LAU	Saxe-Lauenburg	LAU	EU5-scripted	LAU_horse	ok	ok	PASS		eu5name='Saxe-Lauenburg' | def[eu5:pre_scripted_countries.txt:22266]:Saxe-Lauenburg/Engern - Askanier arms 15th c. (Q1-Q4 Saxony, Q2 Palatinate, Q3 Engern)
-496	LBV	Landshut	LBV	EU5-scripted	LBV	ok	ok	PASS		eu5name='Bavaria-Landshut' | def[eu5:pre_scripted_countries.txt:22398]:Lower Bavaria | ADJUDICATED BIND: def[eu5:pre_scripted_countries.txt:22398]:Lower Bavaria - Landshut is the Lower Bavarian capital, same duchy
+496	LBV	Landshut	LBV	EU5-scripted	LBV	ok	ok	PASS		eu5name='Bavaria-Landshut' | def[eu5:pre_scripted_countries.txt:22398]:Lower Bavaria | ADJUDICATED BIND: Landshut is the capital of Lower Bavaria; same duchy
 497	LDK	Ladakh	LDK	template-EU4ctx	MAR	ok	ok	PASS		eu5name='Ladakh'
 498	LDU	Lundu	LDU	template-EU5	LDU	ok	ok	PASS		eu5name='Lundu'
 499	LEB	Lebanon		template-EU4ctx	LEB	ok (EU4ctx: vanilla art conversion)	ok	PASS		no EU5 bound (adjudicated same-code collision; EU4 name kept)
@@ -599,7 +599,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 598	MMA	Mong Mao	MMA	EU5-scripted	MMA	ok	ok	PASS		eu5name='Möng Mao' | def[eu5:pre_scripted_countries.txt:25767]:Mong Mao
 599	MMI	Miami	AKG	template-EU5	AKG	ok	ok	PASS		eu5name='Atchakangouen'
 600	MNA	Maynila	MNA	EU5-scripted	MNA	ok	ok	PASS		eu5name='Maynila' | def[eu5:pre_scripted_countries.txt:25788]:Maynila
-601	MNG	Ming	CHI_Ming	EU5-scripted	CHI_Ming	ok	ok	PASS		ADJUDICATED BIND: bound CHI_Ming def[eu5:pre_scripted_countries.txt:8107]:China - Ming - Ming-specific def; generic CHI def (ibid:8092) is Qing, bound is more correct
+601	MNG	Ming	CHI_Ming	EU5-scripted	CHI_Ming	ok	ok	PASS		ADJUDICATED BIND: CHI_Ming is EU5's Ming; its plain CHI arms are those of the Qing
 602	MNI	Mong Nai	MNI	EU5-scripted	MNI	ok	ok	PASS		eu5name='Möng Nai' | def[eu5:pre_scripted_countries.txt:25860]:Mong Nai
 603	MNS	Thomond	THO	EU5-scripted	THO	ok	ok	PASS		eu5name='Thomond' | def[eu5:pre_scripted_countries.txt:39887]:Thomond
 604	MOD	Modena	MOD	EU5-scripted	MOD	ok	ok	PASS		eu5name='Modena' | def[eu5:pre_scripted_countries.txt:26083]:Modena  - Cross variant otherwise same as parma
@@ -946,7 +946,7 @@ n	tag	eu4_name	bound	source	defkey	flag	name	verdict	problems	evidence
 945	TYO	Tyo	TKE	template-EU5	TKE	ok	ok	PASS		eu5name='Bateke'
 946	TYR	Tyrone	TYR	EU5-scripted	TYR	ok	ok	PASS		eu5name='Tyrone' | def[eu5:pre_scripted_countries.txt:42083]:Tyrone - O'Neill of Tir Eoghain (early, adopted by McShanes)
 947	UBH	Buha	UBH	template-EU5	UBH	ok	ok	PASS		eu5name='Buha'
-948	UBV	Munich	UBV	EU5-scripted	UBV	ok	ok	PASS		eu5name='Bavaria-Munich' | def[eu5:pre_scripted_countries.txt:42267]:Upper Bavaria | ADJUDICATED BIND: def[eu5:pre_scripted_countries.txt:42267]:Upper Bavaria - Munich is the Upper Bavarian residence, same duchy
+948	UBV	Munich	UBV	EU5-scripted	UBV	ok	ok	PASS		eu5name='Bavaria-Munich' | def[eu5:pre_scripted_countries.txt:42267]:Upper Bavaria | ADJUDICATED BIND: Munich is the residence of Upper Bavaria; same duchy
 949	UES	Uesugi	UES	1444-scripted	UES	ok	ok	PASS		eu5name='Uesugi' | def[eu5:pre_scripted_countries_japanese_clans.txt:1798]:Uesugi
 950	UHW	Hawai'i	HII	template-EU4ctx	UHW	ok (EU4ctx: vanilla art conversion)	ok	PASS		
 951	UKR	Ruthenia	UKR	EU5-scripted	UKR	ok	ok	PASS		eu5name='Ruthenia' | def[eu5:pre_scripted_countries.txt:42350]:Ukraine

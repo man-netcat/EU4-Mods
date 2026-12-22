@@ -151,7 +151,8 @@ python3 tools/check_generated.py && python3 tools/golden.py
   which EU5 country an EU4 tag is. Names, flags and ranks all read it.
 - `port_eu5_flags.py` gives a tag the flag list of its EU5 country, with the
   priorities and conditions of EU5. The few exceptions are in
-  `flag_exceptions.tsv`, each with its reason. The porter stops when two countries need the same file.
+  `flag_exceptions.tsv`, each with its reason. A name or flag for which EU4 has
+  a country of its own (Bharat, Eranshahr) is left to that country. The porter stops when two countries need the same file.
 - A country without scripted arms gets the kind of flag that EU5's template
   lists choose for its culture, religion and government. The exact charge is
   random in EU5 and fixed by the tag here.

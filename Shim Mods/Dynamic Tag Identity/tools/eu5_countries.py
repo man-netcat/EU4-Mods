@@ -27,12 +27,12 @@ def setup():
     return out
 
 @functools.cache
-def _things(folder):
+def things(folder):
     """culture or religion -> its block"""
     return {name.split(":")[-1]: block for path in _scripts(f"common/{folder}")
             for name, found in parse_file(path).items() for block in found if isinstance(block, dict)}
 
-def _names(block, key):
+def names(block, key):
     """The words of tags = { a b }."""
     return {word for part in block.get(key, ()) if isinstance(part, dict) for word in part}
 
@@ -40,17 +40,17 @@ def _names(block, key):
 def facts(code):
     """EU5 trigger -> the values it holds for at the start."""
     country, start = setup()[code], setup_country_info().get(code, {})
-    culture = _things("cultures").get(country["culture"], {})
-    religion = _things("religions").get(country["religion"], {})
+    culture = things("cultures").get(country["culture"], {})
+    religion = things("religions").get(country["religion"], {})
     language = {str(x) for x in culture.get("language", ())}
     faith = {str(x) for x in religion.get("group", ())}
     return {
         "scope_type": {"country"},
         "culture": {country["culture"]},
-        "has_culture_group": _names(culture, "culture_groups"),
-        "culture.language": language | _dialect_languages(language),
+        "has_culture_group": names(culture, "culture_groups"),
+        "culture.language": languages_of(culture),
         "culture.dialect": language,
-        "gfx_culture_applicable": _names(culture, "tags") | _names(religion, "tags"),
+        "gfx_culture_applicable": names(culture, "tags") | names(religion, "tags"),
         "religion": {country["religion"]},
         "religion.group": faith,
         "is_country_religion_pagan": {"yes" if any(g.startswith("folk") for g in faith) else "no"},
@@ -67,8 +67,10 @@ def _languages():
             for block in found if isinstance(block, dict)
             for part in block.get("dialects", ()) if isinstance(part, dict) for dialect in part}
 
-def _dialect_languages(dialects):
-    return {_languages()[d] for d in dialects if d in _languages()}
+def languages_of(culture):
+    """The dialect of an EU5 culture and the language it belongs to."""
+    dialects = {str(x) for x in culture.get("language", ())}
+    return dialects | {_languages()[d] for d in dialects if d in _languages()}
 
 def holds(code, trigger, any_of=False):
     """Whether an EU5 trigger holds for the country. What the start does not

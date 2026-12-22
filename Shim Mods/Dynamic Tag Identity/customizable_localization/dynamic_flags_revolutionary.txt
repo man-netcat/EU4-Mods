@@ -562,7 +562,7 @@ defined_text = {
 		localisation_key = SPA_tricolor_purple
 		trigger = {
 		dti_revolutionary_trigger = yes
-		dti_castilian_trigger = yes
+		OR = { primary_culture = castillian primary_culture = leonese }
 		}
 	}
 

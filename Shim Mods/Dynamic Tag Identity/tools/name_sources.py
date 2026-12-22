@@ -86,3 +86,15 @@ def entry_code(tag):
 
 def bound_code(tag):
     return TAG_INDEX.get(tag, {}).get("bound", "")
+
+def another_country(tag, key):
+    """The EU4 tag that has the localised key as its own name, if it is not
+    `tag`. EU5 renames Hindustan to Bharat and Persia to Eranshahr; in EU4
+    those are countries of their own, which take over from the old one."""
+    name = L.resolved(key).lower()
+    return next((t for t, own in eu4_names().items() if own.lower() == name and t != tag), None)
+
+def names_of_others(tag):
+    """The conditional names in the tag's EU5 entry that EU4 gives to another
+    country. Arms under the same key (HIN_bharat) belong to that name."""
+    return {t.key for t in eu5_entries().get(entry_code(tag), ()) if t.trigger and another_country(tag, t.key)}

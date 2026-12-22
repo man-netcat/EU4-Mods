@@ -283,8 +283,31 @@ class TestConditionalPicks(unittest.TestCase):
             self.assertRegex(name(tag, **city), "^Free City of ")
 
     def test_every_name_is_used(self):
-        names = {f"dti_{n}_trigger" for n in (*S.NAMED, *S.COMBINED, *S.PARAMS)}
+        names = {f"dti_{n}_trigger" for n in (*S.NAMED, *S.LANGUAGES, *S.COMBINED, *S.PARAMS)}
         self.assertEqual(names - set(S.definitions()), set())
+
+    def test_names_of_other_countries_are_left_to_them(self):
+        """Bharat (BHA) and Eranshahr (ERS) are countries of their own in EU4."""
+        self.assertEqual(self.pick("HIN", religion="hinduism"), ("HIN", "Hindustani Empire"))
+        self.assertEqual(self.pick("PER", religion="zoroastrian")[1], "Persian Empire")
+
+    def test_culture_lists_follow_eu5(self):
+        import trigger_translator as T
+        self.assertEqual(T.group_expr("japanese_group"), "culture_group = japanese_g")
+        self.assertIn("aragonese", T.group_expr("iberian_group"))
+        self.assertNotIn("finnish", T.language_expr("scandinavian_language"))
+        self.assertEqual(T.language_expr("latin_language"), "culture_group = latin")
+
+    def test_starting_reforms_come_from_the_setup(self):
+        import trigger_translator as T
+        margraves = T.translate_cond("has_reform", None, "government_reform:margraviate")[0]
+        for tag in ("BAD", "BRA", "MEI", "SZO"):
+            self.assertIn(f"tag = {tag} ", margraves)
+        self.assertNotIn("tag = HES ", margraves)
+
+    def test_eu5_titles_by_language(self):
+        titles = {s: self.pick("ITZ", rank=s)[1] for s in (0, 1)}
+        self.assertEqual(titles, {0: "Kuchkabal of Itza", 1: "Cah of Itza"})
 
     def test_party_conditions_live_in_one_place(self):
         defs = S.definitions()

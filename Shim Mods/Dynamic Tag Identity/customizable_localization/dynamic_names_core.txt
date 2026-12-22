@@ -114,14 +114,14 @@ defined_text = {
 	text = {
 		localisation_key = ELS_german
 		trigger = {
-		culture_group = germanic
+		OR = { primary_culture = austrian primary_culture = baltic_german primary_culture = bavarian primary_culture = dutch primary_culture = flemish primary_culture = franconian primary_culture = hannoverian primary_culture = hessian primary_culture = lower_saxon primary_culture = pommeranian primary_culture = prussian primary_culture = saxon primary_culture = swabian primary_culture = swiss }
 		}
 	}
 
 	text = {
 		localisation_key = ELS_french
 		trigger = {
-		OR = { primary_culture = cosmopolitan_french primary_culture = normand primary_culture = wallonian primary_culture = burgundian }
+		OR = { primary_culture = burgundian primary_culture = cosmopolitan_french primary_culture = normand primary_culture = wallonian }
 		}
 	}
 
@@ -220,13 +220,6 @@ defined_text = {
 	name = HIN
 
 	text = {
-		localisation_key = HIN_bharat
-		trigger = {
-		religion_group = eastern
-		}
-	}
-
-	text = {
 		localisation_key = HIN
 	}
 
@@ -238,7 +231,7 @@ defined_text = {
 	text = {
 		localisation_key = ILK_mongol
 		trigger = {
-		OR = { primary_culture = mongol primary_culture = khalkha primary_culture = chahar primary_culture = oirats }
+		OR = { dti_mongolian_trigger = yes primary_culture = chahar primary_culture = mongol }
 		}
 	}
 
@@ -270,7 +263,7 @@ defined_text = {
 	text = {
 		localisation_key = IRE_gaelic
 		trigger = {
-		dti_irish_trigger = yes
+		culture_group = gaelic
 		}
 	}
 
@@ -366,13 +359,6 @@ defined_text = {
 	name = PER
 
 	text = {
-		localisation_key = zoroastrian_persia
-		trigger = {
-		religion_group = zoroastrian_group
-		}
-	}
-
-	text = {
 		localisation_key = IRA
 	}
 
@@ -465,7 +451,7 @@ defined_text = {
 	text = {
 		localisation_key = SCO_gaelic
 		trigger = {
-		dti_irish_trigger = yes
+		culture_group = gaelic
 		}
 	}
 
@@ -497,7 +483,7 @@ defined_text = {
 	text = {
 		localisation_key = SMI_english
 		trigger = {
-		OR = { primary_culture = english primary_culture = anglois }
+		OR = { primary_culture = anglois primary_culture = english primary_culture = scottish }
 		}
 	}
 
@@ -692,6 +678,15 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_county_republic_maya
+		trigger = {
+		dti_below_duchy_trigger = yes
+		government = republic
+		dti_maya_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = rank_empire_pirate_republic
 		trigger = {
 		dti_pirates_trigger = yes
@@ -778,6 +773,14 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_empire_aymara
+		trigger = {
+		government_rank = 3
+		primary_culture = aimara
+		}
+	}
+
+	text = {
 		localisation_key = rank_empire_jurchen
 		trigger = {
 		government_rank = 3
@@ -786,10 +789,18 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_empire_korean
+		trigger = {
+		government_rank = 3
+		culture_group = korean_g
+		}
+	}
+
+	text = {
 		localisation_key = rank_empire_tsar
 		trigger = {
 		government_rank = 3
-		has_reform = tsardom
+		OR = { has_reform = tsardom dti_russian_trigger = yes }
 		}
 	}
 
@@ -804,7 +815,7 @@ defined_text = {
 		localisation_key = rank_empire_persian
 		trigger = {
 		government_rank = 3
-		primary_culture = persian
+		OR = { primary_culture = khorasani primary_culture = persian }
 		OR = { NOT = { religion_group = muslim } tag = PER }
 		}
 	}
@@ -877,6 +888,23 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_empire_ethiopia
+		trigger = {
+		government_rank = 3
+		primary_culture = amhara
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_empire_vietnamese
+		trigger = {
+		government_rank = 3
+		primary_culture = vietnamese
+		}
+	}
+
+	text = {
 		localisation_key = rank_sublime_state
 		trigger = {
 		tag = TUR
@@ -942,7 +970,7 @@ defined_text = {
 		localisation_key = rank_empire_byzantine
 		trigger = {
 		government_rank = 3
-		culture_group = byzantine
+		dti_greek_trigger = yes
 		}
 	}
 
@@ -982,6 +1010,14 @@ defined_text = {
 		trigger = {
 		dti_kingdom_rank_trigger = yes
 		primary_culture = maori
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_maya
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		dti_maya_trigger = yes
 		}
 	}
 
@@ -1037,7 +1073,7 @@ defined_text = {
 		trigger = {
 		dti_kingdom_republic_trigger = yes
 		primary_culture = frisian
-		tag = FRI
+		dti_duchy_frisian_freedom_tags_trigger = yes
 		}
 	}
 
@@ -1122,10 +1158,18 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_kingdom_russian_prince
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		OR = { primary_culture = novgorodian primary_culture = russian primary_culture = ryazanian }
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_persian
 		trigger = {
 		dti_kingdom_rank_trigger = yes
-		primary_culture = persian
+		OR = { primary_culture = khorasani primary_culture = persian }
 		tag = PER
 		}
 	}
@@ -1223,6 +1267,23 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_kingdom_ethiopia
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		primary_culture = amhara
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_aymara
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		primary_culture = aimara
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_jurchen
 		trigger = {
 		dti_kingdom_rank_trigger = yes
@@ -1234,6 +1295,14 @@ defined_text = {
 		localisation_key = rank_japanese_daimyo
 		trigger = {
 		dti_daimyo_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_vietnamese
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		primary_culture = vietnamese
 		}
 	}
 
@@ -1279,6 +1348,22 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_ajawil
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		dti_maya_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_irechikwa
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		primary_culture = purepecha
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_republic_genoa
 		trigger = {
 		dti_duchy_rank_trigger = yes
@@ -1318,7 +1403,7 @@ defined_text = {
 		dti_duchy_rank_trigger = yes
 		government = republic
 		primary_culture = frisian
-		tag = FRI
+		dti_duchy_frisian_freedom_tags_trigger = yes
 		}
 	}
 
@@ -1361,7 +1446,7 @@ defined_text = {
 		trigger = {
 		dti_duchy_rank_trigger = yes
 		dti_theocracy_military_order_trigger = yes
-		culture_group = germanic
+		OR = { primary_culture = austrian primary_culture = baltic_german primary_culture = bavarian primary_culture = dutch primary_culture = flemish primary_culture = franconian primary_culture = hannoverian primary_culture = hessian primary_culture = lower_saxon primary_culture = pommeranian primary_culture = prussian primary_culture = saxon primary_culture = swabian primary_culture = swiss }
 		}
 	}
 
@@ -1406,10 +1491,47 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_bosnian_banate
+		trigger = {
+		dti_below_kingdom_trigger = yes
+		tag = BOS
+		is_subject = yes
+		OR = { primary_culture = bosnian primary_culture = croatian primary_culture = serbian primary_culture = slovene }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_voivode
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		is_subject = yes
+		OR = { primary_culture = schlesian primary_culture = bosnian primary_culture = croatian primary_culture = serbian primary_culture = slovene primary_culture = transylvanian }
+		}
+	}
+
+	text = {
 		localisation_key = rank_duchy_persian
 		trigger = {
 		dti_duchy_rank_trigger = yes
-		primary_culture = persian
+		OR = { primary_culture = khorasani primary_culture = persian }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_grand_principality_slavic
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		government = monarchy
+		dti_russian_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_principality_slavic
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		government = monarchy
+		dti_russian_trigger = yes
 		}
 	}
 
@@ -1529,10 +1651,43 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_ethiopia
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		primary_culture = amhara
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_aymara
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		primary_culture = aimara
+		}
+	}
+
+	text = {
 		localisation_key = rank_duchy_jurchen
 		trigger = {
 		dti_duchy_rank_trigger = yes
 		primary_culture = manchu
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_vietnamese
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		primary_culture = vietnamese
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_russian_prince
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		OR = { primary_culture = novgorodian primary_culture = russian primary_culture = ryazanian }
 		}
 	}
 
@@ -1620,11 +1775,20 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_county_theocracy_maya
+		trigger = {
+		dti_below_duchy_trigger = yes
+		government = theocracy
+		dti_maya_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = rank_county_order_german
 		trigger = {
 		dti_below_duchy_trigger = yes
 		dti_theocracy_military_order_trigger = yes
-		culture_group = germanic
+		OR = { primary_culture = austrian primary_culture = baltic_german primary_culture = bavarian primary_culture = dutch primary_culture = flemish primary_culture = franconian primary_culture = hannoverian primary_culture = hessian primary_culture = lower_saxon primary_culture = pommeranian primary_culture = prussian primary_culture = saxon primary_culture = swabian primary_culture = swiss }
 		}
 	}
 
@@ -1718,21 +1882,43 @@ defined_text = {
 	text = {
 		localisation_key = rank_county_jarldom
 		trigger = {
-		culture_group = scandinavian
+		OR = { primary_culture = danish primary_culture = icelandic primary_culture = norse primary_culture = norwegian primary_culture = swedish }
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_kuchkabal
+		trigger = {
+		dti_maya_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_iya
+		trigger = {
+		OR = { primary_culture = mixtec primary_culture = matlatzinca }
 		}
 	}
 
 	text = {
 		localisation_key = rank_county_iarldom
 		trigger = {
-		dti_irish_trigger = yes
+		culture_group = gaelic
 		}
 	}
 
 	text = {
 		localisation_key = rank_county_earldom
 		trigger = {
-		OR = { capital_scope = { OR = { area = east_anglia_area area = east_midlands_area area = highlands_area area = home_counties_area area = kingdom_of_the_isles_area area = lowlands_area area = scottish_marches_area area = wales_area area = wessex_area area = west_midlands_area area = yorkshire_area area = connacht_area area = leinster_area area = munster_area area = ulster_area } } culture_group = british dti_irish_trigger = yes }
+		OR = { capital_scope = { OR = { area = east_anglia_area area = east_midlands_area area = highlands_area area = home_counties_area area = kingdom_of_the_isles_area area = lowlands_area area = scottish_marches_area area = wales_area area = wessex_area area = west_midlands_area area = yorkshire_area area = connacht_area area = leinster_area area = munster_area area = ulster_area } } culture_group = british culture_group = gaelic }
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_aymara
+		trigger = {
+		dti_below_duchy_trigger = yes
+		primary_culture = aimara
 		}
 	}
 
@@ -1741,6 +1927,14 @@ defined_text = {
 		trigger = {
 		dti_below_duchy_trigger = yes
 		primary_culture = manchu
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_vietnamese
+		trigger = {
+		dti_below_duchy_trigger = yes
+		primary_culture = vietnamese
 		}
 	}
 
@@ -1814,6 +2008,15 @@ defined_text = {
 		trigger = {
 		has_reform = cossacks_reform
 		government_rank = 3
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_republic_maya_prefix
+		trigger = {
+		dti_below_duchy_trigger = yes
+		government = republic
+		dti_maya_trigger = yes
 		}
 	}
 
@@ -1904,6 +2107,14 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_empire_aymara_prefix
+		trigger = {
+		government_rank = 3
+		primary_culture = aimara
+		}
+	}
+
+	text = {
 		localisation_key = rank_empire_jurchen_prefix
 		trigger = {
 		government_rank = 3
@@ -1912,10 +2123,18 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_empire_korean_prefix
+		trigger = {
+		government_rank = 3
+		culture_group = korean_g
+		}
+	}
+
+	text = {
 		localisation_key = rank_empire_tsar_prefix
 		trigger = {
 		government_rank = 3
-		has_reform = tsardom
+		OR = { has_reform = tsardom dti_russian_trigger = yes }
 		}
 	}
 
@@ -1930,7 +2149,7 @@ defined_text = {
 		localisation_key = rank_empire_persian_prefix
 		trigger = {
 		government_rank = 3
-		primary_culture = persian
+		OR = { primary_culture = khorasani primary_culture = persian }
 		OR = { NOT = { religion_group = muslim } tag = PER }
 		}
 	}
@@ -2003,6 +2222,23 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_empire_ethiopia_prefix
+		trigger = {
+		government_rank = 3
+		primary_culture = amhara
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_empire_vietnamese_prefix
+		trigger = {
+		government_rank = 3
+		primary_culture = vietnamese
+		}
+	}
+
+	text = {
 		localisation_key = rank_sublime_state_prefix
 		trigger = {
 		tag = TUR
@@ -2069,7 +2305,7 @@ defined_text = {
 		localisation_key = rank_empire_byzantine_prefix
 		trigger = {
 		government_rank = 3
-		culture_group = byzantine
+		dti_greek_trigger = yes
 		}
 	}
 
@@ -2109,6 +2345,14 @@ defined_text = {
 		trigger = {
 		dti_kingdom_rank_trigger = yes
 		primary_culture = maori
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_maya_prefix
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		dti_maya_trigger = yes
 		}
 	}
 
@@ -2164,7 +2408,7 @@ defined_text = {
 		trigger = {
 		dti_kingdom_republic_trigger = yes
 		primary_culture = frisian
-		tag = FRI
+		dti_duchy_frisian_freedom_tags_trigger = yes
 		}
 	}
 
@@ -2249,10 +2493,18 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_kingdom_russian_prince_prefix
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		OR = { primary_culture = novgorodian primary_culture = russian primary_culture = ryazanian }
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_persian_prefix
 		trigger = {
 		dti_kingdom_rank_trigger = yes
-		primary_culture = persian
+		OR = { primary_culture = khorasani primary_culture = persian }
 		tag = PER
 		}
 	}
@@ -2350,6 +2602,23 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_kingdom_ethiopia_prefix
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		primary_culture = amhara
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_aymara_prefix
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		primary_culture = aimara
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_jurchen_prefix
 		trigger = {
 		dti_kingdom_rank_trigger = yes
@@ -2361,6 +2630,14 @@ defined_text = {
 		localisation_key = rank_japanese_daimyo_prefix
 		trigger = {
 		dti_daimyo_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_vietnamese_prefix
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		primary_culture = vietnamese
 		}
 	}
 
@@ -2406,6 +2683,22 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_ajawil_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		dti_maya_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_irechikwa_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		primary_culture = purepecha
+		}
+	}
+
+	text = {
 		localisation_key = rank_kingdom_republic_genoa_prefix
 		trigger = {
 		dti_duchy_rank_trigger = yes
@@ -2445,7 +2738,7 @@ defined_text = {
 		dti_duchy_rank_trigger = yes
 		government = republic
 		primary_culture = frisian
-		tag = FRI
+		dti_duchy_frisian_freedom_tags_trigger = yes
 		}
 	}
 
@@ -2488,7 +2781,7 @@ defined_text = {
 		trigger = {
 		dti_duchy_rank_trigger = yes
 		dti_theocracy_military_order_trigger = yes
-		culture_group = germanic
+		OR = { primary_culture = austrian primary_culture = baltic_german primary_culture = bavarian primary_culture = dutch primary_culture = flemish primary_culture = franconian primary_culture = hannoverian primary_culture = hessian primary_culture = lower_saxon primary_culture = pommeranian primary_culture = prussian primary_culture = saxon primary_culture = swabian primary_culture = swiss }
 		}
 	}
 
@@ -2533,10 +2826,47 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_bosnian_banate_prefix
+		trigger = {
+		dti_below_kingdom_trigger = yes
+		tag = BOS
+		is_subject = yes
+		OR = { primary_culture = bosnian primary_culture = croatian primary_culture = serbian primary_culture = slovene }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_voivode_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		is_subject = yes
+		OR = { primary_culture = schlesian primary_culture = bosnian primary_culture = croatian primary_culture = serbian primary_culture = slovene primary_culture = transylvanian }
+		}
+	}
+
+	text = {
 		localisation_key = rank_duchy_persian_prefix
 		trigger = {
 		dti_duchy_rank_trigger = yes
-		primary_culture = persian
+		OR = { primary_culture = khorasani primary_culture = persian }
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_grand_principality_slavic_prefix
+		trigger = {
+		dti_kingdom_rank_trigger = yes
+		government = monarchy
+		dti_russian_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_principality_slavic_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		government = monarchy
+		dti_russian_trigger = yes
 		}
 	}
 
@@ -2656,10 +2986,43 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_duchy_ethiopia_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		primary_culture = amhara
+		religion_group = christian
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_aymara_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		primary_culture = aimara
+		}
+	}
+
+	text = {
 		localisation_key = rank_duchy_jurchen_prefix
 		trigger = {
 		dti_duchy_rank_trigger = yes
 		primary_culture = manchu
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_vietnamese_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		primary_culture = vietnamese
+		}
+	}
+
+	text = {
+		localisation_key = rank_duchy_russian_prince_prefix
+		trigger = {
+		dti_duchy_rank_trigger = yes
+		OR = { primary_culture = novgorodian primary_culture = russian primary_culture = ryazanian }
 		}
 	}
 
@@ -2747,11 +3110,20 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = rank_county_theocracy_maya_prefix
+		trigger = {
+		dti_below_duchy_trigger = yes
+		government = theocracy
+		dti_maya_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = rank_county_order_german_prefix
 		trigger = {
 		dti_below_duchy_trigger = yes
 		dti_theocracy_military_order_trigger = yes
-		culture_group = germanic
+		OR = { primary_culture = austrian primary_culture = baltic_german primary_culture = bavarian primary_culture = dutch primary_culture = flemish primary_culture = franconian primary_culture = hannoverian primary_culture = hessian primary_culture = lower_saxon primary_culture = pommeranian primary_culture = prussian primary_culture = saxon primary_culture = swabian primary_culture = swiss }
 		}
 	}
 
@@ -2845,21 +3217,43 @@ defined_text = {
 	text = {
 		localisation_key = rank_county_jarldom_prefix
 		trigger = {
-		culture_group = scandinavian
+		OR = { primary_culture = danish primary_culture = icelandic primary_culture = norse primary_culture = norwegian primary_culture = swedish }
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_kuchkabal_prefix
+		trigger = {
+		dti_maya_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_iya_prefix
+		trigger = {
+		OR = { primary_culture = mixtec primary_culture = matlatzinca }
 		}
 	}
 
 	text = {
 		localisation_key = rank_county_iarldom_prefix
 		trigger = {
-		dti_irish_trigger = yes
+		culture_group = gaelic
 		}
 	}
 
 	text = {
 		localisation_key = rank_county_earldom_prefix
 		trigger = {
-		OR = { capital_scope = { OR = { area = east_anglia_area area = east_midlands_area area = highlands_area area = home_counties_area area = kingdom_of_the_isles_area area = lowlands_area area = scottish_marches_area area = wales_area area = wessex_area area = west_midlands_area area = yorkshire_area area = connacht_area area = leinster_area area = munster_area area = ulster_area } } culture_group = british dti_irish_trigger = yes }
+		OR = { capital_scope = { OR = { area = east_anglia_area area = east_midlands_area area = highlands_area area = home_counties_area area = kingdom_of_the_isles_area area = lowlands_area area = scottish_marches_area area = wales_area area = wessex_area area = west_midlands_area area = yorkshire_area area = connacht_area area = leinster_area area = munster_area area = ulster_area } } culture_group = british culture_group = gaelic }
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_aymara_prefix
+		trigger = {
+		dti_below_duchy_trigger = yes
+		primary_culture = aimara
 		}
 	}
 
@@ -2868,6 +3262,14 @@ defined_text = {
 		trigger = {
 		dti_below_duchy_trigger = yes
 		primary_culture = manchu
+		}
+	}
+
+	text = {
+		localisation_key = rank_county_vietnamese_prefix
+		trigger = {
+		dti_below_duchy_trigger = yes
+		primary_culture = vietnamese
 		}
 	}
 

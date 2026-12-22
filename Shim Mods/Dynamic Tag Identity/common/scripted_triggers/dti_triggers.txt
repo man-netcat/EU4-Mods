@@ -51,17 +51,13 @@ dti_GBR_ensign_trigger = {
 	dti_subject_of_trigger = { tag = GBR }
 }
 
-dti_irish_trigger = {
-	OR = { primary_culture = irish primary_culture = highland_scottish }
-}
-
 dti_GBR_ireland_trigger = {
-	OR = { any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } } any_subject_country = { any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } } } dti_irish_trigger = yes }
+	OR = { any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } } any_subject_country = { any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } } } culture_group = gaelic }
 }
 
 dti_GBR_uk_trigger = {
 	any_owned_province = { OR = { area = connacht_area area = leinster_area area = munster_area area = ulster_area } }
-	dti_irish_trigger = yes
+	culture_group = gaelic
 }
 
 dti_HSA_ensign_trigger = {
@@ -146,7 +142,7 @@ dti_appanage_trigger = {
 }
 
 dti_arabian_trigger = {
-	OR = { primary_culture = moroccan primary_culture = algerian primary_culture = tunisian primary_culture = al_misr_arabic primary_culture = al_suryah_arabic primary_culture = al_iraqiya_arabic primary_culture = gulf_arabic primary_culture = bedouin_arabic primary_culture = mahri_culture primary_culture = hejazi_culture primary_culture = omani_culture primary_culture = yemeni_culture }
+	OR = { primary_culture = al_iraqiya_arabic primary_culture = al_misr_arabic primary_culture = al_suryah_arabic primary_culture = algerian primary_culture = bedouin_arabic primary_culture = gulf_arabic primary_culture = hejazi_culture primary_culture = mahri_culture primary_culture = maltese primary_culture = moroccan primary_culture = omani_culture primary_culture = tunisian primary_culture = tunjur primary_culture = yemeni_culture }
 }
 
 dti_theocratic_trigger = {
@@ -200,7 +196,7 @@ dti_british_subject_trigger = {
 }
 
 dti_brythonic_trigger = {
-	OR = { primary_culture = welsh primary_culture = cornish primary_culture = breton }
+	OR = { primary_culture = breton primary_culture = cornish primary_culture = welsh }
 }
 
 dti_burgundy_dynasty_trigger = {
@@ -231,12 +227,8 @@ dti_castile_dynasty_trigger = {
 	OR = { dynasty = "Burgundy-Castile" dynasty = "Cerda" dynasty = "Manuel" dynasty = "Valencia" dynasty = "de Trastámara" dynasty = "Enriquez" dynasty = "Ponthieu" dynasty = "Sanchez" dynasty = "Tellez" }
 }
 
-dti_castilian_trigger = {
-	OR = { primary_culture = castillian primary_culture = leonese }
-}
-
 dti_celtic_group_trigger = {
-	OR = { dti_brythonic_trigger = yes dti_irish_trigger = yes }
+	OR = { culture_group = gaelic dti_brythonic_trigger = yes }
 }
 
 dti_chinese_empire_trigger = {
@@ -273,7 +265,7 @@ dti_county_landgraviate_tags_trigger = {
 }
 
 dti_county_margraviate_tags_trigger = {
-	OR = { tag = BRA tag = MEI tag = MFA tag = MVA tag = SAX tag = SOR tag = VBO }
+	OR = { tag = BAD tag = BRA tag = JUL tag = MEI tag = MFA tag = MVA tag = SZO tag = SAX tag = SOR tag = VBO }
 }
 
 dti_sicily_ownership_trigger = {
@@ -286,12 +278,8 @@ dti_crown_of_aragon_trigger = {
 	dti_sicily_ownership_trigger = yes
 }
 
-dti_japanese_trigger = {
-	OR = { primary_culture = japanese primary_culture = togoku primary_culture = kyushuan }
-}
-
 dti_daimyo_trigger = {
-	dti_japanese_trigger = yes
+	culture_group = japanese_g
 	has_reform = daimyo
 }
 
@@ -301,11 +289,15 @@ dti_date_after_1600 = {
 
 dti_dharmic_theocracy_trigger = {
 	government = theocracy
-	religion_group = eastern
+	religion_group = dharmic
 }
 
 dti_discovery_age_3_trigger = {
 	is_year = 1453
+}
+
+dti_duchy_frisian_freedom_tags_trigger = {
+	OR = { tag = EFR tag = FRI tag = GRN }
 }
 
 dti_duchy_lordship_tags_trigger = {
@@ -323,6 +315,10 @@ dti_duchy_rank_trigger = {
 
 dti_early_modern_republic_trigger = {
 	OR = { dti_reformation_age_4_trigger = yes government = republic }
+}
+
+dti_eastern_turkic_trigger = {
+	OR = { primary_culture = kirgiz primary_culture = uyghur }
 }
 
 dti_elected_emperor_trigger = {
@@ -374,6 +370,10 @@ dti_ghibellines_trigger = {
 
 dti_granada_ownership_trigger = {
 	dti_holds_land_trigger = { tag = GRA province = 223 }
+}
+
+dti_greek_trigger = {
+	OR = { culture_group = byzantine primary_culture = gothic_ger primary_culture = roman }
 }
 
 dti_guelphs_trigger = {
@@ -442,7 +442,7 @@ dti_iberian_conquests_trigger = {
 }
 
 dti_iberian_trigger = {
-	OR = { primary_culture = castillian primary_culture = catalan primary_culture = galician primary_culture = andalucian primary_culture = portugese }
+	OR = { primary_culture = andalucian primary_culture = aragonese primary_culture = basque primary_culture = castillian primary_culture = catalan primary_culture = galician primary_culture = leonese primary_culture = portugese }
 }
 
 dti_kingdom_rank_trigger = {
@@ -460,7 +460,7 @@ dti_imperial_republic_trigger = {
 }
 
 dti_irish_country_trigger = {
-	OR = { dti_irish_trigger = yes was_tag = IRE }
+	OR = { culture_group = gaelic was_tag = IRE }
 }
 
 dti_jagiellon_dynasty_trigger = {
@@ -506,7 +506,7 @@ dti_limburg_ownership_trigger = {
 }
 
 dti_lithuanian_trigger = {
-	OR = { primary_culture = lithuanian primary_culture = latvian primary_culture = prussian }
+	OR = { primary_culture = latvian primary_culture = lithuanian primary_culture = prussian }
 }
 
 dti_luxembourg_dynasty_trigger = {
@@ -521,6 +521,10 @@ dti_marinid_morocco_trigger = {
 	tag = MOR
 	dti_marinid_dynasty_trigger = yes
 	religion_group = muslim
+}
+
+dti_maya_trigger = {
+	OR = { primary_culture = putun primary_culture = yucatec }
 }
 
 dti_medici_dynasty_trigger = {
@@ -603,6 +607,10 @@ dti_rinpungpa_dynasty_trigger = {
 	dynasty = "Rinpungpa"
 }
 
+dti_russian_trigger = {
+	OR = { primary_culture = novgorodian primary_culture = russian primary_culture = ruthenian primary_culture = ryazanian }
+}
+
 dti_ruthenia_trigger = {
 	dti_holds_land_trigger = { tag = KIE province = 2961 }
 	dti_holds_land_trigger = { tag = VOL province = 280 }
@@ -632,7 +640,7 @@ dti_scottish_country_trigger = {
 }
 
 dti_shogunate_trigger = {
-	dti_japanese_trigger = yes
+	culture_group = japanese_g
 	has_reform = shogunate
 }
 
@@ -653,12 +661,12 @@ dti_subject_holds_land_trigger = {
 	any_subject_country = { tag = $tag$ }
 }
 
-dti_tamgha_trigger = {
-	OR = { dti_mongolian_trigger = yes primary_culture = kirgiz primary_culture = uyghur }
+dti_tatar_trigger = {
+	OR = { primary_culture = astrakhani primary_culture = crimean primary_culture = kazani primary_culture = mishary primary_culture = nogaybak }
 }
 
-dti_tatar_trigger = {
-	OR = { primary_culture = kirgiz primary_culture = crimean }
+dti_tamgha_trigger = {
+	OR = { dti_mongolian_trigger = yes dti_eastern_turkic_trigger = yes dti_tatar_trigger = yes }
 }
 
 dti_teutonic_order_trigger = {

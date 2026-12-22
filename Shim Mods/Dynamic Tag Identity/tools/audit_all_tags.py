@@ -13,7 +13,7 @@ Checks per tag:
 
 Usage: python3 tools/audit_all_tags.py   (exit 0 iff no REVIEW/FAIL)
 """
-import glob, os, re, sys, unicodedata
+import csv, glob, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coa_compose
 import coa_defs
@@ -101,22 +101,9 @@ def main():
 
     def_comments = load_def_comments()
     setup_entries = load_setup_entries()
-    # Manual identity adjudications with concrete source citations
-    # (def comment file:line / setup evidence), for same-code rows where
-    # EU5 uses a historical/transliteration variant of the EU4 name.
-    ADJUDICATIONS = {
-        "CHG": "Moghulistan is the eastern Chagatai khanate; EU5 names it after the dynasty",
-        "GOR": "Görz is the German name of Gorizia, same county",
-        "CRT": "def[eu5:pre_scripted_countries.txt:9824]:Candia - Venetian name for Crete, same polity; not in EU5-1444 setup, EU5 vanilla def authoritative",
-        "KIE": "def[eu5:pre_scripted_countries.txt:20658]:Kyiv - transliteration variant of Kiev, same polity",
-        "GEL": "def[eu5:pre_scripted_countries.txt:14507]:Guelders - English exonym of Gelre, same duchy",
-        "HSA": "def[eu5:pre_scripted_countries.txt:17319]:Hanseatic League - EU4 display name Lubeck is the Hansa city-state, same polity",
-        "UBV": "def[eu5:pre_scripted_countries.txt:42267]:Upper Bavaria - Munich is the Upper Bavarian residence, same duchy",
-        "LBV": "def[eu5:pre_scripted_countries.txt:22398]:Lower Bavaria - Landshut is the Lower Bavarian capital, same duchy",
-        "MNG": "bound CHI_Ming def[eu5:pre_scripted_countries.txt:8107]:China - Ming - Ming-specific def; generic CHI def (ibid:8092) is Qing, bound is more correct",
-        "KOR": "tied to JOE per EU5-1444 flag_definitions KOR.coa=JOE (000_1444_flag_definitions.txt:1149, Yi condition); generic KOR def (pre_scripted:21497) is Goryeo/Wang",
-        "HSN": "EU5-1444 HSN setup capital hasankeyf + EU4 HSN capital 4295 Hisn Kayfa, dynasty Ayyubid both sides: same Ayyubid emirate, EU5 name Ayyubids",
-    }
+    # Why a tag and an EU5 country with another name are the same polity.
+    with open(os.path.join(HERE, "tools", "binding_reasons.tsv"), encoding="utf-8") as f:
+        ADJUDICATIONS = {row["tag"]: row["reason"] for row in csv.DictReader(f, delimiter="\t")}
     manifest = sim.flag_manifest()
     defkeys = set(coa_defs.load_defs().keys())
     eu4ctx_stems = set()

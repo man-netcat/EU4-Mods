@@ -23,7 +23,7 @@ import name_rules as rules
 import shared_triggers
 from conditional_names import conditional_names
 from name_entries import Pick, reachable, render, translated
-from name_sources import entry_code, eu4_names, eu5_entries
+from name_sources import entry_code, eu4_names, eu5_entries, names_of_others
 from tag_bindings import INV_BOUND
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +37,8 @@ def _own_construction(key):
     return code if key.startswith(CONSTRUCTION) and code in L.eu5_loc() and code.isupper() else None
 
 def _with_rules(picks):
-    return [p.also(rules.EXTRA_CONDITIONS.get(p.key)) for p in picks]
+    return [Pick(p.key, rules.OWN_CONDITIONS.get(p.key, p.condition)).also(rules.EXTRA_CONDITIONS.get(p.key))
+            for p in picks]
 
 def country_names(report):
     """EU4 tag -> picks between its names."""
@@ -49,7 +50,8 @@ def country_names(report):
     for tag in eu4_names():
         code = entry_code(tag)
         texts = full_names.get(tag, []) + eu5_entries().get(code, [])
-        usable = [t for t in texts if not L.is_placeholder(L.eu5_loc().get(t.key))]
+        others = names_of_others(tag)
+        usable = [t for t in texts if not L.is_placeholder(L.eu5_loc().get(t.key)) and t.key not in others]
         picks = reachable(_with_rules(translated(usable, report, f"{tag}({code})")))
         special = conditional_names().get(tag)
         if special:
@@ -92,7 +94,7 @@ def replacing_titles(titles):
     everywhere = [t for t in titles if any(x in t.key for x in rules.EU5_TITLES)]
     return reachable([
         rules.ARCHDUCHY, *rules.EMPEROR_TITLES,
-        *(t for t in titles if t.key == rules.DHARMIC_THEOCRACY),
+        *(t for t in titles if t.key == rules.DHARMIC_THEOCRACY), rules.BUDDHIST_THEOCRACY,
         *rules.orthodox_titles(),
         *rules.country_titles(titles, eu5_entries()["country_flavor"], L.resolved),
         *rules.bishopric_titles(), *everywhere])

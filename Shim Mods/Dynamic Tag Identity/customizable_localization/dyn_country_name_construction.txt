@@ -97,6 +97,16 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = country_name_construction_prefix_name_horde_empire
+		trigger = {
+		tag = GLH
+		has_reform = steppe_horde
+		government_rank = 3
+		NOT = { dti_genghisid_houses_trigger = yes }
+		}
+	}
+
+	text = {
 		localisation_key = country_name_construction_tre_empire
 		trigger = {
 		tag = TRE
@@ -203,6 +213,14 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = polynesian_empire_construction
+		trigger = {
+		government_rank = 3
+		primary_culture = maori
+		}
+	}
+
+	text = {
 		localisation_key = country_name_construction_prefix_name
 		trigger = {
 		NOT = { tag = DAI }
@@ -276,7 +294,7 @@ defined_text = {
 		trigger = {
 		has_reform = steppe_horde
 		tag = GLH
-		dti_tatar_trigger = yes
+		OR = { dti_tatar_trigger = yes primary_culture = bashkir primary_culture = khazak dti_eastern_turkic_trigger = yes primary_culture = uzbehk primary_culture = turkish }
 		}
 	}
 

@@ -27,7 +27,7 @@ AGE_EXACT = {
     "age_6_revolutions": "age_of_revolutions",
 }
 RELIGION_GROUP_MAP = {
-    "buddhist": "eastern", "dharmic": "eastern", "christian": "christian",
+    "buddhist": "eastern", "dharmic": "dharmic", "christian": "christian",
     "muslim": "muslim", "pagan": "pagan", "eastern": "eastern", "jewish": "jewish_group",
     "zoroastrian_group": "zoroastrian_group",
 }
@@ -103,6 +103,8 @@ _JAPANESE = ["japanese", "togoku", "kyushuan"]
 _GOIDELIC = ["irish", "highland_scottish"]
 _FRENCH = ["cosmopolitan_french", "normand", "wallonian", "burgundian"]
 
+# The next two tables are about cultures that only EU4 has, and languages and
+# groups that no EU5 culture carries. EU5's culture files decide the rest.
 # EU5 language -> EU4 cultures.
 LANGUAGE_CULTURES = {
     "brythonic_language": ["welsh", "cornish", "breton"],
@@ -134,6 +136,9 @@ LANGUAGE_CULTURES = {
     "turkish_language": ["turkish", "turkmeni"],
     "persian_language": ["persian"],
 }
+# Written at court, spoken by nobody (but EU5's revived Romans): the table
+# alone says who used them.
+COURT_LANGUAGES = {"latin_language"}
 # EU5 culture group -> EU4 cultures.
 GROUP_MAP = {
     "british_group": ["group:british"],
@@ -287,13 +292,9 @@ VARIABLES = {
     "has_had_war_of_the_roses_disaster": "is_year = 1455",
     "hab_imperial_flag": f"AND = {{ is_emperor = yes is_year = {AGE_YEARS['age_6_revolutions']} }}",
 }
-# EU5 reforms with no EU4 counterpart: the EU4 countries that hold them in the
-# EU5-1444 setup.
-REFORM_TAGS = {
-    "margraviate": ["BAD", "BRA", "LDB", "MEI", "MFA", "MVA", "SZO", "SAX", "SOR", "VYB"],
-    "landgraviate": ["HES", "LEU", "THU"],
-    "frisian_freedom_reform": ["FRI"],
-}
+# EU5 reforms with no EU4 counterpart that name what a country is: they hold
+# for the countries that start with them.
+STARTING_REFORMS = {"margraviate", "landgraviate", "frisian_freedom_reform"}
 # Scripted triggers that mean something else in EU4, or that EU5 and EU5-1444
 # use but never define.
 SCRIPTED_TEXT = {

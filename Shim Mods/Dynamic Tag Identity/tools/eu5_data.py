@@ -1,49 +1,46 @@
 """EU5 sources (the EU5-1444 mod wins over vanilla): setup, scripted triggers,
 ages, culture names.
 """
-import glob, re
+import functools, glob, os, re
 
 import modpaths
-from parse_eu5 import Parser, tokenize
+from parse_eu5 import Parser, read, tokenize
 
 EU5_GAME = modpaths.eu5_game()
 EU5_MOD = modpaths.eu5_1444_mod()
 
-_setup_info_cache = None
+RANKS = {"county": 0, "duchy": 1, "kingdom": 2, "empire": 3}
+SETUP = "main_menu/setup"
+
+@functools.cache
+def _setup_templates():
+    return {os.path.basename(path)[:-4]: read(path) for root in (EU5_GAME, EU5_MOD)
+            for path in sorted(glob.glob(f"{root}/{SETUP}/templates/*.txt"))}
+
+def _reforms(text):
+    return {reform for m in re.finditer(r"\breforms\s*=\s*\{([^{}]*)\}", text) for reform in m[1].split()}
+
+@functools.cache
 def setup_country_info():
-    """EU5 setup per-code rank tier + include templates, from
-    main_menu/setup/1337/10_countries.txt (EU5-1444 first, then vanilla).
-    Returns {code: {"rank": 0-3, "includes": [...]}}."""
-    global _setup_info_cache
-    if _setup_info_cache is not None:
-        return _setup_info_cache
+    """code -> {"rank": 0-3, "includes": [templates], "reforms": {names}} at the
+    start. A country that EU5-1444 sets up is read there alone; vanilla only
+    supplies those that EU5-1444 leaves out."""
     info = {}
-    for path in (f"{EU5_MOD}/main_menu/setup/1337/10_countries.txt",
-                 f"{EU5_GAME}/main_menu/setup/1337/10_countries.txt"):
-        try:
-            lines = open(path, errors="ignore").read().splitlines()
-        except OSError:
-            continue
-        cur = None
-        cur_indent = None
-        for line in lines:
-            m = re.match(r"^(\s*)([A-Z][A-Z0-9_]{1,}) = \{", line)
-            if m:
-                ind = len(m.group(1).expandtabs(4))
-                if cur is None or ind <= cur_indent:
-                    cur = m.group(2); cur_indent = ind
-                    info.setdefault(cur, {}).setdefault("includes", [])
-                    continue
-            if cur is None:
-                continue
-            rm = re.search(r"\bcountry_rank = rank_(county|duchy|kingdom|empire)\b", line) or \
-                 re.search(r"(?<![A-Za-z_])rank = rank_(county|duchy|kingdom|empire)\b", line)
-            if rm and "rank" not in info[cur]:
-                info[cur]["rank"] = {"county": 0, "duchy": 1, "kingdom": 2, "empire": 3}[rm.group(1)]
-            im = re.search(r'include = "([^"]+)"', line)
-            if im:
-                info[cur]["includes"].append(im.group(1))
-    _setup_info_cache = info
+    for root in (EU5_GAME, EU5_MOD):
+        text = read(f"{root}/{SETUP}/1337/10_countries.txt")
+        heads = list(re.finditer(r"(?m)^\s*([A-Z][A-Z0-9]{2})\s*=\s*\{", text))
+        found = {}
+        for head, following in zip(heads, heads[1:] + [None]):
+            body = text[head.end():following.start() if following else None]
+            country = found.setdefault(head[1], {"includes": [], "reforms": set()})
+            if rank := re.search(r"\b(?:country_)?rank\s*=\s*rank_(county|duchy|kingdom|empire)\b", body):
+                country.setdefault("rank", RANKS[rank[1]])
+            country["includes"] += re.findall(r'\binclude\s*=\s*"([^"]+)"', body)
+            country["reforms"] |= _reforms(body)
+        info.update(found)
+    for country in info.values():
+        for template in country["includes"]:
+            country["reforms"] |= _reforms(_setup_templates().get(template, ""))
     return info
 
 def eu5_gov_class(includes):

@@ -25,30 +25,25 @@ OUT = os.path.join(HERE, "common", "scripted_triggers", "dti_triggers.txt")
 PREFIX = "dti_"
 MIN_USES = 2
 
+# The cultures of these EU5 languages, as the translator finds them.
+LANGUAGES = {"turkish": "turkish_language", "brythonic": "brythonic_language"}
 # Repeated conditions that do not come from one EU5 trigger.
 NAMED = {
     # cultures
     "latin_group": "OR = { culture_group = latin culture_group = french culture_group = iberian }",
-    "japanese": "OR = { primary_culture = japanese primary_culture = togoku primary_culture = kyushuan }",
-    "turkish": "OR = { primary_culture = turkish primary_culture = turkmeni }",
-    "tatar": "OR = { primary_culture = kirgiz primary_culture = crimean }",
-    "castilian": "OR = { primary_culture = castillian primary_culture = leonese }",
-    "brythonic": "OR = { primary_culture = welsh primary_culture = cornish primary_culture = breton }",
     "scottish_country": "OR = { primary_culture = highland_scottish was_tag = SCO }",
     "welsh_country": "OR = { primary_culture = welsh was_tag = WLS }",
     "cornish_country": "OR = { primary_culture = cornish was_tag = CRN }",
-    "irish_country": "OR = { primary_culture = irish primary_culture = highland_scottish was_tag = IRE }",
+    "irish_country": "OR = { culture_group = gaelic was_tag = IRE }",
     "chinese_empire": "OR = { culture_group = east_asian has_reform = celestial_empire }",
     # governments and religion
     "revolutionary": "OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform"
                      " has_reform = junior_revolutionary_republic_reform }",
-    "daimyo": "OR = { primary_culture = japanese primary_culture = togoku primary_culture = kyushuan }"
-              " has_reform = daimyo",
-    "shogunate": "OR = { primary_culture = japanese primary_culture = togoku primary_culture = kyushuan }"
-                 " has_reform = shogunate",
+    "daimyo": "culture_group = japanese_g has_reform = daimyo",
+    "shogunate": "culture_group = japanese_g has_reform = shogunate",
     "theocratic": "OR = { government = theocracy has_reform = feudal_theocracy }",
     "christian_theocracy": "government = theocracy religion_group = christian",
-    "dharmic_theocracy": "government = theocracy religion_group = eastern",
+    "dharmic_theocracy": "government = theocracy religion_group = dharmic",
     "imperial_republic": "government_rank = 3 government = republic",
     "protestant": "OR = { religion = protestant religion = reformed religion = anglican }",
     "elected_emperor": "is_emperor = yes is_part_of_hre = yes has_reform = monarchy_mechanic",
@@ -490,6 +485,8 @@ def library(texts=()):
         pf.translate_cond("own_entire_area", None, "area:pomerania_area")))
     for n, conds in country_lists(texts).items():
         named[f"{PREFIX}{n}_trigger"] = conds
+    for n, language in LANGUAGES.items():
+        named[f"{PREFIX}{n}_trigger"] = parse(pf.language_expr(language))
     given = set(named)
     for name in sorted(pf.SCRIPTED, key=lambda n: (len(n), n)):
         if not name.startswith("coa_"):

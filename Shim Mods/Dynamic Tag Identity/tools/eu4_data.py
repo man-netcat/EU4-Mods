@@ -61,6 +61,8 @@ _NOT_CULTURES = {"male_names", "female_names", "dynasty_names", "country", "prov
 _CULTURES = {c: g for c, g in _blocks("cultures", 1).items() if c not in _NOT_CULTURES}
 EU4_CULTURES = set(_CULTURES)
 EU4_GROUPS = set(_CULTURES.values())
+def cultures_of(group):
+    return {culture for culture, g in _CULTURES.items() if g == group}
 EU4_RELIGIONS = {r for r in _blocks("religions", 1) if r != "religious_schools"}
 EU4_RELIGION_GROUPS = set(_blocks("religions", 0))
 EU4_REFORMS = set(_blocks("government_reforms", 0))
