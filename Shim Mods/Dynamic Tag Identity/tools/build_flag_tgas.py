@@ -57,6 +57,13 @@ def _file_sha(path):
     except OSError:
         return "missing"
 
+def eu4_flag(eu4_game, stem):
+    """The EU4 flag of a tag: vanilla, or the companion mod's for its own tags."""
+    path = os.path.join(eu4_game, "gfx", "flags", stem + ".tga")
+    if os.path.exists(path):
+        return path
+    return os.path.join(HERE, "..", "..", "Historical European Tags", "gfx", "flags", stem + ".tga")
+
 def stem_cache_key(stem, defkey, rk, force_template, eu4ctx, eu4_game):
     """Cache key for one stem's pre-rendered TGA (see module docstring)."""
     h = hashlib.sha256()
@@ -65,7 +72,7 @@ def stem_cache_key(stem, defkey, rk, force_template, eu4ctx, eu4_game):
     h.update(_file_sha(os.path.join(here, "coa_compose.py")).encode())
     h.update(_file_sha(os.path.join(here, "build_flag_tgas.py")).encode())
     if stem in eu4ctx:
-        h.update(_file_sha(os.path.join(eu4_game, "gfx", "flags", stem + ".tga")).encode())
+        h.update(_file_sha(eu4_flag(eu4_game, stem)).encode())
         return h.hexdigest()
     defs = cc.load_defs()
     if rk.endswith("_template") and defkey in force_template:
@@ -132,7 +139,7 @@ def main():
             continue
         stem_cache[stem] = ckey
         if stem in eu4ctx:
-            src = os.path.join(eu4_game, "gfx", "flags", stem + ".tga")
+            src = eu4_flag(eu4_game, stem)
             try:
                 im = Image.open(src).convert("RGB").resize((192, 128), Image.LANCZOS)
             except Exception as e:

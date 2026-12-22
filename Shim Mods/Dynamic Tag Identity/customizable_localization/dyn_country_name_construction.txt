@@ -219,7 +219,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_name
 		trigger = {
-		NOT = { OR = { tag = ANN tag = DAI tag = TOK } }
+		NOT = { tag = DAI }
 		OR = { AND = { government_rank = 3 culture_group = east_asian } has_reform = celestial_empire }
 		}
 	}
@@ -251,7 +251,7 @@ defined_text = {
 	text = {
 		localisation_key = country_name_jurchens
 		trigger = {
-		OR = { tag = MJZ tag = MHX tag = MYR }
+		OR = { tag = MJZ tag = MHX tag = YER }
 		}
 	}
 

@@ -177,7 +177,7 @@ class TestBookmark1792Spots(BookmarkBase):
         ctx = A.history_ctx("MON")
         ctx.update(gov="theocracy", rank=1)
         name = A.simulate_name("MON", ctx, self.entries, self.loc_of, self.dyn_loc)[0]
-        self.assertEqual(name, "Metropolis of Montenegro")
+        self.assertEqual(name, "Metropolis of Zeta")
 
     def test_plc_ruthenia_flag_when_kiev_held(self):
         # Plain Ruthenia variants trigger on Kiev-as-subject only

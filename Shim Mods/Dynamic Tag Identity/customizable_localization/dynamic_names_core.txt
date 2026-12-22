@@ -2,38 +2,6 @@
 ### First matching text wins; last text unconditional fallback.
 
 defined_text = {
-	name = ABB
-
-	text = {
-		localisation_key = ABB_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ABB_local
-	}
-
-}
-
-defined_text = {
-	name = ABI
-
-	text = {
-		localisation_key = ABI_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ABI_local
-	}
-
-}
-
-defined_text = {
 	name = ADU
 
 	text = {
@@ -66,86 +34,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = ALT
-
-	text = {
-		localisation_key = ALT_yamasee
-		trigger = {
-		primary_culture = yamasee
-		}
-	}
-
-	text = {
-		localisation_key = ALT_local
-	}
-
-}
-
-defined_text = {
-	name = ARP
-
-	text = {
-		localisation_key = ARP_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ARP_local
-	}
-
-}
-
-defined_text = {
-	name = ARS
-
-	text = {
-		localisation_key = ARS_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ARS_local
-	}
-
-}
-
-defined_text = {
-	name = AST
-
-	text = {
-		localisation_key = AST_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = AST_local
-	}
-
-}
-
-defined_text = {
-	name = ATA
-
-	text = {
-		localisation_key = ATA_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ATA_local
-	}
-
-}
-
-defined_text = {
 	name = AUG
 
 	text = {
@@ -157,38 +45,6 @@ defined_text = {
 
 	text = {
 		localisation_key = AUG_local
-	}
-
-}
-
-defined_text = {
-	name = AVI
-
-	text = {
-		localisation_key = AVI_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = AVI_local
-	}
-
-}
-
-defined_text = {
-	name = BAD
-
-	text = {
-		localisation_key = BAD_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = BAD_local
 	}
 
 }
@@ -214,54 +70,6 @@ defined_text = {
 
 	text = {
 		localisation_key = BRE_local
-	}
-
-}
-
-defined_text = {
-	name = BRU
-
-	text = {
-		localisation_key = BRU_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = BRU_local
-	}
-
-}
-
-defined_text = {
-	name = BTL
-
-	text = {
-		localisation_key = BTL_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = BTL_local
-	}
-
-}
-
-defined_text = {
-	name = BYT
-
-	text = {
-		localisation_key = BYT_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = BYT_local
 	}
 
 }
@@ -297,22 +105,6 @@ defined_text = {
 
 	text = {
 		localisation_key = CHG
-	}
-
-}
-
-defined_text = {
-	name = DMK
-
-	text = {
-		localisation_key = DMK_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = DMK_local
 	}
 
 }
@@ -357,22 +149,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = ERI
-
-	text = {
-		localisation_key = ERI_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ERI_local
-	}
-
-}
-
-defined_text = {
 	name = GBR
 
 	text = {
@@ -398,22 +174,6 @@ defined_text = {
 
 	text = {
 		localisation_key = GBR
-	}
-
-}
-
-defined_text = {
-	name = GDW
-
-	text = {
-		localisation_key = GDW_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = GDW_local
 	}
 
 }
@@ -458,22 +218,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = GTN
-
-	text = {
-		localisation_key = GTN_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = GTN_local
-	}
-
-}
-
-defined_text = {
 	name = HIN
 
 	text = {
@@ -485,38 +229,6 @@ defined_text = {
 
 	text = {
 		localisation_key = HIN
-	}
-
-}
-
-defined_text = {
-	name = HSA
-
-	text = {
-		localisation_key = HSA_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = HSA_local
-	}
-
-}
-
-defined_text = {
-	name = ICH
-
-	text = {
-		localisation_key = ICH_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ICH_local
 	}
 
 }
@@ -570,62 +282,7 @@ defined_text = {
 }
 
 defined_text = {
-	name = KAA
-
-	text = {
-		localisation_key = KAA_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = KAA_local
-	}
-
-}
-
-defined_text = {
-	name = KAF
-
-	text = {
-		localisation_key = KAF_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = KAF_local
-	}
-
-}
-
-defined_text = {
-	name = KAZ
-
-	text = {
-		localisation_key = KAZ_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = KAZ_local
-	}
-
-}
-
-defined_text = {
 	name = KHI
-
-	text = {
-		localisation_key = KHI_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
 
 	text = {
 		localisation_key = khiva_khanate
@@ -635,7 +292,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = KHI_local
+		localisation_key = KRO
 	}
 
 }
@@ -645,86 +302,6 @@ defined_text = {
 
 	text = {
 		localisation_key = KHL
-	}
-
-}
-
-defined_text = {
-	name = KLM
-
-	text = {
-		localisation_key = KLM_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = KLM_local
-	}
-
-}
-
-defined_text = {
-	name = KND
-
-	text = {
-		localisation_key = KND_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = KND_local
-	}
-
-}
-
-defined_text = {
-	name = KNO
-
-	text = {
-		localisation_key = KNO_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = KNO_local
-	}
-
-}
-
-defined_text = {
-	name = KSI
-
-	text = {
-		localisation_key = KSI_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = KSI_local
-	}
-
-}
-
-defined_text = {
-	name = KZB
-
-	text = {
-		localisation_key = KZB_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = KZB_local
 	}
 
 }
@@ -746,70 +323,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = LUN
-
-	text = {
-		localisation_key = LUN_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = LUN_local
-	}
-
-}
-
-defined_text = {
-	name = MAD
-
-	text = {
-		localisation_key = MAD_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = MAD_local
-	}
-
-}
-
-defined_text = {
-	name = MBA
-
-	text = {
-		localisation_key = MBA_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = MBA_local
-	}
-
-}
-
-defined_text = {
-	name = MBL
-
-	text = {
-		localisation_key = MBL_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = MBL_local
-	}
-
-}
-
-defined_text = {
 	name = MUL
 
 	text = {
@@ -826,99 +339,10 @@ defined_text = {
 }
 
 defined_text = {
-	name = MYR
-
-	text = {
-		localisation_key = YER
-	}
-
-}
-
-defined_text = {
-	name = NGA
-
-	text = {
-		localisation_key = NGA_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = NGA_local
-	}
-
-}
-
-defined_text = {
-	name = NJR
-
-	text = {
-		localisation_key = NJR_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = NJR_local
-	}
-
-}
-
-defined_text = {
 	name = NOG
 
 	text = {
 		localisation_key = NOG
-	}
-
-}
-
-defined_text = {
-	name = NOV
-
-	text = {
-		localisation_key = NOV_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = NOV_local
-	}
-
-}
-
-defined_text = {
-	name = NUM
-
-	text = {
-		localisation_key = NUM_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = NUM_local
-	}
-
-}
-
-defined_text = {
-	name = ORM
-
-	text = {
-		localisation_key = ORM_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ORM_local
 	}
 
 }
@@ -935,38 +359,6 @@ defined_text = {
 
 	text = {
 		localisation_key = PAP
-	}
-
-}
-
-defined_text = {
-	name = PAT
-
-	text = {
-		localisation_key = PAT_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PAT_local
-	}
-
-}
-
-defined_text = {
-	name = PEG
-
-	text = {
-		localisation_key = PEG_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PEG_local
 	}
 
 }
@@ -1055,13 +447,6 @@ defined_text = {
 	name = RSO
 
 	text = {
-		localisation_key = RSO_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = united_rostov
 		trigger = {
 		owns = 4147
@@ -1070,7 +455,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = RSO_local
+		localisation_key = RSO
 	}
 
 }
@@ -1094,38 +479,6 @@ defined_text = {
 
 	text = {
 		localisation_key = SCO
-	}
-
-}
-
-defined_text = {
-	name = SDY
-
-	text = {
-		localisation_key = SDY_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SDY_local
-	}
-
-}
-
-defined_text = {
-	name = SEN
-
-	text = {
-		localisation_key = SEN_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SEN_local
 	}
 
 }
@@ -1170,22 +523,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = SOK
-
-	text = {
-		localisation_key = SOK_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SOK_local
-	}
-
-}
-
-defined_text = {
 	name = SPA
 
 	text = {
@@ -1218,22 +555,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = SYO
-
-	text = {
-		localisation_key = SYO_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = SYO_local
-	}
-
-}
-
-defined_text = {
 	name = TIM
 
 	text = {
@@ -1258,22 +579,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = TOR
-
-	text = {
-		localisation_key = TOR_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = TOR_local
-	}
-
-}
-
-defined_text = {
 	name = UBV
 
 	text = {
@@ -1290,22 +595,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = URW
-
-	text = {
-		localisation_key = URW_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = URW_local
-	}
-
-}
-
-defined_text = {
 	name = UTS
 
 	text = {
@@ -1317,38 +606,6 @@ defined_text = {
 
 	text = {
 		localisation_key = RIN
-	}
-
-}
-
-defined_text = {
-	name = VBO
-
-	text = {
-		localisation_key = VBO_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = VBO_local
-	}
-
-}
-
-defined_text = {
-	name = VNL
-
-	text = {
-		localisation_key = VNL_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = VNL_local
 	}
 
 }
@@ -1388,54 +645,6 @@ defined_text = {
 
 	text = {
 		localisation_key = WOL_local
-	}
-
-}
-
-defined_text = {
-	name = YAO
-
-	text = {
-		localisation_key = YAO_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = YAO_local
-	}
-
-}
-
-defined_text = {
-	name = YZD
-
-	text = {
-		localisation_key = YZD_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = YZD_local
-	}
-
-}
-
-defined_text = {
-	name = ZAF
-
-	text = {
-		localisation_key = ZAF_ancient
-		trigger = {
-		dti_latin_group_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ZAF_local
 	}
 
 }

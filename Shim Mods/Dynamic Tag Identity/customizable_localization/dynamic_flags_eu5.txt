@@ -190,29 +190,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = flag_ARS
-
-	text = {
-		localisation_key = ARS_three_fleurs
-		trigger = {
-		dti_three_fleurs_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ARS
-		trigger = {
-		dti_french_arms_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = ARS_ancient
-	}
-
-}
-
-defined_text = {
 	name = flag_BAR
 
 	text = {

@@ -1,17 +1,17 @@
 tag	flag_key	final_name
 AAC	AAC	Free City of Aachen
 ABB	DON	Malikate of Dongola
-ABE	SOK	Abenaki Tribe
-ABI	MCG	Abihka Tribe
+ABE	SOK	Mazipskoiak Tribe
+ABI	ABI	Abihka Tribe
 ACH	ACH	Duchy of Achaea
 ACO	ACO	Áak'u Tribe
 ADA	ADA	Sultanate of Adal
-ADE	RAS	Emirate of the Aden
+ADE	TAH	Emirate of the Tahirids
 ADU	ADU	Sultanate of Al-'Andalus
 AFA	AFA	Sultanate of Dankali
 AFG	TIK	Timurid Emirate of Kabul
-AGG	ATG	Attigneenongnahac Tribe
-AGQ	WSK	Algonquin Tribe
+AGG	ATG	Attigneenonghahac Tribe
+AGQ	AGQ	Algonquin Tribe
 AHM	AHM	Sultanate of Ahmednagar
 AIR	AIR	Sultanate of Kel Aïr
 AJU	AJU	Grand Imamate of Ajuran
@@ -23,17 +23,17 @@ ALA	ALA	Grand Republic of Alaska
 ALB	ALB	Princedom of Albania
 ALE	ALE	Duchy of Alençon
 ALG	ALG	Sultanate of Algiers
-ALH	JRW	Emirate of the Haasa
+ALH	ALH	Emirate of Haasa
 ALO	ALO	Tribal Kingdom of Alodia
 ALS	ALS_bishopric	Prince-Bishopric of Strasbourg
-ALT	YMS	Yamasee Tribe
+ALT	ALT	Altamaha Tribe
 ALV	ALV	Kingdom of the Algarve
 AMA	AMO	Domain of the Amago
 AMG	AMG	Appanage of Armagnac
 ANH	ANH	County of Anhalt
 ANJ	VLS	Appanage of Anjou
 ANL	ANL	Anilco Tribe
-ANN	DAI	Kingdom of Annam
+ANN	ANN	Kingdom of Annam
 ANS	ANS	County of Ansbach
 ANT	ATM	Malikate of Antemoro
 ANU	ANU	Tribe of Ainu
@@ -48,8 +48,8 @@ ARK	ARK	Sultanate of Mrauk U
 ARL	ABL	Sheikhdom of Ardabil
 ARM	ARM_kingdom	Kingdom of Armenia
 ARN	ARN	Arendaronon Tribe
-ARP	HNO	Arapaho Tribe
-ARS	ARS_ancient	Duchy of Arles
+ARP	HNO	Hinono'eino Tribe
+ARS	BGP	Duchy of Arles
 ARW	ARW	Arawak Tribe
 ASA	ASA	Domain of the Asakura
 ASH	ASH	Tribal Kingdom of Ashanti
@@ -58,11 +58,11 @@ ASK	ASK	Ashikaga Shogunate
 ASS	AHO	Kingdom of Ahom
 AST	ATR	Astrakhani Khanate
 ASU	ATS	Kingdom of Asturias
-ATA	MCG	Atahachi Tribe
+ATA	ATA	Atahachi Tribe
 ATH	ATH	Duchy of Athens
 ATJ	ATJ	Emirate of Aceh
 ATT	AGW	Attignawantan Tribe
-ATW	TIO	Attiwandaron Tribe
+ATW	ATW	Attiwandaron Tribe
 AUG	AUG	Prince-Bishopric of Augsburg
 AUH	AUH	Austro-Hungarian Empire
 AUS	AUS	Commonwealth of Australia
@@ -88,7 +88,7 @@ BEJ	BEJ	Malikate of Beja
 BEL	BEL_brabant	Duchy of Belgium
 BEN	BEN	Tribal Kingdom of Benin
 BER	BER	Appanage of Berry
-BEU	TDG	Princedom of Berau
+BEU	BEU	Princedom of Berau
 BGA	BGL	Princedom of Baglana
 BGL	BGK	Princedom of Bagelkhand
 BHA	BHA	Bharathi Empire
@@ -120,7 +120,7 @@ BRL	BRL	Duchy of Brunswick-Lüneburg
 BRR	BRR	Sultanate of Berar
 BRS	BUS	Princedom of Barus
 BRT	BRT	Tribe of the Buryats
-BRU	BRU	County of Brunswick
+BRU	BRU	County of Brunswick-Wolfenbüttel
 BRZ	BRZ	Kingdom of Brazil
 BSG	BSG	Tribal Kingdom of Busoga
 BSH	BKA	Bashkir Khanate
@@ -136,9 +136,9 @@ BUK	BUK	Sultanate of Bukhara
 BUL	BUL	Kingdom of Bulgaria
 BUR	BUR_Valois	Duchy of Burgundy
 BUU	BUU	Tribal Kingdom of Burundi
-BYT	BYT_brandenburg	County of Bayreuth
+BYT	BYT_brandenburg	County of Kulmbach
 BYZ	BYZ	Byzantine Empire
-CAB	KGN	Carib Tribe
+CAB	CAB	Carib Tribe
 CAD	KDW	Kadawdaachuh Tribe
 CAL	CAL	Grand Republic of California
 CAM	CAM	Grand Republic of United Central America
@@ -147,20 +147,20 @@ CAO	CHK	Cahokia Tribe
 CAQ	CSQ	Casqui Tribe
 CAS	CAS_castile_leon	Kingdom of Castile
 CAT	CAT_sitges	Kingdom of Catalonia
-CAY	GYO	Cayuga Tribe
+CAY	GYO	Gayogohono Tribe
 CBA	CBA	Domain of the Chiba
-CCA	TSO	Chisca Tribe
-CCM	IZT	Chichimeca Tribe
+CCA	TSO	Tsoyaha Tribe
+CCM	GUC	Cuauchichil Tribe
 CCQ	CCH	Tribal Kingdom of Calchaqui
 CDL	CDL	Dali
 CEB	CEB	Barangay of Cebu
 CEP	CFU	Duchy of Corfu
 CEY	KTE	Kingdom of Kotte
-CGS	ZHU	Kingdom of Changsheng
+CGS	CGS	Kingdom of Changsheng
 CHA	CHA	Kingdom of Champa
 CHC	CHU	Kingdom of Chǔ
 CHD	CHD	Chiefdom of Chanda
-CHE	GDW	Cherokee Tribe
+CHE	GDW	Giduwa Tribe
 CHG	CHG	Moghul Khanate
 CHH	CHH	Chahari Khanate
 CHI	CHS	Chickasha Tribe
@@ -172,9 +172,9 @@ CHP	SAN	Appanage of Champagne
 CHR	CHR	Principality of Chernihiv
 CHT	CHT	Kuchkabal of Chorti
 CHU	CKC	Tribe of Chukchi
-CHV	CKC	Tribe of Chavchuveny
-CHY	TTS	Cheyenne Tribe
-CIA	OTL	Chiaha Tribe
+CHV	CHV	Tribe of Chavchuveny
+CHY	TTS	Tsetsehesahese Tribe
+CIA	CIA	Chiaha Tribe
 CIL	CIL_rampant	Kingdom of Cilicia
 CIR	CIR	Chiefdom of Circassia
 CJA	CUI	Tribal Kingdom of Cuismancu
@@ -201,7 +201,7 @@ COR	COR	County of Corsica
 COW	COW	Coweta Tribe
 CRA	CRA	Kingdom of Charka
 CRB	CRB	Sultanate of Cirebon
-CRE	MCG	Creek Tribe
+CRE	MCG	Muscogee Tribe
 CRI	CRI	Crimean Khanate
 CRN	CRN_earldom	Duchy of Cornwall
 CRO	CRO	Kingdom of Croatia
@@ -246,14 +246,14 @@ DWT	DWT	Republic of Donauwörth
 EFR	EFR	Republic of East Frisia
 EGY	EGY	Sultanate of Egypt
 EIC	EIC	Trade Company of East India Company
-EJZ	HUR	Nanai Khanate
+EJZ	HUR	Hūrga Khanate
 ELS	ELS	Duchy of Alsace
 ENA	ENN	Kingdom of Ennarea
 ENG	ENG_quarterly_france	Kingdom of England
 EOR	EOR	Eora Tribe
 EPI	EPI_tocco	Despotate of Epirus
 ERE	ERE	Beylik of the Eretnids
-ERI	ERI	Erie Tribe
+ERI	ERI	Erielhonan Tribe
 ERS	ERA	Shahdom of Ērānšahr
 EST	EST	Duchy of Estonia
 ETH	ETH	Ethiopian Empire
@@ -299,7 +299,7 @@ GMA	GMA	Kingdom of Great Moravia
 GMI	GMI	Kamilaroi Tribe
 GNG	GNG	Kingdom of Gingee
 GNV	GNV	Republic of Genève
-GOC	RCH	Sultanate of Golkonda
+GOC	GOC	Sultanate of Golkonda
 GOL	GTH	Great Horde
 GOR	GOR	Princedom of Görz
 GOS	GOS	Free City of Goslar
@@ -312,7 +312,7 @@ GRL	GRL	Duchy of Greenland
 GRM	GRM	Beylik of the Germiyanids
 GRN	GRO	County of Groningen
 GTN	GGN	County of Göttingen
-GUA	NDV	Guarani Tribe
+GUA	GUA	Guarani Tribe
 GUG	GUG	Tribal Kingdom of Guge
 GUJ	GUJ	Sultanate of Gujarat
 GUR	GUR	Tribal Kingdom of Fada N'gourma
@@ -329,36 +329,36 @@ HAR	HAR	Sultanate of Harar
 HAT	HAT	Kingdom of Haiti
 HAU	HAU	Sultanate of Hausa
 HAW	HAW	Tribal Kingdom of Hawaiʻi Nui
-HDA	XDA	Haida Tribe
+HDA	XDA	Xaayda Tribe
 HDR	KTH	Sultanate of Kathiri
 HDY	HDY	Emirate of Hadiya
-HED	MEC	Sharifate of Hejaz
+HED	MEC	Sharifate of Mecca
 HES	HES	County of Hesse
 HIN	HIN	Hindustani Empire
 HJA	HUA	Tribal Kingdom of Huaylas
 HJO	GHJ	Domain of the Later Hōjō
 HLR	HRE	Holy Rome
 HMI	HMI	Kara Del Horde
-HNI	CAD	Hasinai Tribe
+HNI	CAD	Hasíinay Tribe
 HOB	HOB	Sultanate of Hobyo
 HOD	HOD	Tribe of Khodynt
 HOL	HOL_wittelsbach	County of Holland
 HOY	HOY	County of Hoya
 HRZ	HUM	Duchy of Hum
 HSA	HSA	Hanseatic League
-HSC	MOY	Kingdom of Moray
+HSC	HSC	Kingdom of Gaeldom
 HSE	HSE	Hsenwi State
 HSI	HSI	Hsipaw State
 HSK	HSK	Domain of the Hosokawa
 HSN	HSN	Sheikhdom of the Ayyubids
-HST	TZH	Kuchkabal of Huastec
+HST	TZH	Kuchkabal of Tziuhcoac
 HTK	HTK	Domain of the Hatakeyama
 HUA	CAI	Kingdom of Huái
 HUN	HUN	Kingdom of Hungary
 HUR	HUR	Huron Tribe
 HWK	HAT	Hathawekela Tribe
 ICE	ICE	Grand Republic of Iceland
-ICH	OCT	Ichisi Tribe
+ICH	ICH	Ichisi Tribe
 ICM	ICM	Holy State of Ichma
 IDR	IDR	Princedom of Idar
 IKE	IKE	Domain of the Ikeda
@@ -383,7 +383,7 @@ ITO	ITO	Domain of the Itō
 ITZ	ITZ	Kuchkabal of Itza
 JAI	MTX	Duchy of Malta
 JAJ	JAJ	Nawabate of Habsan
-JAN	SHR	Chiefdom of Jangladesh
+JAN	JAN	Chiefdom of Jangladesh
 JAP	JAP	Empire of Japan
 JAR	JAR	Jarai People
 JFN	JFN	Princedom of Jaffna
@@ -404,9 +404,9 @@ JOL	JOL	Sultanate of Jolof
 JPR	JPO	Chiefdom of Nandapur
 JSL	JSL	Princedom of Jaisalmer
 JUL	JUL_heimbach	County of Jülich
-KAA	KAU	Tribal Kingdom of Kaua'i
+KAA	KAU	Tribal Kingdom of Kauaʻi
 KAC	DIM	Chiefdom of Dimasa
-KAF	GAZ	Kingdom of Kaffa
+KAF	KAF	Kingdom of Kaffa
 KAL	KAL	State of Kale
 KAM	KHP	Chiefdom of Kham
 KAN	KAN	Tribal Kingdom of Kano
@@ -425,18 +425,18 @@ KER	KER	Tsi'ya Tribe
 KGR	KGR	Princedom of Kangra
 KHA	IMP	Mongol Horde
 KHD	KDH	Nawabate of Khandesh
-KHI	KHI	Sultanate of Khiva
+KHI	KHI	Sultanate of Khorezmia
 KHM	KHM	Kingdom of Khmer
 KHO	TIG	Timurid Emirate of Nīshāpūr
 KIC	KIC	Kuchkabal of K'iche'
 KID	KID	Earldom of Kildare
 KIE	KIE	Principality of Kyiv
-KIK	LBA	Tribal Kingdom of Kikondja
-KIO	KIO	Kaiowá Tribe
+KIK	KIK	Tribal Kingdom of Kikondja
+KIO	KIO	Kiowa Tribe
 KIT	KIT	Tribal Kingdom of Kitara
 KJH	KJA	Chiefdom of Keonjhar
 KKC	KKC	Domain of the Kikuchi
-KLD	LBA	Tribal Kingdom of Kalundwe
+KLD	KLD	Tribal Kingdom of Kalundwe
 KLE	KLE	County of Cleves
 KLH	KLH	Chiefdom of Kalahandi
 KLK	KHL	Khalkha Khanate
@@ -444,13 +444,13 @@ KLM	KLM	Kalmyk Khanate
 KLN	KLN	Princedom of Keladi
 KLP	KAP	Nawabate of Kalpi
 KLT	KLT	Princedom of Kolathunadu
-KMC	ITM	Tribe of Kamchadals
+KMC	ITM	Tribe of Itelmen
 KMN	KMN	Kingdom of Kumaon
 KMT	KMA	Princedom of Kamata
 KND	KAY	Princedom of Kandy
 KNG	KNG	Sultanate of Kong
 KNI	KNI	Knights Hospitaller
-KNO	KOO	Domain of the Kono
+KNO	KOO	Domain of the Kōno
 KNZ	KNZ	Free City of Konstanz
 KOC	PDU	Princedom of Cochin
 KOH	KOH	Koho People
@@ -462,8 +462,8 @@ KON	KON	Tribal Kingdom of Kongo
 KOR	JOE	Kingdom of Joseon
 KRA	KRA	Kingdom of Krakow
 KRB	KUR	Prince-Bishopric of Courland
-KRC	SNC	Korchin Khanate
-KRK	SMV	Nawabate of Carnatic
+KRC	KHA	Khorchin Khanate
+KRK	KRK	Nawabate of Carnatic
 KRL	KRL	Chiefdom of Karelia
 KRM	KRM	Sheikhdom of Kerman
 KRN	CAR	Princedom of Carniola
@@ -471,9 +471,9 @@ KRW	KRW	Tribal Kingdom of Karagwe
 KRY	KRY	Shahdom of Biya-pish
 KSD	KHO	Khoshut Khanate
 KSH	KSH	Sultanate of Kashmir
-KSI	TUC	Kasihta Tribe
+KSI	KSI	Kasihta Tribe
 KSJ	KSJ	Tribal Kingdom of Kasanje
-KSK	KKH	Kaskaskia Tribe
+KSK	KKH	Kaskankaham Tribe
 KSP	KPK	Kispoko Tribe
 KTB	KTB	Domain of the Kitabatake
 KTN	CRH	County of Carinthia
@@ -483,10 +483,10 @@ KUB	KUB	Tribal Kingdom of Kuba
 KUL	KUL	Kulin Tribe
 KUR	KUR	Duchy of Courland
 KUT	KKG	Kingdom of Kutai Kartanegara
-KZB	LBA	Tribal Kingdom of Kazembe
+KZB	KZB	Tribal Kingdom of Kazembe
 KZH	KAZ	Kazakh Khanate
 KZN	KTZ	County of Katzenelnbogen
-LAC	LAC	Kuchkabal of Tzotzil
+LAC	LAC	Kuchkabal of Sotz'leb
 LAE	LAT	Latin Empire
 LAI	LAI	Chiefdom of Lau
 LAK	LKT	Lakota Tribe
@@ -511,7 +511,7 @@ LIT	LIT	Grand Duchy of Lithuania
 LIV	LIV	Livonian Order
 LNA	LNA	Kingdom of Lan Na
 LND	LND	Tribal Kingdom of Lunda
-LNG	LNG	Kingdom of Liáng
+LNG	LNG	Kingdom of Liang
 LNO	LNO	Grand Barangay of Lanao
 LOA	LOA	Chiefdom of Loango
 LOI	LOI	Lordship of the Isles
@@ -520,12 +520,12 @@ LOR	LOR	County of Lorraine
 LOT	LOT	Kingdom of Lotharingia
 LOU	LOU	Grand Republic of Louisiana
 LPP	LPP	County of Lippe
-LRI	LCK	Malikate of Luristan
+LRI	LCK	Malikate of Khorshidi
 LTG	LTG	Duchy of Latgalia
 LUA	LUA	Kingdom of Luang Prabang
 LUB	LBA	Tribal Kingdom of Luba
 LUC	LUC	Republic of Lucca
-LUN	LUN	County of Lüneburg
+LUN	LUN	County of Brunswick-Lüneburg
 LUW	LUW	Duchy of Luwu
 LUX	LUX	County of Luxembourg
 LVA	LVA_cross	Duchy of the Latvia
@@ -533,10 +533,10 @@ LWA	LWA	Kingdom of Limbuwan
 LXA	MUA	Kingdom of Lan Xang
 MAA	MAA	Chiefdom of Ngati Awa
 MAB	ZMR	Princedom of Kozhikode
-MAD	MAB	Kingdom of Madurai
+MAD	TNK	Kingdom of Pandya
 MAE	KGM	Domain of the Maeda
 MAG	MAG	Prince-Archbishopric of Magdeburg
-MAH	MCN	Mahican Tribe
+MAH	MCN	Muhhekunneuw Tribe
 MAI	MAI	Prince-Archbishopric of Mainz
 MAJ	MAJ	Kingdom of Majapahit
 MAK	MAK_cross	Tribal Kingdom of Makuria
@@ -545,15 +545,15 @@ MAM	MAM	Mamlūk Sultanate of Egypt
 MAN	MAN_duchy	County of Mantua
 MAR	MHR	Kingdom of Marathas
 MAS	MDY	Barangay of Madya-as
-MAT	MLN	Altepetl Federation of Matlatzinca
+MAT	MAT	Altepetl Federation of Tollohcan
 MAU	MUI	Tribal Kingdom of Maui
 MAW	MRW	Kingdom of Marwar
 MAY	MAY	Maya Great League
 MAZ	MAZ	Duchy of Mazovia
-MBA	MBA	Sultanate of Mombasa
-MBL	BHP	Chiefdom of Bishnupur
+MBA	MBA	Sultanate of Mombassa
+MBL	BHP	Chiefdom of Mallabhum
 MBZ	MBZ	County of Bregenz
-MCA	ZIP	Tribal Kingdom of Muisca
+MCA	ZIP	Tribal Kingdom of Muyquyta
 MCH	MCH	Manchu Tribe
 MCM	MCM	Kingdom of Munster
 MDA	MDA	Sharifate of Medina
@@ -597,16 +597,16 @@ MLO	MLO_duchy	Duchy of Milan
 MLS	MLS	Wolastokwewiyik Tribe
 MLW	MLW	Sultanate of Malwa
 MMA	MMA	Möng Mao
-MMI	AKG	Miami Tribe
+MMI	AKG	Atchakangouen Tribe
 MNA	MNA	Barangay of Maynila
 MNG	CHI_Ming_dragon	Great Míng
 MNI	MNI_buddhist	Möng Nai
 MNS	THO	Kingdom of Thomond
 MOD	MOD	County of Modena
 MOE	MOE	Despotate of Morea
-MOH	KKA	Mohawk Tribe
+MOH	KKA	Kanien'kehaka Tribe
 MOL	MOL	Principality of Moldavia
-MON	ZTA	Princedom of Montenegro
+MON	ZTA	Princedom of Zeta
 MOR	MOR	Marinid Sultanate of Morocco
 MOS	MOS	Grand Principality of Muscovy
 MPA	MGP	Möng Pai
@@ -618,7 +618,7 @@ MRE	MRE	Sultanate of Marehan
 MRI	MRI	Domain of the Mōri
 MRK	MRK	Emirate of Marrakesh
 MSA	MSA	Sultanate of Malaya
-MSC	XUM	Xumanos Tribe
+MSC	MSC	Mescalero Tribe
 MSG	MSG	Missisage Tribe
 MSI	MSI	Tribal Kingdom of Mossi
 MST	SAD	County of Mecklenburg-Stargard
@@ -631,11 +631,11 @@ MUL	MLA	Sultanate of Langah
 MUN	MUN	Prince-Bishopric of Münster
 MVA	MVA	Duchy of Moravia
 MYA	MYA	Möng Yang
-MYR	YER	Yeren Jurchens
+MYR	MYR	Xiben Khanate
 MYS	MYS	Princedom of Mysore
 MZB	MZB	Imamate of Mzab
 NAG	NAG	Kingdom of Nagpur
-NAH	DNE	Navajo Tribe
+NAH	DNE	Diné Tribe
 NAJ	NAJ	Emirate of Najd
 NAK	NKW	Nakawe Tribe
 NAM	NAM	County of Namur
@@ -651,7 +651,7 @@ NEV	NEV	Duchy of Nevers
 NGA	NAU	Sultanate of Nagaur
 NGP	KKR	Chiefdom of Khokhra
 NHX	ORC	Orochoni Khanate
-NJR	YAM	Emirate of Najran
+NJR	YAM	Emirate of Yām
 NKO	NKO	Tribal Kingdom of Nkore
 NMB	NMK	County of Neumarkt
 NNG	CNG	Kingdom of Níng
@@ -659,7 +659,7 @@ NOG	NOG	Nogai Horde
 NOL	NOL_ancient	Kingdom of Northumberland
 NOO	NOO	Nyoongah Tribe
 NOR	NOR_wittelsbach	Kingdom of Norway
-NOV	NOV	Lord Republic of Novgorod
+NOV	NOV	Lord Republic of Velikiy Novgorod
 NPL	NPL	Kingdom of Nepal
 NRM	NRM	Appanage of Normandy
 NSA	NSA	County of Nassau
@@ -686,7 +686,7 @@ OJI	OJI	Ojibwe Tribe
 OKA	NSL	Principality of Odoyev
 OLD	OLD	County of Oldenburg
 OMA	OMA	Emirate of Oman
-ONE	ONY	Oneida Tribe
+ONE	ONY	Onyota'aka Tribe
 ONO	ONO	Ononda'gega' Tribe
 OPL	OPL	County of Opole
 ORA	ORA	Duchy of Orange
@@ -694,14 +694,14 @@ ORD	ORD	Earldom of Ormond
 ORI	ORI	Kingdom of Orissa
 ORK	ORK	Duchy of Orkney
 ORL	ORL	Appanage of Orleans
-ORM	ORM	Sultanate of Hormuz
-OSA	WZZ	Osage Tribe
+ORM	ORM	Sultanate of Ormus
+OSA	WZZ	Wazhazhe Tribe
 OSH	OSG	Osheaga Tribe
 OSL	BIO	Prince-Bishopric of Ösel-Wiek
 OSN	OSN	Prince-Bishopric of Osnabrück
 OTM	OTM	Domain of the Ōtomo
 OTO	XIL	Altepetl Federation of Xilotepec
-OTT	ODW	Ottawa Tribe
+OTT	ODW	Odawa Tribe
 OUC	OUC	Domain of the Ōuchi
 OYO	OYO	Tribal Kingdom of Oyo
 PAD	PDB	Prince-Bishopric of Paderborn
@@ -716,7 +716,7 @@ PBH	BTH	County of Pomerania-Barth
 PCH	PCH	Pacaha Tribe
 PCJ	PCJ	Kingdom of Paka Jaqis
 PDV	PAD	Republic of Padua
-PEG	PEG	Kingdom of Pegu
+PEG	PEG	Kingdom of Hanthawaddy
 PEN	PEN	Penobscot Tribe
 PEO	PEO	Peewareewa Tribe
 PEQ	PQT	Pequot Tribe
@@ -724,7 +724,7 @@ PER	IRA	Persian Empire
 PEU	PEU	Grand Republic of Peru
 PGA	PEA	Republic of Perugia
 PGR	PGR	Princedom of Pagarruyung
-PGS	PGS	Grand Barangay of Pangasinan
+PGS	PGS	Grand Barangay of Caboloan
 PHA	PHA	Chiefdom of the Phagmodrupa
 PIC	PIC	Duchy of Picardy
 PIM	PIM	Akimel O'odham Tribe
@@ -738,7 +738,7 @@ POL	POL	Kingdom of Poland
 POM	POM	County of Pomerania
 POR	POR_renaissance	Kingdom of Portugal
 POT	BDK	Bodewadomik Tribe
-POW	TSN	Powhatan Tribe
+POW	TSN	Tsenacommacah Tribe
 PRB	BHD	Chiefdom of Bhanvad
 PRD	PRD	Chiefdom of Parlakhimidi
 PRG	PRG	Grand Dictatorship of Paraguay
@@ -784,8 +784,8 @@ RMN	RMN_wallachia	Kingdom of Romania
 RMP	RMP	Sultanate of Rohilkhand
 ROM	ROM	Roman Empire
 ROT	ROT	Free City of Rothenburg
-RSO	RSO	Principality of Rostov
-RTT	RTP	Chiefdom of Ratanpur
+RSO	RSO	Principality of Sretensk Rostov
+RTT	RTP	Chiefdom of Ratnapura
 RUG	RUG	County of Rügen
 RUM	RUM	Sultanate of Rûm
 RUP	RUP	County of Ruppin
@@ -797,7 +797,7 @@ RYU	RYU	Kingdom of Ryūkyū
 RZI	RZI	Rozwi Empire
 RZW	RZW	Chiefdom of Butua
 SAK	SAK	Sultanate of Siak
-SAL	LHT	Salish Tribe
+SAL	SAL	Salish Tribe
 SAM	SAM	Tribal Kingdom of Samoa
 SAR	SAR	Kingdom of Sardinia
 SAT	SAT	Satapo Tribe
@@ -807,8 +807,8 @@ SBA	SBA	Domain of the Shiba
 SBP	SBP	Chiefdom of Sambalpur
 SCA	SCA_sweden	Kingdom of Scandinavia
 SCO	SCO_monarchy	Kingdom of Scotland
-SDY	CUT	Chiefdom of Sadiya
-SEN	ONN	Seneca Tribe
+SDY	CUT	Chiefdom of Chutia
+SEN	ONN	Onondowa'ga Tribe
 SER	SER	Despotate of Serbia
 SFA	SFA	Malikate of Sofala
 SHA	SHA	Shawnee Tribe
@@ -825,7 +825,7 @@ SIC	SIC	Kingdom of Sicily
 SIE	SIE	Republic of Siena
 SIL	SIL	County of Silesia
 SIO	SIO	Sioux Tribe
-SIS	MIH	Malikate of the Sistan
+SIS	MIH	Malikate of the Mihrabanids
 SKA	SKA	Chiefdom of Sakalava
 SKK	SKK	Kingdom of Sikkim
 SKN	SKE	Duchy of Scania
@@ -867,14 +867,14 @@ STY	STY	County of Styria
 SUK	SUK	Princedom of Sukhothai
 SUL	SUL	Sultanate of Lupah Sug
 SUN	SUN	Kingdom of Sunda
-SUS	AKY	Susquehannock Tribe
+SUS	AKY	Atrakwaye Tribe
 SWA	SWA	Kingdom of Swabia
 SWE	SWE_wittelsbach	Kingdom of Sweden
 SWI	SWI	Republic of Switzerland
 SYE	SYE	Prince-Bishopric of Speyer
 SYG	SRY	Yugur Khanate
 SYN	SYN	Synthetic Machine Intelligence
-SYO	SYO	Tribal Kingdom of Soyo
+SYO	SOY	Tribal Kingdom of Soyo
 SYR	SYR	Emirate of Syria
 SZO	SAL	County of Saluzzo
 TAB	MZN	Shahdom of Māzandarān
@@ -883,7 +883,7 @@ TAI	TAI	Tairona Tribe
 TAK	NKH	Chiefdom of Ngāti Kahungunu
 TAN	TNI	Chiefdom of Tainui
 TAR	TAR	Altepetl Federation of Purépecha
-TAU	TNG	Kingdom of Taungu
+TAU	TNG	Kingdom of Toungoo
 TBK	TBK	Tribal Kingdom of Tumbuka
 TBR	TBR	Sheikhdom of Tabriz
 TCK	TCK	County of Tecklenburg
@@ -907,20 +907,20 @@ TIW	TIW	Tiwi Tribe
 TKD	TKD	Domain of the Takeda
 TKG	MTU	Domain of the Matsudaira
 TKI	TKI	Domain of the Toki
-TLA	YPZ	Altepetl Federation of Tlapanec
+TLA	TLP	Altepetl Federation of Tlapan
 TLC	TLE	Zayyanid Sultanate of Tlemcen
 TLG	TLG	Princedom of Telingana
 TLX	TLX	Grand Republic of Tlaxcallan
 TMB	TMB	Sultanate of Timbuktu
 TNG	CTA	Kingdom of Táng
 TNJ	TNJ	Kingdom of Tanjore
-TNK	RUA	Chiefdom of Ngati Toa
+TNK	TNK	Chiefdom of Ngati Toa
 TNT	TNT	Prince-Bishopric of Trent
 TOG	TOG	Tribal Kingdom of Tonga
-TOK	DAI	Kingdom of Tonkin
+TOK	TOK	Kingdom of Tonkin
 TON	TPN	Altepetl Federation of Tecpatitlan
 TOR	TRU	Pirate Republic of Tortuga
-TOT	TOT	Altepetl Federation of Totonac
+TOT	TOT	Altepetl Federation of Cempohuallan
 TOU	TOU	Appanage of Toulouse
 TPA	TPA	Tupinamba Tribe
 TPQ	TPQ	Tupiniquim Tribe
@@ -932,12 +932,12 @@ TRP	TRP	Sultanate of Tripoli
 TRS	TIS	Timurid Emirate of Samarqand
 TRT	ONW	Princedom of Tirhuti
 TRY	TRY	Kingdom of Tyrconnell
-TSC	SKR	Tuscarora Tribe
+TSC	SKR	Skarùre Tribe
 TSR	TTE	County of Trieste
 TTI	TSU	Domain of the Tsutsui
 TTL	TTL	Republic of the Three Leagues
 TTS	TWS	Kingdom of the Two Sicilies
-TTT	PUH	Chiefdom of Ngapuhi
+TTT	PUH	Chiefdom of Ngāpuhi
 TUA	TUA	Tapuia Tribe
 TUN	TUN	Hafsid Sultanate of Tunis
 TUR	TUR	Sublime Ottoman Sultanate
@@ -969,7 +969,7 @@ VIJ	VIJ	Kingdom of Vijayanagar
 VIL	VIL	Chiefdom of Viti Levu
 VIT	VIT	Tribal Kingdom of Viti
 VND	VND	Princedom of Venad
-VNL	TOV	Chiefdom of Vanua Levu
+VNL	VAN	Chiefdom of Macuata
 VNZ	VNZ	Grand Dictatorship of Venezuela
 VOC	VOC	Trade Company of Vereenigde Oostindische Compagnie
 VOL	VOL	Grand Principality of Volhynia
@@ -984,7 +984,7 @@ WBG	WBG	Prince-Bishopric of Würzburg
 WCR	WCR	Cree Tribe
 WCY	WCY	Wichiyena Tribe
 WEI	WMA	County of Saxe-Weimar
-WEN	WRO	Wenro Tribe
+WEN	WRO	Wenrohronon Tribe
 WES	WES	Grand Republic of Westphalia
 WGD	OUA	Tribal Kingdom of Wagadugu
 WIC	KTK	Kitikiti'sh Tribe
@@ -1002,7 +1002,7 @@ XAL	XAL	Altepetl Federation of Xalisco
 XIU	XIU	Kuchkabal of Tutul-Xiu
 YAK	YAK	Tribal Kingdom of Yaka
 YAN	CYN	Kingdom of Yān
-YAO	MNE	Sultanate of Yao
+YAO	YAO	Sultanate of Bilala
 YAQ	YAQ	Yaqui Tribe
 YAR	YAR	Principality of Yaroslavl
 YAS	YAS	Sultanate of Yas
@@ -1013,11 +1013,11 @@ YMN	YMN	Domain of the Yamana
 YNU	YNU	Yanuwa Tribe
 YOK	YOK	Kuchkabal of Yoko t'aanob
 YOL	YOL	Yolngu Tribe
-YOR	RDY	Princedom of Andhra
+YOR	RDY	Princedom of Reddi
 YUA	YUA	Great Yuan
 YUE	CYU	Kingdom of Yuè
-YZD	MZF	Sheikhdom of the Yazd
-ZAF	MSQ	Sultanate of Macina
+YZD	MZF	Sheikhdom of the Muzaffarids
+ZAF	MSQ	Sultanate of Massina
 ZAN	ZAN	Sultanate of Kilwa
 ZAP	ZAP	Altepetl Federation of Zaachila
 ZAZ	ZAZ	Grand Hetmanate of Zaporizhia
@@ -1026,7 +1026,7 @@ ZEM	SXM	Duchy of Samogitia
 ZIM	MUP	Tribal Kingdom of Mutapa
 ZND	ZND	Tribal Kingdom of Zandoma
 ZNI	ZNI	Zuni Tribe
-ZUL	NGU	Tribal Kingdom of Zulu
+ZUL	ZUL	Tribal Kingdom of Zulu
 ZUN	ZUN	Dzungar Khanate
 ZUR	ZUR	Free City of Zürich
 ZWE	ZWE	County of Zweibrücken

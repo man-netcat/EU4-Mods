@@ -507,17 +507,14 @@ def main(probe=None):
     def _placeholder(key):
         v = _eu5_loc_all.get(key, "")
         return bool(re.fullmatch(r"\$[A-Z_]+\$", v or "")) or len(v or "") < 2
-    # Ancient-name tags: EU5 country loc is a historical/Latin form that
-    # is not a current EU5 place name, while the EU4 name is a real EU5
-    # location name (Strasbourgum vs Strasbourg, Augusta Vindelicorum
-    # vs Augsburg, Bavaria-Landshut vs Landshut). Synthesized dyn texts
-    # (injected at body stage below) keep the vernacular name by
-    # default and use the ancient form only under its associated
-    # culture: a dynastic culture named in the ancient form (Bavaria-
-    # Landshut while Bavarian, Pomerania-Stettin while Pomeranian), or
-    # a Latin/Romance culture group otherwise (Strasbourgum when the
-    # culture becomes French/Italian/Iberian/Latin). Detection is
-    # purely from loc data - no per-tag list.
+    # Conditional names. A country normally takes its EU5 name outright
+    # (zz_eu5_base_names). Two kinds of EU5 name depend on the culture and
+    # leave the EU4 name in place otherwise:
+    #  - a dynastic name that contains a culture (Bavaria-Landshut while
+    #    Bavarian, Pomerania-Stettin while Pomeranian);
+    #  - the Latin name of a bishopric whose plain name EU5 gives to the city
+    #    itself (Augusta Vindelicorum beside Augsburg), under Latin cultures.
+    # Detection is purely from EU5 data - no per-tag list.
     def _norm_nm(s):
         import unicodedata as _ud
         s = _ud.normalize("NFKD", s or "")
@@ -545,6 +542,19 @@ def main(probe=None):
             for _gv in _gvals:
                 if isinstance(_gv, dict): _eu4_real_groups.add(_gname)
     _LATIN_GROUPS = [g for g in ("latin", "french", "italian", "iberian") if g in _eu4_real_groups]
+    _culture5 = {}
+    for _p in sorted(glob.glob(f"{pf.EU5_GAME}/in_game/setup/countries/*.txt")) + sorted(glob.glob(f"{pf.EU5_MOD}/in_game/setup/countries/*.txt")):
+        for _c, _body in re.findall(r"(?ms)^(?:\w+:)?([A-Z][A-Z0-9]{2})\s*=\s*\{(.*?)^\}", open(_p, encoding="utf-8-sig", errors="ignore").read()):
+            _m = re.search(r"culture_definition\s*=\s*(\w+)", _body)
+            if _m: _culture5[_c] = _m.group(1)
+    _codes_by_name = {}
+    for _c in _culture5:
+        _codes_by_name.setdefault(_norm_nm(_eu5_loc_all.get(_c)), set()).add(_c)
+    def _latin_bishopric(code, plain):
+        if pf.eu5_gov_class(pf.setup_country_info().get(code, {}).get("includes", [])) != "theocracy":
+            return False
+        return any(_c != code and _culture5[_c] == _culture5.get(code)
+                   for _c in _codes_by_name.get(_norm_nm(plain), ()))
     _ancient_map = {}
     _zz_loc = {}
     _zz_path = os.path.join(HERE, "localisation", "zz_eu5_base_names_l_english.yml")
@@ -562,7 +572,7 @@ def main(probe=None):
     for _tag in tags:
         if not bindings[_tag][0] and not _idx_bound0.get(_tag): continue
         _code = bindings[_tag][0] or _idx_bound0.get(_tag) or _tag
-        # ancient form: first candidate key (porter binding, index
+        # EU5 form: first candidate key (porter binding, index
         # bound, tag/zz) whose loc differs from the vernacular and is
         # not a current EU5 place name
         _ancient = None; _acode = None
@@ -580,6 +590,12 @@ def main(probe=None):
             # A known same-code collision cannot supply an ancient name for
             # the EU4 country after it binds to its real EU5 counterpart.
             if _candk == _tag and _tag in pf.SKIP_TAGS and _candk != _idx_bound0.get(_tag):
+                continue
+            # The tag's own code is another country (EU5 KAZ is Kazakh, BAD is
+            # Baudh) unless it shares the culture of the bound one (the
+            # bishopric and the free city of Strasbourg).
+            if _candk not in (_idx_bound0.get(_tag), bindings[_tag][0]) and \
+                    _culture5.get(_candk) != _culture5.get(_idx_bound0.get(_tag)):
                 continue
             if _candk != _idx_bound0.get(_tag) and _candk not in _mod_loc_keys and _candk not in _eu5_1444_setup_codes: continue
             _av = _eu5_loc_all.get(_candk) or _eu5_loc_all.get(_candk.split("_")[0])
@@ -604,7 +620,7 @@ def main(probe=None):
         if _ruleA:
             _trig = f"primary_culture = {_ruleA}"
             _cond_token = _ruleA
-        elif _LATIN_GROUPS:
+        elif _LATIN_GROUPS and _latin_bishopric(_acode, _vern):
             _trig = "OR = { " + " ".join(f"culture_group = {g}" for g in _LATIN_GROUPS) + " }"
             _cond_token = "ancient"
         else:

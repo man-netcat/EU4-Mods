@@ -82,15 +82,6 @@ def main():
                 eu4_gov[_tag] = _m.group(1)
                 break
 
-    keep_eu4 = set()
-    with open(os.path.join(HERE, "tools", "keep_eu4_names.txt"), encoding="utf-8") as f:
-        for line in f:
-            if line.split("#")[0].strip():
-                keep_eu4.add(line.split()[0])
-    sharing = {}
-    for tag, row in index.items():
-        sharing.setdefault(row["bound"], []).append(tag)
-
     lines = ["l_english:", " # EU5 base names per bound mapping (tools/make_eu5_base_names.py)."]
     n_names = n_adjs = 0
     for tag in sorted(index):
@@ -102,8 +93,6 @@ def main():
         # Companion tags keep the names their own mod gives them, unless the
         # EU5 name was accepted for them (Upper Palatinate -> Neumarkt).
         if tag in pf.HISTORICAL_BOUND and not index[tag]["verdict"].startswith("OK-accepted"):
-            continue
-        if tag in keep_eu4:
             continue
         bound = index[tag]["bound"]
         if not bound:
@@ -119,11 +108,6 @@ def main():
         cand = next((c for c in setup_by_normname.get(eu4nm_norm, [])
                      if c != bound and (eu5_1444_value(c) or setup.get(c))), None)
         b1444 = eu5_1444_value(bound)
-        # Tags moved onto an EU5 country that others use too (Kikondja,
-        # Kalundwe and Kazembe -> Luba) share its flag, not its name.
-        if (index[tag]["verdict"].startswith("OK-rebound") and len(sharing[bound]) > 1
-                and norm_name(b1444 or eu5_value(bound)) != eu4nm_norm):
-            continue
         use_cand = False
         if cand:
             if not b1444:
