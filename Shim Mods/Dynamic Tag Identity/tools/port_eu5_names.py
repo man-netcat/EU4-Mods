@@ -413,7 +413,6 @@ def bind(tags_eu4, eu4_names, eu5_names, entries):
 def main(probe=None):
     """One generation pass. Without a probe the per-tag construction cases
     are left out; generate() probes that output for the second pass."""
-    pf.OR_SENTINEL = True  # names only: resurrect texts with unmapped OR branches
     entries = load_entries()
     # construction splitting: assign tag-conditioned texts to per-tag entries
     construction = entries.pop("country_name_construction", None)

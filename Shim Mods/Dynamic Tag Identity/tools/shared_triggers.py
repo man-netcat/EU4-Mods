@@ -480,20 +480,16 @@ def library():
     lib, by_id = {}, {}
     named = {f"{PREFIX}{n}_trigger": parse(t) for n, t in {**NAMED, **PARAMS}.items()}
     given = set(named)
-    sentinel, pf.OR_SENTINEL = pf.OR_SENTINEL, True
-    try:
-        for name in sorted(pf.SCRIPTED, key=lambda n: (len(n), n)):
-            if not name.startswith("coa_"):
-                continue
-            pf.SAVED_SCOPES.clear()
-            pf.CURRENT_CTAG[0] = None
-            try:
-                conds = pf.translate_cond(name, "=", "yes", 0, set())
-            except (pf.Unmapped, AttributeError, TypeError, ValueError, KeyError):
-                continue
-            named.setdefault(PREFIX + re.sub(r"^coa_(def_)?", "", name), parse(" ".join(conds)))
-    finally:
-        pf.OR_SENTINEL = sentinel
+    for name in sorted(pf.SCRIPTED, key=lambda n: (len(n), n)):
+        if not name.startswith("coa_"):
+            continue
+        pf.SAVED_SCOPES.clear()
+        pf.CURRENT_CTAG[0] = None
+        try:
+            conds = pf.translate_cond(name, "=", "yes", 0, set())
+        except (pf.Unmapped, AttributeError, TypeError, ValueError, KeyError):
+            continue
+        named.setdefault(PREFIX + re.sub(r"^coa_(def_)?", "", name), parse(" ".join(conds)))
     for n, t in COMBINED.items():
         named[f"{PREFIX}{n}_trigger"] = expand(parse(t), named)
     for name, conds in named.items():
