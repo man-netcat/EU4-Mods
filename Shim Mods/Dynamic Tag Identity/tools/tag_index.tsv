@@ -336,7 +336,7 @@ HED	Hejaz	MEC	MEC	template-EU5	diff	diff	diff	-	none	OK-rebound HED->MEC (EU5 ME
 HES	Hesse	HES	HES	EU5-scripted	exact	same	same	close	entry	OK
 HIN	Hindustan	HIN	HIN	EU5-scripted	exact	diff	diff	-	entry	OK
 HJA	Huyla	HUA	HUA	template-1444	diff	diff	diff	-	none	OK-sweep HJA -> HUA (EU5-1444 Huaylas setup uses the Huayla culture and Ancash locations)
-HJO	Hojo	HJO		template-EU4ctx	diff	diff	same	-	none	OK-nobound-rejected (HJO Honjo starts in Iwafune; EU4 Hojo starts in Sagami)
+HJO	Hojo	GHJ	GHJ	1444-scripted	diff	diff	same	-	none	OK-formable GHJ (Later Hojo formable added to EU5-1444; EU5 HJO Honjo is a different country)
 HLR	HolyRomanEmpire	HRE	HRE	EU5-scripted	diff	diff	diff	-	none	OK-sweep HLR -> HRE (vanilla EU5 unification formable and scripted arms; separate from the hre organization)
 HMI	Kara Del	HMI	HMI	template-1444	exact	diff	diff	-	none	OK
 HNI	Hasinai	CAD	CAD	template-EU5	diff	diff	diff	-	none	OK-rebound HNI->CAD (EU5 CAD Hasinay pop; Hasinai endonym)
@@ -534,7 +534,7 @@ LXA	Lan Xang	MUA	MUA	EU5-scripted	exact	diff	diff	-	none	OK
 MAA	Mataatua	MAA		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (MAA Maasai and AWA Te Ati Awa are distinct from EU4 Ngati Awa)
 MAB	Calicut	ZMR	ZMR	EU5-scripted	diff	diff	diff	far	none	OK-sweep MAB -> ZMR (same polity)
 MAD	Madurai	MAB	MAB	EU5-scripted	diff	diff	diff	far	none	OK-rebound MAD->MAB (EU5 MAB Ma'bar capital madurai; Madurai Sultanate)
-MAE	Maeda	MAE		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (MAE Marien and MSD Masuda are distinct from Maeda)
+MAE	Maeda	KGM	KGM	1444-scripted	diff	diff	diff	far	none	OK-formable KGM (Maeda formable added to EU5-1444; EU5 MAE Marien is a different country)
 MAG	Magdeburg	MAG	MAG	EU5-scripted	exact	group	same	-	none	OK
 MAH	Mahican	MCN	MCN	template-EU5	diff	diff	diff	far	none	OK-rebound MAH->MCN (EU5 MCN Muhhekunneuw pop; Mahican endonym)
 MAI	Mainz	MAI	MAI	EU5-scripted	exact	diff	same	-	none	OK

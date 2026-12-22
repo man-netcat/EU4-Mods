@@ -1457,8 +1457,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('HUA', self.defs)
 
     def test_HJO_1444_start(self):
-        self.assertEqual(self.picks.get('HJO'), ('HJO', 'Domain of the Hojo'))
-        self.assertIn('HJO', self.defs)
+        self.assertEqual(self.picks.get('HJO'), ('GHJ', 'Domain of the Later Hōjō'))
+        self.assertIn('GHJ', self.defs)
 
     def test_HLR_1444_start(self):
         self.assertEqual(self.picks.get("HLR"), ('HRE', 'Holy Rome'))
@@ -2261,8 +2261,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MAB', self.defs)
 
     def test_MAE_1444_start(self):
-        self.assertEqual(self.picks.get('MAE'), ('MAE', 'Domain of the Maeda'))
-        self.assertIn('MAE', self.defs)
+        self.assertEqual(self.picks.get('MAE'), ('KGM', 'Domain of the Maeda'))
+        self.assertIn('KGM', self.defs)
 
     def test_MAG_1444_start(self):
         self.assertEqual(self.picks.get("MAG"), ('MAG', 'Prince-Archbishopric of Magdeburg'))

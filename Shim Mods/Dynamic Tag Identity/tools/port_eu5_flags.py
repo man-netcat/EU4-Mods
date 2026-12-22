@@ -258,7 +258,9 @@ SKIP_TAGS = {"ACH", "ARB", "BIJ", "BRR", "CEP", "CHE", "CHI", "CHL", "CNN", "COB
 TAG_REMAP = {"CHI_Ming": "MNG", "JOE": "KOR", "MLL": "MJO", "PAD": "PDV",
              "SFC": "ALS",  # Strasbourg; Alsace (ELS) has its own arms.
              # EU5 Kulmbach is the Hohenzollern margraviate = HET Bayreuth (BYT)
-             "KUL": "BYT"}
+             "KUL": "BYT",
+             # EU5-1444 formables added for EU4 Japanese tags with no EU5 equivalent
+             "GHJ": "HJO", "KGM": "MAE"}
 # Use the EU4 country stems for Strasbourg and Bayreuth's flag rules.
 FLAG_STEMS = {"ALS": {"SFC": "ALS", "SFC_bishopric": "ALS_bishopric"},
               "BEL": {"BEL_brabant": "BEL", "BEL": "BEL_tricolor"},

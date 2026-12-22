@@ -1936,6 +1936,15 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_HJO
+
+	text = {
+		localisation_key = GHJ
+	}
+
+}
+
+defined_text = {
 	name = flag_GLH
 
 	text = {
@@ -2823,6 +2832,15 @@ defined_text = {
 
 	text = {
 		localisation_key = JUL
+	}
+
+}
+
+defined_text = {
+	name = flag_MAE
+
+	text = {
+		localisation_key = KGM
 	}
 
 }
