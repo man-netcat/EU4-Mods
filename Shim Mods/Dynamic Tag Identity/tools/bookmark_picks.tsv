@@ -116,7 +116,7 @@ AVI	rise_of_the_ottomans	VNS	Prince-Bishopric of Venaissin
 BOU	rise_of_the_ottomans	BOU	Appanage of Bourbon
 BRI	rise_of_the_ottomans	BRI	Duchy of Brittany
 BUR	rise_of_the_ottomans	BUR_valois_flander	Duchy of Burgundy
-CHP	rise_of_the_ottomans	SAN	Appanage of Champagne
+CHP	rise_of_the_ottomans	CHP	Appanage of Champagne
 COR	rise_of_the_ottomans	COR	County of Corsica
 DAU	rise_of_the_ottomans	DAU	Dauphinate of Viennois
 FOI	rise_of_the_ottomans	FOI	Appanage of Foix
@@ -671,7 +671,7 @@ SMO	rise_of_the_ottomans	SMO	Principality of Smolensk
 NZH	rise_of_the_ottomans	NZH	Principality of Nizhny Novgorod
 KOJ	rise_of_the_ottomans	KOJ	Kingdom of Jerusalem
 MSA	rise_of_the_ottomans	MSA	Sultanate of Malaya
-HIN	rise_of_the_ottomans	HIN	Hindustani Empire
+HIN	rise_of_the_ottomans	HIN_bharat	Hindustani Empire
 ABE	rise_of_the_ottomans	SOK	Mazipskoiak Tribe
 APA	rise_of_the_ottomans	APA	Apache Tribe
 ASI	rise_of_the_ottomans	NDA	Nakoda Tribe
@@ -974,7 +974,7 @@ ROM	rise_of_the_ottomans	ROM	Roman Empire
 SYN	rise_of_the_ottomans	SYN	Synthetic Machine Intelligence
 ISR	rise_of_the_ottomans	ISR	Kingdom of Israel
 ALV	rise_of_the_ottomans	ALV	Kingdom of the Algarve
-ANJ	rise_of_the_ottomans	VLS	Appanage of Anjou
+ANJ	rise_of_the_ottomans	ANJ_valois	Appanage of Anjou
 ARS	rise_of_the_ottomans	BGP	Duchy of Arles
 BEL	rise_of_the_ottomans	BEL_brabant	Duchy of Belgium
 BRL	rise_of_the_ottomans	BRL	Duchy of Brunswick-Lüneburg
@@ -1148,7 +1148,7 @@ AVI	fall_of_byzantium	VNS	Prince-Bishopric of Venaissin
 BOU	fall_of_byzantium	BOU_three_fleurs	Appanage of Bourbon
 BRI	fall_of_byzantium	BRI	Duchy of Brittany
 BUR	fall_of_byzantium	BUR_cross	Duchy of Burgundy
-CHP	fall_of_byzantium	SAN	Appanage of Champagne
+CHP	fall_of_byzantium	CHP	Appanage of Champagne
 COR	fall_of_byzantium	COR	County of Corsica
 DAU	fall_of_byzantium	DAU	Dauphinate of Viennois
 FOI	fall_of_byzantium	FOI	Appanage of Foix
@@ -1703,7 +1703,7 @@ SMO	fall_of_byzantium	SMO	Principality of Smolensk
 NZH	fall_of_byzantium	NZH	Principality of Nizhny Novgorod
 KOJ	fall_of_byzantium	KOJ	Kingdom of Jerusalem
 MSA	fall_of_byzantium	MSA	Sultanate of Malaya
-HIN	fall_of_byzantium	HIN	Hindustani Empire
+HIN	fall_of_byzantium	HIN_bharat	Hindustani Empire
 ABE	fall_of_byzantium	SOK	Mazipskoiak Tribe
 APA	fall_of_byzantium	APA	Apache Tribe
 ASI	fall_of_byzantium	NDA	Nakoda Tribe
@@ -2006,7 +2006,7 @@ ROM	fall_of_byzantium	ROM	Roman Empire
 SYN	fall_of_byzantium	SYN	Synthetic Machine Intelligence
 ISR	fall_of_byzantium	ISR	Kingdom of Israel
 ALV	fall_of_byzantium	ALV	Kingdom of the Algarve
-ANJ	fall_of_byzantium	VLS_three_fleurs	Appanage of Anjou
+ANJ	fall_of_byzantium	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	fall_of_byzantium	BGP	Duchy of Arles
 BEL	fall_of_byzantium	BEL_brabant	Duchy of Belgium
 BRL	fall_of_byzantium	BRL	Duchy of Brunswick-Lüneburg
@@ -2180,7 +2180,7 @@ AVI	a_new_world	VNS	Prince-Bishopric of Venaissin
 BOU	a_new_world	BOU_three_fleurs	Appanage of Bourbon
 BRI	a_new_world	BRI	Duchy of Brittany
 BUR	a_new_world	BUR_cross	Duchy of Burgundy
-CHP	a_new_world	SAN	Appanage of Champagne
+CHP	a_new_world	CHP	Appanage of Champagne
 COR	a_new_world	COR	County of Corsica
 DAU	a_new_world	DAU	Dauphinate of Viennois
 FOI	a_new_world	FOI	Appanage of Foix
@@ -2287,7 +2287,7 @@ FLA	a_new_world	FLA	Duchy of Flanders
 FRI	a_new_world	FRI	Republic of Frisia
 GEL	a_new_world	GEL_julich	County of Guelders
 HAI	a_new_world	HAI_wittelsbach	County of Hainaut
-HOL	a_new_world	HOL_wittelsbach	County of Holland
+HOL	a_new_world	HOL	County of Holland
 LIE	a_new_world	LIE	Prince-Archbishopric of Liege
 LUX	a_new_world	LUX	County of Luxembourg
 NED	a_new_world	NED_lion	Kingdom of the Netherlands
@@ -2735,7 +2735,7 @@ SMO	a_new_world	SMO	Principality of Smolensk
 NZH	a_new_world	NZH	Principality of Nizhny Novgorod
 KOJ	a_new_world	KOJ	Kingdom of Jerusalem
 MSA	a_new_world	MSA	Sultanate of Malaya
-HIN	a_new_world	HIN	Hindustani Empire
+HIN	a_new_world	HIN_bharat	Hindustani Empire
 ABE	a_new_world	SOK	Mazipskoiak Tribe
 APA	a_new_world	APA	Apache Tribe
 ASI	a_new_world	NDA	Nakoda Tribe
@@ -3038,7 +3038,7 @@ ROM	a_new_world	ROM	Roman Empire
 SYN	a_new_world	SYN	Synthetic Machine Intelligence
 ISR	a_new_world	ISR	Kingdom of Israel
 ALV	a_new_world	ALV	Kingdom of the Algarve
-ANJ	a_new_world	VLS_three_fleurs	Appanage of Anjou
+ANJ	a_new_world	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	a_new_world	BGP	Duchy of Arles
 BEL	a_new_world	BEL_brabant	Duchy of Belgium
 BRL	a_new_world	BRL	Duchy of Brunswick-Lüneburg
@@ -3212,7 +3212,7 @@ AVI	league_of_cambrai	VNS	Prince-Bishopric of Venaissin
 BOU	league_of_cambrai	BOU_three_fleurs	Appanage of Bourbon
 BRI	league_of_cambrai	BRI	Duchy of Brittany
 BUR	league_of_cambrai	BUR_cross	Duchy of Burgundy
-CHP	league_of_cambrai	SAN	Appanage of Champagne
+CHP	league_of_cambrai	CHP	Appanage of Champagne
 COR	league_of_cambrai	COR	Duchy of Corsica
 DAU	league_of_cambrai	DAU	Dauphinate of Viennois
 FOI	league_of_cambrai	FOI	Appanage of Foix
@@ -3319,7 +3319,7 @@ FLA	league_of_cambrai	FLA	Duchy of Flanders
 FRI	league_of_cambrai	FRI	Republic of Frisia
 GEL	league_of_cambrai	GEL_julich	County of Guelders
 HAI	league_of_cambrai	HAI_wittelsbach	County of Hainaut
-HOL	league_of_cambrai	HOL_wittelsbach	County of Holland
+HOL	league_of_cambrai	HOL	County of Holland
 LIE	league_of_cambrai	LIE	Prince-Archbishopric of Liege
 LUX	league_of_cambrai	LUX	County of Luxembourg
 NED	league_of_cambrai	NED_lion	Kingdom of the Netherlands
@@ -3767,7 +3767,7 @@ SMO	league_of_cambrai	SMO	Principality of Smolensk
 NZH	league_of_cambrai	NZH	Principality of Nizhny Novgorod
 KOJ	league_of_cambrai	KOJ	Kingdom of Jerusalem
 MSA	league_of_cambrai	MSA	Sultanate of Malaya
-HIN	league_of_cambrai	HIN	Hindustani Empire
+HIN	league_of_cambrai	HIN_bharat	Hindustani Empire
 ABE	league_of_cambrai	SOK	Mazipskoiak Tribe
 APA	league_of_cambrai	APA	Apache Tribe
 ASI	league_of_cambrai	NDA	Nakoda Tribe
@@ -4070,7 +4070,7 @@ ROM	league_of_cambrai	ROM	Roman Empire
 SYN	league_of_cambrai	SYN	Synthetic Machine Intelligence
 ISR	league_of_cambrai	ISR	Kingdom of Israel
 ALV	league_of_cambrai	ALV	Kingdom of the Algarve
-ANJ	league_of_cambrai	VLS_three_fleurs	Appanage of Anjou
+ANJ	league_of_cambrai	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	league_of_cambrai	BGP	Duchy of Arles
 BEL	league_of_cambrai	BEL_brabant	Duchy of Belgium
 BRL	league_of_cambrai	BRL	Duchy of Brunswick-Lüneburg
@@ -4244,7 +4244,7 @@ AVI	eighty_years_war	VNS	Prince-Bishopric of Venaissin
 BOU	eighty_years_war	BOU_three_fleurs	Appanage of Bourbon
 BRI	eighty_years_war	BRI	Duchy of Brittany
 BUR	eighty_years_war	BUR_cross_split	Duchy of Burgundy
-CHP	eighty_years_war	SAN	Duchy of Champagne
+CHP	eighty_years_war	CHP	Duchy of Champagne
 COR	eighty_years_war	COR	Duchy of Corsica
 DAU	eighty_years_war	DAU	Dauphinate of Viennois
 FOI	eighty_years_war	FOI	Duchy of Foix
@@ -4351,7 +4351,7 @@ FLA	eighty_years_war	FLA	County of Flanders
 FRI	eighty_years_war	FRI	Republic of Frisia
 GEL	eighty_years_war	GEL	County of Guelders
 HAI	eighty_years_war	HAI_wittelsbach	County of Hainaut
-HOL	eighty_years_war	HOL_wittelsbach	County of Holland
+HOL	eighty_years_war	HOL	County of Holland
 LIE	eighty_years_war	LIE	Prince-Archbishopric of Liege
 LUX	eighty_years_war	LUX	County of Luxembourg
 NED	eighty_years_war	NED_seven_stripes	Kingdom of the Netherlands
@@ -4799,7 +4799,7 @@ SMO	eighty_years_war	SMO	Principality of Smolensk
 NZH	eighty_years_war	NZH	Principality of Nizhny Novgorod
 KOJ	eighty_years_war	KOJ	Kingdom of Jerusalem
 MSA	eighty_years_war	MSA	Sultanate of Malaya
-HIN	eighty_years_war	HIN	Hindustani Empire
+HIN	eighty_years_war	HIN_bharat	Hindustani Empire
 ABE	eighty_years_war	SOK	Mazipskoiak Tribe
 APA	eighty_years_war	APA	Apache Tribe
 ASI	eighty_years_war	NDA	Nakoda Tribe
@@ -5102,7 +5102,7 @@ ROM	eighty_years_war	ROM	Roman Empire
 SYN	eighty_years_war	SYN	Synthetic Machine Intelligence
 ISR	eighty_years_war	ISR	Kingdom of Israel
 ALV	eighty_years_war	ALV	Kingdom of the Algarve
-ANJ	eighty_years_war	VLS_three_fleurs	Appanage of Anjou
+ANJ	eighty_years_war	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	eighty_years_war	BGP	Duchy of Arles
 BEL	eighty_years_war	BEL_brabant	Duchy of Belgium
 BRL	eighty_years_war	BRL	Duchy of Brunswick-Lüneburg
@@ -5276,7 +5276,7 @@ AVI	thirty_years_war	VNS	Prince-Bishopric of Venaissin
 BOU	thirty_years_war	BOU_three_fleurs	Appanage of Bourbon
 BRI	thirty_years_war	BRI	Duchy of Brittany
 BUR	thirty_years_war	BUR_cross_split	Duchy of Burgundy
-CHP	thirty_years_war	SAN	Duchy of Champagne
+CHP	thirty_years_war	CHP	Duchy of Champagne
 COR	thirty_years_war	COR	Duchy of Corsica
 DAU	thirty_years_war	DAU	Dauphinate of Viennois
 FOI	thirty_years_war	FOI	Duchy of Foix
@@ -5383,7 +5383,7 @@ FLA	thirty_years_war	FLA	County of Flanders
 FRI	thirty_years_war	FRI	Republic of Frisia
 GEL	thirty_years_war	GEL	County of Guelders
 HAI	thirty_years_war	HAI_wittelsbach	County of Hainaut
-HOL	thirty_years_war	HOL_wittelsbach	County of Holland
+HOL	thirty_years_war	HOL	County of Holland
 LIE	thirty_years_war	LIE	Prince-Archbishopric of Liege
 LUX	thirty_years_war	LUX	Grand Duchy of Luxembourg
 NED	thirty_years_war	NED_seven_stripes_republic	United Provinces of the Netherlands
@@ -5831,7 +5831,7 @@ SMO	thirty_years_war	SMO	Principality of Smolensk
 NZH	thirty_years_war	NZH	Principality of Nizhny Novgorod
 KOJ	thirty_years_war	KOJ	Kingdom of Jerusalem
 MSA	thirty_years_war	MSA	Sultanate of Malaya
-HIN	thirty_years_war	HIN	Hindustani Empire
+HIN	thirty_years_war	HIN_bharat	Hindustani Empire
 ABE	thirty_years_war	SOK	Mazipskoiak Tribe
 APA	thirty_years_war	APA	Apache Tribe
 ASI	thirty_years_war	NDA	Nakoda Tribe
@@ -6134,7 +6134,7 @@ ROM	thirty_years_war	ROM	Roman Empire
 SYN	thirty_years_war	SYN	Synthetic Machine Intelligence
 ISR	thirty_years_war	ISR	Kingdom of Israel
 ALV	thirty_years_war	ALV	Kingdom of the Algarve
-ANJ	thirty_years_war	VLS_three_fleurs	Appanage of Anjou
+ANJ	thirty_years_war	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	thirty_years_war	BGP	Duchy of Arles
 BEL	thirty_years_war	BEL_brabant	Duchy of Belgium
 BRL	thirty_years_war	BRL	Duchy of Brunswick-Lüneburg
@@ -6308,7 +6308,7 @@ AVI	spanish_succession	VNS	Prince-Bishopric of Venaissin
 BOU	spanish_succession	BOU_three_fleurs	Duchy of Bourbon
 BRI	spanish_succession	BRI	Duchy of Brittany
 BUR	spanish_succession	BUR_cross_split	Duchy of Burgundy
-CHP	spanish_succession	SAN	Duchy of Champagne
+CHP	spanish_succession	CHP	Duchy of Champagne
 COR	spanish_succession	COR	Duchy of Corsica
 DAU	spanish_succession	DAU	Dauphinate of Viennois
 FOI	spanish_succession	FOI	Duchy of Foix
@@ -6415,7 +6415,7 @@ FLA	spanish_succession	FLA	County of Flanders
 FRI	spanish_succession	FRI	Republic of Frisia
 GEL	spanish_succession	GEL	Duchy of Guelders
 HAI	spanish_succession	HAI_wittelsbach	County of Hainaut
-HOL	spanish_succession	HOL_wittelsbach	Duchy of Holland
+HOL	spanish_succession	HOL	Duchy of Holland
 LIE	spanish_succession	LIE	Prince-Archbishopric of Liege
 LUX	spanish_succession	LUX	Grand Duchy of Luxembourg
 NED	spanish_succession	NED_republic	United Provinces of the Netherlands
@@ -6863,7 +6863,7 @@ SMO	spanish_succession	SMO	Principality of Smolensk
 NZH	spanish_succession	NZH	Principality of Nizhny Novgorod
 KOJ	spanish_succession	KOJ	Kingdom of Jerusalem
 MSA	spanish_succession	MSA	Sultanate of Malaya
-HIN	spanish_succession	HIN	Hindustani Empire
+HIN	spanish_succession	HIN_bharat	Hindustani Empire
 ABE	spanish_succession	SOK	Mazipskoiak Tribe
 APA	spanish_succession	APA	Apache Tribe
 ASI	spanish_succession	NDA	Nakoda Tribe
@@ -7166,7 +7166,7 @@ ROM	spanish_succession	ROM	Roman Empire
 SYN	spanish_succession	SYN	Synthetic Machine Intelligence
 ISR	spanish_succession	ISR	Kingdom of Israel
 ALV	spanish_succession	ALV	Kingdom of the Algarve
-ANJ	spanish_succession	VLS_three_fleurs	Appanage of Anjou
+ANJ	spanish_succession	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	spanish_succession	BGP	Duchy of Arles
 BEL	spanish_succession	BEL_brabant	Duchy of Belgium
 BRL	spanish_succession	BRL	Duchy of Brunswick-Lüneburg
@@ -7340,7 +7340,7 @@ AVI	quadruple_alliance	VNS	Prince-Bishopric of Venaissin
 BOU	quadruple_alliance	BOU_three_fleurs	Duchy of Bourbon
 BRI	quadruple_alliance	BRI	Duchy of Brittany
 BUR	quadruple_alliance	BUR_cross_split	Duchy of Burgundy
-CHP	quadruple_alliance	SAN	Duchy of Champagne
+CHP	quadruple_alliance	CHP	Duchy of Champagne
 COR	quadruple_alliance	COR	Duchy of Corsica
 DAU	quadruple_alliance	DAU	Dauphinate of Viennois
 FOI	quadruple_alliance	FOI	Duchy of Foix
@@ -7447,7 +7447,7 @@ FLA	quadruple_alliance	FLA	County of Flanders
 FRI	quadruple_alliance	FRI	Republic of Frisia
 GEL	quadruple_alliance	GEL	Duchy of Guelders
 HAI	quadruple_alliance	HAI_wittelsbach	County of Hainaut
-HOL	quadruple_alliance	HOL_wittelsbach	Duchy of Holland
+HOL	quadruple_alliance	HOL	Duchy of Holland
 LIE	quadruple_alliance	LIE	Prince-Archbishopric of Liege
 LUX	quadruple_alliance	LUX	Grand Duchy of Luxembourg
 NED	quadruple_alliance	NED_republic	United Provinces of the Netherlands
@@ -7895,7 +7895,7 @@ SMO	quadruple_alliance	SMO	Principality of Smolensk
 NZH	quadruple_alliance	NZH	Principality of Nizhny Novgorod
 KOJ	quadruple_alliance	KOJ	Kingdom of Jerusalem
 MSA	quadruple_alliance	MSA	Sultanate of Malaya
-HIN	quadruple_alliance	HIN	Hindustani Empire
+HIN	quadruple_alliance	HIN_bharat	Hindustani Empire
 ABE	quadruple_alliance	SOK	Mazipskoiak Tribe
 APA	quadruple_alliance	APA	Apache Tribe
 ASI	quadruple_alliance	NDA	Nakoda Tribe
@@ -8198,7 +8198,7 @@ ROM	quadruple_alliance	ROM	Roman Empire
 SYN	quadruple_alliance	SYN	Synthetic Machine Intelligence
 ISR	quadruple_alliance	ISR	Kingdom of Israel
 ALV	quadruple_alliance	ALV	Kingdom of the Algarve
-ANJ	quadruple_alliance	VLS_three_fleurs	Appanage of Anjou
+ANJ	quadruple_alliance	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	quadruple_alliance	BGP	Duchy of Arles
 BEL	quadruple_alliance	BEL_brabant	Duchy of Belgium
 BRL	quadruple_alliance	BRL	Duchy of Brunswick-Lüneburg
@@ -8372,7 +8372,7 @@ AVI	seven_years_war	VNS	Prince-Bishopric of Venaissin
 BOU	seven_years_war	BOU_three_fleurs	Duchy of Bourbon
 BRI	seven_years_war	BRI	Duchy of Brittany
 BUR	seven_years_war	BUR_cross_split	Duchy of Burgundy
-CHP	seven_years_war	SAN	Duchy of Champagne
+CHP	seven_years_war	CHP	Duchy of Champagne
 COR	seven_years_war	COR	Duchy of Corsica
 DAU	seven_years_war	DAU	Dauphinate of Viennois
 FOI	seven_years_war	FOI	Duchy of Foix
@@ -8479,7 +8479,7 @@ FLA	seven_years_war	FLA	County of Flanders
 FRI	seven_years_war	FRI	Republic of Frisia
 GEL	seven_years_war	GEL	Duchy of Guelders
 HAI	seven_years_war	HAI_wittelsbach	County of Hainaut
-HOL	seven_years_war	HOL_wittelsbach	Duchy of Holland
+HOL	seven_years_war	HOL	Duchy of Holland
 LIE	seven_years_war	LIE	Prince-Archbishopric of Liege
 LUX	seven_years_war	LUX	Grand Duchy of Luxembourg
 NED	seven_years_war	NED_republic	United Provinces of the Netherlands
@@ -8927,7 +8927,7 @@ SMO	seven_years_war	SMO	Principality of Smolensk
 NZH	seven_years_war	NZH	Principality of Nizhny Novgorod
 KOJ	seven_years_war	KOJ	Kingdom of Jerusalem
 MSA	seven_years_war	MSA	Sultanate of Malaya
-HIN	seven_years_war	HIN	Hindustani Empire
+HIN	seven_years_war	HIN_bharat	Hindustani Empire
 ABE	seven_years_war	SOK	Mazipskoiak Tribe
 APA	seven_years_war	APA	Apache Tribe
 ASI	seven_years_war	NDA	Nakoda Tribe
@@ -9230,7 +9230,7 @@ ROM	seven_years_war	ROM	Roman Empire
 SYN	seven_years_war	SYN	Synthetic Machine Intelligence
 ISR	seven_years_war	ISR	Kingdom of Israel
 ALV	seven_years_war	ALV	Kingdom of the Algarve
-ANJ	seven_years_war	VLS_three_fleurs	Appanage of Anjou
+ANJ	seven_years_war	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	seven_years_war	BGP	Duchy of Arles
 BEL	seven_years_war	BEL_brabant	Duchy of Belgium
 BRL	seven_years_war	BRL	Duchy of Brunswick-Lüneburg
@@ -9404,7 +9404,7 @@ AVI	american_independence	VNS	Prince-Bishopric of Venaissin
 BOU	american_independence	BOU_three_fleurs	Duchy of Bourbon
 BRI	american_independence	BRI	Duchy of Brittany
 BUR	american_independence	BUR_cross_split	Duchy of Burgundy
-CHP	american_independence	SAN	Duchy of Champagne
+CHP	american_independence	CHP	Duchy of Champagne
 COR	american_independence	COR	Duchy of Corsica
 DAU	american_independence	DAU	Dauphinate of Viennois
 FOI	american_independence	FOI	Duchy of Foix
@@ -9511,7 +9511,7 @@ FLA	american_independence	FLA	County of Flanders
 FRI	american_independence	FRI	Republic of Frisia
 GEL	american_independence	GEL	Duchy of Guelders
 HAI	american_independence	HAI_wittelsbach	County of Hainaut
-HOL	american_independence	HOL_wittelsbach	Duchy of Holland
+HOL	american_independence	HOL	Duchy of Holland
 LIE	american_independence	LIE	Prince-Archbishopric of Liege
 LUX	american_independence	LUX	Grand Duchy of Luxembourg
 NED	american_independence	NED_republic	United Provinces of the Netherlands
@@ -9959,7 +9959,7 @@ SMO	american_independence	SMO	Principality of Smolensk
 NZH	american_independence	NZH	Principality of Nizhny Novgorod
 KOJ	american_independence	KOJ	Kingdom of Jerusalem
 MSA	american_independence	MSA	Sultanate of Malaya
-HIN	american_independence	HIN	Hindustani Empire
+HIN	american_independence	HIN_bharat	Hindustani Empire
 ABE	american_independence	SOK	Mazipskoiak Tribe
 APA	american_independence	APA	Apache Tribe
 ASI	american_independence	NDA	Nakoda Tribe
@@ -10262,7 +10262,7 @@ ROM	american_independence	ROM	Roman Empire
 SYN	american_independence	SYN	Synthetic Machine Intelligence
 ISR	american_independence	ISR	Kingdom of Israel
 ALV	american_independence	ALV	Kingdom of the Algarve
-ANJ	american_independence	VLS_three_fleurs	Appanage of Anjou
+ANJ	american_independence	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	american_independence	BGP	Duchy of Arles
 BEL	american_independence	BEL_brabant	Duchy of Belgium
 BRL	american_independence	BRL	Duchy of Brunswick-Lüneburg
@@ -10436,7 +10436,7 @@ AVI	french_revolution	VNS	Prince-Bishopric of Venaissin
 BOU	french_revolution	BOU_three_fleurs	Duchy of Bourbon
 BRI	french_revolution	BRI	Duchy of Brittany
 BUR	french_revolution	BUR_cross_split	Duchy of Burgundy
-CHP	french_revolution	SAN	Duchy of Champagne
+CHP	french_revolution	CHP	Duchy of Champagne
 COR	french_revolution	COR	Duchy of Corsica
 DAU	french_revolution	DAU	Dauphinate of Viennois
 FOI	french_revolution	FOI	Duchy of Foix
@@ -10543,7 +10543,7 @@ FLA	french_revolution	FLA	County of Flanders
 FRI	french_revolution	FRI	Republic of Frisia
 GEL	french_revolution	GEL	Duchy of Guelders
 HAI	french_revolution	HAI_wittelsbach	County of Hainaut
-HOL	french_revolution	HOL_wittelsbach	Duchy of Holland
+HOL	french_revolution	HOL	Duchy of Holland
 LIE	french_revolution	LIE	Prince-Archbishopric of Liege
 LUX	french_revolution	LUX	Grand Duchy of Luxembourg
 NED	french_revolution	NED_republic	United Provinces of the Netherlands
@@ -10991,7 +10991,7 @@ SMO	french_revolution	SMO	Principality of Smolensk
 NZH	french_revolution	NZH	Principality of Nizhny Novgorod
 KOJ	french_revolution	KOJ	Kingdom of Jerusalem
 MSA	french_revolution	MSA	Sultanate of Malaya
-HIN	french_revolution	HIN	Hindustani Empire
+HIN	french_revolution	HIN_bharat	Hindustani Empire
 ABE	french_revolution	SOK	Mazipskoiak Tribe
 APA	french_revolution	APA	Apache Tribe
 ASI	french_revolution	NDA	Nakoda Tribe
@@ -11294,7 +11294,7 @@ ROM	french_revolution	ROM	Roman Empire
 SYN	french_revolution	SYN	Synthetic Machine Intelligence
 ISR	french_revolution	ISR	Kingdom of Israel
 ALV	french_revolution	ALV	Kingdom of the Algarve
-ANJ	french_revolution	VLS_three_fleurs	Appanage of Anjou
+ANJ	french_revolution	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	french_revolution	BGP	Duchy of Arles
 BEL	french_revolution	BEL_brabant	Duchy of Belgium
 BRL	french_revolution	BRL	Duchy of Brunswick-Lüneburg
@@ -11468,7 +11468,7 @@ AVI	revolutionary_france	VNS	Prince-Bishopric of Venaissin
 BOU	revolutionary_france	BOU_three_fleurs	Duchy of Bourbon
 BRI	revolutionary_france	BRI	Duchy of Brittany
 BUR	revolutionary_france	BUR_cross_split	Duchy of Burgundy
-CHP	revolutionary_france	SAN	Duchy of Champagne
+CHP	revolutionary_france	CHP	Duchy of Champagne
 COR	revolutionary_france	COR	Duchy of Corsica
 DAU	revolutionary_france	DAU	Dauphinate of Viennois
 FOI	revolutionary_france	FOI	Duchy of Foix
@@ -11575,7 +11575,7 @@ FLA	revolutionary_france	FLA	County of Flanders
 FRI	revolutionary_france	FRI	Republic of Frisia
 GEL	revolutionary_france	GEL	Duchy of Guelders
 HAI	revolutionary_france	HAI_wittelsbach	County of Hainaut
-HOL	revolutionary_france	HOL_wittelsbach	Duchy of Holland
+HOL	revolutionary_france	HOL	Duchy of Holland
 LIE	revolutionary_france	LIE	Prince-Archbishopric of Liege
 LUX	revolutionary_france	LUX	Grand Duchy of Luxembourg
 NED	revolutionary_france	NED_republic	United Provinces of the Netherlands
@@ -12023,7 +12023,7 @@ SMO	revolutionary_france	SMO	Principality of Smolensk
 NZH	revolutionary_france	NZH	Principality of Nizhny Novgorod
 KOJ	revolutionary_france	KOJ	Kingdom of Jerusalem
 MSA	revolutionary_france	MSA	Sultanate of Malaya
-HIN	revolutionary_france	HIN	Hindustani Empire
+HIN	revolutionary_france	HIN_bharat	Hindustani Empire
 ABE	revolutionary_france	SOK	Mazipskoiak Tribe
 APA	revolutionary_france	APA	Apache Tribe
 ASI	revolutionary_france	NDA	Nakoda Tribe
@@ -12326,7 +12326,7 @@ ROM	revolutionary_france	ROM	Roman Empire
 SYN	revolutionary_france	SYN	Synthetic Machine Intelligence
 ISR	revolutionary_france	ISR	Kingdom of Israel
 ALV	revolutionary_france	ALV	Kingdom of the Algarve
-ANJ	revolutionary_france	VLS_three_fleurs	Appanage of Anjou
+ANJ	revolutionary_france	ANJ_valois_three_fleurs	Appanage of Anjou
 ARS	revolutionary_france	BGP	Duchy of Arles
 BEL	revolutionary_france	BEL_brabant	Duchy of Belgium
 BRL	revolutionary_france	BRL	Duchy of Brunswick-Lüneburg

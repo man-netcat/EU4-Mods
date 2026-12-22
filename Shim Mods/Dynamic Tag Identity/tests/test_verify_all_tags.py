@@ -366,8 +366,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ENG_quarterly_france_ancient', self.defs)
 
     def test_ANJ_1444_start(self):
-        self.assertEqual(self.picks.get("ANJ"), ('VLS', 'Appanage of Anjou'))
-        self.assertIn('VLS', self.defs)
+        self.assertEqual(self.picks.get("ANJ"), ('ANJ_valois', 'Appanage of Anjou'))
+        self.assertIn('ANJ_valois', self.defs)
 
     def test_AVI_1444_start(self):
         self.assertEqual(self.picks.get('AVI'), ('VNS', 'Prince-Bishopric of Venaissin'))
@@ -773,8 +773,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CHC', self.defs)
 
     def test_CHP_1444_start(self):
-        self.assertEqual(self.picks.get('CHP'), ('SAN', 'Appanage of Champagne'))
-        self.assertIn('SAN', self.defs)
+        self.assertEqual(self.picks.get('CHP'), ('CHP', 'Appanage of Champagne'))
+        self.assertIn('CHP', self.defs)
 
     def test_CHR_1444_start(self):
         self.assertEqual(self.picks.get('CHR'), ('CHR', 'Principality of Chernihiv'))
@@ -1448,7 +1448,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('HES', self.defs)
 
     def test_HIN_1444_start(self):
-        self.assertEqual(self.picks.get("HIN"), ('HIN', 'Hindustani Empire'))
+        self.assertEqual(self.picks.get("HIN"), ('HIN_bharat', 'Hindustani Empire'))
         self.assertIn('HIN', self.defs)
 
     def test_HJA_1444_start(self):

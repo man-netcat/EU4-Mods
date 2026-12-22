@@ -32,6 +32,10 @@ def _templates():
         out.update((name, (body, variables)) for name, body in blocks(text, r"template_\w+", r"\s+"))
     return out
 
+# EU5 code -> an addition to the seed, where the first choice does not suit the
+# country: two gold lions on red for Brunswick-Göttingen, a lion for Urach.
+RESEED = {"GGN": "25", "URA": "383"}
+
 def _seed(text):
     """FNV-1a, the same on every machine."""
     out = 2166136261
@@ -59,7 +63,7 @@ def _entries(block, code):
 
 def generate(code):
     """The arms, like coa_defs.parse_def."""
-    rng = random.Random(_seed(code))
+    rng = random.Random(_seed(code + RESEED.get(code, "")))
 
     def pick(name):
         weights, values = zip(*_entries(_lists()[name], code))

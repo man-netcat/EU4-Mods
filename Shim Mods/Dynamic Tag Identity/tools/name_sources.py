@@ -96,5 +96,5 @@ def another_country(tag, key):
 
 def names_of_others(tag):
     """The conditional names in the tag's EU5 entry that EU4 gives to another
-    country. Arms under the same key (HIN_bharat) belong to that name."""
+    country. Only the names: the arms under such a key (HIN_bharat) are still its own."""
     return {t.key for t in eu5_entries().get(entry_code(tag), ()) if t.trigger and another_country(tag, t.key)}

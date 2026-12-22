@@ -25,7 +25,6 @@ import flag_rules as rules
 import shared_triggers
 from eu4_data import HERE
 from eu5_data import EU5_GAME, EU5_MOD
-from name_sources import names_of_others
 from parse_eu5 import flag_defs_from, parse_file
 from tag_bindings import TAG_INDEX
 from trigger_translator import as_block, scalar, translate_trigger
@@ -105,8 +104,6 @@ def entry_texts(tag, flags):
     """[(flag file, Flag)] up to the first that always holds. An entry without
     one ends with the arms of the lowest priority."""
     out = []
-    others = names_of_others(tag)
-    flags = [flag for flag in flags if flag.coa not in others]
     for flag in flags:
         out.append((rules.file_name(tag, flag.coa), flag))
         if not flag.condition:

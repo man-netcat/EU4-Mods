@@ -1,5 +1,7 @@
 bookmark	tag	what	cause
 rise_of_the_ottomans	GOT	name	start-up event flavor_got.1: the AI picks a monarchy, a republic or a pirate republic at random
+rise_of_the_ottomans	ANJ	flag	recorded before Anjou got its own Valois arms back (flag_exceptions.tsv); record again with capture_engine_log.sh
+fall_of_byzantium	ANJ	flag	recorded before Anjou got its own Valois arms back (flag_exceptions.tsv); record again with capture_engine_log.sh
 eighty_years_war	LOR	name	the game has moved the capital to Barrois (187), outside the HRE; it weighs province income, which the history lacks
 thirty_years_war	LOR	name	the game has moved the capital to Barrois (187), outside the HRE; it weighs province income, which the history lacks
 spanish_succession	SHL	name	the game has moved the capital to 13, outside the HRE; it weighs province income, which the history lacks

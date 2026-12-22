@@ -123,7 +123,7 @@ defined_text = {
 	name = flag_ANJ
 
 	text = {
-		localisation_key = VLS_three_fleurs
+		localisation_key = ANJ_valois_three_fleurs
 		trigger = {
 		dti_valois_anjou_houses_trigger = yes
 		dti_discovery_age_3_trigger = yes
@@ -131,7 +131,7 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = VLS
+		localisation_key = ANJ_valois
 		trigger = {
 		dti_valois_anjou_houses_trigger = yes
 		}
@@ -1155,7 +1155,7 @@ defined_text = {
 	name = flag_CHP
 
 	text = {
-		localisation_key = SAN
+		localisation_key = CHP
 	}
 
 }
@@ -2213,6 +2213,13 @@ defined_text = {
 
 defined_text = {
 	name = flag_HIN
+
+	text = {
+		localisation_key = HIN_bharat
+		trigger = {
+		religion_group = dharmic
+		}
+	}
 
 	text = {
 		localisation_key = HIN

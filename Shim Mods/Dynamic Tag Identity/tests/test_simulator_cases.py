@@ -23,6 +23,7 @@ import glob, os, re, sys, unittest
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "tools"))
 
+import eu4_state
 import name_blocks as NB
 import shared_triggers as S
 import simulator as sim
@@ -54,7 +55,7 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertIn("appanage_reform", ctx["reforms"])
         self.assertEqual(ctx["dynasty"], "de Valois-Anjou")
         self.assertEqual(ctx["rank"], 1)
-        self.assertEqual(self.pick("ANJ"), ("VLS", "Appanage of Anjou"))
+        self.assertEqual(self.pick("ANJ"), ("ANJ_valois", "Appanage of Anjou"))
 
     def test_AVE_formation_uses_default_english_arms(self):
         self.assertFalse(sim.history_ctx("AVE")["owns"])
@@ -74,17 +75,35 @@ class TestConditionalPicks(unittest.TestCase):
         flags = os.path.join(HERE, "gfx", "flags")
         self.assertFalse(any(name.startswith("AVE_") for name in os.listdir(flags)))
         self.assertFalse(any(key.startswith("AVE_") for key in self.manifest))
-        # EU5 gives Anjou other arms while the country of Valois exists. No EU4
-        # tag is that country, so nothing here may depend on one.
+        # EU5 gives Anjou the arms of Valois where that country does not exist.
+        # EU4 never has it: Anjou keeps its own Valois arms (flag_exceptions.tsv).
         for dynasty in (None, "de Valois", "de Valois-Anjou"):
             for existing in (set(), {"VLS"}):
-                base = "VLS" if dynasty else "ANJ"
+                base = "ANJ_valois" if dynasty else "ANJ"
                 for year, suffix in ((1452, ""), (1453, "_three_fleurs")):
                     with self.subTest(dynasty=dynasty, existing=existing, year=year):
                         key = sim.entry_key(self.flag_entries["flag_ANJ"], "ANJ", {
                             "dynasty": dynasty, "existing_tags": existing, "year": year})
                         self.assertEqual(key, base + suffix)
                         self.assertTrue(os.path.isfile(os.path.join(flags, key + ".tga")))
+
+    def test_arms_are_not_borrowed_from_countries_eu4_lacks(self):
+        """EU5 lends Anjou and Champagne the arms of Valois and Sancerre while
+        those do not exist. In EU4 they never do, so it would always be so."""
+        used = {eu4_state.text_value(text["localisation_key"]) for tag in ("ANJ", "CHP")
+                for text in self.flag_entries["flag_" + tag]["text"]}
+        self.assertFalse(used & {"VLS", "VLS_three_fleurs", "SAN"})
+        self.assertEqual(self.pick("CHP")[0], "CHP")
+
+    def test_selection_screen_shows_the_flag_of_the_union(self):
+        """Before the game starts EU4 reads the junior partner's own history."""
+        for tag, dynasty, flag in (("HOL", "de Bourgogne", "HOL"), ("LOR", "de Valois", "LOR_capetian"),
+                                   ("NAP", "de Trastámara", "NAP_aragonese_quarterly")):
+            with self.subTest(tag=tag):
+                rulers = [(when, block["monarch"][0]) for when, block in eu4_state._dated(eu4_state._country_history(tag))
+                          if when <= (1444, 11, 11) and "monarch" in block]
+                self.assertEqual(eu4_state.text_value(rulers[-1][1]["dynasty"]), dynasty)
+                self.assertEqual(self.pick(tag, dynasty=dynasty)[0], flag)
 
     # --- rank tiers -------------------------------------------------
     def test_ANH_ascanian_flag_after_1458(self):
@@ -289,7 +308,7 @@ class TestConditionalPicks(unittest.TestCase):
 
     def test_names_of_other_countries_are_left_to_them(self):
         """Bharat (BHA) and Eranshahr (ERS) are countries of their own in EU4."""
-        self.assertEqual(self.pick("HIN", religion="hinduism"), ("HIN", "Hindustani Empire"))
+        self.assertEqual(self.pick("HIN", religion="hinduism"), ("HIN_bharat", "Hindustani Empire"))
         self.assertEqual(self.pick("PER", religion="zoroastrian")[1], "Persian Empire")
 
     def test_culture_lists_follow_eu5(self):
