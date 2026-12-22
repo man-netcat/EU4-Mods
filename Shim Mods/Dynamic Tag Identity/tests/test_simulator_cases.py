@@ -267,6 +267,19 @@ class TestConditionalPicks(unittest.TestCase):
         for path in glob.glob(S.CL_GLOB):
             self.assertNotIn("reined_in_for_shadow_kingdom", S._read(path))
 
+    def test_repeated_dynasties_and_dates_are_shared(self):
+        """Only a list of several houses may spell out a shared dynasty."""
+        found = []
+        def walk(conds, listed=False):
+            for c in conds:
+                if len(c) == 2:
+                    walk(c[1], c[0] == "OR" and sum(x[0] == "dynasty" for x in c[1]) > 1)
+                elif c[0] in ("dynasty", "is_year") and not listed and c != S.NEVER:
+                    found.append(c)
+        for conds in self._conditions():
+            walk(conds)
+        self.assertEqual({S.fmt(c) for c in found if found.count(c) > 1}, set())
+
     def test_entries_and_triggers_are_fully_folded(self):
         """Refolding the committed conditions must not change them."""
         defs = S.definitions()

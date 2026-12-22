@@ -1373,7 +1373,7 @@ text = {
 		localisation_key = rank_kingdom_timurid_prince
 		trigger = {
 		government_rank = 2
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		NOT = { government_rank = 3 }
 		}
 	}
@@ -1398,7 +1398,7 @@ text = {
 		localisation_key = rank_duchy_timurid_prince
 		trigger = {
 		government_rank = 1
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		NOT = { government_rank = 2 }
 		NOT = { government_rank = 3 }
 		}
@@ -1416,7 +1416,7 @@ text = {
 		localisation_key = rank_county_timurid_prince
 		trigger = {
 		NOT = { government_rank = 1 }
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		NOT = { government_rank = 2 }
 		NOT = { government_rank = 3 }
 		}

@@ -54,8 +54,7 @@ defined_text = {
 	text = {
 		localisation_key = ALE_three_fleurs
 		trigger = {
-		dti_french_arms_trigger = yes
-		is_year = 1453
+		dti_three_fleurs_trigger = yes
 		}
 	}
 
@@ -94,8 +93,8 @@ defined_text = {
 	text = {
 		localisation_key = VLS_three_fleurs
 		trigger = {
-		dti_valois_anjou_dynasty_trigger = yes
-		is_year = 1453
+		dti_valois_anjou_houses_trigger = yes
+		dti_discovery_age_3_trigger = yes
 		NOT = { exists = VLS }
 		}
 	}
@@ -103,7 +102,7 @@ defined_text = {
 	text = {
 		localisation_key = VLS
 		trigger = {
-		dti_valois_anjou_dynasty_trigger = yes
+		dti_valois_anjou_houses_trigger = yes
 		NOT = { exists = VLS }
 		}
 	}
@@ -111,22 +110,22 @@ defined_text = {
 	text = {
 		localisation_key = ANJ_valois_three_fleurs
 		trigger = {
-		dti_valois_anjou_dynasty_trigger = yes
-		is_year = 1453
+		dti_valois_anjou_houses_trigger = yes
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ANJ_valois
 		trigger = {
-		dti_valois_anjou_dynasty_trigger = yes
+		dti_valois_anjou_houses_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ANJ_three_fleurs
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -163,7 +162,7 @@ defined_text = {
 	text = {
 		localisation_key = ARA_white
 		trigger = {
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		dti_overseas_colonies_trigger = yes
 		}
 	}
@@ -196,8 +195,7 @@ defined_text = {
 	text = {
 		localisation_key = ARS_three_fleurs
 		trigger = {
-		dti_french_arms_trigger = yes
-		is_year = 1453
+		dti_three_fleurs_trigger = yes
 		}
 	}
 
@@ -220,15 +218,15 @@ defined_text = {
 	text = {
 		localisation_key = BAR_valois_anjou_three_fleurs
 		trigger = {
-		is_year = 1453
-		OR = { dynasty = "de Valois" dynasty = "d'Anjou" }
+		dti_discovery_age_3_trigger = yes
+		dti_valois_or_angevine_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = BAR_valois_anjou
 		trigger = {
-		OR = { dynasty = "de Valois" dynasty = "d'Anjou" }
+		dti_valois_or_angevine_trigger = yes
 		}
 	}
 
@@ -283,7 +281,7 @@ defined_text = {
 	text = {
 		localisation_key = BER_three_fleurs
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -361,7 +359,7 @@ defined_text = {
 	text = {
 		localisation_key = BOH_hungary_jagiellon
 		trigger = {
-		dynasty = "Jagiellon"
+		dti_jagiellon_dynasty_trigger = yes
 		OR = { junior_union_with = HUN any_subject_country = { tag = HUN is_subject_of_type = personal_union } AND = { owns = 153 NOT = { exists = HUN } } }
 		}
 	}
@@ -369,7 +367,7 @@ defined_text = {
 	text = {
 		localisation_key = BOH_luxembourg
 		trigger = {
-		dynasty = "von Luxemburg"
+		dti_luxembourg_dynasty_trigger = yes
 		}
 	}
 
@@ -399,7 +397,7 @@ defined_text = {
 	text = {
 		localisation_key = BOS_late
 		trigger = {
-		OR = { government_rank = 2 is_year = 1537 }
+		OR = { government_rank = 2 dti_reformation_age_4_trigger = yes }
 		}
 	}
 
@@ -415,8 +413,7 @@ defined_text = {
 	text = {
 		localisation_key = BOU_three_fleurs
 		trigger = {
-		dti_french_arms_trigger = yes
-		is_year = 1453
+		dti_three_fleurs_trigger = yes
 		}
 	}
 
@@ -453,14 +450,14 @@ defined_text = {
 	text = {
 		localisation_key = BRA_wittelsbach
 		trigger = {
-		dynasty = "von Wittelsbach"
+		dti_wittelsbach_ruler_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = BRA_hohenzollern
 		trigger = {
-		dynasty = "von Hohenzollern"
+		dti_hohenzollern_dynasty_trigger = yes
 		}
 	}
 
@@ -507,14 +504,14 @@ defined_text = {
 	text = {
 		localisation_key = BRB_luxembourg
 		trigger = {
-		dynasty = "von Luxemburg"
+		dti_luxembourg_dynasty_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = BRB_valois
 		trigger = {
-		dti_valois_dynasty_trigger = yes
+		dti_valois_houses_trigger = yes
 		}
 	}
 
@@ -702,7 +699,7 @@ defined_text = {
 	text = {
 		localisation_key = BUR_cross_absolute_valois
 		trigger = {
-		dti_valois_dynasty_trigger = yes
+		dti_valois_houses_trigger = yes
 		dti_absolute_monarchy_trigger = yes
 		is_subject = no
 		}
@@ -711,7 +708,7 @@ defined_text = {
 	text = {
 		localisation_key = BUR_cross_absolute_habs
 		trigger = {
-		dynasty = "von Habsburg"
+		dti_habsburg_dynasty_trigger = yes
 		dti_absolute_monarchy_trigger = yes
 		is_subject = no
 		}
@@ -728,8 +725,8 @@ defined_text = {
 	text = {
 		localisation_key = BUR_cross_split
 		trigger = {
-		is_year = 1453
-		dynasty = "von Habsburg"
+		dti_discovery_age_3_trigger = yes
+		dti_habsburg_dynasty_trigger = yes
 		exists = SPA
 		is_subject = no
 		}
@@ -738,7 +735,7 @@ defined_text = {
 	text = {
 		localisation_key = BUR_cross
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		is_subject = no
 		}
 	}
@@ -746,7 +743,7 @@ defined_text = {
 	text = {
 		localisation_key = BUR_valois_BRB_LIM
 		trigger = {
-		dti_valois_dynasty_trigger = yes
+		dti_valois_houses_trigger = yes
 		dti_flanders_ownership_trigger = yes
 		dti_limburg_ownership_trigger = yes
 		dti_BRB_ownership_trigger = yes
@@ -756,7 +753,7 @@ defined_text = {
 	text = {
 		localisation_key = BUR_valois_flander
 		trigger = {
-		dti_valois_dynasty_trigger = yes
+		dti_valois_houses_trigger = yes
 		dti_flanders_ownership_trigger = yes
 		}
 	}
@@ -764,14 +761,14 @@ defined_text = {
 	text = {
 		localisation_key = BUR_Valois
 		trigger = {
-		dti_valois_dynasty_trigger = yes
+		dti_valois_houses_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = BUR_BRB_LIM_hab
 		trigger = {
-		dynasty = "von Habsburg"
+		dti_habsburg_dynasty_trigger = yes
 		dti_flanders_ownership_trigger = yes
 		dti_limburg_ownership_trigger = yes
 		dti_BRB_ownership_trigger = yes
@@ -781,7 +778,7 @@ defined_text = {
 	text = {
 		localisation_key = BUR_FLA_Hab
 		trigger = {
-		dynasty = "von Habsburg"
+		dti_habsburg_dynasty_trigger = yes
 		dti_flanders_ownership_trigger = yes
 		}
 	}
@@ -789,7 +786,7 @@ defined_text = {
 	text = {
 		localisation_key = BUR_habsburg
 		trigger = {
-		dynasty = "von Habsburg"
+		dti_habsburg_dynasty_trigger = yes
 		}
 	}
 
@@ -878,7 +875,7 @@ defined_text = {
 		trigger = {
 		dti_absolute_monarchy_trigger = yes
 		government_rank = 3
-		dynasty = "Palaiologos"
+		dti_palaiologos_dynasty_trigger = yes
 		}
 	}
 
@@ -893,7 +890,7 @@ defined_text = {
 	text = {
 		localisation_key = BYZ_angevine
 		trigger = {
-		dynasty = "d'Anjou"
+		dti_angevine_trigger = yes
 		}
 	}
 
@@ -1064,7 +1061,7 @@ defined_text = {
 	text = {
 		localisation_key = CIL
 		trigger = {
-		dynasty = "Het'umids"
+		dti_hetumids_dynasty_trigger = yes
 		government_rank = 2
 		}
 	}
@@ -1072,7 +1069,7 @@ defined_text = {
 	text = {
 		localisation_key = CIL_early
 		trigger = {
-		dynasty = "Het'umids"
+		dti_hetumids_dynasty_trigger = yes
 		}
 	}
 
@@ -1088,7 +1085,7 @@ defined_text = {
 	text = {
 		localisation_key = CLI_late
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -1237,8 +1234,7 @@ defined_text = {
 	text = {
 		localisation_key = DAU_france
 		trigger = {
-		dti_french_arms_trigger = yes
-		is_year = 1453
+		dti_three_fleurs_trigger = yes
 		}
 	}
 
@@ -1317,7 +1313,7 @@ defined_text = {
 	text = {
 		localisation_key = ENG
 		trigger = {
-		OR = { is_year = 1600 government = republic }
+		OR = { dti_date_after_1600 = yes government = republic }
 		}
 	}
 
@@ -1341,7 +1337,7 @@ defined_text = {
 		localisation_key = ENG_lancastrian
 		trigger = {
 		government = monarchy
-		is_year = 1455
+		dti_wars_of_the_roses_trigger = yes
 		dynasty = "Lancaster"
 		}
 	}
@@ -1351,7 +1347,7 @@ defined_text = {
 		trigger = {
 		is_subject = yes
 		government = monarchy
-		NOT = { is_year = 1455 }
+		NOT = { dti_wars_of_the_roses_trigger = yes }
 		}
 	}
 
@@ -1359,7 +1355,7 @@ defined_text = {
 		localisation_key = ENG_quarterly_france
 		trigger = {
 		government = monarchy
-		NOT = { is_year = 1455 }
+		NOT = { dti_wars_of_the_roses_trigger = yes }
 		NOT = { dti_capetian_trigger = yes }
 		}
 	}
@@ -1417,7 +1413,7 @@ defined_text = {
 		localisation_key = FER_quarterly
 		trigger = {
 		government = monarchy
-		dynasty = "d'Este"
+		dti_este_dynasty_trigger = yes
 		government_rank = 1
 		}
 	}
@@ -1425,7 +1421,7 @@ defined_text = {
 	text = {
 		localisation_key = FER_este
 		trigger = {
-		OR = { government = monarchy dynasty = "d'Este" }
+		OR = { government = monarchy dti_este_dynasty_trigger = yes }
 		}
 	}
 
@@ -1495,7 +1491,7 @@ defined_text = {
 	text = {
 		localisation_key = FRA_white
 		trigger = {
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		}
 	}
 
@@ -1607,7 +1603,7 @@ defined_text = {
 		localisation_key = GBR_union_jack_fleurs_uk
 		trigger = {
 		dti_paris_ownership_trigger = yes
-		is_year = 1600
+		dti_date_after_1600 = yes
 		dti_GBR_uk_trigger = yes
 		}
 	}
@@ -1616,7 +1612,7 @@ defined_text = {
 		localisation_key = GBR_union_jack_fleurs
 		trigger = {
 		dti_paris_ownership_trigger = yes
-		is_year = 1600
+		dti_date_after_1600 = yes
 		}
 	}
 
@@ -1624,7 +1620,7 @@ defined_text = {
 		localisation_key = GBR_irish_union
 		trigger = {
 		dti_irish_country_trigger = yes
-		is_year = 1600
+		dti_date_after_1600 = yes
 		}
 	}
 
@@ -1632,7 +1628,7 @@ defined_text = {
 		localisation_key = GBR_scottish
 		trigger = {
 		dti_scottish_country_trigger = yes
-		is_year = 1600
+		dti_date_after_1600 = yes
 		}
 	}
 
@@ -1640,7 +1636,7 @@ defined_text = {
 		localisation_key = GBR_uk_black
 		trigger = {
 		dti_celtic_group_trigger = yes
-		is_year = 1600
+		dti_date_after_1600 = yes
 		dti_GBR_uk_trigger = yes
 		}
 	}
@@ -1649,7 +1645,7 @@ defined_text = {
 		localisation_key = GBR_black
 		trigger = {
 		dti_celtic_group_trigger = yes
-		is_year = 1600
+		dti_date_after_1600 = yes
 		}
 	}
 
@@ -1657,14 +1653,14 @@ defined_text = {
 		localisation_key = GBR_uk
 		trigger = {
 		dti_GBR_uk_trigger = yes
-		is_year = 1600
+		dti_date_after_1600 = yes
 		}
 	}
 
 	text = {
 		localisation_key = GBR
 		trigger = {
-		is_year = 1600
+		dti_date_after_1600 = yes
 		}
 	}
 
@@ -1687,7 +1683,7 @@ defined_text = {
 		localisation_key = GBR_irish_no_fleurs
 		trigger = {
 		dti_irish_country_trigger = yes
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		}
 	}
 
@@ -1695,7 +1691,7 @@ defined_text = {
 		localisation_key = GBR_irish
 		trigger = {
 		dti_irish_country_trigger = yes
-		NOT = { NOT = { any_owned_province = { region = france_region } } }
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
 		}
 	}
 
@@ -1704,7 +1700,7 @@ defined_text = {
 		trigger = {
 		dti_welsh_country_trigger = yes
 		dti_GBR_ireland_trigger = yes
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		}
 	}
 
@@ -1713,7 +1709,7 @@ defined_text = {
 		trigger = {
 		dti_welsh_country_trigger = yes
 		dti_GBR_ireland_trigger = yes
-		NOT = { NOT = { any_owned_province = { region = france_region } } }
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
 		}
 	}
 
@@ -1721,7 +1717,7 @@ defined_text = {
 		localisation_key = GBR_welsh_no_fleurs
 		trigger = {
 		dti_welsh_country_trigger = yes
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		}
 	}
 
@@ -1729,14 +1725,14 @@ defined_text = {
 		localisation_key = GBR_welsh
 		trigger = {
 		dti_welsh_country_trigger = yes
-		NOT = { NOT = { any_owned_province = { region = france_region } } }
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
 		}
 	}
 
 	text = {
 		localisation_key = GBR_no_fleurs_manx_ireland
 		trigger = {
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		was_tag = KOI
 		dti_GBR_ireland_trigger = yes
 		}
@@ -1745,7 +1741,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_no_fleurs_manx
 		trigger = {
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		was_tag = KOI
 		}
 	}
@@ -1753,7 +1749,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_no_fleurs_scottish_ireland
 		trigger = {
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		dti_scottish_country_trigger = yes
 		dti_GBR_ireland_trigger = yes
 		}
@@ -1762,7 +1758,7 @@ defined_text = {
 	text = {
 		localisation_key = GBR_no_fleurs_scottish
 		trigger = {
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		dti_scottish_country_trigger = yes
 		}
 	}
@@ -1771,14 +1767,14 @@ defined_text = {
 		localisation_key = GBR_no_fleurs_ireland
 		trigger = {
 		dti_GBR_ireland_trigger = yes
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		}
 	}
 
 	text = {
 		localisation_key = GBR_no_fleurs
 		trigger = {
-		NOT = { any_owned_province = { region = france_region } }
+		NOT = { dti_owns_french_land_trigger = yes }
 		}
 	}
 
@@ -1887,7 +1883,7 @@ defined_text = {
 	text = {
 		localisation_key = GER_tricolor_escutcheon
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		government = monarchy
 		}
 	}
@@ -1895,7 +1891,7 @@ defined_text = {
 	text = {
 		localisation_key = GER
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		}
 	}
 
@@ -2035,7 +2031,7 @@ defined_text = {
 		localisation_key = HAB_IMPERIAL
 		trigger = {
 		is_emperor = yes
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		}
 	}
 
@@ -2065,7 +2061,7 @@ defined_text = {
 	text = {
 		localisation_key = HAI_wittelsbach
 		trigger = {
-		dynasty = "von Wittelsbach"
+		dti_wittelsbach_ruler_trigger = yes
 		}
 	}
 
@@ -2143,7 +2139,7 @@ defined_text = {
 	text = {
 		localisation_key = HOL_wittelsbach
 		trigger = {
-		dynasty = "von Wittelsbach"
+		dti_wittelsbach_ruler_trigger = yes
 		}
 	}
 
@@ -2184,7 +2180,7 @@ defined_text = {
 		trigger = {
 		dti_bohemia_ownership_trigger = yes
 		dti_poland_ownership_trigger = yes
-		dynasty = "von Habsburg"
+		dti_habsburg_dynasty_trigger = yes
 		}
 	}
 
@@ -2216,7 +2212,7 @@ defined_text = {
 		localisation_key = HUN_poland_habsburg
 		trigger = {
 		dti_poland_ownership_trigger = yes
-		dynasty = "von Habsburg"
+		dti_habsburg_dynasty_trigger = yes
 		}
 	}
 
@@ -2239,7 +2235,7 @@ defined_text = {
 		localisation_key = HUN_quarterly_bohemia_hunyadi
 		trigger = {
 		dti_bohemia_ownership_trigger = yes
-		dynasty = "Hunyadi"
+		dti_hunyadi_dynasty_trigger = yes
 		}
 	}
 
@@ -2247,8 +2243,8 @@ defined_text = {
 		localisation_key = HUN_bohemia_habsburg
 		trigger = {
 		dti_bohemia_ownership_trigger = yes
-		dynasty = "von Habsburg"
-		is_year = 1453
+		dti_habsburg_dynasty_trigger = yes
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -2264,7 +2260,7 @@ defined_text = {
 		localisation_key = HUN_bohemia
 		trigger = {
 		dti_bohemia_ownership_trigger = yes
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -2272,7 +2268,7 @@ defined_text = {
 		localisation_key = HUN_bohemia_habsburg_per_pale
 		trigger = {
 		dti_bohemia_ownership_trigger = yes
-		dynasty = "von Habsburg"
+		dti_habsburg_dynasty_trigger = yes
 		}
 	}
 
@@ -2286,7 +2282,7 @@ defined_text = {
 	text = {
 		localisation_key = HUN_quarterly_hunyadi
 		trigger = {
-		dynasty = "Hunyadi"
+		dti_hunyadi_dynasty_trigger = yes
 		}
 	}
 
@@ -2294,7 +2290,7 @@ defined_text = {
 		localisation_key = HUN_anjou_quarterly
 		trigger = {
 		dti_capetian_trigger = yes
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -2308,7 +2304,7 @@ defined_text = {
 	text = {
 		localisation_key = HUN_quarterly
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -2324,7 +2320,7 @@ defined_text = {
 	text = {
 		localisation_key = ICE_falcon
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		has_reform = revolutionary_republic
 		}
 	}
@@ -2334,7 +2330,7 @@ defined_text = {
 		trigger = {
 		government = republic
 		religion_group = christian
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		}
 	}
 
@@ -2420,14 +2416,14 @@ defined_text = {
 		localisation_key = ITA_revolutionary
 		trigger = {
 		has_reform = revolutionary_republic
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ITA_tricolor_savoie
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		dti_savoy_dynasty_trigger = yes
 		}
 	}
@@ -2435,23 +2431,23 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_palaiologos
 		trigger = {
-		is_year = 1737
-		dynasty = "Palaiologos"
+		dti_revolutions_age_6_trigger = yes
+		dti_palaiologos_dynasty_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ITA_tricolor_habsburg
 		trigger = {
-		is_year = 1737
-		dynasty = "von Habsburg"
+		dti_revolutions_age_6_trigger = yes
+		dti_habsburg_dynasty_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ITA_tricolor_castile
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		dti_castile_dynasty_trigger = yes
 		}
 	}
@@ -2459,7 +2455,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_aragon
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		dti_aragon_dynasty_trigger = yes
 		}
 	}
@@ -2467,15 +2463,15 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_angevine
 		trigger = {
-		is_year = 1737
-		dynasty = "d'Anjou"
+		dti_revolutions_age_6_trigger = yes
+		dti_angevine_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ITA_tricolor_capetian
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		dti_capetian_semy_trigger = yes
 		}
 	}
@@ -2483,39 +2479,39 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_visconti
 		trigger = {
-		is_year = 1737
-		dynasty = "Visconti"
+		dti_revolutions_age_6_trigger = yes
+		dti_visconti_dynasty_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ITA_tricolor_scaglieri
 		trigger = {
-		is_year = 1737
-		dynasty = "della Scala"
+		dti_revolutions_age_6_trigger = yes
+		dti_scaglieri_dynasty_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ITA_tricolor_este
 		trigger = {
-		is_year = 1737
-		dynasty = "d'Este"
+		dti_revolutions_age_6_trigger = yes
+		dti_este_dynasty_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ITA_tricolor_medici
 		trigger = {
-		is_year = 1737
-		dynasty = "de' Medici"
+		dti_revolutions_age_6_trigger = yes
+		dti_medici_dynasty_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = ITA_tricolor_savoy_sardinia
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		OR = { AND = { dti_ITA_sardinia_trigger = yes dti_savoy_dynasty_trigger = yes } was_tag = PIE }
 		}
 	}
@@ -2523,7 +2519,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_sardinia
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		dti_ITA_sardinia_trigger = yes
 		}
 	}
@@ -2531,7 +2527,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_parma
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		was_tag = PAR
 		}
 	}
@@ -2539,7 +2535,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_florence
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		was_tag = LAN
 		}
 	}
@@ -2547,7 +2543,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_venice
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		was_tag = VEN
 		}
 	}
@@ -2555,7 +2551,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_pisa
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		was_tag = PIS
 		}
 	}
@@ -2563,7 +2559,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_verona
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		was_tag = VRN
 		}
 	}
@@ -2571,7 +2567,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_genoa
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		OR = { was_tag = GEN was_tag = MLO was_tag = BLG was_tag = ASD dti_guelphs_trigger = yes }
 		}
 	}
@@ -2579,7 +2575,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor_savoy
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		OR = { was_tag = SAV was_tag = PAV dti_ghibellines_trigger = yes was_tag = ATI }
 		}
 	}
@@ -2587,7 +2583,7 @@ defined_text = {
 	text = {
 		localisation_key = ITA_tricolor
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		}
 	}
 
@@ -2773,7 +2769,7 @@ defined_text = {
 	text = {
 		localisation_key = JUL_late
 		trigger = {
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		government_rank = 1
 		}
 	}
@@ -2782,7 +2778,7 @@ defined_text = {
 		localisation_key = JUL_heimbach_quarterly
 		trigger = {
 		government = monarchy
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -2923,7 +2919,7 @@ defined_text = {
 	text = {
 		localisation_key = BYT_brandenburg
 		trigger = {
-		dynasty = "von Hohenzollern"
+		dti_hohenzollern_dynasty_trigger = yes
 		}
 	}
 
@@ -3016,8 +3012,8 @@ defined_text = {
 	text = {
 		localisation_key = LIT_jagiellon
 		trigger = {
-		NOT = { dynasty = "Jagiellon" }
-		OR = { religion_group = christian dynasty = "Jagiellon" }
+		NOT = { dti_jagiellon_dynasty_trigger = yes }
+		OR = { religion_group = christian dti_jagiellon_dynasty_trigger = yes }
 		}
 	}
 
@@ -3079,14 +3075,14 @@ defined_text = {
 	text = {
 		localisation_key = LOR_habsburg
 		trigger = {
-		OR = { dynasty = "von Habsburg" dti_HAB_ensign_trigger = yes }
+		dti_habsburg_arms_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = LOR_burgundian
 		trigger = {
-		OR = { dynasty = "de Bourgogne" dti_BUR_ensign_trigger = yes }
+		OR = { dti_burgundy_dynasty_trigger = yes dti_BUR_ensign_trigger = yes }
 		}
 	}
 
@@ -3265,7 +3261,7 @@ defined_text = {
 	text = {
 		localisation_key = MFA_paleologos
 		trigger = {
-		dynasty = "Palaiologos"
+		dti_palaiologos_dynasty_trigger = yes
 		}
 	}
 
@@ -3383,7 +3379,7 @@ defined_text = {
 		localisation_key = MLO_habsburg
 		trigger = {
 		government_rank = 1
-		OR = { dynasty = "von Habsburg" overlord = { tag = HAB } }
+		OR = { dti_habsburg_dynasty_trigger = yes overlord = { tag = HAB } }
 		}
 	}
 
@@ -3392,7 +3388,7 @@ defined_text = {
 		trigger = {
 		dti_capetian_trigger = yes
 		government_rank = 1
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -3531,7 +3527,7 @@ defined_text = {
 		localisation_key = NAP_civic_orle
 		trigger = {
 		government = republic
-		is_year = 1600
+		dti_date_after_1600 = yes
 		}
 	}
 
@@ -3552,14 +3548,14 @@ defined_text = {
 	text = {
 		localisation_key = NAP_habsburg
 		trigger = {
-		OR = { dti_HAB_ensign_trigger = yes dynasty = "von Habsburg" }
+		dti_habsburg_arms_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = NAP_aragonese_quarterly
 		trigger = {
-		OR = { dti_ARA_ensign_trigger = yes dti_CAS_ensign_trigger = yes dynasty = "d'Aragó" dynasty = "Fadrique" dynasty = "Urgell" dti_castile_dynasty_trigger = yes }
+		dti_spanish_arms_trigger = yes
 		}
 	}
 
@@ -3647,14 +3643,14 @@ defined_text = {
 	text = {
 		localisation_key = NED
 		trigger = {
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = NED_seven_stripes
 		trigger = {
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -3677,7 +3673,7 @@ defined_text = {
 	text = {
 		localisation_key = NEV_Valois
 		trigger = {
-		dynasty = "de Bourgogne"
+		dti_burgundy_dynasty_trigger = yes
 		dti_BUR_ensign_trigger = yes
 		}
 	}
@@ -3715,7 +3711,7 @@ defined_text = {
 	text = {
 		localisation_key = NOL_kingdom
 		trigger = {
-		dynasty = "Percy"
+		dti_percy_dynasty_trigger = yes
 		government_rank = 2
 		}
 	}
@@ -3723,7 +3719,7 @@ defined_text = {
 	text = {
 		localisation_key = NOL_monarchy
 		trigger = {
-		dynasty = "Percy"
+		dti_percy_dynasty_trigger = yes
 		}
 	}
 
@@ -3748,7 +3744,7 @@ defined_text = {
 		trigger = {
 		NOT = { government = monarchy }
 		religion_group = christian
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		}
 	}
 
@@ -3769,7 +3765,7 @@ defined_text = {
 	text = {
 		localisation_key = NOR_late
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -3855,7 +3851,7 @@ defined_text = {
 		localisation_key = OLD_cross
 		trigger = {
 		government_rank = 1
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		}
 	}
 
@@ -3887,7 +3883,7 @@ defined_text = {
 	text = {
 		localisation_key = ORL_three_fleurs
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -3919,7 +3915,7 @@ defined_text = {
 	text = {
 		localisation_key = PAL_wittelsbach
 		trigger = {
-		dynasty = "von Wittelsbach"
+		dti_wittelsbach_ruler_trigger = yes
 		}
 	}
 
@@ -3956,7 +3952,7 @@ defined_text = {
 	text = {
 		localisation_key = PAP_white
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		}
 	}
 
@@ -3979,7 +3975,7 @@ defined_text = {
 	text = {
 		localisation_key = PAR_milanese
 		trigger = {
-		OR = { AND = { exists = MLO overlord = { tag = MLO } } dynasty = "Visconti" }
+		OR = { AND = { exists = MLO overlord = { tag = MLO } } dti_visconti_dynasty_trigger = yes }
 		}
 	}
 
@@ -3995,8 +3991,7 @@ defined_text = {
 	text = {
 		localisation_key = PIC_three_fleurs
 		trigger = {
-		dti_french_arms_trigger = yes
-		is_year = 1453
+		dti_three_fleurs_trigger = yes
 		}
 	}
 
@@ -4055,8 +4050,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod
 		trigger = {
-		any_subject_country = { owns = 280 }
-		any_subject_country = { tag = KIE }
+		dti_kiev_subject_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -4114,8 +4108,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia
 		trigger = {
-		any_subject_country = { owns = 280 }
-		any_subject_country = { tag = KIE }
+		dti_kiev_subject_trigger = yes
 		}
 	}
 
@@ -4169,7 +4162,7 @@ defined_text = {
 		trigger = {
 		government = republic
 		dti_overseas_colonies_trigger = yes
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		}
 	}
 
@@ -4207,14 +4200,14 @@ defined_text = {
 	text = {
 		localisation_key = POR_white_blue
 		trigger = {
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = POR_late
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -4290,7 +4283,7 @@ defined_text = {
 	text = {
 		localisation_key = PRU_late
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		}
 	}
 
@@ -4792,7 +4785,7 @@ defined_text = {
 	text = {
 		localisation_key = SCO_saltire
 		trigger = {
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		}
 	}
 
@@ -4808,8 +4801,7 @@ defined_text = {
 		localisation_key = SCO_per_pale_capetian_modern
 		trigger = {
 		government = monarchy
-		is_year = 1453
-		dti_french_arms_trigger = yes
+		dti_three_fleurs_trigger = yes
 		}
 	}
 
@@ -4825,7 +4817,7 @@ defined_text = {
 		localisation_key = SCO_monarchy_balliol
 		trigger = {
 		government = monarchy
-		NOT = { is_year = 1637 }
+		NOT = { dti_absolutism_age_5_trigger = yes }
 		dynasty = "Balliol"
 		}
 	}
@@ -4834,7 +4826,7 @@ defined_text = {
 		localisation_key = SCO_monarchy
 		trigger = {
 		government = monarchy
-		NOT = { is_year = 1637 }
+		NOT = { dti_absolutism_age_5_trigger = yes }
 		}
 	}
 
@@ -4903,14 +4895,14 @@ defined_text = {
 	text = {
 		localisation_key = SIC_angevine
 		trigger = {
-		dynasty = "d'Anjou"
+		dti_angevine_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = SIC
 		trigger = {
-		OR = { dti_ARA_ensign_trigger = yes dti_CAS_ensign_trigger = yes dynasty = "d'Aragó" dynasty = "Fadrique" dynasty = "Urgell" dti_castile_dynasty_trigger = yes }
+		dti_spanish_arms_trigger = yes
 		}
 	}
 
@@ -4990,7 +4982,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_republic_crowned
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		NOT = { government = republic }
 		}
 	}
@@ -4998,7 +4990,7 @@ defined_text = {
 	text = {
 		localisation_key = SPA_republic
 		trigger = {
-		is_year = 1737
+		dti_revolutions_age_6_trigger = yes
 		government = republic
 		}
 	}
@@ -5039,7 +5031,7 @@ defined_text = {
 		trigger = {
 		was_tag = ANR
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -5048,7 +5040,7 @@ defined_text = {
 		trigger = {
 		was_tag = GAL
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -5057,7 +5049,7 @@ defined_text = {
 		trigger = {
 		was_tag = VAL
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -5066,7 +5058,7 @@ defined_text = {
 		trigger = {
 		was_tag = MJO
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -5075,7 +5067,7 @@ defined_text = {
 		trigger = {
 		was_tag = LON
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -5084,7 +5076,7 @@ defined_text = {
 		trigger = {
 		was_tag = ARA
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -5093,7 +5085,7 @@ defined_text = {
 		trigger = {
 		was_tag = NAV
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -5102,7 +5094,7 @@ defined_text = {
 		trigger = {
 		was_tag = POR
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -5110,7 +5102,7 @@ defined_text = {
 		localisation_key = SPA
 		trigger = {
 		dti_american_colonies_trigger = yes
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -7365,7 +7357,7 @@ defined_text = {
 		localisation_key = SWE_quarterly_mecklenburg
 		trigger = {
 		dynasty = "von Mecklenburg"
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -7389,7 +7381,7 @@ defined_text = {
 		localisation_key = TEU_merchant_late
 		trigger = {
 		government = republic
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -7468,7 +7460,7 @@ defined_text = {
 		localisation_key = TIR_bicolor_escutcheon
 		trigger = {
 		government = republic
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -7586,7 +7578,7 @@ defined_text = {
 	text = {
 		localisation_key = TUN_marinid
 		trigger = {
-		dynasty = "Marinid"
+		dti_marinid_dynasty_trigger = yes
 		}
 	}
 
@@ -7609,14 +7601,14 @@ defined_text = {
 	text = {
 		localisation_key = TUR_crescents_roundel
 		trigger = {
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
 	text = {
 		localisation_key = TUR_crescents
 		trigger = {
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -7632,7 +7624,7 @@ defined_text = {
 	text = {
 		localisation_key = TUS_medici
 		trigger = {
-		dynasty = "de' Medici"
+		dti_medici_dynasty_trigger = yes
 		}
 	}
 
@@ -8390,7 +8382,7 @@ defined_text = {
 	text = {
 		localisation_key = VER_scaglieri
 		trigger = {
-		OR = { dynasty = "della Scala" dti_ghibellines_trigger = yes }
+		OR = { dti_scaglieri_dynasty_trigger = yes dti_ghibellines_trigger = yes }
 		}
 	}
 
@@ -8452,7 +8444,7 @@ defined_text = {
 	text = {
 		localisation_key = WES_late
 		trigger = {
-		is_year = 1537
+		dti_reformation_age_4_trigger = yes
 		}
 	}
 
@@ -8491,7 +8483,7 @@ defined_text = {
 		trigger = {
 		dti_ENG_ensign_trigger = yes
 		dti_plantagenet_trigger = yes
-		is_year = 1453
+		dti_discovery_age_3_trigger = yes
 		}
 	}
 
@@ -8506,7 +8498,7 @@ defined_text = {
 	text = {
 		localisation_key = WLS_cross
 		trigger = {
-		is_year = 1600
+		dti_date_after_1600 = yes
 		}
 	}
 
@@ -8568,7 +8560,7 @@ defined_text = {
 	text = {
 		localisation_key = WUR_late_kingdom
 		trigger = {
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		government_rank = 2
 		}
 	}
@@ -8586,7 +8578,7 @@ defined_text = {
 	text = {
 		localisation_key = WUR_late
 		trigger = {
-		is_year = 1637
+		dti_absolutism_age_5_trigger = yes
 		}
 	}
 

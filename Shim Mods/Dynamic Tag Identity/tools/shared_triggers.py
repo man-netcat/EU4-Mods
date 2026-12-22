@@ -54,10 +54,29 @@ NAMED = {
     "late_absolute_monarchy": "is_year = 1637 government = monarchy has_reform = absolutist_france_reform",
     "early_modern_republic": "OR = { is_year = 1537 government = republic }",
     # dynasties
-    "valois_dynasty": 'OR = { dynasty = "de Valois" dynasty = "de Bourgogne" }',
-    "valois_anjou_dynasty": 'OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }',
-    "genghisid_dynasty": 'OR = { dynasty = "Genghisid" dynasty = "Giray" }',
+    "valois_houses": 'OR = { dynasty = "de Valois" dynasty = "de Bourgogne" }',
+    "valois_anjou_houses": 'OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }',
+    "valois_or_angevine": 'OR = { dynasty = "de Valois" dynasty = "d\'Anjou" }',
+    "late_capetian_houses": 'OR = { dynasty = "d\'Anjou" dynasty = "Artois" dynasty = "de Bourbon"'
+                            ' dynasty = "Capetian" dynasty = "de Valois" dynasty = "de Bourgogne" }',
+    "genghisid_houses": 'OR = { dynasty = "Genghisid" dynasty = "Giray" }',
+    "timurid_dynasty": 'dynasty = "Timurid"',
+    "ottoman_dynasty": 'dynasty = "Osmanoglu"',
+    "hohenzollern_dynasty": 'dynasty = "von Hohenzollern"',
+    "jagiellon_dynasty": 'dynasty = "Jagiellon"',
+    "wittelsbach_ruler": 'dynasty = "von Wittelsbach"',
+    "percy_dynasty": 'dynasty = "Percy"',
+    "lang_dynasty": 'dynasty = "Lang"',
+    "rinpungpa_dynasty": 'dynasty = "Rinpungpa"',
     "marinid_morocco": 'tag = MOR dynasty = "Marinid" religion_group = muslim',
+    "saadi_morocco": 'tag = MOR dynasty = "Saadi" religion_group = muslim',
+    "zayyanid_tlemcen": 'tag = TLC dynasty = "Zayyanid" religion_group = muslim',
+    "hafsid_tunis": 'tag = TUN dynasty = "Hafsid" religion_group = muslim',
+    "nasrid_granada": 'tag = GRA dynasty = "Nasrid" religion_group = muslim',
+    # dates and land
+    "wars_of_the_roses": "is_year = 1455",
+    "owns_french_land": "any_owned_province = { region = france_region }",
+    "kiev_subject": "any_subject_country = { owns = 280 } any_subject_country = { tag = KIE }",
     # groups of countries
     "BYZ_ensign": "exists = BYZ overlord = { tag = BYZ }",
     "despotate_tags": "OR = { tag = SER tag = EPI tag = MOE tag = LOV tag = DOB }",
@@ -66,6 +85,11 @@ NAMED = {
 # Repeats built from other shared triggers.
 COMBINED = {
     "french_arms": "OR = { dti_capetian_trigger = yes dti_FRA_ensign_trigger = yes }",
+    "three_fleurs": "OR = { dti_capetian_trigger = yes dti_FRA_ensign_trigger = yes }"
+                    " dti_discovery_age_3_trigger = yes",
+    "habsburg_arms": "OR = { dti_HAB_ensign_trigger = yes dti_habsburg_dynasty_trigger = yes }",
+    "spanish_arms": "OR = { dti_ARA_ensign_trigger = yes dti_CAS_ensign_trigger = yes"
+                    " dti_aragon_dynasty_trigger = yes dti_castile_dynasty_trigger = yes }",
     "sicilian_arms": "OR = { dti_sicily_ownership_trigger = yes dti_aragonese_sicily_trigger = yes }",
     "overseas_colonies": "OR = { dti_american_colonies_trigger = yes dti_african_colonies_trigger = yes }",
     "british_subject": "OR = { dti_GBR_ensign_trigger = yes dti_ENG_ensign_trigger = yes"
@@ -216,6 +240,7 @@ class Folder:
         # Largest first, so a group is not broken up by a smaller one.
         self.items = sorted(library.items(), key=lambda kv: (-sum(map(leaves, kv[1])), kv[0]))
         self.pats = []
+        self.single = {c[0]: n for n, c in library.items() if len(c) == 1 and len(c[0]) == 3}
         for name, conds in self.items:
             node = conds[0] if len(conds) == 1 else ("AND", conds)
             self.pats.append((name, node, ident(node),
@@ -236,7 +261,8 @@ class Folder:
 
     def node(self, n, skip=None):
         if len(n) == 3:
-            return n
+            name = self.single.get(n)
+            return (name, "=", "yes") if name and name != skip else n
         me = ident(n)
         for name, _, pid, _ in self.pats:
             if name != skip and pid == me:
@@ -246,7 +272,10 @@ class Folder:
             return n
         if key != "NOT":
             children = self._group(children, "OR" if key == "OR" else "AND", skip)
-        children = tuple(self.node(c, skip) for c in children)
+        # An OR of several houses is itself a list: keep it readable.
+        listed = key == "OR" and sum(c[0] == "dynasty" for c in children) > 1
+        children = tuple(c if listed and c[0] == "dynasty" else self.node(c, skip)
+                         for c in children)
         if key in ("AND", "OR") and len(children) == 1:
             return children[0]
         return (key, children)
@@ -274,6 +303,7 @@ def library():
     import port_eu5_flags as pf
     lib, by_id = {}, {}
     named = {f"{PREFIX}{n}_trigger": parse(t) for n, t in NAMED.items()}
+    given = set(named)
     sentinel, pf.OR_SENTINEL = pf.OR_SENTINEL, True
     try:
         for name in sorted(pf.SCRIPTED, key=lambda n: (len(n), n)):
@@ -293,7 +323,11 @@ def library():
     for name, conds in named.items():
         conds = simplify_list(conds)
         node = ident(("AND", conds))
-        if sum(map(leaves, conds)) >= 2 and node not in by_id:
+        # A single check is worth a name when it is a house or a date, or
+        # when it was given one above.
+        worth = (sum(map(leaves, conds)) >= 2 or name in given or
+                 (conds and conds[0][0] in ("dynasty", "is_year") and conds[0] != NEVER))
+        if worth and node not in by_id:
             by_id[node] = name
             lib[name] = conds
     return lib
@@ -351,6 +385,8 @@ def share(report=False):
                     if c[0] in ("AND", "OR"):
                         rep[c] += 1
                     walk(c[1])
+                elif c[0] in ("dynasty", "is_year"):
+                    rep[c] += 1
         for t in trees:
             walk(folder.conds(t))
         for n, k in rep.most_common():

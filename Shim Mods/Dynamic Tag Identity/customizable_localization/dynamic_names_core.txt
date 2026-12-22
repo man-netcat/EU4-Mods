@@ -424,7 +424,7 @@ defined_text = {
 	text = {
 		localisation_key = GLH_horde
 		trigger = {
-		dti_genghisid_dynasty_trigger = yes
+		dti_genghisid_houses_trigger = yes
 		}
 	}
 
@@ -961,7 +961,7 @@ defined_text = {
 	text = {
 		localisation_key = PHA_phagmodrupa
 		trigger = {
-		dynasty = "Lang"
+		dti_lang_dynasty_trigger = yes
 		}
 	}
 
@@ -1208,7 +1208,7 @@ defined_text = {
 		owns = 2218
 		owns = 453
 		owns = 1973
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		}
 	}
 
@@ -1272,7 +1272,7 @@ defined_text = {
 	text = {
 		localisation_key = RIN_rinpungpa
 		trigger = {
-		dynasty = "Rinpungpa"
+		dti_rinpungpa_dynasty_trigger = yes
 		}
 	}
 
@@ -1654,40 +1654,32 @@ defined_text = {
 	text = {
 		localisation_key = rank_empire_muslim_saadis
 		trigger = {
-		tag = MOR
-		dynasty = "Saadi"
+		dti_saadi_morocco_trigger = yes
 		government_rank = 3
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_empire_muslim_zayyanids
 		trigger = {
-		tag = TLC
-		dynasty = "Zayyanid"
+		dti_zayyanid_tlemcen_trigger = yes
 		government_rank = 3
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_empire_muslim_hafsids
 		trigger = {
-		tag = TUN
-		dynasty = "Hafsid"
+		dti_hafsid_tunis_trigger = yes
 		government_rank = 3
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_empire_muslim_nasrids
 		trigger = {
-		tag = GRA
-		dynasty = "Nasrid"
+		dti_nasrid_granada_trigger = yes
 		government_rank = 3
-		religion_group = muslim
 		}
 	}
 
@@ -1704,7 +1696,7 @@ defined_text = {
 		trigger = {
 		tag = TUR
 		government = monarchy
-		dynasty = "Osmanoglu"
+		dti_ottoman_dynasty_trigger = yes
 		NOT = { government_rank = 3 }
 		}
 	}
@@ -1791,7 +1783,7 @@ defined_text = {
 		localisation_key = rank_rinpungpa
 		trigger = {
 		tag = UTS
-		dynasty = "Rinpungpa"
+		dti_rinpungpa_dynasty_trigger = yes
 		}
 	}
 
@@ -1799,7 +1791,7 @@ defined_text = {
 		localisation_key = rank_phagmodrupa
 		trigger = {
 		OR = { tag = PHA tag = UTS }
-		dynasty = "Lang"
+		dti_lang_dynasty_trigger = yes
 		}
 	}
 
@@ -1846,7 +1838,7 @@ defined_text = {
 		localisation_key = rank_kingdom_timurid_prince
 		trigger = {
 		government_rank = 2
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		}
 	}
 
@@ -2045,40 +2037,32 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_muslim_saadis
 		trigger = {
-		tag = MOR
-		dynasty = "Saadi"
+		dti_saadi_morocco_trigger = yes
 		government_rank = 2
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_muslim_zayyanids
 		trigger = {
-		tag = TLC
-		dynasty = "Zayyanid"
+		dti_zayyanid_tlemcen_trigger = yes
 		government_rank = 2
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_muslim_hafsids
 		trigger = {
-		tag = TUN
-		dynasty = "Hafsid"
+		dti_hafsid_tunis_trigger = yes
 		government_rank = 2
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_muslim_nasrids
 		trigger = {
-		tag = GRA
-		dynasty = "Nasrid"
+		dti_nasrid_granada_trigger = yes
 		government_rank = 2
-		religion_group = muslim
 		}
 	}
 
@@ -2167,7 +2151,7 @@ defined_text = {
 		localisation_key = rank_duchy_timurid_prince
 		trigger = {
 		government_rank = 1
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		}
 	}
 
@@ -2338,40 +2322,32 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_muslim_saadis
 		trigger = {
-		tag = MOR
-		dynasty = "Saadi"
+		dti_saadi_morocco_trigger = yes
 		government_rank = 1
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_muslim_zayyanids
 		trigger = {
-		tag = TLC
-		dynasty = "Zayyanid"
+		dti_zayyanid_tlemcen_trigger = yes
 		government_rank = 1
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_muslim_hafsids
 		trigger = {
-		tag = TUN
-		dynasty = "Hafsid"
+		dti_hafsid_tunis_trigger = yes
 		government_rank = 1
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_muslim_nasrids
 		trigger = {
-		tag = GRA
-		dynasty = "Nasrid"
+		dti_nasrid_granada_trigger = yes
 		government_rank = 1
-		religion_group = muslim
 		}
 	}
 
@@ -2466,7 +2442,7 @@ defined_text = {
 		localisation_key = rank_county_timurid_prince
 		trigger = {
 		NOT = { government_rank = 1 }
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		}
 	}
 
@@ -13309,40 +13285,32 @@ defined_text = {
 	text = {
 		localisation_key = rank_empire_muslim_saadis_prefix
 		trigger = {
-		tag = MOR
-		dynasty = "Saadi"
+		dti_saadi_morocco_trigger = yes
 		government_rank = 3
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_empire_muslim_zayyanids_prefix
 		trigger = {
-		tag = TLC
-		dynasty = "Zayyanid"
+		dti_zayyanid_tlemcen_trigger = yes
 		government_rank = 3
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_empire_muslim_hafsids_prefix
 		trigger = {
-		tag = TUN
-		dynasty = "Hafsid"
+		dti_hafsid_tunis_trigger = yes
 		government_rank = 3
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_empire_muslim_nasrids_prefix
 		trigger = {
-		tag = GRA
-		dynasty = "Nasrid"
+		dti_nasrid_granada_trigger = yes
 		government_rank = 3
-		religion_group = muslim
 		}
 	}
 
@@ -13359,7 +13327,7 @@ defined_text = {
 		trigger = {
 		tag = TUR
 		government = monarchy
-		dynasty = "Osmanoglu"
+		dti_ottoman_dynasty_trigger = yes
 		NOT = { government_rank = 3 }
 		}
 	}
@@ -13446,7 +13414,7 @@ defined_text = {
 		localisation_key = rank_rinpungpa_prefix
 		trigger = {
 		tag = UTS
-		dynasty = "Rinpungpa"
+		dti_rinpungpa_dynasty_trigger = yes
 		}
 	}
 
@@ -13454,7 +13422,7 @@ defined_text = {
 		localisation_key = rank_phagmodrupa_prefix
 		trigger = {
 		OR = { tag = PHA tag = UTS }
-		dynasty = "Lang"
+		dti_lang_dynasty_trigger = yes
 		has_reform = theocracy_mechanic
 		}
 	}
@@ -13502,7 +13470,7 @@ defined_text = {
 		localisation_key = rank_kingdom_timurid_prince_prefix
 		trigger = {
 		government_rank = 2
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		}
 	}
 
@@ -13700,40 +13668,32 @@ defined_text = {
 	text = {
 		localisation_key = rank_kingdom_muslim_saadis_prefix
 		trigger = {
-		tag = MOR
-		dynasty = "Saadi"
+		dti_saadi_morocco_trigger = yes
 		government_rank = 2
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_muslim_zayyanids_prefix
 		trigger = {
-		tag = TLC
-		dynasty = "Zayyanid"
+		dti_zayyanid_tlemcen_trigger = yes
 		government_rank = 2
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_muslim_hafsids_prefix
 		trigger = {
-		tag = TUN
-		dynasty = "Hafsid"
+		dti_hafsid_tunis_trigger = yes
 		government_rank = 2
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_kingdom_muslim_nasrids_prefix
 		trigger = {
-		tag = GRA
-		dynasty = "Nasrid"
+		dti_nasrid_granada_trigger = yes
 		government_rank = 2
-		religion_group = muslim
 		}
 	}
 
@@ -13822,7 +13782,7 @@ defined_text = {
 		localisation_key = rank_duchy_timurid_prince_prefix
 		trigger = {
 		government_rank = 1
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		}
 	}
 
@@ -13993,40 +13953,32 @@ defined_text = {
 	text = {
 		localisation_key = rank_duchy_muslim_saadis_prefix
 		trigger = {
-		tag = MOR
-		dynasty = "Saadi"
+		dti_saadi_morocco_trigger = yes
 		government_rank = 1
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_muslim_zayyanids_prefix
 		trigger = {
-		tag = TLC
-		dynasty = "Zayyanid"
+		dti_zayyanid_tlemcen_trigger = yes
 		government_rank = 1
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_muslim_hafsids_prefix
 		trigger = {
-		tag = TUN
-		dynasty = "Hafsid"
+		dti_hafsid_tunis_trigger = yes
 		government_rank = 1
-		religion_group = muslim
 		}
 	}
 
 	text = {
 		localisation_key = rank_duchy_muslim_nasrids_prefix
 		trigger = {
-		tag = GRA
-		dynasty = "Nasrid"
+		dti_nasrid_granada_trigger = yes
 		government_rank = 1
-		religion_group = muslim
 		}
 	}
 
@@ -14121,7 +14073,7 @@ defined_text = {
 		localisation_key = rank_county_timurid_prince_prefix
 		trigger = {
 		NOT = { government_rank = 1 }
-		dynasty = "Timurid"
+		dti_timurid_dynasty_trigger = yes
 		}
 	}
 

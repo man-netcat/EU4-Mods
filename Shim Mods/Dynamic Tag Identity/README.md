@@ -141,6 +141,9 @@ Notes on the generator:
   `tools/shared_triggers.py`. Both porters run it last. It names a trigger
   after the EU5 trigger it was ported from; repeats without one are named in
   its `NAMED` and `COMBINED` tables (`--report` lists what is still unnamed).
+  Houses (`dti_habsburg_dynasty_trigger`), EU5 age dates
+  (`dti_discovery_age_3_trigger`) and arms such as `dti_three_fleurs_trigger`
+  are shared the same way.
   This folder changes EU4's checksum, so all multiplayer players need the mod.
 - Guelph and Ghibelline flags use `dti_guelphs_trigger` and
   `dti_ghibellines_trigger`; edit `GUELPH_TRIGGER` and `GHIBELLINE_TRIGGER`
