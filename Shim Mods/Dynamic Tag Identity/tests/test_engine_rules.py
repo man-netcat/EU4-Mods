@@ -25,6 +25,20 @@ class TestEngineRules(unittest.TestCase):
         self.assertTrue(bohemia["has_regency"])
         self.assertIsNone(bohemia["dynasty"])  # a regent without an heir
 
+    def test_rank_has_limits(self):  # CCountry::CalcGovernmentRank, CEmpire::SetEmperor
+        at = lambda tag, mark: history_ctx_at(tag, golden.DATES[mark])["rank"]
+        self.assertEqual(at("KAZ", "a_new_world"), 1)  # a vassal is a duchy
+        self.assertEqual((at("HAB", "seven_years_war"), at("HAB", "revolutionary_france")), (1, 3))
+
+    def test_later_start_makes_colonial_nations(self):
+        date = golden.DATES["spanish_succession"]
+        self.assertTrue(any(name.startswith("SPA:") for name in subjects_of("SPA", date)))
+        self.assertFalse(provinces(date)[482].owner == "SPA" and 482 in history_ctx_at("SPA", date)["owns"])
+
+    def test_government_change_drops_reforms(self):  # CGovernmentInstance::ChangeGovernment
+        self.assertNotIn("ambrosian_republic", history_ctx_at("MLO", golden.DATES["a_new_world"])["reforms"])
+        self.assertEqual(history_ctx_at("ENG", golden.DATES["spanish_succession"])["gov"], "republic")
+
     def test_union_shares_the_ruler(self):  # InitCountry, HasSomeoneElsesRuler
         naples, aragon = history_ctx("NAP"), history_ctx("ARA")
         self.assertEqual(naples["subject_type"], "personal_union")
@@ -50,9 +64,12 @@ class TestEngineRules(unittest.TestCase):
 
 class TestGameLog(unittest.TestCase):
     def test_a_log_is_compared(self):
-        flag, name = golden.picks_at("BRA", golden.BOOKMARKS[0][0])
-        lines = [f"[1] tag BRA -> key BRA (name '{name}')", f"[1] flag tag BRA -> custom {flag} (rank 1)",
-                 "[1] tag FRA -> key FRA (name 'Wrong')", "[1] flag tag BOH -> atlas BOH (rank 2)"]
+        lines = []
+        for tag, name in (("BRA", None), ("FRA", "Wrong"), ("TEU", "")):  # Teutonic Order: the engine's own name
+            ctx = history_ctx(tag)
+            lines.append(f"[1] flag tag {tag} -> custom {sim.flag_file(tag, ctx)} (rank 1)")
+            if name != "":
+                lines.append(f"[1] tag {tag} -> key {tag} (name '{name or sim.name_of(tag, ctx).full}')")
         with tempfile.NamedTemporaryFile("w", encoding="latin-1", suffix=".log") as f:
             f.write("\n".join(lines) + "\n")
             f.flush()

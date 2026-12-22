@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.join(HERE, "tools"))
 import name_blocks as NB
 import shared_triggers as S
 import simulator as sim
+from eu4_data import EU4_GAME
 
 
 class TestConditionalPicks(unittest.TestCase):
@@ -733,7 +734,7 @@ class TestConditionalPicks(unittest.TestCase):
         with open(os.path.join(HERE, "customizable_localization", "dynamic_names_core.txt")) as f:
             keys = set(re.findall(r"localisation_key = (rank_\w+_(?:prefix|grade))\b", f.read()))
         prefixes = {(k, text(dyn_loc[k])) for k in keys if dyn_loc.get(k)}
-        with open(os.path.join(sim.EU4_GAME, "common", "government_names", "00_government_names.txt"),
+        with open(os.path.join(EU4_GAME, "common", "government_names", "00_government_names.txt"),
                   encoding="latin-1") as f:
             govnames = set(re.findall(r"= \"?([A-Z][A-Z_]+)\"?", f.read()))
         titles = {loc_of(k) for k in govnames if loc_of(k) != k}

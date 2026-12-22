@@ -8,15 +8,15 @@ from typing import NamedTuple
 
 import localisation as L
 import name_blocks
-from eu4_data import EU4_GAME, EU4_TAGS, HERE, HET_DIR, HISTORICAL_BOUND
-from eu4_state import (CULTURE_GROUP, EU4_RANKS, RANK_FLOORS, SETUP_RANKS, SUBJECT_OF,  # noqa: F401
-                       companion_countries, history_ctx, history_ctx_at, scalar, text_value)
+from eu4_data import HERE, HET_DIR
+from eu4_state import (CULTURE_GROUP, EU4_RANKS, RANK_FLOORS, REVOLUTIONARY_REFORMS, SETUP_RANKS, SUBJECT_OF,  # noqa: F401
+                       game_files, history_ctx, history_ctx_at, scalar, text_value)
 from parse_eu5 import parse_file
 from trigger_eval import UNKNOWN, eval_trigger  # noqa: F401
 
 NAME_FILES = ("dynamic_names_core.txt", "dyn_country_name_construction.txt", "dyn_country_flavor.txt")
 BLOCKS = {"NAME", "ADJ", "RANK", "PREFIX", "ARTICLE"}  # variables of a construction
-FLAG_FILE = "dynamic_flags_eu5.txt"
+FLAG_FILE, REVOLUTION_FILE = "dynamic_flags_eu5.txt", "dynamic_flags_revolutionary.txt"
 
 
 def _config():
@@ -48,9 +48,6 @@ class Texts:
     def __init__(self):
         path = f"{HERE}/localisation/dynamic_names_core_l_english.yml"
         companion = L.load_loc(sorted(glob.glob(f"{HET_DIR}/localisation/**/*.yml", recursive=True)))
-        # Its names for vanilla tags count where it changes the country too.
-        kept = EU4_TAGS - set(HISTORICAL_BOUND) - companion_countries()
-        companion = {k: v for k, v in companion.items() if k.split("_")[0] not in kept}
         self.all = {**L.eu4_loc(), **companion, **L.load_loc([path]), **L.base_names()}
 
     def __call__(self, key):
@@ -75,7 +72,7 @@ def names():
     return load_entries(*NAME_FILES), Texts()
 
 # ---------------- EU4's own titles ----------------
-GOVNAME_DEFS = [block for path in sorted(glob.glob(f"{EU4_GAME}/common/government_names/*.txt"))
+GOVNAME_DEFS = [block for _, path in sorted(game_files("common/government_names").items())
                 for blocks in parse_file(path).values() for block in blocks
                 if isinstance(block, dict) and isinstance(scalar(block.get("rank")), dict)]
 
@@ -163,7 +160,7 @@ def name_of(tag, ctx):
 # ---------------- flags ----------------
 @functools.cache
 def flag_entries():
-    return load_entries(FLAG_FILE)
+    return load_entries(FLAG_FILE, REVOLUTION_FILE)
 
 @functools.cache
 def flag_manifest():
@@ -179,12 +176,21 @@ def known_arms():
     return (scripted | {stem for stem, arms in shipped.items() if arms in scripted}
             | set(shipped.values()))
 
+def flag_file(tag, ctx):
+    """The file in gfx/flags that the shim draws in the interface, as it logs
+    it. A revolution has rules of its own (FlagResolver::revolutionaryKeyLocked)."""
+    ctx = {**ctx, "rank": virtual_flag_rank(tag, ctx["rank"], ctx.get("dev", 0))}
+    if not REVOLUTIONARY_REFORMS.isdisjoint(ctx.get("reforms", ())):
+        key = entry_key(flag_entries().get("flag_revolutionary_" + tag), tag, ctx)
+        return key if key in flag_manifest() else tag
+    key = entry_key(flag_entries().get("flag_" + tag), tag, ctx) or tag
+    # <TAG>.tga holds the base arms, so those arms by their own name are that file.
+    return tag if key == flag_manifest().get(tag) else key
+
 def flag_of(tag, ctx):
     """The EU5 arms the country shows."""
-    ctx = {**ctx, "rank": virtual_flag_rank(tag, ctx["rank"], ctx.get("dev", 0))}
-    key = entry_key(flag_entries().get("flag_" + tag), tag, ctx)
-    shipped = flag_manifest()
-    if key in (None, "", tag):
+    key, shipped = flag_file(tag, ctx), flag_manifest()
+    if key == tag:
         return shipped.get(tag, tag)
     # Arms named like another tag are in a longer file (flag_rules.file_name).
     return shipped[key] if key == f"{tag}_{shipped.get(key)}" else key

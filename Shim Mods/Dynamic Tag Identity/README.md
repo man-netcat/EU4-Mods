@@ -237,7 +237,7 @@ square flag cells).
 | Flags | `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
 | Ranks, read by the shim | `make_setup_ranks.py`, `make_eu4_ranks.py` (from a `DYN_RANK_DUMP` log) |
 | Simulator | `eu4_state.py` (history files), `trigger_eval.py` (conditions), `simulator.py` (the shim's steps) |
-| Checks | `check_generated.py`, `golden.py`, `verify_names.py`, `audit_all_tags.py`, `audit_dynasties.py`, `verify_all_tags.py` (against a game log) |
+| Checks | `check_generated.py`, `golden.py`, `verify_names.py`, `audit_all_tags.py`, `audit_dynasties.py`, `capture_engine_log.sh`, `verify_all_tags.py` (against the game), `uncertain_picks.py` |
 | Reports | `audit_strings.py`, `gen_test_report.py` |
 | Interface assets | `build_mapfont.py`, `wide_masks.py`, `apply_flag_frame.py`, `gen_vic18_table.py` |
 
@@ -246,13 +246,22 @@ every bookmark with the reviewed ones. `golden.py --write` records the
 picks again.
 
 The simulator follows the engine: conditions as `C...Trigger::Evaluate` in the
-binary does them, countries as the history files leave them at the date. To
-check it against the game, launch with `DYN_VERIFY_ALL=1`, start a bookmark,
-stay paused and run `python3 tools/verify_all_tags.py <log> <bookmark>`: it
-lists every living country whose flag or name differs. Not modelled: what
-happens after day one, rulers that the game makes up, bookmark and start-up
-events, modifiers, ideas and ruler flags (taken as absent), opinions, the
-curia controller, and the exact number of states (counted as areas).
+binary does them, countries as the history files leave them at the date.
+
+The game itself is the judge. `tools/capture_engine_log.sh` starts EU4 at each
+bookmark (hidden, sandboxed, without a click) and records the flag and name of
+every living country on the first day in `tests/engine_picks/`.
+`tests/test_engine_picks.py` wants the simulator to give the same, except for
+the rows of `tools/engine_waivers.tsv`, each with its cause. Capture again
+after a change to the shim, the generated rules, Historical European Tags or
+EU4; a change to the simulator only needs the test.
+
+Not modelled: anything after the first day, choices the AI makes in start-up
+events, rulers that the game makes up, and the income by which it moves a lost
+capital. `tools/uncertain_picks.py` lists the picks that rest on an assumption
+(no opinions, nobody controls the curia, one state for each area). Countries
+that do not exist at a date are not checked: the game has only a stale title
+for them.
 
 Paths for EU5 / EU5-1444 / EU4 / lexicography map live in `paths.ini`
 (env vars override, see `tools/modpaths.py`). The mod directory in this

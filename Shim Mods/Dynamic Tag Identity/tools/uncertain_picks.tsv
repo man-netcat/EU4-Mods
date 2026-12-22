@@ -1,0 +1,38 @@
+bookmark	tag	condition	value	flag	name	other_flag	other_name
+rise_of_the_ottomans	BAD	has_idea	bad_grand_duchy	BDE	County of Baden	BDE	Grand Duchy of Baden
+rise_of_the_ottomans	BLG	has_opinion	PAP 150	BLG	Republic of Bologna	BLG_guelphs	Republic of Bologna
+rise_of_the_ottomans	BLG	is_papal_controller	yes	BLG	Republic of Bologna	BLG_guelphs	Republic of Bologna
+rise_of_the_ottomans	LAN	has_opinion	emperor 150	FLO	Republic of Florence	FLO_red	Republic of Florence
+rise_of_the_ottomans	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+fall_of_byzantium	BAD	has_idea	bad_grand_duchy	BDE	County of Baden	BDE	Grand Duchy of Baden
+fall_of_byzantium	BLG	has_opinion	PAP 150	BLG	Republic of Bologna	BLG_guelphs	Republic of Bologna
+fall_of_byzantium	BLG	is_papal_controller	yes	BLG	Republic of Bologna	BLG_guelphs	Republic of Bologna
+fall_of_byzantium	LAN	has_opinion	emperor 150	FLO	Republic of Florence	FLO_red	Republic of Florence
+fall_of_byzantium	VEN	has_opinion	emperor 150	VEN	Most Serene Republic of Venice	VEN_eagle_sword	Most Serene Republic of Venice
+a_new_world	BAD	has_idea	bad_grand_duchy	BDE	County of Baden	BDE	Grand Duchy of Baden
+a_new_world	BLG	has_opinion	PAP 150	BLG	Republic of Bologna	BLG_guelphs	Republic of Bologna
+a_new_world	BLG	is_papal_controller	yes	BLG	Republic of Bologna	BLG_guelphs	Republic of Bologna
+a_new_world	LAN	has_opinion	emperor 150	FLO	Republic of Florence	FLO_red	Republic of Florence
+a_new_world	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+league_of_cambrai	BAD	has_idea	bad_grand_duchy	BDE	County of Baden	BDE	Grand Duchy of Baden
+league_of_cambrai	LAN	has_opinion	emperor 150	FLO	Republic of Florence	FLO_red	Republic of Florence
+league_of_cambrai	VEN	has_opinion	emperor 150	VEN	Most Serene Republic of Venice	VEN_eagle_sword	Most Serene Republic of Venice
+eighty_years_war	BAD	has_idea	bad_grand_duchy	BDE	County of Baden	BDE	Grand Duchy of Baden
+eighty_years_war	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+thirty_years_war	BAD	has_idea	bad_grand_duchy	BDE	Grand Duchy of Baden	BDE	County of Baden
+thirty_years_war	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+spanish_succession	BAD	has_idea	bad_grand_duchy	BDE	Grand Duchy of Baden	BDE	County of Baden
+spanish_succession	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+quadruple_alliance	BAD	has_idea	bad_grand_duchy	BDE	Grand Duchy of Baden	BDE	County of Baden
+quadruple_alliance	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+seven_years_war	BAD	has_idea	bad_grand_duchy	BDE	Grand Duchy of Baden	BDE	County of Baden
+seven_years_war	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+american_independence	BAD	has_idea	bad_grand_duchy	BDE	Grand Duchy of Baden	BDE	County of Baden
+american_independence	USA	num_of_states	one less	USA_22	United States of America	USA_21	United States of America
+american_independence	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+french_revolution	BAD	has_idea	bad_grand_duchy	BDE	Grand Duchy of Baden	BDE	County of Baden
+french_revolution	USA	num_of_states	one less	USA_29	United States of America	USA_28	United States of America
+french_revolution	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice
+revolutionary_france	BAD	has_idea	bad_grand_duchy	BDE	Grand Duchy of Baden	BDE	County of Baden
+revolutionary_france	USA	num_of_states	one less	USA_29	United States of America	USA_28	United States of America
+revolutionary_france	VEN	has_opinion	emperor 150	VEN_peace	Most Serene Republic of Venice	VEN_eagle	Most Serene Republic of Venice

@@ -2,16 +2,20 @@
 
 The country is a dictionary as eu4_state.history_ctx() makes it; tests change
 it to describe other situations. A condition that is not known here is false
-and is noted in UNKNOWN (for EU4's own titles: modifiers, ideas, ruler flags).
+and is noted in UNKNOWN; tests/test_engine_rules.py wants none of those.
+ASSUMED conditions depend on facts that the history files do not give.
 """
 import functools, os
 
 from eu4_data import EU4_AREAS, EU4_CONTINENTS, EU4_REGIONS, HERE
-from eu4_state import CULTURE_GROUP, RELIGION_GROUP, START, history_ctx_at, provinces, scalar, subjects_of
+from eu4_state import (CULTURE_GROUP, REFORM_ATTRIBUTES, RELIGION_GROUP, START, colonies, history_ctx_at, provinces,
+                       scalar, subjects_of, text_value)
 from parse_eu5 import parse_file
 
 UNKNOWN = []
 CONDITIONS = {}
+ASSUMED = {"has_idea": "none before 1583, then all the national ones", "has_opinion": "no opinions",
+           "is_papal_controller": "nobody", "num_of_states": "one for each area"}
 
 
 @functools.cache
@@ -66,12 +70,12 @@ CONDITIONS.update(
     is_subject_of_type=_same("subject_type"), junior_union_with=_same("union_senior_tag"),
     government_rank=_at_least("rank"), is_year=_at_least("year", 1444),
     total_development=_at_least("dev"), num_of_states=_at_least("states"),
-    has_reform=_member("reforms"), exists=_member("existing_tags"), was_tag=_member("former_tags"),
+    has_reform=_member("reforms"), have_had_reform=_member("had_reforms"), exists=_member("existing_tags"), was_tag=_member("former_tags"),
     alliance_with=_member("allies"), has_country_flag=_member("country_flags"),
+    has_ruler_flag=_member("ruler_flags"), has_country_modifier=_member("modifiers"), has_idea=_member("ideas"),
     is_part_of_hre=_yes_no("in_hre"),
     **{k: _yes_no(k) for k in ("is_at_war", "has_regency", "is_subject", "is_emperor", "is_elector",
-                               "is_papal_controller", "is_female", "is_colonial_nation",
-                               "is_revolutionary_republic_trigger", "is_march")})
+                               "is_papal_controller", "is_female", "is_colonial_nation", "is_march")})
 
 def _date(ctx):
     return ctx.get("date", START)
@@ -100,6 +104,27 @@ def _capital(value, tag, ctx):
 @condition("owns")
 def _owns(value, tag, ctx):
     return int(value) in ctx.get("owns", ())
+
+@condition("is_revolutionary_republic_trigger")
+def _revolutionary(value, tag, ctx):
+    """EU4's scripted trigger; a test can also set the country's field."""
+    holds = ctx.get("is_revolutionary_republic_trigger") or not {
+        "revolutionary_republic_reform", "junior_revolutionary_republic_reform"}.isdisjoint(ctx.get("reforms", ()))
+    return bool(holds) == (value == "yes")
+
+@condition("has_government_attribute")
+def _attribute(value, tag, ctx):
+    return any(value in REFORM_ATTRIBUTES.get(r, ()) for r in ctx.get("reforms", ()))
+
+def _person(field):
+    """has_ruler / has_heir: somebody (yes, no) or the one of that name."""
+    def holds(value, tag, ctx):
+        who = ctx.get(field)
+        return bool(who) == (value == "yes") if value in ("yes", "no") else \
+            bool(who) and text_value(who.get("name")) == value
+    return holds
+
+CONDITIONS.update(has_ruler=_person("ruler"), has_heir=_person("heir"))
 
 @condition("religion_group")
 def _religion_group(value, tag, ctx):
@@ -167,7 +192,7 @@ def _subjects(value, tag, ctx):
         return eval_trigger(value, subject, {**world, "owns": ctx.get("subject_owns", set()),
                                              "subject_type": ctx.get("subject_country_type", world["subject_type"])})
     return any(eval_trigger(value, s, _other(s, tag, ctx)) for s in subjects_of(tag, _date(ctx))
-               if s in ctx["existing_tags"])
+               if s in ctx["existing_tags"] or s in colonies(_date(ctx)))
 
 # ---------------- provinces ----------------
 @condition("any_owned_province")

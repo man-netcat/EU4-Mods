@@ -70,6 +70,11 @@ static void testTransliterate() {
     ModRootProvider root(vfs);
     Transliterate tr(root);
     CHECK_EQ_STR(tr.apply("Plain ASCII 123"), "Plain ASCII 123");
+    // Names from the engine are in its one-byte encoding already.
+    CHECK(tr.apply("M\xfcnster") == "M\xfcnster");
+    CHECK(tr.apply("Pur\xe9pecha") == "Pur\xe9pecha");
+    CHECK(tr.apply("Orl\xe9") == "Orl\xe9");
+    CHECK(tr.apply("M\xc3\xbcnster") == "M\xfcnster");
     // U+0100 (cp 256) maps to "A" in tools/translit.txt.
     CHECK_EQ_STR(tr.apply("\xc4\x80"), "A");
     // U+00E9 (e-acute, <= 255) passes through as one latin-1 byte.

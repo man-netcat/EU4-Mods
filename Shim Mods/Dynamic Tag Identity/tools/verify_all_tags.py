@@ -2,10 +2,11 @@
 """Compare what the game showed with what the simulator says, for every living
 country at a bookmark.
 
-Usage: DYN_VERIFY_ALL=1 when launching, start a new game at the bookmark and
-       stay paused on the first day, then
-       python3 tools/verify_all_tags.py [dynname_core.log] [bookmark]
-The offline comparison is tools/golden.py.
+Usage: python3 tools/verify_all_tags.py [--write] [dynname_core.log] [bookmark]
+
+tools/capture_engine_log.sh does all of it: it starts the game at a bookmark
+and records the picks in tests/engine_picks/ (--write). By hand: launch with
+DYN_VERIFY_ALL=1, start a new game at the bookmark and stay paused.
 """
 import os, re, sys
 
@@ -15,6 +16,10 @@ from eu4_data import HERE
 
 NAME = re.compile(r"tag (\w+) -> key \S+ \(name '(.*)'\)\s*$")
 FLAG = re.compile(r"flag tag (\w+) -> (?:(?:custom|atlas)|key) ([^\s:]+)")
+
+
+ENGINE = "(the engine's own)"
+ENGINE_PICKS = os.path.join(HERE, "tests", "engine_picks")
 
 
 def _transliterated(name):
@@ -34,27 +39,48 @@ def ingame_picks(log):
                 picks.setdefault(m[1], [None, None])[1] = m[2]
     return picks
 
+def recorded(mark):
+    """The picks of an earlier capture, as ingame_picks gives them."""
+    with open(os.path.join(ENGINE_PICKS, mark + ".tsv"), encoding="utf-8") as f:
+        rows = [line.rstrip("\n").split("\t") for line in f][1:]
+    return {tag: [flag or None, name or None] for tag, flag, name in rows}
+
+def record(seen, mark):
+    living = sim.history_ctx_at("ENG", golden.DATES[mark])["existing_tags"]
+    with open(os.path.join(ENGINE_PICKS, mark + ".tsv"), "w", encoding="utf-8") as f:
+        f.write("tag\tflag_file\tname\n")  # no name: the engine's own
+        f.writelines("\t".join((tag, *(pick or "" for pick in seen[tag]))) + "\n" for tag in sorted(living & set(seen)))
+
+def waivers():
+    """(bookmark, tag, "flag" or "name") -> why the game may differ."""
+    with open(os.path.join(HERE, "tools", "engine_waivers.tsv"), encoding="utf-8") as f:
+        rows = [line.rstrip("\n").split("\t") for line in f][1:]
+    return {(mark, tag, what): cause for mark, tag, what, cause in rows}
+
 def differences(seen, mark):
-    """[(tag, "flag" or "name", simulator, game)]; the log leaves out a flag
-    or name that the engine itself decides."""
-    out, shipped = [], sim.flag_manifest()
+    """[(tag, "flag" or "name", simulator, game)] for the countries in the log.
+    The shim logs no name when it leaves the engine's own: the plain one."""
+    out = []
     for tag in sorted(set(seen) & sim.history_ctx_at("ENG", golden.DATES[mark])["existing_tags"]):
-        flag, name = golden.picks_at(tag, mark)
+        ctx = sim.history_ctx_at(tag, golden.DATES[mark])
+        flag, name = sim.flag_file(tag, ctx), sim.name_of(tag, ctx)
         got_flag, got_name = seen[tag]
-        if got_flag and shipped.get(got_flag, got_flag) != shipped.get(flag, flag):
-            out.append((tag, "flag", flag, got_flag))
-        if got_name and got_name != _transliterated(name):
-            out.append((tag, "name", name, got_name))
+        if got_flag != flag:
+            out.append((tag, "flag", flag, got_flag or ENGINE))
+        if got_name != _transliterated(name.full) and (got_name or name.full != name.base):
+            out.append((tag, "name", name.full, got_name or ENGINE))
     return out
 
 def main():
-    args = [a for a in sys.argv[1:] if a not in golden.DATES]
+    args = [a for a in sys.argv[1:] if a not in golden.DATES and a != "--write"]
     mark = next((a for a in sys.argv[1:] if a in golden.DATES), golden.BOOKMARKS[0][0])
     seen = ingame_picks(args[0] if args else os.path.expanduser("~/dynname_core.log"))
-    living = sim.history_ctx_at("ENG", golden.DATES[mark])["existing_tags"]
+    living, known = sim.history_ctx_at("ENG", golden.DATES[mark])["existing_tags"], waivers()
+    if "--write" in sys.argv:
+        record(seen, mark)
     differing = differences(seen, mark)
     for tag, what, simulated, game in differing:
-        print(f"{tag} {what}: simulator {simulated!r}, game {game!r}")
+        print(f"{mark} {tag} {what}: simulator {simulated!r}, game {game!r}", known.get((mark, tag, what), ""))
     print(f"{mark}: {len(living & set(seen))} of {len(living)} living countries in the log, {len(differing)} differ")
     return bool(differing or not seen)
 

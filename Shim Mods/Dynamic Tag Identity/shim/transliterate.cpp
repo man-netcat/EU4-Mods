@@ -45,15 +45,16 @@ std::string Transliterate::apply(const std::string& in) {
         if ((c & 0xe0) == 0xc0) { cp = c & 0x1f; len = 2; }
         else if ((c & 0xf0) == 0xe0) { cp = c & 0x0f; len = 3; }
         else if ((c & 0xf8) == 0xf0) { cp = c & 0x07; len = 4; }
-        else { ++i; continue; } // stray continuation byte: drop
-        if (i + len > in.size()) break;
+        // Not UTF-8: a name that the engine has converted already ("M\xfcnster").
+        else { out.push_back(in[i]); ++i; continue; }
+        if (i + len > in.size()) { out.push_back(in[i]); ++i; continue; }
         bool okUtf8 = true;
         for (size_t k = 1; k < len; ++k) {
             unsigned char cc = (unsigned char)in[i + k];
             if ((cc & 0xc0) != 0x80) { okUtf8 = false; break; }
             cp = (cp << 6) | (cc & 0x3f);
         }
-        if (!okUtf8) { ++i; continue; }
+        if (!okUtf8) { out.push_back(in[i]); ++i; continue; }
         i += len;
         // EU4 strings are latin-1 internally (bitmap font glyph ids are
         // single bytes): emit codepoints <= 0xFF as ONE latin-1 byte,

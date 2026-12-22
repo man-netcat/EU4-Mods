@@ -79,6 +79,24 @@ inline constexpr size_t OFF_COUNTRY_RANK         = 0x2838; // government rank fi
 inline constexpr size_t OFF_DB_COUNTRIES         = 0xf8;   // CCountry** array
 inline constexpr size_t OFF_DB_COUNTRYCOUNT      = 0xe0;   // int (compared against sign-extended tag index)
 
+// Starting a bookmark without a mouse (capture/driver.cpp only)
+inline constexpr uintptr_t ADDR_FrontEndVtable   = 0x275cfa8; // vtable for CFrontEnd
+inline constexpr uintptr_t ADDR_FrontEndIdle     = 0x1c54670; // CFrontEnd::Idle(bool)
+inline constexpr uintptr_t ADDR_InGameVtable     = 0x26619e8; // vtable for CInGameIdler
+inline constexpr uintptr_t ADDR_InGameIdle       = 0x147b644; // CInGameIdler::Idle(bool)
+inline constexpr uintptr_t ADDR_OpenSinglePlayer = 0x1c5b648; // CFrontEnd::OpenSinglePlayer()
+inline constexpr uintptr_t ADDR_DateFromString   = 0x1378d94; // CEU3Date::CEU3Date(CString const&)
+inline constexpr uintptr_t ADDR_SetupChangeDate  = 0x1c80fc2; // CGameSetup::ChangeDate(CEU3Date)
+inline constexpr uintptr_t ADDR_SetupSelectCountry = 0x1c8bb6c; // CGameSetup::SelectCountry(CCountryTag const&, bool)
+inline constexpr uintptr_t ADDR_SetupDoStart     = 0x1c8bcda; // CGameSetup::DoStart(), as for g_AutoStartTag
+inline constexpr uintptr_t ADDR_Autosave         = 0x1287008; // EU4SaveGameHelper::Autosave()
+inline constexpr size_t OFF_FRONTEND_VIEW        = 0x8e8;  // CFrontEndView::EViewState shown
+inline constexpr size_t OFF_FRONTEND_VIEWS       = 0x8d0;  // its views
+inline constexpr size_t OFF_VIEWS_SETUP          = 0x18;   // the lobby among them
+inline constexpr size_t OFF_SETUP_AS_VIEW        = 0x20;   // CFrontEndView inside CGameSetup
+inline constexpr size_t OFF_SETUP_DATE           = 0x2c8;  // CEU3Date shown in the lobby
+inline constexpr int FRONTEND_VIEW_LOBBY         = 3;
+
 // A live CCountry's own tag (CCountryTag at OFF_COUNTRY_TAGWORD).
 inline TagObj tagOf(const void* country) {
     TagObj t;

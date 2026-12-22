@@ -862,7 +862,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CPH', self.defs)
 
     def test_COB_1444_start(self):
-        self.assertEqual(self.picks.get('COB'), ('CBR', 'County of Coburg'))
+        self.assertEqual(self.picks.get('COB'), ('CBR', 'County of Saxe-Coburg'))
         self.assertIn('CBR', self.defs)
 
     def test_COC_1444_start(self):
@@ -1199,7 +1199,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('FBG', self.defs)
 
     def test_FRC_1444_start(self):
-        self.assertEqual(self.picks.get('FRC'), ('FCB', 'County of Franche-Comté'))
+        self.assertEqual(self.picks.get('FRC'), ('FCB', 'County Palatine of Franche-Comté'))
         self.assertIn('FCB', self.defs)
 
     def test_FRE_1444_start(self):
@@ -1314,7 +1314,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GTH', self.defs)
 
     def test_GOR_1444_start(self):
-        self.assertEqual(self.picks.get('GOR'), ('GOR', 'Princedom of Görz'))
+        self.assertEqual(self.picks.get('GOR'), ('GOR', 'County of Görz'))
         self.assertIn('GOR', self.defs)
 
     def test_GOS_1444_start(self):
@@ -1343,7 +1343,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GRK', self.defs)
 
     def test_GRL_1444_start(self):
-        self.assertEqual(self.picks.get('GRL'), ('GRL', 'Duchy of Greenland'))
+        self.assertEqual(self.picks.get('GRL'), ('GRL', 'Earldom of Greenland'))
         self.assertIn('GRL', self.defs)
 
     def test_GRM_1444_start(self):
@@ -1355,7 +1355,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('GRO', self.defs)
 
     def test_GTN_1444_start(self):
-        self.assertEqual(self.picks.get('GTN'), ('GGN', 'County of Göttingen'))
+        self.assertEqual(self.picks.get('GTN'), ('GGN', 'Principality of Göttingen'))
         self.assertIn('GGN', self.defs)
 
     def test_GUA_1444_start(self):
@@ -1982,7 +1982,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('KRM', self.defs)
 
     def test_KRN_1444_start(self):
-        self.assertEqual(self.picks.get('KRN'), ('CAR', 'Princedom of Carniola'))
+        self.assertEqual(self.picks.get('KRN'), ('CAR', 'Duchy of Carniola'))
         self.assertIn('CAR', self.defs)
 
     def test_KRW_1444_start(self):
@@ -2023,7 +2023,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('KTB', self.defs)
 
     def test_KTN_1444_start(self):
-        self.assertEqual(self.picks.get('KTN'), ('CRH', 'County of Carinthia'))
+        self.assertEqual(self.picks.get('KTN'), ('CRH', 'Duchy of Carinthia'))
         self.assertIn('CRH', self.defs)
 
     def test_KTS_1444_start(self):
@@ -2359,7 +2359,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('MED', self.defs)
 
     def test_MEI_1444_start(self):
-        self.assertEqual(self.picks.get('MEI'), ('MEI', 'County of Meissen'))
+        self.assertEqual(self.picks.get('MEI'), ('MEI', 'County of Saxe-Meissen'))
         self.assertIn('MEI', self.defs)
 
     def test_MEM_1444_start(self):
@@ -2457,7 +2457,7 @@ class TestEveryTag1444Start(unittest.TestCase):
 
     def test_MKL_1444_start(self):
         # Plain at start: EU5 setup county (virtual rank 0).
-        self.assertEqual(self.picks.get("MKL"), ('MKL', 'County of Mecklenburg'))
+        self.assertEqual(self.picks.get("MKL"), ('MKL', 'County of Mecklenburg-Schwerin'))
         self.assertIn('MKL', self.defs)
 
     def test_MKP_1444_start(self):
@@ -2742,7 +2742,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('NKO', self.defs)
 
     def test_NMB_1444_start(self):
-        self.assertEqual(self.picks.get('NMB'), ('NMK', 'County of Neumarkt'))
+        self.assertEqual(self.picks.get('NMB'), ('NMK', 'County Palatine of Neumarkt'))
         self.assertIn('NMK', self.defs)
 
     def test_NNG_1444_start(self):
@@ -2892,7 +2892,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('OPL', self.defs)
 
     def test_ORA_1444_start(self):
-        self.assertEqual(self.picks.get('ORA'), ('ORA', 'Duchy of Orange'))
+        self.assertEqual(self.picks.get('ORA'), ('ORA', 'Principality of Orange'))
         self.assertIn('ORA', self.defs)
 
     def test_ORD_1444_start(self):
@@ -2904,7 +2904,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ORI', self.defs)
 
     def test_ORK_1444_start(self):
-        self.assertEqual(self.picks.get('ORK'), ('ORK', 'Duchy of Orkney'))
+        self.assertEqual(self.picks.get('ORK'), ('ORK', 'Earldom of Orkney'))
         self.assertIn('ORK', self.defs)
 
     def test_ORL_1444_start(self):
@@ -3348,7 +3348,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('SAV', self.defs)
 
     def test_SAX_1444_start(self):
-        self.assertEqual(self.picks.get('SAX'), ('SAX', 'Electorate of Saxony'))
+        self.assertEqual(self.picks.get('SAX'), ('SAX', 'Electorate of Saxe-Wittenberg'))
         self.assertIn('SAX', self.defs)
 
     def test_SBA_1444_start(self):
@@ -4008,7 +4008,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('VRD', self.defs)
 
     def test_VID_1444_start(self):
-        self.assertEqual(self.picks.get('VID'), ('VID', 'Princedom of Vidin'))
+        self.assertEqual(self.picks.get('VID'), ('VID', 'Tsardom of Vidin'))
         self.assertIn('VID', self.defs)
 
     def test_VIE_1444_start(self):
@@ -4273,7 +4273,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ZUR', self.defs)
 
     def test_ZWE_1444_start(self):
-        self.assertEqual(self.picks.get('ZWE'), ('ZWE', 'County of Zweibrücken'))
+        self.assertEqual(self.picks.get('ZWE'), ('ZWE', 'County Palatine of Zweibrücken'))
         self.assertIn('ZWE', self.defs)
 
     def test_ZZZ_1444_start(self):
