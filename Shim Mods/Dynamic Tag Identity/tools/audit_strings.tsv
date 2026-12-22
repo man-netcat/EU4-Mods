@@ -370,7 +370,7 @@ HAU	Hausa	Hausa	rank_kingdom_muslim	Sultanate	country_name_construction_sultanat
 KBO	Kanem	Kanem	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kanem	hist
 LOA	Loango	Loango	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Loango	hist
 OYO	Oyo	Oyo	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Oyo	hist
-SOF	Segu	Seguian	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Segu	hist
+SOF	Bambara	Bambaran	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Bambara	hist
 SOK	Sokoto	Sokototian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Sokoto	hist
 JOL	Jolof	Jolof	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Jolof	hist
 SFA	Sofala	Sofalan	rank_duchy_muslim	Malikate	country_name_construction_sultanate	Malikate of Sofala	hist
@@ -413,7 +413,7 @@ HDY	Hadiya	Hadiya	rank_duchy_muslim	Emirate	country_name_construction_sultanate	
 SOA	Shewa	Shewan	rank_empire	Empire	country_name_construction_prefix_adjective_rank	Shewan Empire	hist
 JJI	Janjiro	Janjiroan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Janjiro	hist
 ABB	Dongola	Dongolan	rank_duchy_muslim	Malikate	country_name_construction_sultanate	Malikate of Dongola	hist
-TYO	Tyo	Tyoan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Tyo	hist
+TYO	Bateke	Bateke	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Bateke	hist
 SYO	Soyo	Soyan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Soyo	hist
 KSJ	Kasanje	Kasanjean	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Kasanje	hist
 LUB	Luba	Luba	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Luba	hist
@@ -436,7 +436,7 @@ MRA	Maravi	Maravian	rank_kingdom	Tribal Kingdom	country_name_construction_prefix
 LDU	Lundu	Lundu	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Lundu	hist
 TBK	Tumbuka	Tumbukan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Tumbuka	hist
 MKU	Makua	Makuan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Makua	hist
-RZW	Butua	Butuan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Butua	hist
+RZW	Kalanga	Kalanga	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Kalanga	hist
 MIR	Imerina	Imerinan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Imerina	hist
 SKA	Sakalava	Sakalavan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Sakalava	hist
 BTS	Betsimisaraka	Betsimisarakan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Betsimisaraka	hist
@@ -458,7 +458,7 @@ AMA	Amago	Amago	rank_japanese_daimyo	Domain	country_name_construction_domain_of_
 ASA	Asakura	Asakura	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Asakura	hist
 CSK	Chōsokabe	Chōsokabe	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Chōsokabe	hist
 DTE	Date	Date	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Date	hist
-HJO	Hojo	Hojo	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Hojo	hist
+HJO	Later Hōjō	Hōjō	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Later Hōjō	hist
 HSK	Hosokawa	Hosokawa	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Hosokawa	hist
 HTK	Hatakeyama	Hatakeyama	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Hatakeyama	hist
 IKE	Ikeda	Ikeda	rank_japanese_daimyo	Domain	country_name_construction_domain_of_the	Domain of the Ikeda	hist
@@ -572,7 +572,7 @@ MUG	Mughal	Mughal	rank_empire	Empire	country_name_construction_prefix_adjective_
 MYS	Mysore	Mysori	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Mysore	hist
 VIJ	Vijayanagar	Vijayanagari	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Vijayanagar	hist
 AHM	Ahmednagar	Ahmednagari	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Ahmednagar	hist
-ASS	Assam	Assamese	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Assam	hist
+ASS	Ahom	Ahom	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Ahom	hist
 GUJ	Gujarat	Gujarati	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Gujarat	hist
 JNP	Jaunpur	Jaunpuri	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Jaunpur	hist
 MAD	Madurai	Madurain	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Madurai	hist
@@ -623,7 +623,7 @@ CHD	Chanda	Chandan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_
 NGP	Khokhra	Khokhra	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Khokhra	hist
 JAJ	Habsan	Habsani	rank_duchy_muslim	Nawabate	country_name_construction_sultanate	Nawabate of Habsan	hist
 TRT	Tirhuti	Oiniwar	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Tirhuti	hist
-CMP	Rewa Kantha	Rewa Kanthi	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Rewa Kantha	hist
+CMP	Champaner	Champaneri	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Champaner	hist
 BGA	Baglana	Baglanan	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Baglana	hist
 TPR	Twipra	Twipra	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Twipra	hist
 SDY	Sadiya	Sadiyan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Sadiya	hist
@@ -638,7 +638,7 @@ PTL	Palitana	Palitanan	rank_duchy	Princedom	country_name_construction_prefix_ran
 NVR	Navanagar	Navanagari	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Navanagar	hist
 RJK	Rajkot	Rajkoti	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Rajkot	hist
 JGD	Junagarh	Junagarhi	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Junagarh	hist
-PRB	Porbandar	Porbandari	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Porbandar	hist
+PRB	Bhanvad	Bhanvadi	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Bhanvad	hist
 PAN	Kalinjar	Kalinjari	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Kalinjar	hist
 KLP	Kalpi	Kalpi	rank_duchy_muslim	Nawabate	country_name_construction_sultanate	Nawabate of Kalpi	hist
 SBP	Sambalpur	Sambalpuri	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Sambalpur	hist
@@ -648,7 +648,7 @@ KLH	Kalahandi	Kalahandian	rank_duchy	Chiefdom	country_name_construction_prefix_r
 KJH	Keonjhar	Keonjhari	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Keonjhar	hist
 PRD	Parlakhimidi	Parlakhimidi	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Parlakhimidi	hist
 JPR	Nandapur	Nandapuri	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Nandapur	hist
-SRG	Surguja	Surgujan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Surguja	hist
+SRG	Raksel	Raksel	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Raksel	hist
 KND	Kandy	Kandyan	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Kandy	hist
 TLG	Telingana	Telinganan	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Telingana	hist
 KLT	Kolathunadu	Kolathunaduan	rank_duchy	Princedom	country_name_construction_prefix_rank_of_name	Princedom of Kolathunadu	hist
@@ -691,14 +691,14 @@ NAH	Navajo	Navajo	rank_duchy	Tribe	country_name_construction_name_tribe	Navajo T
 OJI	Ojibwe	Ojibwe	rank_duchy	Tribe	country_name_construction_name_tribe	Ojibwe Tribe	hist
 OSA	Osaki	Osaki	rank_duchy	Tribe	country_name_construction_name_tribe	Osaki Tribe	hist
 OTT	Ottawa	Ottawa	rank_duchy	Tribe	country_name_construction_name_tribe	Ottawa Tribe	hist
-PAW	Pawnee	Pawnee	rank_duchy	Tribe	country_name_construction_name_tribe	Pawnee Tribe	hist
+PAW	Tsawi	Tsawi	rank_duchy	Tribe	country_name_construction_name_tribe	Tsawi Tribe	hist
 PEQ	Pequot	Pequot	rank_duchy	Tribe	country_name_construction_name_tribe	Pequot Tribe	hist
 PIM	Akimel O'odham	Akimel O'odham	rank_duchy	Tribe	country_name_construction_name_tribe	Akimel O'odham Tribe	hist
 POT	Bodewadomik	Bodewadomik	rank_duchy	Tribe	country_name_construction_name_tribe	Bodewadomik Tribe	hist
 POW	Powhatan	Powhatan	rank_duchy	Tribe	country_name_construction_name_tribe	Powhatan Tribe	hist
 PUE	Pueblo	Puebloans	rank_duchy	Tribe	country_name_construction_name_tribe	Pueblo Tribe	hist
 SHO	Shoshone	Shoshone	rank_duchy	Tribe	country_name_construction_name_tribe	Shoshone Tribe	hist
-SIO	Sioux	Sioux	rank_duchy	Tribe	country_name_construction_name_tribe	Sioux Tribe	hist
+SIO	Bdewekhantunwan	Bdewekhantunwan	rank_duchy	Tribe	country_name_construction_name_tribe	Bdewekhantunwan Tribe	hist
 SUS	Susquehannock	Susquehannock	rank_duchy	Tribe	country_name_construction_name_tribe	Susquehannock Tribe	hist
 WCR	Cree	Cree	rank_duchy	Tribe	country_name_construction_name_tribe	Cree Tribe	hist
 AIR	Kel Aïr	Kel Aïr	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Kel Aïr	hist
@@ -735,7 +735,7 @@ KAL	Kale	Kale	rank_kingdom	Mong	country_name_construction_state_of_name	State of
 HSI	Hsipaw	Hsipaw	rank_kingdom	Mong	country_name_construction_name_state	Hsipaw State	hist
 BPR	Prome	Prome	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Prome	hist
 CHU	Chukchi	Chukchi	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Chukchi	hist
-HOD	Khodynt	Khodyntian	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Khodynt	hist
+HOD	Yukaghir	Yukaghir	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Yukaghir	hist
 CHV	Chavchuveny	Chavchuvenian	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Chavchuveny	hist
 KMC	Kamchadals	Kamchadese	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of Kamchadals	hist
 BRT	Buryats	Buryat	rank_duchy	Tribe	country_name_construction_prefix_rank_of_name	Tribe of the Buryats	hist
@@ -753,7 +753,7 @@ TAR	Purépecha	Purépechan	rank_kingdom	Altepetl Federation	country_name_constru
 TLA	Tlapanec	Tlapanecan	rank_kingdom	Altepetl Federation	country_name_construction_prefix_rank_of_name	Altepetl Federation of Tlapanec	hist
 TLX	Tlaxcallan	Tlaxcallan	rank_kingdom_republic	Republic	country_name_construction_prefix_rank_of_name	Grand Republic of Tlaxcallan	hist
 TOT	Totonac	Totonac	rank_kingdom	Altepetl Federation	country_name_construction_prefix_rank_of_name	Altepetl Federation of Totonac	hist
-WIC	Wichita	Wichita	rank_duchy	Tribe	country_name_construction_name_tribe	Wichita Tribe	hist
+WIC	Kitikiti'sh	Kitikiti'sh	rank_duchy	Tribe	country_name_construction_name_tribe	Kitikiti'sh Tribe	hist
 XIU	Tutul-Xiu	Tutul-Xiu	rank_kingdom	Kuchkabal	country_name_construction_prefix_rank_of_name	Kuchkabal of Tutul-Xiu	hist
 BLM	Blambangan	Blambangan	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Blambangan	hist
 BTN	Buton	Buton	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Buton	hist
@@ -765,7 +765,7 @@ PSA	Pasai	Pasai	rank_kingdom_muslim	Sultanate	country_name_construction_sultanat
 SAK	Siak	Siakian	rank_kingdom_muslim	Sultanate	country_name_construction_sultanate	Sultanate of Siak	hist
 SUN	Sunda	Sundanese	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Sunda	hist
 KUT	Kutai Kartanegara	Kutai Kartanegara	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Kutai Kartanegara	hist
-BNJ	Banjar	Banjari	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Banjar	hist
+BNJ	Kuripan	Kuripan	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Kuripan	hist
 LFA	Lanfang	Lanfang	rank_kingdom_republic	Republic	country_name_construction_prefix_rank_of_name	Grand Republic of Lanfang	hist
 LNO	Lanao	Lanao	rank_kingdom_republic	Grand Barangay	country_name_construction_sultanate	Grand Barangay of Lanao	hist
 LUW	Luwu	Luwu	rank_duchy	Duchy	country_name_construction_prefix_rank_of_name	Duchy of Luwu	hist
@@ -783,12 +783,12 @@ CCQ	Calchaqui	Calchaqui	rank_kingdom	Tribal Kingdom	country_name_construction_pr
 MPC	Mapuche	Mapuche	rank_duchy	Tribe	country_name_construction_name_tribe	Mapuche Tribe	hist
 MCA	Muisca	Muiscan	rank_kingdom_psihipqua	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Muisca	hist
 QTO	Quito	Quitean	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Quito	hist
-CJA	Cajamarca	Cajamarcan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Cajamarca	hist
+CJA	Cuismancu	Cuismancu	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Cuismancu	hist
 HJA	Huaylas	Huaylas	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Huaylas	hist
 PTG	Potiguara	Potiguara	rank_duchy	Tribe	country_name_construction_name_tribe	Potiguara Tribe	hist
 TPQ	Tupiniquim	Tupiniquim	rank_duchy	Tribe	country_name_construction_name_tribe	Tupiniquim Tribe	hist
 TPA	Tupinamba	Tupinamba	rank_duchy	Tribe	country_name_construction_name_tribe	Tupinamba Tribe	hist
-TUA	Tapuia	Tapuian	rank_duchy	Tribe	country_name_construction_name_tribe	Tapuia Tribe	hist
+TUA	Aimoré	Aimoré	rank_duchy	Tribe	country_name_construction_name_tribe	Aimoré Tribe	hist
 GUA	Guarani	Guarani	rank_duchy	Tribe	country_name_construction_name_tribe	Guarani Tribe	hist
 CUA	Charrua	Charrua	rank_duchy	Tribe	country_name_construction_name_tribe	Charrua Tribe	hist
 WKA	Wanka	Wanka	rank_kingdom	Kingdom	country_name_construction_prefix_rank_of_name	Kingdom of Wanka	hist
@@ -895,14 +895,14 @@ WRU	Wurundjeri	Wurundjeri	rank_duchy	Tribe	country_name_construction_name_tribe	
 NOO	Nyoongah	Nyoongah	rank_duchy	Tribe	country_name_construction_name_tribe	Nyoongah Tribe	hist
 MLG	Malgana	Malgana	rank_duchy	Tribe	country_name_construction_name_tribe	Malgana Tribe	hist
 AOT	Aotearoa	Aotearoan	rank_kingdom_maori	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Aotearoa	hist
-MAA	Ngati Awa	Ngati Awa	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngati Awa	hist
+MAA	Ngāi Tūhoe	Ngāi Tūhoe	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngāi Tūhoe	hist
 TAN	Tainui	Tainui	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Tainui	hist
 TAK	Ngāti Kahungunu	Ngāti Kahungunu	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngāti Kahungunu	hist
 TNK	Ngati Toa	Ngati Toa	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngati Toa	hist
 TEA	Te Arawa	Arawan	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Te Arawa	hist
 TTT	Ngapuhi	Ngapuhi	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Ngapuhi	hist
 WAI	Waitaha	Waitaha	rank_duchy	Chiefdom	country_name_construction_prefix_rank_of_name	Chiefdom of Waitaha	hist
-UHW	Hawai'i	Hawaiian	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Hawai'i	hist
+UHW	Hawaii	Hawaiian	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Hawaii	hist
 HAW	Hawaiʻi Nui	Hiloan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Hawaiʻi Nui	hist
 MAU	Maui	Mauin	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Maui	hist
 OAH	Oʻahu	Oʻahuan	rank_kingdom	Tribal Kingdom	country_name_construction_prefix_rank_of_name	Tribal Kingdom of Oʻahu	hist
@@ -930,7 +930,7 @@ QUI	Quizquiz	Quizquiz	rank_duchy	Tribe	country_name_construction_name_tribe	Quiz
 CCA	Chisca	Chisca	rank_duchy	Tribe	country_name_construction_name_tribe	Chisca Tribe	hist
 ATA	Atahachi	Atahachi	rank_duchy	Tribe	country_name_construction_name_tribe	Atahachi Tribe	hist
 KSI	Kasihta	Kasihta	rank_duchy	Tribe	country_name_construction_name_tribe	Kasihta Tribe	hist
-OEO	Oneota	Oneota	rank_duchy	Tribe	country_name_construction_name_tribe	Oneota Tribe	hist
+OEO	Baxoje	Baxoje	rank_duchy	Tribe	country_name_construction_name_tribe	Baxoje Tribe	hist
 ANL	Anilco	Anilco	rank_duchy	Tribe	country_name_construction_name_tribe	Anilco Tribe	hist
 NTC	Nashit'ush	Nashit'ush	rank_duchy	Tribe	country_name_construction_name_tribe	Nashit'ush Tribe	hist
 HNI	Hasinai	Hasinai	rank_duchy	Tribe	country_name_construction_name_tribe	Hasinai Tribe	hist
@@ -964,7 +964,7 @@ HWK	Hathawekela	Hathawekela	rank_duchy	Tribe	country_name_construction_name_trib
 CLG	Chalahgawtha	Chalahwgawtha	rank_duchy	Tribe	country_name_construction_name_tribe	Chalahgawtha Tribe	hist
 KSP	Kispoko	Kispoko	rank_duchy	Tribe	country_name_construction_name_tribe	Kispoko Tribe	hist
 MSG	Missisage	Missisage	rank_duchy	Tribe	country_name_construction_name_tribe	Missisage Tribe	hist
-WCY	Wichiyena	Wichiyena	rank_duchy	Tribe	country_name_construction_name_tribe	Wichiyena Tribe	hist
+WCY	Ithanktunwanna	Ithanktunwanna	rank_duchy	Tribe	country_name_construction_name_tribe	Ithanktunwanna Tribe	hist
 LAK	Lakota	Lakota	rank_duchy	Tribe	country_name_construction_name_tribe	Lakota Tribe	hist
 INN	Innu	Innu	rank_duchy	Tribe	country_name_construction_name_tribe	Innu Tribe	hist
 WAM	Wopanaak	Wopanaak	rank_duchy	Tribe	country_name_construction_name_tribe	Wopanaak Tribe	hist
