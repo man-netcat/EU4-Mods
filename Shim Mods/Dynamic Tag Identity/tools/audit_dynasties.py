@@ -26,6 +26,7 @@ Run from mod root: python3 tools/audit_dynasties.py
 """
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import polish_kings
 from eu4_data import EU4_GAME, culture_dynasties
 from eu5_data import EU5_GAME, EU5_MOD
 from eu5_vocabulary import DYNASTY_MAP
@@ -123,8 +124,7 @@ def main():
 
     ref = set()
     roots = [f"{EU5_GAME}/main_menu/common", f"{EU5_GAME}/in_game/common",
-             f"{EU5_MOD}/main_menu/common", f"{EU5_MOD}/in_game/common",
-             f"{HERE}/tools/eu4_only_flags/common"]
+             f"{EU5_MOD}/main_menu/common", f"{EU5_MOD}/in_game/common"]
     for root in roots:
         for p in glob.glob(root + "/**/*.txt", recursive=True):
             if any(k in p for k in ("scripted_triggers", "flag_definitions", "customizable_localization")):
@@ -133,6 +133,7 @@ def main():
                 except OSError:
                     continue
                 ref.update(re.findall(r"dynasty:([a-z0-9_]+)", t))
+    ref.update(re.findall(r"dynasty:([a-z0-9_]+)", polish_kings.scripts()[polish_kings.TRIGGERS]))
 
     rows = []
     bad = 0

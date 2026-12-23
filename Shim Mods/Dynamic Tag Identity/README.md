@@ -142,7 +142,7 @@ Regenerate after a change to a tool, the index or EU5-1444:
 
 ```sh
 python3 tools/make_setup_ranks.py && python3 tools/make_eu4_ranks.py
-python3 tools/make_polish_kings.py && python3 tools/port_eu5_flags.py && python3 tools/build_flag_tgas.py
+python3 tools/port_eu5_flags.py && python3 tools/build_flag_tgas.py
 python3 tools/make_eu5_base_names.py && python3 tools/port_eu5_names.py
 python3 tools/check_generated.py && python3 tools/golden.py
 ```
@@ -155,12 +155,13 @@ python3 tools/check_generated.py && python3 tools/golden.py
   a country of its own (Bharat, Eranshahr) is left to that country. The porter stops when two countries need the same file.
 - Poland and the Commonwealth show the arms of an elected king on a shield in
   the middle (`PLC_bohemia_king_vasa`): the land decides the quarters, the
-  dynasty the shield. The houses are listed in `make_polish_kings.py`; a new
-  one needs a row there and its EU4 spelling in `EU4_DYNASTIES`
-  (`eu5_vocabulary.py`). EU5-1444 does not have these flags: the script writes
-  them to `tools/eu4_only_flags/` in EU5's format, where the porter and the
-  renderer find them. Families without arms in
-  EU5, Jagiellon and Piast keep the usual flag, and so does an absolute monarchy.
+  dynasty the shield. Only this mod has these flags. `polish_kings.py` makes
+  them up from the Commonwealth's list in EU5-1444, so a new land flag there
+  gets its kings by itself. A new house needs a row there and its EU4 spelling
+  in `EU4_DYNASTIES` (`eu5_vocabulary.py`). Families without arms in EU5,
+  Jagiellon and Piast keep the usual flag, and so does an absolute monarchy.
+- A flag whose image is missing in EU5 and EU5-1444 is left out until it is
+  there; `port_report.txt` names the image.
 - A country without scripted arms gets the kind of flag that EU5's template
   lists choose for its culture, religion and government. The exact charge is
   random in EU5 and fixed by the tag here.
@@ -242,7 +243,7 @@ square flag cells).
 | Game data | `eu4_data.py`, `eu5_data.py`, `localisation.py`, `places.py`, `parse_eu5.py`, `modpaths.py` |
 | EU5 conditions to EU4 | `trigger_translator.py`, `eu5_vocabulary.py`, `shared_triggers.py` |
 | Names | `port_eu5_names.py`, `name_sources.py`, `name_entries.py`, `name_rules.py`, `conditional_names.py`, `name_loc.py`, `name_blocks.py`, `make_eu5_base_names.py` |
-| Flags | `make_polish_kings.py` (elected kings), `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
+| Flags | `polish_kings.py` (elected kings), `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
 | Ranks, read by the shim | `make_setup_ranks.py`, `make_eu4_ranks.py` (from a `DYN_RANK_DUMP` log) |
 | Simulator | `eu4_state.py` (history files), `trigger_eval.py` (conditions), `simulator.py` (the shim's steps) |
 | Checks | `check_generated.py`, `golden.py`, `verify_names.py`, `audit_all_tags.py`, `audit_dynasties.py`, `capture_engine_log.sh`, `verify_all_tags.py` (against the game), `uncertain_picks.py` |

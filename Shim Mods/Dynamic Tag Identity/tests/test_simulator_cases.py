@@ -79,7 +79,21 @@ class TestConditionalPicks(unittest.TestCase):
                 self.assertEqual(self.pick("PLC", dynasty=dynasty, owns=bohemia)[0], "PLC_bohemia")
         # An absolute monarchy has its own flag, whoever is king.
         self.assertEqual(self.pick("PLC", dynasty="Vasa", owns=bohemia, year=1700, gov="monarchy",
-                                   add_reform="absolutist_france_reform")[0], "PLC_coa")
+                                   add_reform="absolutist_france_reform")[0], "PLC_bohemia_coa")
+
+    def test_late_commonwealth(self):
+        """The flags of later ages: a king keeps his arms, a republic has none."""
+        bohemia, ruthenia = {266}, {280, 279, 258}
+        late = {"year": 1700, "gov": "monarchy"}
+        self.assertEqual(self.pick("PLC", dynasty="Jagiellon", owns=set(), **late)[0], "PLC_coa")
+        self.assertEqual(self.pick("PLC", dynasty="Jagiellon", owns=bohemia, **late)[0], "PLC_bohemia_coa")
+        self.assertEqual(self.pick("PLC", dynasty="von Wettin", owns=bohemia, **late)[0], "PLC_bohemia_king_wettin")
+        self.assertEqual(self.pick("PLC", dynasty="von Wettin", owns=bohemia, year=1700, gov="republic")[0],
+                         "PLC_R_bohemia_coa")
+        # Owning Kiev is normal in EU4; as a subject it joins the arms.
+        self.assertEqual(self.pick("PLC", dynasty="Jagiellon", owns=ruthenia, **late)[0], "PLC_coa")
+        self.assertEqual(self.pick("PLC", dynasty="Jagiellon", owns=set(), subject_tag="KIE", subject_owns={280},
+                                   **late)[0], "PLC_ruthenia_coa_early")
 
     def test_commonwealth_puts_first_what_it_was(self):
         kiev = {"subject_tag": "KIE", "subject_owns": {280}}

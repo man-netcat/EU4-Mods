@@ -267,7 +267,10 @@ def _map_triggers(text, fn):
         new = fn(old)
         if new == old:
             continue
-        indent = re.search(r"[ \t]*$", text[:b]).group()
+        start = b
+        while text[start - 1] in " \t":
+            start -= 1
+        indent = text[start:b]
         out += [text[last:a], "\n", "".join(f"{indent}{fmt(c)}\n" for c in new), indent]
         last = b
     return "".join(out) + text[last:]

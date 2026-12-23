@@ -4,6 +4,7 @@ import ast, colorsys, functools, glob, operator, os, re
 import numpy as np
 
 import modpaths
+import polish_kings
 from parse_eu5 import Parser, blocks, read, tokenize
 
 VANILLA, MOD = modpaths.eu5_main_menu(), modpaths.eu5_1444_main_menu()
@@ -27,8 +28,8 @@ def numbers(v):
 
 # ---------------- reading ----------------
 def files(folder):
-    """The scripts of a folder below main_menu/common: EU5, EU5-1444, our own."""
-    return [path for root in (VANILLA, MOD, modpaths.eu4_only_flags()) for path in sorted(glob.glob(f"{root}/common/{folder}/*.txt"))]
+    """The scripts of a folder below main_menu/common, EU5-1444 last."""
+    return [path for root in (VANILLA, MOD) for path in sorted(glob.glob(f"{root}/common/{folder}/*.txt"))]
 
 # ---------------- variables ----------------
 OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
@@ -68,13 +69,14 @@ def parse_body(body, variables):
 # ---------------- definitions ----------------
 @functools.cache
 def load_defs():
-    """coa -> (body, variables of its file, "vanilla" or "1444")"""
+    """coa -> (body, variables of its file, "vanilla", "1444" or "own")"""
     out = {}
     for path in files("coat_of_arms/coat_of_arms"):
         text = read(path)
         variables = variables_of(text)
         origin = "1444" if path.startswith(MOD) else "vanilla"
         out.update((name, (body, variables, origin)) for name, body in blocks(text))
+    out.update((name, (body, {}, "own")) for name, body in blocks(polish_kings.scripts()[polish_kings.COATS]))
     # Flag lists sometimes spell a coa with other capitals. Exact matches win,
     # and an ambiguous spelling stays unknown.
     folded = {}
@@ -145,3 +147,12 @@ def color_slots(coa):
 def gfx_roots():
     dlc = sorted(glob.glob(f"{modpaths.eu5_game()}/dlc/*/main_menu"))
     return [os.path.join(root, "gfx/coat_of_arms") for root in (VANILLA, MOD, *dlc)]
+
+@functools.cache
+def _texture_names():
+    return {os.path.basename(path) for root in gfx_roots() for path in glob.glob(f"{root}/*/*")}
+
+def missing_textures(coa):
+    """The images of a scripted flag that neither EU5 nor EU5-1444 has."""
+    body = load_defs()[coa][0] if coa in load_defs() else ""
+    return sorted(set(re.findall(r'\btexture\s*=\s*"([^"]+)"', body)) - _texture_names())

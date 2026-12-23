@@ -21,9 +21,10 @@ def _exceptions():
 EXCEPTIONS = _exceptions()
 KING = "_king_"  # between the flag of the land and the king's house
 
-def _house_checks(trigger):
-    """The conditions on the ruler's house in a trigger."""
-    return {key: value for key, value in trigger.items() if re.fullmatch(r"coa_def_\w+_(dynasty|houses)_trigger", key)}
+def _king_checks(trigger):
+    """What a king's flag asks for besides the land: the house, and no absolute monarchy."""
+    return {key: value for key, value in trigger.items()
+            if key == "NOT" or re.fullmatch(r"coa_def_\w+_(dynasty|houses)_trigger", key)}
 
 def apply(code, coa, priority, trigger):
     """(coa, priority, trigger) of an entry in the list of an EU5 country."""
@@ -32,8 +33,8 @@ def apply(code, coa, priority, trigger):
     if king:
         change = {"priority": None, "trigger": EXCEPTIONS.get((code, land, "trigger"))}
     if change["trigger"]:
-        houses = _house_checks(trigger) if king else {}
-        trigger = {**houses, **Parser(tokenize(change["trigger"])).parse_block()}
+        checks = _king_checks(trigger) if king else {}
+        trigger = {**checks, **Parser(tokenize(change["trigger"])).parse_block()}
     return coa, int(change["priority"] or priority), trigger
 
 def file_name(tag, coa):

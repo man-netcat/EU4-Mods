@@ -85,11 +85,6 @@ def eu5_1444_mod():
     return require_dir("eu5_1444_mod")
 
 
-def eu4_only_flags():
-    """Our own flags in EU5's format (written by make_polish_kings.py)."""
-    return os.path.join(HERE, "tools", "eu4_only_flags")
-
-
 def eu5_1444_main_menu():
     return os.path.join(eu5_1444_mod(), "main_menu")
 
