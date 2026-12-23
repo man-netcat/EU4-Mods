@@ -4329,6 +4329,44 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = PLC_R_ruthenia_coa
+		trigger = {
+		government = republic
+		dti_revolutions_age_6_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_R_lithuania_ruthenia_coa
+		trigger = {
+		dti_was_lithuania_trigger = yes
+		government = republic
+		dti_revolutions_age_6_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_R_lithuania_ruthenia_coa_early
+		trigger = {
+		dti_was_lithuania_trigger = yes
+		government = republic
+		dti_absolutism_age_5_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_R_ruthenia_coa_early
+		trigger = {
+		government = republic
+		dti_absolutism_age_5_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
 		localisation_key = PLC_lithuania_coa
 		trigger = {
 		dti_was_lithuania_trigger = yes
@@ -12173,6 +12211,16 @@ defined_text = {
 		trigger = {
 		dti_absolutism_age_5_trigger = yes
 		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_novgorod_coa_late
+		trigger = {
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		dti_absolutism_age_5_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
 

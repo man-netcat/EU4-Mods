@@ -15,10 +15,6 @@ MNN: coa=MNN_quarterly prio=10 UNMAPPED (dynasty montagu_dynasty)
 NAM: coa=NAM_crowned prio=5 has no arms in EU5
 NSE: coa=NORSE prio=200 UNMAPPED (religion norse)
 ORA: coa=ORA_baux prio=2 UNMAPPED (dynasty baux_dynasty)
-PLC: coa=PLC_R_lithuania_ruthenia_coa prio=154 misses te_R_coa_lithuania_poland_ruthenia.dds
-PLC: coa=PLC_R_lithuania_ruthenia_coa_early prio=153 misses te_R_coa_lithuania_poland_ruthenia.dds
-PLC: coa=PLC_R_ruthenia_coa prio=155 misses te_R_coa_poland_lithuania_ruthenia.dds
-PLC: coa=PLC_R_ruthenia_coa_early prio=152 misses te_R_coa_poland_lithuania_ruthenia.dds
 RUS: coa=RUS_bryansk prio=10 UNMAPPED (never true in EU4)
 RUS: coa=RUS_dmitrov prio=10 UNMAPPED (never true in EU4)
 RUS: coa=RUS_fomin prio=10 UNMAPPED (never true in EU4)

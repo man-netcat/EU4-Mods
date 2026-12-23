@@ -94,6 +94,8 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("PLC", dynasty="Jagiellon", owns=ruthenia, **late)[0], "PLC_coa")
         self.assertEqual(self.pick("PLC", dynasty="Jagiellon", owns=set(), subject_tag="KIE", subject_owns={280},
                                    **late)[0], "PLC_ruthenia_coa_early")
+        self.assertEqual(self.pick("PLC", dynasty="Jagiellon", owns=set(), subject_tag="KIE", subject_owns={280},
+                                   year=1700, gov="republic")[0], "PLC_R_ruthenia_coa_early")
 
     def test_commonwealth_puts_first_what_it_was(self):
         kiev = {"subject_tag": "KIE", "subject_owns": {280}}
