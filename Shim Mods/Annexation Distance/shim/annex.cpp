@@ -289,7 +289,15 @@ void hookProgressOneStep(void* self) {
     if (hops <= 0) return;
     double f = 1.0 / (1.0 + (double)hops / g_scaleHops);
     if (f >= 0.999) return;
-    *(int*)(rel + annexdist::REL_PROGRESS_OFF) = before + (int)(delta * f);
+    int scaledDelta = (int)(delta * f);
+    // The engine adds whole dip points (thousandths, step multiples of 1000)
+    // and then clamps the overshoot to the required total; that clamp is what
+    // completes the annexation. Scaling a clamped delta back down makes the
+    // remainder shrink geometrically and stall at required-1 (99.9% forever:
+    // floor(1 * f) == 0), so never scale a sub-point delta — it can only be
+    // the completing step. The zero guard covers very small factors likewise.
+    if (delta < 1000 || scaledDelta == 0) scaledDelta = delta;
+    *(int*)(rel + annexdist::REL_PROGRESS_OFF) = before + scaledDelta;
     if (g_logBudget-- > 0)
         shimlog::line("annex %d->%d capitals %d/%d hops %d factor %.3f delta %d",
                       (int)oi, (int)si, ca, cb, hops, f, delta);

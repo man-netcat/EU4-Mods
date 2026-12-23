@@ -26,6 +26,10 @@ the code loads via `LD_PRELOAD`.
   the original step), so distant annexations also cost more overall.
   The UI's estimated completion date (description string) is not
   rescaled in v1 — actual completion follows the scaled progress.
+- The completing step is not scaled: the engine adds whole dip points and
+  clamps the overshoot to the required total, so a sub-point monthly delta
+  is always that final clamp. Scaling it would stall progress just below
+  the requirement forever (the classic 99.9% annexation).
 
 If the map files or the hook can't be set up, the shim logs and leaves
 annexation vanilla.
