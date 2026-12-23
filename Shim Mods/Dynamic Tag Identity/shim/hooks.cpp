@@ -41,6 +41,7 @@ bool hook_ShouldRenderCustomFlag(void* country, bool allowCustom, bool skipRevol
 // The caller tells where the name will be shown.
 NameForm formFor(uintptr_t caller) {
     if (caller == ADDR_LabelNationNameCallRet) return NameForm::Header;
+    if (caller == ADDR_DeclareWarAllyEntryNameCallRet) return NameForm::Short;
     if (caller >= ADDR_PossibleRivalEntryCtor && caller < ADDR_PossibleRivalEntryCtorEnd) return NameForm::Short;
     if (caller >= ADDR_MapNameModeBegin && caller < ADDR_MapNameModeEnd) return NameForm::Map;
     return NameForm::Full;

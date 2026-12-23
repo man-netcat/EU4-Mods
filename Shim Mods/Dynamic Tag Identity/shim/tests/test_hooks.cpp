@@ -178,12 +178,14 @@ void testGameBinary() {
         {ADDR_MapNameModeBegin, "CEU3GraphicalMap::SetMapNameMode"},
         {ADDR_MapNameModeEnd, "CEU3GraphicalMap::PostRender"},
         {ADDR_PossibleRivalEntryCtor, "CPossibleRivalEntry::CPossibleRivalEntry"},
+        {ADDR_DeclareWarAllyEntryCtor, "CDeclareWarDialogueAllyEntry::CDeclareWarDialogueAllyEntry"},
         {ADDR_PossibleRivalEntryCtorEnd, "CPossibleRivalEntry::Disable"}};
     for (const auto& [address, name] : called) {
         if (!eu4.named(address, name)) std::fprintf(stderr, "symbol: %s\n", name);
         CHECK(eu4.named(address, name));
     }
     CHECK(eu4.returnsFrom(ADDR_LabelNationNameCallRet, ADDR_GetName));
+    CHECK(eu4.returnsFrom(ADDR_DeclareWarAllyEntryNameCallRet, ADDR_GetName));
     for (uintptr_t ret : {ADDR_BitmapFlagCustomRet, ADDR_BitmapParentFlagCustomRet, ADDR_CountryButtonFlagCustomRet})
         CHECK(eu4.returnsFrom(ret, ADDR_ShouldRenderCustomFlag));
 }

@@ -3846,7 +3846,7 @@ guiTypes = {
 		name = "DeclareWarDialog_allyentry"
 		backGround =""
 		position = { x=0 y=-100 }
-		size = { x = 300 y = 50 }
+		size = { x = 300 y = 21 }
 		moveable = 0
 		dontRender = ""
 		horizontalBorder = ""
@@ -3854,8 +3854,41 @@ guiTypes = {
 		fullScreen = no
 
 		guiButtonType = {
-			name ="call_checkbox"
-			position = { x=0 y=3 }
+			name ="country_flag"
+			quadTextureSprite = "GFX_flag_smallest"
+			position = { x = -33 y = 0 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			position = { x = -10 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y =0}
+			text = ""
+			maxWidth = 140
+			maxHeight = 24
+			Orientation = "UPPER_LEFT"
+			fixedsize = yes
+		}
+
+		instantTextBoxType = {
+			name = "favors_cost"
+			position = { x = 110 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y =0}
+			text = "10"
+			maxWidth = 140
+			maxHeight = 24
+			Orientation = "UPPER_LEFT"
+			fixedsize = yes
+		}
+
+		guiButtonType = {
+			name = "call_checkbox"
+			position = { x=130 y=2 }
 			quadTextureSprite ="GFX_beligerent_icons"
 			tooltip = ""
 			tooltipText =""
@@ -3864,41 +3897,8 @@ guiTypes = {
 		}
 
 		guiButtonType = {
-			name ="country_flag"
-			quadTextureSprite = "GFX_flag_smallest"
-			position = { x= 30 y = 2 }
-			Orientation = "UPPER_LEFT"
-		}
-
-		instantTextBoxType = {
-			name = "name"
-			position = { x = 63 y = 8 }
-			textureFile = ""
-			font = "garamond_14"
-			borderSize = {x = 4 y =0}
-			text = ""
-			maxWidth = 160
-			maxHeight = 24
-			Orientation = "UPPER_LEFT"
-			fixedsize = yes
-		}
-
-		instantTextBoxType = {
-			name = "favors_cost"
-			position = { x = 63 y = 29 }
-			textureFile = ""
-			font = "vic_18"
-			borderSize = {x = 4 y =0}
-			text = "10"
-			maxWidth = 45
-			maxHeight = 24
-			Orientation = "UPPER_LEFT"
-			fixedsize = yes
-		}
-
-		guiButtonType = {
 			name = "promise_land_checkbox"
-			position = { x=110 y=26 }
+			position = { x=152 y=1 }
 			quadTextureSprite ="GFX_promise_land_checkbox"
 			tooltip = ""
 			tooltipText =""
@@ -3910,19 +3910,18 @@ guiTypes = {
 		{
 			name ="ai_accept"
 			spriteType = "GFX_diplomacy_arrowupdown"
-			position = { x = 140 y = 32 }
+			position = { x = 173 y = 4 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.5
 		}
 
 	}
 
-
 	windowType = {
 		name = "DeclareWarDialog_enemyentry"
 		backGround =""
 		position = { x=0 y=-100 }
-		size = { x = 300 y = 50 }
+		size = { x = 300 y = 21 }
 		moveable = 0
 		dontRender = ""
 		horizontalBorder = ""
@@ -3930,8 +3929,41 @@ guiTypes = {
 		fullScreen = no
 
 		guiButtonType = {
-			name ="call_checkbox"
-			position = { x=0 y=3 }
+			name ="country_flag"
+			quadTextureSprite = "GFX_flag_smallest"
+			position = { x = -6 y = 0 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			position = { x = 20 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y =0}
+			text = ""
+			maxWidth = 140
+			maxHeight = 24
+			Orientation = "UPPER_LEFT"
+			fixedsize = yes
+		}
+
+		instantTextBoxType = {
+			name = "favors_cost"
+			position = { x = 110 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y =0}
+			text = "10"
+			maxWidth = 140
+			maxHeight = 24
+			Orientation = "UPPER_LEFT"
+			fixedsize = yes
+		}
+
+		guiButtonType = {
+			name = "call_checkbox"
+			position = { x=155 y=2 }
 			quadTextureSprite ="GFX_beligerent_icons"
 			tooltip = ""
 			tooltipText =""
@@ -3940,41 +3972,8 @@ guiTypes = {
 		}
 
 		guiButtonType = {
-			name ="country_flag"
-			quadTextureSprite = "GFX_flag_smallest"
-			position = { x= 30 y = 2 }
-			Orientation = "UPPER_LEFT"
-		}
-
-		instantTextBoxType = {
-			name = "name"
-			position = { x = 63 y = 8 }
-			textureFile = ""
-			font = "garamond_14"
-			borderSize = {x = 4 y =0}
-			text = ""
-			maxWidth = 160
-			maxHeight = 24
-			Orientation = "UPPER_LEFT"
-			fixedsize = yes
-		}
-
-		instantTextBoxType = {
-			name = "favors_cost"
-			position = { x = 63 y = 29 }
-			textureFile = ""
-			font = "vic_18"
-			borderSize = {x = 4 y =0}
-			text = "10"
-			maxWidth = 45
-			maxHeight = 24
-			Orientation = "UPPER_LEFT"
-			fixedsize = yes
-		}
-
-		guiButtonType = {
 			name = "promise_land_checkbox"
-			position = { x=110 y=26 }
+			position = { x=175 y=2 }
 			quadTextureSprite ="GFX_checkbox_gold_24"
 			tooltip = ""
 			tooltipText =""
@@ -3986,7 +3985,7 @@ guiTypes = {
 		{
 			name ="ai_accept"
 			spriteType = "GFX_diplomacy_arrowupdown"
-			position = { x = 140 y = 32 }
+			position = { x = 180 y = 4 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.5
 		}
@@ -3994,13 +3993,11 @@ guiTypes = {
 		{
 			name ="ai_coalition"
 			spriteType = "GFX_diplomacy_coalitions_against"
-			position = { x = 156 y = 32 }
+			position = { x = 199 y = 4 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.6
 		}
-
 	}
-
 
 	eu3dialogtype = {
 		name = "TradeRightsDialog"

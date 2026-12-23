@@ -21,7 +21,7 @@ enum class NameForm {
     Full,      // "Kingdom of France"
     Adjective, // "French"
     Map,       // the full name if it is large enough there, else EU5's map label
-    Short,     // "France": tight lists such as the rival selection
+    Short,     // "France": tight lists such as the rival selection and the declare-war entries
     Header,    // the full name with line breaks, for the diplomacy header
     Count
 };
