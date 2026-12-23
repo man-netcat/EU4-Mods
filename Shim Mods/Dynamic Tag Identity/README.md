@@ -155,12 +155,12 @@ python3 tools/check_generated.py && python3 tools/golden.py
   a country of its own (Bharat, Eranshahr) is left to that country. The porter stops when two countries need the same file.
 - Poland and the Commonwealth show the arms of an elected king on a shield in
   the middle (`PLC_bohemia_king_vasa`): the land decides the quarters, the
-  dynasty the shield. Only this mod has these flags. `ruler_shields.py` makes
+  dynasty the shield. Only this mod has these flags. `polish_kings.py` makes
   them up from the Commonwealth's list in EU5-1444, so a new land flag there
   gets its kings by itself. A new house needs a row there and its EU4 spelling
   in `EU4_DYNASTIES` (`eu5_vocabulary.py`). Families without arms in EU5,
   Jagiellon and Piast keep the usual flag, and so does an absolute monarchy.
-  Great Britain works the same way under Nassau and Hanover (`BRITISH_HOUSES`),
+  Great Britain works the same way under Nassau and Hanover (`british_kings.py`),
   on each version of its royal arms, also after 1600 instead of the Union Jack.
 - A flag whose image is missing in EU5 and EU5-1444 is left out until it is
   there; `port_report.txt` names the image.
@@ -245,7 +245,7 @@ square flag cells).
 | Game data | `eu4_data.py`, `eu5_data.py`, `localisation.py`, `places.py`, `parse_eu5.py`, `modpaths.py` |
 | EU5 conditions to EU4 | `trigger_translator.py`, `eu5_vocabulary.py`, `shared_triggers.py` |
 | Names | `port_eu5_names.py`, `name_sources.py`, `name_entries.py`, `name_rules.py`, `conditional_names.py`, `name_loc.py`, `name_blocks.py`, `make_eu5_base_names.py` |
-| Flags | `ruler_shields.py` (the ruler's house on a shield), `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
+| Flags | `polish_kings.py`, `british_kings.py` (which houses and lands), `ruler_shields.py` (their shields), `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
 | Ranks, read by the shim | `make_setup_ranks.py`, `make_eu4_ranks.py` (from a `DYN_RANK_DUMP` log) |
 | Simulator | `eu4_state.py` (history files), `trigger_eval.py` (conditions), `simulator.py` (the shim's steps) |
 | Checks | `check_generated.py`, `golden.py`, `verify_names.py`, `audit_all_tags.py`, `audit_dynasties.py`, `capture_engine_log.sh`, `verify_all_tags.py` (against the game), `uncertain_picks.py` |
