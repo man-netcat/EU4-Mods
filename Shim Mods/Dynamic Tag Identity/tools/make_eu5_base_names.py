@@ -86,6 +86,11 @@ def keeps_its_name(tag):
     return "order" in L.words(L.eu4_loc().get(tag, "").lower()) or (
         tag in HISTORICAL_BOUND and not TAG_INDEX[tag]["verdict"].startswith("OK-accepted"))
 
+# Short names (<tag>_SHORT, used by tight lists) that differ from the EU5 base
+# element: PAL's base is the Rhine ("Electoral Palatinate of the Rhine"), but a
+# short list must read "Palatinate", not "Rhine".
+SHORT_OVERRIDES = {"PAL": "Palatinate"}
+
 def main():
     lines = ["l_english:", " # EU5 base names per bound mapping (tools/make_eu5_base_names.py)."]
     for tag, row in sorted(TAG_INDEX.items()):
@@ -93,6 +98,8 @@ def main():
             for key, text in zip((tag, tag + "_ADJ"), eu5_names(tag, row["bound"])):
                 if text:
                     lines.append(f' {key}:0 "{L.escape(text)}"')
+            if tag in SHORT_OVERRIDES:
+                lines.append(f' {tag}_SHORT:0 "{L.escape(SHORT_OVERRIDES[tag])}"')
     with open(OUT, "w", encoding="utf-8-sig", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     print(f"wrote {OUT}: {len(lines) - 2} texts")

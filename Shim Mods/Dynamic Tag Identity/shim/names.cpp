@@ -51,11 +51,14 @@ bool NameResolver::evaluate(const TagObj& tag, const std::string& tagStr, void* 
     const CString& map = !label ? full : made.map.empty() ? baseName : made.map;
 
     auto show = [&](const CString& s) { return intern(translit_.apply(s)); };
+    // A <base>_SHORT text overrides the short form only (PAL: "Palatinate",
+    // not its base element "Rhine"); constructions still use the base name.
+    const CString shortOverride = locOrEmpty(baseKey + "_SHORT");
     decltype(slot.forms) forms{};
     forms[(size_t)NameForm::Full] = show(full);
     forms[(size_t)NameForm::Adjective] = show(baseAdj);
     forms[(size_t)NameForm::Map] = show(map);
-    forms[(size_t)NameForm::Short] = show(baseName);
+    forms[(size_t)NameForm::Short] = show(shortOverride.empty() ? baseName : shortOverride);
     forms[(size_t)NameForm::Header] = intern(wrapToWidthVic18(*forms[(size_t)NameForm::Full], HEADER_WIDTH));
     if (forms != slot.forms || slot.key != baseKey)
         logline("tag %s -> key %s (name '%s')", tagStr.c_str(), baseKey.c_str(),

@@ -595,9 +595,18 @@ class TestConditionalPicks(unittest.TestCase):
 
     def test_rival_plain_base_names(self):
         # resolveShortName (rival selection list) returns the plain
-        # base name (Name.base), never the full constructed title.
+        # base name (Name.short), never the full constructed title.
         for tag, plain in (("PHA", "Phagmodrupa"), ("UTS", "Rinpungpa")):
-            self.assertEqual(sim.name_of(tag, sim.history_ctx(tag)).base, plain)
+            self.assertEqual(sim.name_of(tag, sim.history_ctx(tag)).short, plain)
+
+    def test_PAL_short_name(self):
+        # PAL's EU5 base element is the Rhine, so the full name is
+        # "Electoral Palatinate of the Rhine"; its short name (tight lists,
+        # declare-war entries) is overridden to "Palatinate" (PAL_SHORT).
+        name = sim.name_of("PAL", sim.history_ctx("PAL"))
+        self.assertEqual(name.short, "Palatinate")
+        self.assertEqual(name.base, "Rhine")
+        self.assertEqual(name.full, "Electoral Palatinate of the Rhine")
 
     def test_JAP_empire_and_ashikaga_shogunate(self):
         # JAP is Imperial Japan (Empire of Japan at empire tier); the

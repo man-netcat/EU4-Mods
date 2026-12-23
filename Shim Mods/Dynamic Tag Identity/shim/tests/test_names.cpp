@@ -121,6 +121,14 @@ void testNames() {
     CHECK(f.entries.rankSeen["country_name_construction"] == 0);
     CHECK(country.rank() == 1);
 
+    // A <base>_SHORT text overrides the short form only (PAL: "Palatinate",
+    // not its base element "Rhine"); the construction keeps the base name.
+    f.loc.texts["FRA_SHORT"] = "Shortland";
+    CHECK_EQ_STR(f.name(NameForm::Short), "Shortland");
+    CHECK_EQ_STR(f.name(NameForm::Full), "County of France");
+    f.loc.texts.erase("FRA_SHORT");
+    CHECK_EQ_STR(f.name(NameForm::Short), "France");
+
     // Names set by a script or the player win, with or without a name entry.
     for (const char* entry : {"", "FRA"}) {
         if (*entry) f.entries.picks[entry] = "FRA";

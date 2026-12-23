@@ -129,6 +129,7 @@ class Name(NamedTuple):
     map: str
     flavour_key: str
     prefix_key: str
+    short: str = ""
 
 def name_of(tag, ctx):
     entries, texts = names()
@@ -139,6 +140,8 @@ def name_of(tag, ctx):
 
     base_key = pick(tag) or tag
     base, adjective = (texts.resolved(texts(k)) for k in (base_key, base_key + "_ADJ"))
+    # <base>_SHORT overrides the short form only; constructions keep the base.
+    short = texts.or_empty(base_key + "_SHORT") or base
     construction = pick(SHIM_CFG["constr_entry"])
     rank_key, flavour_key, prefix_key = (pick(SHIM_CFG[k]) for k in (
         "rank_entry", "flavour_entry", "prefix_entry"))
@@ -155,7 +158,7 @@ def name_of(tag, ctx):
         return text if text and "$" not in text else base
 
     return Name(filled(texts.or_empty(construction)), base, adjective, rank_key, title, construction,
-                filled(texts.or_empty(construction + "_map")), flavour_key, prefix_key)
+                filled(texts.or_empty(construction + "_map")), flavour_key, prefix_key, short)
 
 # ---------------- flags ----------------
 @functools.cache
