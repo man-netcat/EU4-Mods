@@ -607,7 +607,9 @@ class TestConditionalPicks(unittest.TestCase):
                 ("KHA", "Mongols", "Mongol", "Mongol Horde"),
                 ("MGE", "Mongol Empire", "Mongol", "Mongol Khāghānate"),
                 ("TIM", "Timurids", "Timurid", "Timurid Empire"),
-                ("MUG", "Mughals", "Mughal", "Mughal Empire")):
+                ("MUG", "Mughals", "Mughal", "Mughal Empire"),
+                ("COC", "Cocomes", "Cocom", "Kuchkabal of Cocom"),
+                ("DAU", "Dauphiné", "Viennois", "Dauphinate of Viennois")):
             name = sim.name_of(tag, sim.history_ctx(tag))
             self.assertEqual(name.short, short, tag)
             self.assertEqual(name.base, base, tag)

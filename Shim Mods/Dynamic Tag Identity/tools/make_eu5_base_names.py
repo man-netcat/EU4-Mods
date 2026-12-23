@@ -92,9 +92,11 @@ def keeps_its_name(tag):
 # ("Mamlūk Sultanate of Egypt"), but a short list must read "Mamluks". Likewise
 # singular demonym bases read as the collective plural in tight lists: the
 # Mongols (KHA "Mongol Horde"), Timurids, Mughals; MGE keeps its EU4 name
-# "Mongol Empire" over its "Mongol Khāghānate" full name.
+# "Mongol Empire" over its "Mongol Khāghānate" full name. COC and DAU likewise
+# take their EU4 names in tight lists (Cocomes, Dauphiné).
 SHORT_OVERRIDES = {"PAL": "Palatinate", "MAM": "Mamluks", "KHA": "Mongols",
-                   "MGE": "Mongol Empire", "TIM": "Timurids", "MUG": "Mughals"}
+                   "MGE": "Mongol Empire", "TIM": "Timurids", "MUG": "Mughals",
+                   "COC": "Cocomes", "DAU": "Dauphiné"}
 
 def main():
     lines = ["l_english:", " # EU5 base names per bound mapping (tools/make_eu5_base_names.py)."]
