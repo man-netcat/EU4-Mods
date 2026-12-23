@@ -599,6 +599,20 @@ class TestConditionalPicks(unittest.TestCase):
         for tag, plain in (("PHA", "Phagmodrupa"), ("UTS", "Rinpungpa")):
             self.assertEqual(sim.name_of(tag, sim.history_ctx(tag)).short, plain)
 
+    def test_short_name_overrides(self):
+        # <tag>_SHORT overrides: the tight-list name is the polity's
+        # collective name, not its EU5 base element (constructions unchanged).
+        for tag, short, base, full in (
+                ("MAM", "Mamluks", "Egypt", "Mamlūk Sultanate of Egypt"),
+                ("KHA", "Mongols", "Mongol", "Mongol Horde"),
+                ("MGE", "Mongol Empire", "Mongol", "Mongol Khāghānate"),
+                ("TIM", "Timurids", "Timurid", "Timurid Empire"),
+                ("MUG", "Mughals", "Mughal", "Mughal Empire")):
+            name = sim.name_of(tag, sim.history_ctx(tag))
+            self.assertEqual(name.short, short, tag)
+            self.assertEqual(name.base, base, tag)
+            self.assertEqual(name.full, full, tag)
+
     def test_PAL_short_name(self):
         # PAL's EU5 base element is the Rhine, so the full name is
         # "Electoral Palatinate of the Rhine"; its short name (tight lists,
