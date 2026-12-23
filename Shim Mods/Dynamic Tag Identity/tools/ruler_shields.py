@@ -1,4 +1,7 @@
-"""Flags of Poland and Poland-Lithuania under an elected king. Only EU4 has them.
+"""Flags with the arms of the ruler's house on a shield in the middle. Only EU4 has them.
+
+Poland and Poland-Lithuania show their elected kings, Great Britain the houses
+of Nassau (William III) and Hanover.
 
 The land decides the quarters, the king's house the shield in the middle. Every
 house in HOUSES gets a flag for Poland and one for each land flag of the
@@ -6,7 +9,9 @@ Commonwealth. Those come from the list in EU5-1444, so a new one there gets its
 kings by itself, and new land arms are painted below the shield. The arms are
 those of the house in EU5 (or OWN_ARMS), scaled into the shield. Jagiellon and
 Piast are not in the list: under them the usual flag stays. So does the one of
-an absolute monarchy.
+an absolute monarchy. Great Britain gets one for each house in BRITISH_HOUSES
+and each version of its royal arms in EU5, also after 1600, when the usual flag
+is the Union Jack.
 
 scripts() gives the three scripts that EU5 would need for this, as text. The
 readers of EU5's files (coa_defs.py, eu5_data.py, port_eu5_flags.py) take them
@@ -52,13 +57,14 @@ HOUSES = {
     "trastamara": ("trastamara_dynasty", ""), "avis": ("avis_dynasty", ""), "lancaster": ("lancaster_dynasty", ""),
     "stewart": ("stewart_dynasty", ""), "burgundy": ("burgundy_dynasty", "burgundy valois_burgundy"),
     "dreux": ("dreux_dynasty", ""), "mecklenburg": ("mecklenburg_dynasty", ""), "askanier": ("askanier_dynasty", ""),
-    "hessen": ("hessen_dynasty", ""), "wurttemberg": ("wurttemberg_dynasty", ""), "nassau": ("nassau_dynasty", ""),
+    "hessen": ("hessen_dynasty", ""), "wurttemberg": ("wurttemberg_dynasty", ""), "nassau": ("nassau_dynasty", "nassau orange"),
     "schauenburg": ("schauenburg_dynasty", ""), "egmond": ("egmond_dynasty", ""), "foix": ("foix_dynasty", ""),
     "deste": ("deste_dynasty", ""), "visconti": ("visconti_dynasty", ""), "sforza": ("sforza_dynasty", ""),
     "palaiologos": ("palaiologos_dynasty", ""), "brankovic": ("brankovic_dynasty", ""),
     "kotromanic": ("kotromanic_dynasty", ""), "draculesti": ("draculesti_dynasty", ""), "bonde": ("Bonde", ""),
     "romanov": ("romanov_dynasty", ""), "tudor": ("tudor_dynasty", ""),
 }
+BRITISH_HOUSES = {"nassau": HOUSES["nassau"], "hanover": ("HAN", "")}
 
 LILIES = """colored_emblem = { texture = "ce_fleur_de_lis.dds" color1 = "yellow" color2 = "yellow"
     instance = { position = { 0.38 0.31 } scale = { 0.42 0.42 } }
@@ -67,6 +73,8 @@ LILIES = """colored_emblem = { texture = "ce_fleur_de_lis.dds" color1 = "yellow"
 # Arms that differ from EU5's: the ones that this king bore in Poland, or ones
 # that can still be read (or drawn at all) at the size of the shield.
 OWN_ARMS = {
+    # The white horse alone: the full arms can't be read at this size.
+    "hanover": 'color1 = "red" colored_emblem = { texture = "ce_horse_salient_shield.dds" color1 = "white" color2 = "white" }',
     "valois": 'color1 = "blue"' + LILIES,
     "bourbon": 'color1 = "blue"' + LILIES + ' colored_emblem = { texture = "ce_bend_thin_shield.dds" color1 = "red" color2 = "red" }',
     # a gold sheaf on a bend of blue, white and red
@@ -105,6 +113,8 @@ QUARTERED = {"PLC_ruthenia": ("POL", "LIT", "KIE", "POL"),
              "PLC_lithuania_ruthenia": ("LIT", "POL", "KIE", "LIT")}
 # A flag of the land alone asks for nothing else.
 LAND_CHECK = r"coa_def_(lithuanian|\w+_ownership)_trigger"
+# Great Britain's flags that are not its royal arms.
+NOT_ROYAL = r"\bcoa_def_(date_after_1600|(revolutionary_)?republic_trigger)\b"
 # Above all flags of the land and those of later ages, below those of a
 # republic: it has no king, but EU4 knows its ruler's dynasty.
 FIRST_PRIORITY, LAST_PRIORITY = 100, 149
@@ -122,20 +132,27 @@ def definitions(folder):
     """name -> body; a later file wins."""
     return {name: body for path in sources(folder) for name, body in blocks(read(path))}
 
-def lands():
-    """[(flag, its checks)] of the Commonwealth, least important first."""
-    out = []
-    text = definitions(FLAGS)["PLC"]
+def entries(country):
+    """(priority, flag, trigger as text) for each flag in the country's EU5 list."""
+    text = definitions(FLAGS)[country]
     for m in re.finditer(r"\bflag_definition\s*=\s*\{", text):
         entry = block_at(text, m.end() - 1)
         trigger = re.search(r"\btrigger\s*=\s*\{", entry)
-        checks = re.findall(r"(\w+)\s*=\s*yes", block_at(entry, trigger.end() - 1)) if trigger else []
-        if all(re.fullmatch(LAND_CHECK, check) for check in checks):
-            coa, priority = (re.search(rf"\b{key}\s*=\s*(\w+)", entry)[1] for key in ("coa", "priority"))
-            out.append((int(priority), coa, checks))
-    if FIRST_PRIORITY + len(out) > LAST_PRIORITY:
-        raise SystemExit("too many land flags of the Commonwealth for the priorities left to the kings")
-    return [(coa, checks) for _, coa, checks in sorted(out)]
+        coa, priority = (re.search(rf"\b{key}\s*=\s*(\w+)", entry)[1] for key in ("coa", "priority"))
+        yield int(priority), coa, " ".join(re.sub(r"#.*", "", block_at(entry, trigger.end() - 1)).split()) if trigger else ""
+
+def ranked(country, found):
+    """[(flag, trigger)], least important first."""
+    if FIRST_PRIORITY + len(found) > LAST_PRIORITY:
+        raise SystemExit(f"{country}: too many land flags for the priorities left to the rulers")
+    return [(coa, trigger) for _, coa, trigger in sorted(found)]
+
+def commonwealth_lands():
+    return ranked("PLC", [e for e in entries("PLC")
+                          if all(re.fullmatch(LAND_CHECK, check) for check in re.findall(r"(\w+)\s*=\s*yes", e[2]))])
+
+def british_royal_arms():
+    return ranked("GBR", [e for e in entries("GBR") if not re.search(NOT_ROYAL, e[2])])
 
 def parse(text):
     """[(key, value)]; a value is a word or such a list. Bare words get None."""
@@ -185,7 +202,7 @@ def paint(kind, texture, colors, instances, mask):
 
 def shield(house, coats):
     """The layers of the shield with the arms of the house."""
-    source, _ = HOUSES[house]
+    source, _ = (HOUSES | BRITISH_HOUSES)[house]
     arms = parse(OWN_ARMS.get(house) or coats[source])
     if "@" in repr(arms):
         raise SystemExit(f"{house}: {source} uses variables")
@@ -240,7 +257,7 @@ def quartered(name, quarters):
 
 # ---------------- conditions and flags ----------------
 def dynasties(house):
-    return [f"{name}_dynasty" for name in (HOUSES[house][1] or house).split()]
+    return [f"{name}_dynasty" for name in ((HOUSES | BRITISH_HOUSES)[house][1] or house).split()]
 
 def condition(house, known, new):
     """The trigger for the ruler's house: EU5's where it has one."""
@@ -262,18 +279,21 @@ def scripts():
     """folder below main_menu/common -> text"""
     coats, known, new = definitions(COATS), definitions(TRIGGERS), {}
     coat_texts = [quartered(f"{name}_quartered", quarters) for name, quarters in QUARTERED.items()]
-    land_flags = lands()
-    # EU5 has no list for Poland, and one for the Commonwealth that this adds to.
-    poland, commonwealth = ["POL = {", flag("POL", 1)], ["PLC = {"]
-    for house in HOUSES:
-        ruled, layers = f"{condition(house, known, new)} = yes", shield(house, coats)
-        coat_texts.append(coat(f"POL_king_{house}", "POL", layers))
-        poland.append(flag(f"POL_king_{house}", 10, (ruled,)))
-        for rank, (land, checks) in enumerate(land_flags):
+    # EU5 has no list for Poland; to the other two this adds.
+    poland, commonwealth, britain = ["POL = {", flag("POL", 1)], ["PLC = {"], ["GBR = {"]
+    def crown(country, house, lands, *others):
+        """The country's flags under this house, one for each land flag."""
+        layers = shield(house, coats)
+        for rank, (land, trigger) in enumerate(lands):
             name = f"{land}_king_{house}"
             coat_texts.append(coat(name, f"{land}_quartered" if land in QUARTERED else land, layers))
             # The house comes first: it rules out nearly every entry.
-            commonwealth.append(flag(name, FIRST_PRIORITY + rank,
-                                     (ruled, *(f"{check} = yes" for check in checks), NOT_ABSOLUTE)))
+            country.append(flag(name, FIRST_PRIORITY + rank, (f"{ruled[house]} = yes", *filter(None, (trigger, *others)))))
+    ruled = {house: condition(house, known, new) for house in HOUSES | BRITISH_HOUSES}
+    for house in HOUSES:
+        crown(poland, house, [("POL", "")])
+        crown(commonwealth, house, commonwealth_lands(), NOT_ABSOLUTE)
+    for house in BRITISH_HOUSES:
+        crown(britain, house, british_royal_arms())
     return {COATS: "\n".join(coat_texts), TRIGGERS: "\n".join(new.values()),
-            FLAGS: "\n".join([*poland, "}", "", *commonwealth, "}"])}
+            FLAGS: "\n".join([*poland, "}", "", *commonwealth, "}", "", *britain, "}"])}

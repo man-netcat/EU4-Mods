@@ -470,6 +470,10 @@ dti_hafsid_tunis_trigger = {
 	religion_group = muslim
 }
 
+dti_hanover_dynasty_trigger = {
+	dynasty = "von Hannover"
+}
+
 dti_has_vassal_trigger = {
 	any_subject_country = { tag = $tag$ is_subject_of_type = vassal }
 }
@@ -641,8 +645,8 @@ dti_nasrid_granada_trigger = {
 	religion_group = muslim
 }
 
-dti_nassau_dynasty_trigger = {
-	dynasty = "von Nassau"
+dti_nassau_houses_trigger = {
+	OR = { dynasty = "von Nassau" dynasty = "van Oranje" }
 }
 
 dti_no_sicilian_arms_trigger = {

@@ -26,7 +26,7 @@ Run from mod root: python3 tools/audit_dynasties.py
 """
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import polish_kings
+import ruler_shields
 from eu4_data import EU4_GAME, culture_dynasties
 from eu5_data import EU5_GAME, EU5_MOD
 from eu5_vocabulary import DYNASTY_MAP
@@ -133,7 +133,7 @@ def main():
                 except OSError:
                     continue
                 ref.update(re.findall(r"dynasty:([a-z0-9_]+)", t))
-    ref.update(re.findall(r"dynasty:([a-z0-9_]+)", polish_kings.scripts()[polish_kings.TRIGGERS]))
+    ref.update(re.findall(r"dynasty:([a-z0-9_]+)", ruler_shields.scripts()[ruler_shields.TRIGGERS]))
 
     rows = []
     bad = 0

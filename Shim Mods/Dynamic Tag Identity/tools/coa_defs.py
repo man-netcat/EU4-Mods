@@ -4,7 +4,7 @@ import ast, colorsys, functools, glob, operator, os, re
 import numpy as np
 
 import modpaths
-import polish_kings
+import ruler_shields
 from parse_eu5 import Parser, blocks, read, tokenize
 
 VANILLA, MOD = modpaths.eu5_main_menu(), modpaths.eu5_1444_main_menu()
@@ -76,7 +76,7 @@ def load_defs():
         variables = variables_of(text)
         origin = "1444" if path.startswith(MOD) else "vanilla"
         out.update((name, (body, variables, origin)) for name, body in blocks(text))
-    out.update((name, (body, {}, "own")) for name, body in blocks(polish_kings.scripts()[polish_kings.COATS]))
+    out.update((name, (body, {}, "own")) for name, body in blocks(ruler_shields.scripts()[ruler_shields.COATS]))
     # Flag lists sometimes spell a coa with other capitals. Exact matches win,
     # and an ambiguous spelling stays unknown.
     folded = {}

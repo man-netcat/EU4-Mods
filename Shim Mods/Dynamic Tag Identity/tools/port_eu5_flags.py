@@ -22,7 +22,7 @@ from typing import NamedTuple, Optional
 
 import coa_defs
 import flag_rules as rules
-import polish_kings
+import ruler_shields
 import shared_triggers
 from eu4_data import HERE
 from eu5_data import EU5_GAME, EU5_MOD
@@ -53,7 +53,7 @@ class Flag(NamedTuple):
 def flag_lists(report):
     """EU5 country -> its flags, highest priority first."""
     raw, replaced = {}, set()
-    kings = Parser(tokenize(polish_kings.scripts()[polish_kings.FLAGS])).parse_block()
+    kings = Parser(tokenize(ruler_shields.scripts()[ruler_shields.FLAGS])).parse_block()
     for script in (*map(parse_file, DEFINITIONS), kings):
         for code, replace, definition in flag_defs_from(script):
             if replace and code not in replaced:

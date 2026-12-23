@@ -4,7 +4,7 @@ ages, culture names.
 import functools, glob, os, re
 
 import modpaths
-import polish_kings
+import ruler_shields
 from parse_eu5 import Parser, blocks, read, tokenize
 
 EU5_GAME = modpaths.eu5_game()
@@ -95,7 +95,7 @@ def load_scripted_triggers():
     load_paths(glob.glob(f"{EU5_MOD}/main_menu/common/scripted_triggers/*.txt"), trig, overwrite=True)
     load_paths(glob.glob(f"{EU5_MOD}/in_game/common/scripted_triggers/*.txt"), trig, overwrite=False)
     trig.update((name, [Parser(tokenize(body)).parse_block()])
-                for name, body in blocks(polish_kings.scripts()[polish_kings.TRIGGERS]))
+                for name, body in blocks(ruler_shields.scripts()[ruler_shields.TRIGGERS]))
     return trig
 
 SCRIPTED = load_scripted_triggers()

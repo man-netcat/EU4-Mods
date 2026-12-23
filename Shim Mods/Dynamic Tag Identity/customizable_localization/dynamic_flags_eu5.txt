@@ -1713,6 +1713,398 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = GBR_cornish_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_cornish_country_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_cornish_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_cornish_country_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_cornish_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_cornish_country_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_cornish_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_cornish_country_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_irish_no_fleurs_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_irish_country_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_irish_no_fleurs_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_irish_country_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_irish_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_irish_country_trigger = yes
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_irish_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_irish_country_trigger = yes
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_welsh_no_fleurs_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_welsh_country_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_welsh_no_fleurs_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_welsh_country_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_welsh_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_welsh_country_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_welsh_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_welsh_country_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_welsh_no_fleurs_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_welsh_country_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_welsh_no_fleurs_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_welsh_country_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_welsh_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_welsh_country_trigger = yes
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_welsh_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_welsh_country_trigger = yes
+		NOT = { NOT = { dti_owns_french_land_trigger = yes } }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_manx_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		was_tag = KOI
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_manx_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		was_tag = KOI
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_manx_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		was_tag = KOI
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_manx_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		was_tag = KOI
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_scottish_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_scottish_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_scottish_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_scottish_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_no_fleurs_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		NOT = { dti_owns_french_land_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_fleurs_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_paris_ownership_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_fleurs_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_paris_ownership_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_fleurs_no_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		dti_paris_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_fleurs_no_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		dti_paris_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_fleurs_scotland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		dti_paris_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_fleurs_scotland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		dti_paris_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_fleurs_scotland_no_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		dti_paris_ownership_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_fleurs_scotland_no_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		dti_paris_ownership_trigger = yes
+		dti_GBR_ireland_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_1603_SCO_no_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		NOT = { dti_GBR_ireland_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_1603_SCO_no_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		NOT = { dti_GBR_ireland_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_1603_no_ireland_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		NOT = { dti_GBR_ireland_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_1603_no_ireland_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		NOT = { dti_GBR_ireland_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_1603_SCO_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_1603_SCO_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		OR = { dti_scottish_country_trigger = yes primary_culture = scottish }
+		}
+	}
+
+	text = {
+		localisation_key = GBR_1603_king_nassau
+		trigger = {
+		dti_nassau_houses_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GBR_1603_king_hanover
+		trigger = {
+		dti_hanover_dynasty_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = GBR_union_jack_fleurs_uk
 		trigger = {
 		dti_paris_ownership_trigger = yes
@@ -3269,7 +3661,7 @@ defined_text = {
 	text = {
 		localisation_key = LUX_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dynasty = "von Nassau"
 		}
 	}
 
@@ -4903,7 +5295,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_bohemia_ruthenia_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_was_lithuania_trigger = yes
 		dti_ruthenia_trigger = yes
 		dti_bohemia_ownership_trigger = yes
@@ -5574,7 +5966,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_bohemia_novgorod_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_was_lithuania_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		dti_novgorod_ownership_trigger = yes
@@ -6245,7 +6637,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
 		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
@@ -6869,7 +7261,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_novgorod_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
@@ -7479,7 +7871,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_bohemia_pomerania_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
@@ -8089,7 +8481,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_ruthenia_bohemia_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_ruthenia_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
@@ -8699,7 +9091,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_ruthenia_pomerania_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_ruthenia_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
@@ -9262,7 +9654,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_bohemia_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
 		}
@@ -9811,7 +10203,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_pomerania_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
 		}
@@ -10407,7 +10799,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
 		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
@@ -10970,7 +11362,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_ruthenia_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
@@ -11519,7 +11911,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		dti_was_lithuania_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
 		}
@@ -12021,7 +12413,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		NOT = { dti_late_absolute_monarchy_trigger = yes }
 		}
 	}
@@ -12759,7 +13151,7 @@ defined_text = {
 	text = {
 		localisation_key = POL_king_nassau
 		trigger = {
-		dti_nassau_dynasty_trigger = yes
+		dti_nassau_houses_trigger = yes
 		}
 	}
 

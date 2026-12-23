@@ -121,6 +121,24 @@ class TestConditionalPicks(unittest.TestCase):
             self.assertIn(key.replace("POL_", "PLC_", 1), self.manifest)
         self.assertEqual(keys[-1], "POL")
 
+    def test_kings_of_great_britain(self):
+        """Nassau and Hanover put a shield on the royal arms, also after 1600."""
+        france = {183}
+        houses = {"van Oranje": "nassau", "von Nassau": "nassau", "von Hannover": "hanover"}
+        for owns, arms in ((set(), "GBR_no_fleurs"), (france, "GBR_fleurs_no_ireland")):
+            for dynasty, king in houses.items():
+                for year in (1500, 1750):
+                    with self.subTest(arms=arms, dynasty=dynasty, year=year):
+                        self.assertEqual(self.pick("GBR", dynasty=dynasty, owns=owns, year=year, gov="monarchy")[0],
+                                         f"{arms}_king_{king}")
+        # Everyone else keeps the usual flag, and a republic has no king.
+        self.assertEqual(self.pick("GBR", dynasty="Stuart", owns=set(), year=1500, gov="monarchy")[0], "GBR_no_fleurs")
+        self.assertEqual(self.pick("GBR", dynasty="Stuart", owns=set(), year=1750, gov="monarchy")[0], "GBR")
+        self.assertEqual(self.pick("GBR", dynasty="von Hannover", owns=set(), year=1750, gov="republic")[0],
+                         "GBR_republic")
+        # The shield is for Great Britain alone.
+        self.assertNotIn("_king_", self.pick("HAN", dynasty="von Hannover")[0])
+
     def test_AVE_formation_uses_default_english_arms(self):
         self.assertFalse(sim.history_ctx("AVE")["owns"])
         self.assertNotIn("AVE", sim.SUBJECT_OF)
