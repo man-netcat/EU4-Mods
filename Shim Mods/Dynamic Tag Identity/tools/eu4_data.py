@@ -68,6 +68,12 @@ EU4_RELIGION_GROUPS = set(_blocks("religions", 0))
 EU4_REFORMS = set(_blocks("government_reforms", 0))
 
 # ---------------- map ----------------
+def culture_dynasties():
+    """The dynasties that EU4 gives to new rulers, quoted in the files or not."""
+    text = re.sub(r"#[^\n]*", "", _read(f"{EU4_GAME}/common/cultures/00_cultures.txt"))
+    return {quoted or bare for names in re.findall(r"dynasty_names\s*=\s*\{([^}]*)\}", text)
+            for quoted, bare in re.findall(r'"([^"]+)"|([^\s"]+)', names)}
+
 def _province_lists(fname):
     text = _read(os.path.join(EU4_GAME, "map", fname))
     return {m[1]: {int(x) for x in re.findall(r"\b\d+\b", re.sub(r"color\s*=\s*\{[^}]*\}", "", m[2]))}

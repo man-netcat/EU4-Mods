@@ -43,7 +43,7 @@ def known():
             "is_subject_of_type": _top("subject_types") | {"vassal", "personal_union"},
             "area": set(D.EU4_AREAS), "region": set(D.EU4_REGIONS),
             "continent": set(D.EU4_CONTINENTS), "current_age": _top("ages"),
-            "dynasty": strings | HOUSES_WITHOUT_EU4_RULERS,
+            "dynasty": strings | D.culture_dynasties() | HOUSES_WITHOUT_EU4_RULERS,
             **dict.fromkeys(("tag", "was_tag", "exists", "junior_union_with"), D.EU4_TAGS)}
 
 @functools.cache

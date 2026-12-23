@@ -3,6 +3,8 @@
 flag_exceptions.tsv changes one entry of a country's list; every row says why:
   priority  another place in the list
   trigger   another condition, in EU5's words
+A flag with a king's shield (PLC_ruthenia_king_vasa) follows the rows of the
+flag without it.
 """
 import csv, os, re
 
@@ -17,12 +19,21 @@ def _exceptions():
         return {(row["country"], row["coa"], row["change"]): row["value"] for row in csv.DictReader(f, delimiter="\t")}
 
 EXCEPTIONS = _exceptions()
+KING = "_king_"  # between the flag of the land and the king's house
+
+def _house_checks(trigger):
+    """The conditions on the ruler's house in a trigger."""
+    return {key: value for key, value in trigger.items() if re.fullmatch(r"coa_def_\w+_(dynasty|houses)_trigger", key)}
 
 def apply(code, coa, priority, trigger):
     """(coa, priority, trigger) of an entry in the list of an EU5 country."""
+    land, king, _ = coa.partition(KING)
     change = {key: EXCEPTIONS.get((code, coa, key)) for key in ("priority", "trigger")}
+    if king:
+        change = {"priority": None, "trigger": EXCEPTIONS.get((code, land, "trigger"))}
     if change["trigger"]:
-        trigger = Parser(tokenize(change["trigger"])).parse_block()
+        houses = _house_checks(trigger) if king else {}
+        trigger = {**houses, **Parser(tokenize(change["trigger"])).parse_block()}
     return coa, int(change["priority"] or priority), trigger
 
 def file_name(tag, coa):

@@ -4227,7 +4227,7 @@ PRU	eighty_years_war	PRU	Duchy of Prussia
 KUR	eighty_years_war	KUR	Duchy of Courland
 RIG	eighty_years_war	RIG	Prince-Archbishopric of Riga
 TEU	eighty_years_war	TEU	Teutonic Order
-PLC	eighty_years_war	PLC	Polish-Lithuanian Commonwealth
+PLC	eighty_years_war	PLC_king_bathory	Polish-Lithuanian Commonwealth
 VOL	eighty_years_war	VOL	Grand Principality of Volhynia
 KIE	eighty_years_war	KIE	Principality of Kyiv
 CHR	eighty_years_war	CHR	Principality of Chernihiv
@@ -5258,7 +5258,7 @@ PRU	thirty_years_war	PRU	Duchy of Prussia
 KUR	thirty_years_war	KUR	Duchy of Courland
 RIG	thirty_years_war	RIG	Prince-Archbishopric of Riga
 TEU	thirty_years_war	TEU	Teutonic Order
-PLC	thirty_years_war	PLC	Polish-Lithuanian Commonwealth
+PLC	thirty_years_war	PLC_king_vasa	Polish-Lithuanian Commonwealth
 VOL	thirty_years_war	VOL	Grand Principality of Volhynia
 KIE	thirty_years_war	KIE	Principality of Kyiv
 CHR	thirty_years_war	CHR	Principality of Chernihiv
@@ -6289,7 +6289,7 @@ PRU	spanish_succession	PRU	Kingdom of Prussia
 KUR	spanish_succession	KUR	Duchy of Courland
 RIG	spanish_succession	RIG	Prince-Archbishopric of Riga
 TEU	spanish_succession	TEU	Teutonic Order
-PLC	spanish_succession	PLC	Polish-Lithuanian Commonwealth
+PLC	spanish_succession	PLC_king_wettin	Polish-Lithuanian Commonwealth
 VOL	spanish_succession	VOL	Grand Principality of Volhynia
 KIE	spanish_succession	KIE	Principality of Kyiv
 CHR	spanish_succession	CHR	Principality of Chernihiv
@@ -7320,7 +7320,7 @@ PRU	quadruple_alliance	PRU	Kingdom of Prussia
 KUR	quadruple_alliance	KUR	Duchy of Courland
 RIG	quadruple_alliance	RIG	Prince-Archbishopric of Riga
 TEU	quadruple_alliance	TEU	Teutonic Order
-PLC	quadruple_alliance	PLC	Polish-Lithuanian Commonwealth
+PLC	quadruple_alliance	PLC_king_wettin	Polish-Lithuanian Commonwealth
 VOL	quadruple_alliance	VOL	Grand Principality of Volhynia
 KIE	quadruple_alliance	KIE	Principality of Kyiv
 CHR	quadruple_alliance	CHR	Principality of Chernihiv
@@ -8351,7 +8351,7 @@ PRU	seven_years_war	PRU_late	Kingdom of Prussia
 KUR	seven_years_war	KUR	Duchy of Courland
 RIG	seven_years_war	RIG	Prince-Archbishopric of Riga
 TEU	seven_years_war	TEU	Teutonic Order
-PLC	seven_years_war	PLC	Polish-Lithuanian Commonwealth
+PLC	seven_years_war	PLC_king_wettin	Polish-Lithuanian Commonwealth
 VOL	seven_years_war	VOL	Grand Principality of Volhynia
 KIE	seven_years_war	KIE	Principality of Kyiv
 CHR	seven_years_war	CHR	Principality of Chernihiv
@@ -9382,7 +9382,7 @@ PRU	american_independence	PRU_late	Kingdom of Prussia
 KUR	american_independence	KUR	Duchy of Courland
 RIG	american_independence	RIG	Prince-Archbishopric of Riga
 TEU	american_independence	TEU	Teutonic Order
-PLC	american_independence	PLC	Polish-Lithuanian Commonwealth
+PLC	american_independence	PLC_king_poniatowski	Polish-Lithuanian Commonwealth
 VOL	american_independence	VOL	Grand Principality of Volhynia
 KIE	american_independence	KIE	Principality of Kyiv
 CHR	american_independence	CHR	Principality of Chernihiv
@@ -10413,7 +10413,7 @@ PRU	french_revolution	PRU_late	Kingdom of Prussia
 KUR	french_revolution	KUR	Duchy of Courland
 RIG	french_revolution	RIG	Prince-Archbishopric of Riga
 TEU	french_revolution	TEU	Teutonic Order
-PLC	french_revolution	PLC	Polish-Lithuanian Commonwealth
+PLC	french_revolution	PLC_king_poniatowski	Polish-Lithuanian Commonwealth
 VOL	french_revolution	VOL	Grand Principality of Volhynia
 KIE	french_revolution	KIE	Principality of Kyiv
 CHR	french_revolution	CHR	Principality of Chernihiv
@@ -11444,7 +11444,7 @@ PRU	revolutionary_france	PRU_late	Kingdom of Prussia
 KUR	revolutionary_france	KUR	Duchy of Courland
 RIG	revolutionary_france	RIG	Prince-Archbishopric of Riga
 TEU	revolutionary_france	TEU	Teutonic Order
-PLC	revolutionary_france	PLC	Polish-Lithuanian Commonwealth
+PLC	revolutionary_france	PLC_king_poniatowski	Polish-Lithuanian Commonwealth
 VOL	revolutionary_france	VOL	Grand Principality of Volhynia
 KIE	revolutionary_france	KIE	Principality of Kyiv
 CHR	revolutionary_france	CHR	Principality of Chernihiv

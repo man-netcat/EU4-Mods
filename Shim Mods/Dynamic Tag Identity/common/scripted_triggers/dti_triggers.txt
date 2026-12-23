@@ -183,8 +183,20 @@ dti_aragonese_sicily_trigger = {
 	SIC = { dynasty = "d'Aragó" }
 }
 
+dti_askanier_dynasty_trigger = {
+	dynasty = "Askanier"
+}
+
 dti_austria_ownership_trigger = {
 	dti_holds_land_trigger = { tag = HAB province = 134 }
+}
+
+dti_avis_dynasty_trigger = {
+	dynasty = "de Avis"
+}
+
+dti_bathory_dynasty_trigger = {
+	dynasty = "Báthory"
 }
 
 dti_below_duchy_trigger = {
@@ -203,6 +215,18 @@ dti_bohemia_ownership_trigger = {
 	dti_holds_land_trigger = { tag = BOH province = 266 }
 }
 
+dti_bonde_dynasty_trigger = {
+	dynasty = "Bonde"
+}
+
+dti_bourbon_dynasty_trigger = {
+	dynasty = "de Bourbon"
+}
+
+dti_brankovic_dynasty_trigger = {
+	dynasty = "Brankovic"
+}
+
 dti_british_subject_trigger = {
 	OR = { dti_GBR_ensign_trigger = yes dti_ENG_ensign_trigger = yes dti_SCO_ensign_trigger = yes }
 }
@@ -211,7 +235,7 @@ dti_brythonic_trigger = {
 	OR = { primary_culture = breton primary_culture = cornish primary_culture = welsh }
 }
 
-dti_burgundy_dynasty_trigger = {
+dti_burgundy_houses_trigger = {
 	dynasty = "de Bourgogne"
 }
 
@@ -231,8 +255,12 @@ dti_capetian_semy_trigger = {
 	OR = { dti_late_capetian_houses_trigger = yes dynasty = "de Évreux" }
 }
 
+dti_dreux_dynasty_trigger = {
+	dynasty = "de Dreux"
+}
+
 dti_capetian_trigger = {
-	OR = { dti_capetian_semy_trigger = yes dynasty = "de Dreux" }
+	OR = { dti_capetian_semy_trigger = yes dti_dreux_dynasty_trigger = yes }
 }
 
 dti_castile_dynasty_trigger = {
@@ -245,6 +273,10 @@ dti_celtic_group_trigger = {
 
 dti_chinese_empire_trigger = {
 	OR = { culture_group = east_asian has_reform = celestial_empire }
+}
+
+dti_chodkiewicz_dynasty_trigger = {
+	dynasty = "Chodkiewicz"
 }
 
 dti_christian_theocracy_trigger = {
@@ -290,6 +322,10 @@ dti_crown_of_aragon_trigger = {
 	dti_sicily_ownership_trigger = yes
 }
 
+dti_czartoryski_dynasty_trigger = {
+	OR = { dynasty = "Czartoryski" dynasty = "Chartoryski" }
+}
+
 dti_daimyo_trigger = {
 	culture_group = japanese_g
 	has_reform = daimyo
@@ -306,6 +342,10 @@ dti_dharmic_theocracy_trigger = {
 
 dti_discovery_age_3_trigger = {
 	is_year = 1453
+}
+
+dti_draculesti_dynasty_trigger = {
+	dynasty = "Draculesti"
 }
 
 dti_duchy_frisian_freedom_tags_trigger = {
@@ -333,6 +373,10 @@ dti_eastern_turkic_trigger = {
 	OR = { primary_culture = kirgiz primary_culture = uyghur }
 }
 
+dti_egmond_dynasty_trigger = {
+	dynasty = "van Egmond"
+}
+
 dti_elected_emperor_trigger = {
 	is_emperor = yes
 	is_part_of_hre = yes
@@ -355,6 +399,10 @@ dti_este_dynasty_trigger = {
 
 dti_flanders_ownership_trigger = {
 	dti_holds_land_trigger = { tag = FLA province = 90 }
+}
+
+dti_foix_dynasty_trigger = {
+	dynasty = "de Foix"
 }
 
 dti_free_city_republic_trigger = {
@@ -380,12 +428,20 @@ dti_ghibellines_trigger = {
 	OR = { is_emperor = yes AND = { capital_scope = { region = italy_region } OR = { is_subject_of = emperor alliance_with = emperor has_opinion = { who = emperor value = 150 } AND = { is_part_of_hre = yes has_country_flag = reined_in_for_shadow_kingdom } } } }
 }
 
+dti_gonzaga_dynasty_trigger = {
+	dynasty = "Gonzaga"
+}
+
 dti_granada_ownership_trigger = {
 	dti_holds_land_trigger = { tag = GRA province = 223 }
 }
 
 dti_greek_trigger = {
 	OR = { culture_group = byzantine primary_culture = gothic_ger primary_culture = roman }
+}
+
+dti_gryf_trigger = {
+	dynasty = "Gryf"
 }
 
 dti_guelphs_trigger = {
@@ -416,6 +472,10 @@ dti_hafsid_tunis_trigger = {
 
 dti_has_vassal_trigger = {
 	any_subject_country = { tag = $tag$ is_subject_of_type = vassal }
+}
+
+dti_hessen_dynasty_trigger = {
+	dynasty = "von Hessen"
 }
 
 dti_hetumids_dynasty_trigger = {
@@ -500,6 +560,22 @@ dti_kingdom_united_states_tags_trigger = {
 	OR = { tag = USA tag = MEX }
 }
 
+dti_kotromanic_dynasty_trigger = {
+	dynasty = "Kotromanic"
+}
+
+dti_kurnatowski_dynasty_trigger = {
+	dynasty = "Kurnatowski"
+}
+
+dti_lancaster_dynasty_trigger = {
+	dynasty = "Lancaster"
+}
+
+dti_lanckoronski_dynasty_trigger = {
+	dynasty = "Lanckoronski"
+}
+
 dti_lang_dynasty_trigger = {
 	dynasty = "Lang"
 }
@@ -513,12 +589,20 @@ dti_latin_group_trigger = {
 	OR = { culture_group = latin culture_group = french culture_group = iberian }
 }
 
+dti_leszczynski_dynasty_trigger = {
+	dynasty = "Leszczynski"
+}
+
 dti_limburg_ownership_trigger = {
 	dti_holds_land_trigger = { tag = LIM province = 2974 }
 }
 
 dti_lithuanian_trigger = {
 	OR = { primary_culture = latvian primary_culture = lithuanian primary_culture = prussian }
+}
+
+dti_lubomirski_dynasty_trigger = {
+	dynasty = "Lubomirski"
 }
 
 dti_luxembourg_dynasty_trigger = {
@@ -539,8 +623,16 @@ dti_maya_trigger = {
 	OR = { primary_culture = putun primary_culture = yucatec }
 }
 
+dti_mecklenburg_dynasty_trigger = {
+	dynasty = "von Mecklenburg"
+}
+
 dti_medici_dynasty_trigger = {
 	dynasty = "de' Medici"
+}
+
+dti_mielzynski_dynasty_trigger = {
+	dynasty = "Mielzynski"
 }
 
 dti_mongolian_trigger = {
@@ -553,6 +645,10 @@ dti_nasrid_granada_trigger = {
 	religion_group = muslim
 }
 
+dti_nassau_dynasty_trigger = {
+	dynasty = "von Nassau"
+}
+
 dti_no_sicilian_arms_trigger = {
 	NOT = { dti_sicily_ownership_trigger = yes }
 	NOT = { dti_aragonese_sicily_trigger = yes }
@@ -560,6 +656,14 @@ dti_no_sicilian_arms_trigger = {
 
 dti_novgorod_ownership_trigger = {
 	dti_holds_land_trigger = { tag = NOV province = 310 }
+}
+
+dti_oldenburg_dynasty_trigger = {
+	dynasty = "von Oldenburg"
+}
+
+dti_opalinski_dynasty_trigger = {
+	dynasty = "Opalinski"
 }
 
 dti_ottoman_dynasty_trigger = {
@@ -572,6 +676,10 @@ dti_overseas_colonies_trigger = {
 
 dti_owns_french_land_trigger = {
 	any_owned_province = { region = france_region }
+}
+
+dti_pac_dynasty_trigger = {
+	dynasty = "Pac"
 }
 
 dti_palaiologos_dynasty_trigger = {
@@ -594,6 +702,10 @@ dti_plantagenet_trigger = {
 	OR = { dynasty = "Plantagenet" dynasty = "Lancaster" }
 }
 
+dti_podebrad_dynasty_trigger = {
+	dynasty = "Podebrad"
+}
+
 dti_poland_ownership_trigger = {
 	dti_holds_land_trigger = { tag = POL province = 262 }
 }
@@ -603,8 +715,24 @@ dti_pomerania_ownership_trigger = {
 	dti_no_rival_trigger = { tag = POM }
 }
 
+dti_poniatowski_dynasty_trigger = {
+	dynasty = "Poniatowski"
+}
+
+dti_potocki_dynasty_trigger = {
+	dynasty = "Potocki"
+}
+
+dti_premyslid_dynasty_trigger = {
+	dynasty = "Premyslovci"
+}
+
 dti_protestant_trigger = {
 	OR = { religion = protestant religion = reformed religion = anglican }
+}
+
+dti_radziwill_dynasty_trigger = {
+	dynasty = "Radziwill"
 }
 
 dti_revolutionary_trigger = {
@@ -617,6 +745,14 @@ dti_revolutions_age_6_trigger = {
 
 dti_rinpungpa_dynasty_trigger = {
 	dynasty = "Rinpungpa"
+}
+
+dti_romanov_dynasty_trigger = {
+	dynasty = "Romanov"
+}
+
+dti_rurikovich_dynasty_trigger = {
+	dynasty = "Rurikovich"
 }
 
 dti_russian_trigger = {
@@ -635,6 +771,14 @@ dti_saadi_morocco_trigger = {
 	religion_group = muslim
 }
 
+dti_sanguszko_dynasty_trigger = {
+	dynasty = "Sanguszko"
+}
+
+dti_sapieha_dynasty_trigger = {
+	dynasty = "Sapieha"
+}
+
 dti_savoy_dynasty_trigger = {
 	OR = { dynasty = "di Savoia" dynasty = "Savoy" dynasty = "Savoy-Carignan" }
 }
@@ -643,12 +787,20 @@ dti_scaglieri_dynasty_trigger = {
 	dynasty = "della Scala"
 }
 
+dti_schauenburg_dynasty_trigger = {
+	dynasty = "von Schauenburg"
+}
+
 dti_schwerin_ownership_trigger = {
 	dti_owns_or_subject_owns_trigger = { province = 46 }
 }
 
 dti_scottish_country_trigger = {
 	dti_culture_or_former_tag_trigger = { tag = SCO culture = highland_scottish }
+}
+
+dti_sforza_dynasty_trigger = {
+	dynasty = "Sforza"
 }
 
 dti_shogunate_trigger = {
@@ -660,6 +812,10 @@ dti_sicilian_arms_trigger = {
 	OR = { dti_sicily_ownership_trigger = yes dti_aragonese_sicily_trigger = yes }
 }
 
+dti_sobieski_dynasty_trigger = {
+	dynasty = "Sobieski"
+}
+
 dti_spanish_arms_trigger = {
 	OR = { dti_ARA_ensign_trigger = yes dti_CAS_ensign_trigger = yes dynasty = "d'Aragó" dynasty = "Fadrique" dynasty = "Urgell" dti_castile_dynasty_trigger = yes }
 }
@@ -668,9 +824,17 @@ dti_stettin_ownership_trigger = {
 	dti_holds_land_trigger = { tag = STE province = 1858 }
 }
 
+dti_stewart_dynasty_trigger = {
+	dynasty = "Stuart"
+}
+
 dti_subject_holds_land_trigger = {
 	any_subject_country = { owns = $province$ }
 	any_subject_country = { tag = $tag$ }
+}
+
+dti_taczanowski_dynasty_trigger = {
+	dynasty = "Taczanowski"
 }
 
 dti_tatar_trigger = {
@@ -679,6 +843,14 @@ dti_tatar_trigger = {
 
 dti_tamgha_trigger = {
 	OR = { dti_mongolian_trigger = yes dti_eastern_turkic_trigger = yes dti_tatar_trigger = yes }
+}
+
+dti_tarnowski_dynasty_trigger = {
+	dynasty = "Tarnowski"
+}
+
+dti_teczynski_dynasty_trigger = {
+	dynasty = "Teczynski"
 }
 
 dti_teutonic_order_trigger = {
@@ -699,16 +871,36 @@ dti_timurid_dynasty_trigger = {
 	dynasty = "Timurid"
 }
 
+dti_trastamara_dynasty_trigger = {
+	dynasty = "de Trastámara"
+}
+
+dti_tudor_dynasty_trigger = {
+	dynasty = "Tudor"
+}
+
 dti_turkish_trigger = {
 	OR = { primary_culture = turkish primary_culture = turkmeni }
+}
+
+dti_tyszkiewicz_dynasty_trigger = {
+	dynasty = "Tyszkiewicz"
 }
 
 dti_valois_anjou_houses_trigger = {
 	OR = { dynasty = "de Valois" dynasty = "de Valois-Anjou" }
 }
 
+dti_valois_dynasty_trigger = {
+	dynasty = "de Valois"
+}
+
 dti_valois_or_angevine_trigger = {
 	OR = { dynasty = "de Valois" dynasty = "d'Anjou" }
+}
+
+dti_vasa_dynasty_trigger = {
+	dynasty = "Vasa"
 }
 
 dti_verona_ownership_trigger = {
@@ -731,6 +923,14 @@ dti_welsh_country_trigger = {
 	dti_culture_or_former_tag_trigger = { tag = WLS culture = welsh }
 }
 
+dti_wettin_dynasty_trigger = {
+	dynasty = "von Wettin"
+}
+
+dti_wisniowiecki_dynasty_trigger = {
+	dynasty = "Wisniowiecki"
+}
+
 dti_wittelsbach_ruler_trigger = {
 	dynasty = "von Wittelsbach"
 }
@@ -741,6 +941,14 @@ dti_wittelsbach_dynasty_trigger = {
 
 dti_wolgast_ownership_trigger = {
 	dti_holds_land_trigger = { tag = WOL province = 2994 }
+}
+
+dti_wurttemberg_dynasty_trigger = {
+	dynasty = "von Württemberg"
+}
+
+dti_zamoyski_dynasty_trigger = {
+	dynasty = "Zamoyski"
 }
 
 dti_zayyanid_tlemcen_trigger = {

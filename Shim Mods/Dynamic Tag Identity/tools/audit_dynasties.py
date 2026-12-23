@@ -7,7 +7,8 @@
   1444 mod first, vanilla fallback) -> character -> EU5 dynasty id,
   paired with the EU4 tag's 1444 ruler dynasty string (history files).
 - EU4 dynasty universe: every dynasty string in EU4 history files
-  (later-period rulers count for dynamic flag/name triggers).
+  (later-period rulers count for dynamic flag/name triggers) and in the
+  cultures' lists, which new rulers get their dynasty from.
 
 Verdicts per referenced dynasty:
   OK            mapped string seen in 1444 evidence votes
@@ -25,7 +26,7 @@ Run from mod root: python3 tools/audit_dynasties.py
 """
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from eu4_data import EU4_GAME
+from eu4_data import EU4_GAME, culture_dynasties
 from eu5_data import EU5_GAME, EU5_MOD
 from eu5_vocabulary import DYNASTY_MAP
 from collections import Counter, defaultdict
@@ -96,6 +97,8 @@ def main():
             continue
         universe.update(re.findall(r'dynasty\s*=\s*"([^"]+)"', t))
         universe.update(re.findall(r'(?m)^\s+dynasty\s*=\s*([A-Za-z0-9_\'\-]+)\s*$', t))
+
+    universe |= culture_dynasties()
 
     index = {}
     with open(os.path.join(HERE, "tools", "tag_index.tsv")) as f:

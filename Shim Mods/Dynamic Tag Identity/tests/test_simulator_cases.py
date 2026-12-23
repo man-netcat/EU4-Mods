@@ -57,6 +57,40 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(ctx["rank"], 1)
         self.assertEqual(self.pick("ANJ"), ("ANJ_valois", "Appanage of Anjou"))
 
+    def test_elected_kings_of_poland(self):
+        """The land decides the quarters, the king's house the shield."""
+        bohemia, pomerania = {266}, {47, 48, 1858, 2994, 2995, 4745, 4746}
+        kings = {"Vasa": "vasa", "Báthory": "bathory", "von Wettin": "wettin", "de Valois": "valois",
+                 "Potocki": "potocki", "Czartoryski": "czartoryski", "Chartoryski": "czartoryski",
+                 "Premyslovci": "premyslid"}
+        for dynasty, king in kings.items():
+            with self.subTest(dynasty=dynasty):
+                self.assertEqual(self.pick("POL", dynasty=dynasty)[0], f"POL_king_{king}")
+                self.assertEqual(self.pick("PLC", dynasty=dynasty, owns=set())[0], f"PLC_king_{king}")
+                self.assertEqual(self.pick("PLC", dynasty=dynasty, owns=bohemia)[0], f"PLC_bohemia_king_{king}")
+                self.assertEqual(self.pick("PLC", dynasty=dynasty, owns=bohemia | pomerania)[0],
+                                 f"PLC_bohemia_pomerania_king_{king}")
+                self.assertEqual(self.pick("PLC", dynasty=dynasty, owns=set(), culture="lithuanian")[0],
+                                 f"PLC_lithuania_king_{king}")
+        # The native houses, and families without arms in EU5
+        for dynasty in ("Jagiellon", "Piast", "Oginski", None):
+            with self.subTest(dynasty=dynasty):
+                self.assertEqual(self.pick("POL", dynasty=dynasty)[0], "POL")
+                self.assertEqual(self.pick("PLC", dynasty=dynasty, owns=bohemia)[0], "PLC_bohemia")
+        # An absolute monarchy has its own flag, whoever is king.
+        self.assertEqual(self.pick("PLC", dynasty="Vasa", owns=bohemia, year=1700, gov="monarchy",
+                                   add_reform="absolutist_france_reform")[0], "PLC_coa")
+
+    def test_every_elected_king_can_be_shown(self):
+        """The list only has dynasties that EU4 can write, each with its picture."""
+        texts = self.flag_entries["flag_POL"]["text"]
+        keys = [eu4_state.text_value(text["localisation_key"]) for text in texts]
+        self.assertEqual(len(keys), len(set(keys)))
+        for key in keys[:-1]:
+            self.assertIn(key, self.manifest)
+            self.assertIn(key.replace("POL_", "PLC_", 1), self.manifest)
+        self.assertEqual(keys[-1], "POL")
+
     def test_AVE_formation_uses_default_english_arms(self):
         self.assertFalse(sim.history_ctx("AVE")["owns"])
         self.assertNotIn("AVE", sim.SUBJECT_OF)
