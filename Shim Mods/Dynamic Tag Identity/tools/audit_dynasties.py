@@ -123,7 +123,8 @@ def main():
 
     ref = set()
     roots = [f"{EU5_GAME}/main_menu/common", f"{EU5_GAME}/in_game/common",
-             f"{EU5_MOD}/main_menu/common", f"{EU5_MOD}/in_game/common"]
+             f"{EU5_MOD}/main_menu/common", f"{EU5_MOD}/in_game/common",
+             f"{HERE}/tools/eu4_only_flags/common"]
     for root in roots:
         for p in glob.glob(root + "/**/*.txt", recursive=True):
             if any(k in p for k in ("scripted_triggers", "flag_definitions", "customizable_localization")):

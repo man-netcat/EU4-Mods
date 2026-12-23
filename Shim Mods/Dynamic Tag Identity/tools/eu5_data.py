@@ -92,6 +92,7 @@ def load_scripted_triggers():
     load_paths(glob.glob(f"{EU5_GAME}/main_menu/common/scripted_triggers/*.txt"), trig, overwrite=True)
     load_paths(glob.glob(f"{EU5_GAME}/in_game/common/scripted_triggers/*.txt"), trig, overwrite=False)
     load_paths(glob.glob(f"{EU5_MOD}/main_menu/common/scripted_triggers/*.txt"), trig, overwrite=True)
+    load_paths(glob.glob(f"{modpaths.eu4_only_flags()}/common/scripted_triggers/*.txt"), trig, overwrite=True)
     load_paths(glob.glob(f"{EU5_MOD}/in_game/common/scripted_triggers/*.txt"), trig, overwrite=False)
     return trig
 

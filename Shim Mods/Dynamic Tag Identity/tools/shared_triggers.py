@@ -35,6 +35,7 @@ NAMED = {
     "welsh_country": "OR = { primary_culture = welsh was_tag = WLS }",
     "cornish_country": "OR = { primary_culture = cornish was_tag = CRN }",
     "irish_country": "OR = { culture_group = gaelic was_tag = IRE }",
+    "was_lithuania": "OR = { was_tag = LIT AND = { primary_culture = lithuanian NOT = { was_tag = POL } } }",
     "chinese_empire": "OR = { culture_group = east_asian has_reform = celestial_empire }",
     # governments and religion
     "revolutionary": "OR = { has_reform = revolutionary_republic has_reform = revolutionary_republic_reform"

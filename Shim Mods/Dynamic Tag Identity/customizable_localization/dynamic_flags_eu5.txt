@@ -4198,7 +4198,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia_coa
 		trigger = {
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_late_absolute_monarchy_trigger = yes
 		dti_ruthenia_trigger = yes
 		}
@@ -4215,7 +4215,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_coa
 		trigger = {
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_late_absolute_monarchy_trigger = yes
 		}
 	}
@@ -4231,15 +4231,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_valois
 		trigger = {
 		dti_valois_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4249,15 +4241,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4267,6 +4251,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_sobieski
 		trigger = {
 		dti_sobieski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4276,24 +4261,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_wettin
 		trigger = {
 		dti_wettin_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4303,6 +4271,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4312,24 +4281,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_radziwill
 		trigger = {
 		dti_radziwill_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4339,15 +4291,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4357,96 +4301,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_novgorod_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4456,6 +4311,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_podebrad
 		trigger = {
 		dti_podebrad_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4465,6 +4321,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_premyslid
 		trigger = {
 		dti_premyslid_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4474,6 +4331,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_gryf
 		trigger = {
 		dti_gryf_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4483,6 +4341,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_habsburg
 		trigger = {
 		dti_habsburg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4492,6 +4351,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_hohenzollern
 		trigger = {
 		dti_hohenzollern_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4501,6 +4361,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_wittelsbach
 		trigger = {
 		dti_wittelsbach_ruler_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4510,6 +4371,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_bourbon
 		trigger = {
 		dti_bourbon_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4519,6 +4381,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_hunyadi
 		trigger = {
 		dti_hunyadi_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4528,6 +4391,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_rurikovich
 		trigger = {
 		dti_rurikovich_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4537,6 +4401,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_oldenburg
 		trigger = {
 		dti_oldenburg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4546,6 +4411,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_savoy
 		trigger = {
 		dti_savoy_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4555,6 +4421,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_gonzaga
 		trigger = {
 		dti_gonzaga_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4564,6 +4431,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_trastamara
 		trigger = {
 		dti_trastamara_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4573,6 +4441,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_avis
 		trigger = {
 		dti_avis_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4582,6 +4451,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_lancaster
 		trigger = {
 		dti_lancaster_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4591,6 +4461,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_stewart
 		trigger = {
 		dti_stewart_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4600,6 +4471,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_burgundy
 		trigger = {
 		dti_burgundy_houses_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4609,6 +4481,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_dreux
 		trigger = {
 		dti_dreux_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4618,6 +4491,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_mecklenburg
 		trigger = {
 		dti_mecklenburg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4627,6 +4501,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_askanier
 		trigger = {
 		dti_askanier_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4636,6 +4511,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_hessen
 		trigger = {
 		dti_hessen_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4645,6 +4521,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_wurttemberg
 		trigger = {
 		dti_wurttemberg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4654,6 +4531,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_nassau
 		trigger = {
 		dti_nassau_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4663,6 +4541,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_schauenburg
 		trigger = {
 		dti_schauenburg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4672,6 +4551,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_egmond
 		trigger = {
 		dti_egmond_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4681,6 +4561,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_foix
 		trigger = {
 		dti_foix_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4690,6 +4571,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_deste
 		trigger = {
 		dti_este_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4699,6 +4581,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_visconti
 		trigger = {
 		dti_visconti_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4708,6 +4591,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_sforza
 		trigger = {
 		dti_sforza_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4717,6 +4601,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_palaiologos
 		trigger = {
 		dti_palaiologos_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4726,6 +4611,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_brankovic
 		trigger = {
 		dti_brankovic_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4735,6 +4621,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_kotromanic
 		trigger = {
 		dti_kotromanic_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4744,6 +4631,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_draculesti
 		trigger = {
 		dti_draculesti_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4753,6 +4641,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_bonde
 		trigger = {
 		dti_bonde_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4762,6 +4651,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_romanov
 		trigger = {
 		dti_romanov_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4771,6 +4661,177 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod_king_tudor
 		trigger = {
 		dti_tudor_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_novgorod_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -4780,16 +4841,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_valois
 		trigger = {
 		dti_valois_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -4798,16 +4850,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -4816,7 +4859,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_sobieski
 		trigger = {
 		dti_sobieski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -4825,25 +4868,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_wettin
 		trigger = {
 		dti_wettin_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -4852,7 +4877,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -4861,25 +4886,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_radziwill
 		trigger = {
 		dti_radziwill_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -4888,16 +4895,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -4906,97 +4904,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		dti_novgorod_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_novgorod_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5005,7 +4913,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_podebrad
 		trigger = {
 		dti_podebrad_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5014,7 +4922,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_premyslid
 		trigger = {
 		dti_premyslid_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5023,7 +4931,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_gryf
 		trigger = {
 		dti_gryf_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5032,7 +4940,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_habsburg
 		trigger = {
 		dti_habsburg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5041,7 +4949,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_hohenzollern
 		trigger = {
 		dti_hohenzollern_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5050,7 +4958,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_wittelsbach
 		trigger = {
 		dti_wittelsbach_ruler_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5059,7 +4967,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_bourbon
 		trigger = {
 		dti_bourbon_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5068,7 +4976,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_hunyadi
 		trigger = {
 		dti_hunyadi_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5077,7 +4985,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_rurikovich
 		trigger = {
 		dti_rurikovich_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5086,7 +4994,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_oldenburg
 		trigger = {
 		dti_oldenburg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5095,7 +5003,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_savoy
 		trigger = {
 		dti_savoy_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5104,7 +5012,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_gonzaga
 		trigger = {
 		dti_gonzaga_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5113,7 +5021,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_trastamara
 		trigger = {
 		dti_trastamara_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5122,7 +5030,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_avis
 		trigger = {
 		dti_avis_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5131,7 +5039,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_lancaster
 		trigger = {
 		dti_lancaster_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5140,7 +5048,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_stewart
 		trigger = {
 		dti_stewart_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5149,7 +5057,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_burgundy
 		trigger = {
 		dti_burgundy_houses_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5158,7 +5066,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_dreux
 		trigger = {
 		dti_dreux_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5167,7 +5075,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_mecklenburg
 		trigger = {
 		dti_mecklenburg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5176,7 +5084,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_askanier
 		trigger = {
 		dti_askanier_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5185,7 +5093,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_hessen
 		trigger = {
 		dti_hessen_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5194,7 +5102,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_wurttemberg
 		trigger = {
 		dti_wurttemberg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5203,7 +5111,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_nassau
 		trigger = {
 		dti_nassau_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5212,7 +5120,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_schauenburg
 		trigger = {
 		dti_schauenburg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5221,7 +5129,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_egmond
 		trigger = {
 		dti_egmond_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5230,7 +5138,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_foix
 		trigger = {
 		dti_foix_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5239,7 +5147,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_deste
 		trigger = {
 		dti_este_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5248,7 +5156,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_visconti
 		trigger = {
 		dti_visconti_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5257,7 +5165,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_sforza
 		trigger = {
 		dti_sforza_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5266,7 +5174,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_palaiologos
 		trigger = {
 		dti_palaiologos_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5275,7 +5183,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_brankovic
 		trigger = {
 		dti_brankovic_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5284,7 +5192,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_kotromanic
 		trigger = {
 		dti_kotromanic_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5293,7 +5201,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_draculesti
 		trigger = {
 		dti_draculesti_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5302,7 +5210,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_bonde
 		trigger = {
 		dti_bonde_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5311,7 +5219,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_romanov
 		trigger = {
 		dti_romanov_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5320,7 +5228,160 @@ defined_text = {
 		localisation_key = PLC_lithuania_novgorod_king_tudor
 		trigger = {
 		dti_tudor_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_novgorod_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_novgorod_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -5335,27 +5396,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_bohemia_pomerania_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_bohemia_pomerania_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		}
@@ -5380,24 +5423,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_bohemia_pomerania_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_bohemia_pomerania_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
@@ -5416,24 +5441,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_bohemia_pomerania_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_bohemia_pomerania_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
@@ -5443,108 +5450,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_bohemia_pomerania_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_bohemia_pomerania_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_pomerania_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		}
@@ -5875,6 +5783,159 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = PLC_bohemia_pomerania_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_pomerania_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = PLC_ruthenia_bohemia_king_valois
 		trigger = {
 		dti_valois_dynasty_trigger = yes
@@ -5884,27 +5945,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_ruthenia_bohemia_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
 		dti_ruthenia_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		}
@@ -5929,24 +5972,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_ruthenia_bohemia_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
@@ -5965,24 +5990,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_ruthenia_bohemia_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
@@ -5992,108 +5999,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_ruthenia_bohemia_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_bohemia_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
 		dti_ruthenia_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		}
@@ -6424,6 +6332,159 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_bohemia_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = PLC_ruthenia_pomerania_king_valois
 		trigger = {
 		dti_valois_dynasty_trigger = yes
@@ -6433,27 +6494,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_ruthenia_pomerania_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
 		dti_ruthenia_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		}
@@ -6478,24 +6521,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_ruthenia_pomerania_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
@@ -6514,24 +6539,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_ruthenia_pomerania_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
@@ -6541,108 +6548,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_ruthenia_pomerania_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_ruthenia_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_ruthenia_pomerania_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
 		dti_ruthenia_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		}
@@ -6973,6 +6881,159 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_pomerania_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_ruthenia_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = PLC_bohemia_king_valois
 		trigger = {
 		dti_valois_dynasty_trigger = yes
@@ -6981,25 +7042,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_bohemia_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_bohemia_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		}
 	}
@@ -7021,22 +7066,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_bohemia_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_bohemia_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
@@ -7053,22 +7082,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_bohemia_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_bohemia_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
@@ -7077,97 +7090,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_bohemia_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_bohemia_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_bohemia_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_bohemia_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
 		dti_bohemia_ownership_trigger = yes
 		}
 	}
@@ -7461,6 +7386,142 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = PLC_bohemia_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_bohemia_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_bohemia_ownership_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = PLC_pomerania_king_valois
 		trigger = {
 		dti_valois_dynasty_trigger = yes
@@ -7469,25 +7530,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_pomerania_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_pomerania_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		}
 	}
@@ -7509,22 +7554,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_pomerania_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_pomerania_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
@@ -7541,22 +7570,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_pomerania_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_pomerania_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
@@ -7565,97 +7578,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_pomerania_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_pomerania_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_pomerania_ownership_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_pomerania_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
 		dti_pomerania_ownership_trigger = yes
 		}
 	}
@@ -7949,17 +7874,146 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_valois
+		localisation_key = PLC_pomerania_king_bathory
 		trigger = {
-		dti_valois_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		dti_bathory_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
 		}
 	}
 
 	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_bathory
+		localisation_key = PLC_pomerania_king_wisniowiecki
 		trigger = {
-		dti_bathory_dynasty_trigger = yes
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_pomerania_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_pomerania_ownership_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_valois
+		trigger = {
+		dti_valois_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -7968,14 +8022,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -7984,6 +8031,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_sobieski
 		trigger = {
 		dti_sobieski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -7992,22 +8040,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_wettin
 		trigger = {
 		dti_wettin_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8016,6 +8049,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8024,22 +8058,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_radziwill
 		trigger = {
 		dti_radziwill_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8048,14 +8067,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8064,86 +8076,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_ruthenia_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8152,6 +8085,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_podebrad
 		trigger = {
 		dti_podebrad_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8160,6 +8094,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_premyslid
 		trigger = {
 		dti_premyslid_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8168,6 +8103,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_gryf
 		trigger = {
 		dti_gryf_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8176,6 +8112,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_habsburg
 		trigger = {
 		dti_habsburg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8184,6 +8121,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_hohenzollern
 		trigger = {
 		dti_hohenzollern_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8192,6 +8130,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_wittelsbach
 		trigger = {
 		dti_wittelsbach_ruler_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8200,6 +8139,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_bourbon
 		trigger = {
 		dti_bourbon_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8208,6 +8148,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_hunyadi
 		trigger = {
 		dti_hunyadi_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8216,6 +8157,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_rurikovich
 		trigger = {
 		dti_rurikovich_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8224,6 +8166,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_oldenburg
 		trigger = {
 		dti_oldenburg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8232,6 +8175,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_savoy
 		trigger = {
 		dti_savoy_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8240,6 +8184,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_gonzaga
 		trigger = {
 		dti_gonzaga_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8248,6 +8193,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_trastamara
 		trigger = {
 		dti_trastamara_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8256,6 +8202,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_avis
 		trigger = {
 		dti_avis_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8264,6 +8211,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_lancaster
 		trigger = {
 		dti_lancaster_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8272,6 +8220,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_stewart
 		trigger = {
 		dti_stewart_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8280,6 +8229,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_burgundy
 		trigger = {
 		dti_burgundy_houses_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8288,6 +8238,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_dreux
 		trigger = {
 		dti_dreux_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8296,6 +8247,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_mecklenburg
 		trigger = {
 		dti_mecklenburg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8304,6 +8256,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_askanier
 		trigger = {
 		dti_askanier_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8312,6 +8265,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_hessen
 		trigger = {
 		dti_hessen_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8320,6 +8274,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_wurttemberg
 		trigger = {
 		dti_wurttemberg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8328,6 +8283,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_nassau
 		trigger = {
 		dti_nassau_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8336,6 +8292,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_schauenburg
 		trigger = {
 		dti_schauenburg_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8344,6 +8301,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_egmond
 		trigger = {
 		dti_egmond_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8352,6 +8310,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_foix
 		trigger = {
 		dti_foix_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8360,6 +8319,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_deste
 		trigger = {
 		dti_este_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8368,6 +8328,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_visconti
 		trigger = {
 		dti_visconti_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8376,6 +8337,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_sforza
 		trigger = {
 		dti_sforza_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8384,6 +8346,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_palaiologos
 		trigger = {
 		dti_palaiologos_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8392,6 +8355,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_brankovic
 		trigger = {
 		dti_brankovic_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8400,6 +8364,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_kotromanic
 		trigger = {
 		dti_kotromanic_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8408,6 +8373,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_draculesti
 		trigger = {
 		dti_draculesti_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8416,6 +8382,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_bonde
 		trigger = {
 		dti_bonde_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8424,6 +8391,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_romanov
 		trigger = {
 		dti_romanov_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8432,6 +8400,648 @@ defined_text = {
 		localisation_key = PLC_lithuania_ruthenia_king_tudor
 		trigger = {
 		dti_tudor_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_ruthenia_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_valois
+		trigger = {
+		dti_valois_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_vasa
+		trigger = {
+		dti_vasa_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_sobieski
+		trigger = {
+		dti_sobieski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_wettin
+		trigger = {
+		dti_wettin_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_zamoyski
+		trigger = {
+		dti_zamoyski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_radziwill
+		trigger = {
+		dti_radziwill_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_czartoryski
+		trigger = {
+		dti_czartoryski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_tarnowski
+		trigger = {
+		dti_tarnowski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_podebrad
+		trigger = {
+		dti_podebrad_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_premyslid
+		trigger = {
+		dti_premyslid_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_gryf
+		trigger = {
+		dti_gryf_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_habsburg
+		trigger = {
+		dti_habsburg_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_hohenzollern
+		trigger = {
+		dti_hohenzollern_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_wittelsbach
+		trigger = {
+		dti_wittelsbach_ruler_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_bourbon
+		trigger = {
+		dti_bourbon_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_hunyadi
+		trigger = {
+		dti_hunyadi_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_rurikovich
+		trigger = {
+		dti_rurikovich_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_oldenburg
+		trigger = {
+		dti_oldenburg_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_savoy
+		trigger = {
+		dti_savoy_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_gonzaga
+		trigger = {
+		dti_gonzaga_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_trastamara
+		trigger = {
+		dti_trastamara_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_avis
+		trigger = {
+		dti_avis_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_lancaster
+		trigger = {
+		dti_lancaster_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_stewart
+		trigger = {
+		dti_stewart_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_burgundy
+		trigger = {
+		dti_burgundy_houses_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_dreux
+		trigger = {
+		dti_dreux_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_mecklenburg
+		trigger = {
+		dti_mecklenburg_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_askanier
+		trigger = {
+		dti_askanier_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_hessen
+		trigger = {
+		dti_hessen_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_wurttemberg
+		trigger = {
+		dti_wurttemberg_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_nassau
+		trigger = {
+		dti_nassau_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_schauenburg
+		trigger = {
+		dti_schauenburg_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_egmond
+		trigger = {
+		dti_egmond_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_foix
+		trigger = {
+		dti_foix_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_deste
+		trigger = {
+		dti_este_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_visconti
+		trigger = {
+		dti_visconti_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_sforza
+		trigger = {
+		dti_sforza_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_palaiologos
+		trigger = {
+		dti_palaiologos_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_brankovic
+		trigger = {
+		dti_brankovic_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_kotromanic
+		trigger = {
+		dti_kotromanic_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_draculesti
+		trigger = {
+		dti_draculesti_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_bonde
+		trigger = {
+		dti_bonde_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_romanov
+		trigger = {
+		dti_romanov_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_tudor
+		trigger = {
+		dti_tudor_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -8440,15 +9050,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_valois
 		trigger = {
 		dti_valois_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8456,15 +9058,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8472,7 +9066,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_sobieski
 		trigger = {
 		dti_sobieski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8480,23 +9074,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_wettin
 		trigger = {
 		dti_wettin_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8504,7 +9082,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8512,23 +9090,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_radziwill
 		trigger = {
 		dti_radziwill_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8536,15 +9098,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8552,87 +9106,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_lithuania_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8640,7 +9114,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_podebrad
 		trigger = {
 		dti_podebrad_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8648,7 +9122,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_premyslid
 		trigger = {
 		dti_premyslid_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8656,7 +9130,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_gryf
 		trigger = {
 		dti_gryf_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8664,7 +9138,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_habsburg
 		trigger = {
 		dti_habsburg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8672,7 +9146,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_hohenzollern
 		trigger = {
 		dti_hohenzollern_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8680,7 +9154,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_wittelsbach
 		trigger = {
 		dti_wittelsbach_ruler_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8688,7 +9162,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_bourbon
 		trigger = {
 		dti_bourbon_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8696,7 +9170,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_hunyadi
 		trigger = {
 		dti_hunyadi_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8704,7 +9178,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_rurikovich
 		trigger = {
 		dti_rurikovich_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8712,7 +9186,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_oldenburg
 		trigger = {
 		dti_oldenburg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8720,7 +9194,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_savoy
 		trigger = {
 		dti_savoy_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8728,7 +9202,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_gonzaga
 		trigger = {
 		dti_gonzaga_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8736,7 +9210,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_trastamara
 		trigger = {
 		dti_trastamara_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8744,7 +9218,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_avis
 		trigger = {
 		dti_avis_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8752,7 +9226,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_lancaster
 		trigger = {
 		dti_lancaster_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8760,7 +9234,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_stewart
 		trigger = {
 		dti_stewart_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8768,7 +9242,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_burgundy
 		trigger = {
 		dti_burgundy_houses_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8776,7 +9250,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_dreux
 		trigger = {
 		dti_dreux_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8784,7 +9258,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_mecklenburg
 		trigger = {
 		dti_mecklenburg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8792,7 +9266,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_askanier
 		trigger = {
 		dti_askanier_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8800,7 +9274,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_hessen
 		trigger = {
 		dti_hessen_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8808,7 +9282,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_wurttemberg
 		trigger = {
 		dti_wurttemberg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8816,7 +9290,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_nassau
 		trigger = {
 		dti_nassau_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8824,7 +9298,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_schauenburg
 		trigger = {
 		dti_schauenburg_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8832,7 +9306,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_egmond
 		trigger = {
 		dti_egmond_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8840,7 +9314,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_foix
 		trigger = {
 		dti_foix_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8848,7 +9322,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_deste
 		trigger = {
 		dti_este_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8856,7 +9330,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_visconti
 		trigger = {
 		dti_visconti_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8864,7 +9338,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_sforza
 		trigger = {
 		dti_sforza_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8872,7 +9346,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_palaiologos
 		trigger = {
 		dti_palaiologos_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8880,7 +9354,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_brankovic
 		trigger = {
 		dti_brankovic_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8888,7 +9362,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_kotromanic
 		trigger = {
 		dti_kotromanic_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8896,7 +9370,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_draculesti
 		trigger = {
 		dti_draculesti_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8904,7 +9378,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_bonde
 		trigger = {
 		dti_bonde_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8912,7 +9386,7 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_romanov
 		trigger = {
 		dti_romanov_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8920,7 +9394,143 @@ defined_text = {
 		localisation_key = PLC_lithuania_king_tudor
 		trigger = {
 		dti_tudor_dynasty_trigger = yes
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_lithuania_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -8932,23 +9542,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
 		}
 	}
 
@@ -8967,20 +9563,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
@@ -8995,20 +9577,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
@@ -9016,86 +9584,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = PLC_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = PLC_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = PLC_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
 		}
 	}
 
@@ -9352,8 +9843,128 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = PLC_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = PLC_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = PLC_lithuania_ruthenia_novgorod
 		trigger = {
+		dti_was_lithuania_trigger = yes
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		dti_novgorod_ownership_trigger = yes
 		}
@@ -9362,7 +9973,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_novgorod
 		trigger = {
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		dti_novgorod_ownership_trigger = yes
 		}
 	}
@@ -9408,6 +10019,14 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_ruthenia
 		trigger = {
+		dti_was_lithuania_trigger = yes
+		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
+		}
+	}
+
+	text = {
+		localisation_key = PLC_ruthenia
+		trigger = {
 		dti_subject_holds_land_trigger = { tag = KIE province = 280 }
 		}
 	}
@@ -9415,7 +10034,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania
 		trigger = {
-		dti_lithuanian_trigger = yes
+		dti_was_lithuania_trigger = yes
 		}
 	}
 
@@ -9460,23 +10079,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = POL_king_bathory
-		trigger = {
-		dti_bathory_dynasty_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = POL_king_vasa
 		trigger = {
 		dti_vasa_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_wisniowiecki
-		trigger = {
-		dti_wisniowiecki_dynasty_trigger = yes
 		}
 	}
 
@@ -9495,20 +10100,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = POL_king_leszczynski
-		trigger = {
-		dti_leszczynski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_poniatowski
-		trigger = {
-		dti_poniatowski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = POL_king_zamoyski
 		trigger = {
 		dti_zamoyski_dynasty_trigger = yes
@@ -9523,20 +10114,6 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = POL_king_potocki
-		trigger = {
-		dti_potocki_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_lubomirski
-		trigger = {
-		dti_lubomirski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = POL_king_czartoryski
 		trigger = {
 		dti_czartoryski_dynasty_trigger = yes
@@ -9544,86 +10121,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = POL_king_sapieha
-		trigger = {
-		dti_sapieha_dynasty_trigger = yes
-		}
-	}
-
-	text = {
 		localisation_key = POL_king_tarnowski
 		trigger = {
 		dti_tarnowski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_teczynski
-		trigger = {
-		dti_teczynski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_lanckoronski
-		trigger = {
-		dti_lanckoronski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_mielzynski
-		trigger = {
-		dti_mielzynski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_chodkiewicz
-		trigger = {
-		dti_chodkiewicz_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_opalinski
-		trigger = {
-		dti_opalinski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_taczanowski
-		trigger = {
-		dti_taczanowski_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_pac
-		trigger = {
-		dti_pac_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_sanguszko
-		trigger = {
-		dti_sanguszko_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_tyszkiewicz
-		trigger = {
-		dti_tyszkiewicz_dynasty_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = POL_king_kurnatowski
-		trigger = {
-		dti_kurnatowski_dynasty_trigger = yes
 		}
 	}
 
@@ -9876,6 +10376,125 @@ defined_text = {
 		localisation_key = POL_king_tudor
 		trigger = {
 		dti_tudor_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_bathory
+		trigger = {
+		dti_bathory_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_wisniowiecki
+		trigger = {
+		dti_wisniowiecki_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_leszczynski
+		trigger = {
+		dti_leszczynski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_poniatowski
+		trigger = {
+		dti_poniatowski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_potocki
+		trigger = {
+		dti_potocki_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_lubomirski
+		trigger = {
+		dti_lubomirski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_sapieha
+		trigger = {
+		dti_sapieha_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_teczynski
+		trigger = {
+		dti_teczynski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_lanckoronski
+		trigger = {
+		dti_lanckoronski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_mielzynski
+		trigger = {
+		dti_mielzynski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_chodkiewicz
+		trigger = {
+		dti_chodkiewicz_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_opalinski
+		trigger = {
+		dti_opalinski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_taczanowski
+		trigger = {
+		dti_taczanowski_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_pac
+		trigger = {
+		dti_pac_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_sanguszko
+		trigger = {
+		dti_sanguszko_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_tyszkiewicz
+		trigger = {
+		dti_tyszkiewicz_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = POL_king_kurnatowski
+		trigger = {
+		dti_kurnatowski_dynasty_trigger = yes
 		}
 	}
 

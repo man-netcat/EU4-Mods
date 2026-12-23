@@ -81,6 +81,20 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("PLC", dynasty="Vasa", owns=bohemia, year=1700, gov="monarchy",
                                    add_reform="absolutist_france_reform")[0], "PLC_coa")
 
+    def test_commonwealth_puts_first_what_it_was(self):
+        kiev = {"subject_tag": "KIE", "subject_owns": {280}}
+        lithuania = ({"former_tags": {"LIT"}}, {"former_tags": {"LIT", "POL"}}, {"culture": "lithuanian"})
+        poland = ({}, {"former_tags": {"POL"}}, {"former_tags": {"POL"}, "culture": "lithuanian"})
+        for land, version in (({}, ""), (kiev, "_ruthenia")):
+            for dynasty, king in (("Jagiellon", ""), ("Vasa", "_king_vasa")):
+                with self.subTest(land=version, king=king):
+                    for was in poland:
+                        self.assertEqual(self.pick("PLC", dynasty=dynasty, owns=set(), **land, **was)[0],
+                                         f"PLC{version}{king}")
+                    for was in lithuania:
+                        self.assertEqual(self.pick("PLC", dynasty=dynasty, owns=set(), **land, **was)[0],
+                                         f"PLC_lithuania{version}{king}")
+
     def test_every_elected_king_can_be_shown(self):
         """The list only has dynasties that EU4 can write, each with its picture."""
         texts = self.flag_entries["flag_POL"]["text"]

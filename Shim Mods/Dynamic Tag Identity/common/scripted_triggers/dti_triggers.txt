@@ -597,10 +597,6 @@ dti_limburg_ownership_trigger = {
 	dti_holds_land_trigger = { tag = LIM province = 2974 }
 }
 
-dti_lithuanian_trigger = {
-	OR = { primary_culture = latvian primary_culture = lithuanian primary_culture = prussian }
-}
-
 dti_lubomirski_dynasty_trigger = {
 	dynasty = "Lubomirski"
 }
@@ -913,6 +909,10 @@ dti_visconti_dynasty_trigger = {
 
 dti_wars_of_the_roses_trigger = {
 	is_year = 1455
+}
+
+dti_was_lithuania_trigger = {
+	OR = { was_tag = LIT AND = { primary_culture = lithuanian NOT = { was_tag = POL } } }
 }
 
 dti_wattasid_dynasty_trigger = {

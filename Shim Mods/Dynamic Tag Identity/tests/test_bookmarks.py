@@ -147,12 +147,14 @@ class TestBookmark1792Spots(BookmarkBase):
     def test_plc_ruthenia_flag_when_kiev_held(self):
         # Plain Ruthenia variants trigger on Kiev-as-subject only
         # (direct ownership keeps the regular PLC flag); coa variants
-        # stay absolutist-gated. EU5 culture gates dropped in pf.
+        # stay absolutist-gated. Lithuania comes first if the country was it.
         entry = self.flag_entries.get("flag_PLC")
         direct = sim.history_ctx("PLC"); direct["owns"] = {280}
-        self.assertNotEqual(sim.entry_key(entry, "PLC", direct), "PLC_lithuania_ruthenia")
+        self.assertEqual(sim.entry_key(entry, "PLC", direct), "PLC")
         subj = sim.history_ctx("PLC")
         subj["subject_owns"] = {280}; subj["subject_tag"] = "KIE"
+        self.assertEqual(sim.entry_key(entry, "PLC", subj), "PLC_ruthenia")
+        subj["former_tags"] = {"LIT"}
         self.assertEqual(sim.entry_key(entry, "PLC", subj), "PLC_lithuania_ruthenia")
 
     def test_hab_archduchy_reform_any_rank(self):

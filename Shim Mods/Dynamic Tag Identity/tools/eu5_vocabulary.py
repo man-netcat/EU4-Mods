@@ -336,6 +336,11 @@ SCRIPTED_TEXT = {
     # and Navarre are Trastamaras in both games.
     "coa_def_aragon_dynasty_trigger":
         'OR = { dynasty = "d\'Aragó" dynasty = "Fadrique" dynasty = "Urgell" dynasty = "de Trastámara" }',
+    # Only the Commonwealth's flags ask this. It stands for "was Lithuania";
+    # all others are the flags of one that was Poland. Lithuania has to become
+    # Poland before it can form the Commonwealth, so was_tag = POL alone does
+    # not make it Polish. The culture decides where it was neither.
+    "coa_def_lithuanian_trigger": "OR = { was_tag = LIT AND = { primary_culture = lithuanian NOT = { was_tag = POL } } }",
     # EU4 spells the house in the Polish way and in the Lithuanian one.
     "coa_def_czartoryski_dynasty_trigger": 'OR = { dynasty = "Czartoryski" dynasty = "Chartoryski" }',
     # Sweden and Norway share Denmark's king. EU4 gives them no ruler of

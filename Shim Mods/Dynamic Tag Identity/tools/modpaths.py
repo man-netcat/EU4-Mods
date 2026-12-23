@@ -85,6 +85,12 @@ def eu5_1444_mod():
     return require_dir("eu5_1444_mod")
 
 
+def eu4_only_flags():
+    """Flags in EU5's format for dynasties that EU5 does not define
+    (written by EU5-1444's tools/generate_polish_kings.py --eu4)."""
+    return os.path.join(HERE, "tools", "eu4_only_flags")
+
+
 def eu5_1444_main_menu():
     return os.path.join(eu5_1444_mod(), "main_menu")
 

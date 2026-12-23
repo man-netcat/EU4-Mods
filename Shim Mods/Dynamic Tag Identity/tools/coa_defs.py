@@ -27,8 +27,8 @@ def numbers(v):
 
 # ---------------- reading ----------------
 def files(folder):
-    """The scripts of a folder below main_menu/common, EU5-1444 last."""
-    return [path for root in (VANILLA, MOD) for path in sorted(glob.glob(f"{root}/common/{folder}/*.txt"))]
+    """The scripts of a folder below main_menu/common: EU5, EU5-1444, our own."""
+    return [path for root in (VANILLA, MOD, modpaths.eu4_only_flags()) for path in sorted(glob.glob(f"{root}/common/{folder}/*.txt"))]
 
 # ---------------- variables ----------------
 OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}

@@ -157,7 +157,9 @@ python3 tools/check_generated.py && python3 tools/golden.py
   the middle (`PLC_bohemia_king_vasa`): the land decides the quarters, the
   dynasty the shield. The houses are listed in EU5-1444's
   `tools/generate_polish_kings.py`; a new one needs a row there and its EU4
-  spelling in `EU4_DYNASTIES` (`eu5_vocabulary.py`). Families without arms in
+  spelling in `EU4_DYNASTIES` (`eu5_vocabulary.py`). Families that EU5 has no
+  dynasty for come from `tools/eu4_only_flags/`, which the same script writes
+  with `--eu4`. Families without arms in
   EU5, Jagiellon and Piast keep the usual flag, and so does an absolute monarchy.
 - A country without scripted arms gets the kind of flag that EU5's template
   lists choose for its culture, religion and government. The exact charge is

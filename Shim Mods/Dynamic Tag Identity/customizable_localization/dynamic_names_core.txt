@@ -370,7 +370,7 @@ defined_text = {
 	text = {
 		localisation_key = PLC_lithuania_poland
 		trigger = {
-		dti_lithuanian_trigger = yes
+		OR = { primary_culture = latvian primary_culture = lithuanian primary_culture = prussian }
 		}
 	}
 
