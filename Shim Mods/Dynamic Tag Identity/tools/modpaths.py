@@ -86,8 +86,7 @@ def eu5_1444_mod():
 
 
 def eu4_only_flags():
-    """Flags in EU5's format for dynasties that EU5 does not define
-    (written by EU5-1444's tools/generate_polish_kings.py --eu4)."""
+    """Our own flags in EU5's format (written by make_polish_kings.py)."""
     return os.path.join(HERE, "tools", "eu4_only_flags")
 
 

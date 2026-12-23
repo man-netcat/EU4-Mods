@@ -8,8 +8,8 @@ import filecmp, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HET = os.path.join(HERE, "..", "..", "Historical European Tags")
-SCRIPTS = ("make_setup_ranks.py", "make_eu4_ranks.py", "port_eu5_flags.py", "make_eu5_base_names.py",
-           "port_eu5_names.py")
+SCRIPTS = ("make_polish_kings.py", "make_setup_ranks.py", "make_eu4_ranks.py", "port_eu5_flags.py",
+           "make_eu5_base_names.py", "port_eu5_names.py")
 DIRS = ("customizable_localization", "common", "localisation", "tools")
 
 def _files(root):
