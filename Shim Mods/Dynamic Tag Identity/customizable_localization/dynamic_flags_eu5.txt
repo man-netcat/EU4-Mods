@@ -4327,6 +4327,32 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_NAX
+
+	text = {
+		localisation_key = NAX_venetian
+		trigger = {
+		government = monarchy
+		dti_crispo_dynasty_trigger = yes
+		overlord = { tag = VEN }
+		}
+	}
+
+	text = {
+		localisation_key = NAX_crispo
+		trigger = {
+		government = monarchy
+		dti_crispo_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = NAX
+	}
+
+}
+
+defined_text = {
 	name = flag_NED
 
 	text = {

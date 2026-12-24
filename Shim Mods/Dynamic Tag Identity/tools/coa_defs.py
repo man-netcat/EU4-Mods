@@ -4,7 +4,7 @@ import ast, colorsys, functools, glob, operator, os, re
 import numpy as np
 
 import colonial_flags
-import greek_flags
+import greece
 import modpaths
 import ruler_shields
 from parse_eu5 import Parser, blocks, read, tokenize
@@ -79,7 +79,7 @@ def load_defs():
         origin = "1444" if path.startswith(MOD) else "vanilla"
         out.update((name, (body, variables, origin)) for name, body in blocks(text))
     out.update((name, (body, {}, "own")) for name, body in blocks(ruler_shields.scripts()[ruler_shields.COATS]))
-    out.update((name, (body, {}, "own")) for name, body in blocks(colonial_flags.arms() + "\n" + greek_flags.arms()))
+    out.update((name, (body, {}, "own")) for name, body in blocks(colonial_flags.arms() + "\n" + greece.arms()))
     # Flag lists sometimes spell a coa with other capitals. Exact matches win,
     # and an ambiguous spelling stays unknown.
     folded = {}
@@ -150,7 +150,7 @@ def color_slots(coa):
 def gfx_roots():
     dlc = sorted(glob.glob(f"{modpaths.eu5_game()}/dlc/*/main_menu"))
     return [os.path.join(root, "gfx/coat_of_arms") for root in (VANILLA, MOD, *dlc)] + \
-        [os.path.dirname(colonial_flags.ARMS), os.path.dirname(greek_flags.ARMS)]
+        [os.path.dirname(colonial_flags.ARMS), os.path.dirname(greece.ARMS)]
 
 @functools.cache
 def _texture_names():

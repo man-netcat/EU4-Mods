@@ -308,6 +308,10 @@ dti_county_margraviate_tags_trigger = {
 	OR = { tag = BAD tag = BRA tag = JUL tag = MEI tag = MFA tag = MVA tag = SZO tag = SAX tag = SOR tag = VBO }
 }
 
+dti_crispo_dynasty_trigger = {
+	dynasty = "Crispo"
+}
+
 dti_sicily_ownership_trigger = {
 	OR = { AND = { owns = 125 owns = 2982 } any_subject_country = { owns = 125 owns = 2982 } }
 	dti_no_rival_trigger = { tag = SIC }

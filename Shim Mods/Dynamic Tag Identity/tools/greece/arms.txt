@@ -1,4 +1,4 @@
-# Flags of Athens and Epirus, in EU5's coat of arms script. The conditions are in tools/greek_flags.py.
+# Flags of Athens, Epirus and Naxos, in EU5's coat of arms script. The conditions are in tools/greece/__init__.py.
 # The emblems are EU5's, except the owl in colored_emblems/, which is from Imperator: Invictus.
 
 # The owl of the ancient coins. A made-up flag: no Greek state held Athens before 1821
@@ -202,5 +202,46 @@ EPI_angelos = {
 		instance = { position = { 0.295 0.5 } scale = { 0.36 0.36 } }
 		instance = { position = { 0.705 0.5 } scale = { 0.36 0.36 } }
 		instance = { position = { 0.5 0.748 } scale = { 0.36 0.36 } }
+	}
+}
+
+# The arms of the Crispo, dukes from 1383 to 1566
+NAX_crispo = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_fess_lozenges_crispi.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1.06 1.06 } }
+	}
+}
+
+# Made up: the arms of the Crispo under the lion of St Mark
+NAX_venetian = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.17 } scale = { 1 0.34 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_venice_lion_st_mark.dds"
+		color1 = "yellow"
+		color2 = "white"
+		color3 = "red"
+		instance = { position = { 0.5 0.17 } scale = { 0.32 0.32 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_fess_lozenges_crispi.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.67 } scale = { 0.8 0.8 } }
 	}
 }

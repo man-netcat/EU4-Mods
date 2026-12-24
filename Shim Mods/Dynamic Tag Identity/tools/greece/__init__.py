@@ -1,12 +1,14 @@
-"""Athens and Epirus: more flags, and the name of Mount Athos. Only EU4 has them.
+"""Athens, Epirus and Naxos: more flags, and the name of Mount Athos. Only EU4 has them.
 
 EU5 gives Athens one flag, the arms of the Acciaioli who ruled it in 1444, and Epirus
-those of the Tocco and of the Doukas. A country that none of FLAGS fits keeps these.
-The arms are in greek_arms/greek_arms.txt, with a note on what is historical. port_eu5_flags.py and port_eu5_names.py write both.
+those of the Tocco and of the Doukas. Naxos has those of the Sanudo there, whom the
+Crispo overthrew in 1383. A country that none of FLAGS fits keeps these.
+The arms are in arms.txt, with a note on what is historical, their emblems in
+colored_emblems. port_eu5_flags.py and port_eu5_names.py put it all in the mod.
 """
 import os
 
-ARMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "greek_arms", "greek_arms.txt")
+ARMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "arms.txt")
 
 GREEK = "primary_culture = greek"
 ORTHODOX = "government = theocracy\nreligion = orthodox"
@@ -29,6 +31,9 @@ FLAGS = {
         ("EPI_angelos", 'government = monarchy\ndynasty = "Angelos"'),
         ("EPI_byzantine", f"{BYZANTINE}\n{NOT_TOCCO}"),
         ("EPI_ottoman", f"{OTTOMAN}\n{NOT_TOCCO}")),
+    "NAX": (
+        ("NAX_venetian", 'government = monarchy\ndynasty = "Crispo"\noverlord = { tag = VEN }'),
+        ("NAX_crispo", 'government = monarchy\ndynasty = "Crispo"')),
 }
 
 # The monks' own state: the mountain lies in EU4's province of Macedonia.

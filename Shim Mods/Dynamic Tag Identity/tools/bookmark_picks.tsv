@@ -33,7 +33,7 @@ KNI	rise_of_the_ottomans	KNI	Knights Hospitaller
 MOE	rise_of_the_ottomans	MOE	Despotate of Morea
 MOL	rise_of_the_ottomans	MOL	Principality of Moldavia
 MON	rise_of_the_ottomans	ZTA	Princedom of Zeta
-NAX	rise_of_the_ottomans	NAX	Duchy of Naxos
+NAX	rise_of_the_ottomans	NAX_venetian	Duchy of Naxos
 RAG	rise_of_the_ottomans	RAG	Republic of Ragusa
 RMN	rise_of_the_ottomans	RMN_wallachia	Kingdom of Romania
 SER	rise_of_the_ottomans	SER	Despotate of Serbia
@@ -1064,7 +1064,7 @@ KNI	fall_of_byzantium	KNI	Knights Hospitaller
 MOE	fall_of_byzantium	MOE	Despotate of Morea
 MOL	fall_of_byzantium	MOL	Principality of Moldavia
 MON	fall_of_byzantium	ZTA	Princedom of Zeta
-NAX	fall_of_byzantium	NAX	Duchy of Naxos
+NAX	fall_of_byzantium	NAX_venetian	Duchy of Naxos
 RAG	fall_of_byzantium	RAG	Republic of Ragusa
 RMN	fall_of_byzantium	RMN_wallachia	Kingdom of Romania
 SER	fall_of_byzantium	SER	Despotate of Serbia
@@ -2095,7 +2095,7 @@ KNI	a_new_world	KNI	Knights Hospitaller
 MOE	a_new_world	MOE	Despotate of Morea
 MOL	a_new_world	MOL	Principality of Moldavia
 MON	a_new_world	ZTA	Princedom of Zeta
-NAX	a_new_world	NAX	Duchy of Naxos
+NAX	a_new_world	NAX_venetian	Duchy of Naxos
 RAG	a_new_world	RAG	Republic of Ragusa
 RMN	a_new_world	RMN_wallachia	Kingdom of Romania
 SER	a_new_world	SER	Despotate of Serbia
@@ -3126,7 +3126,7 @@ KNI	league_of_cambrai	KNI	Knights Hospitaller
 MOE	league_of_cambrai	MOE	Despotate of Morea
 MOL	league_of_cambrai	MOL	Principality of Moldavia
 MON	league_of_cambrai	ZTA	Princedom of Zeta
-NAX	league_of_cambrai	NAX	Duchy of Naxos
+NAX	league_of_cambrai	NAX_venetian	Duchy of Naxos
 RAG	league_of_cambrai	RAG	Republic of Ragusa
 RMN	league_of_cambrai	RMN_wallachia	Kingdom of Romania
 SER	league_of_cambrai	SER	Despotate of Serbia

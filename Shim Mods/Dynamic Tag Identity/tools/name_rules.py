@@ -8,7 +8,7 @@ countries in the game files.
 """
 import functools, os
 
-import greek_flags
+import greece
 import localisation as L
 import simulator as sim
 from eu4_state import RELIGION_GROUP
@@ -129,7 +129,7 @@ def construction_picks(eu5_flavour):
     of_name = f"{C}_prefix_rank_of_name"
     picks = [
         Pick(f"{C}_name_tribe", "government = native"),
-        Pick(of_name, greek_flags.MOUNT_ATHOS),
+        Pick(of_name, greece.MOUNT_ATHOS),
         # EU4 makes the elected emperor an empire at once. Below 1000
         # development the title follows the development (see EMPEROR_TITLES).
         Pick(of_name, _lines(ELECTED_EMPEROR, "NOT = { total_development = 1000 }")),

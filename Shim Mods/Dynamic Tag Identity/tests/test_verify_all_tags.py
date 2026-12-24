@@ -2694,7 +2694,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('NAV', self.defs)
 
     def test_NAX_1444_start(self):
-        self.assertEqual(self.picks.get("NAX"), ('NAX', 'Duchy of Naxos'))
+        self.assertEqual(self.picks.get("NAX"), ('NAX_venetian', 'Duchy of Naxos'))
         self.assertIn('NAX', self.defs)
 
     def test_NBI_1444_start(self):

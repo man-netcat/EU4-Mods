@@ -18,7 +18,7 @@ Run after make_eu5_base_names.py: python3 tools/port_eu5_names.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import colony_names
-import greek_flags
+import greece
 import localisation as L
 import name_blocks
 import name_loc
@@ -109,11 +109,11 @@ def main():
     report = []
     names, construction = country_names(report), constructions(report)
     usa = colony_names.united_states()
-    names["ATH"] = [Pick(greek_flags.NAME, greek_flags.MOUNT_ATHOS), *names.get("ATH", [Pick("ATH")])]
+    names["ATH"] = [Pick(greece.NAME, greece.MOUNT_ATHOS), *names.get("ATH", [Pick("ATH")])]
     titles = reachable(_with_rules(eu5_titles(report)))
     entries = {**names, "country_rank_name": titles, "country_flavor_prefix": reachable([Pick(usa.key + "_prefix", usa.condition), *prefixes(titles)]),
                colony_names.ENTRY: colony_names.picks()}
-    flavour = [colony_names.COLONY, usa, Pick(greek_flags.TITLE, greek_flags.MOUNT_ATHOS), *replacing_titles(titles)]
+    flavour = [colony_names.COLONY, usa, Pick(greece.TITLE, greece.MOUNT_ATHOS), *replacing_titles(titles)]
 
     folder = "customizable_localization"
     write(f"{folder}/dynamic_names_core.txt",
@@ -122,7 +122,7 @@ def main():
     write(f"{folder}/dyn_country_flavor.txt", HEADER + render("country_flavor", flavour))
     write("tools/exotic_govnames.txt", "\n".join(rules.native_titles()) + "\n")
 
-    own = {**rules.templates(), **rules.horde_templates(construction), **colony_names.texts(), **greek_flags.TEXTS}
+    own = {**rules.templates(), **rules.horde_templates(construction), **colony_names.texts(), **greece.TEXTS}
     for tag, special in conditional_names().items():
         own.update({special.key: special.name, special.key + "_ADJ": special.adjective,
                     f"{tag}_local": special.plain, f"{tag}_local_ADJ": special.plain_adjective})
