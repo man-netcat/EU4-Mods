@@ -179,6 +179,8 @@ void testGameBinary() {
         {ADDR_MapNameModeEnd, "CEU3GraphicalMap::PostRender"},
         {ADDR_PossibleRivalEntryCtor, "CPossibleRivalEntry::CPossibleRivalEntry"},
         {ADDR_DeclareWarAllyEntryCtor, "CDeclareWarDialogueAllyEntry::CDeclareWarDialogueAllyEntry"},
+        {ADDR_DbGetName, "CCountryDataBase::GetName"},
+        {ADDR_DbGetAdjective, "CCountryDataBase::GetAdjective"},
         {ADDR_PossibleRivalEntryCtorEnd, "CPossibleRivalEntry::Disable"}};
     for (const auto& [address, name] : called) {
         if (!eu4.named(address, name)) std::fprintf(stderr, "symbol: %s\n", name);

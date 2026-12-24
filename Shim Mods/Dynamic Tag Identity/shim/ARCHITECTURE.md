@@ -82,6 +82,12 @@ EU4's `dynasty` condition is never true in a republic, but its ruler has a
 dynasty and EU5 looks at that. `hook_GetRulingDynasty` gives it to our own
 entries (`HookGuard::inHook`); the rest of the game gets EU4's answer.
 
+Colonies and other countries made up while playing have no localisation text.
+`NameResolver` then reads `CountryApi::tableName` / `tableAdjective` (the game's
+name table) and never shows the bare tag. `hook_GetColonialNationName` makes
+`GetName` answer with the short form while the game names a new colony, so that
+"New [Root.GetName]" does not store "New Kingdom of England".
+
 ## State, locking, loading
 
 - Each module owns its caches and its `std::mutex`. Lock order (only nesting

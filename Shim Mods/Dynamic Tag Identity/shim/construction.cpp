@@ -22,7 +22,7 @@ CString NameResolver::locOrEmpty(const std::string& key) {
 // evaluated at the EU5 tier the texts were written for.
 NameResolver::Construction NameResolver::construct(void* country, LiveRank& rank, const std::string& tagStr,
                                                    const std::string& baseKey, const CString& baseName,
-                                                   const CString& baseAdj) {
+                                                   const CString& baseAdj, bool madeUp) {
     std::string govName;
     rank.set(std::max(ranks_.virtualNameRank(country, tagStr, rank.actual(), govName),
                       floors_.floorFor(tagStr)));
@@ -55,12 +55,21 @@ NameResolver::Construction NameResolver::construct(void* country, LiveRank& rank
                                            isGradeKey(prefixKey), rankText);
     CString article = locOrEmpty(baseKey + "_THE");
     if (article.empty()) article = locOrEmpty(tagStr + "_THE");
+    // "Thirteen Colonies" says it already.
+    if (madeUp && repeatsTitle(baseName, title.title)) {
+        out.ranked = false;
+        return out;
+    }
 
     // A variable that only EU5 has ($liege$, ...) cannot be filled: the plain
     // base name is shown instead.
     auto fill = [&](const CString& tmpl) -> CString {
-        CString s = fillTemplate(tmpl, {{"NAME", baseName}, {"ADJ", baseAdj}, {"PREFIX", title.prefix},
-                                        {"RANK", title.title}, {"ARTICLE", article}});
+        // "Colony of the Caribbean"
+        const bool the = article.empty() && baseName.compare(0, 4, "The ") == 0 &&
+                         tmpl.find("$ARTICLE$") != std::string::npos;
+        CString s = fillTemplate(tmpl, {{"NAME", the ? baseName.substr(4) : baseName}, {"ADJ", baseAdj},
+                                        {"PREFIX", title.prefix}, {"RANK", title.title},
+                                        {"ARTICLE", the ? CString("the") : article}});
         return s == baseName || s.find('$') != std::string::npos ? CString() : s;
     };
     out.full = fill(text);

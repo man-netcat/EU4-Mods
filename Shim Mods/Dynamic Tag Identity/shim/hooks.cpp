@@ -19,6 +19,7 @@ NameResolver* g_names = nullptr;
 Fn_GetName orig_GetName = nullptr;
 Fn_GetAdjective orig_GetAdjective = nullptr;
 Fn_GetDisplayedNameAndRank orig_GetDisplayedNameAndRank = nullptr;
+Fn_GetColonialNationName orig_GetColonialNationName = nullptr;
 Fn_OnDailyUpdate orig_OnDailyUpdate = nullptr;
 Fn_GetRulingDynasty orig_GetRulingDynasty = nullptr;
 Fn_ShouldRenderCustomFlag orig_ShouldRenderCustomFlag = nullptr;
@@ -40,6 +41,7 @@ bool hook_ShouldRenderCustomFlag(void* country, bool allowCustom, bool skipRevol
 
 // The caller tells where the name will be shown.
 NameForm formFor(uintptr_t caller) {
+    if (HookGuard::namingColony) return NameForm::Short;
     if (caller == ADDR_LabelNationNameCallRet) return NameForm::Header;
     if (caller == ADDR_DeclareWarAllyEntryNameCallRet) return NameForm::Short;
     if (caller >= ADDR_PossibleRivalEntryCtor && caller < ADDR_PossibleRivalEntryCtorEnd) return NameForm::Short;
@@ -63,6 +65,12 @@ const CString* hook_GetAdjective(const TagObj* self) {
         // Exception firewall: never throw through engine frames.
     }
     return orig_GetAdjective(self);
+}
+
+void hook_GetColonialNationName(uint64_t colony, uint64_t overlord, const void* province, CString& name,
+                                CString& adjective) {
+    HookGuard::Scope guard(HookGuard::namingColony);
+    orig_GetColonialNationName(colony, overlord, province, name, adjective);
 }
 
 // CCountry::GetDisplayedNameAndRank composes "$RANK$ of $COUNTRY$" from
@@ -126,6 +134,9 @@ std::vector<HookSpec> nameHooks() {
          code(hook_OnDailyUpdate), reinterpret_cast<void**>(&orig_OnDailyUpdate)},
         {"CCountry::GetRulingDynasty", ADDR_GetRulingDynasty, {0x41, 0x56, 0x53, 0x50, 0x48, 0x89, 0xfb},
          code(hook_GetRulingDynasty), reinterpret_cast<void**>(&orig_GetRulingDynasty)},
+        {"NDynamicCountries::GetColonialNationName", ADDR_GetColonialNationName,
+         {0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55},
+         code(hook_GetColonialNationName), reinterpret_cast<void**>(&orig_GetColonialNationName)},
     };
 }
 

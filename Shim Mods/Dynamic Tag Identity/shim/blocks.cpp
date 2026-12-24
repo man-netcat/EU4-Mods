@@ -57,6 +57,11 @@ TitleBlocks composeTitle(const std::string& prefix, bool grade, const std::strin
     return {"", join(out)};
 }
 
+bool repeatsTitle(const std::string& name, const std::string& title) {
+    const std::vector<std::string> n = words(name), t = words(title);
+    return !n.empty() && !t.empty() && sameRoot(n.back(), t.back());
+}
+
 std::string fillTemplate(const std::string& text,
                          const std::vector<std::pair<std::string, std::string>>& blocks) {
     std::vector<std::string> out;

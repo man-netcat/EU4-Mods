@@ -864,6 +864,13 @@ class TestConditionalPicks(unittest.TestCase):
                     .split(" of ")[0], title)
         self.assertEqual(self.pick("LUC", rank=2)[1], "Serene Republic of Lucca")
 
+    def test_colonies_use_the_game_name_table(self):
+        colony = dict(gov="republic", is_colonial_nation=True, rank=1, set_reforms={"colonial_government"})
+        for name, shown in (("New Spain", "Colony of New Spain"), ("The Caribbean", "Colony of the Caribbean"),
+                            ("Thirteen Colonies", "Thirteen Colonies")):
+            with self.subTest(name):
+                self.assertEqual(self.pick("C01", table_name=(name, ""), **colony)[1], shown)
+
     def test_name_blocks_shared_cases(self):
         # The native tests read the same file (shim/tests/test_main.cpp).
         with open(os.path.join(HERE, "tests", "name_blocks.tsv")) as f:
@@ -873,6 +880,8 @@ class TestConditionalPicks(unittest.TestCase):
             with self.subTest(f):
                 if kind == "title":
                     self.assertEqual(" ".join(NB.compose_title(f[0], f[1] == "grade", f[2])).strip(), f[3])
+                elif kind == "repeats":
+                    self.assertEqual("yes" if NB.repeats_title(f[0], f[1]) else "no", f[2])
                 else:
                     self.assertEqual(NB.fill_template(f[0], dict(zip(("PREFIX", "ADJ", "RANK", "NAME"), f[1:5]))), f[5])
 

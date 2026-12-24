@@ -39,10 +39,17 @@ bool NameResolver::evaluate(const TagObj& tag, const std::string& tagStr, void* 
     // Base names come from the shipped files, not from the engine: it returned
     // vanilla "Candar" for CND although the mod defines "Candarids".
     const std::string baseKey = key.empty() ? tagStr : key;
-    const CString baseName = loc_.resolveNested(loc_.rawLocalize(baseKey));
-    const CString baseAdj = loc_.resolveNested(loc_.rawLocalize(baseKey + "_ADJ"));
-    const Construction made = construct(country, rank, tagStr, baseKey, baseName, baseAdj);
-    if (key.empty() && made.full.empty()) return false;
+    CString baseName = locOrEmpty(baseKey);
+    CString baseAdj = loc_.resolveNested(loc_.rawLocalize(baseKey + "_ADJ"));
+    // No text at all: a country that the game made up while playing ("C01").
+    const bool madeUp = baseName.empty();
+    if (madeUp) {
+        baseName = countries_.tableName(tag);
+        baseAdj = countries_.tableAdjective(tag);
+        if (baseName.empty() || baseName == tagStr) return false;
+    }
+    const Construction made = construct(country, rank, tagStr, baseKey, baseName, baseAdj, madeUp);
+    if (key.empty() && made.full.empty() && !madeUp) return false;
     const CString& full = made.full.empty() ? baseName : made.full;
     if (full.find('$') != std::string::npos) return false;
 

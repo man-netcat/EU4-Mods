@@ -25,3 +25,6 @@ name	$PREFIX$ $RANK$ of $NAME$	Grand	Aachener	Republic	Aachen	Grand Republic of 
 name	$RANK$ of $NAME$		x	City	Walla Walla	City of Walla Walla
 name	$NAME$'s $RANK$		x	Realm	Osman	Osman's Realm
 name	$NAME$ $liege$		x	Realm	Osman	Osman $liege$
+repeats	Thirteen Colonies	Colony	yes
+repeats	New Spain	Colony	no
+repeats	Kingdom of Heaven	Kingdom	no

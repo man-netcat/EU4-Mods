@@ -287,6 +287,8 @@ static void testBlocks() {
         if (f[0] == "title") {
             TitleBlocks t = composeTitle(f[1], f[2] == "grade", f[3]);
             CHECK_EQ_STR(fillTemplate("$PREFIX$ $RANK$", {{"PREFIX", t.prefix}, {"RANK", t.title}}), f[4]);
+        } else if (f[0] == "repeats") {
+            CHECK_EQ_STR(repeatsTitle(f[1], f[2]) ? "yes" : "no", f[3]);
         } else {
             CHECK_EQ_STR(fillTemplate(f[1], {{"PREFIX", f[2]}, {"ADJ", f[3]}, {"RANK", f[4]}, {"NAME", f[5]}}), f[6]);
         }
@@ -306,6 +308,7 @@ int main() {
     testFlagsOnDemand();
     testRankData();
     testNames();
+    testColonyNames();
     testLiveRank();
     testCodeWriter();
     testRulerDynasty();

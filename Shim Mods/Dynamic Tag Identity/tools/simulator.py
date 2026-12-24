@@ -140,6 +140,9 @@ def name_of(tag, ctx):
 
     base_key = pick(tag) or tag
     base, adjective = (texts.resolved(texts(k)) for k in (base_key, base_key + "_ADJ"))
+    made_up = not texts.or_empty(base_key)
+    if made_up:  # a colony: only the game's name table has its name
+        base, adjective = ctx.get("table_name", ("", ""))
     # <base>_SHORT overrides the short form only; constructions keep the base.
     short = texts.or_empty(base_key + "_SHORT") or base
     construction = pick(SHIM_CFG["constr_entry"])
@@ -151,11 +154,14 @@ def name_of(tag, ctx):
     prefix, noun = name_blocks.compose_title(
         texts.or_empty(prefix_key), prefix_key.endswith("_grade"), title)
     article = next(filter(None, (texts.or_empty(k + "_THE") for k in (base_key, tag))), "")
+    repeated = made_up and name_blocks.repeats_title(base, noun)
 
     def filled(template):
+        the = not article and base.startswith("The ") and "$ARTICLE$" in template
         text = name_blocks.fill_template(template, {
-            "NAME": base, "ADJ": adjective, "RANK": noun, "PREFIX": prefix, "ARTICLE": article})
-        return text if text and "$" not in text else base
+            "NAME": base[4:] if the else base, "ADJ": adjective, "RANK": noun, "PREFIX": prefix,
+            "ARTICLE": "the" if the else article})
+        return text if text and "$" not in text and not repeated else base
 
     return Name(filled(texts.or_empty(construction)), base, adjective, rank_key, title, construction,
                 filled(texts.or_empty(construction + "_map")), flavour_key, prefix_key, short)

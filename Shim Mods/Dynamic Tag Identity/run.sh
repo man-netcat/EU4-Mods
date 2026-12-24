@@ -37,8 +37,8 @@ done
 
 if [ "$BUILD" = 1 ]; then
   if [ ! -f "$MOD_DIR/shim/libdynname_core.so" ] || \
-     [ "$MOD_DIR/shim/dynname_core.cpp" -nt "$MOD_DIR/shim/libdynname_core.so" ] || \
-     [ "$MOD_DIR/shim/stubs.S" -nt "$MOD_DIR/shim/libdynname_core.so" ]; then
+     [ -n "$(find "$MOD_DIR/shim" "$MOD_DIR/../shim_common" -maxdepth 1 \( -name '*.cpp' -o -name '*.h' -o -name '*.S' -o -name build.sh \) \
+         -newer "$MOD_DIR/shim/libdynname_core.so")" ]; then
     echo "building shim..."
     (cd "$MOD_DIR/shim" && ./build.sh >/dev/null)
   fi

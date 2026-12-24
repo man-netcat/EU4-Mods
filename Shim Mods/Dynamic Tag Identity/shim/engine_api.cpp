@@ -8,6 +8,13 @@ void* countryByIndexImpl(int idx, int* countOut) {
     return shimcommon::countryByIndexAt(db, OFF_DB_COUNTRIES, OFF_DB_COUNTRYCOUNT, idx, countOut);
 }
 
+static CString fromTable(uintptr_t getter, const TagObj& tag) {
+    const void* db = *reinterpret_cast<void**>(ADDR_CountryDBInst);
+    return db ? *reinterpret_cast<Fn_DbGetText>(getter)(db, tagWord(&tag)) : CString();
+}
+CString tableNameImpl(const TagObj& tag) { return fromTable(ADDR_DbGetName, tag); }
+CString tableAdjectiveImpl(const TagObj& tag) { return fromTable(ADDR_DbGetAdjective, tag); }
+
 // Total development from the engine's cached per-religion dev array
 // (CCountry dev array -> int[religion] CFixedPoint, scaled x1000: verified
 // in-game OLD arr[1]=7000 for dev 7). Used only for the >100 dev tier

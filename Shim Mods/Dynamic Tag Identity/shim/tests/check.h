@@ -9,6 +9,7 @@ inline int g_pass = 0, g_fail = 0;
     std::fprintf(stderr, "FAIL %s:%d: '%s' != '%s'\n", __FILE__, __LINE__, a_.c_str(), b_.c_str()); } } while (0)
 
 void testNames();
+void testColonyNames();
 void testLiveRank();
 void testCodeWriter();
 void testRulerDynasty();

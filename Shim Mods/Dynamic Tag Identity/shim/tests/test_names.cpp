@@ -23,6 +23,7 @@ struct FakeCountry {
 };
 FakeCountry* g_country;
 CString g_govName;
+CString g_tableName, g_tableAdjective;
 
 // entry name -> localisation key; remembers the rank the entry was read at.
 struct FakeEntries : IEntryEvaluator {
@@ -62,6 +63,8 @@ struct Fixture {
         countries.countryByIndex = [](int, int*) -> void* { return g_country->data; };
         countries.shouldUseCustom = [](const void*) { return false; };
         countries.isRevolutionary = [](const void*) { return false; };
+        countries.tableName = [](const TagObj&) { return g_tableName; };
+        countries.tableAdjective = [](const TagObj&) { return g_tableAdjective; };
         rankApi.getGovernmentName = [](const void*) -> const CString* { return &g_govName; };
         g_govName = "nogovernmentname";
         loc.texts = {{"FRA", "France"}, {"FRA_ADJ", "French"}, {"COUNTY", "County"}};
@@ -148,6 +151,33 @@ void testNames() {
     // Nothing dynamic: the engine's name stays.
     f.entries.picks.clear();
     CHECK_EQ_STR(f.name(NameForm::Full), "(vanilla)");
+}
+
+// Colonies are made up while playing: only the game's own table names them.
+void testColonyNames() {
+    FakeCountry country("C01", 1);
+    Fixture f(country);
+    f.entries.picks = {{"country_name_construction", "country_name_construction_prefix_rank_of_name"},
+                       {"country_rank_name", "country_rank_colony"}};
+    g_tableName = "New Spain";
+    g_tableAdjective = "New Spanish";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Colony of New Spain");
+    CHECK_EQ_STR(f.name(NameForm::Map), "New Spain");
+    CHECK_EQ_STR(f.name(NameForm::Short), "New Spain");
+    CHECK_EQ_STR(f.name(NameForm::Adjective), "New Spanish");
+    g_tableName = "The Caribbean";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Colony of the Caribbean");
+    CHECK_EQ_STR(f.name(NameForm::Map), "The Caribbean");
+    g_tableName = "Thirteen Colonies";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Thirteen Colonies");
+    // After independence it is a country like any other.
+    f.entries.picks["country_rank_name"] = "rank_kingdom";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Kingdom of Thirteen Colonies");
+    // A tag never shows as a name.
+    for (const char* none : {"", "C01"}) {
+        g_tableName = none;
+        CHECK_EQ_STR(f.name(NameForm::Full), "(vanilla)");
+    }
 }
 
 void testLiveRank() {

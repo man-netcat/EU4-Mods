@@ -18,6 +18,9 @@ struct TitleBlocks { std::string prefix, title; };
 // - no word, nor the noun's root, appears twice
 TitleBlocks composeTitle(const std::string& prefix, bool grade, const std::string& title);
 
+// A plural name of the title's own noun ("Thirteen Colonies", a Colony).
+bool repeatsTitle(const std::string& name, const std::string& title);
+
 // Fills $TOKEN$s left to right; a block that starts with the word just
 // written does not repeat it ("Timurid" + "Timurid Emirate").
 // Unknown tokens stay as they are.

@@ -19,6 +19,9 @@ inline constexpr size_t OFF_DIPLOVIEW_WINDOW = 0x108;
 inline constexpr size_t OFF_DIPLOVIEW_COUNTRYIDX = 0x20c;
 inline constexpr size_t VTABLE_GETOBJECTBYNAME_OFF = 0xc0;
 inline constexpr uintptr_t ADDR_GetAdjective     = 0xf54ab6; // CCountryTag::GetAdjective() const
+inline constexpr uintptr_t ADDR_DbGetName        = 0xf52b00; // CCountryDataBase::GetName(CCountryTag) const: the name table
+inline constexpr uintptr_t ADDR_DbGetAdjective   = 0xf53988; // CCountryDataBase::GetAdjective(CCountryTag) const
+inline constexpr uintptr_t ADDR_GetColonialNationName = 0x11381d4; // NDynamicCountries::GetColonialNationName: a new colony's name and adjective
 inline constexpr uintptr_t ADDR_GetLocKey        = 0x112a298; // CCustomizableLocalisation::GetLocalisationKey(CEventScope&) const
 inline constexpr uintptr_t ADDR_ScopeCtor        = 0xd96534; // CEventScope::CEventScope(CCountryTag,int,int)
 inline constexpr uintptr_t ADDR_ScopeDtor        = 0xd95756; // CEventScope::~CEventScope()
@@ -120,6 +123,9 @@ using Fn_OnDailyUpdate = void (*)(void*);
 using Fn_ChangeString = void (*)(void*, const CString&, bool);
 using Fn_GetObjectByName = void* (*)(void*, const char*);
 using Fn_GetAdjective = const CString* (*)(const TagObj*);
+using Fn_DbGetText    = const CString* (*)(const void* db, uint64_t tag);
+using Fn_TagText      = CString (*)(const TagObj&);
+using Fn_GetColonialNationName = void (*)(uint64_t, uint64_t, const void* province, CString& name, CString& adjective);
 using Fn_GetLocKey    = CString (*)(const void* entry, const void* scope);
 using Fn_PdxLocalize  = CString (*)(const char* key, const void* pairs, int);
 using Fn_ScopeCtor    = void (*)(void* scope, uint64_t tag, int, int);
@@ -142,6 +148,8 @@ using Fn_CountryDevelopment = int (*)(const void*, int);
 // replaceable function pointers so unit tests can substitute fakes.
 void* countryByIndexImpl(int idx, int* countOut);
 int countryDevelopmentImpl(const void* country, int religionCount);
+CString tableNameImpl(const TagObj& tag);
+CString tableAdjectiveImpl(const TagObj& tag);
 
 // Anti-corruption layer over the engine ABI, split into domain
 // facades. Every hardcoded address and engine struct offset lives
@@ -152,6 +160,10 @@ struct CountryApi {
     Fn_CountryBool isRevolutionary = reinterpret_cast<Fn_CountryBool>(ADDR_IsRevolutionary);
     Fn_CountryByIndex countryByIndex = &countryByIndexImpl;
     Fn_CountryDevelopment countryDevelopment = &countryDevelopmentImpl;
+    // The game's name table. For a country that it makes up while playing
+    // (colony, client state, trade city) this is the only place with its name.
+    Fn_TagText tableName = &tableNameImpl;
+    Fn_TagText tableAdjective = &tableAdjectiveImpl;
 };
 struct LocApi {
     Fn_PdxLocalize pdxLocalize = reinterpret_cast<Fn_PdxLocalize>(ADDR_PdxLocalize);

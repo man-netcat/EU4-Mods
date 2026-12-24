@@ -2,7 +2,7 @@
 
 A title is [qualifier] noun ("Grand Republic"). An EU5 prefix is either a
 grade ("Grand": how big) or an identity ("Peasant", "Hafsid": who).
-compose_title and fill_template mirror shim/blocks.cpp;
+compose_title, repeats_title and fill_template mirror shim/blocks.cpp;
 tests/name_blocks.tsv holds the cases both must pass.
 """
 import os
@@ -35,6 +35,11 @@ def compose_title(prefix, grade, title):
     if len(rest) == len(quals):  # the title keeps its own grade
         words = words[-1:]
     return "", " ".join([*rest, *words, noun])
+
+
+def repeats_title(name, title):
+    """A plural name of the title's own noun ("Thirteen Colonies", a Colony)."""
+    return bool(name and title) and _same_root(name.split()[-1], title.split()[-1])
 
 
 def fill_template(text, blocks):

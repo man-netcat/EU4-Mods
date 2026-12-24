@@ -62,7 +62,7 @@ private:
     const CString* resolveLocked(const TagObj* tag, NameForm form);
     bool evaluate(const TagObj& tag, const std::string& tagStr, void* country, Slot& slot);
     Construction construct(void* country, LiveRank& rank, const std::string& tagStr, const std::string& baseKey,
-                           const CString& baseName, const CString& baseAdj);
+                           const CString& baseName, const CString& baseAdj, bool madeUp);
     bool fitsOnMap(int tagIdx, const std::string& tagStr, const CString& fullName, int rank);
     CString evalConfigured(const char* setting, const char* entryName, void* country);
     CString locOrEmpty(const std::string& key);
