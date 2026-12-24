@@ -402,7 +402,7 @@ class TestConditionalPicks(unittest.TestCase):
         def name(tag, **over):
             return sim.name_of(tag, dict(sim.history_ctx(tag), rank=1, **over)).full
         clergy = dict(gov="theocracy", reforms={"leading_clergy_reform"})
-        self.assertEqual(name("BAV", **clergy), "Prince-Archbishopric of Bavaria")
+        self.assertEqual(name("BAV", **clergy), "Prince-Bishopric of Bavaria")
         self.assertEqual(name("MAG", **clergy), "Prince-Archbishopric of Magdeburg")
         city = dict(gov="republic", reforms={"free_city"})
         for tag in ("ULM", "HES", "WBG"):
@@ -809,17 +809,25 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("TNT"), ('TNT', 'Prince-Bishopric of Trent'))
 
     def test_AUG_rank_change_moves_bishopric_title(self):
-        # Bishop tier is the VIRTUAL rank (setup 0, EU4 start 1):
-        # live rank changes shift it like flags/county-republics, so
-        # promotion duchy->kingdom gives a duchy-tier
-        # Prince-Archbishopric (not a frozen Prince-Bishopric), and
-        # empire gives the kingdom-tier King-Archbishopric.
+        # One ladder on EU4's ranks: duchy, kingdom, empire.
         self.assertEqual(self.pick("AUG"),
                          ('AUG', 'Prince-Bishopric of Augsburg'))
         self.assertEqual(self.pick("AUG", rank=2),
                          ('AUG', 'Prince-Archbishopric of Augsburg'))
         self.assertEqual(self.pick("AUG", rank=3),
                          ('AUG', 'King-Archbishopric of Augsburg'))
+
+    def test_bishoprics_of_one_rank_have_one_title(self):
+        """Salzburg became an elector and was called King-Archbishopric beside
+        Augsburg's Prince-Archbishopric. EU4 has no rank 0."""
+        clergy = dict(gov="theocracy", reforms={"leading_clergy_reform"}, religion="catholic", religion_group="christian")
+        for tag in ("AUG", "SLZ", "MAG", "KOL", "PAD", "WBG", "BAV"):
+            for rank, title in ((2, "Prince-Archbishopric of "), (3, "King-Archbishopric of ")):
+                self.assertTrue(self.pick(tag, rank=rank, **clergy)[1].startswith(title), (tag, rank))
+        for tag in sim.EU4_RANKS:
+            ctx = sim.history_ctx(tag)
+            if ctx["gov"] == "theocracy":
+                self.assertIn(ctx["rank"], (1, 2, 3), tag)
 
     def test_map_min_scale_configured(self):
         # Map labels: full title only when its fit scale against the
@@ -839,8 +847,6 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertNotIn("isBishop", src)
         flavour = open(os.path.join(
             HERE, "customizable_localization", "dyn_country_flavor.txt")).read()
-        self.assertIn("dti_county_bishopric_tags_trigger", flavour)
-        self.assertIn(("tag", "=", "AUG"), S.definitions()["dti_county_bishopric_tags_trigger"][0][1])
         self.assertIn("rank_county_bishopric", flavour)
         constr = open(os.path.join(
             HERE, "customizable_localization", "dyn_country_name_construction.txt")).read()
@@ -923,11 +929,9 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("TIM", rank=2, religion="sunni")[1], "Timurid Sultanate")
 
     def test_KOL_rank_change_moves_bishopric_title(self):
-        # KOL setup duchy (1), EU4 start kingdom (2): demoting to
-        # duchy live is the county tier (Prince-Bishopric), empire
-        # live is the kingdom tier (King-Archbishopric).
+        # An archbishop stays one as a duchy.
         self.assertEqual(self.pick("KOL", rank=1),
-                         ('KOL', 'Prince-Bishopric of Cologne'))
+                         ('KOL', 'Prince-Archbishopric of Cologne'))
         self.assertEqual(self.pick("KOL", rank=3),
                          ('KOL', 'King-Archbishopric of Cologne'))
 

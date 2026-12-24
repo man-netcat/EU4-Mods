@@ -73,8 +73,9 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
-		OR = { tag = ALS tag = AUG tag = AVI tag = BAM tag = DOR tag = FDA tag = FRE tag = KOL tag = KRB tag = MAI tag = MRB tag = MTZ tag = MUN tag = OSL tag = OSN tag = PAD tag = PSS tag = RIG tag = STG tag = SYE tag = TNT tag = TRI tag = VDN tag = VER tag = WBG tag = WRM }
 		government_rank = 3
+		dti_episcopal_trigger = yes
+		NOT = { OR = { religion = orthodox religion = coptic } }
 		}
 	}
 

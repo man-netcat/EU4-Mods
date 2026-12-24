@@ -300,10 +300,6 @@ dti_cornish_country_trigger = {
 	dti_culture_or_former_tag_trigger = { tag = CRN culture = cornish }
 }
 
-dti_county_bishopric_tags_trigger = {
-	OR = { tag = ALS tag = AUG tag = AVI tag = BAM tag = DOR tag = FDA tag = FRE tag = KOL tag = KRB tag = MAI tag = MRB tag = MTZ tag = MUN tag = OSL tag = OSN tag = PSS tag = RIG tag = STG tag = SYE tag = TNT tag = TRI tag = VDN tag = VER tag = WBG tag = WRM }
-}
-
 dti_county_landgraviate_tags_trigger = {
 	OR = { tag = HES tag = THU }
 }

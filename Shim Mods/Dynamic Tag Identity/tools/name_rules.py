@@ -83,18 +83,13 @@ def start_title(tag):
     """The key of EU4's own title at the start."""
     return sim.eu4_govname_key(tag, dict(start(tag)))
 
-def rank_shift(tag):
-    """How much higher EU4's starting rank is than EU5's (None: unknown)."""
-    if tag in sim.SETUP_RANKS and tag in sim.EU4_RANKS:
-        return sim.EU4_RANKS[tag] - sim.SETUP_RANKS[tag]
-    return None
-
 @functools.cache
-def shifted_bishoprics():
-    """Bishoprics that EU4 starts at a higher rank than EU5: their titles count
-    from the EU5 rank (Bremen is a Prince-Archbishopric, not a kingdom's)."""
-    return [t for t in eu4_names() if start(t)["gov"] == "theocracy" and rank_shift(t)
-            and RELIGION_GROUP.get(start(t)["religion"]) == "christian"
+def archbishoprics():
+    """Sees that are titled archbishopric already as a duchy, as in EU5. An
+    imperial prince cannot be more than a duchy, so the rank cannot tell
+    Salzburg from Augsburg (defines: HRE_MAX_RANK = 1, electors 2)."""
+    return [t for t in eu4_names() if start(t)["gov"] == "theocracy" and t != "PAP"
+            and sim.SETUP_RANKS.get(t, 0) >= 1 and RELIGION_GROUP.get(start(t)["religion"]) == "christian"
             and "monastic_order_reform" not in start(t)["reforms"]]
 
 def county_republics():
@@ -144,8 +139,8 @@ def construction_picks(eu5_flavour):
         Pick(f"{C}_state_of_name", any_tag(infix)),
         Pick(f"{C}_people", "has_reform = stateless_society"),
         Pick(f"{C}_name", any_tag(plain)),
-        # A bishopric raised to empire rank is still below it in EU5.
-        Pick(of_name, _lines(any_tag(shifted_bishoprics()), "government_rank = 3")),
+        # A bishopric raised to empire rank is a kingdom's in EU5 (bishopric_titles).
+        Pick(of_name, _lines("government_rank = 3", BISHOPRIC, f"NOT = {{ {_orthodox_ladder()[1]} }}")),
         *_horde_picks(eu5_flavour),
         Pick(f"{C}_tre_empire", "tag = TRE"),
         Pick(f"{C}_ashikaga_shogunate",
@@ -211,27 +206,28 @@ DHARMIC_THEOCRACY = "rank_duchy_theocracy_dharmic"
 BUDDHIST_THEOCRACY = Pick("rank_duchy_theocracy", _lines("government = theocracy", "religion_group = eastern",
                                                          exact_rank(1)))
 
+def _orthodox_ladder():
+    """EU4's titles for orthodox theocracies: rank -> key, and the religions."""
+    ladder = next(g for g in sim.GOVNAME_DEFS if g["rank"][0].get("1") == ["METROPOLIS"])
+    religions = [r for block in ladder["trigger"][0]["OR"] for r in block["religion"]]
+    return ladder["rank"][0], any_of(f"religion = {r}" for r in religions)
+
 def orthodox_titles():
     """EU4's titles for orthodox theocracies (Metropolis), which are more
     precise than EU5's bishoprics."""
-    ladder = next(g for g in sim.GOVNAME_DEFS if g["rank"][0].get("1") == ["METROPOLIS"])
-    religions = [r for block in ladder["trigger"][0]["OR"] for r in block["religion"]]
-    condition = _lines(any_of(f"religion = {r}" for r in religions), "government = theocracy")
-    return [Pick(keys[0], _lines(condition, exact_rank(int(tier))))
-            for tier, keys in ladder["rank"][0].items()]
+    ladder, religions = _orthodox_ladder()
+    return [Pick(keys[0], _lines(religions, "government = theocracy", exact_rank(int(tier))))
+            for tier, keys in ladder.items()]
+
+BISHOPRIC = "government = theocracy\nreligion_group = christian\nNOT = { tag = PAP }"
 
 def bishopric_titles():
-    out = []
-    by_shift = {}
-    for tag in shifted_bishoprics():
-        by_shift.setdefault(rank_shift(tag), []).append(tag)
-    for shift, tags in by_shift.items():
-        for tier in (3, 2, 1, 0):
-            if 0 <= tier + shift <= 3:
-                out.append(Pick(f"rank_{TIERS[tier]}_bishopric", _lines(
-                    any_tag(tags), exact_rank(tier + shift), "government = theocracy",
-                    "religion_group = christian")))
-    return out
+    """One ladder on EU4's ranks (1 to 3), the same for every country: EU5's
+    county, duchy and kingdom titles. Archbishops keep theirs as a duchy."""
+    return [Pick("rank_kingdom_bishopric", _lines(exact_rank(3), BISHOPRIC)),
+            Pick("rank_duchy_bishopric", _lines(exact_rank(2), BISHOPRIC)),
+            Pick("rank_duchy_bishopric", _lines(any_tag(archbishoprics()), exact_rank(1), BISHOPRIC)),
+            Pick("rank_county_bishopric", _lines(exact_rank(1), BISHOPRIC))]
 
 def country_titles(ranks, eu5_flavour, text):
     """EU5 titles written for one country (Polish-Lithuanian Commonwealth)
