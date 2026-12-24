@@ -10,6 +10,7 @@ exceptions.
 Outputs:
   customizable_localization/dynamic_flags_eu5.txt
   customizable_localization/dynamic_flags_revolutionary.txt  flags of a revolution
+  customizable_localization/dynamic_flags_colonial.txt  flags of colonial nations
   tools/flag_keys.txt       flag file -> coat of arms; input of build_flag_tgas.py
   tools/eu4ctx_stems.txt    tags whose arms are not in EU5: EU4's own art stays
   tools/tag_sources.txt     tag -> 1444 / vanilla / template
@@ -21,7 +22,9 @@ import glob, os
 from typing import NamedTuple, Optional
 
 import coa_defs
+import colonial_flags
 import flag_rules as rules
+import greek_flags
 import ruler_shields
 import shared_triggers
 from eu4_data import HERE
@@ -153,6 +156,10 @@ def main():
     report = []
     lists = flag_lists(report)
     entries = {tag: entry_texts(tag, lists.get(list_code(tag, lists), ())) for tag in sorted(TAG_INDEX)}
+    own = {**greek_flags.FLAGS, **{tag: colonial_flags.by_government(tag) for tag in colonial_flags.GOVERNMENTS}}
+    for tag, flags in own.items():
+        entries[tag] = [(coa, Flag(coa, 0, condition)) for coa, condition in flags] + \
+            (entries[tag] or [(tag, Flag(TAG_INDEX[tag]["defkey"], 0, ""))])
     files = flag_files(entries)
     normal, revolutions = [], []
     for tag, flags in entries.items():
@@ -164,6 +171,9 @@ def main():
 
     write("customizable_localization/dynamic_flags_eu5.txt", HEADER + "".join(normal))
     write("customizable_localization/dynamic_flags_revolutionary.txt", HEADER + "".join(revolutions))
+    write("customizable_localization/dynamic_flags_colonial.txt",
+          colonial_flags.HEADER + render(colonial_flags.ENTRY, colonial_flags.texts()))
+    files.update((coa, coa) for coa in colonial_flags.files())
     write("tools/flag_keys.txt", "".join(f"{file} {coa}\n" for file, coa in sorted(files.items())))
     write("tools/eu4ctx_stems.txt", "".join(
         f"{tag}\n" for tag, row in sorted(TAG_INDEX.items())

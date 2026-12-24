@@ -10,13 +10,14 @@ the C++ is a generic evaluator over that data.
 
 ```
 dynname_core.cpp   composition root: Services wiring + preload init
-  hooks.cpp        hook wrappers, the table of hooks (nameHooks/flagHooks/interfaceFlagHook), installAll
+  hooks.cpp        hook wrappers, the table of hooks (nameHooks/flagHooks/interfaceFlagHook/colonialFlagHook), installAll
   trampoline.cpp   CodeWriter: writes hooks and byte patches, each completely or not at all
-  patches.cpp      tables of byte patches (map-name case, wide flag atlas)
+  patches.cpp      tables of byte patches (map-name case, wide flag atlas, colony flags in texts)
   names.cpp        NameResolver::resolve(tag, NameForm): full, adjective, map, short and header forms (slot cache, throttle)
   blocks.cpp       names as building blocks: one grade, every identity, no word twice
   construction.cpp NameResolver::construct: the title and its map label, both from EU5 templates ($NAME$/$ADJ$/$RANK$/$PREFIX$/$ARTICLE$)
   flags.cpp        FlagResolver resolution (pick, cache, sweep) + extern "C" stub helpers
+  colony_flags.cpp fieldForColor, composeColonyFlag (the overlord's flag in a colony's corner)
   texture_loader.cpp FlagResolver::getOrCreateCustomTexture (pre-rendered TGA via engine handler)
   texmap_guard.cpp dynflag_arr30Ok/arr0Ok/tagIndexGuard (mincore probes for stub tail-jumps)
   stubs.S          asm stubs for CFlagTexturemap methods -> DynRuntime (see below)
@@ -72,6 +73,18 @@ flag metadata lazily, leaves base selections in the wide atlas, and caches
 standalone variants by file key after their first render lookup. `HasFlag`
 uses the native atlas presence check first. A tag without an atlas cell
 can still resolve a standalone texture.
+
+A colonial nation shows its overlord's flag, half painted, wherever
+`ShouldRenderNonCustomizedColonialNationFlag` says so. The hook on it answers
+"no" when `flag_colonial` gives a flag of ours, except to the 3D map flags, which
+only read the atlas (`atlasOnly` in flags.cpp). `colonialTextFlagPatch` belongs
+to it: without that patch such a flag would be painted over in texts.
+
+A text may name a region's flag without its field (`colony_region_canada`).
+`genericColonyKey` adds the field from the colony's map colour and has
+`colony_flags.cpp` put the overlord's current flag in the corner. The result goes
+to the user folder, because the texture handler only reads files that the game's
+file system knows. An overlord's new flag gives a new key, and so a new file.
 
 For revolutionary interface flags, `ShouldRenderCustomFlag` delegates to
 the atlas/standalone path when an explicit `flag_revolutionary_<TAG>` entry

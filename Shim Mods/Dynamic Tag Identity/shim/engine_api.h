@@ -44,6 +44,20 @@ inline constexpr uintptr_t ADDR_GetMatrixDim     = 0x1c4556a; // CFlagTexturemap
 inline constexpr uintptr_t ADDR_GetTexture       = 0x1c4558e; // CFlagTexturemap::GetTexture(int) const
 inline constexpr uintptr_t ADDR_HasFlag          = 0x1c4b93a; // CFlagTexturemap::HasFlag(int) const
 inline constexpr uintptr_t ADDR_ShouldRenderCustomFlag = 0x104df8a; // CCountry::ShouldRenderCustomFlag(bool, bool) const
+// Colonial nations: EU4 draws the overlord's flag with one half painted.
+inline constexpr uintptr_t ADDR_ShouldRenderColonialFlag = 0x104dfe2; // CCountry::ShouldRenderNonCustomizedColonialNationFlag() const
+inline constexpr uintptr_t ADDR_HasFlagBeenCustomized = 0x1112042; // CCountryColors::HasFlagBeenCustomized() const
+inline constexpr size_t OFF_COUNTRY_IS_COLONY = 0xba7;     // bool, read by ShouldRenderNonCustomizedColonialNationFlag
+inline constexpr size_t OFF_COUNTRY_TAG_KIND = 0x22;       // byte in the tag word
+inline constexpr unsigned char TAG_KIND_COLONY = 1;
+inline constexpr size_t OFF_COUNTRY_COLONIAL_PARENT = 0xba0; // tag word; stays when the colony breaks away
+inline constexpr size_t OFF_COUNTRY_COLORS = 0x24e0;       // CCountryColors
+inline constexpr size_t OFF_COLORS_MAP_RED = 0x1c;         // GetMapColor()'s red, green and blue (float)
+inline constexpr uintptr_t ADDR_MapFlagBegin = 0x1e63ece;  // UpdateFlagUserData (3D flags on the map)
+inline constexpr uintptr_t ADDR_MapFlagColonialRet = 0x1e63f65;
+inline constexpr uintptr_t ADDR_MapFlagDimensionsRet = 0x1e64114;
+inline constexpr uintptr_t ADDR_MapFlagUvRet = 0x1e6412b;
+inline constexpr uintptr_t ADDR_BitmapFlagColonialJump = 0x1c1efaa; // CEU3BitmapFont::RenderFlag, "not a colony's flag"
 inline constexpr uintptr_t ADDR_BitmapFlagCustomRet = 0x1c1eb51;
 inline constexpr uintptr_t ADDR_BitmapParentFlagCustomRet = 0x1c1eb9f;
 inline constexpr uintptr_t ADDR_CountryButtonFlagCustomRet = 0x1c35455;
@@ -58,6 +72,7 @@ inline constexpr uintptr_t ADDR_PossibleRivalEntryCtorEnd = 0x1a6db7e; // CPossi
 inline constexpr uintptr_t ADDR_DeclareWarAllyEntryCtor = 0x1a7206a; // CDeclareWarDialogueAllyEntry ctor (declare-war ally/enemy entries)
 inline constexpr uintptr_t ADDR_DeclareWarAllyEntryNameCallRet = 0x1a7226f; // GetName return in that ctor (feeds the entry name textbox via ChangeString)
 inline constexpr uintptr_t ADDR_VFSGetLoc2       = 0x2551926; // VFSGetFileLocation2
+inline constexpr uintptr_t ADDR_VFSGetWriteDir   = 0x254efce; // VFSGetWriteDir(), the user folder
 // Code that reads a country's name to edit, store or compare it, not to show
 // it. It gets the game's own text: a title in it would come back as part of
 // the name ("Duchy of Duchy of Warsaw"). begin/end are function starts.
@@ -159,6 +174,7 @@ using Fn_ScopeDtor    = void (*)(void* scope);
 using Fn_CountryBool  = bool (*)(const void* country);
 using Fn_GetGovernmentName = const CString* (*)(const void*);
 using Fn_VFSGetLoc2   = CString (*)(const CString&);
+using Fn_VFSGetWriteDir = const char* (*)();
 using Fn_AddTexture   = int (*)(void*, const CString&, bool, bool, bool, bool, bool, bool, bool, unsigned int);
 using Fn_GetTextureByIdx = void* (*)(void*, int);
 using Fn_HasFlag     = bool (*)(const void* texmap, int tagIdx);
@@ -173,6 +189,7 @@ using Fn_CountryDevelopment = int (*)(const void*, int);
 // replaceable function pointers so unit tests can substitute fakes.
 void* countryByIndexImpl(int idx, int* countOut);
 int countryDevelopmentImpl(const void* country, int religionCount);
+int colonialParentImpl(const void* country);
 CString tableNameImpl(const TagObj& tag);
 CString tableAdjectiveImpl(const TagObj& tag);
 
@@ -185,6 +202,10 @@ struct CountryApi {
     Fn_CountryBool isRevolutionary = reinterpret_cast<Fn_CountryBool>(ADDR_IsRevolutionary);
     Fn_CountryByIndex countryByIndex = &countryByIndexImpl;
     Fn_CountryDevelopment countryDevelopment = &countryDevelopmentImpl;
+    // A flag that EU4 paints from the player's or a revolution's colours.
+    Fn_ShouldRenderCustomFlag drawsCustomFlag = reinterpret_cast<Fn_ShouldRenderCustomFlag>(ADDR_ShouldRenderCustomFlag);
+    // Index of the country that founded this colony, or -1.
+    int (*colonialParent)(const void* country) = &colonialParentImpl;
     // The game's name table. For a country that it makes up while playing
     // (colony, client state, trade city) this is the only place with its name.
     Fn_TagText tableName = &tableNameImpl;
@@ -201,6 +222,7 @@ struct ScopeApi {
 };
 struct VfsApi {
     Fn_VFSGetLoc2 vfsGetLoc2 = reinterpret_cast<Fn_VFSGetLoc2>(ADDR_VFSGetLoc2);
+    Fn_VFSGetWriteDir vfsGetWriteDir = reinterpret_cast<Fn_VFSGetWriteDir>(ADDR_VFSGetWriteDir);
 };
 struct TextureApi {
     Fn_AddTexture addTexture = reinterpret_cast<Fn_AddTexture>(ADDR_AddTexture);

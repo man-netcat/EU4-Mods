@@ -173,6 +173,20 @@ void testColonyNames() {
     // After independence it is a country like any other.
     f.entries.picks["country_rank_name"] = "rank_kingdom";
     CHECK_EQ_STR(f.name(NameForm::Full), "Kingdom of Thirteen Colonies");
+    // Its place may have a name for that. It never has the title of a colony, even
+    // while EU4 still gives it that government.
+    f.entries.picks["former_colony"] = "";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Kingdom of Thirteen Colonies");
+    f.entries.picks["former_colony"] = "MEX";
+    f.loc.texts["MEX"] = "Mexico";
+    f.loc.texts["MEX_ADJ"] = "Mexican";
+    f.loc.texts["COLONY"] = "Colony";
+    g_govName = "Colony";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Kingdom of Mexico");
+    CHECK_EQ_STR(f.name(NameForm::Short), "Mexico");
+    CHECK_EQ_STR(f.name(NameForm::Adjective), "Mexican");
+    g_govName = "";
+    f.entries.picks.erase("former_colony");
     // Client states and custom nations: the typed name is the short name.
     g_tableName = "Westphalia";
     g_tableAdjective = "Westphalian";

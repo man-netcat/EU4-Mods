@@ -4,7 +4,8 @@
            has none: the EU5 country with the same code is then another one
   defkey   the arms that it has without a flag list
   source   where those are: scripted in EU5 or EU5-1444, made from templates
-           there, or not in EU5 at all (template-EU4ctx: EU4's flag stays)
+           there, or not in EU5 at all (template-EU4ctx: EU4's flag stays;
+           template-own: drawn in colonial_arms/formable_arms.txt)
   verdict  the reason
 To change what a tag is, change its row, then regenerate.
 """

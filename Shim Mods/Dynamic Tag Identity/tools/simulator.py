@@ -3,20 +3,22 @@
 name_of() and flag_of() mirror shim/names.cpp, construction.cpp and flags.cpp;
 the conditions are evaluated by trigger_eval.py on a country from eu4_state.py.
 """
-import functools, glob, os, re
+import colorsys, functools, glob, os, re
 from typing import NamedTuple
 
+import colonial_flags
 import localisation as L
 import name_blocks
-from eu4_data import HERE, HET_DIR
+from eu4_data import HERE, HET_DIR, country_color
 from eu4_state import (CULTURE_GROUP, EU4_RANKS, RANK_FLOORS, REVOLUTIONARY_REFORMS, SETUP_RANKS, SUBJECT_OF,  # noqa: F401
                        game_files, history_ctx, history_ctx_at, scalar, text_value)
 from parse_eu5 import parse_file
-from trigger_eval import UNKNOWN, eval_trigger  # noqa: F401
+from trigger_eval import UNKNOWN, eval_trigger, overlord_of  # noqa: F401
 
 NAME_FILES = ("dynamic_names_core.txt", "dyn_country_name_construction.txt", "dyn_country_flavor.txt")
 BLOCKS = {"NAME", "ADJ", "RANK", "PREFIX", "ARTICLE"}  # variables of a construction
 FLAG_FILE, REVOLUTION_FILE = "dynamic_flags_eu5.txt", "dynamic_flags_revolutionary.txt"
+COLONY_FILE = "dynamic_flags_colonial.txt"
 
 
 def _config():
@@ -118,6 +120,10 @@ def virtual_flag_rank(tag, eu4_rank, development=0):
     grown = shift != 0 and development > int(SHIM_CFG["dev_tier_step"])
     return max(0, min(3, eu4_rank + shift + grown))
 
+def is_colony_tag(tag):
+    """C00, C01, ...: a colonial nation, also after it broke away."""
+    return bool(re.fullmatch(r"C\d\d", tag))
+
 # ---------------- names ----------------
 class Name(NamedTuple):
     full: str
@@ -138,7 +144,7 @@ def name_of(tag, ctx):
     ctx["rank"] = virtual_name_rank(tag, ctx["rank"], govname)
     pick = lambda entry: entry_key(entries.get(entry), tag, ctx)
 
-    base_key = pick(tag) or tag
+    base_key = pick("former_colony" if is_colony_tag(tag) else tag) or tag
     base, adjective = (texts.resolved(texts(k)) for k in (base_key, base_key + "_ADJ"))
     made_up = not texts.or_empty(base_key)
     if made_up:  # a colony: only the game's name table has its name
@@ -169,7 +175,7 @@ def name_of(tag, ctx):
 # ---------------- flags ----------------
 @functools.cache
 def flag_entries():
-    return load_entries(FLAG_FILE, REVOLUTION_FILE)
+    return load_entries(FLAG_FILE, REVOLUTION_FILE, COLONY_FILE)
 
 @functools.cache
 def flag_manifest():
@@ -185,9 +191,32 @@ def known_arms():
     return (scripted | {stem for stem, arms in shipped.items() if arms in scripted}
             | set(shipped.values()))
 
+def field_for_color(red, green, blue):
+    """fieldForColor in shim/colony_flags.cpp"""
+    high, low = max(red, green, blue), min(red, green, blue)
+    if high - low < .05 * 255:
+        return "blue"
+    hue = colorsys.rgb_to_hsv(red, green, blue)[0] * 360
+    return "red" if hue < 25 or hue >= 320 else "yellow" if hue < 70 else "green" if hue < 165 else "blue"
+
+def colony_flag_file(tag, ctx):
+    """FlagResolver::genericColonyKey. EU4 gives a colony a shade of its overlord's
+    colour; ctx["map_color"] (0-255) is for one without an overlord."""
+    key = entry_key(flag_entries().get("flag_colonial"), tag, ctx) or tag
+    if not key.startswith((colonial_flags.REGION, colonial_flags.FREE)):
+        return key
+    color = ctx.get("map_color") or country_color(ctx.get("subject_of")) or (0, 0, 255)
+    key += "_" + field_for_color(*color)
+    if key.startswith(colonial_flags.FREE):
+        return key
+    return f"{key}__{flag_file(*overlord_of(tag, ctx))}" if ctx.get("subject_of") else tag
+
 def flag_file(tag, ctx):
     """The file in gfx/flags that the shim draws in the interface, as it logs
-    it. A revolution has rules of its own (FlagResolver::revolutionaryKeyLocked)."""
+    it. A revolution has rules of its own (FlagResolver::revolutionaryKeyLocked),
+    and all colonial nations share one entry (colonialKeyLocked)."""
+    if ctx.get("is_colonial_nation") or is_colony_tag(tag):
+        return colony_flag_file(tag, ctx)
     ctx = {**ctx, "rank": virtual_flag_rank(tag, ctx["rank"], ctx.get("dev", 0))}
     if not REVOLUTIONARY_REFORMS.isdisjoint(ctx.get("reforms", ())):
         key = entry_key(flag_entries().get("flag_revolutionary_" + tag), tag, ctx)
@@ -199,8 +228,8 @@ def flag_file(tag, ctx):
 def flag_of(tag, ctx):
     """The EU5 arms the country shows."""
     key, shipped = flag_file(tag, ctx), flag_manifest()
-    if key == tag:
-        return shipped.get(tag, tag)
+    if key == tag or key.startswith(colonial_flags.REGION):  # the latter is made in the game
+        return shipped.get(tag, key)
     # Arms named like another tag are in a longer file (flag_rules.file_name).
     return shipped[key] if key == f"{tag}_{shipped.get(key)}" else key
 

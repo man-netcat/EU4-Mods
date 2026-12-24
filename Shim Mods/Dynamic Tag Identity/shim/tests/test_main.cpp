@@ -6,6 +6,7 @@
 #include "blocks.h"
 #include "config.h"
 #include "engine_api.h"
+#include "colony_flags.h"
 #include "flags.h"
 #include "locdb.h"
 #include "rankdata.h"
@@ -13,12 +14,15 @@
 #include "transliterate.h"
 #include "font_vic18.h"
 extern "C" int dynflag_arr30Ok(void* texmap, int idx);
+extern "C" void* dynflag_getTexture(void* texmap, int tagIdx, uintptr_t caller);
+extern "C" uint64_t dynflag_getFlagPacked(void* texmap, int tagIdx, uintptr_t caller);
 extern "C" int dynflag_arr0Ok(void* texmap, int idx);
 extern "C" int dynflag_tagIndexGuard(void* texmap, int idx);
 
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <vector>
 
@@ -188,7 +192,8 @@ static void testFlagsOnDemand() {
     textures.getTextureByIndex = [](void*, int) -> void* { return &texture; };
     struct Entries : IEntryEvaluator {
         CString key;
-        const void* find(const std::string&) override { return this; }
+        std::string asked;
+        const void* find(const std::string& name) override { asked = name; return this; }
         CString eval(const void*, void*) override { return key; }
     } entries;
 
@@ -243,6 +248,182 @@ static void testFlagsOnDemand() {
     CHECK_EQ_STR(loadedPath, "gfx/flags/FRA_revolutionary_republic.tga");
     CHECK(uploads == 3);
     CHECK(revolutionResolver.getTexture(texmap, 0) == nullptr);
+
+    // A colony takes the shared entry; without a text that holds EU4's flag stays.
+    revolutionary = false;
+    std::memcpy(country.data() + OFF_COUNTRY_TAGWORD, "C08", 4);
+    entries.key = "colony_SPA_mexico";
+    FlagResolver colonyResolver(runtime, countries, textures, entries, cfg, ranks, root);
+    colonyResolver.setWideAtlasReady(true);
+    CHECK(colonyResolver.hasColonialFlag(country.data()));
+    CHECK(colonyResolver.getTexture(texmap, 2) == &texture);
+    CHECK_EQ_STR(loadedPath, "gfx/flags/colony_SPA_mexico.tga");
+    CHECK_EQ_STR(entries.asked, "flag_colonial");
+    for (const char* none : {"", "colony_no_such_file"}) {
+        entries.key = none;
+        FlagResolver plain(runtime, countries, textures, entries, cfg, ranks, root);
+        CHECK(!plain.hasColonialFlag(country.data()));
+    }
+    std::memcpy(country.data() + OFF_COUNTRY_TAGWORD, "CAS", 4);
+    entries.key = "colony_SPA_mexico";
+    FlagResolver other(runtime, countries, textures, entries, cfg, ranks, root);
+    CHECK(!other.hasColonialFlag(country.data()));
+
+    // The map's 3D flags never get a texture of their own.
+    DynRuntime* before = dynflag_runtimePtr;
+    std::memcpy(country.data() + OFF_COUNTRY_TAGWORD, "C08", 4);
+    runtime.flags = &colonyResolver;
+    dynflag_runtimePtr = &runtime;
+    CHECK(dynflag_getTexture(texmap, 2, 0) == &texture);
+    CHECK(dynflag_getTexture(texmap, 2, ADDR_MapFlagDimensionsRet) == nullptr && !runtime.stub.tex);
+    CHECK(dynflag_getFlagPacked(texmap, 2, 0) != 0);
+    CHECK(dynflag_getFlagPacked(texmap, 2, ADDR_MapFlagUvRet) == 0 && !runtime.stub.packed);
+    dynflag_runtimePtr = before;
+}
+
+static std::string bytesOf(const std::string& path) {
+    std::ifstream f(path, std::ios::binary);
+    return {std::istreambuf_iterator<char>(f), {}};
+}
+
+static void testFieldForColor() {
+    CHECK_EQ_STR(fieldForColor(.2f, .3f, .9f), "blue");
+    CHECK_EQ_STR(fieldForColor(.7f, .1f, .1f), "red");
+    CHECK_EQ_STR(fieldForColor(.7f, .1f, .2f), "red"); // hue just below 360
+    CHECK_EQ_STR(fieldForColor(.1f, .6f, .1f), "green");
+    CHECK_EQ_STR(fieldForColor(.8f, .7f, .2f), "yellow");
+    CHECK_EQ_STR(fieldForColor(.5f, .5f, .5f), "blue");
+}
+
+// Reads the pixel of a flag that composeColonyFlag wrote, x and y from the top left.
+static int redAt(const std::string& tga, int x, int y) {
+    return (unsigned char)tga[18 + ((127 - y) * 192 + x) * 3 + 2];
+}
+
+static void testComposeColonyFlag(const std::string& folder) {
+    const auto write = [&](const char* name, std::string head, const std::string& data) {
+        const std::string path = folder + "/" + name;
+        std::ofstream(path, std::ios::binary) << head << data;
+        return path;
+    };
+    const auto head = [](int type, int w, int h, int bits, int flags) {
+        std::string s(18, '\0');
+        s[2] = char(type); s[12] = char(w); s[14] = char(h); s[16] = char(bits); s[17] = char(flags);
+        return s;
+    };
+    const auto repeat = [](const std::string& s, int n) { std::string out; while (n--) out += s; return out; };
+    const std::string dark("\x0a\x0a\x0a", 3), red("\0\0\xc8", 3), black("\0\0\0", 3), alpha("\xff", 1);
+    const std::string back = write("back.tga", head(2, 192, 128, 24, 0), repeat(dark, 192 * 128));
+    const std::string out = folder + "/out.tga";
+    // 2x2, upper row red: from the bottom, from the top with alpha, and packed.
+    const std::string corners[] = {
+        write("plain.tga", head(2, 2, 2, 24, 0), black + black + red + red),
+        write("top.tga", head(2, 2, 2, 32, 0x20), red + alpha + red + alpha + black + alpha + black + alpha),
+        write("packed.tga", head(10, 2, 2, 24, 0), std::string("\x81") + black + std::string("\x01") + red + red)};
+    for (const std::string& corner : corners) {
+        CHECK(composeColonyFlag(back, corner, out));
+        const std::string flag = bytesOf(out);
+        CHECK(flag.size() == 18 + 192 * 128 * 3);
+        CHECK(redAt(flag, 0, 0) == 200 && redAt(flag, 95, 31) == 200);
+        CHECK(redAt(flag, 0, 32) == 0 && redAt(flag, 95, 63) == 0);
+        CHECK(redAt(flag, 96, 0) == 235 && redAt(flag, 97, 65) == 235 && redAt(flag, 0, 64) == 235);
+        CHECK(redAt(flag, 98, 0) == 10 && redAt(flag, 0, 66) == 10 && redAt(flag, 191, 127) == 10);
+    }
+    CHECK(!composeColonyFlag(back, folder + "/none.tga", out));
+    CHECK(!composeColonyFlag(back, write("short.tga", head(2, 2, 2, 24, 0), red), out));
+    CHECK(!composeColonyFlag(back, write("mapped.tga", head(1, 2, 2, 8, 0), red), out));
+    CHECK(!composeColonyFlag(back, corners[0], folder + "/no/folder.tga"));
+}
+
+// A colony without a historical flag: the region's, with the overlord's in the corner.
+static void testGenericColonyFlags(const std::string& folder) {
+    static std::string user, loadedPath;
+    static std::vector<char> colony(OFF_COUNTRY_RANK + sizeof(int)), overlord(OFF_COUNTRY_RANK + sizeof(int));
+    static bool revolutionary, custom;
+    static int texture;
+    user = folder;
+    std::memcpy(colony.data() + OFF_COUNTRY_TAGWORD, "C01", 4);
+    std::memcpy(overlord.data() + OFF_COUNTRY_TAGWORD, "BRI", 4);
+    colony[OFF_COUNTRY_IS_COLONY] = 1;
+    *reinterpret_cast<int16_t*>(&colony[OFF_COUNTRY_COLONIAL_PARENT + 4]) = 7;
+    float* color = reinterpret_cast<float*>(&colony[OFF_COUNTRY_COLORS + OFF_COLORS_MAP_RED]);
+    color[0] = .8f;
+    VfsApi vfs;
+    vfs.vfsGetLoc2 = [](const CString& file) { return CString(file == "tools/flag_manifest.txt" ? "../flag_manifest.txt" : ""); };
+    vfs.vfsGetWriteDir = [] { return user.c_str(); };
+    ModRootProvider root(vfs);
+    ShimConfig cfg(root);
+    LocApi loc;
+    LocDb locDb(loc, root);
+    CountryApi countries;
+    CHECK(countries.colonialParent(colony.data()) == 7);
+    CHECK(countries.colonialParent(overlord.data()) == -1);
+    countries.countryByIndex = [](int i, int*) -> void* { return i == 7 ? overlord.data() : colony.data(); };
+    countries.isRevolutionary = [](const void* c) { return revolutionary && c == overlord.data(); };
+    countries.drawsCustomFlag = [](void*, bool, bool) { return custom; };
+    countries.countryDevelopment = &fakeZeroDev;
+    RankApi rankApi;
+    RankData ranks(rankApi, countries, cfg, root, locDb);
+    TextureApi textures;
+    textures.addTexture = [](void*, const CString& path, bool, bool, bool, bool, bool, bool, bool, unsigned) {
+        loadedPath = path;
+        return 0;
+    };
+    textures.getTextureByIndex = [](void*, int) -> void* { return &texture; };
+    struct Entries : IEntryEvaluator {
+        std::map<std::string, std::string> keys;
+        const void* find(const std::string& name) override {
+            const auto it = keys.find(name);
+            return it == keys.end() ? nullptr : &it->second;
+        }
+        CString eval(const void* entry, void*) override { return CString(*static_cast<const std::string*>(entry)); }
+    } entries;
+    std::vector<char> graphics(OFF_TEXMAP_IN_GRAPHICS + OFF_TEXMAP_TAGINDEX_DIVISOR + sizeof(int));
+    *reinterpret_cast<void**>(graphics.data() + OFF_GRAPHICS_TEXHANDLER) = &texture;
+    DynRuntime runtime;
+    const auto shown = [&]() -> std::string {
+        FlagResolver flags(runtime, countries, textures, entries, cfg, ranks, root);
+        loadedPath.clear();
+        if (!flags.hasColonialFlag(colony.data())) return "EU4's";
+        CHECK(flags.getTexture(graphics.data() + OFF_TEXMAP_IN_GRAPHICS, 1) == &texture);
+        return loadedPath;
+    };
+
+    entries.keys["flag_colonial"] = "colony_region_canada";
+    const std::string made = "gfx/colony_flags/colony_region_canada_red__BRI.tga";
+    CHECK_EQ_STR(shown(), made);
+    CHECK(bytesOf(folder + "/" + made).size() == 18 + 192 * 128 * 3);
+    color[2] = 1;  // another colour, and the overlord changed its flag
+    color[0] = 0;
+    entries.keys["flag_BRI"] = "BOH_luxembourg";
+    CHECK_EQ_STR(shown(), "gfx/colony_flags/colony_region_canada_blue__BOH_luxembourg.tga");
+    entries.keys["flag_BRI"] = "no_such_file";
+    CHECK_EQ_STR(shown(), "gfx/colony_flags/colony_region_canada_blue__BRI.tga");
+
+    custom = true; // EU4 paints the overlord's flag: there is no file for the corner
+    CHECK_EQ_STR(shown(), "EU4's");
+    revolutionary = true;
+    CHECK_EQ_STR(shown(), "EU4's");
+    entries.keys["flag_revolutionary_BRI"] = "FRA_revolutionary_republic";
+    CHECK_EQ_STR(shown(), "gfx/colony_flags/colony_region_canada_blue__FRA_revolutionary_republic.tga");
+
+    entries.keys["flag_colonial"] = "colony_free_canada";
+    CHECK_EQ_STR(shown(), "gfx/flags/colony_free_canada_blue.tga");
+    entries.keys["flag_colonial"] = "colony_region_nowhere";
+    CHECK_EQ_STR(shown(), "EU4's");
+    custom = revolutionary = false;
+    entries.keys["flag_colonial"] = "colony_region_canada";
+    user.clear();
+    CHECK_EQ_STR(shown(), "EU4's");
+}
+
+static void testColonyFlags() {
+    std::string folder = std::filesystem::temp_directory_path() / "colony_flagsXXXXXX";
+    CHECK(mkdtemp(folder.data()));
+    testFieldForColor();
+    testComposeColonyFlag(folder);
+    testGenericColonyFlags(folder);
+    std::filesystem::remove_all(folder);
 }
 
 static void testRankData() {
@@ -306,6 +487,7 @@ int main() {
     testWrapVic18();
     testTexmapGuards();
     testFlagsOnDemand();
+    testColonyFlags();
     testRankData();
     testNames();
     testColonyNames();

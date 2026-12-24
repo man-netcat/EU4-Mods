@@ -13,6 +13,16 @@ defined_text = {
 	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
+		tag = ATH
+		dti_theocracy_military_order_trigger = yes
+		religion = orthodox
+		owns = 148
+		}
+	}
+
+	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
 		dti_elected_emperor_trigger = yes
 		NOT = { total_development = 1000 }
 		}

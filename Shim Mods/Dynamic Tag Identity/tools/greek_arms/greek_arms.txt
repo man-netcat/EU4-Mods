@@ -1,0 +1,206 @@
+# Flags of Athens and Epirus, in EU5's coat of arms script. The conditions are in tools/greek_flags.py.
+# The emblems are EU5's, except the owl in colored_emblems/, which is from Imperator: Invictus.
+
+# The owl of the ancient coins. A made-up flag: no Greek state held Athens before 1821
+ATH_greek = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_owl_03.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1.15 1.15 } }
+	}
+}
+
+# Made up: the same owl in a laurel wreath
+ATH_republic = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_laurel_wreath.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.5 } scale = { 1 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_owl_03.dds"
+		color1 = "blue"
+		color2 = "blue"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.49 } scale = { 0.62 0.62 } }
+	}
+}
+
+# The Byzantine cross with four betas at the hoist is real, the owl is added
+ATH_byzantine = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_stripe_hoist_byzantium.dds"
+		color1 = "yellow"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_owl_03.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "red"
+		instance = { position = { 0.6 0.5 } scale = { 1.05 1.05 } }
+	}
+}
+
+# The flag that Mount Athos has today, also that of the Greek Orthodox Church
+ATH_athos = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_eagle_doubleheaded_crowned_wide.dds"
+		color1 = "black"
+		color2 = "black"
+		color3 = "black"
+		instance = { position = { 0.5 0.505 } scale = { 0.95 0.95 } }
+	}
+}
+
+# The red-blue-red of Greek ships under the Ottomans, the owl is added
+ATH_ottoman = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_fess.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1 1.2 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_owl_03.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 0.5 0.5 } }
+	}
+}
+
+# Made up: the pales of Aragon, which held Athens until 1388, and Saint George
+ATH_catalan = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.08333 0.5 } scale = { 0.05556 1 } }
+		instance = { position = { 0.1944 0.5 } scale = { 0.05556 1 } }
+		instance = { position = { 0.3056 0.5 } scale = { 0.05556 1 } }
+		instance = { position = { 0.4167 0.5 } scale = { 0.05556 1 } }
+		instance = { position = { 0.75 0.5 } scale = { 0.5 1 } }
+	}
+
+	textured_emblem = {
+		texture = "te_st_george_dragon_dmitrov.dds"
+		instance = { position = { 0.75 0.5 } scale = { 0.62 0.62 } }
+	}
+}
+
+# The arms that later armorials give the Komnenoi
+EPI_komnenos = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_bell_random_small.dds"
+		color1 = "black"
+		color2 = "black"
+		color3 = "black"
+		instance = { position = { 0.28 0.29 } scale = { 0.5 0.5 } }
+		instance = { position = { 0.72 0.29 } scale = { 0.5 0.5 } }
+		instance = { position = { 0.5 0.73 } scale = { 0.5 0.5 } }
+	}
+}
+
+# Made up in the manner of the despots Esau and Carlo: their arms beside the eagle.
+# The arms are those of the Doukas, as in EU5
+EPI_byzantine = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.75 0.5 } scale = { 0.5 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.25 0.5 } scale = { 0.5 0.2 } }
+		instance = { position = { 0.25 0.5 } scale = { 0.11 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_eagle_doubleheaded_crowned_wide.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { position = { 0.75 0.5 } scale = { 0.56 0.84 } }
+	}
+}
+
+# The red-blue-red of Greek ships under the Ottomans, the eagle is added
+EPI_ottoman = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_fess.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1 1.2 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_eagle_doubleheaded_crowned_wide.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 0.38 0.38 } }
+	}
+}
+
+# The arms that later armorials give the Angeloi
+EPI_angelos = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_lozenge.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.252 } scale = { 1.2 0.585 } }
+		instance = { position = { 0.295 0.5 } scale = { 1.2 0.585 } }
+		instance = { position = { 0.705 0.5 } scale = { 1.2 0.585 } }
+		instance = { position = { 0.5 0.748 } scale = { 1.2 0.585 } }
+	}
+
+	textured_emblem = {
+		texture = "te_archangel.dds"
+		instance = { position = { 0.5 0.252 } scale = { 0.36 0.36 } }
+		instance = { position = { 0.295 0.5 } scale = { 0.36 0.36 } }
+		instance = { position = { 0.705 0.5 } scale = { 0.36 0.36 } }
+		instance = { position = { 0.5 0.748 } scale = { 0.36 0.36 } }
+	}
+}

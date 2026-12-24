@@ -4,6 +4,34 @@ defined_text = {
 	name = country_flavor
 
 	text = {
+		localisation_key = country_rank_colony
+		trigger = {
+		is_colonial_nation = yes
+		}
+	}
+
+	text = {
+		localisation_key = rank_kingdom_united_states
+		trigger = {
+		government = republic
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_eastern_america }
+		NOT = { exists = USA }
+		culture_group = british
+		}
+	}
+
+	text = {
+		localisation_key = rank_monastic_state
+		trigger = {
+		tag = ATH
+		dti_theocracy_military_order_trigger = yes
+		religion = orthodox
+		owns = 148
+		}
+	}
+
+	text = {
 		localisation_key = rank_duchy_archduchy
 		trigger = {
 		tag = HAB

@@ -51,6 +51,7 @@ public:
     uint64_t getFlagPacked(void* texmap, int tagIdx, bool interfaceFlag = false);
     bool hasFlag(void* texmap, int tagIdx);
     bool hasRevolutionaryOverride(void* country);
+    bool hasColonialFlag(void* country);
     void setWideAtlasReady(bool ready) { wideAtlasReady_ = ready; }
 private:
     struct Slot {
@@ -72,6 +73,10 @@ private:
     void ensureLoaded();
     std::string evaluateFlagEntry(void* country, const std::string& tag, const std::string& entryName);
     std::string revolutionaryKeyLocked(void* country, const std::string& tag);
+    std::string colonialKeyLocked(void* country, const std::string& tag);
+    std::string genericColonyKey(void* country, const std::string& regionFlag);
+    std::string plainFlagFile(void* country);
+    std::string flagPath(const std::string& key) const;
     bool hasAtlasFlag(void* texmap, int tagIdx) const;
     void* getOrCreateCustomTexture(const std::string& fileKey, void* texmap);
     ResolvedFlag resolveLocked(void* texmap, int tagIdx, bool interfaceFlag);
@@ -91,12 +96,16 @@ private:
     bool wideAtlasReady_ = false;
     std::map<std::string, std::string> manifest_;
     std::map<std::string, void*> gpuCache_;
+    std::map<std::string, std::string> composed_; // colony flags made in this session: key -> file for the VFS
     std::set<std::string> eu4ctxStems_;
-    struct RevolutionaryPick {
+    bool shipped(const std::string& key) const;
+    struct TimedPick {
         std::string key;
         uint64_t checkedAt;
     };
-    std::map<std::string, RevolutionaryPick> revolutionaryPicks_;
+    std::string pickLocked(std::map<std::string, TimedPick>& picks, void* country, const std::string& tag,
+                           const std::string& entryName);
+    std::map<std::string, TimedPick> revolutionaryPicks_, colonialPicks_;
     std::vector<Slot> slots_;
 };
 } // namespace dynname

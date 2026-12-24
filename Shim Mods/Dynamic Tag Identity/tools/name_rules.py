@@ -8,6 +8,7 @@ countries in the game files.
 """
 import functools, os
 
+import greek_flags
 import localisation as L
 import simulator as sim
 from eu4_state import RELIGION_GROUP
@@ -128,6 +129,7 @@ def construction_picks(eu5_flavour):
     of_name = f"{C}_prefix_rank_of_name"
     picks = [
         Pick(f"{C}_name_tribe", "government = native"),
+        Pick(of_name, greek_flags.MOUNT_ATHOS),
         # EU4 makes the elected emperor an empire at once. Below 1000
         # development the title follows the development (see EMPEROR_TITLES).
         Pick(of_name, _lines(ELECTED_EMPEROR, "NOT = { total_development = 1000 }")),
@@ -284,9 +286,13 @@ def title_words(texts, prefixes):
     words = {w for t in titles | set(prefixes) if "$" not in t for w in t.split()} - nouns
     return sorted(f"noun {n}" for n in nouns) + sorted(f"word {w}" for w in words)
 
+# EU4 calls a former colony one until its government changes. The title of a
+# present one is colony_names.COLONY.
+COLONY_TITLE = "COLONY"
+
 def native_titles():
-    """Keys of those EU4 titles; the shim uses the EU5 title instead."""
-    out = set()
+    """Keys of the EU4 titles that the shim does not use: it takes the EU5 title."""
+    out = {COLONY_TITLE}
     for ladder in sim.GOVNAME_DEFS:
         asked = conditions(ladder["trigger"][0]) if ladder.get("trigger") else ()
         if any(v in NATIVE_TITLES.get(k, ()) for k, v in asked if isinstance(v, str)):

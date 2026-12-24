@@ -3,7 +3,7 @@
 Everything is read from the game files (paths: modpaths.py), so a name that is
 not in these tables does not exist in EU4.
 """
-import glob, json, os, re
+import functools, glob, json, os, re
 
 import modpaths
 
@@ -55,6 +55,18 @@ def _historical_bound():
 EU4_TAGS = set().union(*map(_country_tags, glob.glob(f"{EU4_GAME}/common/country_tags/*.txt")))
 HISTORICAL_BOUND = _historical_bound()
 EU4_TAGS |= set(HISTORICAL_BOUND)
+
+@functools.cache
+def country_color(tag):
+    """The country's colour on the map (red, green, blue: 0-255), or None."""
+    for root in (HET_DIR, EU4_GAME):
+        for path in glob.glob(f"{root}/common/country_tags/*.txt"):
+            listed = re.search(rf'(?m)^\s*{tag}\s*=\s*"([^"]+)"', _read(path))
+            file = listed and os.path.join(root, "common", listed[1])
+            if file and os.path.exists(file):
+                color = re.search(r"(?m)^\s*color\s*=\s*\{\s*(\d+)\s+(\d+)\s+(\d+)", _read(file))
+                return color and tuple(map(int, color.groups()))
+    return None
 
 # ---------------- cultures, religions, governments ----------------
 _NOT_CULTURES = {"male_names", "female_names", "dynasty_names", "country", "province"}

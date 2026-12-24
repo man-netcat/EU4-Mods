@@ -8,14 +8,14 @@ ASSUMED conditions depend on facts that the history files do not give.
 import functools, os
 
 from eu4_data import EU4_AREAS, EU4_CONTINENTS, EU4_REGIONS, HERE
-from eu4_state import (CULTURE_GROUP, REFORM_ATTRIBUTES, RELIGION_GROUP, START, colonies, history_ctx_at, provinces,
+from eu4_state import (COLONIAL_REGIONS, CULTURE_GROUP, REFORM_ATTRIBUTES, RELIGION_GROUP, START, colonies, history_ctx_at, provinces,
                        scalar, subjects_of, text_value)
 from parse_eu5 import parse_file
 
 UNKNOWN = []
 CONDITIONS = {}
 ASSUMED = {"has_idea": "none before 1583, then all the national ones", "has_opinion": "no opinions",
-           "is_papal_controller": "nobody", "num_of_states": "one for each area"}
+           "is_papal_controller": "nobody", "liberty_desire": "none", "num_of_states": "one for each area"}
 
 
 @functools.cache
@@ -70,12 +70,14 @@ CONDITIONS.update(
     is_subject_of_type=_same("subject_type"), junior_union_with=_same("union_senior_tag"),
     government_rank=_at_least("rank"), is_year=_at_least("year", 1444),
     total_development=_at_least("dev"), num_of_states=_at_least("states"),
+    liberty_desire=_at_least("liberty_desire"), num_of_cities=_at_least("cities"),
     has_reform=_member("reforms"), have_had_reform=_member("had_reforms"), exists=_member("existing_tags"), was_tag=_member("former_tags"),
     alliance_with=_member("allies"), has_country_flag=_member("country_flags"),
     has_ruler_flag=_member("ruler_flags"), has_country_modifier=_member("modifiers"), has_idea=_member("ideas"),
     is_part_of_hre=_yes_no("in_hre"),
     **{k: _yes_no(k) for k in ("is_at_war", "has_regency", "is_subject", "is_emperor", "is_elector",
-                               "is_papal_controller", "is_female", "is_colonial_nation", "is_march")})
+                               "is_papal_controller", "is_female", "is_colonial_nation", "is_march",
+                               "is_former_colonial_nation")})
 
 def _date(ctx):
     return ctx.get("date", START)
@@ -95,7 +97,7 @@ def _always(value, tag, ctx):
 
 @condition("tag")
 def _is_tag(value, tag, ctx):
-    return value == tag
+    return tag == (ctx.get("root", tag) if value == "ROOT" else value)
 
 @condition("capital")
 def _capital(value, tag, ctx):
@@ -178,11 +180,21 @@ def _other(other, tag, ctx, **changes):
     world = {k: ctx[k] for k in ("existing_tags", "emperor", "year") if k in ctx}
     return {**history_ctx_at(other, _date(ctx)), **world, "root": ctx.get("root", tag), **changes}
 
+def overlord_of(tag, ctx):
+    """(overlord, its state)"""
+    overlord = ctx["subject_of"]
+    changes = {k[9:]: v for k, v in ctx.items() if k.startswith("overlord_") and k != "overlord_tag"}
+    return overlord, _other(overlord, tag, ctx, **changes)
+
 @condition("overlord")
 def _overlord(value, tag, ctx):
-    overlord = ctx.get("subject_of")
-    changes = {k[9:]: v for k, v in ctx.items() if k.startswith("overlord_") and k != "overlord_tag"}
-    return overlord is not None and eval_trigger(value, overlord, _other(overlord, tag, ctx, **changes))
+    return ctx.get("subject_of") is not None and eval_trigger(value, *overlord_of(tag, ctx))
+
+@condition("any_country")
+def _any_country(value, tag, ctx):
+    """Only the former colonies that a test puts in the world: ctx["former_colonies"]."""
+    return any(eval_trigger(value, other, {"root": tag, "is_former_colonial_nation": True, **state})
+               for other, state in ctx.get("former_colonies", {}).items())
 
 @condition("any_subject_country")
 def _subjects(value, tag, ctx):
@@ -219,6 +231,10 @@ def _area(value, tag, ctx):
 @condition("region")
 def _region(value, tag, ctx):
     return any(ctx.get("province") in EU4_AREAS.get(a, ()) for a in EU4_REGIONS.get(value, ()))
+
+@condition("colonial_region")
+def _colonial_region(value, tag, ctx):
+    return ctx.get("province") in COLONIAL_REGIONS.get(value, ())
 
 @condition("continent")
 def _continent(value, tag, ctx):

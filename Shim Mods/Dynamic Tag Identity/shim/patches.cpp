@@ -21,4 +21,10 @@ std::vector<BytePatch> wideFlagAtlasPatches() {
             {"wide flag atlas: row-count divisor flagW->flagH", ADDR_FlagRowDivisor, {0xff}, {0xfd}}};
 }
 
+// RenderFlag sets "paint no half" only for ordinary tags. A colony with a flag of its
+// own skips that and is painted over; the shorter jump (je) takes it there too.
+BytePatch colonialTextFlagPatch() {
+    return {"flag in text: a colony's own flag stays unpainted", ADDR_BitmapFlagColonialJump, {0x74, 0x4f}, {0x74, 0x31}};
+}
+
 } // namespace dynname

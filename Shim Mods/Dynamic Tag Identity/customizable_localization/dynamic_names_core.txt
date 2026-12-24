@@ -612,6 +612,25 @@ defined_text = {
 }
 
 defined_text = {
+	name = ATH
+
+	text = {
+		localisation_key = ATH_mount_athos
+		trigger = {
+		tag = ATH
+		dti_theocracy_military_order_trigger = yes
+		religion = orthodox
+		owns = 148
+		}
+	}
+
+	text = {
+		localisation_key = ATH
+	}
+
+}
+
+defined_text = {
 	name = country_rank_name
 
 	text = {
@@ -1938,6 +1957,17 @@ defined_text = {
 
 defined_text = {
 	name = country_flavor_prefix
+
+	text = {
+		localisation_key = rank_kingdom_united_states_prefix
+		trigger = {
+		government = republic
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_eastern_america }
+		NOT = { exists = USA }
+		culture_group = british
+		}
+	}
 
 	text = {
 		localisation_key = rank_peasant_republic_prefix
@@ -3267,6 +3297,298 @@ defined_text = {
 
 	text = {
 		localisation_key = rank_county_prefix
+	}
+
+}
+
+defined_text = {
+	name = former_colony
+
+	text = {
+		localisation_key = CHL
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = northern_chile_area area = central_chile_area area = southern_chile_area } }
+		NOT = { exists = CHL }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = CHL
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = northern_chile_area area = central_chile_area area = southern_chile_area } }
+		NOT = { exists = CHL }
+		NOT = { any_country = { NOT = { tag = ROOT } num_of_cities = 1 is_former_colonial_nation = yes capital_scope = { OR = { area = northern_chile_area area = central_chile_area area = southern_chile_area } } } }
+		}
+	}
+
+	text = {
+		localisation_key = PRG
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { area = paraguay_area }
+		NOT = { exists = PRG }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = PRG
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { area = paraguay_area }
+		NOT = { exists = PRG }
+		NOT = { any_country = { NOT = { tag = ROOT } num_of_cities = 1 is_former_colonial_nation = yes capital_scope = { area = paraguay_area } } }
+		}
+	}
+
+	text = {
+		localisation_key = LAP
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_la_plata }
+		NOT = { exists = LAP }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = COLONIAL_MEXICO_Texas
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = texas_area area = coastal_prarie_area area = texas_plains_area } }
+		NOT = { exists = TEX }
+		culture_group = british
+		}
+	}
+
+	text = {
+		localisation_key = COLONIAL_MEXICO_Yucatan
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = yucatan_area area = east_yucatan_area area = campeche_area } }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = COLONIAL_MEXICO_Yucatan
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = yucatan_area area = east_yucatan_area area = campeche_area } }
+		NOT = { any_country = { NOT = { tag = ROOT } num_of_cities = 1 is_former_colonial_nation = yes capital_scope = { OR = { area = yucatan_area area = east_yucatan_area area = campeche_area } } } }
+		}
+	}
+
+	text = {
+		localisation_key = former_colony_central_america
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = guatemala_area area = guatemala_lowlands_area area = chiapas_area area = honduras_area area = nicaragua_area area = costa_rica_area } }
+		NOT = { exists = CAM }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = MEX
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_mexico }
+		NOT = { exists = MEX }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = MEX
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_mexico }
+		NOT = { exists = MEX }
+		NOT = { any_country = { NOT = { tag = ROOT } num_of_cities = 1 is_former_colonial_nation = yes capital_scope = { colonial_region = colonial_mexico } } }
+		}
+	}
+
+	text = {
+		localisation_key = VNZ
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = venezuela_area area = maracaibo_area area = central_llanos_area area = coquivacoa_area } }
+		NOT = { exists = VNZ }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = COL
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_colombia }
+		NOT = { exists = COL }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = PEU
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_peru }
+		NOT = { exists = PEU }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = PEU
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_peru }
+		NOT = { exists = PEU }
+		NOT = { any_country = { NOT = { tag = ROOT } num_of_cities = 1 is_former_colonial_nation = yes capital_scope = { colonial_region = colonial_peru } } }
+		}
+	}
+
+	text = {
+		localisation_key = BRZ
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_brazil }
+		NOT = { exists = BRZ }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = BRZ
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_brazil }
+		NOT = { exists = BRZ }
+		NOT = { any_country = { NOT = { tag = ROOT } num_of_cities = 1 is_former_colonial_nation = yes capital_scope = { colonial_region = colonial_brazil } } }
+		}
+	}
+
+	text = {
+		localisation_key = CUB
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = cuba_area area = east_cuba_area } }
+		NOT = { exists = CUB }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = CUB
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = cuba_area area = east_cuba_area } }
+		NOT = { exists = CUB }
+		NOT = { any_country = { NOT = { tag = ROOT } num_of_cities = 1 is_former_colonial_nation = yes capital_scope = { OR = { area = cuba_area area = east_cuba_area } } } }
+		}
+	}
+
+	text = {
+		localisation_key = former_colony_santo_domingo
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { area = hispaniola_area }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = HAT
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { area = hispaniola_area }
+		NOT = { exists = HAT }
+		culture_group = french
+		}
+	}
+
+	text = {
+		localisation_key = CAN
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_canada }
+		NOT = { exists = CAN }
+		OR = { culture_group = british culture_group = french }
+		}
+	}
+
+	text = {
+		localisation_key = FLO
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = florida_area area = north_florida_area area = west_florida_area } }
+		NOT = { exists = FLO }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = USA
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_eastern_america }
+		NOT = { exists = USA }
+		culture_group = british
+		}
+	}
+
+	text = {
+		localisation_key = LOU
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_louisiana }
+		NOT = { exists = LOU }
+		culture_group = french
+		}
+	}
+
+	text = {
+		localisation_key = CAL
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_california }
+		NOT = { exists = CAL }
+		culture_group = iberian
+		}
+	}
+
+	text = {
+		localisation_key = ALA
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_alaska }
+		NOT = { exists = ALA }
+		OR = { primary_culture = russian primary_culture = russian_new }
+		}
+	}
+
+	text = {
+		localisation_key = former_colony_new_zealand
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { OR = { area = te_waipounamu_area area = te_ika_a_maui_hauauru_area area = te_ika_a_maui_waho_area } }
+		NOT = { exists = NZL }
+		culture_group = british
+		}
+	}
+
+	text = {
+		localisation_key = AUS
+		trigger = {
+		is_former_colonial_nation = yes
+		capital_scope = { colonial_region = colonial_australia }
+		NOT = { exists = AUS }
+		culture_group = british
+		}
 	}
 
 }

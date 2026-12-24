@@ -40,6 +40,23 @@ bool hook_ShouldRenderCustomFlag(void* country, bool allowCustom, bool skipRevol
     return true;
 }
 
+// All of the engine's function again, so its original is never called: a colony
+// that kept its flag shows its overlord's, half painted, unless it has one of ours.
+Fn_CountryBool orig_ShouldRenderColonialFlag = nullptr;
+bool hook_ShouldRenderColonialFlag(const void* country) {
+    const auto caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0));
+    const char* c = static_cast<const char*>(country);
+    if (!c[OFF_COUNTRY_IS_COLONY] || static_cast<unsigned char>(c[OFF_COUNTRY_TAG_KIND]) != TAG_KIND_COLONY ||
+        reinterpret_cast<Fn_CountryBool>(ADDR_HasFlagBeenCustomized)(c + OFF_COUNTRY_COLORS))
+        return false;
+    if (caller == ADDR_MapFlagColonialRet) return true; // colonies have no cell in the atlas
+    try {
+        return !dynflag_runtimePtr->flags->hasColonialFlag(const_cast<void*>(country));
+    } catch (...) {
+        return true;
+    }
+}
+
 // The caller tells where the name will be shown.
 NameForm formFor(uintptr_t caller) {
     if (HookGuard::namingColony) return NameForm::Short;
@@ -178,6 +195,13 @@ HookSpec interfaceFlagHook() {
             code(hook_ShouldRenderCustomFlag), reinterpret_cast<void**>(&orig_ShouldRenderCustomFlag)};
 }
 
+// The displaced code reads relative to its place: the original must not be called.
+HookSpec colonialFlagHook() {
+    return {"CCountry::ShouldRenderNonCustomizedColonialNationFlag", ADDR_ShouldRenderColonialFlag,
+            {0x50, 0x48, 0x8b, 0x05, 0x0e, 0x73, 0xf7, 0x01}, code(hook_ShouldRenderColonialFlag),
+            reinterpret_cast<void**>(&orig_ShouldRenderColonialFlag)};
+}
+
 void installAll(const char* exe, DynRuntime& runtime, NameResolver& names, FlagResolver& flags) {
     g_names = &names;
     static CodeWriter writer; // the trampolines live as long as the game
@@ -192,6 +216,10 @@ void installAll(const char* exe, DynRuntime& runtime, NameResolver& names, FlagR
     // the interface callers use the full texture/UV/dimensions path.
     if (runtime.stub.origGetFlag && runtime.stub.origGetMatrixDimensions && runtime.stub.origGetTexture)
         writer.install(interfaceFlagHook());
+    // Without the patch a colony's own flag would be blank in texts.
+    if (runtime.stub.origGetFlag && runtime.stub.origGetMatrixDimensions && runtime.stub.origGetTexture &&
+        CodeWriter::apply({colonialTextFlagPatch()}))
+        writer.install(colonialFlagHook());
 
     const auto off = [](const char* var, const char* value) {
         const char* v = getenv(var);

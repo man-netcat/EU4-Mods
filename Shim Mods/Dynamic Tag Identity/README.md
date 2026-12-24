@@ -123,6 +123,20 @@ mod. Rules:
 - The country interface and inline flags use a revolutionary banner when its
   entry in `dynamic_flags_revolutionary.txt` matches and its asset
   exists. EU4 supplies the other revolutionary flags, including 3D map flags.
+- Colonial nations (`C00`, `C01`, ...) share the entry `flag_colonial` in
+  `dynamic_flags_colonial.txt`: overlord, colonial region and date decide. Those
+  without a historical flag get the badge of their region on a field nearest to
+  their map colour (blue, red, green or yellow), with the flag that the overlord
+  shows now in the corner. After independence the corner goes and the badge grows.
+- A former colony that took the name of a country (see below) has its flag too:
+  the Stars and Stripes, Mexico's eagle. Some depend on the government: a kingdom
+  or a theocracy in America, an empire or a republic in Brazil. The countries that
+  colonies can form have the same flags, and no longer EU4's square ones.
+- The corner is put in while the game runs: the shim writes those flags to
+  `gfx/colony_flags/` in the user folder, anew in every session.
+- EU4's own flag, the overlord's with one half painted, stays when the overlord's
+  is one that EU4 paints (a custom nation, most revolutions), and on all 3D flags
+  of colonies on the map: they come from the atlas, where colonies have no cell.
 - Tags in `tools/eu4ctx_stems.txt` have no EU5 arms: their shipped file
   is the vanilla EU4 art converted to 192x128, packed by the wide disc
   atlas (`DYNFLAGS_WIDE=0` restores vanilla square cells).
@@ -167,6 +181,14 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - A country without scripted arms gets the kind of flag that EU5's template
   lists choose for its culture, religion and government. The exact charge is
   random in EU5 and fixed by the tag here.
+- The flags of colonies are only in this mod: `colonial_flags.py` has the rules
+  and the badges of the regions, `colonial_arms/colonial_arms.txt` the arms (in EU5's script, with a note on what
+  is historical and what is adapted) and `colonial_arms/colored_emblems/` the
+  emblems that EU5 lacks. `colonial_arms/formable_arms.txt` has the countries that
+  colonies become, with painted emblems from `paint_emblems.py`. `port_eu5_flags.py` writes the entry.
+- Athens and Epirus have more flags in this mod than in EU5 (a Greek, a republican or an
+  Orthodox Athens, both as subjects): `greek_flags.py` has the conditions and the name of
+  Mount Athos, `greek_arms/greek_arms.txt` the arms and what of them is historical.
 - What EU5 draws at runtime from templates (colonial ensigns, pirates) has no
   file and is not ported. `tools/port_report.txt` lists other arms and
   conditions that EU4 cannot express.
@@ -204,6 +226,12 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - With **Dynamic Names Redux** also enabled, its script `override_country_name`
   wins over dynamic entries by design (vanilla precedence). Disable Redux, or
   move its rules into `defined_text` entries here.
+- A colony that breaks away loses the title "Colony" at once and takes the name
+  that its place had in history: Mexico, Cuba, Peru, the United States. Names that
+  the colonists made up (Colombia, Louisiana) need their culture. The rules are in
+  `tools/colony_names.py` (entry `former_colony`). Without one, or while the real
+  country exists, the old name stays ("Republic of New Netherland"). A name that
+  you typed yourself always stays.
 - Colonial `scripted_country_names` (EU5) is not ported as a separate system;
   equivalent results are expressible with `capital_scope` / `overlord` triggers
   inside a `defined_text` entry.
@@ -223,7 +251,8 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - `shim/build.sh` — build (`g++ -shared`).
 - `customizable_localization/` — `dynamic_names_core.txt` (generated names),
   `dyn_country_name_construction.txt`, `dyn_country_flavor.txt`,
-  `dynamic_flags_eu5.txt` (generated flag entries).
+  `dynamic_flags_eu5.txt`, `dynamic_flags_revolutionary.txt`,
+  `dynamic_flags_colonial.txt` (generated flag entries).
 - `common/scripted_triggers/dti_triggers.txt` — conditions shared by those
   entries (generated).
 - `localisation/` — `dynamic_names_core_l_english.yml` (`WLS_welsh` keys) and
@@ -252,7 +281,7 @@ square flag cells).
 | Game data | `eu4_data.py`, `eu5_data.py`, `localisation.py`, `places.py`, `parse_eu5.py`, `modpaths.py` |
 | EU5 conditions to EU4 | `trigger_translator.py`, `eu5_vocabulary.py`, `shared_triggers.py` |
 | Names | `port_eu5_names.py`, `name_sources.py`, `name_entries.py`, `name_rules.py`, `conditional_names.py`, `name_loc.py`, `name_blocks.py`, `make_eu5_base_names.py` |
-| Flags | `polish_kings.py`, `british_kings.py` (which houses and lands), `ruler_shields.py` (their shields), `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
+| Flags | `polish_kings.py`, `british_kings.py` (which houses and lands), `ruler_shields.py` (their shields), `colonial_flags.py` (colonies), `greek_flags.py`, `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
 | Ranks, read by the shim | `make_setup_ranks.py`, `make_eu4_ranks.py` (from a `DYN_RANK_DUMP` log) |
 | Simulator | `eu4_state.py` (history files), `trigger_eval.py` (conditions), `simulator.py` (the shim's steps) |
 | Checks | `check_generated.py`, `golden.py`, `verify_names.py`, `audit_all_tags.py`, `audit_dynasties.py`, `capture_engine_log.sh`, `verify_all_tags.py` (against the game), `uncertain_picks.py` |

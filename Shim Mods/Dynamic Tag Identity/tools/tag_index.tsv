@@ -19,7 +19,7 @@ AKK	Aq Qoyunlu	AQQ	AQQ	1444-scripted	exact	diff	same	-	none	OK
 AKM	Akamatsu	AKM	AKM	1444-scripted	exact	diff	same	close	none	OK
 AKS	Aksumite Empire	AKS		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 AKT	Ando	AKT	AKT	1444-scripted	exact	diff	same	close	none	OK
-ALA	Alaska	ALA		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code ALA 'Albaamaha' is a different country; EU4 name kept)
+ALA	Alaska	formable_ALA		template-own	diff	diff	diff	far	none	OK-nobound-collision (EU5code ALA 'Albaamaha' is a different country; EU4 name kept)
 ALB	Albania	ALB	ALB	EU5-scripted	exact	same	same	far	entry	OK
 ALE	Alencon	ALE	ALE	EU5-scripted	exact	group	same	-	entry	OK
 ALG	Algiers	ALG	ALG	EU5-scripted	exact	same	same	close	none	OK
@@ -65,7 +65,7 @@ ATT	Attignawantan	AGW	AGW	template-EU5	exact	diff	diff	far	none	OK-rebound ATT->
 ATW	Attiwandaron	ATW		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (TIO Tionontate is a different nation with its own EU4 tag)
 AUG	Augsburg	AUG	AUG	EU5-scripted	diff	same	same	-	none	OK
 AUH	Austriahungary	AUH		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (HAB Austria is a constituent and precursor, with a separate binding)
-AUS	Australia	AUS		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
+AUS	Australia	formable_AUS		template-own	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 AUV	Auvergne	AUV	AUV	EU5-scripted	exact	diff	same	close	none	OK
 AVA	Ava	AVV	AVV	1444-scripted	exact	diff	diff	-	none	OK
 AVE	AngevinEmpire	ENG_quarterly_france_ancient	AVE	EU5-scripted	diff	diff	diff	-	none	OK-flag only: England default arms
@@ -120,7 +120,7 @@ BRR	Berar	BRR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5co
 BRS	Barus	BUS	BUS	EU5-scripted	exact	diff	diff	close	none	OK
 BRT	Buryatia	BRT	BRT	EU5-scripted	diff	diff	diff	close	none	OK-accepted
 BRU	Brunswick	BRU	BRU	EU5-scripted	substr	group	same	-	entry	OK
-BRZ	Brazil	BRZ		template-EU4ctx	diff	diff	same	-	none	OK-nobound-collision (EU5code BRZ 'Brzeg' is a different country; EU4 name kept)
+BRZ	Brazil	formable_BRZ		template-own	diff	diff	same	-	none	OK-nobound-collision (EU5code BRZ 'Brzeg' is a different country; EU4 name kept)
 BSG	Busoga	BSG	BSG	template-EU5	exact	diff	diff	close	none	OK
 BSH	Bashkiria	BKA	BKA	1444-scripted	exact	diff	same	-	none	OK-rebound BSH->BKA (EU5-1444 Bashkiria authored country loc+scripted def; BS# clans are components)
 BSR	Basra	BSR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
@@ -139,8 +139,8 @@ BYT	Bayreuth	KUL	KUL	1444-scripted	diff	diff	diff	-	none	OK
 BYZ	ByzantineEmpire	BYZ	BYZ	EU5-scripted	diff	group	same	close	entry	OK
 CAB	Carib	CAB		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (KGN Kalinago are the island Caribs; EU4 Carib start on the Orinoco)
 CAD	Caddo	KDW	KDW	template-EU5	diff	diff	group	close	none	OK-rebound CAD->KDW (EU5 KDW Kadawdaachuh Caddo endonym; capital pid = EU4 cap 894)
-CAL	California	CAL		template-EU4ctx	diff	diff	same	-	none	OK-nobound-collision (EU5code CAL 'Charolais' is a different country; EU4 name kept)
-CAM	UPCA	CAM		template-EU4ctx	diff	diff	same	-	none	OK-nobound-collision (EU5code CAM 'Cambrésis' is a different country; EU4 name kept)
+CAL	California	formable_CAL		template-own	diff	diff	same	-	none	OK-nobound-collision (EU5code CAL 'Charolais' is a different country; EU4 name kept)
+CAM	UPCA	formable_CAM		template-own	diff	diff	same	-	none	OK-nobound-collision (EU5code CAM 'Cambrésis' is a different country; EU4 name kept)
 CAN	Canada	CAN	CAN	EU5-scripted	exact	diff	diff	-	entry	OK
 CAO	Cahokia	CHK	CHK	template-EU5	diff	diff	diff	-	none	OK-rebound CAO->CHK (EU5 CHK Cahokia pop; locs cahokia/moingwena)
 CAQ	Casqui	CSQ	CSQ	template-EU5	diff	diff	diff	-	none	OK-rebound CAQ->CSQ (EU5 CSQ Casqui pop, capital casqui exact)
@@ -164,7 +164,7 @@ CHG	Moghulistan	CHG	CHG	1444-scripted	diff	diff	same	close	none	OK (EU5 CHG Chag
 CHH	Chahar	CHH		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code CHH 'Chiang Hung' is a different country; EU4 name kept)
 CHI	Chickasaw	CHS	CHS	template-EU5	diff	diff	diff	far	none	OK-sweep CHI -> CHS (same polity, EU5 setup template)
 CHK	Champasak	CHK		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-rejected (Cahokia CHK and Champa CHA are distinct from Champasak)
-CHL	Chile	CHL		template-EU4ctx	diff	diff	same	-	none	OK-nobound-collision (EU5code CHL 'Chełmno' is a different country; EU4 name kept)
+CHL	Chile	formable_CHL		template-own	diff	diff	same	-	none	OK-nobound-collision (EU5code CHL 'Chełmno' is a different country; EU4 name kept)
 CHM	Chimu	CHM	CHM	EU5-scripted	exact	diff	same	close	none	OK
 CHO	Choctaw	CHC	CHC	template-EU5	diff	diff	diff	far	none	OK-rebound CHO->CHC (EU5 CHC Chahta Choctaw endonym; Tombigbee locs)
 CHP	Champagne	CHP	CHP	EU5-scripted	exact	group	same	-	entry	OK
@@ -193,7 +193,7 @@ COB	Coburg	CBR	CBR	EU5-scripted	exact	diff	same	-	none	OK-1444 COB -> CBR (same 
 COC	Cocomes	COC	COC	EU5-scripted	substr	diff	diff	close	none	OK-accepted
 COF	Cofitachequi	CFQ	CFQ	template-EU5	diff	diff	diff	-	none	OK-rebound COF->CFQ (EU5 CFQ Cofitachequi pop, name+capital exact)
 COI	Coixtlahuaca	COI	COI	template-EU5	diff	diff	group	close	none	OK (EU5 COI pop verified same people; reclassified template-EU5)
-COL	Colombia	COL		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code COL 'Coligua' is a different country; EU4 name kept)
+COL	Colombia	formable_COL		template-own	diff	diff	diff	far	none	OK-nobound-collision (EU5code COL 'Coligua' is a different country; EU4 name kept)
 COM	Comanche	COM		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code COM 'Comminges' is a different country; EU4 name kept)
 COO	Coosa	COO	COO	template-EU5	exact	diff	group	far	none	OK
 COR	Corsica	COR	COR	EU5-scripted	exact	group	same	-	none	OK
@@ -205,13 +205,13 @@ CRI	Crimea	CRI	CRI_griffin	EU5-scripted	exact	same	same	close	entry	OK
 CRN	Cornwall	CRN	CRN	EU5-scripted	exact	same	same	far	entry	OK
 CRO	Croatia	CRO	CRO	EU5-scripted	exact	same	same	far	none	OK
 CRT	Crete	CRT	CRT	EU5-scripted	diff	diff	group	close	none	OK
-CSC	Cascadia	CSC		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
+CSC	Cascadia	formable_CSC		template-own	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 CSH	Shun	CSH	CSH	1444-scripted	exact	diff	diff	close	entry	OK
 CSK	Chosokabe	CSK	CSK	1444-scripted	exact	diff	same	close	none	OK
 CSU	Cusco	CSU	CSU	template-EU5	diff	diff	same	close	none	OK-rebound CSU->CSU (EU5 CSU 'Qusqu' Quechua name of Cusco; capital qusqu = EU4 cap)
 CTM	Chactemal	CTM	CTM	template-EU5	diff	diff	diff	close	none	OK-rebound CTM->CTM (EU5 CTM capital chactemal; name endonym variant Chaak te' emal)
 CUA	Charrua	CUA	CUA	template-EU5	exact	diff	diff	far	none	OK
-CUB	Cuba	CUB		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
+CUB	Cuba	formable_CUB		template-own	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 CXI	Xi	CXI	CXI	1444-scripted	exact	diff	diff	close	entry	OK
 CYA	Chachapoya	CYA	CYA	EU5-scripted	diff	diff	same	close	none	OK-rebound CYA->CYA (EU5 CYA capital kuelap Chachapoya fortress; andean monarchy)
 CYI	Yi	CYI	CYI	1444-scripted	exact	diff	diff	close	none	OK
@@ -266,7 +266,7 @@ FEZ	Fez	FEZ	FEZ	EU5-scripted	exact	group	same	far	none	OK
 FIN	Finland	FIN	FIN	EU5-scripted	exact	same	same	far	entry	OK
 FKN	Franconia	FKN	FKN	EU5-scripted	exact	diff	diff	-	none	OK
 FLA	Flanders	FLA	FLA	EU5-scripted	exact	same	same	close	none	OK
-FLO	Florida	FLO		template-EU4ctx	diff	diff	same	-	none	OK-nobound-collision (EU5code FLO 'Florence' is a different country; EU4 name kept)
+FLO	Florida	formable_FLO		template-own	diff	diff	same	-	none	OK-nobound-collision (EU5code FLO 'Florence' is a different country; EU4 name kept)
 FLY	Offaly	FLY	FLY	EU5-scripted	exact	same	same	-	none	OK
 FOI	Foix	FOI	FOI	EU5-scripted	exact	group	same	-	none	OK
 FOX	Fox	MSK	MSK	template-1444	diff	diff	diff	-	none	OK-sweep FOX -> MSK (EU5-1444 Meskawki population setup, the Meskwaki/Fox)
@@ -325,7 +325,7 @@ HAI	Hainaut	HAI	HAI	EU5-scripted	exact	diff	same	-	entry	OK
 HAM	Hamburg	HAM	HAM	EU5-scripted	exact	same	same	-	none	OK
 HAN	Hanover	HAN	HAN	EU5-scripted	diff	diff	diff	-	entry	OK-sweep HAN -> HAN (EU5 Hanover formable; EU5-1444 Hanawa moved to HNW)
 HAR	Harar	HAR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (HRL Harla is a separate identity from Harar)
-HAT	Haiti	HAT		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code HAT 'Hathawekela' is a different country; EU4 name kept)
+HAT	Haiti	formable_HAT		template-own	diff	diff	diff	far	none	OK-nobound-collision (EU5code HAT 'Hathawekela' is a different country; EU4 name kept)
 HAU	Hausa	HAU	HAU	EU5-scripted	exact	diff	diff	-	none	OK
 HAW	Hawaii	HAW	HAW	EU5-scripted	substr	diff	diff	-	none	OK-accepted
 HDA	Haida	XDA	XDA	template-EU5	diff	diff	diff	far	none	OK-rebound HDA->XDA (EU5 XDA Xaayda pop; haida culture exact; EU5 HDA is Jurchen Hada)
@@ -361,7 +361,7 @@ ICH	Ichisi	ICH		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (OCT O
 ICM	Ichma	ICM	ICM	EU5-scripted	exact	diff	same	far	none	OK
 IDR	Idar	IDR	IDR	EU5-scripted	exact	same	diff	close	none	OK
 IKE	Ikeda	IKE	IKE	1444-scripted	exact	diff	same	close	none	OK
-ILI	Illinois	ILI		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code ILI 'Ilili' is a different country; EU4 name kept)
+ILI	Illinois	formable_ILI		template-own	diff	diff	diff	-	none	OK-nobound-collision (EU5code ILI 'Ilili' is a different country; EU4 name kept)
 ILK	Ilkhanate	ILK	ILK	EU5-scripted	exact	diff	diff	-	none	OK
 ILL	Illiniwek	ILL		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 IME	Imereti	IME	IME	1444-scripted	exact	diff	same	close	none	OK
@@ -490,7 +490,7 @@ LAE	Latin Empire	LAT	LAE	EU5-scripted	diff	diff	diff	-	none	OK-flagtie LAE->LAT 
 LAI	Lau	LAI		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (VBV Lomaloma is one chiefdom of Lau)
 LAK	Lakota	LKT	LKT	template-EU5	diff	diff	diff	-	none	OK-rebound LAK->LKT (EU5 LKT Lakota; EU5 LAK none)
 LAN	Florence	FLO	FLO	EU5-scripted	exact	same	same	-	none	OK
-LAP	La Plata	LAP		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
+LAP	La Plata	formable_LAP		template-own	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 LAR	Larrakia	LAR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 LAU	Lauenburg	LAU_horse	LAU	EU5-scripted	substr	same	same	-	entry	OK
 LBV	Landshut	LBV	LBV	EU5-scripted	substr	diff	same	-	entry	OK-accepted
@@ -517,7 +517,7 @@ LOI	The Isles	LOI	LOI	EU5-scripted	substr	diff	same	close	none	OK
 LON	León	LON	LON	EU5-scripted	exact	same	same	close	entry	OK
 LOR	Lorraine	LOR	LOR	EU5-scripted	exact	group	same	close	entry	OK
 LOT	Lotharingia	LOT	LOT	EU5-scripted	exact	diff	diff	-	none	OK
-LOU	Louisiana	LOU		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
+LOU	Louisiana	formable_LOU		template-own	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 LPP	Lippe	LPP	LPP	EU5-scripted	exact	diff	same	-	none	OK
 LRI	Luristan	LCK	LCK	template-EU5	diff	diff	diff	-	none	OK-rebound LRI->LCK (EU5 LCK Khorshidi pop; capital khorramabad)
 LTG	Latgalia	LTG		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-rejected (LVA Latvia is broader than Latgalia)
@@ -671,7 +671,7 @@ NUP	Nupe	NUP	NUP	EU5-scripted	exact	same	diff	close	none	OK
 NVK	Nivkh	NVK	NVK	EU5-scripted	exact	diff	diff	close	none	OK
 NVR	Navanagar	NVR		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 NZH	NizhnyNovgorod	NZH	NZH	EU5-scripted	exact	diff	same	close	none	OK
-NZL	Zealandia	NZL	NZL	template-EU4ctx	diff	diff	diff	-	none	OK-bound to EU5-1444 New Zealand localization (EU4 flag)
+NZL	Zealandia	formable_NZL	NZL	template-own	diff	diff	diff	-	none	OK-bound to EU5-1444 New Zealand localization (EU4 flag)
 OAH	Oahu	OAH	OAH	EU5-scripted	exact	diff	diff	-	none	OK
 OCC	Occitania	OCC	OCC	EU5-scripted	diff	diff	diff	-	none	OK
 ODA	Oda	ODA	ODA	1444-scripted	exact	diff	same	close	none	OK
@@ -720,7 +720,7 @@ PEN	Penobscot	PEN	PEN	template-EU5	exact	diff	group	far	none	OK
 PEO	Peoria	PEO	PEO	template-EU5	diff	diff	group	far	none	OK-rebound PEO->PEO (EU5 PEO Peewareewa = EU4 cap province name; Illinois pops)
 PEQ	Pequot	PQT	PQT	template-EU5	diff	diff	diff	-	none	OK-rebound PEQ->PQT (EU5 PQT Pequot pop; name exact)
 PER	Persia	IRA	IRA	EU5-scripted	exact	diff	diff	-	none	OK
-PEU	Peru	PEU		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
+PEU	Peru	formable_PEU		template-own	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 PGA	Perugia	PEA	PEA	EU5-scripted	exact	diff	same	-	none	OK
 PGR	Pagarruyung	PGR	PGR	EU5-scripted	exact	diff	diff	-	none	OK
 PGS	Pangasinan	PGS	PGS	template-EU5	diff	diff	diff	far	none	OK-rebound PGS->PGS (EU5 PGS Caboloan, capital binalatongan; Pangasinan)
@@ -740,7 +740,7 @@ POT	Potawatomi	BDK	BDK	template-1444	diff	diff	diff	far	none	OK-sweep POT -> BDK
 POW	Powhatan	TSN	TSN	template-EU5	diff	diff	diff	-	none	OK-rebound POW->TSN (EU5 TSN Tsenacommacah pop; Powhatan homeland)
 PRB	Porbandar	BHD	BHD	EU5-scripted	diff	diff	diff	-	none	OK-map PRB -> BHD (Jethwa dynasty state; owns Chhaya, later Porbandar)
 PRD	Parlakhimidi	PRD		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
-PRG	Paraguay	PRG		template-EU4ctx	diff	diff	same	-	none	OK-nobound-collision (EU5code PRG 'Perche-Gouët' is a different country; EU4 name kept)
+PRG	Paraguay	formable_PRG		template-own	diff	diff	same	-	none	OK-nobound-collision (EU5code PRG 'Perche-Gouët' is a different country; EU4 name kept)
 PRK	Perak	PRK		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision (EU5code PRK 'Pronsk' is a different country; EU4 name kept)
 PRM	Perm	PRM	PRM	EU5-scripted	exact	diff	diff	close	entry	OK
 PRO	Provence	PRO	PRO	EU5-scripted	exact	diff	same	close	entry	OK
@@ -765,7 +765,7 @@ QIN	Qin	CQN	CQN	1444-scripted	exact	diff	diff	close	none	OK
 QNG	Qing	CHI	QNG	EU5-scripted	exact	diff	diff	-	none	OK-flagtie QNG->CHI (EU5 CHI def is 'China - Qing' scripted; QNG has no EU5 def, template art was invented. Name bound QNG unchanged)
 QOM	Ajam	TII	TII	1444-scripted	diff	group	diff	close	none	OK-rebound QOM->TII (EU5-1444 Iraq-i Ajam, Qom; Timurid rite)
 QTO	Quito	QTO	QTO	template-EU5	exact	diff	group	far	none	OK
-QUE	Quebec	QUE		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code QUE 'Kasi' is a different country; EU4 name kept)
+QUE	Quebec	formable_QUE		template-own	diff	diff	diff	-	none	OK-nobound-collision (EU5code QUE 'Kasi' is a different country; EU4 name kept)
 QUI	Quizquiz	QUZ	QUZ	template-EU5	diff	diff	diff	-	none	OK-rebound QUI->QUZ (EU5 QUZ Quizquiz pop; name exact)
 RAG	Ragusa	RAG	RAG	EU5-scripted	exact	same	same	far	none	OK
 RAM	Ramazan	RAM	RAM	1444-scripted	substr	diff	same	-	none	OK-accepted
@@ -893,7 +893,7 @@ TEO	Teotitlan	TEO	TEO	EU5-scripted	exact	diff	group	close	none	OK
 TER	Ternate	TER	TER	EU5-scripted	exact	diff	diff	close	none	OK
 TET	Tétouan	TET	TET	EU5-scripted	exact	same	same	-	none	OK
 TEU	Teutonic Order	TEU	TEU	EU5-scripted	diff	same	same	close	entry	OK-rebound TEU->TEU (stem holds plain TEU starting arms; TEU_simple is fallback variant)
-TEX	Texas	TEX		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
+TEX	Texas	formable_TEX		template-own	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 TFL	Tafilalt	TFL	TFL	EU5-scripted	exact	group	same	-	none	OK
 TGT	Touggourt	TGT	TGT	EU5-scripted	exact	group	group	close	none	OK
 THU	Thuringia	THU	THU	EU5-scripted	exact	same	same	-	none	OK
@@ -969,10 +969,10 @@ VIL	Viti Levu	VIL		template-EU4ctx	diff	diff	diff	far	none	OK-nobound-collision 
 VIT	Viti	VIT	VIT	template-EU4ctx	diff	diff	diff	-	none	OK-templateEU4ctx
 VND	Venad	VND	VND	EU5-scripted	exact	diff	diff	close	none	OK
 VNL	Vanua Levu	VAN	VAN	1444-scripted	diff	diff	diff	-	none	OK-map VNL -> VAN (Macuata owns all of Vanua Levu)
-VNZ	Venezuela	VNZ		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
+VNZ	Venezuela	formable_VNZ		template-own	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 VOC	VOC	VOC		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
 VOL	Galicia–Volhynia	VOL	VOL	EU5-scripted	substr	group	group	-	none	OK
-VRM	Vermont	VRM		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code VRM 'Vermandois' is a different country; EU4 name kept)
+VRM	Vermont	formable_VRM		template-own	diff	diff	diff	-	none	OK-nobound-collision (EU5code VRM 'Vermandois' is a different country; EU4 name kept)
 VRN	Verona	VER	VER	EU5-scripted	exact	same	same	-	none	OK
 WAD	Wadai	WAD	WAD	EU5-scripted	exact	diff	same	far	none	OK
 WAI	Waitaha	WAI	WAI	EU5-scripted	exact	diff	diff	far	none	OK
@@ -994,7 +994,7 @@ WOL	Wolgast	WOL	WOL	1444-scripted	substr	diff	same	-	entry	OK-accepted
 WRC	Wrocław	WRC	WRC	EU5-scripted	diff	diff	same	-	none	OK
 WRM	Worms	WRM	WRM	EU5-scripted	diff	diff	same	-	none	OK
 WRU	Wurundjeri	WRU		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-unverified (no same-code EU5 or EU5-1444 definition found)
-WSI	WestIndies	WSI		template-EU4ctx	diff	diff	diff	-	none	OK-nobound-collision (EU5code WSI 'Wansi' is a different country; EU4 name kept)
+WSI	WestIndies	formable_WSI		template-own	diff	diff	diff	-	none	OK-nobound-collision (EU5code WSI 'Wansi' is a different country; EU4 name kept)
 WUR	Wurttemberg	WUR	WUR	EU5-scripted	exact	same	same	-	entry	OK
 WUU	Wu	WUU	WUU	1444-scripted	exact	diff	diff	close	entry	OK
 XAL	Xalisco	XAL	XAL	EU5-scripted	exact	diff	same	close	none	OK

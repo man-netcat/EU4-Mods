@@ -22,6 +22,16 @@ public:
             root_ = candidate;
         return root_;
     }
+    // Where the game takes a file from (a mod, the user folder or the game), or "".
+    std::string find(const std::string& file) const {
+        const std::string dir = vfs_.vfsGetLoc2(CString(file));
+        return dir.empty() ? dir : dir + "/" + file;
+    }
+    // The user folder: the only place that the game writes to and also reads from.
+    std::string writeDir() const {
+        const char* dir = vfs_.vfsGetWriteDir();
+        return dir ? dir : "";
+    }
 private:
     const VfsApi& vfs_;
     std::mutex mu_;

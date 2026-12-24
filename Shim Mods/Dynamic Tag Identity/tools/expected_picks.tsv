@@ -19,7 +19,7 @@ AKK	AQQ	Sultanate of Aq Qoyunlu
 AKM	AKM	Domain of the Akamatsu
 AKS	AKS	Aksumite Empire
 AKT	AKT	Domain of the Andō
-ALA	ALA	Grand Republic of Alaska
+ALA	formable_ALA	Grand Republic of Alaska
 ALB	ALB	Princedom of Albania
 ALE	ALE	Duchy of Alençon
 ALG	ALG	Sultanate of Algiers
@@ -65,7 +65,7 @@ ATT	AGW	Attignawantan Tribe
 ATW	ATW	Attiwandaron Tribe
 AUG	AUG	Prince-Bishopric of Augsburg
 AUH	AUH	Austro-Hungarian Empire
-AUS	AUS	Commonwealth of Australia
+AUS	formable_AUS	Commonwealth of Australia
 AUV	AUV	Duchy of Auvergne
 AVA	AVV	Kingdom of Ava
 AVE	ENG_quarterly_france_ancient	Angevin Kingdom
@@ -120,7 +120,7 @@ BRR	BRR	Sultanate of Berar
 BRS	BUS	Princedom of Barus
 BRT	BRT	Tribe of the Buryats
 BRU	BRU	County of Brunswick-Wolfenbüttel
-BRZ	BRZ	Kingdom of Brazil
+BRZ	formable_BRZ	Kingdom of Brazil
 BSG	BSG	Tribal Kingdom of Busoga
 BSH	BKA	Bashkir Khanate
 BSR	BSR	Emirate of Basra
@@ -139,8 +139,8 @@ BYT	KUL_brandenburg	County of Kulmbach
 BYZ	BYZ	Byzantine Empire
 CAB	CAB	Carib Tribe
 CAD	KDW	Kadawdaachuh Tribe
-CAL	CAL	Grand Republic of California
-CAM	CAM	Grand Republic of United Central America
+CAL	formable_CAL	Grand Republic of California
+CAM	formable_CAM	Grand Republic of United Central America
 CAN	CAN	Commonwealth of Canada
 CAO	CHK	Cahokia Tribe
 CAQ	CSQ	Casqui Tribe
@@ -164,7 +164,7 @@ CHG	CHG	Moghul Khanate
 CHH	CHH	Chahari Khanate
 CHI	CHS	Chickasha Tribe
 CHK	CHK	Kingdom of Champasak
-CHL	CHL	Grand Republic of Chile
+CHL	formable_CHL	Grand Republic of Chile
 CHM	CHM	Kingdom of Chimu
 CHO	CHC	Chahta Tribe
 CHP	CHP	Appanage of Champagne
@@ -193,7 +193,7 @@ COB	CBR	County of Saxe-Coburg
 COC	COC	Kuchkabal of Cocom
 COF	CFQ	Cofitachequi Tribe
 COI	COI	Altepetl Federation of Yodzo Coo
-COL	COL	Grand Republic of Colombia
+COL	formable_COL	Grand Republic of Colombia
 COM	COM	Comanche Tribe
 COO	COO	Coosa Tribe
 COR	COR	County of Corsica
@@ -205,13 +205,13 @@ CRI	CRI	Crimean Khanate
 CRN	CRN_earldom	Duchy of Cornwall
 CRO	CRO	Kingdom of Croatia
 CRT	CRT	Duchy of Candia
-CSC	CSC	Commonwealth of Cascadia
+CSC	formable_CSC	Commonwealth of Cascadia
 CSH	CSH	Kingdom of Shùn
 CSK	CSK	Domain of the Chōsokabe
 CSU	CSU	Kingdom of Qusqu
 CTM	CTM	Kuchkabal of Cháak te' éemal
 CUA	CUA	Charrua Tribe
-CUB	CUB	Grand Republic of Cuba
+CUB	formable_CUB	Grand Republic of Cuba
 CXI	CXI	Kingdom of Xī
 CYA	CYA	Tribal Kingdom of Sacha-p-qulla
 CYI	CYI	Kingdom of Yí
@@ -266,7 +266,7 @@ FEZ	FEZ	Sultanate of Fez
 FIN	FIN	Grand Duchy of Finland
 FKN	FKN	Kingdom of Franconia
 FLA	FLA	Duchy of Flanders
-FLO	FLO	Grand Republic of Florida
+FLO	formable_FLO	Grand Republic of Florida
 FLY	FLY	Kingdom of Offaly
 FOI	FOI	Appanage of Foix
 FOX	MSK	Meskawki Tribe
@@ -325,7 +325,7 @@ HAI	HAI_wittelsbach	County of Hainaut
 HAM	HAM	Free City of Hamburg
 HAN	HAN	Kingdom of Hanover
 HAR	HAR	Sultanate of Harar
-HAT	HAT	Kingdom of Haiti
+HAT	HAT_kingdom	Kingdom of Haiti
 HAU	HAU	Sultanate of Hausa
 HAW	HAW	Tribal Kingdom of Hawaiʻi Nui
 HDA	XDA	Xaayda Tribe
@@ -361,7 +361,7 @@ ICH	ICH	Ichisi Tribe
 ICM	ICM	Holy State of Ichma
 IDR	IDR	Princedom of Idar
 IKE	IKE	Domain of the Ikeda
-ILI	ILI	Grand Republic of Illinois
+ILI	formable_ILI	Grand Republic of Illinois
 ILK	ILK	Sultanate of the Hülegü Ulus
 ILL	ILL	Illiniwek Tribe
 IME	IME	Kingdom of Imereti
@@ -490,7 +490,7 @@ LAE	LAT	Latin Empire
 LAI	LAI	Chiefdom of Lau
 LAK	LKT	Lakota Tribe
 LAN	FLO	Republic of Florence
-LAP	LAP	Grand Dictatorship of La Plata
+LAP	formable_LAP	Grand Dictatorship of La Plata
 LAR	LAR	Larrakia Tribe
 LAU	LAU_askanier	County of Saxe-Lauenburg
 LBV	LBV	County of Bavaria-Landshut
@@ -517,7 +517,7 @@ LOI	LOI	Lordship of the Isles
 LON	LON	Kingdom of León
 LOR	LOR_capetian	County of Lorraine
 LOT	LOT	Kingdom of Lotharingia
-LOU	LOU	Grand Republic of Louisiana
+LOU	formable_LOU	Grand Republic of Louisiana
 LPP	LPP	County of Lippe
 LRI	LCK	Malikate of Khorshidi
 LTG	LTG	Duchy of Latgalia
@@ -671,7 +671,7 @@ NUP	NUP	Sultanate of Nupe
 NVK	NVK	Tribe of Nivkh
 NVR	NVR	Chiefdom of Navanagar
 NZH	NZH	Principality of Nizhny Novgorod
-NZL	NZL	Commonwealth of New Zealand
+NZL	formable_NZL	Commonwealth of New Zealand
 OAH	OAH	Tribal Kingdom of Oʻahu
 OCC	OCC	Duchy of Occitania
 ODA	ODA	Domain of the Oda
@@ -720,7 +720,7 @@ PEN	PEN	Penobscot Tribe
 PEO	PEO	Peewareewa Tribe
 PEQ	PQT	Pequot Tribe
 PER	IRA_early_red	Persian Empire
-PEU	PEU	Grand Republic of Peru
+PEU	formable_PEU	Grand Republic of Peru
 PGA	PEA	Republic of Perugia
 PGR	PGR	Princedom of Pagarruyung
 PGS	PGS	Grand Barangay of Caboloan
@@ -740,7 +740,7 @@ POT	BDK	Bodewadomik Tribe
 POW	TSN	Tsenacommacah Tribe
 PRB	BHD	Chiefdom of Bhanvad
 PRD	PRD	Chiefdom of Parlakhimidi
-PRG	PRG	Grand Dictatorship of Paraguay
+PRG	formable_PRG	Grand Dictatorship of Paraguay
 PRK	PRK	Sultanate of Perak
 PRM	PRM	Great Perm
 PRO	PRO	Duchy of Provence
@@ -765,7 +765,7 @@ QIN	CQN	Kingdom of Qín
 QNG	CHI	Great Qīng
 QOM	TII	Timurid Emirate of Irāq-e Ajam
 QTO	QTO	Tribal Kingdom of Quito
-QUE	QUE	Grand Republic of Quebec
+QUE	QUE_republic	Grand Republic of Quebec
 QUI	QUZ	Quizquiz Tribe
 RAG	RAG	Republic of Ragusa
 RAM	RAM	Beylik of the Ramazanids
@@ -893,7 +893,7 @@ TEO	TEO	Altepetl Federation of Teotitlan
 TER	TER	Duchy of Ternate
 TET	TET	Sultanate of Tétouan
 TEU	TEU	Teutonic Order
-TEX	TEX	Grand Republic of Texas
+TEX	formable_TEX	Grand Republic of Texas
 TFL	TFL	Malikate of Tafilalt
 TGT	TGT	Malikate of Touggourt
 THU	THU_wettin	County of Thuringia
@@ -969,10 +969,10 @@ VIL	VIL	Chiefdom of Viti Levu
 VIT	VIT	Tribal Kingdom of Viti
 VND	VND	Princedom of Venad
 VNL	VAN	Chiefdom of Macuata
-VNZ	VNZ	Grand Dictatorship of Venezuela
+VNZ	formable_VNZ	Grand Dictatorship of Venezuela
 VOC	VOC	Trade Company of Vereenigde Oostindische Compagnie
 VOL	VOL	Grand Principality of Volhynia
-VRM	VRM	Grand Republic of Vermont
+VRM	formable_VRM	Grand Republic of Vermont
 VRN	VER	Republic of Verona
 WAD	WAD	Sultanate of Wadai
 WAI	WAI	Chiefdom of Waitaha
@@ -994,7 +994,7 @@ WOL	WOL	County of Pomerania-Wolgast
 WRC	WRC	County of Wrocław
 WRM	WRM	Prince-Bishopric of Worms
 WRU	WRU	Wurundjeri Tribe
-WSI	WSI	Commonwealth of West Indies
+WSI	formable_WSI	Commonwealth of West Indies
 WUR	WUR	County of Württemberg
 WUU	WUU	Kingdom of Wú
 XAL	XAL	Altepetl Federation of Xalisco

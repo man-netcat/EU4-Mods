@@ -1,0 +1,611 @@
+# The arms of EU4's colonial nations, in EU5's coat of arms script. Only this mod
+# has them; tools/colonial_flags.py says which colony shows which. The emblems are
+# EU5's, except the .png files in colored_emblems/ and textured_emblems/. Those are
+# painted by tools/paint_emblems.py; Mexico, Lima, Virginia and Nova Scotia are WappenWiki's.
+#
+# Colonies did not fly city arms: those on the Cross of Burgundy (Mexico, Lima,
+# Bogota, Santiago, Buenos Aires, Havana) are real arms put on a real flag, and
+# Virginia, Nova Scotia and New Netherland are made from arms or a seal. Unconfirmed:
+# the red field of Darien and the colours of Dutch Brazil. The monogram of the West
+# India Company is from Wikimedia Commons, "Flag of the Dutch West India Company.svg"
+# (public domain).
+
+colony_SPA_burgundy = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_saltire_cross_burgundy.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.04 1 } }
+	}
+}
+
+colony_SPA_mexico = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_saltire_cross_burgundy.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.04 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_mexico_city.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.96 0.96 } }
+	}
+}
+
+colony_SPA_lima = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_saltire_cross_burgundy.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.04 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_lima.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.96 0.96 } }
+	}
+}
+
+colony_SPA_bogota = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_saltire_cross_burgundy.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.04 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_bogota.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.96 0.96 } }
+	}
+}
+
+colony_SPA_santiago = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_saltire_cross_burgundy.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.04 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_santiago.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.96 0.96 } }
+	}
+}
+
+colony_SPA_buenos_aires = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_saltire_cross_burgundy.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.04 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_buenos_aires.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.96 0.96 } }
+	}
+}
+
+colony_SPA_havana = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_saltire_cross_burgundy.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.04 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_havana.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.96 0.96 } }
+	}
+}
+
+colony_SPA_1785 = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.5 } }
+	}
+	textured_emblem = {
+		texture = "te_coa_spain_round_shield.dds"
+		instance = { position = { 0.32 0.565 } scale = { 0.46 0.46 } }
+	}
+	textured_emblem = {
+		texture = "te_crown_royal.dds"
+		instance = { position = { 0.32 0.31 } scale = { 0.2 0.2 } }
+	}
+}
+
+colony_POR_christ = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_cross_order_christ_short.dds"
+		color1 = "red"
+		color2 = "red"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.05 1.05 } }
+	}
+}
+
+colony_POR_brazil = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_armillary_sphere.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1 1 } }
+	}
+}
+
+colony_ENG_george = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.2 } }
+		instance = { position = { 0.5 0.5 } scale = { 0.1333 1 } }
+	}
+}
+
+colony_ENG_red_ensign = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.1 } }
+		instance = { position = { 0.25 0.25 } scale = { 0.06667 0.5 } }
+	}
+}
+
+colony_ENG_new_england = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.1 } }
+		instance = { position = { 0.25 0.25 } scale = { 0.06667 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_tree_pine.dds"
+		color1 = "brown"
+		color2 = "green"
+		instance = { position = { 0.108 0.1 } scale = { 0.195 0.195 } }
+	}
+}
+
+colony_ENG_virginia = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.13 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 0.0867 1 } }
+	}
+	textured_emblem = {
+		texture = "te_virginia_england.png"
+		instance = { position = { 0.23 0.218 } scale = { 0.43 0.43 } }
+	}
+	textured_emblem = {
+		texture = "te_virginia_scotland.png"
+		instance = { position = { 0.77 0.218 } scale = { 0.43 0.43 } }
+	}
+	textured_emblem = {
+		texture = "te_virginia_ireland.png"
+		instance = { position = { 0.23 0.782 } scale = { 0.43 0.43 } }
+	}
+	textured_emblem = {
+		texture = "te_virginia_england.png"
+		instance = { position = { 0.77 0.782 } scale = { 0.43 0.43 } }
+	}
+}
+
+colony_GBR_red_ensign = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_saltire_thin.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.16 } }
+		instance = { position = { 0.25 0.25 } scale = { 0.107 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.1 } }
+		instance = { position = { 0.25 0.25 } scale = { 0.0667 0.5 } }
+	}
+}
+
+colony_GBR_grand_union = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.1154 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.2692 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.4231 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.5769 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.7308 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.8846 } scale = { 1 0.07692 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.25 0.2692 } scale = { 0.5 0.5385 } }
+	}
+	colored_emblem = {
+		texture = "ce_saltire_thin.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.25 0.2692 } scale = { 0.5 0.5385 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.25 0.2692 } scale = { 0.5 0.1723 } }
+		instance = { position = { 0.25 0.2692 } scale = { 0.107 0.5385 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.25 0.2692 } scale = { 0.5 0.1077 } }
+		instance = { position = { 0.25 0.2692 } scale = { 0.0667 0.5385 } }
+	}
+}
+
+colony_SCO_saltire = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_saltire_thin.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 1 } }
+	}
+}
+
+colony_SCO_nova_scotia = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_saltire_thin.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_scotland.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.62 0.62 } }
+	}
+}
+
+colony_SCO_darien = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.86 } scale = { 1 0.28 } }
+	}
+	colored_emblem = {
+		texture = "ce_sun_rising_sea.png"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "black"
+		instance = { position = { 0.5 0.5309 } scale = { 1.1 1.1 } }
+	}
+}
+
+colony_FRA_merchant = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.2 } }
+		instance = { position = { 0.5 0.5 } scale = { 0.1333 1 } }
+	}
+}
+
+colony_FRA_lilies = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+	}
+	textured_emblem = {
+		texture = "te_coa_france_variant.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.92 0.92 } }
+	}
+}
+
+colony_FRA_martinique = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.18 } }
+		instance = { position = { 0.5 0.5 } scale = { 0.12 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_snake_cobra.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "red"
+		instance = { position = { 0.22 0.205 } scale = { 0.46 0.42 } }
+		instance = { position = { 0.22 0.795 } scale = { 0.46 0.42 } }
+		instance = { position = { 0.78 0.205 } scale = { 0.46 0.42 } }
+		instance = { position = { 0.78 0.795 } scale = { 0.46 0.42 } }
+	}
+}
+
+colony_FRA_tricolore = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.1667 0.5 } scale = { 0.3334 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.8333 0.5 } scale = { 0.3334 1 } }
+	}
+}
+
+colony_NED_gwc_orange = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "orange"
+		color2 = "orange"
+		instance = { position = { 0.5 0.1667 } scale = { 1 0.3334 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.8333 } scale = { 1 0.3334 } }
+	}
+	colored_emblem = {
+		texture = "ce_gwc_monogram.png"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 0.28 0.28 } }
+	}
+}
+
+colony_NED_gwc_red = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.1667 } scale = { 1 0.3334 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.8333 } scale = { 1 0.3334 } }
+	}
+	colored_emblem = {
+		texture = "ce_gwc_monogram.png"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 0.28 0.28 } }
+	}
+}
+
+colony_NED_new_netherland = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "orange"
+		color2 = "orange"
+		instance = { position = { 0.5 0.1667 } scale = { 1 0.3334 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.8333 } scale = { 1 0.3334 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_new_netherland.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.96 0.96 } }
+	}
+}
+
+colony_NED_brazil = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_quarterly.dds"
+		color1 = "blue"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_maiden_cane.png"
+		color1 = "white"
+		color2 = "green"
+		color3 = "brown"
+		instance = { position = { 0.25 0.25 } scale = { 0.46 0.46 } }
+	}
+	colored_emblem = {
+		texture = "ce_grapes.png"
+		color1 = "purple"
+		color2 = "green"
+		instance = { position = { 0.75 0.25 } scale = { 0.42 0.42 } }
+	}
+	colored_emblem = {
+		texture = "ce_sugar_loaf.png"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.12 0.61 } scale = { 0.13 0.13 } }
+		instance = { position = { 0.25 0.61 } scale = { 0.13 0.13 } }
+		instance = { position = { 0.38 0.61 } scale = { 0.13 0.13 } }
+		instance = { position = { 0.185 0.75 } scale = { 0.13 0.13 } }
+		instance = { position = { 0.315 0.75 } scale = { 0.13 0.13 } }
+		instance = { position = { 0.25 0.89 } scale = { 0.13 0.13 } }
+	}
+	colored_emblem = {
+		texture = "ce_rhea.png"
+		color1 = "white"
+		color2 = "white"
+		color3 = "black"
+		instance = { position = { 0.75 0.75 } scale = { 0.43 0.43 } }
+	}
+}
+
+colony_DAN_dannebrog = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.15 } }
+		instance = { position = { 0.375 0.5 } scale = { 0.1 1 } }
+	}
+}
+
+colony_SWE_cross = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.2 } }
+		instance = { position = { 0.375 0.5 } scale = { 0.1333 1 } }
+	}
+}
+
+colony_KUR_crab = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_crab.png"
+		color1 = "black"
+		color2 = "black"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.9 0.9 } }
+	}
+}
+
+colony_BRA_africa = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_eagle_crowned_wide_brandenburg.dds"
+		color1 = "red"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1 1 } }
+	}
+}

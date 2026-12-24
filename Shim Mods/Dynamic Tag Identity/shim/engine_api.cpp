@@ -34,6 +34,12 @@ int countryDevelopmentImpl(const void* country, int religionCount) {
     return (int)(sum / 1000);
 }
 
+int colonialParentImpl(const void* country) {
+    const char* c = static_cast<const char*>(country);
+    if (!c || !c[OFF_COUNTRY_IS_COLONY]) return -1; // the last byte of the parent's tag word
+    return *reinterpret_cast<const int16_t*>(c + OFF_COUNTRY_COLONIAL_PARENT + 4);
+}
+
 // CCountry::GetRulingDynasty without its question for the government.
 const void* RulerApi::dynasty(const void* country) const {
     const auto seat = [country](size_t offset) -> const void* {

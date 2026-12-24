@@ -560,6 +560,10 @@ dti_kingdom_united_states_tags_trigger = {
 	OR = { tag = USA tag = MEX }
 }
 
+dti_komnenos_dynasty_trigger = {
+	dynasty = "Komnenos"
+}
+
 dti_kotromanic_dynasty_trigger = {
 	dynasty = "Kotromanic"
 }
@@ -865,6 +869,10 @@ dti_three_fleurs_trigger = {
 
 dti_timurid_dynasty_trigger = {
 	dynasty = "Timurid"
+}
+
+dti_tocco_dynasty_trigger = {
+	dynasty = "Tocco"
 }
 
 dti_trastamara_dynasty_trigger = {

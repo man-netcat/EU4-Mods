@@ -125,6 +125,12 @@ struct Binary {
         }
         return false;
     }
+    // The function with this mangled name begins with these bytes.
+    bool begins(const std::string& mangled, const Bytes& expected) const {
+        for (const auto& [address, name] : symbols)
+            if (name == mangled) return has(address, expected);
+        return false;
+    }
     // The call that returns to this address goes to that function.
     bool returnsFrom(uintptr_t address, uintptr_t function) const {
         const unsigned char* p = code(address - 5);
@@ -147,6 +153,7 @@ void testGameBinary() {
     auto hooks = nameHooks();
     for (auto& h : flagHooks(stub)) hooks.push_back(h);
     hooks.push_back(interfaceFlagHook());
+    hooks.push_back(colonialFlagHook());
     for (const HookSpec& h : hooks) {
         if (!eu4.has(h.target, h.prologue)) std::fprintf(stderr, "prologue: %s\n", h.name);
         CHECK(eu4.has(h.target, h.prologue));
@@ -154,6 +161,7 @@ void testGameBinary() {
     }
     auto patches = wideFlagAtlasPatches();
     patches.push_back(mapNameCasePatch());
+    patches.push_back(colonialTextFlagPatch());
     for (const BytePatch& p : patches) CHECK(eu4.has(p.address, p.expected));
 
     const std::pair<uintptr_t, const char*> called[] = {
@@ -165,11 +173,13 @@ void testGameBinary() {
         {ADDR_PdxLocalize, "PdxLocalizeAndReplace"},
         {ADDR_ShouldUseCustom, "CCountry::ShouldUseCustomName"},
         {ADDR_IsRevolutionary, "CCountry::IsRevolutionary"},
+        {ADDR_HasFlagBeenCustomized, "CCountryColors::HasFlagBeenCustomized"},
         {ADDR_GetGovernmentName, "CCountry::GetGovernmentName"},
         {ADDR_NullDynasty, "CNullDynasty::_pNullDynasty"},
         {ADDR_MonarchIsRegent, "CMonarch::IsRegent"},
         {ADDR_MonarchGetDynasty, "CMonarch::GetDynasty"},
         {ADDR_VFSGetLoc2, "VFSGetFileLocation"},
+        {ADDR_VFSGetWriteDir, "VFSGetWriteDir"},
         {ADDR_AddTexture, "CTextureHandler::AddTexture"},
         {ADDR_GetTextureByIdx, "CTextureHandler::GetTexture"},
         {ADDR_CountryDBInst, "CCountryDataBase::_pInstance"},
@@ -207,4 +217,16 @@ void testGameBinary() {
     CHECK(eu4.returnsFrom(ADDR_DeclareWarAllyEntryNameCallRet, ADDR_GetName));
     for (uintptr_t ret : {ADDR_BitmapFlagCustomRet, ADDR_BitmapParentFlagCustomRet, ADDR_CountryButtonFlagCustomRet})
         CHECK(eu4.returnsFrom(ret, ADDR_ShouldRenderCustomFlag));
+    CHECK(eu4.returnsFrom(ADDR_MapFlagColonialRet, ADDR_ShouldRenderColonialFlag));
+    CHECK(eu4.returnsFrom(ADDR_MapFlagDimensionsRet, ADDR_GetMatrixDim));
+    CHECK(eu4.returnsFrom(ADDR_MapFlagUvRet, ADDR_GetFlag));
+    // The fields that the flags of colonies are made from.
+    constexpr unsigned char MAP_COLOR = 0x10, RED = 0x0c;
+    CHECK(OFF_COLORS_MAP_RED == MAP_COLOR + RED);
+    CHECK(eu4.begins("_ZNK14CCountryColors11GetMapColorEv", {0x48, 0x8d, 0x47, MAP_COLOR}));
+    CHECK(eu4.begins("_ZNK6CColor6GetRedEv", {0xf3, 0x0f, 0x10, 0x47, RED}));
+    CHECK(eu4.begins("_ZNK6CColor8GetGreenEv", {0xf3, 0x0f, 0x10, 0x47, RED + 4}));
+    CHECK(eu4.begins("_ZNK6CColor7GetBlueEv", {0xf3, 0x0f, 0x10, 0x47, RED + 8}));
+    CHECK(eu4.begins("_ZNK8CCountry17GetColonialParentEv",
+                     {0x48, 0x8b, 0x87, OFF_COUNTRY_COLONIAL_PARENT & 0xff, OFF_COUNTRY_COLONIAL_PARENT >> 8, 0, 0}));
 }

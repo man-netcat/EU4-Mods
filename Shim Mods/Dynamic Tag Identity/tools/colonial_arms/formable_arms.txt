@@ -1,0 +1,732 @@
+# Flags of the countries that colonies can become. EU4's own are square, and EU5 only has the USA, Mexico and Canada.
+# formable_<TAG> is the flag of an EU4 tag; the others are for a kind of government or a former colony
+# (tools/colonial_flags.py). Images: EU5's, the pelican of EU4, and
+# others painted for this mod (tools/paint_emblems.py).
+
+# A crown among the thirteen stars. Made up: America never had a king of its own.
+USA_kingdom = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.1154 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.2692 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.4231 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.5769 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.7308 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.8846 } scale = { 1 0.07692 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.25 0.2692 } scale = { 0.5 0.5385 } }
+	}
+	colored_emblem = {
+		texture = "ce_stars_circle_13.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.25 0.2692 } scale = { 0.5 0.5385 } }
+	}
+	textured_emblem = {
+		texture = "te_crown_royal.dds"
+		instance = { position = { 0.25 0.2692 } scale = { 0.21 0.21 } }
+	}
+}
+
+# Washington's cruisers, 1775, with their motto; the pine of New England
+colony_ENG_pine_tree = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	textured_emblem = {
+		texture = "te_appeal_to_heaven.png"
+		instance = { position = { 0.5 0.12 } scale = { 1 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_tree_pine.dds"
+		color1 = "brown"
+		color2 = "green"
+		instance = { position = { 0.5 0.58 } scale = { 0.8 0.8 } }
+	}
+}
+
+# The Mexican Empire, 1864: its arms (by WappenWiki) under the crown
+MEX_empire = {
+	pattern = "pattern_solid.dds"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.3333 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.8333 0.5 } scale = { 0.3333 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_mexico_empire.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
+	}
+}
+
+# Republic of Yucatan, 1841
+colony_new_yucatan = {
+	pattern = "pattern_solid.dds"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.7 0.5 } scale = { 0.6 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.7 0.1667 } scale = { 0.6 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.7 0.8333 } scale = { 0.6 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_stars_05_in_circle_05.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.2 0.5 } scale = { 0.66 0.66 } }
+	}
+}
+
+# Dominican Republic, 1844
+colony_new_santo_domingo = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.75 0.25 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.25 0.75 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.22 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.1467 1 } }
+	}
+}
+
+# Empire of Brazil, 1822
+formable_BRZ = {
+	pattern = "pattern_solid.dds"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 0.88 0.88 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_brazil_empire.png"
+		instance = { position = { 0.5 0.49 } scale = { 0.66 0.66 } }
+	}
+}
+
+# Republic of Brazil, 1889
+BRZ_republic = {
+	pattern = "pattern_solid.dds"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 0.88 0.88 } }
+	}
+	textured_emblem = {
+		texture = "te_globe_brazil.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.56 0.56 } }
+	}
+}
+
+# Belgrano's flag with the Sun of May, 1818
+formable_LAP = {
+	pattern = "pattern_solid.dds"
+	color1 = "rgb_116_165_206"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_sun_in_splendor.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "brown"
+		instance = { position = { 0.5 0.5 } scale = { 0.4 0.4 } }
+	}
+}
+
+# Republic of Chile, 1817
+formable_CHL = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.75 } scale = { 1 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.1667 0.25 } scale = { 0.3333 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.1667 0.255 } scale = { 0.4 0.4 } }
+	}
+}
+
+# Gran Colombia with its arms of 1821
+formable_COL = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.8333 } scale = { 1 0.3333 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_colombia.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.46 0.46 } }
+	}
+}
+
+# Venezuela, with the seven stars of its provinces as in 1863
+formable_VNZ = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.8333 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_stars_05_in_circle_07.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.42 0.42 } }
+	}
+}
+
+# Paraguay with the Star of May in its wreath, 1842
+formable_PRG = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.8333 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_laurel_wreath.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.5 } scale = { 0.34 0.34 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.49 } scale = { 0.18 0.18 } }
+	}
+}
+
+# Protectorate of Peru, May 1822
+formable_PEU = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.3333 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_sun_in_splendor.dds"
+		color1 = "red"
+		color2 = "red"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.5 0.5 } }
+	}
+}
+
+# The Bear Flag, 1846
+formable_CAL = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.92 } scale = { 1 0.16 } }
+	}
+	textured_emblem = {
+		texture = "te_grass.png"
+		instance = { position = { 0.53 0.655 } scale = { 0.72 0.72 } }
+	}
+	colored_emblem = {
+		texture = "ce_bear_passant.dds"
+		color1 = "brown"
+		color2 = "red"
+		color3 = "white"
+		instance = { position = { 0.53 0.43 } scale = { 0.7 0.7 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.13 0.2 } scale = { 0.3 0.3 } }
+	}
+}
+
+# The Russian-American Company, 1806
+formable_ALA = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.625 } scale = { 1 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.875 } scale = { 1 0.25 } }
+	}
+	textured_emblem = {
+		texture = "te_imperial_eagle_russia.dds"
+		instance = { position = { 0.24 0.26 } scale = { 0.5 0.5 } }
+	}
+}
+
+# The Southern Cross on blue, after the Eureka Flag of 1854
+formable_AUS = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_stars_southern_cross_07.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.1 1.1 } }
+	}
+}
+
+# The Australasian League, 1851
+AUS_kingdom = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_british_union_jack.dds"
+		color1 = "blue"
+		color2 = "red"
+		color3 = "white"
+		instance = { position = { 0.25 0.25 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_stars_southern_cross_07.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.76 0.5 } scale = { 0.9 0.9 } }
+	}
+}
+
+# United Tribes of New Zealand, 1834
+formable_NZL = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.16 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 0.1067 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.2233 0.21 } scale = { 0.4467 0.42 } }
+	}
+	colored_emblem = {
+		texture = "ce_stars_05_in_saltire.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.2233 0.21 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.2233 0.21 } scale = { 0.4467 0.11 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.2233 0.21 } scale = { 0.0733 0.42 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.2233 0.21 } scale = { 0.4467 0.07 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.2233 0.21 } scale = { 0.0467 0.42 } }
+	}
+}
+
+# Haiti under Petion, 1806
+formable_HAT = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.75 } scale = { 1 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.44 0.62 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_haiti.png"
+		instance = { position = { 0.5 0.49 } scale = { 0.62 0.62 } }
+	}
+}
+
+# Haiti under King Henry Christophe, 1811: his phoenix
+HAT_kingdom = {
+	pattern = "pattern_solid.dds"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.75 0.5 } scale = { 0.5 1 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_haiti_kingdom.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.86 0.86 } }
+	}
+	colored_emblem = {
+		texture = "ce_lion_rampant_wide.dds"
+		color1 = "yellow"
+		color2 = "red"
+		color3 = "white"
+		instance = { position = { 0.23 0.55 } scale = { -0.55 0.6 } }
+		instance = { position = { 0.77 0.55 } scale = { 0.55 0.6 } }
+	}
+}
+
+# The Lone Star of Narciso Lopez, 1849
+formable_CUB = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.3 } scale = { 1 0.2 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.7 } scale = { 1 0.2 } }
+	}
+	colored_emblem = {
+		texture = "ce_triangle_hoist.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.29 0.5 } scale = { 0.58 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.17 0.5 } scale = { 0.36 0.36 } }
+	}
+}
+
+# Federal Republic of Central America, 1823: the volcanoes of its arms
+formable_CAM = {
+	pattern = "pattern_solid.dds"
+	color1 = "rgb_116_165_206"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.44 } }
+	}
+	textured_emblem = {
+		texture = "te_arms_central_america.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.52 0.52 } }
+	}
+}
+
+# The Pelican, from the arms of 1813
+formable_LOU = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	textured_emblem = {
+		texture = "te_pelican.png"
+		instance = { position = { 0.5 0.5 } scale = { 0.6667 1 } }
+	}
+}
+
+# Republic of West Florida, 1810: the Bonnie Blue Flag
+formable_FLO = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.51 } scale = { 0.85 0.85 } }
+	}
+}
+
+# Republic of Texas, 1839
+formable_TEX = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.75 } scale = { 1 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.1667 0.5 } scale = { 0.3333 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.1667 0.505 } scale = { 0.42 0.42 } }
+	}
+}
+
+# The Fleurdelise, after the banner of Carillon, 1758
+formable_QUE = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.2 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.1333 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_fleur_de_lis.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.217 0.2 } scale = { 0.33 0.33 } }
+		instance = { position = { 0.217 0.8 } scale = { 0.33 0.33 } }
+		instance = { position = { 0.783 0.2 } scale = { 0.33 0.33 } }
+		instance = { position = { 0.783 0.8 } scale = { 0.33 0.33 } }
+	}
+}
+
+# The Patriotes of Lower Canada, 1832
+QUE_republic = {
+	pattern = "pattern_solid.dds"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.8333 } scale = { 1 0.3333 } }
+	}
+}
+
+# The Green Mountain Boys, 1777
+formable_VRM = {
+	pattern = "pattern_solid.dds"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.245 0.27 } scale = { 0.49 0.54 } }
+	}
+	colored_emblem = {
+		texture = "ce_stars_circle_13.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.245 0.27 } scale = { 0.5 0.5 } }
+	}
+}
+
+# Clark's flag at Fort Sackville, 1779, from his Illinois campaign
+formable_ILI = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.1154 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.2692 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.4231 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.5769 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.7308 } scale = { 1 0.07692 } }
+		instance = { position = { 0.5 0.8846 } scale = { 1 0.07692 } }
+	}
+}
+
+# West Indies Federation, 1958
+formable_WSI = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_bars_04_undy.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.8 } }
+	}
+	colored_emblem = {
+		texture = "ce_roundel.dds"
+		color1 = "rgb_224_132_32"
+		color2 = "rgb_224_132_32"
+		instance = { position = { 0.5 0.5 } scale = { 0.6 0.6 } }
+	}
+}
+
+# The Doug, 1995: a Douglas fir
+formable_CSC = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.8333 } scale = { 1 0.3333 } }
+	}
+	colored_emblem = {
+		texture = "ce_tree_pine.dds"
+		color1 = "green_pine"
+		color2 = "green_pine"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
+	}
+}

@@ -28,6 +28,8 @@ struct BytePatch {
 std::vector<HookSpec> nameHooks();
 std::vector<HookSpec> flagHooks(FlagStubState& stub);
 HookSpec interfaceFlagHook();
+HookSpec colonialFlagHook();
+BytePatch colonialTextFlagPatch();
 BytePatch mapNameCasePatch();
 std::vector<BytePatch> wideFlagAtlasPatches();
 

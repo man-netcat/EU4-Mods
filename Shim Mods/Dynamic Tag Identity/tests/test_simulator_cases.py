@@ -877,6 +877,58 @@ class TestConditionalPicks(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(self.pick("C01", table_name=(name, ""), **colony)[1], shown)
 
+    def test_former_colonies(self):
+        def named(culture, group, capital, table=("New Spain", "New Spanish"), **ctx):
+            state = dict(gov="republic", rank=1, year=1700, capital=capital, culture=culture, culture_group=group,
+                         is_former_colonial_nation=True, existing_tags=set(), table_name=table)
+            return self.pick("C01", **{**state, **ctx})[1]
+        # The day it breaks away the government is still that of a colony.
+        still = dict(set_reforms={"colonial_government"})
+        for culture, group, capital, want in (
+                ("castillian", "iberian", 852, "Mexico"), ("breton", "french", 852, "Mexico"),
+                ("castillian", "iberian", 484, "Cuba"), ("castillian", "iberian", 488, "Santo Domingo"),
+                ("cosmopolitan_french", "french", 488, "Haiti"), ("portugese", "iberian", 753, "Brazil"),
+                ("english", "british", 968, "United States of America"),
+                ("breton", "french", 968, None)):
+            with self.subTest(culture=culture, capital=capital):
+                shown = named(culture, group, capital, **still)
+                full = want if want and " of " in want else f"Republic of {want or 'New Spain'}"
+                self.assertEqual(shown, full)
+                self.assertNotIn("Colony", shown)
+        mexico = dict(culture="breton", group="french", capital=852)
+        self.assertEqual(named(**mexico, gov="monarchy", rank=2), "Kingdom of Mexico")
+        # Not while Mexico itself exists, nor beside another former colony there.
+        self.assertEqual(named(**mexico, existing_tags={"MEX"}), "Republic of New Spain")
+        other = {"C02": {"cities": 3, "capital": 852}}
+        self.assertEqual(named(**mexico, former_colonies=other), "Republic of New Spain")
+        self.assertEqual(named("castillian", "iberian", 852, former_colonies=other), "Republic of Mexico")
+        self.assertEqual(named(**mexico, former_colonies={"C02": {"cities": 0, "capital": 852}}), "Republic of Mexico")
+        # A colony is still a colony.
+        self.assertEqual(named(**mexico, is_former_colonial_nation=False, is_colonial_nation=True, **still),
+                         "Colony of New Spain")
+
+    def test_colonies_of_every_culture_have_the_title(self):
+        from eu4_state import CULTURE_GROUP, RELIGION_GROUP
+        colony = dict(gov="republic", is_colonial_nation=True, rank=1, set_reforms={"colonial_government"},
+                      table_name=("New Land", "New Landish"))
+        for culture, group in CULTURE_GROUP.items():
+            for religion in ("catholic", "sunni", "orthodox", "confucianism", "hinduism"):
+                shown = self.pick("C01", culture=culture, culture_group=group, religion=religion,
+                                  religion_group=RELIGION_GROUP[religion], **colony)[1]
+                self.assertIn(shown, ("Colony of New Land", "New Landish Colony"), (culture, religion))
+
+    def test_former_colony_rules(self):
+        import colony_names
+        from eu4_data import EU4_AREAS, EU4_CULTURES, EU4_GROUPS, EU4_TAGS
+        from eu4_state import COLONIAL_REGIONS
+        text = sim.names()[1]
+        for pick in colony_names.picks():
+            with self.subTest(pick.key):
+                self.assertTrue(text.or_empty(pick.key) and text.or_empty(pick.key + "_ADJ"))
+                for kind, known in (("area", EU4_AREAS), ("colonial_region", COLONIAL_REGIONS), ("exists", EU4_TAGS),
+                                    ("culture_group", EU4_GROUPS), ("primary_culture", EU4_CULTURES)):
+                    self.assertLessEqual(set(re.findall(rf"\b{kind} = (\w+)", pick.condition)), set(known))
+
     def test_name_blocks_shared_cases(self):
         # The native tests read the same file (shim/tests/test_main.cpp).
         with open(os.path.join(HERE, "tests", "name_blocks.tsv")) as f:

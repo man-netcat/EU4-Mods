@@ -221,6 +221,77 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_ATH
+
+	text = {
+		localisation_key = ATH_athos
+		trigger = {
+		government = theocracy
+		religion = orthodox
+		}
+	}
+
+	text = {
+		localisation_key = ATH_republic
+		trigger = {
+		primary_culture = greek
+		government = republic
+		}
+	}
+
+	text = {
+		localisation_key = ATH_byzantine
+		trigger = {
+		primary_culture = greek
+		OR = { dti_palaiologos_dynasty_trigger = yes overlord = { tag = BYZ } }
+		}
+	}
+
+	text = {
+		localisation_key = ATH_ottoman
+		trigger = {
+		primary_culture = greek
+		overlord = { tag = TUR }
+		}
+	}
+
+	text = {
+		localisation_key = ATH_greek
+		trigger = {
+		primary_culture = greek
+		}
+	}
+
+	text = {
+		localisation_key = ATH_catalan
+		trigger = {
+		OR = { overlord = { tag = ARA } primary_culture = catalan primary_culture = aragonese }
+		}
+	}
+
+	text = {
+		localisation_key = ATH
+	}
+
+}
+
+defined_text = {
+	name = flag_AUS
+
+	text = {
+		localisation_key = AUS_kingdom
+		trigger = {
+		government = monarchy
+		}
+	}
+
+	text = {
+		localisation_key = AUS
+	}
+
+}
+
+defined_text = {
 	name = flag_BAD
 
 	text = {
@@ -775,6 +846,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_BRZ
+
+	text = {
+		localisation_key = BRZ_republic
+		trigger = {
+		government = republic
+		}
+	}
+
+	text = {
+		localisation_key = BRZ
+	}
+
+}
+
+defined_text = {
 	name = flag_BTN
 
 	text = {
@@ -995,7 +1082,7 @@ defined_text = {
 		trigger = {
 		dti_absolute_monarchy_trigger = yes
 		government_rank = 3
-		dynasty = "Komnenos"
+		dti_komnenos_dynasty_trigger = yes
 		}
 	}
 
@@ -1490,10 +1577,44 @@ defined_text = {
 	name = flag_EPI
 
 	text = {
+		localisation_key = EPI_komnenos
+		trigger = {
+		government = monarchy
+		dti_komnenos_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = EPI_angelos
+		trigger = {
+		government = monarchy
+		dynasty = "Angelos"
+		}
+	}
+
+	text = {
+		localisation_key = EPI_byzantine
+		trigger = {
+		primary_culture = greek
+		OR = { dti_palaiologos_dynasty_trigger = yes overlord = { tag = BYZ } }
+		NOT = { dti_tocco_dynasty_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = EPI_ottoman
+		trigger = {
+		primary_culture = greek
+		overlord = { tag = TUR }
+		NOT = { dti_tocco_dynasty_trigger = yes }
+		}
+	}
+
+	text = {
 		localisation_key = EPI_tocco
 		trigger = {
 		government = monarchy
-		dynasty = "Tocco"
+		dti_tocco_dynasty_trigger = yes
 		}
 	}
 
@@ -2599,6 +2720,22 @@ defined_text = {
 
 	text = {
 		localisation_key = HAN
+	}
+
+}
+
+defined_text = {
+	name = flag_HAT
+
+	text = {
+		localisation_key = HAT_kingdom
+		trigger = {
+		government = monarchy
+		}
+	}
+
+	text = {
+		localisation_key = HAT
 	}
 
 }
@@ -3754,6 +3891,22 @@ defined_text = {
 
 	text = {
 		localisation_key = MEI
+	}
+
+}
+
+defined_text = {
+	name = flag_MEX
+
+	text = {
+		localisation_key = MEX_empire
+		trigger = {
+		government = monarchy
+		}
+	}
+
+	text = {
+		localisation_key = MEX
 	}
 
 }
@@ -13421,6 +13574,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = flag_QUE
+
+	text = {
+		localisation_key = QUE_republic
+		trigger = {
+		government = republic
+		}
+	}
+
+	text = {
+		localisation_key = QUE
+	}
+
+}
+
+defined_text = {
 	name = flag_REG
 
 	text = {
@@ -16333,6 +16502,20 @@ defined_text = {
 
 defined_text = {
 	name = flag_USA
+
+	text = {
+		localisation_key = USA_kingdom
+		trigger = {
+		government = monarchy
+		}
+	}
+
+	text = {
+		localisation_key = colony_ENG_pine_tree
+		trigger = {
+		government = theocracy
+		}
+	}
 
 	text = {
 		localisation_key = USA_100

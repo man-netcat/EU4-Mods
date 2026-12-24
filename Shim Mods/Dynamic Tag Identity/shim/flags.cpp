@@ -1,9 +1,11 @@
 #include "flags.h"
+#include "colony_flags.h"
 #include "guard.h"
 #include "live_rank.h"
 #include "log.h"
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <sstream>
 
@@ -62,19 +64,87 @@ std::string FlagResolver::evaluateFlagEntry(void* country, const std::string& ta
     return entries_.eval(entry, country);
 }
 
-std::string FlagResolver::revolutionaryKeyLocked(void* country, const std::string& tag) {
+std::string FlagResolver::flagPath(const std::string& key) const {
+    return root_.root() + "/gfx/flags/" + key + ".tga";
+}
+bool FlagResolver::shipped(const std::string& key) const {
+    return manifest_.count(key) && std::ifstream(flagPath(key), std::ios::binary);
+}
+
+// The entry's flag, or "" when no text holds or its file is missing.
+std::string FlagResolver::pickLocked(std::map<std::string, TimedPick>& picks, void* country, const std::string& tag,
+                                     const std::string& entryName) {
     ensureLoaded();
     if (!generated_) return {};
-    auto pick = revolutionaryPicks_.find(tag);
+    auto pick = picks.find(tag);
     const auto now = nowMs();
-    if (pick != revolutionaryPicks_.end() && now - pick->second.checkedAt < (uint64_t)config_.throttleMs())
+    if (pick != picks.end() && now - pick->second.checkedAt < (uint64_t)config_.throttleMs())
         return pick->second.key;
-
-    std::string key = evaluateFlagEntry(country, tag, "revolutionary_" + tag);
-    if (!manifest_.count(key) || !std::ifstream(root_.root() + "/gfx/flags/" + key + ".tga", std::ios::binary))
-        key.clear();
-    revolutionaryPicks_.insert_or_assign(tag, RevolutionaryPick{key, now});
+    std::string key = evaluateFlagEntry(country, tag, entryName);
+    if (entryName == "colonial") key = genericColonyKey(country, key);
+    if (!shipped(key) && !composed_.count(key)) key.clear();
+    picks.insert_or_assign(tag, TimedPick{key, now});
     return key;
+}
+
+std::string FlagResolver::revolutionaryKeyLocked(void* country, const std::string& tag) {
+    return pickLocked(revolutionaryPicks_, country, tag, "revolutionary_" + tag);
+}
+
+// Colonial nations share one entry.
+std::string FlagResolver::colonialKeyLocked(void* country, const std::string& tag) {
+    return isColonyTag(tag) ? pickLocked(colonialPicks_, country, tag, "colonial") : std::string();
+}
+
+// The file with the flag that a country shows now, or "" when EU4 paints it itself.
+std::string FlagResolver::plainFlagFile(void* country) {
+    const std::string tag = tagString(tagOf(country));
+    std::string key;
+    if (countries_.isRevolutionary(country)) {
+        key = revolutionaryKeyLocked(country, tag);
+        return key.empty() ? key : flagPath(key);
+    }
+    if (countries_.drawsCustomFlag(country, true, false)) return {};
+    if (!eu4ctxStems_.count(tag)) key = evaluateFlagEntry(country, tag, tag);
+    for (const std::string& file : {key, tag})
+        if (shipped(file)) return flagPath(file);
+    return root_.find("gfx/flags/" + tag + ".tga"); // a country of another mod
+}
+
+// Other keys stay as they are. A region's flag gets its field, from the colony's map
+// colour, and (until it breaks away) the overlord's flag in the corner. "" if that fails.
+std::string FlagResolver::genericColonyKey(void* country, const std::string& regionFlag) {
+    const bool region = regionFlag.rfind(COLONY_REGION_FLAG, 0) == 0;
+    if (!region && regionFlag.rfind(COLONY_FREE_FLAG, 0) != 0) return regionFlag;
+    const float* color = reinterpret_cast<const float*>(
+        static_cast<const char*>(country) + OFF_COUNTRY_COLORS + OFF_COLORS_MAP_RED);
+    const std::string background = regionFlag + "_" + fieldForColor(color[0], color[1], color[2]);
+    if (!region || !shipped(background)) return region ? std::string() : background;
+
+    const int parent = countries_.colonialParent(country);
+    void* overlord = parent < 0 ? nullptr : countries_.countryByIndex(parent, nullptr);
+    const std::string corner = overlord ? plainFlagFile(overlord) : std::string();
+    const std::string user = root_.writeDir();
+    if (corner.empty() || user.empty()) return {};
+    const std::string key = background + "__" + std::filesystem::path(corner).stem().string();
+    if (composed_.count(key)) return key;
+
+    // The texture handler only reads files that the game's file system knows.
+    const std::string folder = "gfx/colony_flags/";
+    std::error_code failed;
+    std::filesystem::create_directories(user + "/" + folder, failed);
+    if (!composeColonyFlag(flagPath(background), corner, user + "/" + folder + key + ".tga")) {
+        logline("colony flag %s: could not be made from %s", key.c_str(), corner.c_str());
+        return {};
+    }
+    composed_[key] = folder + key + ".tga";
+    return key;
+}
+
+bool FlagResolver::hasColonialFlag(void* country) {
+    if (!country || HookGuard::inFlagHook || HookGuard::inHook) return false;
+    std::lock_guard<std::mutex> lock(mu_);
+    return !colonialKeyLocked(country, tagString(tagOf(country))).empty();
 }
 
 bool FlagResolver::hasRevolutionaryOverride(void* country) {
@@ -121,7 +191,8 @@ FlagResolver::ResolvedFlag FlagResolver::resolveLocked(void* texmap, int tagIdx,
     const int rank = LiveRank(country).actual();
 
     std::string dynKey;
-    if (!revolutionary) dynKey = evaluateFlagEntry(country, tagStr, tagStr);
+    if (isColonyTag(tagStr)) dynKey = colonialKeyLocked(country, tagStr);
+    else if (!revolutionary) dynKey = evaluateFlagEntry(country, tagStr, tagStr);
     else if (interfaceFlag) dynKey = revolutionaryKeyLocked(country, tagStr);
     if (getenv("DYN_RANK_DUMP")) {
         static std::set<std::string> s_dumped;
@@ -202,17 +273,29 @@ static bool isInterfaceFlagLookup(uintptr_t caller) {
            (caller >= ADDR_ShieldFlagAtlasBegin && caller < ADDR_ShieldFlagAtlasEnd);
 }
 
+// The 3D flags on the map only read the atlas: with a texture of its own (UV 0,0,
+// one cell) such a flag would show the whole sheet. They get the tag's own cell.
+static bool atlasOnly(dynname::DynRuntime* rt, uintptr_t caller) {
+    if (caller != dynname::ADDR_MapFlagDimensionsRet && caller != dynname::ADDR_MapFlagUvRet) return false;
+    rt->stub.tex = nullptr;
+    rt->stub.fake = -1;
+    rt->stub.packed = 0;
+    return true;
+}
+
 // Exception firewall: asm stubs call these from engine frames;
 // nothing may throw across this boundary.
 extern "C" void* dynflag_getTexture(void* texmap, int tagIdx, uintptr_t caller) {
     try {
         dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
+        if (rt && atlasOnly(rt, caller)) return nullptr;
         return rt && rt->flags ? rt->flags->getTexture(texmap, tagIdx, isInterfaceFlagLookup(caller)) : nullptr;
     } catch (...) { return nullptr; }
 }
 extern "C" uint64_t dynflag_getFlagPacked(void* texmap, int tagIdx, uintptr_t caller) {
     try {
         dynname::DynRuntime* rt = dynname::dynflag_runtimePtr;
+        if (rt && atlasOnly(rt, caller)) return 0;
         return rt && rt->flags ? rt->flags->getFlagPacked(texmap, tagIdx, isInterfaceFlagLookup(caller)) : 0;
     } catch (...) { return 0; }
 }

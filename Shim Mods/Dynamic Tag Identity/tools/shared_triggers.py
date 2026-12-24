@@ -75,6 +75,7 @@ NAMED = {
     "jagiellon_dynasty": 'dynasty = "Jagiellon"',
     "wittelsbach_ruler": 'dynasty = "von Wittelsbach"',
     "percy_dynasty": 'dynasty = "Percy"',
+    "tocco_dynasty": 'dynasty = "Tocco"',
     "wattasid_dynasty": 'dynasty = "Wattasid"',
     "lang_dynasty": 'dynasty = "Lang"',
     "rinpungpa_dynasty": 'dynasty = "Rinpungpa"',

@@ -168,7 +168,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('AKT', self.defs)
 
     def test_ALA_1444_start(self):
-        self.assertEqual(self.picks.get('ALA'), ('ALA', 'Grand Republic of Alaska'))
+        self.assertEqual(self.picks.get('ALA'), ('formable_ALA', 'Grand Republic of Alaska'))
         self.assertIn('ALA', self.defs)
 
     def test_ALB_1444_start(self):
@@ -350,7 +350,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('AUH', self.defs)
 
     def test_AUS_1444_start(self):
-        self.assertEqual(self.picks.get("AUS"), ('AUS', 'Commonwealth of Australia'))
+        self.assertEqual(self.picks.get("AUS"), ('formable_AUS', 'Commonwealth of Australia'))
         self.assertIn('AUS', self.defs)
 
     def test_AUV_1444_start(self):
@@ -578,7 +578,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('BRU', self.defs)
 
     def test_BRZ_1444_start(self):
-        self.assertEqual(self.picks.get("BRZ"), ('BRZ', 'Kingdom of Brazil'))
+        self.assertEqual(self.picks.get("BRZ"), ('formable_BRZ', 'Kingdom of Brazil'))
         self.assertIn('BRZ', self.defs)
 
     def test_BSG_1444_start(self):
@@ -656,11 +656,11 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('KDW', self.defs)
 
     def test_CAL_1444_start(self):
-        self.assertEqual(self.picks.get("CAL"), ('CAL', 'Grand Republic of California'))
+        self.assertEqual(self.picks.get("CAL"), ('formable_CAL', 'Grand Republic of California'))
         self.assertIn('CAL', self.defs)
 
     def test_CAM_1444_start(self):
-        self.assertEqual(self.picks.get("CAM"), ('CAM', 'Grand Republic of United Central America'))
+        self.assertEqual(self.picks.get("CAM"), ('formable_CAM', 'Grand Republic of United Central America'))
         self.assertIn('CAM', self.defs)
 
     def test_CAN_1444_start(self):
@@ -756,7 +756,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CHK', self.defs)
 
     def test_CHL_1444_start(self):
-        self.assertEqual(self.picks.get("CHL"), ('CHL', 'Grand Republic of Chile'))
+        self.assertEqual(self.picks.get("CHL"), ('formable_CHL', 'Grand Republic of Chile'))
         self.assertIn('CHL', self.defs)
 
     def test_CHM_1444_start(self):
@@ -874,7 +874,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('COI', self.defs)
 
     def test_COL_1444_start(self):
-        self.assertEqual(self.picks.get("COL"), ('COL', 'Grand Republic of Colombia'))
+        self.assertEqual(self.picks.get("COL"), ('formable_COL', 'Grand Republic of Colombia'))
         self.assertIn('COL', self.defs)
 
     def test_COM_1444_start(self):
@@ -922,7 +922,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CRT', self.defs)
 
     def test_CSC_1444_start(self):
-        self.assertEqual(self.picks.get("CSC"), ('CSC', 'Commonwealth of Cascadia'))
+        self.assertEqual(self.picks.get("CSC"), ('formable_CSC', 'Commonwealth of Cascadia'))
         self.assertIn('CSC', self.defs)
 
     def test_CSH_1444_start(self):
@@ -948,7 +948,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('CUA', self.defs)
 
     def test_CUB_1444_start(self):
-        self.assertEqual(self.picks.get("CUB"), ('CUB', 'Grand Republic of Cuba'))
+        self.assertEqual(self.picks.get("CUB"), ('formable_CUB', 'Grand Republic of Cuba'))
         self.assertIn('CUB', self.defs)
 
     def test_CXI_1444_start(self):
@@ -1171,7 +1171,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('FLA', self.defs)
 
     def test_FLO_1444_start(self):
-        self.assertEqual(self.picks.get("FLO"), ('FLO', 'Grand Republic of Florida'))
+        self.assertEqual(self.picks.get("FLO"), ('formable_FLO', 'Grand Republic of Florida'))
         self.assertIn('FLO', self.defs)
 
     def test_FLY_1444_start(self):
@@ -1411,7 +1411,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('HAR', self.defs)
 
     def test_HAT_1444_start(self):
-        self.assertEqual(self.picks.get("HAT"), ('HAT', 'Kingdom of Haiti'))
+        self.assertEqual(self.picks.get("HAT"), ('HAT_kingdom', 'Kingdom of Haiti'))
         self.assertIn('HAT', self.defs)
 
     def test_HAU_1444_start(self):
@@ -1557,7 +1557,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('IKE', self.defs)
 
     def test_ILI_1444_start(self):
-        self.assertEqual(self.picks.get("ILI"), ('ILI', 'Grand Republic of Illinois'))
+        self.assertEqual(self.picks.get("ILI"), ('formable_ILI', 'Grand Republic of Illinois'))
         self.assertIn('ILI', self.defs)
 
     def test_ILK_1444_start(self):
@@ -2079,7 +2079,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('FLO', self.defs)
 
     def test_LAP_1444_start(self):
-        self.assertEqual(self.picks.get('LAP'), ('LAP', 'Grand Dictatorship of La Plata'))
+        self.assertEqual(self.picks.get('LAP'), ('formable_LAP', 'Grand Dictatorship of La Plata'))
         self.assertIn('LAP', self.defs)
 
     def test_LAR_1444_start(self):
@@ -2189,7 +2189,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('LOT', self.defs)
 
     def test_LOU_1444_start(self):
-        self.assertEqual(self.picks.get("LOU"), ('LOU', 'Grand Republic of Louisiana'))
+        self.assertEqual(self.picks.get("LOU"), ('formable_LOU', 'Grand Republic of Louisiana'))
         self.assertIn('LOU', self.defs)
 
     def test_LPP_1444_start(self):
@@ -2819,7 +2819,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('NZH', self.defs)
 
     def test_NZL_1444_start(self):
-        self.assertEqual(self.picks.get("NZL"), ('NZL', 'Commonwealth of New Zealand'))
+        self.assertEqual(self.picks.get("NZL"), ('formable_NZL', 'Commonwealth of New Zealand'))
         self.assertIn('NZL', self.defs)
 
     def test_OAH_1444_start(self):
@@ -3018,7 +3018,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('IRA', self.defs)
 
     def test_PEU_1444_start(self):
-        self.assertEqual(self.picks.get("PEU"), ('PEU', 'Grand Republic of Peru'))
+        self.assertEqual(self.picks.get("PEU"), ('formable_PEU', 'Grand Republic of Peru'))
         self.assertIn('PEU', self.defs)
 
     def test_PGA_1444_start(self):
@@ -3098,7 +3098,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('PRD', self.defs)
 
     def test_PRG_1444_start(self):
-        self.assertEqual(self.picks.get('PRG'), ('PRG', 'Grand Dictatorship of Paraguay'))
+        self.assertEqual(self.picks.get('PRG'), ('formable_PRG', 'Grand Dictatorship of Paraguay'))
         self.assertIn('PRG', self.defs)
 
     def test_PRK_1444_start(self):
@@ -3200,7 +3200,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('QTO', self.defs)
 
     def test_QUE_1444_start(self):
-        self.assertEqual(self.picks.get("QUE"), ('QUE', 'Grand Republic of Quebec'))
+        self.assertEqual(self.picks.get("QUE"), ('QUE_republic', 'Grand Republic of Quebec'))
         self.assertIn('QUE', self.defs)
 
     def test_QUI_1444_start(self):
@@ -3722,7 +3722,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('TEU', self.defs)
 
     def test_TEX_1444_start(self):
-        self.assertEqual(self.picks.get("TEX"), ('TEX', 'Grand Republic of Texas'))
+        self.assertEqual(self.picks.get("TEX"), ('formable_TEX', 'Grand Republic of Texas'))
         self.assertIn('TEX', self.defs)
 
     def test_TFL_1444_start(self):
@@ -4032,7 +4032,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('VAN', self.defs)
 
     def test_VNZ_1444_start(self):
-        self.assertEqual(self.picks.get('VNZ'), ('VNZ', 'Grand Dictatorship of Venezuela'))
+        self.assertEqual(self.picks.get('VNZ'), ('formable_VNZ', 'Grand Dictatorship of Venezuela'))
         self.assertIn('VNZ', self.defs)
 
     def test_VOC_1444_start(self):
@@ -4044,7 +4044,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('VOL', self.defs)
 
     def test_VRM_1444_start(self):
-        self.assertEqual(self.picks.get("VRM"), ('VRM', 'Grand Republic of Vermont'))
+        self.assertEqual(self.picks.get("VRM"), ('formable_VRM', 'Grand Republic of Vermont'))
         self.assertIn('VRM', self.defs)
 
     def test_VRN_1444_start(self):
@@ -4133,7 +4133,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('WRU', self.defs)
 
     def test_WSI_1444_start(self):
-        self.assertEqual(self.picks.get("WSI"), ('WSI', 'Commonwealth of West Indies'))
+        self.assertEqual(self.picks.get("WSI"), ('formable_WSI', 'Commonwealth of West Indies'))
         self.assertIn('WSI', self.defs)
 
     def test_WUR_1444_start(self):

@@ -67,32 +67,32 @@ MCM	rise_of_the_ottomans	MCM	Kingdom of Munster
 KOI	rise_of_the_ottomans	MNN	Kingdom of Mann
 LOI	rise_of_the_ottomans	LOI	Lordship of the Isles
 EIC	rise_of_the_ottomans	EIC	Trade Company of East India Company
-BRZ	rise_of_the_ottomans	BRZ	Kingdom of Brazil
+BRZ	rise_of_the_ottomans	formable_BRZ	Kingdom of Brazil
 CAN	rise_of_the_ottomans	CAN	Commonwealth of Canada
-CHL	rise_of_the_ottomans	CHL	Grand Republic of Chile
-COL	rise_of_the_ottomans	COL	Grand Republic of Colombia
-HAT	rise_of_the_ottomans	HAT	Kingdom of Haiti
-LAP	rise_of_the_ottomans	LAP	Grand Dictatorship of La Plata
-LOU	rise_of_the_ottomans	LOU	Grand Republic of Louisiana
+CHL	rise_of_the_ottomans	formable_CHL	Grand Republic of Chile
+COL	rise_of_the_ottomans	formable_COL	Grand Republic of Colombia
+HAT	rise_of_the_ottomans	HAT_kingdom	Kingdom of Haiti
+LAP	rise_of_the_ottomans	formable_LAP	Grand Dictatorship of La Plata
+LOU	rise_of_the_ottomans	formable_LOU	Grand Republic of Louisiana
 MEX	rise_of_the_ottomans	MEX	Grand Republic of Mexico
-PEU	rise_of_the_ottomans	PEU	Grand Republic of Peru
-PRG	rise_of_the_ottomans	PRG	Grand Dictatorship of Paraguay
-QUE	rise_of_the_ottomans	QUE	Grand Republic of Quebec
-CAM	rise_of_the_ottomans	CAM	Grand Republic of United Central America
+PEU	rise_of_the_ottomans	formable_PEU	Grand Republic of Peru
+PRG	rise_of_the_ottomans	formable_PRG	Grand Dictatorship of Paraguay
+QUE	rise_of_the_ottomans	QUE_republic	Grand Republic of Quebec
+CAM	rise_of_the_ottomans	formable_CAM	Grand Republic of United Central America
 USA	rise_of_the_ottomans	USA	United States of America
-VNZ	rise_of_the_ottomans	VNZ	Grand Dictatorship of Venezuela
-AUS	rise_of_the_ottomans	AUS	Commonwealth of Australia
-CAL	rise_of_the_ottomans	CAL	Grand Republic of California
-TEX	rise_of_the_ottomans	TEX	Grand Republic of Texas
-CSC	rise_of_the_ottomans	CSC	Commonwealth of Cascadia
-ALA	rise_of_the_ottomans	ALA	Grand Republic of Alaska
-NZL	rise_of_the_ottomans	NZL	Commonwealth of New Zealand
-ILI	rise_of_the_ottomans	ILI	Grand Republic of Illinois
-FLO	rise_of_the_ottomans	FLO	Grand Republic of Florida
-VRM	rise_of_the_ottomans	VRM	Grand Republic of Vermont
+VNZ	rise_of_the_ottomans	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	rise_of_the_ottomans	formable_AUS	Commonwealth of Australia
+CAL	rise_of_the_ottomans	formable_CAL	Grand Republic of California
+TEX	rise_of_the_ottomans	formable_TEX	Grand Republic of Texas
+CSC	rise_of_the_ottomans	formable_CSC	Commonwealth of Cascadia
+ALA	rise_of_the_ottomans	formable_ALA	Grand Republic of Alaska
+NZL	rise_of_the_ottomans	formable_NZL	Commonwealth of New Zealand
+ILI	rise_of_the_ottomans	formable_ILI	Grand Republic of Illinois
+FLO	rise_of_the_ottomans	formable_FLO	Grand Republic of Florida
+VRM	rise_of_the_ottomans	formable_VRM	Grand Republic of Vermont
 SNA	rise_of_the_ottomans	SNA	Grand Republic of Sonora
-WSI	rise_of_the_ottomans	WSI	Commonwealth of West Indies
-CUB	rise_of_the_ottomans	CUB	Grand Republic of Cuba
+WSI	rise_of_the_ottomans	formable_WSI	Commonwealth of West Indies
+CUB	rise_of_the_ottomans	formable_CUB	Grand Republic of Cuba
 DNZ	rise_of_the_ottomans	DZG	Republic of Danzig
 KRA	rise_of_the_ottomans	KRA	Kingdom of Krakow
 LIT	rise_of_the_ottomans	LIT	Grand Duchy of Lithuania
@@ -1098,32 +1098,32 @@ MCM	fall_of_byzantium	MCM	Kingdom of Munster
 KOI	fall_of_byzantium	MNN	Kingdom of Mann
 LOI	fall_of_byzantium	LOI	Lordship of the Isles
 EIC	fall_of_byzantium	EIC	Trade Company of East India Company
-BRZ	fall_of_byzantium	BRZ	Kingdom of Brazil
+BRZ	fall_of_byzantium	formable_BRZ	Kingdom of Brazil
 CAN	fall_of_byzantium	CAN	Commonwealth of Canada
-CHL	fall_of_byzantium	CHL	Grand Republic of Chile
-COL	fall_of_byzantium	COL	Grand Republic of Colombia
-HAT	fall_of_byzantium	HAT	Kingdom of Haiti
-LAP	fall_of_byzantium	LAP	Grand Dictatorship of La Plata
-LOU	fall_of_byzantium	LOU	Grand Republic of Louisiana
+CHL	fall_of_byzantium	formable_CHL	Grand Republic of Chile
+COL	fall_of_byzantium	formable_COL	Grand Republic of Colombia
+HAT	fall_of_byzantium	HAT_kingdom	Kingdom of Haiti
+LAP	fall_of_byzantium	formable_LAP	Grand Dictatorship of La Plata
+LOU	fall_of_byzantium	formable_LOU	Grand Republic of Louisiana
 MEX	fall_of_byzantium	MEX	Grand Republic of Mexico
-PEU	fall_of_byzantium	PEU	Grand Republic of Peru
-PRG	fall_of_byzantium	PRG	Grand Dictatorship of Paraguay
-QUE	fall_of_byzantium	QUE	Grand Republic of Quebec
-CAM	fall_of_byzantium	CAM	Grand Republic of United Central America
+PEU	fall_of_byzantium	formable_PEU	Grand Republic of Peru
+PRG	fall_of_byzantium	formable_PRG	Grand Dictatorship of Paraguay
+QUE	fall_of_byzantium	QUE_republic	Grand Republic of Quebec
+CAM	fall_of_byzantium	formable_CAM	Grand Republic of United Central America
 USA	fall_of_byzantium	USA	United States of America
-VNZ	fall_of_byzantium	VNZ	Grand Dictatorship of Venezuela
-AUS	fall_of_byzantium	AUS	Commonwealth of Australia
-CAL	fall_of_byzantium	CAL	Grand Republic of California
-TEX	fall_of_byzantium	TEX	Grand Republic of Texas
-CSC	fall_of_byzantium	CSC	Commonwealth of Cascadia
-ALA	fall_of_byzantium	ALA	Grand Republic of Alaska
-NZL	fall_of_byzantium	NZL	Commonwealth of New Zealand
-ILI	fall_of_byzantium	ILI	Grand Republic of Illinois
-FLO	fall_of_byzantium	FLO	Grand Republic of Florida
-VRM	fall_of_byzantium	VRM	Grand Republic of Vermont
+VNZ	fall_of_byzantium	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	fall_of_byzantium	formable_AUS	Commonwealth of Australia
+CAL	fall_of_byzantium	formable_CAL	Grand Republic of California
+TEX	fall_of_byzantium	formable_TEX	Grand Republic of Texas
+CSC	fall_of_byzantium	formable_CSC	Commonwealth of Cascadia
+ALA	fall_of_byzantium	formable_ALA	Grand Republic of Alaska
+NZL	fall_of_byzantium	formable_NZL	Commonwealth of New Zealand
+ILI	fall_of_byzantium	formable_ILI	Grand Republic of Illinois
+FLO	fall_of_byzantium	formable_FLO	Grand Republic of Florida
+VRM	fall_of_byzantium	formable_VRM	Grand Republic of Vermont
 SNA	fall_of_byzantium	SNA	Grand Republic of Sonora
-WSI	fall_of_byzantium	WSI	Commonwealth of West Indies
-CUB	fall_of_byzantium	CUB	Grand Republic of Cuba
+WSI	fall_of_byzantium	formable_WSI	Commonwealth of West Indies
+CUB	fall_of_byzantium	formable_CUB	Grand Republic of Cuba
 DNZ	fall_of_byzantium	DZG	Republic of Danzig
 KRA	fall_of_byzantium	KRA	Kingdom of Krakow
 LIT	fall_of_byzantium	LIT	Grand Duchy of Lithuania
@@ -2129,32 +2129,32 @@ MCM	a_new_world	MCM	Kingdom of Munster
 KOI	a_new_world	MNN	Kingdom of Mann
 LOI	a_new_world	LOI	Lordship of the Isles
 EIC	a_new_world	EIC	Trade Company of East India Company
-BRZ	a_new_world	BRZ	Kingdom of Brazil
+BRZ	a_new_world	formable_BRZ	Kingdom of Brazil
 CAN	a_new_world	CAN	Commonwealth of Canada
-CHL	a_new_world	CHL	Grand Republic of Chile
-COL	a_new_world	COL	Grand Republic of Colombia
-HAT	a_new_world	HAT	Kingdom of Haiti
-LAP	a_new_world	LAP	Grand Dictatorship of La Plata
-LOU	a_new_world	LOU	Grand Republic of Louisiana
+CHL	a_new_world	formable_CHL	Grand Republic of Chile
+COL	a_new_world	formable_COL	Grand Republic of Colombia
+HAT	a_new_world	HAT_kingdom	Kingdom of Haiti
+LAP	a_new_world	formable_LAP	Grand Dictatorship of La Plata
+LOU	a_new_world	formable_LOU	Grand Republic of Louisiana
 MEX	a_new_world	MEX	Grand Republic of Mexico
-PEU	a_new_world	PEU	Grand Republic of Peru
-PRG	a_new_world	PRG	Grand Dictatorship of Paraguay
-QUE	a_new_world	QUE	Grand Republic of Quebec
-CAM	a_new_world	CAM	Grand Republic of United Central America
+PEU	a_new_world	formable_PEU	Grand Republic of Peru
+PRG	a_new_world	formable_PRG	Grand Dictatorship of Paraguay
+QUE	a_new_world	QUE_republic	Grand Republic of Quebec
+CAM	a_new_world	formable_CAM	Grand Republic of United Central America
 USA	a_new_world	USA	United States of America
-VNZ	a_new_world	VNZ	Grand Dictatorship of Venezuela
-AUS	a_new_world	AUS	Commonwealth of Australia
-CAL	a_new_world	CAL	Grand Republic of California
-TEX	a_new_world	TEX	Grand Republic of Texas
-CSC	a_new_world	CSC	Commonwealth of Cascadia
-ALA	a_new_world	ALA	Grand Republic of Alaska
-NZL	a_new_world	NZL	Commonwealth of New Zealand
-ILI	a_new_world	ILI	Grand Republic of Illinois
-FLO	a_new_world	FLO	Grand Republic of Florida
-VRM	a_new_world	VRM	Grand Republic of Vermont
+VNZ	a_new_world	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	a_new_world	formable_AUS	Commonwealth of Australia
+CAL	a_new_world	formable_CAL	Grand Republic of California
+TEX	a_new_world	formable_TEX	Grand Republic of Texas
+CSC	a_new_world	formable_CSC	Commonwealth of Cascadia
+ALA	a_new_world	formable_ALA	Grand Republic of Alaska
+NZL	a_new_world	formable_NZL	Commonwealth of New Zealand
+ILI	a_new_world	formable_ILI	Grand Republic of Illinois
+FLO	a_new_world	formable_FLO	Grand Republic of Florida
+VRM	a_new_world	formable_VRM	Grand Republic of Vermont
 SNA	a_new_world	SNA	Grand Republic of Sonora
-WSI	a_new_world	WSI	Commonwealth of West Indies
-CUB	a_new_world	CUB	Grand Republic of Cuba
+WSI	a_new_world	formable_WSI	Commonwealth of West Indies
+CUB	a_new_world	formable_CUB	Grand Republic of Cuba
 DNZ	a_new_world	DZG	Republic of Danzig
 KRA	a_new_world	KRA	Kingdom of Krakow
 LIT	a_new_world	LIT	Grand Duchy of Lithuania
@@ -3160,32 +3160,32 @@ MCM	league_of_cambrai	MCM	Kingdom of Munster
 KOI	league_of_cambrai	MNN	Kingdom of Mann
 LOI	league_of_cambrai	LOI	Lordship of the Isles
 EIC	league_of_cambrai	EIC	Trade Company of East India Company
-BRZ	league_of_cambrai	BRZ	Kingdom of Brazil
+BRZ	league_of_cambrai	formable_BRZ	Kingdom of Brazil
 CAN	league_of_cambrai	CAN	Commonwealth of Canada
-CHL	league_of_cambrai	CHL	Grand Republic of Chile
-COL	league_of_cambrai	COL	Grand Republic of Colombia
-HAT	league_of_cambrai	HAT	Kingdom of Haiti
-LAP	league_of_cambrai	LAP	Grand Dictatorship of La Plata
-LOU	league_of_cambrai	LOU	Grand Republic of Louisiana
+CHL	league_of_cambrai	formable_CHL	Grand Republic of Chile
+COL	league_of_cambrai	formable_COL	Grand Republic of Colombia
+HAT	league_of_cambrai	HAT_kingdom	Kingdom of Haiti
+LAP	league_of_cambrai	formable_LAP	Grand Dictatorship of La Plata
+LOU	league_of_cambrai	formable_LOU	Grand Republic of Louisiana
 MEX	league_of_cambrai	MEX	Grand Republic of Mexico
-PEU	league_of_cambrai	PEU	Grand Republic of Peru
-PRG	league_of_cambrai	PRG	Grand Dictatorship of Paraguay
-QUE	league_of_cambrai	QUE	Grand Republic of Quebec
-CAM	league_of_cambrai	CAM	Grand Republic of United Central America
+PEU	league_of_cambrai	formable_PEU	Grand Republic of Peru
+PRG	league_of_cambrai	formable_PRG	Grand Dictatorship of Paraguay
+QUE	league_of_cambrai	QUE_republic	Grand Republic of Quebec
+CAM	league_of_cambrai	formable_CAM	Grand Republic of United Central America
 USA	league_of_cambrai	USA	United States of America
-VNZ	league_of_cambrai	VNZ	Grand Dictatorship of Venezuela
-AUS	league_of_cambrai	AUS	Commonwealth of Australia
-CAL	league_of_cambrai	CAL	Grand Republic of California
-TEX	league_of_cambrai	TEX	Grand Republic of Texas
-CSC	league_of_cambrai	CSC	Commonwealth of Cascadia
-ALA	league_of_cambrai	ALA	Grand Republic of Alaska
-NZL	league_of_cambrai	NZL	Commonwealth of New Zealand
-ILI	league_of_cambrai	ILI	Grand Republic of Illinois
-FLO	league_of_cambrai	FLO	Grand Republic of Florida
-VRM	league_of_cambrai	VRM	Grand Republic of Vermont
+VNZ	league_of_cambrai	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	league_of_cambrai	formable_AUS	Commonwealth of Australia
+CAL	league_of_cambrai	formable_CAL	Grand Republic of California
+TEX	league_of_cambrai	formable_TEX	Grand Republic of Texas
+CSC	league_of_cambrai	formable_CSC	Commonwealth of Cascadia
+ALA	league_of_cambrai	formable_ALA	Grand Republic of Alaska
+NZL	league_of_cambrai	formable_NZL	Commonwealth of New Zealand
+ILI	league_of_cambrai	formable_ILI	Grand Republic of Illinois
+FLO	league_of_cambrai	formable_FLO	Grand Republic of Florida
+VRM	league_of_cambrai	formable_VRM	Grand Republic of Vermont
 SNA	league_of_cambrai	SNA	Grand Republic of Sonora
-WSI	league_of_cambrai	WSI	Commonwealth of West Indies
-CUB	league_of_cambrai	CUB	Grand Republic of Cuba
+WSI	league_of_cambrai	formable_WSI	Commonwealth of West Indies
+CUB	league_of_cambrai	formable_CUB	Grand Republic of Cuba
 DNZ	league_of_cambrai	DZG	Republic of Danzig
 KRA	league_of_cambrai	KRA	Kingdom of Krakow
 LIT	league_of_cambrai	LIT	Grand Duchy of Lithuania
@@ -4191,32 +4191,32 @@ MCM	eighty_years_war	MCM	Kingdom of Munster
 KOI	eighty_years_war	MNN	Kingdom of Mann
 LOI	eighty_years_war	LOI	Lordship of the Isles
 EIC	eighty_years_war	EIC	Trade Company of East India Company
-BRZ	eighty_years_war	BRZ	Kingdom of Brazil
+BRZ	eighty_years_war	formable_BRZ	Kingdom of Brazil
 CAN	eighty_years_war	CAN	Commonwealth of Canada
-CHL	eighty_years_war	CHL	Grand Republic of Chile
-COL	eighty_years_war	COL	Grand Republic of Colombia
-HAT	eighty_years_war	HAT	Kingdom of Haiti
-LAP	eighty_years_war	LAP	Grand Dictatorship of La Plata
-LOU	eighty_years_war	LOU	Grand Republic of Louisiana
+CHL	eighty_years_war	formable_CHL	Grand Republic of Chile
+COL	eighty_years_war	formable_COL	Grand Republic of Colombia
+HAT	eighty_years_war	HAT_kingdom	Kingdom of Haiti
+LAP	eighty_years_war	formable_LAP	Grand Dictatorship of La Plata
+LOU	eighty_years_war	formable_LOU	Grand Republic of Louisiana
 MEX	eighty_years_war	MEX	Grand Republic of Mexico
-PEU	eighty_years_war	PEU	Grand Republic of Peru
-PRG	eighty_years_war	PRG	Grand Dictatorship of Paraguay
-QUE	eighty_years_war	QUE	Grand Republic of Quebec
-CAM	eighty_years_war	CAM	Grand Republic of United Central America
+PEU	eighty_years_war	formable_PEU	Grand Republic of Peru
+PRG	eighty_years_war	formable_PRG	Grand Dictatorship of Paraguay
+QUE	eighty_years_war	QUE_republic	Grand Republic of Quebec
+CAM	eighty_years_war	formable_CAM	Grand Republic of United Central America
 USA	eighty_years_war	USA	United States of America
-VNZ	eighty_years_war	VNZ	Grand Dictatorship of Venezuela
-AUS	eighty_years_war	AUS	Commonwealth of Australia
-CAL	eighty_years_war	CAL	Grand Republic of California
-TEX	eighty_years_war	TEX	Grand Republic of Texas
-CSC	eighty_years_war	CSC	Commonwealth of Cascadia
-ALA	eighty_years_war	ALA	Grand Republic of Alaska
-NZL	eighty_years_war	NZL	Commonwealth of New Zealand
-ILI	eighty_years_war	ILI	Grand Republic of Illinois
-FLO	eighty_years_war	FLO	Grand Republic of Florida
-VRM	eighty_years_war	VRM	Grand Republic of Vermont
+VNZ	eighty_years_war	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	eighty_years_war	formable_AUS	Commonwealth of Australia
+CAL	eighty_years_war	formable_CAL	Grand Republic of California
+TEX	eighty_years_war	formable_TEX	Grand Republic of Texas
+CSC	eighty_years_war	formable_CSC	Commonwealth of Cascadia
+ALA	eighty_years_war	formable_ALA	Grand Republic of Alaska
+NZL	eighty_years_war	formable_NZL	Commonwealth of New Zealand
+ILI	eighty_years_war	formable_ILI	Grand Republic of Illinois
+FLO	eighty_years_war	formable_FLO	Grand Republic of Florida
+VRM	eighty_years_war	formable_VRM	Grand Republic of Vermont
 SNA	eighty_years_war	SNA	Grand Republic of Sonora
-WSI	eighty_years_war	WSI	Commonwealth of West Indies
-CUB	eighty_years_war	CUB	Grand Republic of Cuba
+WSI	eighty_years_war	formable_WSI	Commonwealth of West Indies
+CUB	eighty_years_war	formable_CUB	Grand Republic of Cuba
 DNZ	eighty_years_war	DZG	Republic of Danzig
 KRA	eighty_years_war	KRA	Kingdom of Krakow
 LIT	eighty_years_war	LIT	Princedom of Lithuania
@@ -5222,32 +5222,32 @@ MCM	thirty_years_war	MCM	Kingdom of Munster
 KOI	thirty_years_war	MNN	Kingdom of Mann
 LOI	thirty_years_war	LOI	Lordship of the Isles
 EIC	thirty_years_war	EIC	Trade Company of East India Company
-BRZ	thirty_years_war	BRZ	Kingdom of Brazil
+BRZ	thirty_years_war	formable_BRZ	Kingdom of Brazil
 CAN	thirty_years_war	CAN	Commonwealth of Canada
-CHL	thirty_years_war	CHL	Grand Republic of Chile
-COL	thirty_years_war	COL	Grand Republic of Colombia
-HAT	thirty_years_war	HAT	Kingdom of Haiti
-LAP	thirty_years_war	LAP	Grand Dictatorship of La Plata
-LOU	thirty_years_war	LOU	Grand Republic of Louisiana
+CHL	thirty_years_war	formable_CHL	Grand Republic of Chile
+COL	thirty_years_war	formable_COL	Grand Republic of Colombia
+HAT	thirty_years_war	HAT_kingdom	Kingdom of Haiti
+LAP	thirty_years_war	formable_LAP	Grand Dictatorship of La Plata
+LOU	thirty_years_war	formable_LOU	Grand Republic of Louisiana
 MEX	thirty_years_war	MEX	Grand Republic of Mexico
-PEU	thirty_years_war	PEU	Grand Republic of Peru
-PRG	thirty_years_war	PRG	Grand Dictatorship of Paraguay
-QUE	thirty_years_war	QUE	Grand Republic of Quebec
-CAM	thirty_years_war	CAM	Grand Republic of United Central America
+PEU	thirty_years_war	formable_PEU	Grand Republic of Peru
+PRG	thirty_years_war	formable_PRG	Grand Dictatorship of Paraguay
+QUE	thirty_years_war	QUE_republic	Grand Republic of Quebec
+CAM	thirty_years_war	formable_CAM	Grand Republic of United Central America
 USA	thirty_years_war	USA	United States of America
-VNZ	thirty_years_war	VNZ	Grand Dictatorship of Venezuela
-AUS	thirty_years_war	AUS	Commonwealth of Australia
-CAL	thirty_years_war	CAL	Grand Republic of California
-TEX	thirty_years_war	TEX	Grand Republic of Texas
-CSC	thirty_years_war	CSC	Commonwealth of Cascadia
-ALA	thirty_years_war	ALA	Grand Republic of Alaska
-NZL	thirty_years_war	NZL	Commonwealth of New Zealand
-ILI	thirty_years_war	ILI	Grand Republic of Illinois
-FLO	thirty_years_war	FLO	Grand Republic of Florida
-VRM	thirty_years_war	VRM	Grand Republic of Vermont
+VNZ	thirty_years_war	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	thirty_years_war	formable_AUS	Commonwealth of Australia
+CAL	thirty_years_war	formable_CAL	Grand Republic of California
+TEX	thirty_years_war	formable_TEX	Grand Republic of Texas
+CSC	thirty_years_war	formable_CSC	Commonwealth of Cascadia
+ALA	thirty_years_war	formable_ALA	Grand Republic of Alaska
+NZL	thirty_years_war	formable_NZL	Commonwealth of New Zealand
+ILI	thirty_years_war	formable_ILI	Grand Republic of Illinois
+FLO	thirty_years_war	formable_FLO	Grand Republic of Florida
+VRM	thirty_years_war	formable_VRM	Grand Republic of Vermont
 SNA	thirty_years_war	SNA	Grand Republic of Sonora
-WSI	thirty_years_war	WSI	Commonwealth of West Indies
-CUB	thirty_years_war	CUB	Grand Republic of Cuba
+WSI	thirty_years_war	formable_WSI	Commonwealth of West Indies
+CUB	thirty_years_war	formable_CUB	Grand Republic of Cuba
 DNZ	thirty_years_war	DZG	Republic of Danzig
 KRA	thirty_years_war	KRA	Kingdom of Krakow
 LIT	thirty_years_war	LIT	Princedom of Lithuania
@@ -6253,32 +6253,32 @@ MCM	spanish_succession	MCM	Kingdom of Munster
 KOI	spanish_succession	MNN	Kingdom of Mann
 LOI	spanish_succession	LOI	Lordship of the Isles
 EIC	spanish_succession	EIC	Trade Company of East India Company
-BRZ	spanish_succession	BRZ	Kingdom of Brazil
+BRZ	spanish_succession	formable_BRZ	Kingdom of Brazil
 CAN	spanish_succession	CAN	Commonwealth of Canada
-CHL	spanish_succession	CHL	Grand Republic of Chile
-COL	spanish_succession	COL	Grand Republic of Colombia
-HAT	spanish_succession	HAT	Kingdom of Haiti
-LAP	spanish_succession	LAP	Grand Dictatorship of La Plata
-LOU	spanish_succession	LOU	Grand Republic of Louisiana
+CHL	spanish_succession	formable_CHL	Grand Republic of Chile
+COL	spanish_succession	formable_COL	Grand Republic of Colombia
+HAT	spanish_succession	HAT_kingdom	Kingdom of Haiti
+LAP	spanish_succession	formable_LAP	Grand Dictatorship of La Plata
+LOU	spanish_succession	formable_LOU	Grand Republic of Louisiana
 MEX	spanish_succession	MEX	Grand Republic of Mexico
-PEU	spanish_succession	PEU	Grand Republic of Peru
-PRG	spanish_succession	PRG	Grand Dictatorship of Paraguay
-QUE	spanish_succession	QUE	Grand Republic of Quebec
-CAM	spanish_succession	CAM	Grand Republic of United Central America
+PEU	spanish_succession	formable_PEU	Grand Republic of Peru
+PRG	spanish_succession	formable_PRG	Grand Dictatorship of Paraguay
+QUE	spanish_succession	QUE_republic	Grand Republic of Quebec
+CAM	spanish_succession	formable_CAM	Grand Republic of United Central America
 USA	spanish_succession	USA	United States of America
-VNZ	spanish_succession	VNZ	Grand Dictatorship of Venezuela
-AUS	spanish_succession	AUS	Commonwealth of Australia
-CAL	spanish_succession	CAL	Grand Republic of California
-TEX	spanish_succession	TEX	Grand Republic of Texas
-CSC	spanish_succession	CSC	Commonwealth of Cascadia
-ALA	spanish_succession	ALA	Grand Republic of Alaska
-NZL	spanish_succession	NZL	Commonwealth of New Zealand
-ILI	spanish_succession	ILI	Grand Republic of Illinois
-FLO	spanish_succession	FLO	Grand Republic of Florida
-VRM	spanish_succession	VRM	Grand Republic of Vermont
+VNZ	spanish_succession	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	spanish_succession	formable_AUS	Commonwealth of Australia
+CAL	spanish_succession	formable_CAL	Grand Republic of California
+TEX	spanish_succession	formable_TEX	Grand Republic of Texas
+CSC	spanish_succession	formable_CSC	Commonwealth of Cascadia
+ALA	spanish_succession	formable_ALA	Grand Republic of Alaska
+NZL	spanish_succession	formable_NZL	Commonwealth of New Zealand
+ILI	spanish_succession	formable_ILI	Grand Republic of Illinois
+FLO	spanish_succession	formable_FLO	Grand Republic of Florida
+VRM	spanish_succession	formable_VRM	Grand Republic of Vermont
 SNA	spanish_succession	SNA	Grand Republic of Sonora
-WSI	spanish_succession	WSI	Commonwealth of West Indies
-CUB	spanish_succession	CUB	Grand Republic of Cuba
+WSI	spanish_succession	formable_WSI	Commonwealth of West Indies
+CUB	spanish_succession	formable_CUB	Grand Republic of Cuba
 DNZ	spanish_succession	DZG	Republic of Danzig
 KRA	spanish_succession	KRA	Kingdom of Krakow
 LIT	spanish_succession	LIT	Princedom of Lithuania
@@ -7284,32 +7284,32 @@ MCM	quadruple_alliance	MCM	Kingdom of Munster
 KOI	quadruple_alliance	MNN	Kingdom of Mann
 LOI	quadruple_alliance	LOI	Lordship of the Isles
 EIC	quadruple_alliance	EIC	Trade Company of East India Company
-BRZ	quadruple_alliance	BRZ	Kingdom of Brazil
+BRZ	quadruple_alliance	formable_BRZ	Kingdom of Brazil
 CAN	quadruple_alliance	CAN	Commonwealth of Canada
-CHL	quadruple_alliance	CHL	Grand Republic of Chile
-COL	quadruple_alliance	COL	Grand Republic of Colombia
-HAT	quadruple_alliance	HAT	Kingdom of Haiti
-LAP	quadruple_alliance	LAP	Grand Dictatorship of La Plata
-LOU	quadruple_alliance	LOU	Grand Republic of Louisiana
+CHL	quadruple_alliance	formable_CHL	Grand Republic of Chile
+COL	quadruple_alliance	formable_COL	Grand Republic of Colombia
+HAT	quadruple_alliance	HAT_kingdom	Kingdom of Haiti
+LAP	quadruple_alliance	formable_LAP	Grand Dictatorship of La Plata
+LOU	quadruple_alliance	formable_LOU	Grand Republic of Louisiana
 MEX	quadruple_alliance	MEX	Grand Republic of Mexico
-PEU	quadruple_alliance	PEU	Grand Republic of Peru
-PRG	quadruple_alliance	PRG	Grand Dictatorship of Paraguay
-QUE	quadruple_alliance	QUE	Grand Republic of Quebec
-CAM	quadruple_alliance	CAM	Grand Republic of United Central America
+PEU	quadruple_alliance	formable_PEU	Grand Republic of Peru
+PRG	quadruple_alliance	formable_PRG	Grand Dictatorship of Paraguay
+QUE	quadruple_alliance	QUE_republic	Grand Republic of Quebec
+CAM	quadruple_alliance	formable_CAM	Grand Republic of United Central America
 USA	quadruple_alliance	USA	United States of America
-VNZ	quadruple_alliance	VNZ	Grand Dictatorship of Venezuela
-AUS	quadruple_alliance	AUS	Commonwealth of Australia
-CAL	quadruple_alliance	CAL	Grand Republic of California
-TEX	quadruple_alliance	TEX	Grand Republic of Texas
-CSC	quadruple_alliance	CSC	Commonwealth of Cascadia
-ALA	quadruple_alliance	ALA	Grand Republic of Alaska
-NZL	quadruple_alliance	NZL	Commonwealth of New Zealand
-ILI	quadruple_alliance	ILI	Grand Republic of Illinois
-FLO	quadruple_alliance	FLO	Grand Republic of Florida
-VRM	quadruple_alliance	VRM	Grand Republic of Vermont
+VNZ	quadruple_alliance	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	quadruple_alliance	formable_AUS	Commonwealth of Australia
+CAL	quadruple_alliance	formable_CAL	Grand Republic of California
+TEX	quadruple_alliance	formable_TEX	Grand Republic of Texas
+CSC	quadruple_alliance	formable_CSC	Commonwealth of Cascadia
+ALA	quadruple_alliance	formable_ALA	Grand Republic of Alaska
+NZL	quadruple_alliance	formable_NZL	Commonwealth of New Zealand
+ILI	quadruple_alliance	formable_ILI	Grand Republic of Illinois
+FLO	quadruple_alliance	formable_FLO	Grand Republic of Florida
+VRM	quadruple_alliance	formable_VRM	Grand Republic of Vermont
 SNA	quadruple_alliance	SNA	Grand Republic of Sonora
-WSI	quadruple_alliance	WSI	Commonwealth of West Indies
-CUB	quadruple_alliance	CUB	Grand Republic of Cuba
+WSI	quadruple_alliance	formable_WSI	Commonwealth of West Indies
+CUB	quadruple_alliance	formable_CUB	Grand Republic of Cuba
 DNZ	quadruple_alliance	DZG	Republic of Danzig
 KRA	quadruple_alliance	KRA	Kingdom of Krakow
 LIT	quadruple_alliance	LIT	Princedom of Lithuania
@@ -8315,32 +8315,32 @@ MCM	seven_years_war	MCM	Kingdom of Munster
 KOI	seven_years_war	MNN	Kingdom of Mann
 LOI	seven_years_war	LOI	Lordship of the Isles
 EIC	seven_years_war	EIC	Trade Company of East India Company
-BRZ	seven_years_war	BRZ	Kingdom of Brazil
+BRZ	seven_years_war	formable_BRZ	Kingdom of Brazil
 CAN	seven_years_war	CAN	Commonwealth of Canada
-CHL	seven_years_war	CHL	Grand Republic of Chile
-COL	seven_years_war	COL	Grand Republic of Colombia
-HAT	seven_years_war	HAT	Kingdom of Haiti
-LAP	seven_years_war	LAP	Grand Dictatorship of La Plata
-LOU	seven_years_war	LOU	Grand Republic of Louisiana
+CHL	seven_years_war	formable_CHL	Grand Republic of Chile
+COL	seven_years_war	formable_COL	Grand Republic of Colombia
+HAT	seven_years_war	HAT_kingdom	Kingdom of Haiti
+LAP	seven_years_war	formable_LAP	Grand Dictatorship of La Plata
+LOU	seven_years_war	formable_LOU	Grand Republic of Louisiana
 MEX	seven_years_war	MEX	Grand Republic of Mexico
-PEU	seven_years_war	PEU	Grand Republic of Peru
-PRG	seven_years_war	PRG	Grand Dictatorship of Paraguay
-QUE	seven_years_war	QUE	Grand Republic of Quebec
-CAM	seven_years_war	CAM	Grand Republic of United Central America
+PEU	seven_years_war	formable_PEU	Grand Republic of Peru
+PRG	seven_years_war	formable_PRG	Grand Dictatorship of Paraguay
+QUE	seven_years_war	QUE_republic	Grand Republic of Quebec
+CAM	seven_years_war	formable_CAM	Grand Republic of United Central America
 USA	seven_years_war	USA	United States of America
-VNZ	seven_years_war	VNZ	Grand Dictatorship of Venezuela
-AUS	seven_years_war	AUS	Commonwealth of Australia
-CAL	seven_years_war	CAL	Grand Republic of California
-TEX	seven_years_war	TEX	Grand Republic of Texas
-CSC	seven_years_war	CSC	Commonwealth of Cascadia
-ALA	seven_years_war	ALA	Grand Republic of Alaska
-NZL	seven_years_war	NZL	Commonwealth of New Zealand
-ILI	seven_years_war	ILI	Grand Republic of Illinois
-FLO	seven_years_war	FLO	Grand Republic of Florida
-VRM	seven_years_war	VRM	Grand Republic of Vermont
+VNZ	seven_years_war	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	seven_years_war	formable_AUS	Commonwealth of Australia
+CAL	seven_years_war	formable_CAL	Grand Republic of California
+TEX	seven_years_war	formable_TEX	Grand Republic of Texas
+CSC	seven_years_war	formable_CSC	Commonwealth of Cascadia
+ALA	seven_years_war	formable_ALA	Grand Republic of Alaska
+NZL	seven_years_war	formable_NZL	Commonwealth of New Zealand
+ILI	seven_years_war	formable_ILI	Grand Republic of Illinois
+FLO	seven_years_war	formable_FLO	Grand Republic of Florida
+VRM	seven_years_war	formable_VRM	Grand Republic of Vermont
 SNA	seven_years_war	SNA	Grand Republic of Sonora
-WSI	seven_years_war	WSI	Commonwealth of West Indies
-CUB	seven_years_war	CUB	Grand Republic of Cuba
+WSI	seven_years_war	formable_WSI	Commonwealth of West Indies
+CUB	seven_years_war	formable_CUB	Grand Republic of Cuba
 DNZ	seven_years_war	DZG	Republic of Danzig
 KRA	seven_years_war	KRA	Kingdom of Krakow
 LIT	seven_years_war	LIT	Princedom of Lithuania
@@ -9346,32 +9346,32 @@ MCM	american_independence	MCM	Kingdom of Munster
 KOI	american_independence	MNN	Kingdom of Mann
 LOI	american_independence	LOI	Lordship of the Isles
 EIC	american_independence	EIC	Trade Company of East India Company
-BRZ	american_independence	BRZ	Kingdom of Brazil
+BRZ	american_independence	formable_BRZ	Kingdom of Brazil
 CAN	american_independence	CAN	Commonwealth of Canada
-CHL	american_independence	CHL	Grand Republic of Chile
-COL	american_independence	COL	Grand Republic of Colombia
-HAT	american_independence	HAT	Kingdom of Haiti
-LAP	american_independence	LAP	Grand Dictatorship of La Plata
-LOU	american_independence	LOU	Grand Republic of Louisiana
+CHL	american_independence	formable_CHL	Grand Republic of Chile
+COL	american_independence	formable_COL	Grand Republic of Colombia
+HAT	american_independence	HAT_kingdom	Kingdom of Haiti
+LAP	american_independence	formable_LAP	Grand Dictatorship of La Plata
+LOU	american_independence	formable_LOU	Grand Republic of Louisiana
 MEX	american_independence	MEX	Grand Republic of Mexico
-PEU	american_independence	PEU	Grand Republic of Peru
-PRG	american_independence	PRG	Grand Dictatorship of Paraguay
-QUE	american_independence	QUE	Grand Republic of Quebec
-CAM	american_independence	CAM	Grand Republic of United Central America
+PEU	american_independence	formable_PEU	Grand Republic of Peru
+PRG	american_independence	formable_PRG	Grand Dictatorship of Paraguay
+QUE	american_independence	QUE_republic	Grand Republic of Quebec
+CAM	american_independence	formable_CAM	Grand Republic of United Central America
 USA	american_independence	USA_22	United States of America
-VNZ	american_independence	VNZ	Grand Dictatorship of Venezuela
-AUS	american_independence	AUS	Commonwealth of Australia
-CAL	american_independence	CAL	Grand Republic of California
-TEX	american_independence	TEX	Grand Republic of Texas
-CSC	american_independence	CSC	Commonwealth of Cascadia
-ALA	american_independence	ALA	Grand Republic of Alaska
-NZL	american_independence	NZL	Commonwealth of New Zealand
-ILI	american_independence	ILI	Grand Republic of Illinois
-FLO	american_independence	FLO	Grand Republic of Florida
-VRM	american_independence	VRM	Grand Republic of Vermont
+VNZ	american_independence	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	american_independence	formable_AUS	Commonwealth of Australia
+CAL	american_independence	formable_CAL	Grand Republic of California
+TEX	american_independence	formable_TEX	Grand Republic of Texas
+CSC	american_independence	formable_CSC	Commonwealth of Cascadia
+ALA	american_independence	formable_ALA	Grand Republic of Alaska
+NZL	american_independence	formable_NZL	Commonwealth of New Zealand
+ILI	american_independence	formable_ILI	Grand Republic of Illinois
+FLO	american_independence	formable_FLO	Grand Republic of Florida
+VRM	american_independence	formable_VRM	Grand Republic of Vermont
 SNA	american_independence	SNA	Grand Republic of Sonora
-WSI	american_independence	WSI	Commonwealth of West Indies
-CUB	american_independence	CUB	Grand Republic of Cuba
+WSI	american_independence	formable_WSI	Commonwealth of West Indies
+CUB	american_independence	formable_CUB	Grand Republic of Cuba
 DNZ	american_independence	DZG	Republic of Danzig
 KRA	american_independence	KRA	Kingdom of Krakow
 LIT	american_independence	LIT	Princedom of Lithuania
@@ -10377,32 +10377,32 @@ MCM	french_revolution	MCM	Kingdom of Munster
 KOI	french_revolution	MNN	Kingdom of Mann
 LOI	french_revolution	LOI	Lordship of the Isles
 EIC	french_revolution	EIC	Trade Company of East India Company
-BRZ	french_revolution	BRZ	Kingdom of Brazil
+BRZ	french_revolution	formable_BRZ	Kingdom of Brazil
 CAN	french_revolution	CAN	Commonwealth of Canada
-CHL	french_revolution	CHL	Grand Republic of Chile
-COL	french_revolution	COL	Grand Republic of Colombia
-HAT	french_revolution	HAT	Kingdom of Haiti
-LAP	french_revolution	LAP	Grand Dictatorship of La Plata
-LOU	french_revolution	LOU	Grand Republic of Louisiana
+CHL	french_revolution	formable_CHL	Grand Republic of Chile
+COL	french_revolution	formable_COL	Grand Republic of Colombia
+HAT	french_revolution	HAT_kingdom	Kingdom of Haiti
+LAP	french_revolution	formable_LAP	Grand Dictatorship of La Plata
+LOU	french_revolution	formable_LOU	Grand Republic of Louisiana
 MEX	french_revolution	MEX	Grand Republic of Mexico
-PEU	french_revolution	PEU	Grand Republic of Peru
-PRG	french_revolution	PRG	Grand Dictatorship of Paraguay
-QUE	french_revolution	QUE	Grand Republic of Quebec
-CAM	french_revolution	CAM	Grand Republic of United Central America
+PEU	french_revolution	formable_PEU	Grand Republic of Peru
+PRG	french_revolution	formable_PRG	Grand Dictatorship of Paraguay
+QUE	french_revolution	QUE_republic	Grand Republic of Quebec
+CAM	french_revolution	formable_CAM	Grand Republic of United Central America
 USA	french_revolution	USA_29	United States of America
-VNZ	french_revolution	VNZ	Grand Dictatorship of Venezuela
-AUS	french_revolution	AUS	Commonwealth of Australia
-CAL	french_revolution	CAL	Grand Republic of California
-TEX	french_revolution	TEX	Grand Republic of Texas
-CSC	french_revolution	CSC	Commonwealth of Cascadia
-ALA	french_revolution	ALA	Grand Republic of Alaska
-NZL	french_revolution	NZL	Commonwealth of New Zealand
-ILI	french_revolution	ILI	Grand Republic of Illinois
-FLO	french_revolution	FLO	Grand Republic of Florida
-VRM	french_revolution	VRM	Grand Republic of Vermont
+VNZ	french_revolution	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	french_revolution	formable_AUS	Commonwealth of Australia
+CAL	french_revolution	formable_CAL	Grand Republic of California
+TEX	french_revolution	formable_TEX	Grand Republic of Texas
+CSC	french_revolution	formable_CSC	Commonwealth of Cascadia
+ALA	french_revolution	formable_ALA	Grand Republic of Alaska
+NZL	french_revolution	formable_NZL	Commonwealth of New Zealand
+ILI	french_revolution	formable_ILI	Grand Republic of Illinois
+FLO	french_revolution	formable_FLO	Grand Republic of Florida
+VRM	french_revolution	formable_VRM	Grand Republic of Vermont
 SNA	french_revolution	SNA	Grand Republic of Sonora
-WSI	french_revolution	WSI	Commonwealth of West Indies
-CUB	french_revolution	CUB	Grand Republic of Cuba
+WSI	french_revolution	formable_WSI	Commonwealth of West Indies
+CUB	french_revolution	formable_CUB	Grand Republic of Cuba
 DNZ	french_revolution	DZG	Republic of Danzig
 KRA	french_revolution	KRA	Kingdom of Krakow
 LIT	french_revolution	LIT	Princedom of Lithuania
@@ -11408,32 +11408,32 @@ MCM	revolutionary_france	MCM	Kingdom of Munster
 KOI	revolutionary_france	MNN	Kingdom of Mann
 LOI	revolutionary_france	LOI	Lordship of the Isles
 EIC	revolutionary_france	EIC	Trade Company of East India Company
-BRZ	revolutionary_france	BRZ	Kingdom of Brazil
+BRZ	revolutionary_france	formable_BRZ	Kingdom of Brazil
 CAN	revolutionary_france	CAN	Commonwealth of Canada
-CHL	revolutionary_france	CHL	Grand Republic of Chile
-COL	revolutionary_france	COL	Grand Republic of Colombia
-HAT	revolutionary_france	HAT	Kingdom of Haiti
-LAP	revolutionary_france	LAP	Grand Dictatorship of La Plata
-LOU	revolutionary_france	LOU	Grand Republic of Louisiana
+CHL	revolutionary_france	formable_CHL	Grand Republic of Chile
+COL	revolutionary_france	formable_COL	Grand Republic of Colombia
+HAT	revolutionary_france	HAT_kingdom	Kingdom of Haiti
+LAP	revolutionary_france	formable_LAP	Grand Dictatorship of La Plata
+LOU	revolutionary_france	formable_LOU	Grand Republic of Louisiana
 MEX	revolutionary_france	MEX	Grand Republic of Mexico
-PEU	revolutionary_france	PEU	Grand Republic of Peru
-PRG	revolutionary_france	PRG	Grand Dictatorship of Paraguay
-QUE	revolutionary_france	QUE	Grand Republic of Quebec
-CAM	revolutionary_france	CAM	Grand Republic of United Central America
+PEU	revolutionary_france	formable_PEU	Grand Republic of Peru
+PRG	revolutionary_france	formable_PRG	Grand Dictatorship of Paraguay
+QUE	revolutionary_france	QUE_republic	Grand Republic of Quebec
+CAM	revolutionary_france	formable_CAM	Grand Republic of United Central America
 USA	revolutionary_france	USA_29	United States of America
-VNZ	revolutionary_france	VNZ	Grand Dictatorship of Venezuela
-AUS	revolutionary_france	AUS	Commonwealth of Australia
-CAL	revolutionary_france	CAL	Grand Republic of California
-TEX	revolutionary_france	TEX	Grand Republic of Texas
-CSC	revolutionary_france	CSC	Commonwealth of Cascadia
-ALA	revolutionary_france	ALA	Grand Republic of Alaska
-NZL	revolutionary_france	NZL	Commonwealth of New Zealand
-ILI	revolutionary_france	ILI	Grand Republic of Illinois
-FLO	revolutionary_france	FLO	Grand Republic of Florida
-VRM	revolutionary_france	VRM	Grand Republic of Vermont
+VNZ	revolutionary_france	formable_VNZ	Grand Dictatorship of Venezuela
+AUS	revolutionary_france	formable_AUS	Commonwealth of Australia
+CAL	revolutionary_france	formable_CAL	Grand Republic of California
+TEX	revolutionary_france	formable_TEX	Grand Republic of Texas
+CSC	revolutionary_france	formable_CSC	Commonwealth of Cascadia
+ALA	revolutionary_france	formable_ALA	Grand Republic of Alaska
+NZL	revolutionary_france	formable_NZL	Commonwealth of New Zealand
+ILI	revolutionary_france	formable_ILI	Grand Republic of Illinois
+FLO	revolutionary_france	formable_FLO	Grand Republic of Florida
+VRM	revolutionary_france	formable_VRM	Grand Republic of Vermont
 SNA	revolutionary_france	SNA	Grand Republic of Sonora
-WSI	revolutionary_france	WSI	Commonwealth of West Indies
-CUB	revolutionary_france	CUB	Grand Republic of Cuba
+WSI	revolutionary_france	formable_WSI	Commonwealth of West Indies
+CUB	revolutionary_france	formable_CUB	Grand Republic of Cuba
 DNZ	revolutionary_france	DZG	Republic of Danzig
 KRA	revolutionary_france	KRA	Kingdom of Krakow
 LIT	revolutionary_france	LIT	Princedom of Lithuania

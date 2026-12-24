@@ -1,4 +1,5 @@
 #include "names.h"
+#include "colony_flags.h"
 #include "font_vic18.h"
 #include "guard.h"
 #include "log.h"
@@ -34,6 +35,8 @@ bool NameResolver::evaluate(const TagObj& tag, const std::string& tagStr, void* 
     LiveRank rank(country);
     const void* entry = entries_.find(tagStr);
     if (!entry) entry = entries_.find("DynName_" + tagStr);
+    // Colonies share one entry: a historical name for those that broke away.
+    if (!entry && isColonyTag(tagStr)) entry = entries_.find("former_colony");
     const CString key = entry ? entries_.eval(entry, country) : CString();
 
     // Base names come from the shipped files, not from the engine: it returned

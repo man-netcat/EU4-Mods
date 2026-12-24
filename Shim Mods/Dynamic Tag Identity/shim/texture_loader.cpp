@@ -14,7 +14,8 @@ void* FlagResolver::getOrCreateCustomTexture(const std::string& fileKey, void* t
         logline("coa-compose: no texture handler for %s (retry later)", fileKey.c_str());
         return nullptr;
     }
-    const std::string rel = "gfx/flags/" + fileKey + ".tga";
+    const auto made = composed_.find(fileKey);
+    const std::string rel = made != composed_.end() ? made->second : "gfx/flags/" + fileKey + ".tga";
     int idx = textures_.addTexture(handler, CString(rel), true, true, false, false, false, true, false, 0);
     void* tex = nullptr;
     if (idx >= 0) {
