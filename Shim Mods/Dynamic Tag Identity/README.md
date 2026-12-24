@@ -210,8 +210,10 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - Countries made up while playing (colonies, client states, trade cities) and
   custom nations have no localisation; their name comes from the game's own name
   table ("Colony of New Spain"). A new colony is named after its overlord's
-  short name. A name you type is the short name: "Westphalia" becomes "Duchy of
-  Westphalia". A name already stored in a save stays as it is.
+  short name. The game stores only the short name, also when you type a title
+  or load an older save: "Duchy of Warsaw" is stored as "Warsaw" and gets its
+  title when it is shown. A title behind the name ("Batavian Republic") stays,
+  because the short name cannot be told from it.
 - Linux + EU4 v1.37.5.0 only. Addresses are hardcoded for that build.
 
 ## Files

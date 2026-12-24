@@ -185,6 +185,22 @@ void testColonyNames() {
     }
 }
 
+// Countries made up while playing are stored under their short name.
+void testShortNames() {
+    FakeCountry country("K00", 1);
+    Fixture f(country);
+    const std::pair<const char*, const char*> cases[] = {
+        {"Westphalia", "Westphalia"}, {"Duchy of Warsaw", "Warsaw"}, {"grand duchy of Warsaw", "Warsaw"},
+        {"Duchy of Duchy of Warsaw", "Warsaw"}, {"The Kingdom of Westphalia", "Westphalia"},
+        {"Confederation of the Rhine", "The Rhine"}, {"Revolutionary Republic of New Spain", "New Spain"},
+        {"Isle of Man", "Isle of Man"}, {"Duchy of", "Duchy of"}, {"Duchy of the", "Duchy of the"},
+        {"Grand of Warsaw", "Grand of Warsaw"}, {"Batavian Republic", "Batavian Republic"},
+        {"Thirteen Colonies", "Thirteen Colonies"}, {"The Caribbean", "The Caribbean"}, {"", ""}};
+    for (const auto& [typed, stored] : cases) CHECK_EQ_STR(f.ranks.shortName(typed), stored);
+    CHECK(!isMadeUp(0x01000000ull << 32 | 0x415246));
+    CHECK(isMadeUp(0x01020000ull << 32 | 0x30304b));
+}
+
 void testLiveRank() {
     FakeCountry country("FRA", 2);
     {

@@ -1,4 +1,5 @@
 #pragma once
+#include "blocks.h"
 #include "config.h"
 #include "engine_api.h"
 #include "locdb.h"
@@ -22,6 +23,8 @@ public:
     int virtualFlagRank(void* country, const std::string& tag, int eu4Rank);
     bool govNameIs(const CString& gn, const char* key);
     bool isExoticGovName(const CString& gn);
+    // See withoutTitle (blocks.h).
+    CString shortName(const CString& name);
 private:
     void ensureSetupLoaded();
     void ensureExoticLoaded();
@@ -38,5 +41,7 @@ private:
     bool exoticTried_ = false;
     std::mutex mu_;
     bool exoticMissingLogged_ = false;
+    TitleWords titleWords_;
+    bool titlesTried_ = false;
 };
 } // namespace dynname

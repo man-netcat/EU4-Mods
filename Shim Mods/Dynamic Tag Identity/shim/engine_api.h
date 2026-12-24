@@ -21,6 +21,7 @@ inline constexpr size_t VTABLE_GETOBJECTBYNAME_OFF = 0xc0;
 inline constexpr uintptr_t ADDR_GetAdjective     = 0xf54ab6; // CCountryTag::GetAdjective() const
 inline constexpr uintptr_t ADDR_DbGetName        = 0xf52b00; // CCountryDataBase::GetName(CCountryTag) const: the name table
 inline constexpr uintptr_t ADDR_DbGetAdjective   = 0xf53988; // CCountryDataBase::GetAdjective(CCountryTag) const
+inline constexpr uintptr_t ADDR_DbSetCountryName  = 0xf53a32; // CCountryDataBase::SetCountryName: stores every name in that table
 inline constexpr uintptr_t ADDR_GetColonialNationName = 0x11381d4; // NDynamicCountries::GetColonialNationName: a new colony's name and adjective
 inline constexpr uintptr_t ADDR_GetLocKey        = 0x112a298; // CCustomizableLocalisation::GetLocalisationKey(CEventScope&) const
 inline constexpr uintptr_t ADDR_ScopeCtor        = 0xd96534; // CEventScope::CEventScope(CCountryTag,int,int)
@@ -128,6 +129,10 @@ inline constexpr size_t OFF_SETUP_AS_VIEW        = 0x20;   // CFrontEndView insi
 inline constexpr size_t OFF_SETUP_DATE           = 0x2c8;  // CEU3Date shown in the lobby
 inline constexpr int FRONTEND_VIEW_LOBBY         = 3;
 
+// Colonies, client states, custom nations, ...: made up while playing. The
+// tag word's byte 6 is its CountryType, 0 for the countries of the files.
+inline bool isMadeUp(uint64_t tag) { return ((tag >> 48) & 0xff) != 0; }
+
 // A live CCountry's own tag (CCountryTag at OFF_COUNTRY_TAGWORD).
 inline TagObj tagOf(const void* country) {
     TagObj t;
@@ -144,6 +149,7 @@ using Fn_GetObjectByName = void* (*)(void*, const char*);
 using Fn_GetAdjective = const CString* (*)(const TagObj*);
 using Fn_DbGetText    = const CString* (*)(const void* db, uint64_t tag);
 using Fn_TagText      = CString (*)(const TagObj&);
+using Fn_DbSetCountryName = void (*)(void* db, uint64_t tag, const CString& name, bool renamed);
 using Fn_GetColonialNationName = void (*)(uint64_t, uint64_t, const void* province, CString& name, CString& adjective);
 using Fn_GetLocKey    = CString (*)(const void* entry, const void* scope);
 using Fn_PdxLocalize  = CString (*)(const char* key, const void* pairs, int);

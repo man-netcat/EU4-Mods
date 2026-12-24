@@ -89,6 +89,8 @@ name table) and never shows the bare tag. `hook_GetColonialNationName` makes
 "New [Root.GetName]" does not store "New Kingdom of England". Code that edits,
 stores or compares names (`NAME_STORING_CODE`: the customise-subject window, the
 nation designer, ...) gets the game's own text for the same reason.
+`hook_SetCountryName`, where the game stores all these names, takes a title out
+(`withoutTitle`, words from the generated `tools/title_words.txt`).
 
 ## State, locking, loading
 

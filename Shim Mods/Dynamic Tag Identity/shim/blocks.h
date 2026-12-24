@@ -1,5 +1,6 @@
 #pragma once
 #include "types.h"
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -20,6 +21,14 @@ TitleBlocks composeTitle(const std::string& prefix, bool grade, const std::strin
 
 // A plural name of the title's own noun ("Thirteen Colonies", a Colony).
 bool repeatsTitle(const std::string& name, const std::string& title);
+
+// Words of all titles (tools/title_words.txt), lower case.
+struct TitleWords { std::set<std::string> nouns, others; };
+void addTitleWord(TitleWords& words, const std::string& line);
+
+// The name without a title in front: "Duchy of Warsaw" -> "Warsaw",
+// "Confederation of the Rhine" -> "The Rhine". Other names stay as they are.
+std::string withoutTitle(const std::string& name, const TitleWords& titles);
 
 // Fills $TOKEN$s left to right; a block that starts with the word just
 // written does not repeat it ("Timurid" + "Timurid Emirate").

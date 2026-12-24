@@ -41,6 +41,8 @@ public:
     // Full name for a live CCountry (tooltips that put rank and name together
     // themselves; see hooks.cpp). False when the engine's name stays.
     bool resolveFullForCountry(const void* country, CString& out);
+    // What the game stores as the name of a country made up while playing.
+    CString shortName(const CString& name) { return ranks_.shortName(name); }
     // Puts the full country name in the diplomacy view's window_title (vanilla
     // shows HEADER_DIPLOMACY there). Without a dynamic name it uses the
     // engine's own rank-and-name text.

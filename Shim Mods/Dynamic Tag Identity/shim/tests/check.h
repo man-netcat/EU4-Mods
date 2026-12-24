@@ -10,6 +10,7 @@ inline int g_pass = 0, g_fail = 0;
 
 void testNames();
 void testColonyNames();
+void testShortNames();
 void testLiveRank();
 void testCodeWriter();
 void testRulerDynasty();

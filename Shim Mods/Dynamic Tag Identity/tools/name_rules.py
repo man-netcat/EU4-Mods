@@ -278,6 +278,16 @@ def _is_for_a_country(trigger):
 NATIVE_TITLES = {"primary_culture": {"hungarian", "czech", "slovak", "georgian", "scanian"},
                  "tag": {"HRZ"}}
 
+def title_words(texts, prefixes):
+    """Every word of the titles that EU4 and this mod give, a title's last
+    word marked "noun": the shim takes such a title out of a typed name."""
+    eu4 = {key for ladder in sim.GOVNAME_DEFS for keys in ladder["rank"][0].values() for key in keys}
+    titles = {L.eu4_loc().get(key, "") for key in eu4} | set(texts)
+    titles = {t for t in titles if t and "$" not in t and " of " not in t}
+    nouns = {t.split()[-1] for t in titles}
+    words = {w for t in titles | set(prefixes) if "$" not in t for w in t.split()} - nouns
+    return sorted(f"noun {n}" for n in nouns) + sorted(f"word {w}" for w in words)
+
 def native_titles():
     """Keys of those EU4 titles; the shim uses the EU5 title instead."""
     out = set()

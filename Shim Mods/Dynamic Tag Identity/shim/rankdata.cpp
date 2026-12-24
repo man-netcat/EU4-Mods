@@ -100,6 +100,20 @@ void RankData::ensureExoticLoaded() {
     }
     logline("govnames: %zu exotic govname keys", exoticKeys_.size());
 }
+CString RankData::shortName(const CString& name) {
+    std::lock_guard<std::mutex> lock(mu_);
+    if (!titlesTried_ && !root_.root().empty()) {
+        titlesTried_ = true;
+        std::ifstream in(root_.root() + "/tools/title_words.txt");
+        std::string line;
+        while (std::getline(in, line)) {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            addTitleWord(titleWords_, line);
+        }
+        logline("title words: %zu titles", titleWords_.nouns.size());
+    }
+    return withoutTitle(name, titleWords_);
+}
 bool RankData::isExoticGovName(const CString& gn) {
     ensureExoticLoaded();
     for (const std::string& key : exoticKeys_) {

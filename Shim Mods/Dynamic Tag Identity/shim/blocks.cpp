@@ -62,6 +62,28 @@ bool repeatsTitle(const std::string& name, const std::string& title) {
     return !n.empty() && !t.empty() && sameRoot(n.back(), t.back());
 }
 
+void addTitleWord(TitleWords& out, const std::string& line) {
+    const std::vector<std::string> w = words(line);
+    if (w.size() == 2) (w[0] == "noun" ? out.nouns : out.others).insert(lower(w[1]));
+}
+
+std::string withoutTitle(const std::string& name, const TitleWords& titles) {
+    std::vector<std::string> w = words(name);
+    bool stripped = false;
+    // Again for a title that was saved twice ("Duchy of Duchy of Warsaw").
+    for (;;) {
+        size_t of = 0;
+        while (of < w.size() && (titles.nouns.count(lower(w[of])) || titles.others.count(lower(w[of])))) ++of;
+        if (of == 0 || of + 1 >= w.size() || !same(w[of], "of") || !titles.nouns.count(lower(w[of - 1]))) break;
+        if (of + 2 == w.size() && same(w[of + 1], "the")) break;
+        w.erase(w.begin(), w.begin() + of + 1);
+        stripped = true;
+    }
+    if (!stripped) return name;
+    if (w[0] == "the") w[0] = "The";
+    return join(w);
+}
+
 std::string fillTemplate(const std::string& text,
                          const std::vector<std::pair<std::string, std::string>>& blocks) {
     std::vector<std::string> out;

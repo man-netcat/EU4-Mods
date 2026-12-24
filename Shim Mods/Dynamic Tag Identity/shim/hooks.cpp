@@ -20,6 +20,7 @@ Fn_GetName orig_GetName = nullptr;
 Fn_GetAdjective orig_GetAdjective = nullptr;
 Fn_GetDisplayedNameAndRank orig_GetDisplayedNameAndRank = nullptr;
 Fn_GetColonialNationName orig_GetColonialNationName = nullptr;
+Fn_DbSetCountryName orig_SetCountryName = nullptr;
 Fn_OnDailyUpdate orig_OnDailyUpdate = nullptr;
 Fn_GetRulingDynasty orig_GetRulingDynasty = nullptr;
 Fn_ShouldRenderCustomFlag orig_ShouldRenderCustomFlag = nullptr;
@@ -68,6 +69,18 @@ const CString* hook_GetAdjective(const TagObj* self) {
         // Exception firewall: never throw through engine frames.
     }
     return orig_GetAdjective(self);
+}
+
+// Creating, renaming, the nation designer and loading a save all store the
+// name here. Only the short name goes in; the title is made when it is shown.
+void hook_SetCountryName(void* db, uint64_t tag, const CString& name, bool renamed) {
+    CString shortName;
+    try {
+        if (isMadeUp(tag)) shortName = g_names->shortName(name);
+    } catch (...) {
+        shortName.clear();
+    }
+    orig_SetCountryName(db, tag, shortName.empty() ? name : shortName, renamed);
 }
 
 void hook_GetColonialNationName(uint64_t colony, uint64_t overlord, const void* province, CString& name,
@@ -137,6 +150,8 @@ std::vector<HookSpec> nameHooks() {
          code(hook_OnDailyUpdate), reinterpret_cast<void**>(&orig_OnDailyUpdate)},
         {"CCountry::GetRulingDynasty", ADDR_GetRulingDynasty, {0x41, 0x56, 0x53, 0x50, 0x48, 0x89, 0xfb},
          code(hook_GetRulingDynasty), reinterpret_cast<void**>(&orig_GetRulingDynasty)},
+        {"CCountryDataBase::SetCountryName", ADDR_DbSetCountryName, {0x55, 0x41, 0x57, 0x41, 0x56},
+         code(hook_SetCountryName), reinterpret_cast<void**>(&orig_SetCountryName)},
         {"NDynamicCountries::GetColonialNationName", ADDR_GetColonialNationName,
          {0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55},
          code(hook_GetColonialNationName), reinterpret_cast<void**>(&orig_GetColonialNationName)},

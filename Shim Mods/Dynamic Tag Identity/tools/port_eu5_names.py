@@ -10,6 +10,7 @@ Outputs:
   customizable_localization/dyn_country_flavor.txt             titles that replace EU4's
   localisation/dynamic_names_core_l_english.yml
   tools/exotic_govnames.txt                                    EU4 titles that are not used
+  tools/title_words.txt                                        words of all titles
   tools/port_names_report.txt                                  what could not be ported
 
 Run after make_eu5_base_names.py: python3 tools/port_eu5_names.py
@@ -125,6 +126,10 @@ def main():
         {p.key for picks in (construction, titles, entries["country_flavor_prefix"], flavour) for p in picks},
         own, rules.TEXT_OVERRIDES)
     name_loc.write(os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml"), texts)
+    with open(os.path.join(HERE, "tools", "title_words.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(rules.title_words(
+            [texts.get(p.key, "") for p in (*titles, *flavour)],
+            [texts.get(p.key, "") for p in entries["country_flavor_prefix"]])) + "\n")
     write("tools/port_names_report.txt", "\n".join(report) + "\n")
     shared_triggers.share()
     name_blocks.mark_grades()

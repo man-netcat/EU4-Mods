@@ -309,6 +309,7 @@ int main() {
     testRankData();
     testNames();
     testColonyNames();
+    testShortNames();
     testLiveRank();
     testCodeWriter();
     testRulerDynasty();
