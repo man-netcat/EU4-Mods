@@ -173,6 +173,11 @@ void testColonyNames() {
     // After independence it is a country like any other.
     f.entries.picks["country_rank_name"] = "rank_kingdom";
     CHECK_EQ_STR(f.name(NameForm::Full), "Kingdom of Thirteen Colonies");
+    // Client states and custom nations: the typed name is the short name.
+    g_tableName = "Westphalia";
+    g_tableAdjective = "Westphalian";
+    CHECK_EQ_STR(f.name(NameForm::Full), "Kingdom of Westphalia");
+    CHECK_EQ_STR(f.name(NameForm::Short), "Westphalia");
     // A tag never shows as a name.
     for (const char* none : {"", "C01"}) {
         g_tableName = none;

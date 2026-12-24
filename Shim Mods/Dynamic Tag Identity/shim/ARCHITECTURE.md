@@ -86,7 +86,9 @@ Colonies and other countries made up while playing have no localisation text.
 `NameResolver` then reads `CountryApi::tableName` / `tableAdjective` (the game's
 name table) and never shows the bare tag. `hook_GetColonialNationName` makes
 `GetName` answer with the short form while the game names a new colony, so that
-"New [Root.GetName]" does not store "New Kingdom of England".
+"New [Root.GetName]" does not store "New Kingdom of England". Code that edits,
+stores or compares names (`NAME_STORING_CODE`: the customise-subject window, the
+nation designer, ...) gets the game's own text for the same reason.
 
 ## State, locking, loading
 

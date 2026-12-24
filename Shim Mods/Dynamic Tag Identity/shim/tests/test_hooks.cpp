@@ -186,6 +186,23 @@ void testGameBinary() {
         if (!eu4.named(address, name)) std::fprintf(stderr, "symbol: %s\n", name);
         CHECK(eu4.named(address, name));
     }
+    // Each range is whole functions that ask for a country's name.
+    const char* storing[] = {"CCountryNameChange::Execute", "CCustomCountrySaveData::CCustomCountrySaveData",
+        "NDynamicCountries::ValidateCountryName", "NDynamicCountries::CreateColonialNation", "CGameState::ChangeTags",
+        "CUpdateClientStateDialog::CUpdateClientStateDialog", "CNationDesignerSaveView::Show",
+        "CNationDesignerView::UpdateFromCountry"};
+    size_t n = 0;
+    for (const CodeRange& r : NAME_STORING_CODE) {
+        CHECK(n < std::size(storing) && eu4.named(r.begin, storing[n]));
+        ++n;
+        CHECK(eu4.symbols.count(r.end) > 0);
+        bool asks = false;
+        for (uintptr_t ret = r.begin + 5; ret < r.end && !asks; ++ret) asks = eu4.returnsFrom(ret, ADDR_GetName);
+        CHECK(asks);
+        CHECK(storesName(r.begin + 5) && !storesName(r.end));
+    }
+    CHECK(n == std::size(storing));
+    CHECK(!storesName(ADDR_LabelNationNameCallRet) && !storesName(ADDR_MapNameModeBegin));
     CHECK(eu4.returnsFrom(ADDR_LabelNationNameCallRet, ADDR_GetName));
     CHECK(eu4.returnsFrom(ADDR_DeclareWarAllyEntryNameCallRet, ADDR_GetName));
     for (uintptr_t ret : {ADDR_BitmapFlagCustomRet, ADDR_BitmapParentFlagCustomRet, ADDR_CountryButtonFlagCustomRet})

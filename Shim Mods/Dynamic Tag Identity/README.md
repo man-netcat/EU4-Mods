@@ -207,10 +207,11 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - Colonial `scripted_country_names` (EU5) is not ported as a separate system;
   equivalent results are expressible with `capital_scope` / `overlord` triggers
   inside a `defined_text` entry.
-- Countries that the game makes up while playing (colonies, client states,
-  trade cities) have no localisation; their name comes from the game's own name
+- Countries made up while playing (colonies, client states, trade cities) and
+  custom nations have no localisation; their name comes from the game's own name
   table ("Colony of New Spain"). A new colony is named after its overlord's
-  short name. A name already stored in a save stays as it is.
+  short name. A name you type is the short name: "Westphalia" becomes "Duchy of
+  Westphalia". A name already stored in a save stays as it is.
 - Linux + EU4 v1.37.5.0 only. Addresses are hardcoded for that build.
 
 ## Files

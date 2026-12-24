@@ -52,15 +52,18 @@ NameForm formFor(uintptr_t caller) {
 const CString* hook_GetName(const TagObj* self, bool a, bool b, bool c) {
     const auto caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0));
     try {
-        if (const CString* dyn = g_names->resolve(self, formFor(caller))) return dyn;
+        const CString* dyn = storesName(caller) ? nullptr : g_names->resolve(self, formFor(caller));
+        if (dyn) return dyn;
     } catch (...) {
         // Exception firewall: never throw through engine frames.
     }
     return orig_GetName(self, a, b, c);
 }
 const CString* hook_GetAdjective(const TagObj* self) {
+    const auto caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0));
     try {
-        if (const CString* dyn = g_names->resolve(self, NameForm::Adjective)) return dyn;
+        const CString* dyn = storesName(caller) ? nullptr : g_names->resolve(self, NameForm::Adjective);
+        if (dyn) return dyn;
     } catch (...) {
         // Exception firewall: never throw through engine frames.
     }

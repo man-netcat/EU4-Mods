@@ -57,6 +57,25 @@ inline constexpr uintptr_t ADDR_PossibleRivalEntryCtorEnd = 0x1a6db7e; // CPossi
 inline constexpr uintptr_t ADDR_DeclareWarAllyEntryCtor = 0x1a7206a; // CDeclareWarDialogueAllyEntry ctor (declare-war ally/enemy entries)
 inline constexpr uintptr_t ADDR_DeclareWarAllyEntryNameCallRet = 0x1a7226f; // GetName return in that ctor (feeds the entry name textbox via ChangeString)
 inline constexpr uintptr_t ADDR_VFSGetLoc2       = 0x2551926; // VFSGetFileLocation2
+// Code that reads a country's name to edit, store or compare it, not to show
+// it. It gets the game's own text: a title in it would come back as part of
+// the name ("Duchy of Duchy of Warsaw"). begin/end are function starts.
+struct CodeRange { uintptr_t begin, end; };
+inline constexpr CodeRange NAME_STORING_CODE[] = {
+    {0xf6cb7e, 0xf6cc4a},   // CCountryNameChange::Execute
+    {0x1114d44, 0x1114e56}, // CCustomCountrySaveData ctor
+    {0x1137be7, 0x1137c74}, // NDynamicCountries::ValidateCountryName: is the typed name taken
+    {0x113ac38, 0x113ae3a}, // NDynamicCountries::CreateColonialNation: names in use
+    {0x13e4e86, 0x13e77ec}, // CGameState::ChangeTags: names in use
+    {0x19d8730, 0x19da120}, // CUpdateClientStateDialog: customise a subject
+    {0x1db20a4, 0x1db21b8}, // CNationDesignerSaveView::Show: file name
+    {0x1dbb362, 0x1dbceae}, // CNationDesignerView::UpdateFromCountry: the name box
+};
+inline bool storesName(uintptr_t caller) {
+    for (const CodeRange& r : NAME_STORING_CODE)
+        if (caller >= r.begin && caller < r.end) return true;
+    return false;
+}
 inline constexpr uintptr_t ADDR_MapNameModeBegin = 0x1c29bd0; // SetMapNameMode range begin (map-name ctx)
 inline constexpr uintptr_t ADDR_MapNameModeEnd   = 0x1c2c3b4; // SetMapNameMode range end (exclusive)
 inline constexpr uintptr_t ADDR_MapNameToUpperCall = 0x1b5dcd4; // CString::ToUpper call in AddNameArea
