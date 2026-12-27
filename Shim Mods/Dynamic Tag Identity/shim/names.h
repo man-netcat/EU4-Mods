@@ -43,6 +43,9 @@ public:
     bool resolveFullForCountry(const void* country, CString& out);
     // What the game stores as the name of a country made up while playing.
     CString shortName(const CString& name) { return ranks_.shortName(name); }
+    // The engine's name-and-rank text has a second line for a subject:
+    // "Tributary State of Lan Na". Our own names have none, so it goes.
+    static void dropSubjectLine(CString& nameAndRank);
     // Puts the full country name in the diplomacy view's window_title (vanilla
     // shows HEADER_DIPLOMACY there). Without a dynamic name it uses the
     // engine's own rank-and-name text.
@@ -68,6 +71,7 @@ private:
     bool fitsOnMap(int tagIdx, const std::string& tagStr, const CString& fullName, int rank);
     CString evalConfigured(const char* setting, const char* entryName, void* country);
     CString locOrEmpty(const std::string& key);
+    bool isEyaletName(const CString& overrideKey);
     const CString* intern(const CString& s) { return &*strings_.insert(s).first; }
 
     const CountryApi& countries_;

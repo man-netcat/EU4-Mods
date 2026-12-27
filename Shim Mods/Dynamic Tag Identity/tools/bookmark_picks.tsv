@@ -453,7 +453,7 @@ CHA	rise_of_the_ottomans	CHA	Kingdom of Champa
 CHG	rise_of_the_ottomans	CHG	Moghul Khanate
 CHK	rise_of_the_ottomans	CHK	Kingdom of Champasak
 DAI	rise_of_the_ottomans	DAI	Kingdom of Đại Việt
-JAP	rise_of_the_ottomans	JAP	Empire of Japan
+JAP	rise_of_the_ottomans	JAP_monarchy	Empire of Japan
 AMA	rise_of_the_ottomans	AMO	Domain of the Amago
 ASA	rise_of_the_ottomans	ASA	Domain of the Asakura
 CSK	rise_of_the_ottomans	CSK	Domain of the Chōsokabe
@@ -992,7 +992,7 @@ GTN	rise_of_the_ottomans	GGN	Principality of Göttingen
 GZR	rise_of_the_ottomans	GAZ	Republic of Gazaria
 HOY	rise_of_the_ottomans	HOY	County of Hoya
 JMT	rise_of_the_ottomans	JMT	Duchy of Jämtland
-JUL	rise_of_the_ottomans	JUL_heimbach	County of Jülich
+JUL	rise_of_the_ottomans	JUL	County of Jülich
 KRB	rise_of_the_ottomans	KUR	Prince-Bishopric of Courland
 KRN	rise_of_the_ottomans	CAR	Duchy of Carniola
 KTN	rise_of_the_ottomans	CRH	Duchy of Carinthia
@@ -1484,7 +1484,7 @@ CHA	fall_of_byzantium	CHA	Kingdom of Champa
 CHG	fall_of_byzantium	CHG	Moghul Khanate
 CHK	fall_of_byzantium	CHK	Kingdom of Champasak
 DAI	fall_of_byzantium	DAI	Kingdom of Đại Việt
-JAP	fall_of_byzantium	JAP	Empire of Japan
+JAP	fall_of_byzantium	JAP_monarchy	Empire of Japan
 AMA	fall_of_byzantium	AMO	Domain of the Amago
 ASA	fall_of_byzantium	ASA	Domain of the Asakura
 CSK	fall_of_byzantium	CSK	Domain of the Chōsokabe
@@ -2023,7 +2023,7 @@ GTN	fall_of_byzantium	GGN	Principality of Göttingen
 GZR	fall_of_byzantium	GAZ	Republic of Gazaria
 HOY	fall_of_byzantium	HOY	County of Hoya
 JMT	fall_of_byzantium	JMT	Duchy of Jämtland
-JUL	fall_of_byzantium	JUL_heimbach_quarterly	County of Jülich
+JUL	fall_of_byzantium	JUL	County of Jülich
 KRB	fall_of_byzantium	KUR	Prince-Bishopric of Courland
 KRN	fall_of_byzantium	CAR	Duchy of Carniola
 KTN	fall_of_byzantium	CRH	Duchy of Carinthia
@@ -2515,7 +2515,7 @@ CHA	a_new_world	CHA	Kingdom of Champa
 CHG	a_new_world	CHG	Moghul Khanate
 CHK	a_new_world	CHK	Kingdom of Champasak
 DAI	a_new_world	DAI	Kingdom of Đại Việt
-JAP	a_new_world	JAP	Empire of Japan
+JAP	a_new_world	JAP_monarchy	Empire of Japan
 AMA	a_new_world	AMO	Domain of the Amago
 ASA	a_new_world	ASA	Domain of the Asakura
 CSK	a_new_world	CSK	Domain of the Chōsokabe
@@ -3054,7 +3054,7 @@ GTN	a_new_world	GGN	Principality of Göttingen
 GZR	a_new_world	GAZ	Republic of Gazaria
 HOY	a_new_world	HOY	County of Hoya
 JMT	a_new_world	JMT	Duchy of Jämtland
-JUL	a_new_world	JUL_heimbach_quarterly	County of Jülich
+JUL	a_new_world	JUL	County of Jülich
 KRB	a_new_world	KUR	Prince-Bishopric of Courland
 KRN	a_new_world	CAR	Duchy of Carniola
 KTN	a_new_world	CRH	Duchy of Carinthia
@@ -3546,7 +3546,7 @@ CHA	league_of_cambrai	CHA	Kingdom of Champa
 CHG	league_of_cambrai	CHG	Moghul Khanate
 CHK	league_of_cambrai	CHK	Kingdom of Champasak
 DAI	league_of_cambrai	DAI	Kingdom of Đại Việt
-JAP	league_of_cambrai	JAP	Empire of Japan
+JAP	league_of_cambrai	JAP_monarchy	Empire of Japan
 AMA	league_of_cambrai	AMO	Domain of the Amago
 ASA	league_of_cambrai	ASA	Domain of the Asakura
 CSK	league_of_cambrai	CSK	Domain of the Chōsokabe
@@ -4085,7 +4085,7 @@ GTN	league_of_cambrai	GGN	Principality of Göttingen
 GZR	league_of_cambrai	GAZ	Republic of Gazaria
 HOY	league_of_cambrai	HOY	County of Hoya
 JMT	league_of_cambrai	JMT	Duchy of Jämtland
-JUL	league_of_cambrai	JUL_heimbach_quarterly	County of Jülich
+JUL	league_of_cambrai	JUL	County of Jülich
 KRB	league_of_cambrai	KUR	Prince-Bishopric of Courland
 KRN	league_of_cambrai	CAR	Duchy of Carniola
 KTN	league_of_cambrai	CRH	Duchy of Carinthia
@@ -4345,7 +4345,7 @@ JAI	eighty_years_war	MTX	Duchy of Malta
 BRB	eighty_years_war	BRB_valois	County of Brabant
 FLA	eighty_years_war	FLA	County of Flanders
 FRI	eighty_years_war	FRI	Republic of Frisia
-GEL	eighty_years_war	GEL	County of Guelders
+GEL	eighty_years_war	GEL_la_marck	County of Guelders
 HAI	eighty_years_war	HAI_wittelsbach	County of Hainaut
 HOL	eighty_years_war	HOL	County of Holland
 LIE	eighty_years_war	LIE	Prince-Archbishopric of Liege
@@ -4577,7 +4577,7 @@ CHA	eighty_years_war	CHA	Kingdom of Champa
 CHG	eighty_years_war	CHG	Moghul Khanate
 CHK	eighty_years_war	CHK	Kingdom of Champasak
 DAI	eighty_years_war	DAI	Kingdom of Đại Việt
-JAP	eighty_years_war	JAP	Empire of Japan
+JAP	eighty_years_war	JAP_monarchy	Empire of Japan
 AMA	eighty_years_war	AMO	Domain of the Amago
 ASA	eighty_years_war	ASA	Domain of the Asakura
 CSK	eighty_years_war	CSK	Domain of the Chōsokabe
@@ -5116,7 +5116,7 @@ GTN	eighty_years_war	GGN	Principality of Göttingen
 GZR	eighty_years_war	GAZ	Republic of Gazaria
 HOY	eighty_years_war	HOY	County of Hoya
 JMT	eighty_years_war	JMT	Duchy of Jämtland
-JUL	eighty_years_war	JUL_heimbach_quarterly	County of Jülich
+JUL	eighty_years_war	JUL	County of Jülich
 KRB	eighty_years_war	KUR	Prince-Bishopric of Courland
 KRN	eighty_years_war	CAR	Duchy of Carniola
 KTN	eighty_years_war	CRH	Duchy of Carinthia
@@ -5376,7 +5376,7 @@ JAI	thirty_years_war	MTX	Duchy of Malta
 BRB	thirty_years_war	BRB_valois	County of Brabant
 FLA	thirty_years_war	FLA	County of Flanders
 FRI	thirty_years_war	FRI	Republic of Frisia
-GEL	thirty_years_war	GEL	County of Guelders
+GEL	thirty_years_war	GEL_la_marck	County of Guelders
 HAI	thirty_years_war	HAI_wittelsbach	County of Hainaut
 HOL	thirty_years_war	HOL	County of Holland
 LIE	thirty_years_war	LIE	Prince-Archbishopric of Liege
@@ -5608,7 +5608,7 @@ CHA	thirty_years_war	CHA	Kingdom of Champa
 CHG	thirty_years_war	CHG	Moghul Khanate
 CHK	thirty_years_war	CHK	Kingdom of Champasak
 DAI	thirty_years_war	DAI	Kingdom of Đại Việt
-JAP	thirty_years_war	JAP	Empire of Japan
+JAP	thirty_years_war	JAP_monarchy	Empire of Japan
 AMA	thirty_years_war	AMO	Domain of the Amago
 ASA	thirty_years_war	ASA	Domain of the Asakura
 CSK	thirty_years_war	CSK	Domain of the Chōsokabe
@@ -6147,7 +6147,7 @@ GTN	thirty_years_war	GGN	Principality of Göttingen
 GZR	thirty_years_war	GAZ	Republic of Gazaria
 HOY	thirty_years_war	HOY	County of Hoya
 JMT	thirty_years_war	JMT	Duchy of Jämtland
-JUL	thirty_years_war	JUL_heimbach_quarterly	County of Jülich
+JUL	thirty_years_war	JUL	County of Jülich
 KRB	thirty_years_war	KUR	Prince-Bishopric of Courland
 KRN	thirty_years_war	CAR	Duchy of Carniola
 KTN	thirty_years_war	CRH	Duchy of Carinthia
@@ -6407,7 +6407,7 @@ JAI	spanish_succession	MTX	Duchy of Malta
 BRB	spanish_succession	BRB_valois	County of Brabant
 FLA	spanish_succession	FLA	County of Flanders
 FRI	spanish_succession	FRI	Republic of Frisia
-GEL	spanish_succession	GEL	Duchy of Guelders
+GEL	spanish_succession	GEL_la_marck	Duchy of Guelders
 HAI	spanish_succession	HAI_wittelsbach	County of Hainaut
 HOL	spanish_succession	HOL	Duchy of Holland
 LIE	spanish_succession	LIE	Prince-Archbishopric of Liege
@@ -6639,7 +6639,7 @@ CHA	spanish_succession	CHA	Princedom of Champa
 CHG	spanish_succession	CHG	Moghul Khanate
 CHK	spanish_succession	CHK	Kingdom of Champasak
 DAI	spanish_succession	DAI	Kingdom of Đại Việt
-JAP	spanish_succession	JAP	Empire of Japan
+JAP	spanish_succession	JAP_monarchy	Empire of Japan
 AMA	spanish_succession	AMO	Domain of the Amago
 ASA	spanish_succession	ASA	Domain of the Asakura
 CSK	spanish_succession	CSK	Domain of the Chōsokabe
@@ -7178,7 +7178,7 @@ GTN	spanish_succession	GGN	Principality of Göttingen
 GZR	spanish_succession	GAZ	Republic of Gazaria
 HOY	spanish_succession	HOY	County of Hoya
 JMT	spanish_succession	JMT	Duchy of Jämtland
-JUL	spanish_succession	JUL_heimbach_quarterly	County of Jülich
+JUL	spanish_succession	JUL	County of Jülich
 KRB	spanish_succession	KUR	Prince-Bishopric of Courland
 KRN	spanish_succession	CAR	Duchy of Carniola
 KTN	spanish_succession	CRH	Duchy of Carinthia
@@ -7438,7 +7438,7 @@ JAI	quadruple_alliance	MTX	Duchy of Malta
 BRB	quadruple_alliance	BRB_valois	County of Brabant
 FLA	quadruple_alliance	FLA	County of Flanders
 FRI	quadruple_alliance	FRI	Republic of Frisia
-GEL	quadruple_alliance	GEL	Duchy of Guelders
+GEL	quadruple_alliance	GEL_la_marck	Duchy of Guelders
 HAI	quadruple_alliance	HAI_wittelsbach	County of Hainaut
 HOL	quadruple_alliance	HOL	Duchy of Holland
 LIE	quadruple_alliance	LIE	Prince-Archbishopric of Liege
@@ -7670,7 +7670,7 @@ CHA	quadruple_alliance	CHA	Princedom of Champa
 CHG	quadruple_alliance	CHG	Moghul Khanate
 CHK	quadruple_alliance	CHK	Kingdom of Champasak
 DAI	quadruple_alliance	DAI	Kingdom of Đại Việt
-JAP	quadruple_alliance	JAP	Empire of Japan
+JAP	quadruple_alliance	JAP_monarchy	Empire of Japan
 AMA	quadruple_alliance	AMO	Domain of the Amago
 ASA	quadruple_alliance	ASA	Domain of the Asakura
 CSK	quadruple_alliance	CSK	Domain of the Chōsokabe
@@ -8209,7 +8209,7 @@ GTN	quadruple_alliance	GGN	Principality of Göttingen
 GZR	quadruple_alliance	GAZ	Republic of Gazaria
 HOY	quadruple_alliance	HOY	County of Hoya
 JMT	quadruple_alliance	JMT	Duchy of Jämtland
-JUL	quadruple_alliance	JUL_heimbach_quarterly	County of Jülich
+JUL	quadruple_alliance	JUL	County of Jülich
 KRB	quadruple_alliance	KUR	Prince-Bishopric of Courland
 KRN	quadruple_alliance	CAR	Duchy of Carniola
 KTN	quadruple_alliance	CRH	Duchy of Carinthia
@@ -8469,7 +8469,7 @@ JAI	seven_years_war	MTX	Duchy of Malta
 BRB	seven_years_war	BRB_valois	County of Brabant
 FLA	seven_years_war	FLA	County of Flanders
 FRI	seven_years_war	FRI	Republic of Frisia
-GEL	seven_years_war	GEL	Duchy of Guelders
+GEL	seven_years_war	GEL_la_marck	Duchy of Guelders
 HAI	seven_years_war	HAI_wittelsbach	County of Hainaut
 HOL	seven_years_war	HOL	Duchy of Holland
 LIE	seven_years_war	LIE	Prince-Archbishopric of Liege
@@ -8701,7 +8701,7 @@ CHA	seven_years_war	CHA	Princedom of Champa
 CHG	seven_years_war	CHG	Moghul Khanate
 CHK	seven_years_war	CHK	Kingdom of Champasak
 DAI	seven_years_war	DAI	Kingdom of Đại Việt
-JAP	seven_years_war	JAP	Empire of Japan
+JAP	seven_years_war	JAP_monarchy	Empire of Japan
 AMA	seven_years_war	AMO	Domain of the Amago
 ASA	seven_years_war	ASA	Domain of the Asakura
 CSK	seven_years_war	CSK	Domain of the Chōsokabe
@@ -9240,7 +9240,7 @@ GTN	seven_years_war	GGN	Principality of Göttingen
 GZR	seven_years_war	GAZ	Republic of Gazaria
 HOY	seven_years_war	HOY	County of Hoya
 JMT	seven_years_war	JMT	Duchy of Jämtland
-JUL	seven_years_war	JUL_heimbach_quarterly	County of Jülich
+JUL	seven_years_war	JUL	County of Jülich
 KRB	seven_years_war	KUR	Prince-Bishopric of Courland
 KRN	seven_years_war	CAR	Duchy of Carniola
 KTN	seven_years_war	CRH	Duchy of Carinthia
@@ -9500,7 +9500,7 @@ JAI	american_independence	MTX	Duchy of Malta
 BRB	american_independence	BRB_valois	County of Brabant
 FLA	american_independence	FLA	County of Flanders
 FRI	american_independence	FRI	Republic of Frisia
-GEL	american_independence	GEL	Duchy of Guelders
+GEL	american_independence	GEL_la_marck	Duchy of Guelders
 HAI	american_independence	HAI_wittelsbach	County of Hainaut
 HOL	american_independence	HOL	Duchy of Holland
 LIE	american_independence	LIE	Prince-Archbishopric of Liege
@@ -9732,7 +9732,7 @@ CHA	american_independence	CHA	Princedom of Champa
 CHG	american_independence	CHG	Moghul Khanate
 CHK	american_independence	CHK	Princedom of Champasak
 DAI	american_independence	DAI	Kingdom of Đại Việt
-JAP	american_independence	JAP	Empire of Japan
+JAP	american_independence	JAP_monarchy	Empire of Japan
 AMA	american_independence	AMO	Domain of the Amago
 ASA	american_independence	ASA	Domain of the Asakura
 CSK	american_independence	CSK	Domain of the Chōsokabe
@@ -10271,7 +10271,7 @@ GTN	american_independence	GGN	Principality of Göttingen
 GZR	american_independence	GAZ	Republic of Gazaria
 HOY	american_independence	HOY	County of Hoya
 JMT	american_independence	JMT	Duchy of Jämtland
-JUL	american_independence	JUL_heimbach_quarterly	County of Jülich
+JUL	american_independence	JUL	County of Jülich
 KRB	american_independence	KUR	Prince-Bishopric of Courland
 KRN	american_independence	CAR	Duchy of Carniola
 KTN	american_independence	CRH	Duchy of Carinthia
@@ -10531,7 +10531,7 @@ JAI	french_revolution	MTX	Duchy of Malta
 BRB	french_revolution	BRB_valois	County of Brabant
 FLA	french_revolution	FLA	County of Flanders
 FRI	french_revolution	FRI	Republic of Frisia
-GEL	french_revolution	GEL	Duchy of Guelders
+GEL	french_revolution	GEL_la_marck	Duchy of Guelders
 HAI	french_revolution	HAI_wittelsbach	County of Hainaut
 HOL	french_revolution	HOL	Duchy of Holland
 LIE	french_revolution	LIE	Prince-Archbishopric of Liege
@@ -10763,7 +10763,7 @@ CHA	french_revolution	CHA	Princedom of Champa
 CHG	french_revolution	CHG	Moghul Khanate
 CHK	french_revolution	CHK	Princedom of Champasak
 DAI	french_revolution	DAI	Kingdom of Đại Việt
-JAP	french_revolution	JAP	Empire of Japan
+JAP	french_revolution	JAP_monarchy	Empire of Japan
 AMA	french_revolution	AMO	Domain of the Amago
 ASA	french_revolution	ASA	Domain of the Asakura
 CSK	french_revolution	CSK	Domain of the Chōsokabe
@@ -11302,7 +11302,7 @@ GTN	french_revolution	GGN	Principality of Göttingen
 GZR	french_revolution	GAZ	Republic of Gazaria
 HOY	french_revolution	HOY	County of Hoya
 JMT	french_revolution	JMT	Duchy of Jämtland
-JUL	french_revolution	JUL_heimbach_quarterly	County of Jülich
+JUL	french_revolution	JUL	County of Jülich
 KRB	french_revolution	KUR	Prince-Bishopric of Courland
 KRN	french_revolution	CAR	Duchy of Carniola
 KTN	french_revolution	CRH	Duchy of Carinthia
@@ -11562,7 +11562,7 @@ JAI	revolutionary_france	MTX	Duchy of Malta
 BRB	revolutionary_france	BRB_valois	County of Brabant
 FLA	revolutionary_france	FLA	County of Flanders
 FRI	revolutionary_france	FRI	Republic of Frisia
-GEL	revolutionary_france	GEL	Duchy of Guelders
+GEL	revolutionary_france	GEL_la_marck	Duchy of Guelders
 HAI	revolutionary_france	HAI_wittelsbach	County of Hainaut
 HOL	revolutionary_france	HOL	Duchy of Holland
 LIE	revolutionary_france	LIE	Prince-Archbishopric of Liege
@@ -11794,7 +11794,7 @@ CHA	revolutionary_france	CHA	Princedom of Champa
 CHG	revolutionary_france	CHG	Moghul Khanate
 CHK	revolutionary_france	CHK	Princedom of Champasak
 DAI	revolutionary_france	DAI	Kingdom of Đại Việt
-JAP	revolutionary_france	JAP	Empire of Japan
+JAP	revolutionary_france	JAP_monarchy	Empire of Japan
 AMA	revolutionary_france	AMO	Domain of the Amago
 ASA	revolutionary_france	ASA	Domain of the Asakura
 CSK	revolutionary_france	CSK	Domain of the Chōsokabe
@@ -12333,7 +12333,7 @@ GTN	revolutionary_france	GGN	Principality of Göttingen
 GZR	revolutionary_france	GAZ	Republic of Gazaria
 HOY	revolutionary_france	HOY	County of Hoya
 JMT	revolutionary_france	JMT	Duchy of Jämtland
-JUL	revolutionary_france	JUL_heimbach_quarterly	County of Jülich
+JUL	revolutionary_france	JUL	County of Jülich
 KRB	revolutionary_france	KUR	Prince-Bishopric of Courland
 KRN	revolutionary_france	CAR	Duchy of Carniola
 KTN	revolutionary_france	CRH	Duchy of Carinthia

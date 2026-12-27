@@ -4,6 +4,13 @@ defined_text = {
 	name = ADU
 
 	text = {
+		localisation_key = ADU_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
 		localisation_key = ADU_arabic
 		trigger = {
 		OR = { religion_group = muslim dti_arabian_trigger = yes }
@@ -59,6 +66,13 @@ defined_text = {
 
 defined_text = {
 	name = BYZ
+
+	text = {
+		localisation_key = BYZ_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
 
 	text = {
 		localisation_key = BYZ_eastern_rome
@@ -117,6 +131,13 @@ defined_text = {
 
 defined_text = {
 	name = ENG
+
+	text = {
+		localisation_key = ENG_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
 
 	text = {
 		localisation_key = ENG_latin
@@ -318,6 +339,13 @@ defined_text = {
 	name = NOG
 
 	text = {
+		localisation_key = NOG_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
 		localisation_key = NOG
 	}
 
@@ -325,6 +353,13 @@ defined_text = {
 
 defined_text = {
 	name = PAP
+
+	text = {
+		localisation_key = PAP_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
 
 	text = {
 		localisation_key = PAP_papacy
@@ -341,6 +376,13 @@ defined_text = {
 
 defined_text = {
 	name = PER
+
+	text = {
+		localisation_key = PER_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
 
 	text = {
 		localisation_key = IRA
@@ -366,6 +408,13 @@ defined_text = {
 
 defined_text = {
 	name = PLC
+
+	text = {
+		localisation_key = PLC_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
 
 	text = {
 		localisation_key = PLC_lithuania_poland
@@ -449,6 +498,13 @@ defined_text = {
 	name = SLO
 
 	text = {
+		localisation_key = SLO_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
 		localisation_key = SLO_slovak
 		trigger = {
 		primary_culture = slovak
@@ -486,6 +542,13 @@ defined_text = {
 
 defined_text = {
 	name = SPA
+
+	text = {
+		localisation_key = SPA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
 
 	text = {
 		localisation_key = SPA_latin
@@ -615,6 +678,13 @@ defined_text = {
 	name = ATH
 
 	text = {
+		localisation_key = ATH_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
 		localisation_key = ATH_mount_athos
 		trigger = {
 		tag = ATH
@@ -626,6 +696,1734 @@ defined_text = {
 
 	text = {
 		localisation_key = ATH
+	}
+
+}
+
+defined_text = {
+	name = HUN
+
+	text = {
+		localisation_key = HUN_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = HUN
+	}
+
+}
+
+defined_text = {
+	name = TRA
+
+	text = {
+		localisation_key = TRA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = TRA
+	}
+
+}
+
+defined_text = {
+	name = HAB
+
+	text = {
+		localisation_key = HAB_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = HAB
+	}
+
+}
+
+defined_text = {
+	name = MLO
+
+	text = {
+		localisation_key = MLO_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MLO
+	}
+
+}
+
+defined_text = {
+	name = SIC
+
+	text = {
+		localisation_key = SIC_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SIC
+	}
+
+}
+
+defined_text = {
+	name = TUS
+
+	text = {
+		localisation_key = TUS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = TUS
+	}
+
+}
+
+defined_text = {
+	name = EGY
+
+	text = {
+		localisation_key = EGY_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = EGY
+	}
+
+}
+
+defined_text = {
+	name = TRP
+
+	text = {
+		localisation_key = TRP_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = TRP
+	}
+
+}
+
+defined_text = {
+	name = TUN
+
+	text = {
+		localisation_key = TUN_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = TUN
+	}
+
+}
+
+defined_text = {
+	name = ALG
+
+	text = {
+		localisation_key = ALG_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ALG
+	}
+
+}
+
+defined_text = {
+	name = GRA
+
+	text = {
+		localisation_key = GRA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = GRA
+	}
+
+}
+
+defined_text = {
+	name = ADA
+
+	text = {
+		localisation_key = ADA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ADA
+	}
+
+}
+
+defined_text = {
+	name = VEN
+
+	text = {
+		localisation_key = VEN_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = VEN
+	}
+
+}
+
+defined_text = {
+	name = GEN
+
+	text = {
+		localisation_key = GEN_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = GEN
+	}
+
+}
+
+defined_text = {
+	name = MOR
+
+	text = {
+		localisation_key = MOR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MOR
+	}
+
+}
+
+defined_text = {
+	name = YEM
+
+	text = {
+		localisation_key = YEM_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = YEM
+	}
+
+}
+
+defined_text = {
+	name = ADE
+
+	text = {
+		localisation_key = ADE_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ADE
+	}
+
+}
+
+defined_text = {
+	name = AKK
+
+	text = {
+		localisation_key = AKK_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = AKK
+	}
+
+}
+
+defined_text = {
+	name = ALH
+
+	text = {
+		localisation_key = ALH_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ALH
+	}
+
+}
+
+defined_text = {
+	name = AYD
+
+	text = {
+		localisation_key = AYD_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = AYD
+	}
+
+}
+
+defined_text = {
+	name = BHT
+
+	text = {
+		localisation_key = BHT_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = BHT
+	}
+
+}
+
+defined_text = {
+	name = BOS
+
+	text = {
+		localisation_key = BOS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = BOS
+	}
+
+}
+
+defined_text = {
+	name = BSR
+
+	text = {
+		localisation_key = BSR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = BSR
+	}
+
+}
+
+defined_text = {
+	name = BTL
+
+	text = {
+		localisation_key = BTL_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = BTL
+	}
+
+}
+
+defined_text = {
+	name = CND
+
+	text = {
+		localisation_key = CND_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = CND
+	}
+
+}
+
+defined_text = {
+	name = CRI
+
+	text = {
+		localisation_key = CRI_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = CRI
+	}
+
+}
+
+defined_text = {
+	name = CRO
+
+	text = {
+		localisation_key = CRO_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = CRO
+	}
+
+}
+
+defined_text = {
+	name = CRT
+
+	text = {
+		localisation_key = CRT_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = CRT
+	}
+
+}
+
+defined_text = {
+	name = CYP
+
+	text = {
+		localisation_key = CYP_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = CYP
+	}
+
+}
+
+defined_text = {
+	name = DUL
+
+	text = {
+		localisation_key = DUL_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = DUL
+	}
+
+}
+
+defined_text = {
+	name = EPI
+
+	text = {
+		localisation_key = EPI_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = EPI
+	}
+
+}
+
+defined_text = {
+	name = ERE
+
+	text = {
+		localisation_key = ERE_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ERE
+	}
+
+}
+
+defined_text = {
+	name = ETH
+
+	text = {
+		localisation_key = ETH_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ETH
+	}
+
+}
+
+defined_text = {
+	name = FEO
+
+	text = {
+		localisation_key = FEO_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = FEO
+	}
+
+}
+
+defined_text = {
+	name = GEO
+
+	text = {
+		localisation_key = GEO_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = GEO
+	}
+
+}
+
+defined_text = {
+	name = GRE
+
+	text = {
+		localisation_key = GRE_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = GRE
+	}
+
+}
+
+defined_text = {
+	name = GRM
+
+	text = {
+		localisation_key = GRM_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = GRM
+	}
+
+}
+
+defined_text = {
+	name = HED
+
+	text = {
+		localisation_key = HED_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = HED
+	}
+
+}
+
+defined_text = {
+	name = HRZ
+
+	text = {
+		localisation_key = HRZ_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = HRZ
+	}
+
+}
+
+defined_text = {
+	name = HSN
+
+	text = {
+		localisation_key = HSN_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = HSN
+	}
+
+}
+
+defined_text = {
+	name = IRQ
+
+	text = {
+		localisation_key = IRQ_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = IRQ
+	}
+
+}
+
+defined_text = {
+	name = KAR
+
+	text = {
+		localisation_key = KAR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = KAR
+	}
+
+}
+
+defined_text = {
+	name = KNI
+
+	text = {
+		localisation_key = KNI_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = KNI
+	}
+
+}
+
+defined_text = {
+	name = KOJ
+
+	text = {
+		localisation_key = KOJ_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = KOJ
+	}
+
+}
+
+defined_text = {
+	name = LEB
+
+	text = {
+		localisation_key = LEB_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = LEB
+	}
+
+}
+
+defined_text = {
+	name = MAM
+
+	text = {
+		localisation_key = MAM_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MAM
+	}
+
+}
+
+defined_text = {
+	name = MEN
+
+	text = {
+		localisation_key = MEN_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MEN
+	}
+
+}
+
+defined_text = {
+	name = MOE
+
+	text = {
+		localisation_key = MOE_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MOE
+	}
+
+}
+
+defined_text = {
+	name = MON
+
+	text = {
+		localisation_key = MON_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MON
+	}
+
+}
+
+defined_text = {
+	name = MSY
+
+	text = {
+		localisation_key = MSY_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MSY
+	}
+
+}
+
+defined_text = {
+	name = NAX
+
+	text = {
+		localisation_key = NAX_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = NAX
+	}
+
+}
+
+defined_text = {
+	name = RAM
+
+	text = {
+		localisation_key = RAM_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = RAM
+	}
+
+}
+
+defined_text = {
+	name = RAS
+
+	text = {
+		localisation_key = RAS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = RAS
+	}
+
+}
+
+defined_text = {
+	name = SER
+
+	text = {
+		localisation_key = SER_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SER
+	}
+
+}
+
+defined_text = {
+	name = SME
+
+	text = {
+		localisation_key = SME_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SME
+	}
+
+}
+
+defined_text = {
+	name = SRU
+
+	text = {
+		localisation_key = SRU_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SRU
+	}
+
+}
+
+defined_text = {
+	name = SRV
+
+	text = {
+		localisation_key = SRV_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SRV
+	}
+
+}
+
+defined_text = {
+	name = SYR
+
+	text = {
+		localisation_key = SYR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SYR
+	}
+
+}
+
+defined_text = {
+	name = TRE
+
+	text = {
+		localisation_key = TRE_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = TRE
+	}
+
+}
+
+defined_text = {
+	name = ACH
+
+	text = {
+		localisation_key = ACH_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ACH
+	}
+
+}
+
+defined_text = {
+	name = ALB
+
+	text = {
+		localisation_key = ALB_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ALB
+	}
+
+}
+
+defined_text = {
+	name = ARA
+
+	text = {
+		localisation_key = ARA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ARA
+	}
+
+}
+
+defined_text = {
+	name = ARD
+
+	text = {
+		localisation_key = ARD_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ARD
+	}
+
+}
+
+defined_text = {
+	name = ARM
+
+	text = {
+		localisation_key = ARM_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ARM
+	}
+
+}
+
+defined_text = {
+	name = AST
+
+	text = {
+		localisation_key = AST_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = AST
+	}
+
+}
+
+defined_text = {
+	name = AVR
+
+	text = {
+		localisation_key = AVR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = AVR
+	}
+
+}
+
+defined_text = {
+	name = BOH
+
+	text = {
+		localisation_key = BOH_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = BOH
+	}
+
+}
+
+defined_text = {
+	name = BUL
+
+	text = {
+		localisation_key = BUL_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = BUL
+	}
+
+}
+
+defined_text = {
+	name = CAS
+
+	text = {
+		localisation_key = CAS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = CAS
+	}
+
+}
+
+defined_text = {
+	name = CEP
+
+	text = {
+		localisation_key = CEP_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = CEP
+	}
+
+}
+
+defined_text = {
+	name = CIR
+
+	text = {
+		localisation_key = CIR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = CIR
+	}
+
+}
+
+defined_text = {
+	name = COR
+
+	text = {
+		localisation_key = COR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = COR
+	}
+
+}
+
+defined_text = {
+	name = DAL
+
+	text = {
+		localisation_key = DAL_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = DAL
+	}
+
+}
+
+defined_text = {
+	name = FEZ
+
+	text = {
+		localisation_key = FEZ_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = FEZ
+	}
+
+}
+
+defined_text = {
+	name = FRA
+
+	text = {
+		localisation_key = FRA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = FRA
+	}
+
+}
+
+defined_text = {
+	name = FRS
+
+	text = {
+		localisation_key = FRS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = FRS
+	}
+
+}
+
+defined_text = {
+	name = GER
+
+	text = {
+		localisation_key = GER_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = GER
+	}
+
+}
+
+defined_text = {
+	name = IME
+
+	text = {
+		localisation_key = IME_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = IME
+	}
+
+}
+
+defined_text = {
+	name = ISF
+
+	text = {
+		localisation_key = ISF_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ISF
+	}
+
+}
+
+defined_text = {
+	name = ITA
+
+	text = {
+		localisation_key = ITA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ITA
+	}
+
+}
+
+defined_text = {
+	name = JAI
+
+	text = {
+		localisation_key = JAI_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = JAI
+	}
+
+}
+
+defined_text = {
+	name = KAZ
+
+	text = {
+		localisation_key = KAZ_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = KAZ
+	}
+
+}
+
+defined_text = {
+	name = KBO
+
+	text = {
+		localisation_key = KBO_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = KBO
+	}
+
+}
+
+defined_text = {
+	name = KHO
+
+	text = {
+		localisation_key = KHO_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = KHO
+	}
+
+}
+
+defined_text = {
+	name = KRY
+
+	text = {
+		localisation_key = KRY_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = KRY
+	}
+
+}
+
+defined_text = {
+	name = LAN
+
+	text = {
+		localisation_key = LAN_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = LAN
+	}
+
+}
+
+defined_text = {
+	name = MDA
+
+	text = {
+		localisation_key = MDA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MDA
+	}
+
+}
+
+defined_text = {
+	name = MOL
+
+	text = {
+		localisation_key = MOL_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MOL
+	}
+
+}
+
+defined_text = {
+	name = MOS
+
+	text = {
+		localisation_key = MOS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = MOS
+	}
+
+}
+
+defined_text = {
+	name = NAJ
+
+	text = {
+		localisation_key = NAJ_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = NAJ
+	}
+
+}
+
+defined_text = {
+	name = NAP
+
+	text = {
+		localisation_key = NAP_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = NAP
+	}
+
+}
+
+defined_text = {
+	name = NUB
+
+	text = {
+		localisation_key = NUB_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = NUB
+	}
+
+}
+
+defined_text = {
+	name = OMA
+
+	text = {
+		localisation_key = OMA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = OMA
+	}
+
+}
+
+defined_text = {
+	name = ORM
+
+	text = {
+		localisation_key = ORM_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = ORM
+	}
+
+}
+
+defined_text = {
+	name = POL
+
+	text = {
+		localisation_key = POL_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = POL
+	}
+
+}
+
+defined_text = {
+	name = QAR
+
+	text = {
+		localisation_key = QAR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = QAR
+	}
+
+}
+
+defined_text = {
+	name = RAG
+
+	text = {
+		localisation_key = RAG_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = RAG
+	}
+
+}
+
+defined_text = {
+	name = RUS
+
+	text = {
+		localisation_key = RUS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = RUS
+	}
+
+}
+
+defined_text = {
+	name = SAR
+
+	text = {
+		localisation_key = SAR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SAR
+	}
+
+}
+
+defined_text = {
+	name = SHY
+
+	text = {
+		localisation_key = SHY_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SHY
+	}
+
+}
+
+defined_text = {
+	name = SIB
+
+	text = {
+		localisation_key = SIB_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SIB
+	}
+
+}
+
+defined_text = {
+	name = SIS
+
+	text = {
+		localisation_key = SIS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SIS
+	}
+
+}
+
+defined_text = {
+	name = SLA
+
+	text = {
+		localisation_key = SLA_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = SLA
+	}
+
+}
+
+defined_text = {
+	name = TAB
+
+	text = {
+		localisation_key = TAB_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = TAB
+	}
+
+}
+
+defined_text = {
+	name = TTS
+
+	text = {
+		localisation_key = TTS_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = TTS
+	}
+
+}
+
+defined_text = {
+	name = UKR
+
+	text = {
+		localisation_key = UKR_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = UKR
+	}
+
+}
+
+defined_text = {
+	name = WAL
+
+	text = {
+		localisation_key = WAL_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = WAL
+	}
+
+}
+
+defined_text = {
+	name = YZD
+
+	text = {
+		localisation_key = YZD_EYALET
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
+		localisation_key = YZD
 	}
 
 }

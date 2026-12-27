@@ -11,6 +11,13 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = country_name_construction_eyalet
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
 		localisation_key = country_name_construction_prefix_rank_of_name
 		trigger = {
 		tag = ATH

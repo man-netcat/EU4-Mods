@@ -63,6 +63,7 @@ NameForm formFor(uintptr_t caller) {
     if (caller == ADDR_LabelNationNameCallRet) return NameForm::Header;
     if (caller == ADDR_DeclareWarAllyEntryNameCallRet) return NameForm::Short;
     if (caller >= ADDR_PossibleRivalEntryCtor && caller < ADDR_PossibleRivalEntryCtorEnd) return NameForm::Short;
+    if (caller >= ADDR_BadboyList && caller < ADDR_BadboyListEnd) return NameForm::Short;
     if (caller >= ADDR_MapNameModeBegin && caller < ADDR_MapNameModeEnd) return NameForm::Map;
     return NameForm::Full;
 }
@@ -125,6 +126,7 @@ void hook_GetDisplayedNameAndRank(CString* out, void* self, bool b) {
         // Exception firewall: fall through to the engine original.
     }
     orig_GetDisplayedNameAndRank(out, self, b);
+    NameResolver::dropSubjectLine(*out);
 }
 
 // After the engine updates the diplomacy view, replace the
@@ -225,6 +227,8 @@ void installAll(const char* exe, DynRuntime& runtime, NameResolver& names, FlagR
         const char* v = getenv(var);
         return v && strcmp(v, value) == 0;
     };
+    CodeWriter::apply(badboyListPatches());
+    CodeWriter::apply({textFlagGapPatch()});
     if (!off("DYN_MAP_UPPER", "1")) CodeWriter::apply({mapNameCasePatch()});
     // DYNFLAGS_WIDE=0 keeps square cells (only for a build without the wide files).
     if (!off("DYNFLAGS_WIDE", "0")) flags.setWideAtlasReady(CodeWriter::apply(wideFlagAtlasPatches()));

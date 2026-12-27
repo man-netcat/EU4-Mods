@@ -786,6 +786,14 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = GEL_la_marck
+		trigger = {
+		government = monarchy
+		dti_la_marck_dynasty_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = BRG_julich
 		trigger = {
 		dti_holds_land_trigger = { tag = JUL province = 4768 }
@@ -2459,6 +2467,14 @@ defined_text = {
 	name = flag_GEL
 
 	text = {
+		localisation_key = GEL_la_marck
+		trigger = {
+		government = monarchy
+		dti_la_marck_dynasty_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = GEL_julich
 		trigger = {
 		OR = { dynasty = "van Egmond" dynasty = "van Jülich-Hengebach" }
@@ -3410,7 +3426,6 @@ defined_text = {
 		localisation_key = JAP_monarchy
 		trigger = {
 		government = monarchy
-		dynasty = "Yamato"
 		}
 	}
 
@@ -3424,6 +3439,22 @@ defined_text = {
 	name = flag_JUL
 
 	text = {
+		localisation_key = GEL_la_marck
+		trigger = {
+		government = monarchy
+		dti_la_marck_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = GEL_julich
+		trigger = {
+		government = monarchy
+		dti_egmond_dynasty_trigger = yes
+		}
+	}
+
+	text = {
 		localisation_key = JUL_late
 		trigger = {
 		dti_absolutism_age_5_trigger = yes
@@ -3432,17 +3463,9 @@ defined_text = {
 	}
 
 	text = {
-		localisation_key = JUL_heimbach_quarterly
+		localisation_key = JUL_berg
 		trigger = {
-		government = monarchy
-		dti_discovery_age_3_trigger = yes
-		}
-	}
-
-	text = {
-		localisation_key = JUL_heimbach
-		trigger = {
-		government = monarchy
+		dti_holds_land_trigger = { tag = BRG province = 84 }
 		}
 	}
 

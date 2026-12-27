@@ -162,7 +162,16 @@ void testGameBinary() {
     auto patches = wideFlagAtlasPatches();
     patches.push_back(mapNameCasePatch());
     patches.push_back(colonialTextFlagPatch());
+    patches.push_back(textFlagGapPatch());
+    for (const BytePatch& p : badboyListPatches()) {
+        patches.push_back(p);
+        // Both are the address of a text.
+        const auto text = [](const Bytes& b) { return uintptr_t(b[0] | b[1] << 8 | b[2] << 16 | b[3] << 24); };
+        CHECK(eu4.has(text(p.expected), {' ', ' ', 0}));
+        CHECK(eu4.has(text(p.replacement), {'\n', 0}));
+    }
     for (const BytePatch& p : patches) CHECK(eu4.has(p.address, p.expected));
+    CHECK(eu4.symbols.count(ADDR_BadboyListEnd) > 0);
 
     const std::pair<uintptr_t, const char*> called[] = {
         {ADDR_InstantTextBox_ChangeString, "CInstantTextBox::ChangeString"},
@@ -189,6 +198,8 @@ void testGameBinary() {
         {ADDR_MapNameModeEnd, "CEU3GraphicalMap::PostRender"},
         {ADDR_PossibleRivalEntryCtor, "CPossibleRivalEntry::CPossibleRivalEntry"},
         {ADDR_DeclareWarAllyEntryCtor, "CDeclareWarDialogueAllyEntry::CDeclareWarDialogueAllyEntry"},
+        {ADDR_TextFlagWidth, "CEU3BitmapFont::GetFlagWidth"},
+        {ADDR_BadboyList, "CCountry::GetCountryBadboyList"},
         {ADDR_DbGetName, "CCountryDataBase::GetName"},
         {ADDR_DbGetAdjective, "CCountryDataBase::GetAdjective"},
         {ADDR_PossibleRivalEntryCtorEnd, "CPossibleRivalEntry::Disable"}};

@@ -110,10 +110,14 @@ def main():
     names, construction = country_names(report), constructions(report)
     usa = colony_names.united_states()
     names["ATH"] = [Pick(greece.NAME, greece.MOUNT_ATHOS), *names.get("ATH", [Pick("ATH")])]
+    eyalets = rules.eyalet_names()
+    plain = eyalets.keys() - names.keys()  # their usual name is in zz_eu5_base_names
+    for tag in eyalets:
+        names[tag] = [Pick(f"{tag}_EYALET", rules.EYALET), *names.get(tag, [Pick(tag)])]
     titles = reachable(_with_rules(eu5_titles(report)))
     entries = {**names, "country_rank_name": titles, "country_flavor_prefix": reachable([Pick(usa.key + "_prefix", usa.condition), *prefixes(titles)]),
                colony_names.ENTRY: colony_names.picks()}
-    flavour = [colony_names.COLONY, usa, Pick(greece.TITLE, greece.MOUNT_ATHOS), *replacing_titles(titles)]
+    flavour = [rules.EYALET_TITLE, colony_names.COLONY, usa, Pick(greece.TITLE, greece.MOUNT_ATHOS), *replacing_titles(titles)]
 
     folder = "customizable_localization"
     write(f"{folder}/dynamic_names_core.txt",
@@ -123,6 +127,10 @@ def main():
     write("tools/exotic_govnames.txt", "\n".join(rules.native_titles()) + "\n")
 
     own = {**rules.templates(), **rules.horde_templates(construction), **colony_names.texts(), **greece.TEXTS}
+    for tag, name in eyalets.items():
+        # spelled out: EU5's PER is Périgord
+        adjective = L.base_names().get(f"{tag}_ADJ") or L.eu4_loc()[f"{tag}_ADJ"]
+        own.update({f"{tag}_EYALET": name, f"{tag}_EYALET_ADJ": adjective})
     for tag, special in conditional_names().items():
         own.update({special.key: special.name, special.key + "_ADJ": special.adjective,
                     f"{tag}_local": special.plain, f"{tag}_local_ADJ": special.plain_adjective})
@@ -130,6 +138,8 @@ def main():
         {p.key for picks in names.values() for p in picks},
         {p.key for picks in (construction, titles, entries["country_flavor_prefix"], flavour) for p in picks},
         own, rules.TEXT_OVERRIDES)
+    for tag in plain:
+        texts.pop(tag, None), texts.pop(f"{tag}_ADJ", None)
     name_loc.write(os.path.join(HERE, "localisation", "dynamic_names_core_l_english.yml"), texts)
     with open(os.path.join(HERE, "tools", "title_words.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(rules.title_words(

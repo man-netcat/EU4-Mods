@@ -31,6 +31,8 @@ HookSpec interfaceFlagHook();
 HookSpec colonialFlagHook();
 BytePatch colonialTextFlagPatch();
 BytePatch mapNameCasePatch();
+std::vector<BytePatch> badboyListPatches();
+BytePatch textFlagGapPatch();
 std::vector<BytePatch> wideFlagAtlasPatches();
 
 // Writes hooks and patches. Each one happens completely or not at all, and

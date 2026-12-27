@@ -217,6 +217,8 @@ python3 tools/check_generated.py && python3 tools/golden.py
   Pass stems to rebuild only those files, or `--force` to ignore the cache.
   A full rebuild takes about a minute on four cores.
 
+The tooltip on aggressive expansion lists one country per line, by its short name.
+
 ## Known limits
 
 - Localisation strings that insert a tag key directly (`[WLS]` in event

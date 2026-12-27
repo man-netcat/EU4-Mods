@@ -440,6 +440,20 @@ class TestConditionalPicks(unittest.TestCase):
         titles = {s: self.pick("ITZ", rank=s)[1] for s in (0, 1)}
         self.assertEqual(titles, {0: "Kuchkabal of Itza", 1: "Cah of Itza"})
 
+    def test_eyalets(self):
+        """Eyalet-i X, whatever the title and dynasty of the country are."""
+        want = {"TUN": "Tunus", "HUN": "Macaristan", "PER": "Pers", "MAM": "Misir", "SER": "Semendire",
+                "KAR": "Karaman", "CND": "Kastamonu", "BYZ": "Kostantiniyye", "AFG": "Kabul", "FRN": "Frankfurt"}
+        for tag, land in want.items():
+            for state in ({"subject_type": "eyalet"}, {"subject_type": "core_eyalet"},
+                          {"subject_type": "vassal", "reforms": {"eyalet_government"}}):
+                with self.subTest(tag=tag, **state):
+                    ctx = {**sim.history_ctx(tag), "is_subject": True, "subject_of": "TUR", **state}
+                    self.assertEqual(sim.name_of(tag, ctx).full, f"Eyalet-i {land}")
+                    self.assertEqual(sim.name_of(tag, ctx).map, land)
+        per = {**sim.history_ctx("PER"), "is_subject": True, "subject_of": "TUR", "subject_type": "eyalet"}
+        self.assertEqual(sim.name_of("PER", per).adjective, "Persian")
+
     def test_party_conditions_live_in_one_place(self):
         defs = S.definitions()
         self.assertIn(("NOT", (("dti_ghibellines_trigger", "=", "yes"),)), defs["dti_guelphs_trigger"])
@@ -628,7 +642,10 @@ class TestConditionalPicks(unittest.TestCase):
         # JAP is Imperial Japan (Empire of Japan at empire tier); the
         # Ashikaga shogunate name belongs to the separate Ashikaga
         # tag (dynasty-triggered construction rule, any tag).
-        self.assertEqual(self.pick("JAP"), ('JAP', 'Empire of Japan'))
+        # Any monarch has the chrysanthemum, not only the imperial house.
+        for dynasty in ("Yamana", "Yamato"):
+            self.assertEqual(self.pick("JAP", dynasty=dynasty), ('JAP_monarchy', 'Empire of Japan'))
+        self.assertEqual(self.pick("JAP", gov="republic")[0], "JAP")
         self.assertEqual(
             self.pick("ASH", dynasty="Ashikaga", gov="monarchy",
                       culture="togoku", culture_group="japanese_g",
@@ -1054,7 +1071,7 @@ class TestConditionalPicks(unittest.TestCase):
         for dynasty in ("van Egmond", "van Jülich-Hengebach"):
             with self.subTest(dynasty=dynasty):
                 self.assertEqual(self.pick("GEL", dynasty=dynasty)[0], "GEL_julich")
-        self.assertEqual(self.pick("GEL", dynasty="von der Mark")[0], "GEL")
+        self.assertEqual(self.pick("GEL", dynasty="de Bourgogne")[0], "GEL")
 
     def test_THU_wettin_flag_requires_a_reigning_wettin(self):
         self.assertEqual(self.pick("THU", dynasty="von Wettin")[0], "THU_wettin")

@@ -273,6 +273,7 @@ EU4_DYNASTIES = {
     "Urgell": "urgell",
     "Valencia": "valencia_campos",
     "van Egmond": "egmond",
+    "von der Mark": "mark",
     "van Jülich-Hengebach": "julich",
     "van Oranje": "orange",
     "Vasa": "vasa",

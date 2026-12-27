@@ -77,6 +77,7 @@ NAMED = {
     "percy_dynasty": 'dynasty = "Percy"',
     "tocco_dynasty": 'dynasty = "Tocco"',
     "crispo_dynasty": 'dynasty = "Crispo"',
+    "la_marck_dynasty": 'dynasty = "von der Mark"',
     "wattasid_dynasty": 'dynasty = "Wattasid"',
     "lang_dynasty": 'dynasty = "Lang"',
     "rinpungpa_dynasty": 'dynasty = "Rinpungpa"',

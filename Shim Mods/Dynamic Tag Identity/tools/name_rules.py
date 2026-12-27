@@ -6,11 +6,12 @@ of an EU5 mechanic. Conditions here are EU4 conditions. Countries are listed
 only when the rule is about that one country; every other rule finds its
 countries in the game files.
 """
-import functools, os
+import functools, glob, os, re
 
 import greece
 import localisation as L
 import simulator as sim
+from eu4_data import EU4_GAME
 from eu4_state import RELIGION_GROUP
 from name_entries import Pick, parsed
 from name_sources import bound_code, conditions, entry_code, eu4_names
@@ -36,6 +37,27 @@ def exact_rank(tier):
 def _lines(*conds):
     return "\n".join(conds)
 
+# EU4's own condition for the title Eyalet, for both kinds of eyalet
+EYALET = any_of([f"is_subject_of_type = {t}" for t in ("eyalet", "core_eyalet")]
+                + [f"has_reform = {r}" for r in ("eyalet_government", "barbary_eyalet_government")])
+EYALET_TITLE = Pick("rank_eyalet", EYALET)
+
+def _game_eyalet_names():
+    """The names that EU4 gives (eyalet_dynamic_name_change_effect): {"TUN": "Tunus"}."""
+    out = {}
+    for path in glob.glob(f"{EU4_GAME}/common/scripted_effects/*.txt"):
+        with open(path, encoding="latin-1") as f:
+            for tag, key in re.findall(r"tag = (\w+) \} eyalet_name_effect = \{ tag = (\w+)", f.read()):
+                out[tag] = L.eu4_loc()[key].removeprefix("Eyalet-i ")
+    del out["SAV"]  # the game says Yemen by mistake
+    return out
+
+def eyalet_names():
+    """{tag: its name as an eyalet}: EU4's, then those of eyalet_names.tsv"""
+    with open(os.path.join(HERE, "eyalet_names.tsv"), encoding="utf-8") as f:
+        own = dict(line.rstrip("\n").split("\t") for line in f if line.strip() and line[0] != "#")
+    return {**_game_eyalet_names(), **own}
+
 # ---------------- texts ----------------
 def templates():
     """Name templates and words that EU5 does not have."""
@@ -50,6 +72,9 @@ def templates():
         f"{C}_tre_empire": f"$ADJ$ {word('rank_empire', 'Empire')}",
         f"{C}_ashikaga_shogunate": f"Ashikaga {word('rank_japanese_shogunate', 'Shogunate')}",
         f"{C}_hsa_league": "Hanseatic League",
+        f"{C}_eyalet": "$RANK$-i $NAME$",
+        f"{C}_eyalet_map": "$NAME$",
+        "rank_eyalet": "Eyalet",
         "rank_peasant_republic_prefix": "Peasant",
         # EU4 calls the Shan confederation "Shan", EU5 the people.
         "SST": "Shan States",
@@ -129,6 +154,7 @@ def construction_picks(eu5_flavour):
     of_name = f"{C}_prefix_rank_of_name"
     picks = [
         Pick(f"{C}_name_tribe", "government = native"),
+        Pick(f"{C}_eyalet", EYALET),
         Pick(of_name, greece.MOUNT_ATHOS),
         # EU4 makes the elected emperor an empire at once. Below 1000
         # development the title follows the development (see EMPEROR_TITLES).

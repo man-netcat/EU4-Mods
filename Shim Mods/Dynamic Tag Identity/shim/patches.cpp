@@ -27,4 +27,19 @@ BytePatch colonialTextFlagPatch() {
     return {"flag in text: a colony's own flag stays unpainted", ADDR_BitmapFlagColonialJump, {0x74, 0x4f}, {0x74, 0x31}};
 }
 
+// A flag in text is 18 pixels wide and the text went on right behind it. Everything
+// that draws or measures text asks here; the flag's own size is set elsewhere.
+BytePatch textFlagGapPatch() {
+    constexpr unsigned char FLAG = 18, GAP = 4;
+    return {"flag in text: a gap behind it", ADDR_TextFlagWidth, {0xb8, FLAG, 0, 0, 0, 0xc3}, {0xb8, FLAG + GAP, 0, 0, 0, 0xc3}};
+}
+
+// The countries that aggressive expansion angers stand one per line. The game
+// puts two spaces between them; the new bytes are the address of its "\n".
+std::vector<BytePatch> badboyListPatches() {
+    const Bytes spaces{0x7f, 0xbc, 0x71, 0x02}, newline{0xae, 0x2d, 0x7d, 0x02};
+    return {{"aggressive expansion: a line per lost ally", ADDR_BadboyAlliesSeparator, spaces, newline},
+            {"aggressive expansion: a line per coalition candidate", ADDR_BadboyCoalitionSeparator, spaces, newline}};
+}
+
 } // namespace dynname

@@ -4,6 +4,13 @@ defined_text = {
 	name = country_flavor
 
 	text = {
+		localisation_key = rank_eyalet
+		trigger = {
+		OR = { is_subject_of_type = eyalet is_subject_of_type = core_eyalet has_reform = eyalet_government has_reform = barbary_eyalet_government }
+		}
+	}
+
+	text = {
 		localisation_key = country_rank_colony
 		trigger = {
 		is_colonial_nation = yes

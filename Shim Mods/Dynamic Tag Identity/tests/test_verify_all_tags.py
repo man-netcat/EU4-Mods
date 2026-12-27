@@ -1645,7 +1645,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('JAN', self.defs)
 
     def test_JAP_1444_start(self):
-        self.assertEqual(self.picks.get("JAP"), ('JAP', 'Empire of Japan'))
+        self.assertEqual(self.picks.get("JAP"), ('JAP_monarchy', 'Empire of Japan'))
         self.assertIn('JAP', self.defs)
 
     def test_JAR_1444_start(self):
@@ -1721,8 +1721,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('JSL', self.defs)
 
     def test_JUL_1444_start(self):
-        self.assertEqual(self.picks.get('JUL'), ('JUL_heimbach', 'County of Jülich'))
-        self.assertIn('JUL_heimbach', self.defs)
+        self.assertEqual(self.picks.get('JUL'), ('JUL', 'County of Jülich'))
 
     def test_KAA_1444_start(self):
         self.assertEqual(self.picks.get('KAA'), ('KAU', 'Tribal Kingdom of Kauaʻi'))

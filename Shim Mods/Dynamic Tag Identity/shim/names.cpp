@@ -25,12 +25,19 @@ bool NameResolver::fitsOnMap(int tagIdx, const std::string& tagStr, const CStrin
     return fits;
 }
 
+// The game renames some eyalets itself ("Eyalet-i Tunus") and puts the title in
+// front once more. The entries have those names too (eyalet_names.tsv).
+bool NameResolver::isEyaletName(const CString& overrideKey) {
+    const CString title = locOrEmpty("EYALET");
+    return !title.empty() && loc_.rawLocalize(overrideKey).rfind(title + "-i ", 0) == 0;
+}
+
 // Fills the slot for a country. False: the engine's own name stays.
 bool NameResolver::evaluate(const TagObj& tag, const std::string& tagStr, void* country, Slot& slot) {
     // The game's own names come first: set by a script or by the player. A
     // revolution has none; its title comes from the construction, as in EU5.
     const auto& overrideKey = *reinterpret_cast<const CString*>(static_cast<char*>(country) + OFF_COUNTRY_OVERRIDEKEY);
-    if (!overrideKey.empty() || countries_.shouldUseCustom(country)) return false;
+    if ((!overrideKey.empty() && !isEyaletName(overrideKey)) || countries_.shouldUseCustom(country)) return false;
 
     LiveRank rank(country);
     const void* entry = entries_.find(tagStr);
@@ -120,6 +127,11 @@ bool NameResolver::resolveFullForCountry(const void* country, CString& out) {
     return !out.empty();
 }
 
+void NameResolver::dropSubjectLine(CString& nameAndRank) {
+    const size_t end = nameAndRank.find('\n');
+    if (end != std::string::npos) nameAndRank.resize(end);
+}
+
 bool NameResolver::applyDiplomacyTitle(void* view, Fn_GetDisplayedNameAndRank origGDNAR) {
     if (!view) return false;
     int16_t idx = *reinterpret_cast<const int16_t*>((const char*)view + OFF_DIPLOVIEW_COUNTRYIDX);
@@ -133,6 +145,7 @@ bool NameResolver::applyDiplomacyTitle(void* view, Fn_GetDisplayedNameAndRank or
         origGDNAR(&raw.s, country, false);
         full = std::move(raw.s);
         raw.s.~CString();
+        dropSubjectLine(full);
     }
     if (full.empty()) return false;
     void* window = *reinterpret_cast<void**>((char*)view + OFF_DIPLOVIEW_WINDOW);

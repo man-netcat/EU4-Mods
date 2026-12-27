@@ -132,12 +132,22 @@ void testNames() {
     f.loc.texts.erase("FRA_SHORT");
     CHECK_EQ_STR(f.name(NameForm::Short), "France");
 
+    CString subject("Mong Nai\nTributary State of Lan Na");
+    NameResolver::dropSubjectLine(subject);
+    CHECK_EQ_STR(subject, "Mong Nai");
+    NameResolver::dropSubjectLine(subject);
+    CHECK_EQ_STR(subject, "Mong Nai");
+
     // Names set by a script or the player win, with or without a name entry.
     for (const char* entry : {"", "FRA"}) {
         if (*entry) f.entries.picks[entry] = "FRA";
         CHECK_EQ_STR(f.name(NameForm::Full), "County of France");
         country.overrideKey() = "AUSTRIAN_EMPIRE";
         CHECK_EQ_STR(f.name(NameForm::Full), "(vanilla)");
+        f.loc.texts["EYALET"] = "Eyalet";
+        f.loc.texts["EY9"] = "Eyalet-i Tunus";
+        country.overrideKey() = "EY9";
+        CHECK(f.name(NameForm::Full) != "(vanilla)");
         country.overrideKey().clear();
         f.countries.shouldUseCustom = [](const void*) { return true; };
         CHECK_EQ_STR(f.name(NameForm::Full), "(vanilla)");
