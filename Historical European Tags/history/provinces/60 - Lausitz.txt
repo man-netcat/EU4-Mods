@@ -3,7 +3,6 @@
 owner = SOR
 controller = SOR
 add_core = SOR
-add_core = BOH
 capital = "Budyšín"
 culture = sorbian
 religion = catholic
@@ -33,7 +32,6 @@ discovered_by = ottoman
  	owner = HAB
 	controller = HAB
 	add_core = HAB
-	remove_core = BOH
 }# Battle of Mohac where Lajos II dies -> Habsburg succession
 1531.1.1 = { religion = protestant }
 1618.5.23 = {

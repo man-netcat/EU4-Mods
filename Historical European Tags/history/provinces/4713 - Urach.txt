@@ -9,7 +9,6 @@ base_tax = 3
 base_production = 3
 base_manpower = 2
 trade_goods = grain
-add_core = WUR
 add_core = URW
 
 discovered_by = eastern
@@ -18,7 +17,7 @@ discovered_by = muslim
 discovered_by = ottoman
 
 1444.1.1 = { owner = URW controller = URW }
-1482.12.14 = { owner = WUR controller = WUR } # Treaty of Munsingen: Wurttemberg is one again
+1482.12.14 = { owner = WUR controller = WUR add_core = WUR } # Treaty of Munsingen: Wurttemberg is one again
 1519.1.1 = { 
 	controller = HAB 
 	owner = HAB 

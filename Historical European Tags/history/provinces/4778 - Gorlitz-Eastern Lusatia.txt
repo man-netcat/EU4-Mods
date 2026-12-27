@@ -10,7 +10,6 @@ base_production = 2
 trade_goods = livestock
 base_manpower = 1
 add_core = SOR
-add_core = BOH
 discovered_by = eastern
 discovered_by = western
 discovered_by = muslim
@@ -25,7 +24,6 @@ discovered_by = ottoman
  	owner = HAB
 	controller = HAB
 	add_core = HAB
-	remove_core = BOH
 }# Battle of Mohac where Lajos II dies -> Habsburg succession
 1531.1.1 = { religion = protestant }
 1618.5.23 = {

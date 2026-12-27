@@ -162,6 +162,9 @@ The history files are kept right for every date up to 1821, not only for the sta
   mostly the land of somebody else (Osnabrück, Koblenz, the Palatinate). `GTN` was governed by Calenberg.
   `DOR`, `OSL`, `KRB`, `REV` and the small Silesian duchies are releasable by choice.
 - `GZR` has the consuls of Caffa, one for each year that the list knows.
+- Cores: a country that HET puts on the map is the only one with land that has a core there. EU4's former owner
+  gets its core on the day that it takes the land. Releasable countries keep theirs. Two real claims stay: Cilli in
+  Slavonia, and the Circassians and Tatars around Matrega.
 - A province file replaces the game's whole file. Start from the game's copy, so that its later events,
   religion, forts and `is_city` stay. The dates taken out on purpose are in `CHANGED` in the checker.
 - `WEI` stays off the map: the game's `THU` already is Saxe-Weimar after 1572, with the same dukes.

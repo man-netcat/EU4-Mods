@@ -11,8 +11,6 @@ base_tax = 2
 base_production = 2
 base_manpower = 1
 is_city = yes
-add_core = BRU
-add_core = CLB
 add_core = HOY
 discovered_by = eastern
 discovered_by = western
@@ -22,7 +20,7 @@ discovered_by = ottoman
 
 1444.1.1 = { owner = HOY controller = HOY }
 1529.1.1 = { religion = protestant }
-1582.2.25 = { owner = BRU controller = BRU } # Otto VIII, the last count of Hoya, dies
+1582.2.25 = { owner = BRU controller = BRU add_core = BRU add_core = CLB } # Otto VIII, the last count of Hoya, dies
 1692.1.1 = {
  owner = HAN
  controller = HAN

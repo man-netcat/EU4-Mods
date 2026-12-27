@@ -2,7 +2,6 @@
 
 owner = PAL
 controller = PAL
-add_core = PAL
 add_core = NMB
 culture = bavarian
 religion = catholic
@@ -24,7 +23,7 @@ discovered_by = ottoman
 
 
 1444.1.1 = { owner = NMB controller = NMB }
-1499.4.8 = { owner = PAL controller = PAL } # Otto II of Mosbach dies, the Elector inherits
+1499.4.8 = { owner = PAL controller = PAL add_core = PAL } # Otto II of Mosbach dies, the Elector inherits
 1618.5.6 = { owner = BAV controller = BAV add_core = BAV } # Battle of Prague
 1704.8.13 = {
  owner = HAB

@@ -11,7 +11,6 @@ base_tax = 3
 base_production = 3
 base_manpower = 2
 #is_city = yes
-add_core = BOH
 add_core = MVA
 discovered_by = KAZ
 discovered_by = CRI
@@ -33,7 +32,6 @@ discovered_by = ottoman
 	owner = HAB
 	controller = HAB
 	add_core = HAB
-	remove_core = BOH
 } # Battle of Mohac where Lajos II dies -> Habsburg succession
 1618.5.23 = { # Defenestration of Prague
 	owner = BOH

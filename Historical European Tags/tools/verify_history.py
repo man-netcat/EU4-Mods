@@ -3,6 +3,9 @@
 
   * text: cp1252 without UTF-8 leftovers, balanced braces
   * provinces: no setting or dated event of EU4's own file is lost, except those in CHANGED
+  * cores: on the first day no country with land of its own has a core on another's, except CLAIMS
+    and EU4's own where HET keeps the owner;
+    a new owner has a core, except where EU4 has an occupation
   * treaties: both countries are on the map from the first day to the last
   * countries: HET's on-map countries have a ruler of their own, dated in order, on every day that they exist
 
@@ -21,11 +24,16 @@ CHANGED = {
     263: "1675.11.21", 4723: "1675.11.21", 2966: "1476.1.1", 4238: "1526.8.30 1618.5.23 1620.11.8",  # one Silesia
     152: "1456.11.9", 178: "1480.1.1", 369: "1469.1.1", 1978: "1472.2.20", 1104: "1720.1.1", 1105: "1720.1.1",
     188: "1467.6.15 1475.11.30 1476.1.1 1477.1.5 1551.4.10 1559.4.3",
-    4766: "1467.6.15 1475.11.30 1476.1.1 1477.1.5 1480.7.10 1483.3.23 1551.3.20",
+    4766: "1430.6.26 1467.6.15 1475.11.30 1476.1.1 1477.1.5 1480.7.10 1483.3.23 1551.3.20",
     4708: "1503.12.1 1704.8.13 1714.9.7 1742.2.1 1745.1.1",
     1769: "1452.1.1 1457.11.24", 4767: "1680.1.1 1697.4.19 1697.12.14 1718.12.11 1777.12.30",
     2203: "1569.1.1 1578.9.9 1590.3.21 1607.1.1 1612.11.20 1625.1.1 1727.1.1",
     1481: "1453.1.1", 1497: "1453.1.1", 1498: "1453.1.1",  # the Greenland waters are known from the start
+}
+# Cores of other countries on the first day that are real claims.
+CLAIMS = {
+    (152, "CLI"),  # the counts of Cilli held much of Slavonia, until 1456
+    (2447, "CIR"), (2447, "CRI"),  # EU4's own: Circassians and Tatars around Matrega
 }
 # Subjects that go on alone when their treaty ends.
 FREED = {"NMB", "ZWE", "KAK"}
@@ -53,6 +61,27 @@ def date(text):
     return tuple(map(int, text.split(".")))
 
 
+def cores(path):
+    """[(day, owner, cores)] on the first day and after each change of owner"""
+    owner, held, out = None, [], []
+    events = items(path)
+    dated = sorted((date(k), v) for k, v in events if re.fullmatch(r"\d+\.\d+\.\d+", k))
+    for day, text in [((0, 0, 0), " ".join(f"{k} = {v}" for k, v in events if k in OWNERSHIP))] + dated:
+        before = owner
+        for key, tag in re.findall(r"\b(owner|add_core|remove_core) = (\w+)", text):
+            if key == "owner":
+                owner = tag
+            elif key == "add_core" and tag not in held:
+                held.append(tag)
+            elif key == "remove_core" and tag in held:
+                held.remove(tag)
+        if day <= START:
+            out = [(START, owner, list(held))]
+        elif owner != before:
+            out.append((day, owner, list(held)))
+    return out
+
+
 def main():
     wrong = []
     for path in glob.glob(glob.escape(HET) + "/history/*/*.txt"):
@@ -75,6 +104,19 @@ def main():
             rest = re.sub(r"\b(owner|controller|add_core|remove_core) = \w+ ?", "", value)
             if not any(k == key and rest == re.sub(r"\b(owner|controller|add_core|remove_core) = \w+ ?", "", v) for k, v in ours):
                 wrong.append(f"province {pid}: lost {key} = {value}")
+
+    landed = state.living_tags(START)
+    for path in glob.glob(glob.escape(HET) + "/history/provinces/*.txt"):
+        pid = int(re.match(r"\d+", os.path.basename(path))[0])
+        theirs = cores(game[pid])
+        occupied = {(d, o) for d, o, held in theirs if o not in held}
+        claims = {(t, o) for d, o, held in theirs if d == START for t in held}
+        for day, owner, held in cores(path):
+            if owner and owner not in held and (day, owner) not in occupied:
+                wrong.append(f"province {pid}: {owner} has no core on {day}")
+            if day == START:
+                wrong += [f"province {pid}: {t} has a core on the land of {owner}" for t in held
+                          if t != owner and t in landed and (t, owner) not in claims and (pid, t) not in CLAIMS]
 
     tags = set(re.findall(r"^\s*(\w{3})\s*=", open(glob.glob(glob.escape(HET) + "/common/country_tags/*.txt")[0], encoding="cp1252").read(), re.M))
     days = {START}

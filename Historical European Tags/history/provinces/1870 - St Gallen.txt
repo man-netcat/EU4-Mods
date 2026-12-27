@@ -11,7 +11,6 @@ base_tax = 4
 base_production = 4
 base_manpower = 2
 is_city = yes
-add_core = SWI
 add_core = STG
 1444.1.1 = { owner = STG controller = STG }
 discovered_by = western
@@ -27,5 +26,5 @@ discovered_by = ottoman
 1654.1.1 = { unrest = 0 }
 1656.1.1 = { unrest = 7 } # Protestants are expelled from Schwyz which lead to the First War of Villmergen
 1657.1.1 = { unrest = 2 } # An agreement is concluded at Villmergren but tensions remain
-1798.4.12 = { owner = SWI controller = SWI } # The Helvetic Republic ends the rule of the abbots
+1798.4.12 = { owner = SWI controller = SWI add_core = SWI } # The Helvetic Republic ends the rule of the abbots
 1806.7.12 = { hre = no } # The Holy Roman Empire is dissolved
