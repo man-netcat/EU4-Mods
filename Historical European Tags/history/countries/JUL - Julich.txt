@@ -4,7 +4,55 @@ government_rank = 1
 primary_culture = hessian
 religion = catholic
 technology_group = western
-capital = 4768 # JÃ¼lich
+capital = 4768 # Jülich
 fixed_capital = 4768
 
-#releasable
+# The dukes of Jülich-Berg ruled both duchies. Berg (BRG) is the vassal of Jülich
+# until 1511, when John III of Cleves inherits all of it through his wife Maria.
+
+1423.6.25 = {
+	monarch = {
+		name = "Adolf VII"
+		dynasty = "von Jülich-Berg"
+		birth_date = 1370.1.1
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}
+
+1437.7.14 = {
+	monarch = {
+		name = "Gerhard II"
+		dynasty = "von Jülich-Berg"
+		birth_date = 1416.1.1
+		adm = 3
+		dip = 3
+		mil = 4
+	}
+}
+
+1455.1.9 = {
+	heir = {
+		name = "Wilhelm"
+		monarch_name = "Wilhelm IV"
+		dynasty = "von Jülich-Berg"
+		birth_date = 1455.1.9
+		death_date = 1511.9.6
+		claim = 95
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}
+
+1475.8.18 = {
+	monarch = {
+		name = "Wilhelm IV"
+		dynasty = "von Jülich-Berg"
+		birth_date = 1455.1.9
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}

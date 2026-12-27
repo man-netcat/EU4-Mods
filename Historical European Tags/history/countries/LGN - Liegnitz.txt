@@ -17,11 +17,19 @@ fixed_capital = 4238
 		dip = 2
 		mil = 0
 	}
+}
+
+1446.5.3 = {
 	heir = {
-		name = "Fryderyk I"
+		name = "Fryderyk"
+		monarch_name = "Fryderyk I"
 		dynasty = "Piast"
 		claim = 50
 		birth_date = 1446.5.3
+		death_date = 1488.5.9
+		adm = 3
+		dip = 3
+		mil = 2
 	}
 }
 

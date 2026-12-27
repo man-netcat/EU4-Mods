@@ -1,14 +1,27 @@
-#Faroe Islands (incl. Thorshavn).
+#1979 - Färöarna
 
 owner = NOR
-controller = NOR
-add_core = NOR
-add_core = FAE
-discovered_by = western
+controller = NOR 
 culture = icelandic
 religion = catholic
-capital = "TÃ³rshavn"
-base_tax = 1
+hre = no
+base_tax = 1 
 base_production = 1
 base_manpower = 1
 trade_goods = fish
+capital = "Tórshavn"
+is_city = yes
+add_core = NOR
+add_core = FAE
+
+
+
+discovered_by = western
+
+
+1536.1.1 = {
+	religion = protestant
+	owner = DAN
+	controller = DAN
+	add_core = DAN
+}

@@ -8,18 +8,62 @@ technology_group = eastern
 capital = 1767	# Veroce (Slavonia)
 fixed_capital = 1767
 
-#releasable
 
-# Dummy ruler of the Slavonian crown so SLA knows von Habsburg as its native
-# dynasty and can exist as Hungary's junior partner at the 1444 start. Mirrors
-# the base Bayreuth (BYT) and Mecklenburg-Stargard (MST) dummies: the crown of
-# Slavonia was held by the king of Hungary, carried from 1445 by the regency
-# for Ladislaus Postumus of the House of Habsburg.
+# The kings of Hungary, until Mohacs. The first one is there so that Slavonia can
+# start as the junior partner of Hungary: from 1445 the regents ruled in his name.
+
 1444.1.1 = {
 	monarch = {
 		name = "Ladislaus Postumus"
 		dynasty = "von Habsburg"
 		birth_date = 1440.2.22
+		adm = 1
+		dip = 1
+		mil = 1
+	}
+}
+
+1457.11.24 = {
+	monarch = {
+		name = "Mátyás"
+		dynasty = "Corvin"
+		birth_date = 1443.2.23
+		adm = 6
+		dip = 3
+		mil = 5
+	}
+}
+
+1490.7.15 = {
+	monarch = {
+		name = "Vladislav II"
+		dynasty = "Jagiellon"
+		birth_date = 1456.3.1
+		adm = 1
+		dip = 2
+		mil = 1
+	}
+}
+
+1506.7.1 = {
+	heir = {
+		name = "Ludvik"
+		monarch_name = "Ludvik I"
+		dynasty = "Jagiellon"
+		birth_date = 1506.7.1
+		death_date = 1526.8.29
+		claim = 95
+		adm = 1
+		dip = 1
+		mil = 1
+	}
+}
+
+1516.3.14 = {
+	monarch = {
+		name = "Ludvik I"
+		dynasty = "Jagiellon"
+		birth_date = 1506.7.1
 		adm = 1
 		dip = 1
 		mil = 1

@@ -7,14 +7,269 @@ technology_group = western
 capital = 4774 # Fulda
 fixed_capital = 4774
 
-#releasable
-
 1440.1.1 = {
 	monarch = {
 		name = "Hermann II von Buchenau"
 		birth_date = 1395.1.1
-		dip = 2
 		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1449.4.13 = {
+	monarch = {
+		name = "Reinhard von Weilnau"
+		birth_date = 1424.1.1
+		adm = 2
+		dip = 3
+		mil = 2
+	}
+}
+
+1472.1.1 = {
+	monarch = {
+		name = "Johann II von Henneberg-Schleusingen"
+		birth_date = 1439.7.2
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1513.5.20 = {
+	monarch = {
+		name = "Hartmann II von Kirchberg"
+		birth_date = 1466.1.1
+		adm = 1
+		dip = 2
+		mil = 2
+	}
+}
+
+1529.4.1 = {
+	monarch = {
+		name = "Johann III von Henneberg-Schleusingen"
+		birth_date = 1503.4.30
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1541.5.20 = {
+	monarch = {
+		name = "Philipp Schenk zu Schweinsberg"
+		birth_date = 1485.1.1
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1550.1.15 = {
+	monarch = {
+		name = "Wolfgang Dietrich von Eusigheim"
+		adm = 2
+		dip = 2
+		mil = 1
+	}
+}
+
+1558.1.1 = {
+	monarch = {
+		name = "Wolfgang Schutzbar"
+		birth_date = 1530.1.1
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1567.11.30 = {
+	monarch = {
+		name = "Philipp Georg Schenk zu Schweinsberg"
+		birth_date = 1530.1.1
+		adm = 2
+		dip = 1
+		mil = 1
+	}
+}
+
+1568.2.25 = {
+	monarch = {
+		name = "Wilhelm Hartmann von Klauer"
+		birth_date = 1530.1.1
+		adm = 2
+		dip = 2
+		mil = 1
+	}
+}
+
+1570.1.22 = {
+	monarch = {
+		name = "Balthasar von Dernbach"
+		birth_date = 1548.1.1
+		adm = 4
+		dip = 1
+		mil = 3
+	}
+}
+
+1576.6.23 = {
+	monarch = {
+		name = "Julius Echter von Mespelbrunn"
+		birth_date = 1545.3.18
+		adm = 5
+		dip = 3
+		mil = 3
+	}
+}
+
+1602.12.1 = {
+	monarch = {
+		name = "Balthasar von Dernbach"
+		birth_date = 1548.1.1
+		adm = 4
+		dip = 1
+		mil = 3
+	}
+}
+
+1606.3.15 = {
+	monarch = {
+		name = "Johann Friedrich von Schwalbach"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1623.1.1 = {
+	monarch = {
+		name = "Johann Bernhard Schenk zu Schweinsberg"
+		birth_date = 1584.1.1
+		adm = 4
+		dip = 2
+		mil = 3
+	}
+}
+
+1632.11.16 = {
+	monarch = {
+		name = "Johann Adolf von Hoheneck"
+		adm = 1
+		dip = 2
+		mil = 2
+	}
+}
+
+1635.1.1 = {
+	monarch = {
+		name = "Hermann Georg von Neuhof"
+		birth_date = 1596.1.1
+		adm = 2
+		dip = 2
+		mil = 1
+	}
+}
+
+1644.1.25 = {
+	monarch = {
+		name = "Joachim von Gravenegg"
+		birth_date = 1594.1.1
+		adm = 4
+		dip = 3
+		mil = 1
+	}
+}
+
+1671.1.4 = {
+	monarch = {
+		name = "Bernhard Gustav von Baden-Durlach"
+		birth_date = 1631.12.24
+		adm = 2
+		dip = 4
+		mil = 3
+	}
+}
+
+1677.12.26 = {
+	monarch = {
+		name = "Placidus von Droste"
+		birth_date = 1641.2.1
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1700.6.22 = {
+	monarch = {
+		name = "Adalbert von Schleifras"
+		birth_date = 1650.2.18
+		adm = 4
+		dip = 3
+		mil = 1
+	}
+}
+
+1714.10.6 = {
+	monarch = {
+		name = "Konstantin von Buttlar"
+		birth_date = 1679.9.29
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1726.3.13 = {
+	monarch = {
+		name = "Adolf von Dalberg"
+		birth_date = 1678.5.29
+		adm = 4
+		dip = 3
+		mil = 1
+	}
+}
+
+1737.11.3 = {
+	monarch = {
+		name = "Amand von Buseck"
+		birth_date = 1685.2.2
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1756.12.4 = {
+	monarch = {
+		name = "Adalbert II von Walderdorff"
+		birth_date = 1697.8.29
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1759.10.22 = {
+	monarch = {
+		name = "Heinrich VIII von Bibra"
+		birth_date = 1711.8.22
+		adm = 5
+		dip = 3
+		mil = 1
+	}
+}
+
+1788.11.18 = {
+	monarch = {
+		name = "Adalbert III von Harstall"
+		birth_date = 1737.3.18
+		adm = 3
+		dip = 2
 		mil = 1
 	}
 }

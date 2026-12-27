@@ -554,8 +554,7 @@ class TestEveryTag1444Start(unittest.TestCase):
 
     def test_BRG_1444_start(self):
         # Owns Julich (4768) at start -> julich ownership variant.
-        self.assertEqual(self.picks.get("BRG"), ('BRG_julich', 'County of Berg'))
-        self.assertIn('BRG_julich', self.defs)
+        self.assertEqual(self.picks.get("BRG"), ('BRG', 'County of Berg'))
 
     def test_BRI_1444_start(self):
         self.assertEqual(self.picks.get("BRI"), ('BRI', 'Duchy of Brittany'))
@@ -1721,7 +1720,7 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('JSL', self.defs)
 
     def test_JUL_1444_start(self):
-        self.assertEqual(self.picks.get('JUL'), ('JUL', 'County of Jülich'))
+        self.assertEqual(self.picks.get('JUL'), ('JUL_berg', 'County of Jülich'))
 
     def test_KAA_1444_start(self):
         self.assertEqual(self.picks.get('KAA'), ('KAU', 'Tribal Kingdom of Kauaʻi'))

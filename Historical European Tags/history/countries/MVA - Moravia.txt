@@ -1,0 +1,129 @@
+government = monarchy
+add_government_reform = feudalism_reform
+primary_culture = czech
+religion = catholic
+government_rank = 1
+capital = 4237 # Olomouc
+technology_group = western
+
+# The governors (hejtman) who ruled Moravia for the crown of Bohemia, until 1526
+
+1440.1.1 = {
+	monarch = {
+		name = "Jan"
+		dynasty = "z Cimburka"
+		adm = 4
+		dip = 3
+		mil = 2
+	}
+}
+
+1459.1.1 = {
+	monarch = {
+		name = "Viktorin"
+		dynasty = "z Podebrad"
+		adm = 2
+		dip = 3
+		mil = 3
+	}
+}
+
+1463.1.1 = {
+	monarch = {
+		name = "Jindrich"
+		dynasty = "z Lipé"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1465.1.1 = {
+	monarch = {
+		name = "Viktorin"
+		dynasty = "z Podebrad"
+		adm = 2
+		dip = 3
+		mil = 3
+	}
+}
+
+1469.5.3 = {
+	monarch = {
+		name = "Ctibor"
+		dynasty = "z Cimburka"
+		adm = 6
+		dip = 4
+		mil = 2
+	}
+}
+
+1494.1.1 = {
+	monarch = {
+		name = "Vratislav"
+		dynasty = "z Pernstejna"
+		adm = 4
+		dip = 3
+		mil = 2
+	}
+}
+
+1496.1.1 = {
+	monarch = {
+		name = "Jan"
+		dynasty = "z Lomnice"
+		adm = 4
+		dip = 3
+		mil = 2
+	}
+}
+
+1515.1.1 = {
+	monarch = {
+		name = "Jan"
+		dynasty = "z Pernstejna"
+		adm = 4
+		dip = 3
+		mil = 3
+	}
+}
+
+1519.1.1 = {
+	monarch = {
+		name = "Arkleb"
+		dynasty = "z Boskovic"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1523.1.1 = {
+	monarch = {
+		name = "Jan"
+		dynasty = "z Kunstatu"
+		adm = 3
+		dip = 2
+		mil = 2
+	}
+}
+
+1525.1.1 = {
+	monarch = {
+		name = "Jan"
+		dynasty = "ze Sternberka"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1526.1.1 = {
+	monarch = {
+		name = "Jan"
+		dynasty = "z Pernstejna"
+		adm = 4
+		dip = 3
+		mil = 3
+	}
+}

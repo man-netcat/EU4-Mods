@@ -129,6 +129,7 @@ FDA	FDA	Prince-Bishopric of Fulda
 FER	FER_quarterly	Duchy of Ferrara
 FOX	FOX	Meskawki Tribe
 FRA	FRA_renaissance	Kingdom of France
+FRE	FRE	Prince-Bishopric of Freising
 FRN	FRN	Free City of Frankfurt
 FUL	FUL	Tribal Kingdom of Great Fulo
 FZA	FZA	Malikate of Fezzan
@@ -160,6 +161,7 @@ HES	HES	County of Hesse
 HJO	HJO	Domain of the Later Hojo
 HNI	HNI	Hasíinay Tribe
 HOD	HOD	Tribe of Khodynt
+HOY	HOY	County of Hoya
 HSA	HSA	Hanseatic League
 HSK	HSK	Domain of the Hosokawa
 HTK	HTK	Domain of the Hatakeyama
@@ -187,6 +189,7 @@ JSL	JSL	Princedom of Jaisalmer
 KAA	KAA	Tribal Kingdom of Kaua'i
 KAC	KAC	Chiefdom of Dimasa
 KAF	KAF	Kingdom of Kaffa
+KAK		Duchy of Kakheti
 KAM	KAM	Chiefdom of Kham
 KAN	KAN	Tribal Kingdom of Kano
 KAS	KAS	Emirate of Yarkand
@@ -214,7 +217,7 @@ KMN	KMN	Kingdom of Kumaon
 KMT	KMT	Princedom of Kamata
 KND	KND	Princedom of Kandy
 KNG	KNG	Sultanate of Kong
-KNI	KNI	
+KNI	KNI	Knights Hospitaller
 KNO	KNO	Domain of the Kono
 KOC	KOC	Princedom of Cochin
 KOL	KOL	Prince-Archbishopric of Cologne
@@ -297,12 +300,10 @@ MOL	MOL	Principality of Moldavia
 MON	MON	Metropolis of Zeta
 MOR	MOR	Saadi Sultanate of Morocco
 MRA	MRA	Tribal Kingdom of Maravi
-MRB	MRB	Prince-Bishopric of Merseburg
 MRE	MRE	Sultanate of Marehan
 MRI	MRI	Domain of the Mori
 MSC	MSC	Mescalero Tribe
 MSG	MSG	Missisage Tribe
-MST	MST	County of Mecklenburg-Stargard
 MSY	MSY	Sheikhdom of Musha'sha'
 MUG	MUG	Mughal Empire
 MUN	MUN	Prince-Bishopric of Münster
@@ -322,7 +323,6 @@ NJR	NJR	Emirate of Yam
 NKO	NKO	Tribal Kingdom of Nkore
 NOG	NOG	Nogai Yurt
 NOO	NOO	Nyoongah Tribe
-NOR	NOR_late	Kingdom of Norway
 NSA	NSA	County of Nassau
 NTC	NTC	Nashit'ush Tribe
 NTZ	NTZ	Natchez Tribe
@@ -344,7 +344,6 @@ ONE	ONE	Onyota'aka Tribe
 ONO	ONO	Ononda'gega' Tribe
 ORD	ORD	Earldom of Ormond
 ORI	ORI	Kingdom of Orissa
-ORK	ORK	Earldom of Orkney
 ORM	ORM	Emirate of Ormus
 OSA	OSA	Wazhazhe Tribe
 OSH	OSH	Osheaga Tribe
@@ -365,7 +364,7 @@ PGR	PGR	Princedom of Pagarruyung
 PHA	PHA	Chiefdom of the Phagmodrupa
 PIM	PIM	Akimel O'odham Tribe
 PLB	PLB	Kingdom of Palembang
-PLC	PLC	Polish-Lithuanian Commonwealth
+PLC	PLC_king_bathory	Polish-Lithuanian Commonwealth
 PLW	PLW	Palawa Tribe
 POR	POR_late	Kingdom of Portugal
 POT	POT	Bodewadomik Tribe
@@ -504,4 +503,5 @@ ZAN	ZAN	Emirate of Kilwa
 ZAZ	ZAZ	Hetmanate of Zaporizhia
 ZIM	ZIM	Tribal Kingdom of Mutapa
 ZNI	ZNI	Zuni Tribe
+ZWE	ZWE	County Palatine of Zweibrücken
 ZZZ	ZZZ	Tribal Kingdom of Zazzau

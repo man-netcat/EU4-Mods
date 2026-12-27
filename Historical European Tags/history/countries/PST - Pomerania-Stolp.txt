@@ -8,3 +8,27 @@ capital = 2995	# Stolp
 fixed_capital = 2995
 
 #releasable
+
+# The dukes of Pomerania-Stolp. The last one is Eric of Pomerania, once king of Denmark, Sweden and Norway.
+
+1418.1.1 = {
+	monarch = {
+		name = "Bogislaw IX"
+		dynasty = "Gryf"
+		birth_date = 1407.1.1
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}
+
+1446.12.7 = {
+	monarch = {
+		name = "Erik I"
+		dynasty = "Gryf"
+		birth_date = 1382.1.1
+		adm = 1
+		dip = 2
+		mil = 3
+	}
+}

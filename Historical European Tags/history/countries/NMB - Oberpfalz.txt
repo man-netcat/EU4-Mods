@@ -7,4 +7,37 @@ technology_group = western
 capital = 1757 # Oberpfalz
 fixed_capital = 1757
 
-#releasable
+# The dukes of Palatinate-Neumarkt: Christopher, also king of Denmark, and then the line of Mosbach, until 1499
+
+1443.3.14 = {
+	monarch = {
+		name = "Christoph"
+		dynasty = "von Wittelsbach"
+		birth_date = 1416.2.26
+		adm = 3
+		dip = 2
+		mil = 2
+	}
+}
+
+1448.1.6 = {
+	monarch = {
+		name = "Otto I"
+		dynasty = "von Wittelsbach"
+		birth_date = 1390.8.24
+		adm = 3
+		dip = 4
+		mil = 2
+	}
+}
+
+1461.7.5 = {
+	monarch = {
+		name = "Otto II"
+		dynasty = "von Wittelsbach"
+		birth_date = 1435.6.22
+		adm = 3
+		dip = 3
+		mil = 2
+	}
+}

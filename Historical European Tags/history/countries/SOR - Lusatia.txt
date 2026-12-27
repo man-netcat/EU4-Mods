@@ -1,0 +1,178 @@
+government = monarchy
+add_government_reform = feudalism_reform
+government_rank = 1
+technology_group = western
+primary_culture = sorbian
+religion = catholic
+capital = 60	# Oberlausitz
+
+# The governors (Landvogt) of Upper Lusatia for the crown of Bohemia, until 1526
+
+1425.1.1 = {
+	monarch = {
+		name = "Albrecht"
+		dynasty = "von Kolditz"
+		adm = 3
+		dip = 3
+		mil = 2
+	}
+}
+
+1448.9.1 = {
+	monarch = {
+		name = "Hans"
+		dynasty = "von Kolditz"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1454.1.1 = {
+	monarch = {
+		name = "Heinrich"
+		dynasty = "von Rosenberg"
+		adm = 2
+		dip = 3
+		mil = 2
+	}
+}
+
+1459.1.1 = {
+	monarch = {
+		name = "Johann"
+		dynasty = "von Wartenberg"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1465.1.1 = {
+	monarch = {
+		name = "Benes"
+		dynasty = "von Kolowrat"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1467.1.1 = {
+	monarch = {
+		name = "Jaroslav"
+		dynasty = "von Sternberg"
+		adm = 2
+		dip = 3
+		mil = 4
+	}
+}
+
+1471.1.1 = {
+	monarch = {
+		name = "Friedrich"
+		dynasty = "Piast"
+		adm = 4
+		dip = 4
+		mil = 2
+	}
+}
+
+1475.1.1 = {
+	monarch = {
+		name = "Stefan"
+		dynasty = "Zápolya"
+		adm = 3
+		dip = 4
+		mil = 5
+	}
+}
+
+1480.1.1 = {
+	monarch = {
+		name = "Johann Filipec"
+		adm = 3
+		dip = 5
+		mil = 2
+	}
+}
+
+1481.1.1 = {
+	monarch = {
+		name = "Georg"
+		dynasty = "von Stein"
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}
+
+1490.4.26 = {
+	monarch = {
+		name = "Sigismund"
+		dynasty = "von Wartenberg"
+		adm = 3
+		dip = 2
+		mil = 2
+	}
+}
+
+1504.1.1 = {
+	monarch = {
+		name = "Sigismund"
+		dynasty = "Jagiellon"
+		adm = 5
+		dip = 4
+		mil = 3
+	}
+}
+
+1507.1.1 = {
+	monarch = {
+		name = "Sigismund"
+		dynasty = "von Wartenberg"
+		adm = 3
+		dip = 2
+		mil = 2
+	}
+}
+
+1511.1.1 = {
+	monarch = {
+		name = "Christoph"
+		dynasty = "von Wartenberg"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1515.1.1 = {
+	monarch = {
+		name = "Albrecht"
+		dynasty = "von Sternberg"
+		adm = 3
+		dip = 2
+		mil = 2
+	}
+}
+
+1517.1.1 = {
+	monarch = {
+		name = "Wilhelm"
+		dynasty = "von Eulenburg"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1519.1.1 = {
+	monarch = {
+		name = "Karl"
+		dynasty = "z Podebrad"
+		adm = 4
+		dip = 4
+		mil = 2
+	}
+}

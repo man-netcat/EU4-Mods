@@ -57,15 +57,21 @@ def waivers():
         rows = [line.rstrip("\n").split("\t") for line in f][1:]
     return {(mark, tag, what): cause for mark, tag, what, cause in rows}
 
+def _shipped():
+    """The tags that the shim has a flag for. It logs nothing for the others:
+    the game shows their own <TAG>.tga."""
+    with open(os.path.join(HERE, "tools", "flag_manifest.txt"), encoding="utf-8") as f:
+        return {line.split()[0] for line in f if line.strip()}
+
 def differences(seen, mark):
     """[(tag, "flag" or "name", simulator, game)] for the countries in the log.
     The shim logs no name when it leaves the engine's own: the plain one."""
-    out = []
+    out, shipped = [], _shipped()
     for tag in sorted(set(seen) & sim.history_ctx_at("ENG", golden.DATES[mark])["existing_tags"]):
         ctx = sim.history_ctx_at(tag, golden.DATES[mark])
         flag, name = sim.flag_file(tag, ctx), sim.name_of(tag, ctx)
         got_flag, got_name = seen[tag]
-        if got_flag != flag:
+        if got_flag != flag and (got_flag or flag != tag or tag in shipped):
             out.append((tag, "flag", flag, got_flag or ENGINE))
         if got_name != _transliterated(name.full) and (got_name or name.full != name.base):
             out.append((tag, "name", name.full, got_name or ENGINE))

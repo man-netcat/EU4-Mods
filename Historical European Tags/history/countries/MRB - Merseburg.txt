@@ -7,14 +7,79 @@ technology_group = western
 capital = 4741 # Halle
 fixed_capital = 4741
 
-#releasable
-
 1431.1.1 = {
 	monarch = {
 		name = "Johann II Bose"
-		birth_date = 1385.1.1
-		dip = 2
 		adm = 3
+		dip = 2
 		mil = 1
+	}
+}
+
+1464.1.1 = {
+	monarch = {
+		name = "Johann III von Werder"
+		adm = 2
+		dip = 2
+		mil = 1
+	}
+}
+
+1466.7.24 = {
+	monarch = {
+		name = "Thilo von Trotha"
+		birth_date = 1443.8.17
+		adm = 5
+		dip = 3
+		mil = 1
+	}
+}
+
+1514.3.5 = {
+	monarch = {
+		name = "Adolf von Anhalt-Zerbst"
+		birth_date = 1458.10.16
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1526.4.9 = {
+	monarch = {
+		name = "Vinzenz von Schleinitz"
+		adm = 2
+		dip = 2
+		mil = 1
+	}
+}
+
+1535.4.3 = {
+	monarch = {
+		name = "Sigismund von Lindenau"
+		birth_date = 1485.1.1
+		adm = 2
+		dip = 2
+		mil = 1
+	}
+}
+
+1544.1.4 = {
+	monarch = {
+		name = "August von Sachsen"
+		birth_date = 1526.7.31
+		adm = 5
+		dip = 4
+		mil = 2
+	}
+}
+
+1549.5.28 = {
+	monarch = {
+		name = "Michael Helding"
+		birth_date = 1506.1.1
+		adm = 3
+		dip = 4
+		mil = 0
 	}
 }

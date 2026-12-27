@@ -29,13 +29,9 @@ discovered_by = ottoman
 
 
 1523.1.1 = { religion = protestant }
+1532.3.27 = { owner = HAB controller = HAB add_core = HAB } # Jan II, the last Piast duke of Opole and Ratibor, dies
 1618.1.1 = { unrest = 5 } # Religious struggles
 1648.1.1 = { unrest = 0 }
-1675.11.21 = {
- owner = HAB
- controller = HAB
- add_core = HAB
-} # Annexed by the Habsburgs, death of the last Piast duke
 1700.1.1 = {
  base_tax = 4
  base_production = 4

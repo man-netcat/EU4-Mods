@@ -7,11 +7,337 @@ technology_group = western
 capital = 285	# Kaffa
 fixed_capital = 285 # Cannot move capital away from this province & no power cost to move to it
 
+# The consuls of Caffa, whom Genoa sent for a year. The list has a gap in 1444-1445 and 1451-1452.
+
 1444.1.1 = {
 	monarch = {
 		name = "Giorgio De Negro"
 		birth_date = 1400.1.1
 		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1446.1.1 = {
+	monarch = {
+		name = "Giovanni Navone"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1447.1.1 = {
+	monarch = {
+		name = "Antoniotto De' Franchi"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1448.1.1 = {
+	monarch = {
+		name = "Antonio Maria Fieschi"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1448.7.1 = {
+	monarch = {
+		name = "Giovanni Spinola"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1449.1.1 = {
+	monarch = {
+		name = "Teodoro Fieschi"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1450.1.1 = {
+	monarch = {
+		name = "Giovanni Giustiniani Longo"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1453.1.1 = {
+	monarch = {
+		name = "Bartolomeo Grimaldi"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1454.1.1 = {
+	monarch = {
+		name = "Demetrio de' Vivaldi"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1455.1.1 = {
+	monarch = {
+		name = "Tomaso de' Domoculta"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1456.1.1 = {
+	monarch = {
+		name = "Antonio Lercaro"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1456.7.1 = {
+	monarch = {
+		name = "Paolo Raggi"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1457.1.1 = {
+	monarch = {
+		name = "Damiano de' Leone"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1457.7.1 = {
+	monarch = {
+		name = "Antonio Lercari"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1458.1.1 = {
+	monarch = {
+		name = "Bartolomeo Gemile"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1459.1.1 = {
+	monarch = {
+		name = "Martino Giustiniani"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1460.1.1 = {
+	monarch = {
+		name = "Azelino Squarciafico"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1461.1.1 = {
+	monarch = {
+		name = "Luca Salvago"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1462.1.1 = {
+	monarch = {
+		name = "Raffaele Lercari"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1463.1.1 = {
+	monarch = {
+		name = "Gherardo Lomellini"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1464.1.1 = {
+	monarch = {
+		name = "Baldassare Doria"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1464.7.1 = {
+	monarch = {
+		name = "Raffaele di Monlevaro"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1465.1.1 = {
+	monarch = {
+		name = "Gregorio De Reza"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1465.7.1 = {
+	monarch = {
+		name = "Antonio della Cabella"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1466.1.1 = {
+	monarch = {
+		name = "Alaone Doria"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1467.1.1 = {
+	monarch = {
+		name = "Gentile De Camilla"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1468.1.1 = {
+	monarch = {
+		name = "Calocero de' Guizolfi"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1469.1.1 = {
+	monarch = {
+		name = "Carlo Cicogna"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1470.1.1 = {
+	monarch = {
+		name = "Raffaele Adorno"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1470.7.1 = {
+	monarch = {
+		name = "Giovanni Renzo della Cabella"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1471.1.1 = {
+	monarch = {
+		name = "Oberto Squarciafico"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1471.7.1 = {
+	monarch = {
+		name = "Filippo Chiavroja"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1472.1.1 = {
+	monarch = {
+		name = "Erasto Giustiniani"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1472.7.1 = {
+	monarch = {
+		name = "Scipione Doria"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1473.1.1 = {
+	monarch = {
+		name = "Gioffredo Lercari"
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1474.1.1 = {
+	monarch = {
+		name = "Battista Giustiniani Oliverio"
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1475.1.1 = {
+	monarch = {
+		name = "Antoniotto della Cabella"
+		adm = 3
 		dip = 3
 		mil = 1
 	}

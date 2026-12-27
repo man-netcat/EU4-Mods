@@ -7,14 +7,81 @@ technology_group = western
 capital = 188 # Metz
 fixed_capital = 188
 
-#releasable
-
-1415.1.1 = {
+1415.3.20 = {
 	monarch = {
 		name = "Conrad II Bayer de Boppard"
 		birth_date = 1380.1.1
-		dip = 2
 		adm = 3
+		dip = 2
 		mil = 2
+	}
+}
+
+1459.7.2 = {
+	monarch = {
+		name = "Georges de Bade"
+		birth_date = 1436.1.1
+		adm = 2
+		dip = 4
+		mil = 2
+	}
+}
+
+1484.10.11 = {
+	monarch = {
+		name = "Henri de Lorraine-Vaudémont"
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1505.10.20 = {
+	monarch = {
+		name = "Jean de Lorraine"
+		birth_date = 1498.4.9
+		adm = 2
+		dip = 4
+		mil = 1
+	}
+}
+
+1543.1.1 = {
+	monarch = {
+		name = "Nicolas de Lorraine"
+		birth_date = 1524.10.16
+		adm = 2
+		dip = 3
+		mil = 2
+	}
+}
+
+1548.1.1 = {
+	monarch = {
+		name = "Jean de Lorraine"
+		birth_date = 1498.4.9
+		adm = 2
+		dip = 4
+		mil = 1
+	}
+}
+
+1550.5.18 = {
+	monarch = {
+		name = "Charles de Lorraine-Guise"
+		birth_date = 1524.2.17
+		adm = 4
+		dip = 5
+		mil = 2
+	}
+}
+
+1551.4.22 = {
+	monarch = {
+		name = "Robert de Lénoncourt"
+		birth_date = 1510.1.1
+		adm = 2
+		dip = 3
+		mil = 1
 	}
 }

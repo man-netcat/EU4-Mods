@@ -21,7 +21,7 @@ discovered_by = ottoman
 
 1474.8.1 = { controller = FRA } # Louis XI occupies Anjou because of being excluded of the Anjou inheritance
 1476.1.1 = { controller = ANJ } # Louis XI is reconciled, and Anjou is restored to Duke René
-1480.1.1 = { owner = FRA controller = FRA add_core = FRA } # Anjou ceded to France after the death of René, Duke of Anjou & Provence
+1480.7.10 = { owner = FRA controller = FRA add_core = FRA } # Anjou ceded to France after the death of René, Duke of Anjou & Provence
 1560.1.1 = { religion = reformed }
 1562.3.1 = { unrest = 3 } # The Huguenots organise themselves along the Loire
 1563.3.19 = { unrest = 1 } # Temporary truce after the assassination of de Guise

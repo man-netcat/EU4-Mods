@@ -11,4 +11,15 @@ capital = "Gardar"
 base_tax = 1
 base_production = 1
 base_manpower = 1
-trade_goods = unknown
+trade_goods = fish
+is_city = yes
+1536.1.1 = { owner = DAN controller = DAN add_core = DAN } # Norway's lands pass to Denmark
+1721.1.1 = {
+	owner = DAN
+	controller = DAN
+	add_core = DAN
+	culture = danish
+	religion = protestant
+	trade_goods = fish
+	is_city = yes
+}

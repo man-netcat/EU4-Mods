@@ -9,7 +9,6 @@ AIR	AIR	Sultanate of Kel Aïr
 ALG	ALG	Pashalik of Algiers
 ALH	ALH	Emirate of Haasa
 ALT	ALT	Altamaha Tribe
-ALV	ALV	Kingdom of the Algarve
 ANH	ANH_ascanian	County of Anhalt
 ANN	ANN	Kingdom of Annam
 ANT	ANT	Malikate of Antemoro
@@ -70,11 +69,12 @@ DTE	DTE	Domain of the Date
 ETH	ETH	Ethiopian Empire
 FDA	FDA	Prince-Bishopric of Fulda
 FRA	FRA_revolutionary_republic	Imperial French Republic
+FRE	FRE	Prince-Bishopric of Freising
 FRN	FRN	Free City of Frankfurt
 FUL	FUL	Sultanate of Great Fulo
 FZA	FZA	Malikate of Fezzan
 GAZ	GAZ	Sultanate of Gazikumukh
-GBR	GBR_GBR	Kingdom of Great Britain
+GBR	GBR_no_fleurs_ireland_king_hanover	Kingdom of Great Britain
 GEN	GEN	Superb Republic of Genoa
 GEO	GEO	Duchy of Georgia
 GHD	GHD	Malikate of Djerid
@@ -131,7 +131,7 @@ KHO	KHO	Sheikhdom of Nishapur
 KMT	KMT	Princedom of Kamata
 KND	KND	Princedom of Kandy
 KNG	KNG	Sultanate of Kong
-KNI	KNI	
+KNI	KNI	Knights Hospitaller
 KOC	KOC	Princedom of Cochin
 KOK	KOK	Sultanate of Fergana
 KOL	KOL	Prince-Archbishopric of Cologne
@@ -197,7 +197,6 @@ MRA	MRA	Tribal Kingdom of Maravi
 MRE	MRE	Sultanate of Marehan
 MRI	MRI	Domain of the Mori
 MSC	MSC	Mescalero Tribe
-MST	MST	County of Mecklenburg-Stargard
 MSY	MSY	Sheikhdom of Musha'sha'
 MTR	MTR	Sultanate of Mataram
 MUG	MUG	Timurid Emirate of the Mughal
@@ -213,7 +212,6 @@ NEH	NEH	Nehiyaw Tribe
 NJR	NJR	Emirate of Yam
 NKO	NKO	Tribal Kingdom of Nkore
 NOO	NOO	Nyoongah Tribe
-NOR	NOR_late	Kingdom of Norway
 NPL	NPL	Kingdom of Nepal
 NSA	NSA	County of Nassau
 NUB	NUB	Sultanate of Funj
@@ -226,7 +224,6 @@ OGD	OGD	Sultanate of Ogaadeen
 OJI	OJI	Ojibwe Tribe
 OLD	OLD	County of Oldenburg
 OMA	OMA	Emirate of Oman
-ORK	ORK	Earldom of Orkney
 OTT	OTT	Odawa Tribe
 OYO	OYO	Tribal Kingdom of Oyo
 PAN	PAN	Princedom of Kalinjar
@@ -237,7 +234,7 @@ PAW	PAW	Pawnee Tribe
 PER	PER	Shahdom of Persia
 PGR	PGR	Emirate of Pagarruyung
 PLB	PLB	Sultanate of Palembang
-PLC	PLC	Polish-Lithuanian Commonwealth
+PLC	PLC_king_poniatowski	Polish-Lithuanian Commonwealth
 PLW	PLW	Palawa Tribe
 POR	POR_white_blue	Kingdom of Portugal
 PRK	PRK	Sultanate of Perak
@@ -335,4 +332,5 @@ YNU	YNU	Yanuwa Tribe
 YOL	YOL	Yolngu Tribe
 ZIM	ZIM	Tribal Kingdom of Mutapa
 ZNI	ZNI	Zuni Tribe
+ZWE	ZWE	County Palatine of Zweibrücken
 ZZZ	ZZZ	Tribal Kingdom of Zazzau

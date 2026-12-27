@@ -4,7 +4,40 @@ government_rank = 1
 primary_culture = slovene
 religion = catholic
 technology_group = western
-capital = 1769 # GÃ¶rz
+capital = 1769 # Görz
 fixed_capital = 1769
 
-#releasable
+# The counts of Görz, until Leonhard leaves his lands to the Habsburgs in 1500
+
+1385.1.1 = {
+	monarch = {
+		name = "Heinrich IV"
+		dynasty = "von Görz"
+		birth_date = 1376.1.1
+		adm = 1
+		dip = 2
+		mil = 1
+	}
+}
+
+1454.3.18 = {
+	monarch = {
+		name = "Johann II"
+		dynasty = "von Görz"
+		birth_date = 1433.1.1
+		adm = 1
+		dip = 1
+		mil = 3
+	}
+}
+
+1462.1.1 = {
+	monarch = {
+		name = "Leonhard"
+		dynasty = "von Görz"
+		birth_date = 1440.1.1
+		adm = 3
+		dip = 3
+		mil = 2
+	}
+}

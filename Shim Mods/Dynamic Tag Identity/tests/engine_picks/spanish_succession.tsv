@@ -85,11 +85,12 @@ DTE	DTE	Domain of the Date
 DTI	DTI	Kingdom of Doti
 EFR	EFR	Republic of East Frisia
 ENA	ENA	Kingdom of Ennarea
-ENG	ENG_ENG	Grand Princedom of England
+ENG	ENG_ENG	Kingdom of England
 EOR	EOR	Eora Tribe
 ETH	ETH	Ethiopian Empire
 FDA	FDA	Prince-Bishopric of Fulda
 FRA	FRA_white	Kingdom of France
+FRE	FRE	Prince-Bishopric of Freising
 FRN	FRN	Free City of Frankfurt
 FUL	FUL	Tribal Kingdom of Great Fulo
 FZA	FZA	Malikate of Fezzan
@@ -143,6 +144,7 @@ JSL	JSL	Princedom of Jaisalmer
 KAA	KAA	Tribal Kingdom of Kaua'i
 KAC	KAC	Chiefdom of Dimasa
 KAF	KAF	Kingdom of Kaffa
+KAK		Duchy of Kakheti
 KAM	KAM	Chiefdom of Kham
 KAN	KAN	Tribal Kingdom of Kano
 KAU	KAU	Kaurna Tribe
@@ -161,7 +163,7 @@ KMN	KMN	Kingdom of Kumaon
 KMT	KMT	Princedom of Kamata
 KND	KND	Princedom of Kandy
 KNG	KNG	Sultanate of Kong
-KNI	KNI	
+KNI	KNI	Knights Hospitaller
 KOL	KOL	Prince-Archbishopric of Cologne
 KON	KON	Tribal Kingdom of Kongo
 KOR	KOR	Duchy of Joseon
@@ -235,7 +237,6 @@ MRA	MRA	Tribal Kingdom of Maravi
 MRE	MRE	Sultanate of Marehan
 MRI	MRI	Domain of the Mori
 MSC	MSC	Mescalero Tribe
-MST	MST	County of Mecklenburg-Stargard
 MSY	MSY	Sheikhdom of Musha'sha'
 MTR	MTR	Sultanate of Mataram
 MUG	MUG	Mughal Empire
@@ -251,7 +252,6 @@ NEH	NEH	Nehiyaw Tribe
 NJR	NJR	Emirate of Yam
 NKO	NKO	Tribal Kingdom of Nkore
 NOO	NOO	Nyoongah Tribe
-NOR	NOR_late	Kingdom of Norway
 NSA	NSA	County of Nassau
 NTC	NTC	Nashit'ush Tribe
 NTZ	NTZ	Natchez Tribe
@@ -264,7 +264,6 @@ OJI	OJI	Ojibwe Tribe
 OMA	OMA	Emirate of Oman
 ONE	ONE	Onyota'aka Tribe
 ONO	ONO	Ononda'gega' Tribe
-ORK	ORK	Earldom of Orkney
 OTT	OTT	Odawa Tribe
 OYO	OYO	Tribal Kingdom of Oyo
 PAL	PAL_wittelsbach	Electoral Palatinate of the Rhine
@@ -279,7 +278,7 @@ PER	IRA_early_green	Shahdom of Persia
 PGR	PGR	Emirate of Pagarruyung
 PIM	PIM	Akimel O'odham Tribe
 PLB	PLB	Sultanate of Palembang
-PLC	PLC	Polish-Lithuanian Commonwealth
+PLC	PLC_king_wettin	Polish-Lithuanian Commonwealth
 PLW	PLW	Palawa Tribe
 POR	POR_white_blue	Kingdom of Portugal
 PRD	PRD	Chiefdom of Parlakhimidi
@@ -388,4 +387,5 @@ ZAZ	ZAZ	Hetmanate of Zaporizhia
 ZIM	ZIM	Chiefdom of Mutapa
 ZNI	ZNI	Zuni Tribe
 ZUN	ZUN	Dzungar Khanate
+ZWE	ZWE	County Palatine of Zweibrücken
 ZZZ	ZZZ	Tribal Kingdom of Zazzau

@@ -7,14 +7,79 @@ technology_group = western
 capital = 4766 # Verdun
 fixed_capital = 4766
 
-#releasable
-
 1437.1.1 = {
 	monarch = {
 		name = "Guillaume Fillastre"
-		birth_date = 1390.1.1
-		dip = 3
+		birth_date = 1400.1.1
 		adm = 3
+		dip = 4
 		mil = 0
+	}
+}
+
+1449.1.1 = {
+	monarch = {
+		name = "Louis de Haraucourt"
+		adm = 2
+		dip = 2
+		mil = 1
+	}
+}
+
+1457.1.1 = {
+	monarch = {
+		name = "Guillaume de Haraucourt"
+		adm = 2
+		dip = 3
+		mil = 1
+	}
+}
+
+1500.2.20 = {
+	monarch = {
+		name = "Warry de Dommartin"
+		birth_date = 1422.1.1
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1508.7.7 = {
+	monarch = {
+		name = "Louis de Lorraine"
+		adm = 1
+		dip = 2
+		mil = 2
+	}
+}
+
+1523.1.1 = {
+	monarch = {
+		name = "Jean de Lorraine"
+		birth_date = 1498.4.9
+		adm = 2
+		dip = 4
+		mil = 1
+	}
+}
+
+1544.1.1 = {
+	monarch = {
+		name = "Nicolas de Lorraine"
+		birth_date = 1524.10.16
+		adm = 2
+		dip = 3
+		mil = 2
+	}
+}
+
+1548.1.1 = {
+	monarch = {
+		name = "Nicolas Psaume"
+		birth_date = 1518.12.11
+		adm = 5
+		dip = 4
+		mil = 1
 	}
 }

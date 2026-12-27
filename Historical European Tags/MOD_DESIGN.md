@@ -141,6 +141,37 @@ with a `start_date` and an `end_date`, matching the basegame format; every
 basegame vassal block carries an `end_date`, e.g. `second = MAZ` in
 `Baltic_alliances.txt`.
 
+### History after 1444
+
+The history files are kept right for every date up to 1821, not only for the start.
+`tools/verify_history.py` checks that; run it after any change in `history/`.
+
+- A country on the map has its real rulers until the day it ends, and its land passes on that day.
+  The treaty ends on the same day.
+- `FRE` lasts until 1803.2.25 (Bavaria). `MST` dies out on 1471.7.13 (Mecklenburg). `ALV` is in union
+  with Spain from 1580 to 1640 and joins Portugal in 1779. `ANJ` returns to France on 1480.7.10.
+- Silesia, Moravia and Lusatia are vassals of Bohemia until 1469, of Hungary (Matthias Corvinus) until
+  1490, and of Bohemia again until 1526. Moravia and Lusatia are ruled by their governors, taken from
+  the Czech and German Wikipedia lists. Opole and Ratibor go to Austria in 1532; the Piasts of Liegnitz
+  go on as a vassal of Austria until 1675.
+- These were separate countries in 1444 and start on the map, independent unless noted: `HOY` (until 1582),
+  `GOR` (1500), `URW` (1482), `NMB` (1499; in union with Denmark until 1448, under Christopher III),
+  `ZWE` (1796; in union with Sweden 1681-1718), `PBH` (1444-1451 and 1457-1478) and `PST` (1459, with
+  Stargard). `KAK` appears in 1466 and is a vassal of Persia or the Ottomans from 1555 to 1747.
+- `TCK`, `KZN`, `SYE` and `WRM` existed too, but stay releasable: the province that they are tied to is
+  mostly the land of somebody else (Osnabrück, Koblenz, the Palatinate). `GTN` was governed by Calenberg.
+  `DOR`, `OSL`, `KRB`, `REV` and the small Silesian duchies are releasable by choice.
+- `GZR` has the consuls of Caffa, one for each year that the list knows.
+- A province file replaces the game's whole file. Start from the game's copy, so that its later events,
+  religion, forts and `is_city` stay. The dates taken out on purpose are in `CHANGED` in the checker.
+- `WEI` stays off the map: the game's `THU` already is Saxe-Weimar after 1572, with the same dukes.
+
+### Jülich and Berg
+
+One duke ruled both duchies from 1423. As in EU5-1444, `JUL` holds Jülich (4768) and `BRG` is its
+vassal with Berg (84) and Bielefeld (4775). Both have the same dukes in their history files. The
+relation ends on 1511.9.6, when Cleves inherits the lands of both. `BRG` has no core on 4768.
+
 ### Prince-bishoprics and other vassals
 
 Vassals of a secular holder. The overlord keeps the province; the bishop
@@ -155,13 +186,13 @@ historical prelate.
 | OSL   | Osel-Wiek        | LIV (Livonian Order)  | 35      | 1821.1.1 |
 | KRB   | Courland         | LIV (Livonian Order)  | 39      | 1821.1.1 |
 | REV   | Reval            | LIV (Livonian Order)  | 36      | 1821.1.1 |
-| ORK   | Orkney           | NOR (Norway)          | 369     | 1821.1.1 |
-| MRB   | Merseburg        | MAG (Magdeburg)       | 4741    | 1821.1.1 |
-| FDA   | Fulda            | WBG (Wurzburg)        | 4774    | 1821.1.1 |
-| VDN   | Verdun           | BAR (Bar)             | 4766    | 1821.1.1 |
-| MTZ   | Metz             | LOR (Lorraine)        | 188     | 1821.1.1 |
-| STG   | St Gallen        | SWI (Switzerland)     | 1870    | 1821.1.1 |
-| GZR   | Gazaria (Genoese)| GEN (Genoa)           | 285     | 1821.1.1 |
+| ORK   | Orkney           | NOR (Norway)          | 369     | 1469.5.28, pledged to Scotland |
+| MRB   | Merseburg        | MAG (Magdeburg)       | 4741    | 1561.9.30, last bishop |
+| FDA   | Fulda            | WBG (Wurzburg)        | 4774    | 1803.4.27, secularised |
+| VDN   | Verdun           | PRO, BAR from 1480, LOR from 1483 | 4766 | 1552.6.12, taken by France |
+| MTZ   | Metz             | LOR (Lorraine)        | 188     | 1552.4.18, taken by France |
+| STG   | St Gallen        | SWI (Switzerland)     | 1870    | 1798.4.12, Helvetic Republic |
+| GZR   | Gazaria (Genoese)| GEN (Genoa)           | 285     | 1475.5.1, taken by the Ottomans |
 | RCB   | Raciborz         | BOH (Bohemia)         | 263     | 1526.8.29 |
 | LGN   | Liegnitz         | BOH (Bohemia)         | 4238    | 1526.8.29 |
 | WRC   | Wroclaw          | BOH (Bohemia)         | 264     | 1526.8.29 |

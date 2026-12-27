@@ -20,6 +20,10 @@ discovered_by = ottoman
 extra_cost = 8
 center_of_trade = 1
 
+1444.1.1 = { owner = PBH controller = PBH }
+1451.12.19 = { owner = WOL controller = WOL } # Barnim VIII dies
+1457.4.17 = { owner = PBH controller = PBH } # Wartislaw IX dies and his sons divide the land
+1478.12.17 = { owner = WOL controller = WOL } # Wartislaw X dies, Pomerania is one again
 1529.1.1 = { add_core = BRA }
 1534.1.1 = { religion = protestant  }
 1630.1.1 = { base_tax = 4 } # Devastating population losses in Thirty Years War

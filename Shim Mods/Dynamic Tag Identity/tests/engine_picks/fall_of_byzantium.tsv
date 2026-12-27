@@ -22,7 +22,7 @@ ALV	ALV	Kingdom of the Algarve
 AMA	AMA	Domain of the Amago
 AMG	AMG	Appanage of Armagnac
 ANH	ANH	County of Anhalt
-ANJ	VLS_three_fleurs	Appanage of Anjou
+ANJ	ANJ_valois_three_fleurs	Appanage of Anjou
 ANL	ANL	Anilco Tribe
 ANS	ANS	County of Ansbach
 ANT	ANT	Malikate of Antemoro
@@ -80,7 +80,7 @@ BPR	BPR	Kingdom of Prome
 BRA	BRA_hohenzollern_duchy	Electorate of Brandenburg
 BRB	BRB_valois	Duchy of Brabant
 BRE	BRE	Free City of Bremen
-BRG	BRG_julich	County of Berg
+BRG	BRG	County of Berg
 BRI	BRI	Duchy of Brittany
 BRS	BRS	Princedom of Barus
 BRU	BRU	County of Brunswick-Wolfenbüttel
@@ -192,6 +192,7 @@ GHR	GHR	Princedom of Garhwal
 GMI	GMI	Kamilaroi Tribe
 GNV	GNV	Republic of Genève
 GOL	GOL	Great Horde
+GOR	GOR	County of Görz
 GOS	GOS	Free City of Goslar
 GRA	GRA	Nasrid Emirate of Granada
 GRJ	GRJ	Chiefdom of Garjat
@@ -216,6 +217,7 @@ HMI	HMI	Kara Del Horde
 HNI	HNI	Hasíinay Tribe
 HOD	HOD	Tribe of Khodynt
 HOL	HOL	County of Holland
+HOY	HOY	County of Hoya
 HRZ	HRZ	Duchy of Hum
 HSA	HSA	Hanseatic League
 HSE	HSE	Hsenwi State
@@ -250,6 +252,7 @@ JOA	JOA	Joara Tribe
 JOL	JOL	Sultanate of Jolof
 JPR	JPR	Chiefdom of Nandapur
 JSL	JSL	Princedom of Jaisalmer
+JUL	JUL_berg	County of Jülich
 KAA	KAA	Tribal Kingdom of Kaua'i
 KAC	KAC	Chiefdom of Dimasa
 KAF	KAF	Kingdom of Kaffa
@@ -287,7 +290,7 @@ KMN	KMN	Kingdom of Kumaon
 KMT	KMT	Princedom of Kamata
 KND	KND	Princedom of Kandy
 KNG	KNG	Sultanate of Kong
-KNI	KNI	
+KNI	KNI	Knights Hospitaller
 KNO	KNO	Domain of the Kono
 KNZ	KNZ	Free City of Konstanz
 KOC	KOC	Princedom of Cochin
@@ -421,7 +424,7 @@ NAJ	NAJ	Emirate of Najd
 NAK	NAK	Nakawe Tribe
 NAP	NAP_aragonese_quarterly	Kingdom of Naples
 NAV	NAV_aragon	Kingdom of Navarre
-NAX	NAX	Duchy of Naxos
+NAX	NAX_venetian	Duchy of Naxos
 NDO	NDO	Chiefdom of Ndongo
 NEH	NEH	Nehiyaw Tribe
 NEV	NEV_Valois	Duchy of Nevers
@@ -430,6 +433,7 @@ NGP	NGP	Chiefdom of Khokhra
 NHX	NHX	Orochoni Khanate
 NJR	NJR	Emirate of Yam
 NKO	NKO	Tribal Kingdom of Nkore
+NMB	NMB	County Palatine of Neumarkt
 NOG	NOG	Nogai Horde
 NOO	NOO	Nyoongah Tribe
 NOR	NOR_late	Kingdom of Norway
@@ -494,6 +498,7 @@ PRO	PRO	Duchy of Provence
 PSA	PSA	Sultanate of Pasai
 PSK	PSK	Republic of Pskov
 PSS	PSS	Prince-Bishopric of Passau
+PST	PST	County of Pomerania-Stolp
 PTE	PTE	Sultanate of Pate
 PTG	PTG	Potiguara Tribe
 PTL	PTL	Princedom of Palitana
@@ -621,6 +626,7 @@ UES	UES	Domain of the Uesugi
 ULM	ULM	Free City of Ulm
 ULS	ULS_escutcheon	Earldom of Ulster
 URB	URB	Duchy of Urbino
+URW	URW	County of Urach
 UTN	UTN	Domain of the Utsunomiya
 UTR	UTR_bishopric	Prince-Archbishopric of Utrecht
 UTS	UTS	Chiefdom of the Rinpungpa
@@ -665,4 +671,5 @@ ZAN	ZAN	Sultanate of Kilwa
 ZAP	ZAP	Altepetl Federation of Zaachila
 ZIM	ZIM	Tribal Kingdom of Mutapa
 ZNI	ZNI	Zuni Tribe
+ZWE	ZWE	County Palatine of Zweibrücken
 ZZZ	ZZZ	Tribal Kingdom of Zazzau

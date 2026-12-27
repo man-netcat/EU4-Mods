@@ -8,3 +8,227 @@ fixed_capital = 2203
 technology_group = eastern
 
 #releasable
+
+# The kings of Kakheti, from the end of united Georgia in 1466 to the union with Kartli in 1762.
+# From 1656 to 1664 and from 1677 to 1703 governors of the shah rule.
+
+1466.1.1 = {
+	monarch = {
+		name = "Giorgi I"
+		dynasty = "Bagrationi"
+		birth_date = 1417.1.1
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1476.1.1 = {
+	monarch = {
+		name = "Aleksandre I"
+		dynasty = "Bagrationi"
+		birth_date = 1454.1.1
+		adm = 4
+		dip = 5
+		mil = 2
+	}
+}
+
+1511.4.27 = {
+	monarch = {
+		name = "Giorgi II"
+		dynasty = "Bagrationi"
+		birth_date = 1469.1.1
+		adm = 1
+		dip = 0
+		mil = 3
+	}
+}
+
+1513.1.1 = {
+	monarch = {
+		name = "Davit X"
+		dynasty = "Bagrationi"
+		birth_date = 1473.1.1
+		adm = 2
+		dip = 2
+		mil = 3
+	}
+}
+
+1520.1.1 = {
+	monarch = {
+		name = "Levan"
+		dynasty = "Bagrationi"
+		birth_date = 1504.1.1
+		adm = 5
+		dip = 5
+		mil = 3
+	}
+}
+
+1574.1.1 = {
+	monarch = {
+		name = "Aleksandre II"
+		dynasty = "Bagrationi"
+		birth_date = 1527.1.1
+		adm = 4
+		dip = 4
+		mil = 2
+	}
+}
+
+1605.3.12 = {
+	monarch = {
+		name = "Konstantine I"
+		dynasty = "Bagrationi"
+		birth_date = 1567.1.1
+		adm = 1
+		dip = 2
+		mil = 3
+	}
+}
+
+1605.10.22 = {
+	monarch = {
+		name = "Teimuraz I"
+		dynasty = "Bagrationi"
+		birth_date = 1589.1.1
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}
+
+1614.1.1 = {
+	monarch = {
+		name = "Iese"
+		dynasty = "Bagrationi"
+		adm = 1
+		dip = 2
+		mil = 1
+	}
+}
+
+1615.9.15 = {
+	monarch = {
+		name = "Teimuraz I"
+		dynasty = "Bagrationi"
+		birth_date = 1589.1.1
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}
+
+1648.1.1 = {
+	monarch = {
+		name = "Rostom"
+		dynasty = "Bagrationi"
+		birth_date = 1565.1.1
+		adm = 4
+		dip = 5
+		mil = 2
+	}
+}
+
+1656.1.1 = {
+	monarch = {
+		name = "Selim Khan"
+		adm = 2
+		dip = 1
+		mil = 2
+	}
+}
+
+1664.1.1 = {
+	monarch = {
+		name = "Archil"
+		dynasty = "Bagrationi"
+		birth_date = 1647.1.1
+		adm = 4
+		dip = 2
+		mil = 3
+	}
+}
+
+1675.1.1 = {
+	monarch = {
+		name = "Erekle I"
+		dynasty = "Bagrationi"
+		birth_date = 1643.1.1
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1677.1.1 = {
+	monarch = {
+		name = "Bezhan Khan"
+		adm = 2
+		dip = 1
+		mil = 2
+	}
+}
+
+1688.1.1 = {
+	monarch = {
+		name = "Abbas-Quli Khan"
+		adm = 2
+		dip = 1
+		mil = 2
+	}
+}
+
+1695.1.1 = {
+	monarch = {
+		name = "Kalb-Ali Khan"
+		adm = 2
+		dip = 1
+		mil = 2
+	}
+}
+
+1703.1.1 = {
+	monarch = {
+		name = "Davit II"
+		dynasty = "Bagrationi"
+		birth_date = 1678.1.1
+		adm = 2
+		dip = 2
+		mil = 2
+	}
+}
+
+1722.11.2 = {
+	monarch = {
+		name = "Konstantine II"
+		dynasty = "Bagrationi"
+		adm = 2
+		dip = 2
+		mil = 3
+	}
+}
+
+1732.12.28 = {
+	monarch = {
+		name = "Teimuraz II"
+		dynasty = "Bagrationi"
+		birth_date = 1700.11.7
+		adm = 4
+		dip = 4
+		mil = 3
+	}
+}
+
+1744.1.1 = {
+	monarch = {
+		name = "Erekle II"
+		dynasty = "Bagrationi"
+		birth_date = 1720.11.7
+		adm = 5
+		dip = 4
+		mil = 6
+	}
+}

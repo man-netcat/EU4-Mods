@@ -99,6 +99,9 @@ KNOWN_EXCEPTIONS: dict[str, dict[str, str]] = {
         "add_core": "dormant by design: THU holds 4743 until the 1547 partition",
         "not_releasable": "dormant by design: Saxe-Weimar only arises from the 1572 Erfurt division; its ancestral seat Weimar stays THU's capital in 1444",
     },
+    "JUL": {
+        "landed_vassal": "Duchy of Jülich: present in 1444 as in EU5-1444, with Berg as its vassal under the same duke",
+    },
     "GZR": {
         "landed_vassal": "Genoese Gazaria: the colony is on the map from day one, holding its ports directly as a vassal of Genoa",
     },

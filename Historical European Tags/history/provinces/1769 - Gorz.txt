@@ -25,15 +25,9 @@ discovered_by = ottoman
  add_core = STY
  capital = "Görz"
 } # To the Habsburgs
-1452.1.1 = {
- owner = STY
- controller = STY
-}
-1457.11.24 = {
- owner = HAB
- controller = HAB
- remove_core = STY
-}
+1444.1.1 = { owner = GOR controller = GOR }
+1457.11.24 = { remove_core = STY }
+1500.4.12 = { owner = HAB controller = HAB } # Leonhard, the last count of Gorz, dies
 1525.5.1 = { unrest = 5 } # Farmer insurrections
 1526.1.1 = { unrest = 0 }
 1806.7.12 = { hre = no } # The Holy Roman Empire is dissolved

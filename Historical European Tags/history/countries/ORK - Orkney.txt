@@ -1,4 +1,5 @@
 government = monarchy
+add_government_reform = feudalism_reform
 government_rank = 1
 primary_culture = norwegian
 religion = catholic
@@ -7,14 +8,16 @@ capital = 369 # Orkney
 fixed_capital = 369
 historical_friend = NOR
 
-#releasable
+# William Sinclair is the last earl under Norway: his islands are pledged to
+# Scotland in 1468 and 1469.
 
-1444.1.1 = {
+1420.1.1 = {
 	monarch = {
-		name = "William Sinclair"
+		name = "William"
+		dynasty = "Sinclair"
 		birth_date = 1410.1.1
-		dip = 10
-		adm = 10
-		mil = 5
+		adm = 3
+		dip = 3
+		mil = 2
 	}
 }

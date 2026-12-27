@@ -4,6 +4,7 @@ owner = STE
 controller = STE
 add_core = STE
 add_core = PSG
+add_core = PST
 culture = pommeranian
 religion = catholic
 hre = yes
@@ -21,6 +22,8 @@ discovered_by = western
 discovered_by = muslim
 discovered_by = ottoman
 
+1444.1.1 = { owner = PST controller = PST }
+1459.5.3 = { owner = STE controller = STE } # Erik of Pomerania dies
 1648.10.24 = {
 	owner = SWE
 	controller = SWE

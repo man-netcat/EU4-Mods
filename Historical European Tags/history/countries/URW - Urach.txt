@@ -7,4 +7,37 @@ technology_group = western
 capital = 4713	# Urach
 fixed_capital = 4713
 
-#releasable
+# The counts of Württemberg-Urach, from the partition of 1442 to the treaty of Münsingen in 1482
+
+1442.1.25 = {
+	monarch = {
+		name = "Ludwig I"
+		dynasty = "von Württemberg"
+		birth_date = 1412.1.1
+		adm = 4
+		dip = 3
+		mil = 3
+	}
+}
+
+1450.9.24 = {
+	monarch = {
+		name = "Ludwig II"
+		dynasty = "von Württemberg"
+		birth_date = 1439.4.3
+		adm = 1
+		dip = 1
+		mil = 1
+	}
+}
+
+1457.11.3 = {
+	monarch = {
+		name = "Eberhard V"
+		dynasty = "von Württemberg"
+		birth_date = 1445.12.11
+		adm = 6
+		dip = 5
+		mil = 3
+	}
+}

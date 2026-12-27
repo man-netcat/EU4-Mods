@@ -7,14 +7,170 @@ technology_group = western
 capital = 1870 # St Gallen
 fixed_capital = 1870
 
-#releasable
-
 1442.1.1 = {
 	monarch = {
 		name = "Kaspar von Breitenlandenberg"
-		birth_date = 1395.1.1
+		adm = 1
 		dip = 2
-		adm = 3
 		mil = 1
+	}
+}
+
+1463.4.24 = {
+	monarch = {
+		name = "Ulrich Rösch"
+		birth_date = 1426.2.14
+		adm = 6
+		dip = 5
+		mil = 2
+	}
+}
+
+1491.3.13 = {
+	monarch = {
+		name = "Gotthard Giel von Glattburg"
+		adm = 2
+		dip = 2
+		mil = 1
+	}
+}
+
+1504.4.13 = {
+	monarch = {
+		name = "Franz von Gaisberg"
+		birth_date = 1465.1.1
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1529.3.23 = {
+	monarch = {
+		name = "Kilian Germann"
+		birth_date = 1485.1.1
+		adm = 2
+		dip = 3
+		mil = 2
+	}
+}
+
+1530.8.30 = {
+	monarch = {
+		name = "Diethelm Blarer von Wartensee"
+		birth_date = 1503.1.1
+		adm = 5
+		dip = 4
+		mil = 2
+	}
+}
+
+1564.12.18 = {
+	monarch = {
+		name = "Otmar Kunz"
+		birth_date = 1530.1.1
+		adm = 3
+		dip = 2
+		mil = 1
+	}
+}
+
+1577.1.27 = {
+	monarch = {
+		name = "Joachim Opser"
+		birth_date = 1548.1.1
+		adm = 3
+		dip = 3
+		mil = 1
+	}
+}
+
+1594.8.24 = {
+	monarch = {
+		name = "Bernhard Müller"
+		birth_date = 1557.1.1
+		adm = 5
+		dip = 3
+		mil = 1
+	}
+}
+
+1630.12.18 = {
+	monarch = {
+		name = "Pius Reher"
+		birth_date = 1597.1.1
+		adm = 4
+		dip = 3
+		mil = 1
+	}
+}
+
+1654.12.9 = {
+	monarch = {
+		name = "Gallus Alt"
+		birth_date = 1610.9.10
+		adm = 4
+		dip = 3
+		mil = 1
+	}
+}
+
+1687.3.4 = {
+	monarch = {
+		name = "Coelestin Sfondrati"
+		birth_date = 1644.1.10
+		adm = 4
+		dip = 4
+		mil = 1
+	}
+}
+
+1696.9.4 = {
+	monarch = {
+		name = "Leodegar Bürgisser"
+		birth_date = 1640.4.2
+		adm = 2
+		dip = 1
+		mil = 2
+	}
+}
+
+1717.11.28 = {
+	monarch = {
+		name = "Joseph von Rudolphi"
+		birth_date = 1666.5.16
+		adm = 4
+		dip = 3
+		mil = 1
+	}
+}
+
+1740.3.7 = {
+	monarch = {
+		name = "Coelestin Gugger von Staudach"
+		birth_date = 1701.6.28
+		adm = 5
+		dip = 3
+		mil = 1
+	}
+}
+
+1767.2.25 = {
+	monarch = {
+		name = "Beda Angehrn"
+		birth_date = 1725.12.7
+		adm = 3
+		dip = 4
+		mil = 1
+	}
+}
+
+1796.5.19 = {
+	monarch = {
+		name = "Pankraz Vorster"
+		birth_date = 1753.7.31
+		adm = 2
+		dip = 2
+		mil = 2
 	}
 }

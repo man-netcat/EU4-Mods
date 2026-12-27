@@ -77,7 +77,7 @@ BPI	BPI	Sheikhdom of Biya-pas
 BPR	BPR	Kingdom of Prome
 BRA	BRA_hohenzollern_duchy	Electorate of Brandenburg
 BRE	BRE	Free City of Bremen
-BRG	BRG_julich	County of Berg
+BRG	BRG	County of Berg
 BRI	BRI	Duchy of Brittany
 BRR	BRR	Sultanate of Berar
 BRS	BRS	Princedom of Barus
@@ -179,6 +179,7 @@ GMI	GMI	Kamilaroi Tribe
 GNV	GNV	Republic of Genève
 GOC	GOC	Nawabate of Golkonda
 GOL	GOL	Great Horde
+GOR	GOR	County of Görz
 GOS	GOS	Free City of Goslar
 GRA	GRA	Nasrid Emirate of Granada
 GRJ	GRJ	Chiefdom of Garjat
@@ -199,6 +200,7 @@ HES	HES	County of Hesse
 HMI	HMI	Kara Del Horde
 HNI	HNI	Hasíinay Tribe
 HOD	HOD	Tribe of Khodynt
+HOY	HOY	County of Hoya
 HRZ	HRZ	Duchy of Hum
 HSA	HSA	Hanseatic League
 HSE	HSE	Hsenwi State
@@ -228,9 +230,11 @@ JOA	JOA	Joara Tribe
 JOL	JOL	Sultanate of Jolof
 JPR	JPR	Chiefdom of Nandapur
 JSL	JSL	Princedom of Jaisalmer
+JUL	JUL_berg	County of Jülich
 KAA	KAA	Tribal Kingdom of Kaua'i
 KAC	KAC	Chiefdom of Dimasa
 KAF	KAF	Kingdom of Kaffa
+KAK		Duchy of Kakheti
 KAL	KAL	State of Kale
 KAM	KAM	Chiefdom of Kham
 KAN	KAN	Tribal Kingdom of Kano
@@ -263,7 +267,7 @@ KMN	KMN	Kingdom of Kumaon
 KMT	KMT	Princedom of Kamata
 KND	KND	Princedom of Kandy
 KNG	KNG	Sultanate of Kong
-KNI	KNI	
+KNI	KNI	Knights Hospitaller
 KNO	KNO	Domain of the Kono
 KNZ	KNZ	Free City of Konstanz
 KOC	KOC	Princedom of Cochin
@@ -376,8 +380,8 @@ MRB	MRB	Prince-Bishopric of Merseburg
 MRE	MRE	Sultanate of Marehan
 MSC	MSC	Mescalero Tribe
 MSG	MSG	Missisage Tribe
-MST	MST	County of Mecklenburg-Stargard
 MSY	MSY	Beylik of Musha'sha'
+MTZ	MTZ	Prince-Bishopric of Metz
 MUL	MUL	Sultanate of Langah
 MUN	MUN	Prince-Bishopric of Münster
 MVA	MVA	Duchy of Moravia
@@ -390,7 +394,7 @@ NAJ	NAJ	Emirate of Najd
 NAK	NAK	Nakawe Tribe
 NAP	NAP_aragonese_quarterly	Kingdom of Naples
 NAV	NAV	Kingdom of Navarre
-NAX	NAX	Duchy of Naxos
+NAX	NAX_venetian	Duchy of Naxos
 NDO	NDO	Chiefdom of Ndongo
 NEH	NEH	Nehiyaw Tribe
 NEV	NEV	Duchy of Nevers
@@ -399,6 +403,7 @@ NGP	NGP	Chiefdom of Khokhra
 NHX	NHX	Orochoni Khanate
 NJR	NJR	Emirate of Yam
 NKO	NKO	Tribal Kingdom of Nkore
+NMB	NMB	County Palatine of Neumarkt
 NOG	NOG	Nogai Horde
 NOO	NOO	Nyoongah Tribe
 NOR	NOR_late	Kingdom of Norway
@@ -423,7 +428,6 @@ ONE	ONE	Onyota'aka Tribe
 ONO	ONO	Ononda'gega' Tribe
 ORD	ORD	Earldom of Ormond
 ORI	ORI	Kingdom of Orissa
-ORK	ORK	Earldom of Orkney
 ORL	ORL_three_fleurs	Appanage of Orleans
 ORM	ORM	Sultanate of Ormus
 OSA	OSA	Wazhazhe Tribe
@@ -509,6 +513,7 @@ SND	SND	Kingdom of Sindh
 SOL	SOL	Tribe of Solon
 SON	SON	Sultanate of Songhai
 SOO	SOO	Domain of the So
+SOR	SOR	County of Lusatia
 SOS	SOS	Emirate of Sus
 SRM	SRM	Kingdom of Sirmur
 SRV	SRV	Shahdom of Shirvan
@@ -579,6 +584,7 @@ URB	URB	Duchy of Urbino
 UTN	UTN	Domain of the Utsunomiya
 UTR	UTR_bishopric	Prince-Archbishopric of Utrecht
 UTS	UTS	Chiefdom of the Rinpungpa
+VDN	VDN	Prince-Bishopric of Verdun
 VEN	VEN	Most Serene Republic of Venice
 VER	VER	Prince-Bishopric of Verden
 VIJ	VIJ	Kingdom of Vijayanagar
@@ -617,4 +623,5 @@ ZAN	ZAN	Sultanate of Kilwa
 ZAP	ZAP	Altepetl Federation of Zaachila
 ZIM	ZIM	Tribal Kingdom of Mutapa
 ZNI	ZNI	Zuni Tribe
+ZWE	ZWE	County Palatine of Zweibrücken
 ZZZ	ZZZ	Tribal Kingdom of Zazzau

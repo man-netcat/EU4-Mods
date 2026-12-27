@@ -851,7 +851,7 @@ RUG	rise_of_the_ottomans	RUG	County of Rügen
 CLI	rise_of_the_ottomans	CLI	County of Cilli
 HRZ	rise_of_the_ottomans	HUM	Duchy of Hum
 TNT	rise_of_the_ottomans	TNT	Prince-Bishopric of Trent
-BRG	rise_of_the_ottomans	BRG_julich	County of Berg
+BRG	rise_of_the_ottomans	BRG	County of Berg
 MLH	rise_of_the_ottomans	MUL	Republic of Mulhouse
 BAM	rise_of_the_ottomans	BAM	Prince-Bishopric of Bamberg
 RUP	rise_of_the_ottomans	RUP	County of Ruppin
@@ -992,7 +992,7 @@ GTN	rise_of_the_ottomans	GGN	Principality of Göttingen
 GZR	rise_of_the_ottomans	GAZ	Republic of Gazaria
 HOY	rise_of_the_ottomans	HOY	County of Hoya
 JMT	rise_of_the_ottomans	JMT	Duchy of Jämtland
-JUL	rise_of_the_ottomans	JUL	County of Jülich
+JUL	rise_of_the_ottomans	JUL_berg	County of Jülich
 KRB	rise_of_the_ottomans	KUR	Prince-Bishopric of Courland
 KRN	rise_of_the_ottomans	CAR	Duchy of Carniola
 KTN	rise_of_the_ottomans	CRH	Duchy of Carinthia
@@ -1882,7 +1882,7 @@ RUG	fall_of_byzantium	RUG	County of Rügen
 CLI	fall_of_byzantium	CLI_late	County of Cilli
 HRZ	fall_of_byzantium	HUM	Duchy of Hum
 TNT	fall_of_byzantium	TNT	Prince-Bishopric of Trent
-BRG	fall_of_byzantium	BRG_julich	County of Berg
+BRG	fall_of_byzantium	BRG	County of Berg
 MLH	fall_of_byzantium	MUL	Republic of Mulhouse
 BAM	fall_of_byzantium	BAM	Prince-Bishopric of Bamberg
 RUP	fall_of_byzantium	RUP	County of Ruppin
@@ -2023,7 +2023,7 @@ GTN	fall_of_byzantium	GGN	Principality of Göttingen
 GZR	fall_of_byzantium	GAZ	Republic of Gazaria
 HOY	fall_of_byzantium	HOY	County of Hoya
 JMT	fall_of_byzantium	JMT	Duchy of Jämtland
-JUL	fall_of_byzantium	JUL	County of Jülich
+JUL	fall_of_byzantium	JUL_berg	County of Jülich
 KRB	fall_of_byzantium	KUR	Prince-Bishopric of Courland
 KRN	fall_of_byzantium	CAR	Duchy of Carniola
 KTN	fall_of_byzantium	CRH	Duchy of Carinthia
@@ -2213,7 +2213,7 @@ HLR	a_new_world	HRE	Holy Rome
 KLE	a_new_world	KLE	County of Cleves
 KOL	a_new_world	KOL	Prince-Archbishopric of Cologne
 LAU	a_new_world	LAU_askanier	County of Saxe-Lauenburg
-LOR	a_new_world	LOR	Duchy of Lorraine
+LOR	a_new_world	LOR	County of Lorraine
 LUN	a_new_world	LUN	County of Brunswick-Lüneburg
 MAG	a_new_world	MAG	Prince-Archbishopric of Magdeburg
 MAI	a_new_world	MAI	Prince-Archbishopric of Mainz
@@ -2913,7 +2913,7 @@ RUG	a_new_world	RUG	County of Rügen
 CLI	a_new_world	CLI_late	County of Cilli
 HRZ	a_new_world	HUM	Duchy of Hum
 TNT	a_new_world	TNT	Prince-Bishopric of Trent
-BRG	a_new_world	BRG_julich	County of Berg
+BRG	a_new_world	BRG	County of Berg
 MLH	a_new_world	MUL	Republic of Mulhouse
 BAM	a_new_world	BAM	Prince-Bishopric of Bamberg
 RUP	a_new_world	RUP	County of Ruppin
@@ -3054,7 +3054,7 @@ GTN	a_new_world	GGN	Principality of Göttingen
 GZR	a_new_world	GAZ	Republic of Gazaria
 HOY	a_new_world	HOY	County of Hoya
 JMT	a_new_world	JMT	Duchy of Jämtland
-JUL	a_new_world	JUL	County of Jülich
+JUL	a_new_world	JUL_berg	County of Jülich
 KRB	a_new_world	KUR	Prince-Bishopric of Courland
 KRN	a_new_world	CAR	Duchy of Carniola
 KTN	a_new_world	CRH	Duchy of Carinthia
@@ -3244,7 +3244,7 @@ HLR	league_of_cambrai	HRE	Holy Rome
 KLE	league_of_cambrai	KLE	County of Cleves
 KOL	league_of_cambrai	KOL	Prince-Archbishopric of Cologne
 LAU	league_of_cambrai	LAU_askanier	County of Saxe-Lauenburg
-LOR	league_of_cambrai	LOR	Duchy of Lorraine
+LOR	league_of_cambrai	LOR	County of Lorraine
 LUN	league_of_cambrai	LUN	County of Brunswick-Lüneburg
 MAG	league_of_cambrai	MAG	Prince-Archbishopric of Magdeburg
 MAI	league_of_cambrai	MAI	Prince-Archbishopric of Mainz
@@ -3944,7 +3944,7 @@ RUG	league_of_cambrai	RUG	County of Rügen
 CLI	league_of_cambrai	CLI_late	County of Cilli
 HRZ	league_of_cambrai	HUM	Duchy of Hum
 TNT	league_of_cambrai	TNT	Prince-Bishopric of Trent
-BRG	league_of_cambrai	BRG_julich	County of Berg
+BRG	league_of_cambrai	BRG	County of Berg
 MLH	league_of_cambrai	MUL	Republic of Mulhouse
 BAM	league_of_cambrai	BAM	Prince-Bishopric of Bamberg
 RUP	league_of_cambrai	RUP	County of Ruppin
@@ -4085,7 +4085,7 @@ GTN	league_of_cambrai	GGN	Principality of Göttingen
 GZR	league_of_cambrai	GAZ	Republic of Gazaria
 HOY	league_of_cambrai	HOY	County of Hoya
 JMT	league_of_cambrai	JMT	Duchy of Jämtland
-JUL	league_of_cambrai	JUL	County of Jülich
+JUL	league_of_cambrai	JUL_berg	County of Jülich
 KRB	league_of_cambrai	KUR	Prince-Bishopric of Courland
 KRN	league_of_cambrai	CAR	Duchy of Carniola
 KTN	league_of_cambrai	CRH	Duchy of Carinthia

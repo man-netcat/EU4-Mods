@@ -6,7 +6,7 @@ vassal = {
 	first = NOR
 	second = ORK
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1469.5.28
 }
 
 # Merseburg under Magdeburg
@@ -14,7 +14,7 @@ vassal = {
 	first = MAG
 	second = MRB
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1561.9.30
 }
 
 # Fulda under Wurzburg
@@ -22,15 +22,27 @@ vassal = {
 	first = WBG
 	second = FDA
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1803.4.27
 }
 
-# Verdun under Bar
+# Verdun under Bar. The dukes of Provence hold Bar until 1480, Lorraine inherits it in 1483.
+vassal = {
+	first = PRO
+	second = VDN
+	start_date = 1444.1.1
+	end_date = 1480.7.10
+}
 vassal = {
 	first = BAR
 	second = VDN
-	start_date = 1444.1.1
-	end_date = 1821.1.1
+	start_date = 1480.7.10
+	end_date = 1483.3.23
+}
+vassal = {
+	first = LOR
+	second = VDN
+	start_date = 1483.3.23
+	end_date = 1552.6.12
 }
 
 # Metz under Lorraine
@@ -38,7 +50,7 @@ vassal = {
 	first = LOR
 	second = MTZ
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1552.4.18
 }
 
 # St Gallen under Switzerland
@@ -46,7 +58,7 @@ vassal = {
 	first = SWI
 	second = STG
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1798.4.12
 }
 
 # Silesian duchies under Bohemia
@@ -74,7 +86,26 @@ vassal = {
 	first = BOH
 	second = SIL
 	start_date = 1444.1.1
-	end_date = 1526.8.29
+	end_date = 1469.5.3
+}
+# Matthias Corvinus, king of Bohemia, holds it until his death
+vassal = {
+	first = HUN
+	second = SIL
+	start_date = 1469.5.3
+	end_date = 1490.4.6
+}
+vassal = {
+	first = BOH
+	second = SIL
+	start_date = 1490.4.6
+	end_date = 1526.8.30
+}
+vassal = {
+	first = HAB
+	second = SIL
+	start_date = 1526.8.30
+	end_date = 1675.11.21
 }
 
 # Freising is independent with imperial immediacy
@@ -84,7 +115,7 @@ vassal = {
 	first = GEN
 	second = GZR
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1475.5.1
 }
 
 # Mecklenburg-Stargard (the junior branch) under Mecklenburg-Schwerin (the
@@ -94,7 +125,7 @@ union = {
 	first = MKL
 	second = MST
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1471.7.13
 }
 
 # Slavonia under Hungary. The king of Hungary held the crown of Slavonia as a
@@ -119,6 +150,19 @@ union = {
 	first = POR
 	second = ALV
 	start_date = 1444.1.1
+	end_date = 1580.8.26
+}
+# Philip II of Spain takes both crowns
+union = {
+	first = SPA
+	second = ALV
+	start_date = 1580.8.26
+	end_date = 1640.12.1
+}
+union = {
+	first = POR
+	second = ALV
+	start_date = 1640.12.1
 	end_date = 1779.1.1
 }
 
@@ -127,7 +171,20 @@ vassal = {
 	first = BOH
 	second = MVA
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1469.5.3
+}
+# Matthias Corvinus, king of Bohemia, holds it until his death
+vassal = {
+	first = HUN
+	second = MVA
+	start_date = 1469.5.3
+	end_date = 1490.4.6
+}
+vassal = {
+	first = BOH
+	second = MVA
+	start_date = 1490.4.6
+	end_date = 1526.8.30
 }
 
 # Lusatia under Bohemia (vassal, per EU5-1444 SOR fiefdom)
@@ -135,7 +192,20 @@ vassal = {
 	first = BOH
 	second = SOR
 	start_date = 1444.1.1
-	end_date = 1821.1.1
+	end_date = 1469.5.3
+}
+# Matthias Corvinus, king of Bohemia, holds it until his death
+vassal = {
+	first = HUN
+	second = SOR
+	start_date = 1469.5.3
+	end_date = 1490.4.6
+}
+vassal = {
+	first = BOH
+	second = SOR
+	start_date = 1490.4.6
+	end_date = 1526.8.30
 }
 
 # Anjou under France until the French succession in province 178
@@ -144,5 +214,61 @@ dependency = {
 	first = FRA
 	second = ANJ
 	start_date = 1444.1.1
-	end_date = 1480.1.1
+	end_date = 1480.7.10
+}
+
+# Berg under Juelich (vassal, per EU5-1444), until Cleves inherits both
+vassal = {
+	first = JUL
+	second = BRG
+	start_date = 1444.1.1
+	end_date = 1511.9.6
+}
+
+# Christopher III of Denmark is also duke of Palatinate-Neumarkt
+union = {
+	first = DAN
+	second = NMB
+	start_date = 1444.1.1
+	end_date = 1448.1.6
+}
+
+# Charles XI and XII of Sweden inherit Zweibrucken
+union = {
+	first = SWE
+	second = ZWE
+	start_date = 1681.4.11
+	end_date = 1718.12.11
+}
+
+# Kakheti between Persia and the Ottomans
+vassal = {
+	first = PER
+	second = KAK
+	start_date = 1555.5.29
+	end_date = 1578.9.10
+}
+vassal = {
+	first = TUR
+	second = KAK
+	start_date = 1578.9.10
+	end_date = 1612.11.20
+}
+vassal = {
+	first = PER
+	second = KAK
+	start_date = 1612.11.20
+	end_date = 1723.1.1
+}
+vassal = {
+	first = TUR
+	second = KAK
+	start_date = 1723.1.1
+	end_date = 1736.3.8
+}
+vassal = {
+	first = PER
+	second = KAK
+	start_date = 1736.3.8
+	end_date = 1747.6.20
 }

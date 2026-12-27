@@ -1,29 +1,10 @@
 bookmark	tag	what	cause
-rise_of_the_ottomans	GOT	name	start-up event flavor_got.1: the AI picks a monarchy, a republic or a pirate republic at random
-rise_of_the_ottomans	ANJ	flag	recorded before Anjou got its own Valois arms back (flag_exceptions.tsv); record again with capture_engine_log.sh
-fall_of_byzantium	ANJ	flag	recorded before Anjou got its own Valois arms back (flag_exceptions.tsv); record again with capture_engine_log.sh
+a_new_world	LOR	name	the game has moved the capital to Barrois (187), outside the HRE; it weighs province income, which the history lacks
+league_of_cambrai	LOR	name	the game has moved the capital to Barrois (187), outside the HRE; it weighs province income, which the history lacks
 eighty_years_war	LOR	name	the game has moved the capital to Barrois (187), outside the HRE; it weighs province income, which the history lacks
 thirty_years_war	LOR	name	the game has moved the capital to Barrois (187), outside the HRE; it weighs province income, which the history lacks
-spanish_succession	ENG	name	recorded before the companion mod ended the English republic in 1660; record again with capture_engine_log.sh
 spanish_succession	SHL	name	the game has moved the capital to 13, outside the HRE; it weighs province income, which the history lacks
 spanish_succession	SOF	name	no ruler in the history at this date: the game makes up a ruler and a government
 quadruple_alliance	SHL	name	the game has moved the capital to 13, outside the HRE; it weighs province income, which the history lacks
 quadruple_alliance	SOF	name	no ruler in the history at this date: the game makes up a ruler and a government
 revolutionary_france	FRA	name	the revolution starts on this very day: the engine still shows its cached title of a plain republic
-eighty_years_war	PLC	flag	recorded before elected kings got their arms on the flag; record again with capture_engine_log.sh
-thirty_years_war	PLC	flag	recorded before elected kings got their arms on the flag; record again with capture_engine_log.sh
-spanish_succession	PLC	flag	recorded before elected kings got their arms on the flag; record again with capture_engine_log.sh
-quadruple_alliance	PLC	flag	recorded before elected kings got their arms on the flag; record again with capture_engine_log.sh
-seven_years_war	PLC	flag	recorded before elected kings got their arms on the flag; record again with capture_engine_log.sh
-american_independence	PLC	flag	recorded before elected kings got their arms on the flag; record again with capture_engine_log.sh
-french_revolution	PLC	flag	recorded before elected kings got their arms on the flag; record again with capture_engine_log.sh
-revolutionary_france	PLC	flag	recorded before elected kings got their arms on the flag; record again with capture_engine_log.sh
-quadruple_alliance	GBR	flag	recorded before Nassau and Hanover got a shield on the royal arms; record again with capture_engine_log.sh
-seven_years_war	GBR	flag	recorded before Nassau and Hanover got a shield on the royal arms; record again with capture_engine_log.sh
-american_independence	GBR	flag	recorded before Nassau and Hanover got a shield on the royal arms; record again with capture_engine_log.sh
-french_revolution	GBR	flag	recorded before Nassau and Hanover got a shield on the royal arms; record again with capture_engine_log.sh
-revolutionary_france	GBR	flag	recorded before Nassau and Hanover got a shield on the royal arms; record again with capture_engine_log.sh
-rise_of_the_ottomans	NAX	flag	recorded before Naxos got the arms of the Crispo (tools/greece); record again with capture_engine_log.sh
-fall_of_byzantium	NAX	flag	recorded before Naxos got the arms of the Crispo (tools/greece); record again with capture_engine_log.sh
-a_new_world	NAX	flag	recorded before Naxos got the arms of the Crispo (tools/greece); record again with capture_engine_log.sh
-league_of_cambrai	NAX	flag	recorded before Naxos got the arms of the Crispo (tools/greece); record again with capture_engine_log.sh
