@@ -225,14 +225,6 @@ vassal = {
 	end_date = 1511.9.6
 }
 
-# Christopher III of Denmark is also duke of Palatinate-Neumarkt
-union = {
-	first = DAN
-	second = NMB
-	start_date = 1444.1.1
-	end_date = 1448.1.6
-}
-
 # Charles XI and XII of Sweden inherit Zweibrucken
 union = {
 	first = SWE

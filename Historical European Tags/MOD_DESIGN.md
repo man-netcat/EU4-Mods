@@ -155,9 +155,9 @@ The history files are kept right for every date up to 1821, not only for the sta
   the Czech and German Wikipedia lists. Opole and Ratibor go to Austria in 1532; the Piasts of Liegnitz
   go on as a vassal of Austria until 1675.
 - These were separate countries in 1444 and start on the map, independent unless noted: `HOY` (until 1582),
-  `GOR` (1500), `URW` (1482), `NMB` (1499; in union with Denmark until 1448, under Christopher III),
-  `ZWE` (1796; in union with Sweden 1681-1718), `PBH` (1444-1451 and 1457-1478) and `PST` (1459, with
+  `GOR` (1500), `URW` (1482), `ZWE` (1796; in union with Sweden 1681-1718), `PBH` (1444-1451 and 1457-1478) and `PST` (1459, with
   Stargard). `KAK` appears in 1466 and is a vassal of Persia or the Ottomans from 1555 to 1747.
+- `NMB` stays releasable: the town of Oberpfalz is Amberg, which was the Elector's own. Its lands lay around it.
 - `TCK`, `KZN`, `SYE` and `WRM` existed too, but stay releasable: the province that they are tied to is
   mostly the land of somebody else (Osnabrück, Koblenz, the Palatinate). `GTN` was governed by Calenberg.
   `DOR`, `OSL`, `KRB`, `REV` and the small Silesian duchies are releasable by choice.

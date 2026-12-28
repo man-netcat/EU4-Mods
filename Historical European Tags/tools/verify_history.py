@@ -36,7 +36,7 @@ CLAIMS = {
     (2447, "CIR"), (2447, "CRI"),  # EU4's own: Circassians and Tatars around Matrega
 }
 # Subjects that go on alone when their treaty ends.
-FREED = {"NMB", "ZWE", "KAK"}
+FREED = {"ZWE", "KAK"}
 RENAMED = {1104: {"culture", "religion", "capital", "trade_goods", "hre", "native_size", "native_ferocity", "native_hostileness"}, 1979: {"capital"}}
 RENAMED[1105] = RENAMED[1104]
 
