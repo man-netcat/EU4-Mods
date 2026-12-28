@@ -72,7 +72,7 @@ def country_names(report):
 def constructions(report):
     texts = [t for t in eu5_entries()[CONSTRUCTION] if not _own_construction(t.key)]
     return reachable(rules.construction_picks(eu5_entries()["country_flavor"]) +
-                     translated(texts, report, "construction"))
+                     rules.with_republics(translated(texts, report, "construction")))
 
 def eu5_titles(report):
     """EU5's titles in EU5's order, but Austria's archduchy first."""

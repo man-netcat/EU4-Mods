@@ -67,7 +67,7 @@ def _is_bishopric_beside_city(code, plain):
                and L.norm_name(L.eu5_loc().get(c)) == L.norm_name(plain) for c in cultures)
 
 def _special_name(tag, plain):
-    """(EU5 code, name): an EU5 name of this country that is neither its EU4
+    """(EU5 code, name, adjective): an EU5 name of this country that is neither its EU4
     name nor the name of a place."""
     bound, entry = bound_code(tag), entry_code(tag)
     if not bound and not entry:
@@ -82,11 +82,20 @@ def _special_name(tag, plain):
                 continue
             if code not in L.mod_loc() and code not in setup_country_info():
                 continue
-        name = L.eu5_loc().get(code) or L.eu5_loc().get(code.split("_")[0])
-        if name and L.norm_name(name) != L.norm_name(plain) and \
-                L.norm_name(name) not in L.eu5_place_names():
-            return code, name
+        # EU5-1444 calls the bishopric of Augsburg after its city; EU5's own
+        # name for it (Augusta Vindelicorum) still counts.
+        for loc in (L.eu5_loc(), L.eu5_loc_vanilla()):
+            for key in (code, code.split("_")[0]):
+                name = loc.get(key)
+                if name and L.norm_name(name) != L.norm_name(plain) and \
+                        L.norm_name(name) not in L.eu5_place_names():
+                    return key, name, loc.get(key + "_ADJ")
     return None
+
+def _plain_adjective(tag, code, plain):
+    """EU5's adjective when EU5 has the plain name too (Augsburger), else EU4's."""
+    same = L.norm_name(L.eu5_loc().get(code)) == L.norm_name(plain)
+    return (same and L.eu5_loc().get(code + "_ADJ")) or L.eu4_loc().get(tag + "_ADJ") or plain
 
 @functools.cache
 def conditional_names():
@@ -99,7 +108,7 @@ def conditional_names():
         found = _special_name(tag, plain)
         if not found:
             continue
-        code, name = found
+        code, name, adjective = found
         culture = _culture_in(name)
         if culture:
             condition = f"primary_culture = {culture}"
@@ -107,8 +116,6 @@ def conditional_names():
             condition = "OR = { " + " ".join(f"culture_group = {g}" for g in LATIN_GROUPS) + " }"
         else:
             continue
-        adjective = (L.eu5_loc().get(code + "_ADJ") or
-                     L.eu5_loc().get(code.split("_")[0] + "_ADJ") or plain)
-        out[tag] = ConditionalName(f"{tag}_{culture or 'ancient'}", name, adjective, condition,
-                                   plain, L.eu4_loc().get(tag + "_ADJ") or plain)
+        out[tag] = ConditionalName(f"{tag}_{culture or 'ancient'}", name, adjective or plain, condition,
+                                   plain, _plain_adjective(tag, code, plain))
     return out

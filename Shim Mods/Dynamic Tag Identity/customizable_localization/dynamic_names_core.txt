@@ -40,6 +40,22 @@ defined_text = {
 }
 
 defined_text = {
+	name = AUG
+
+	text = {
+		localisation_key = AUG_ancient
+		trigger = {
+		dti_latin_group_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = AUG_local
+	}
+
+}
+
+defined_text = {
 	name = BAL
 
 	text = {

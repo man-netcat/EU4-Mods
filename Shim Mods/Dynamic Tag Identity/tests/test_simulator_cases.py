@@ -834,6 +834,20 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertEqual(self.pick("AUG", rank=3),
                          ('AUG', 'King-Archbishopric of Augsburg'))
 
+    def test_AUG_latin_name_under_latin_cultures(self):
+        republic = dict(gov="republic", rank=3, reforms={"republic_mechanic", "oligarchy_reform"})
+        self.assertEqual(self.pick("AUG", culture="umbrian", culture_group="latin", **republic),
+                         ("AUG", "Most Serene Republic of Augusta Vindelicorum"))
+        self.assertNotIn("Vindelicorum", self.pick("AUG", **republic)[1])
+
+    def test_rank_3_republics_keep_their_name(self):
+        # The adjective is for the other empires.
+        for tag, name in (("VEN", "Venice"), ("FRA", "France"), ("POL", "Poland")):
+            title = self.pick(tag, gov="republic", rank=3, reforms={"republic_mechanic", "oligarchy_reform"})[1]
+            self.assertTrue(title.endswith(f"Republic of {name}"), title)
+        self.assertEqual(self.pick("FRA", rank=3)[1], "French Empire")
+        self.assertNotIn("of SPQR", self.pick("ROM", gov="republic", rank=3, reforms={"republic_mechanic"})[1])
+
     def test_bishoprics_of_one_rank_have_one_title(self):
         """Salzburg became an elector and was called King-Archbishopric beside
         Augsburg's Prince-Archbishopric. EU4 has no rank 0."""
@@ -992,7 +1006,7 @@ class TestConditionalPicks(unittest.TestCase):
     def test_identity_survives_a_graded_title(self):
         self.assertEqual(self.pick("FRI", rank=1)[1].count("Republic"), 1)
         for rank, name in ((1, "Most Serene Republic of Venice"), (2, "Most Serene Republic of Venice"),
-                           (3, "Venetian Most Serene Republic")):
+                           (3, "Most Serene Republic of Venice")):
             self.assertEqual(self.pick("VEN", rank=rank)[1], name)
         self.assertEqual(self.pick("TIM", rank=1, religion="sunni")[1], "Timurid Emirate")
         self.assertEqual(self.pick("TIM", rank=2, religion="sunni")[1], "Timurid Sultanate")

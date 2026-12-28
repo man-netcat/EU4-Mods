@@ -330,6 +330,14 @@ defined_text = {
 	}
 
 	text = {
+		localisation_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+		dti_imperial_republic_trigger = yes
+		NOT = { OR = { tag = ROM tag = SYN } }
+		}
+	}
+
+	text = {
 		localisation_key = country_name_construction_prefix_adjective_rank
 		trigger = {
 		OR = { AND = { government_rank = 3 NOT = { OR = { tag = GLH tag = GOL } } } AND = { tag = PLC dti_kingdom_rank_trigger = yes } AND = { dti_duchy_rank_trigger = yes government = republic primary_culture = frisian } AND = { tag = HSA government = republic } AND = { has_reform = monastic_order_reform government_rank = 1 dti_below_empire_trigger = yes NOT = { tag = KNI } } tag = TIM tag = CHG }

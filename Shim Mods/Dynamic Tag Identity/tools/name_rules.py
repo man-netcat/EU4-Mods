@@ -181,6 +181,16 @@ def construction_picks(eu5_flavour):
     ]
     return picks
 
+def with_republics(picks):
+    """EU5 puts the adjective before the title of every empire. A republic keeps
+    its name there: Most Serene Republic of Venice, not Venetian Most Serene
+    Republic (the user's choice). SPQR Res Publica and Synthetic Machine
+    Intelligence are whole names already."""
+    at = next(i for i, p in enumerate(picks) if p.key == f"{C}_prefix_adjective_rank"
+              and "government_rank = 3" in p.condition)
+    return [*picks[:at], Pick(f"{C}_prefix_rank_of_name", _lines(
+        "government = republic", exact_rank(3), "NOT = { OR = { tag = ROM tag = SYN } }")), *picks[at:]]
+
 def _horde_picks(eu5_flavour):
     """EU5's culture-specific horde words (Nogai Yurt) as name templates."""
     out = []
