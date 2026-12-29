@@ -55,7 +55,7 @@ class TestConditionalPicks(unittest.TestCase):
         self.assertIn("appanage_reform", ctx["reforms"])
         self.assertEqual(ctx["dynasty"], "de Valois-Anjou")
         self.assertEqual(ctx["rank"], 1)
-        self.assertEqual(self.pick("ANJ"), ("ANJ_valois", "Appanage of Anjou"))
+        self.assertEqual(self.pick("ANJ"), ("ANJ_rene", "Appanage of Anjou"))
 
     def test_elected_kings_of_poland(self):
         """The land decides the quarters, the king's house the shield."""

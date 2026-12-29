@@ -24,6 +24,7 @@ from typing import NamedTuple, Optional
 import coa_defs
 import colonial_flags
 import flag_rules as rules
+import anjou
 import greece
 import ruler_shields
 import shared_triggers
@@ -156,7 +157,7 @@ def main():
     report = []
     lists = flag_lists(report)
     entries = {tag: entry_texts(tag, lists.get(list_code(tag, lists), ())) for tag in sorted(TAG_INDEX)}
-    own = {**greece.FLAGS, **{tag: colonial_flags.by_government(tag) for tag in colonial_flags.GOVERNMENTS}}
+    own = {**greece.FLAGS, **anjou.FLAGS, **{tag: colonial_flags.by_government(tag) for tag in colonial_flags.GOVERNMENTS}}
     for tag, flags in own.items():
         entries[tag] = [(coa, Flag(coa, 0, condition)) for coa, condition in flags] + \
             (entries[tag] or [(tag, Flag(TAG_INDEX[tag]["defkey"], 0, ""))])

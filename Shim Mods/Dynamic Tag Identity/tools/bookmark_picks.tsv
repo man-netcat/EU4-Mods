@@ -126,7 +126,7 @@ NEV	rise_of_the_ottomans	NEV_Valois	Duchy of Nevers
 NRM	rise_of_the_ottomans	NRM	Appanage of Normandy
 ORL	rise_of_the_ottomans	ORL	Appanage of Orleans
 PIC	rise_of_the_ottomans	PIC	Duchy of Picardy
-PRO	rise_of_the_ottomans	PRO	Duchy of Provence
+PRO	rise_of_the_ottomans	ANJ_rene	Duchy of Provence
 SPI	rise_of_the_ottomans	SAR_piedmont	Kingdom of Sardinia-Piedmont
 TOU	rise_of_the_ottomans	TOU	Appanage of Toulouse
 BER	rise_of_the_ottomans	BER	Appanage of Berry
@@ -974,7 +974,7 @@ ROM	rise_of_the_ottomans	ROM	Roman Empire
 SYN	rise_of_the_ottomans	SYN	Synthetic Machine Intelligence
 ISR	rise_of_the_ottomans	ISR	Kingdom of Israel
 ALV	rise_of_the_ottomans	ALV	Kingdom of the Algarve
-ANJ	rise_of_the_ottomans	ANJ_valois	Appanage of Anjou
+ANJ	rise_of_the_ottomans	ANJ_rene	Appanage of Anjou
 ARS	rise_of_the_ottomans	BGP	Duchy of Arles
 BEL	rise_of_the_ottomans	BEL_brabant	Duchy of Belgium
 CIL	rise_of_the_ottomans	CIL_rampant	Kingdom of Cilicia
@@ -1157,7 +1157,7 @@ NEV	fall_of_byzantium	NEV_Valois	Duchy of Nevers
 NRM	fall_of_byzantium	NRM	Appanage of Normandy
 ORL	fall_of_byzantium	ORL_three_fleurs	Appanage of Orleans
 PIC	fall_of_byzantium	PIC	Duchy of Picardy
-PRO	fall_of_byzantium	PRO	Duchy of Provence
+PRO	fall_of_byzantium	PRO_rene	Duchy of Provence
 SPI	fall_of_byzantium	SAR_piedmont	Kingdom of Sardinia-Piedmont
 TOU	fall_of_byzantium	TOU	Appanage of Toulouse
 BER	fall_of_byzantium	BER_three_fleurs	Appanage of Berry
@@ -2005,7 +2005,7 @@ ROM	fall_of_byzantium	ROM	Roman Empire
 SYN	fall_of_byzantium	SYN	Synthetic Machine Intelligence
 ISR	fall_of_byzantium	ISR	Kingdom of Israel
 ALV	fall_of_byzantium	ALV	Kingdom of the Algarve
-ANJ	fall_of_byzantium	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	fall_of_byzantium	ANJ_rene	Appanage of Anjou
 ARS	fall_of_byzantium	BGP	Duchy of Arles
 BEL	fall_of_byzantium	BEL_brabant	Duchy of Belgium
 CIL	fall_of_byzantium	CIL_rampant	Kingdom of Cilicia
@@ -3036,7 +3036,7 @@ ROM	a_new_world	ROM	Roman Empire
 SYN	a_new_world	SYN	Synthetic Machine Intelligence
 ISR	a_new_world	ISR	Kingdom of Israel
 ALV	a_new_world	ALV	Kingdom of the Algarve
-ANJ	a_new_world	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	a_new_world	ANJ_rene	Appanage of Anjou
 ARS	a_new_world	BGP	Duchy of Arles
 BEL	a_new_world	BEL_brabant	Duchy of Belgium
 CIL	a_new_world	CIL_rampant	Kingdom of Cilicia
@@ -4067,7 +4067,7 @@ ROM	league_of_cambrai	ROM	Roman Empire
 SYN	league_of_cambrai	SYN	Synthetic Machine Intelligence
 ISR	league_of_cambrai	ISR	Kingdom of Israel
 ALV	league_of_cambrai	ALV	Kingdom of the Algarve
-ANJ	league_of_cambrai	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	league_of_cambrai	ANJ_rene	Appanage of Anjou
 ARS	league_of_cambrai	BGP	Duchy of Arles
 BEL	league_of_cambrai	BEL_brabant	Duchy of Belgium
 CIL	league_of_cambrai	CIL_rampant	Kingdom of Cilicia
@@ -5098,7 +5098,7 @@ ROM	eighty_years_war	ROM	Roman Empire
 SYN	eighty_years_war	SYN	Synthetic Machine Intelligence
 ISR	eighty_years_war	ISR	Kingdom of Israel
 ALV	eighty_years_war	ALV	Kingdom of the Algarve
-ANJ	eighty_years_war	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	eighty_years_war	ANJ_rene	Appanage of Anjou
 ARS	eighty_years_war	BGP	Duchy of Arles
 BEL	eighty_years_war	BEL_brabant	Duchy of Belgium
 CIL	eighty_years_war	CIL_rampant	Kingdom of Cilicia
@@ -6129,7 +6129,7 @@ ROM	thirty_years_war	ROM	Roman Empire
 SYN	thirty_years_war	SYN	Synthetic Machine Intelligence
 ISR	thirty_years_war	ISR	Kingdom of Israel
 ALV	thirty_years_war	ALV	Kingdom of the Algarve
-ANJ	thirty_years_war	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	thirty_years_war	ANJ_rene	Appanage of Anjou
 ARS	thirty_years_war	BGP	Duchy of Arles
 BEL	thirty_years_war	BEL_brabant	Duchy of Belgium
 CIL	thirty_years_war	CIL_rampant	Kingdom of Cilicia
@@ -7160,7 +7160,7 @@ ROM	spanish_succession	ROM	Roman Empire
 SYN	spanish_succession	SYN	Synthetic Machine Intelligence
 ISR	spanish_succession	ISR	Kingdom of Israel
 ALV	spanish_succession	ALV	Kingdom of the Algarve
-ANJ	spanish_succession	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	spanish_succession	ANJ_rene	Appanage of Anjou
 ARS	spanish_succession	BGP	Duchy of Arles
 BEL	spanish_succession	BEL_brabant	Duchy of Belgium
 CIL	spanish_succession	CIL_rampant	Kingdom of Cilicia
@@ -8191,7 +8191,7 @@ ROM	quadruple_alliance	ROM	Roman Empire
 SYN	quadruple_alliance	SYN	Synthetic Machine Intelligence
 ISR	quadruple_alliance	ISR	Kingdom of Israel
 ALV	quadruple_alliance	ALV	Kingdom of the Algarve
-ANJ	quadruple_alliance	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	quadruple_alliance	ANJ_rene	Appanage of Anjou
 ARS	quadruple_alliance	BGP	Duchy of Arles
 BEL	quadruple_alliance	BEL_brabant	Duchy of Belgium
 CIL	quadruple_alliance	CIL_rampant	Kingdom of Cilicia
@@ -9222,7 +9222,7 @@ ROM	seven_years_war	ROM	Roman Empire
 SYN	seven_years_war	SYN	Synthetic Machine Intelligence
 ISR	seven_years_war	ISR	Kingdom of Israel
 ALV	seven_years_war	ALV	Kingdom of the Algarve
-ANJ	seven_years_war	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	seven_years_war	ANJ_rene	Appanage of Anjou
 ARS	seven_years_war	BGP	Duchy of Arles
 BEL	seven_years_war	BEL_brabant	Duchy of Belgium
 CIL	seven_years_war	CIL_rampant	Kingdom of Cilicia
@@ -10253,7 +10253,7 @@ ROM	american_independence	ROM	Roman Empire
 SYN	american_independence	SYN	Synthetic Machine Intelligence
 ISR	american_independence	ISR	Kingdom of Israel
 ALV	american_independence	ALV	Kingdom of the Algarve
-ANJ	american_independence	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	american_independence	ANJ_rene	Appanage of Anjou
 ARS	american_independence	BGP	Duchy of Arles
 BEL	american_independence	BEL_brabant	Duchy of Belgium
 CIL	american_independence	CIL_rampant	Kingdom of Cilicia
@@ -11284,7 +11284,7 @@ ROM	french_revolution	ROM	Roman Empire
 SYN	french_revolution	SYN	Synthetic Machine Intelligence
 ISR	french_revolution	ISR	Kingdom of Israel
 ALV	french_revolution	ALV	Kingdom of the Algarve
-ANJ	french_revolution	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	french_revolution	ANJ_rene	Appanage of Anjou
 ARS	french_revolution	BGP	Duchy of Arles
 BEL	french_revolution	BEL_brabant	Duchy of Belgium
 CIL	french_revolution	CIL_rampant	Kingdom of Cilicia
@@ -12315,7 +12315,7 @@ ROM	revolutionary_france	ROM	Roman Empire
 SYN	revolutionary_france	SYN	Synthetic Machine Intelligence
 ISR	revolutionary_france	ISR	Kingdom of Israel
 ALV	revolutionary_france	ALV	Kingdom of the Algarve
-ANJ	revolutionary_france	ANJ_valois_three_fleurs	Appanage of Anjou
+ANJ	revolutionary_france	ANJ_rene	Appanage of Anjou
 ARS	revolutionary_france	BGP	Duchy of Arles
 BEL	revolutionary_france	BEL_brabant	Duchy of Belgium
 CIL	revolutionary_france	CIL_rampant	Kingdom of Cilicia

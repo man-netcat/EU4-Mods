@@ -1,0 +1,693 @@
+# Flags of Anjou and Provence, in EU5's coat of arms script. The conditions are in tools/anjou/__init__.py.
+# All emblems are EU5's. Each sub_ANJ_* is one field of the arms, drawn for the shape it has there,
+# so that no lily or cross is squeezed.
+
+# Fields of King Rene, square
+sub_ANJ_square_hungary = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_barry_08.dds"
+		color1 = "red"
+		color2 = "white"
+	}
+}
+
+# Anjou-Naples
+sub_ANJ_square_naples = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1.5 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_label_03_shield.dds"
+		color1 = "red_secondary"
+		color2 = "red_secondary"
+		instance = { position = { 0.5 0.55 } scale = { 1.68 1.12 } }
+	}
+}
+
+# Jerusalem
+sub_ANJ_square_jerusalem = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_cross_jerusalem.dds"
+		color1 = "yellow_mid"
+		color2 = "yellow_mid"
+		instance = { position = { 0.5 0.5 } scale = { 1.53 1.02 } }
+	}
+}
+
+# Valois-Anjou
+sub_ANJ_square_anjou = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1.5 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red_secondary"
+		color2 = "red_secondary"
+		instance = { position = { 0.5 0.055 } scale = { 1 0.11 } }
+		instance = { position = { 0.5 0.945 } scale = { 1 0.11 } }
+		instance = { position = { 0.055 0.5 } scale = { 0.11 1 } }
+		instance = { position = { 0.945 0.5 } scale = { 0.11 1 } }
+	}
+}
+
+# Bar
+sub_ANJ_square_bar = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_cross_crosslet_fitchy.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.1 0.16 } scale = { 0.36 0.24 } }
+		instance = { position = { 0.5 0.14 } scale = { 0.36 0.24 } }
+		instance = { position = { 0.9 0.16 } scale = { 0.36 0.24 } }
+		instance = { position = { 0.1 0.5 } scale = { 0.36 0.24 } }
+		instance = { position = { 0.9 0.5 } scale = { 0.36 0.24 } }
+		instance = { position = { 0.5 0.62 } scale = { 0.36 0.24 } }
+		instance = { position = { 0.14 0.86 } scale = { 0.36 0.24 } }
+		instance = { position = { 0.5 0.9 } scale = { 0.36 0.24 } }
+		instance = { position = { 0.86 0.86 } scale = { 0.36 0.24 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_barbels_addorsed_shield.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "blue"
+		instance = { position = { 0.5 0.57 } scale = { 1.29 0.86 } }
+	}
+}
+
+# Lorraine
+sub_ANJ_square_lorraine = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_bend_lorraine_shield.dds"
+		color1 = "red"
+		color2 = "white"
+		instance = { position = { 0.42 0.5 } scale = { 1.65 1.1 } }
+	}
+}
+
+# Fields of Louis II, a third of the flag
+sub_ANJ_third_jerusalem = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_cross_jerusalem_long.dds"
+		color1 = "yellow_mid"
+		color2 = "yellow_mid"
+		instance = { position = { 0.5 0.5 } scale = { 2.7 0.9 } }
+	}
+}
+
+# Anjou-Naples
+sub_ANJ_third_naples = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 3 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_label_03_shield.dds"
+		color1 = "red_secondary"
+		color2 = "red_secondary"
+		instance = { position = { 0.5 0.38 } scale = { 1.86 0.62 } }
+	}
+}
+
+# Valois-Anjou
+sub_ANJ_third_anjou = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 3 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red_secondary"
+		color2 = "red_secondary"
+		instance = { position = { 0.5 0.03 } scale = { 1 0.06 } }
+		instance = { position = { 0.5 0.97 } scale = { 1 0.06 } }
+		instance = { position = { 0.06 0.5 } scale = { 0.12 1 } }
+		instance = { position = { 0.94 0.5 } scale = { 0.12 1 } }
+	}
+}
+
+# Fields of Charles I, half of the flag
+sub_ANJ_half_jerusalem = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_cross_jerusalem.dds"
+		color1 = "yellow_mid"
+		color2 = "yellow_mid"
+		instance = { position = { 0.5 0.5 } scale = { 1.66 0.83 } }
+	}
+}
+
+# Anjou-Naples
+sub_ANJ_half_naples = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 2 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_label_03_shield.dds"
+		color1 = "red_secondary"
+		color2 = "red_secondary"
+		instance = { position = { 0.5 0.5 } scale = { 2 1 } }
+	}
+}
+
+# Fields of the counts of Provence, a quarter of the flag
+sub_ANJ_quarter_aragon = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_pales_04.dds"
+		color1 = "red"
+		color2 = "red"
+	}
+}
+
+# Anjou-Naples
+sub_ANJ_quarter_naples = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_label_03_shield.dds"
+		color1 = "red_secondary"
+		color2 = "red_secondary"
+		instance = { position = { 0.5 0.62 } scale = { 1.3 1.3 } }
+	}
+}
+
+# The arms of King Rene from 1443 to 1453: Hungary, Naples and Jerusalem over Anjou, Bar and
+# Lorraine, with a shield of Aragon
+ANJ_rene = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	sub = {
+		parent = "sub_ANJ_square_hungary"
+		instance = { offset = { 0 0 } scale = { 0.3334 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_square_naples"
+		instance = { offset = { 0.3333 0 } scale = { 0.3334 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_square_jerusalem"
+		instance = { offset = { 0.6667 0 } scale = { 0.3334 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_square_anjou"
+		instance = { offset = { 0 0.5 } scale = { 0.3334 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_square_bar"
+		instance = { offset = { 0.3333 0.5 } scale = { 0.3334 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_square_lorraine"
+		instance = { offset = { 0.6667 0.5 } scale = { 0.3334 0.5 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.012 } }
+		instance = { position = { 0.333333 0.5 } scale = { 0.008 1 } }
+		instance = { position = { 0.666667 0.5 } scale = { 0.008 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_shield_accolade_wide_paly.dds"
+		color1 = "yellow"
+		color2 = "black"
+		color3 = "red"
+		instance = { position = { 0.5 0.41 } scale = { 0.42 0.42 } }
+	}
+}
+
+# The arms of Louis II and Louis III: Jerusalem, Naples and Anjou
+ANJ_naples = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	sub = {
+		parent = "sub_ANJ_third_jerusalem"
+		instance = { offset = { 0 0 } scale = { 0.3334 1 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_third_naples"
+		instance = { offset = { 0.3333 0 } scale = { 0.3334 1 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_third_anjou"
+		instance = { offset = { 0.6667 0 } scale = { 0.3334 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.333333 0.5 } scale = { 0.008 1 } }
+		instance = { position = { 0.666667 0.5 } scale = { 0.008 1 } }
+	}
+}
+
+# The lions on the shield that Henry I of England gave to Geoffrey Plantagenet in 1128
+ANJ_plantagenet = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_lion_rampant_random_small.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "blue"
+		instance = { position = { 0.21 0.2 } scale = { 0.365 0.365 } }
+		instance = { position = { 0.5 0.2 } scale = { 0.365 0.365 } }
+		instance = { position = { 0.79 0.2 } scale = { 0.365 0.365 } }
+		instance = { position = { 0.355 0.5 } scale = { 0.365 0.365 } }
+		instance = { position = { 0.645 0.5 } scale = { 0.365 0.365 } }
+		instance = { position = { 0.5 0.8 } scale = { 0.365 0.365 } }
+	}
+}
+
+# Aragon and Anjou quartered: Raymond Berengar, count of Provence, son of Charles II of Naples
+ANJ_aragon = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	sub = {
+		parent = "sub_ANJ_quarter_aragon"
+		instance = { offset = { 0 0 } scale = { 0.5 0.5 } }
+		instance = { offset = { 0.5 0.5 } scale = { 0.5 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_quarter_naples"
+		instance = { offset = { 0.5 0 } scale = { 0.5 0.5 } }
+		instance = { offset = { 0 0.5 } scale = { 0.5 0.5 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.012 } }
+		instance = { position = { 0.5 0.5 } scale = { 0.008 1 } }
+	}
+}
+
+# France modern with a red border: the arms of the last dukes, from Henry of Valois to Philip of Bourbon
+ANJ_bourbon = {
+	sub = {
+		parent = "VLS_three_fleurs"
+		instance = { offset = { 0 0 } scale = { 1 1 } }
+	}
+}
+
+# The arms of Charles I, king of Jerusalem from 1277
+ANJ_jerusalem = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	sub = {
+		parent = "sub_ANJ_half_jerusalem"
+		instance = { offset = { 0 0 } scale = { 0.5 1 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_half_naples"
+		instance = { offset = { 0.5 0 } scale = { 0.5 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 0.008 1 } }
+	}
+}
+
+# Fields of the dukes of Lorraine, a quarter of the width
+sub_ANJ_narrow_hungary = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_barry_08.dds"
+		color1 = "red"
+		color2 = "white"
+	}
+}
+
+# Anjou-Naples
+sub_ANJ_narrow_naples = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 2 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_label_03_shield.dds"
+		color1 = "red_secondary"
+		color2 = "red_secondary"
+		instance = { position = { 0.5 0.45 } scale = { 1.7 0.85 } }
+	}
+}
+
+# Jerusalem
+sub_ANJ_narrow_jerusalem = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_cross_jerusalem.dds"
+		color1 = "yellow_mid"
+		color2 = "yellow_mid"
+		instance = { position = { 0.5 0.5 } scale = { 1.66 0.83 } }
+	}
+}
+
+# Aragon
+sub_ANJ_narrow_aragon = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_pales_04.dds"
+		color1 = "red"
+		color2 = "red"
+	}
+}
+
+# Valois-Anjou
+sub_ANJ_narrow_anjou = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_semy_fleur_de_lis.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 2 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red_secondary"
+		color2 = "red_secondary"
+		instance = { position = { 0.5 0.05 } scale = { 1 0.1 } }
+		instance = { position = { 0.5 0.95 } scale = { 1 0.1 } }
+		instance = { position = { 0.065 0.5 } scale = { 0.13 1 } }
+		instance = { position = { 0.935 0.5 } scale = { 0.13 1 } }
+	}
+}
+
+# Guelders, its lion turned to that of Juelich
+sub_ANJ_narrow_guelders = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_lion_rampant_queue_forchee_shield.dds"
+		color1 = "yellow"
+		color2 = "red_secondary"
+		color3 = "blue"
+		instance = { position = { 0.5 0.56 } scale = { -1.64 0.82 } }
+	}
+}
+
+# Juelich
+sub_ANJ_narrow_juelich = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_lion_rampant_shield.dds"
+		color1 = "black"
+		color2 = "red_secondary"
+		color3 = "white"
+		instance = { position = { 0.5 0.56 } scale = { 1.64 0.82 } }
+	}
+}
+
+# Bar
+sub_ANJ_narrow_bar = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_cross_crosslet_fitchy.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.14 0.12 } scale = { 0.4 0.2 } }
+		instance = { position = { 0.5 0.12 } scale = { 0.4 0.2 } }
+		instance = { position = { 0.86 0.12 } scale = { 0.4 0.2 } }
+		instance = { position = { 0.12 0.86 } scale = { 0.4 0.2 } }
+		instance = { position = { 0.5 0.86 } scale = { 0.4 0.2 } }
+		instance = { position = { 0.88 0.86 } scale = { 0.4 0.2 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_barbels_addorsed_shield.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1.7 0.85 } }
+	}
+}
+
+# England, half of the flag
+sub_PRO_half_england = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_lion_passant_guardant_wide.dds"
+		color1 = "yellow"
+		color2 = "blue"
+		color3 = "blue"
+		instance = { position = { 0.5 0.18 } scale = { 0.78 0.39 } }
+		instance = { position = { 0.5 0.5 } scale = { 0.78 0.39 } }
+		instance = { position = { 0.5 0.82 } scale = { 0.78 0.39 } }
+	}
+}
+
+# Provence
+sub_PRO_half_provence = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_pales_04.dds"
+		color1 = "red"
+		color2 = "red"
+	}
+}
+
+# The arms of King Rene from 1453, when Lorraine went to his son: Hungary, Naples and Jerusalem
+# over Bar and Anjou
+PRO_rene = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	sub = {
+		parent = "sub_ANJ_square_hungary"
+		instance = { offset = { 0 0 } scale = { 0.3334 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_square_naples"
+		instance = { offset = { 0.3333 0 } scale = { 0.3334 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_square_jerusalem"
+		instance = { offset = { 0.6667 0 } scale = { 0.3334 0.5 } }
+	}
+
+	sub = {
+		parent = "BAR"
+		instance = { offset = { 0 0.5 } scale = { 0.5 0.5 } }
+	}
+
+	sub = {
+		parent = "VLS"
+		instance = { offset = { 0.5 0.5 } scale = { 0.5 0.5 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.012 } }
+		instance = { position = { 0.333333 0.25 } scale = { 0.008 0.5 } }
+		instance = { position = { 0.666667 0.25 } scale = { 0.008 0.5 } }
+		instance = { position = { 0.5 0.75 } scale = { 0.008 0.5 } }
+	}
+}
+
+# The arms of the dukes of Lorraine, heirs of Rene who claimed Provence: Hungary, Naples, Jerusalem
+# and Aragon over Anjou, Guelders, Juelich and Bar, with the shield of Lorraine
+PRO_lorraine = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	sub = {
+		parent = "sub_ANJ_narrow_hungary"
+		instance = { offset = { 0 0 } scale = { 0.25 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_narrow_naples"
+		instance = { offset = { 0.25 0 } scale = { 0.25 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_narrow_jerusalem"
+		instance = { offset = { 0.5 0 } scale = { 0.25 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_narrow_aragon"
+		instance = { offset = { 0.75 0 } scale = { 0.25 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_narrow_anjou"
+		instance = { offset = { 0 0.5 } scale = { 0.25 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_narrow_guelders"
+		instance = { offset = { 0.25 0.5 } scale = { 0.25 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_narrow_juelich"
+		instance = { offset = { 0.5 0.5 } scale = { 0.25 0.5 } }
+	}
+
+	sub = {
+		parent = "sub_ANJ_narrow_bar"
+		instance = { offset = { 0.75 0.5 } scale = { 0.25 0.5 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1 0.012 } }
+		instance = { position = { 0.25 0.5 } scale = { 0.008 1 } }
+		instance = { position = { 0.5 0.5 } scale = { 0.008 1 } }
+		instance = { position = { 0.75 0.5 } scale = { 0.008 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_escutcheon_fess.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "black"
+		instance = { position = { 0.5 0.42 } scale = { 0.36 0.36 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_escutcheon_lorraine_rene.dds"
+		color1 = "red_secondary"
+		color2 = "white"
+		color3 = "black"
+		instance = { position = { 0.5 0.42 } scale = { 0.36 0.36 } }
+	}
+}
+
+# The arms of Eleanor of Provence, queen of Henry III of England
+PRO_england = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+
+	sub = {
+		parent = "sub_PRO_half_england"
+		instance = { offset = { 0 0 } scale = { 0.5 1 } }
+	}
+
+	sub = {
+		parent = "sub_PRO_half_provence"
+		instance = { offset = { 0.5 0 } scale = { 0.5 1 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 0.008 1 } }
+	}
+}

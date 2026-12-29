@@ -123,6 +123,50 @@ defined_text = {
 	name = flag_ANJ
 
 	text = {
+		localisation_key = ANJ_plantagenet
+		trigger = {
+		OR = { overlord = { tag = ENG } overlord = { tag = GBR } dti_plantagenet_trigger = yes dti_york_dynasty_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_aragon
+		trigger = {
+		OR = { overlord = { tag = ARA } dti_aragon_dynasty_trigger = yes }
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_bourbon
+		trigger = {
+		dti_bourbon_dynasty_trigger = yes
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_rene
+		trigger = {
+		dti_valois_anjou_houses_trigger = yes
+		OR = { has_ruler = "Rene" has_ruler = "Rene I" has_ruler = "René" has_ruler = "René I" }
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_naples
+		trigger = {
+		dti_valois_anjou_houses_trigger = yes
+		dti_owns_or_subject_owns_trigger = { province = 121 }
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_jerusalem
+		trigger = {
+		dti_owns_or_subject_owns_trigger = { province = 379 }
+		}
+	}
+
+	text = {
 		localisation_key = ANJ_valois_three_fleurs
 		trigger = {
 		dti_valois_anjou_houses_trigger = yes
@@ -1544,7 +1588,7 @@ defined_text = {
 		localisation_key = ENG_yorkist
 		trigger = {
 		government = monarchy
-		dynasty = "York"
+		dti_york_dynasty_trigger = yes
 		}
 	}
 
@@ -13571,6 +13615,46 @@ defined_text = {
 
 defined_text = {
 	name = flag_PRO
+
+	text = {
+		localisation_key = PRO_england
+		trigger = {
+		NOT = { government = republic }
+		OR = { overlord = { tag = ENG } overlord = { tag = GBR } }
+		}
+	}
+
+	text = {
+		localisation_key = PRO_lorraine
+		trigger = {
+		OR = { dynasty = "de Lorraine" dynasty = "de Vaudémont" }
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_rene
+		trigger = {
+		dti_valois_anjou_houses_trigger = yes
+		OR = { has_ruler = "Rene" has_ruler = "Rene I" has_ruler = "René" has_ruler = "René I" }
+		dti_owns_or_subject_owns_trigger = { province = 189 }
+		}
+	}
+
+	text = {
+		localisation_key = PRO_rene
+		trigger = {
+		dti_valois_anjou_houses_trigger = yes
+		OR = { has_ruler = "Rene" has_ruler = "Rene I" has_ruler = "René" has_ruler = "René I" }
+		}
+	}
+
+	text = {
+		localisation_key = ANJ_naples
+		trigger = {
+		dti_valois_anjou_houses_trigger = yes
+		dti_owns_or_subject_owns_trigger = { province = 121 }
+		}
+	}
 
 	text = {
 		localisation_key = PRO_republic

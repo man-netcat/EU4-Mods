@@ -4,6 +4,7 @@ import ast, colorsys, functools, glob, operator, os, re
 import numpy as np
 
 import colonial_flags
+import anjou
 import greece
 import modpaths
 import ruler_shields
@@ -79,7 +80,7 @@ def load_defs():
         origin = "1444" if path.startswith(MOD) else "vanilla"
         out.update((name, (body, variables, origin)) for name, body in blocks(text))
     out.update((name, (body, {}, "own")) for name, body in blocks(ruler_shields.scripts()[ruler_shields.COATS]))
-    out.update((name, (body, {}, "own")) for name, body in blocks(colonial_flags.arms() + "\n" + greece.arms()))
+    out.update((name, (body, {}, "own")) for name, body in blocks("\n".join((colonial_flags.arms(), greece.arms(), anjou.arms()))))
     # Flag lists sometimes spell a coa with other capitals. Exact matches win,
     # and an ambiguous spelling stays unknown.
     folded = {}

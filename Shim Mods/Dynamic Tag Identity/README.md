@@ -189,6 +189,8 @@ python3 tools/check_generated.py && python3 tools/golden.py
 - Athens, Epirus and Naxos have more flags in this mod than in EU5 (a Greek, a republican or an
   Orthodox Athens, both as subjects): `greece/` has the conditions and the name of
   Mount Athos, `greece/arms.txt` the arms and what of them is historical.
+- Anjou and Provence have more flags in this mod than in EU5 (King René's, one with Naples,
+  English ones): `anjou/` has the conditions and the arms. Both show René's from the start.
 - What EU5 draws at runtime from templates (colonial ensigns, pirates) has no
   file and is not ported. `tools/port_report.txt` lists other arms and
   conditions that EU4 cannot express.
@@ -283,7 +285,7 @@ square flag cells).
 | Game data | `eu4_data.py`, `eu5_data.py`, `localisation.py`, `places.py`, `parse_eu5.py`, `modpaths.py` |
 | EU5 conditions to EU4 | `trigger_translator.py`, `eu5_vocabulary.py`, `shared_triggers.py` |
 | Names | `port_eu5_names.py`, `name_sources.py`, `name_entries.py`, `name_rules.py`, `conditional_names.py`, `name_loc.py`, `name_blocks.py`, `make_eu5_base_names.py` |
-| Flags | `polish_kings.py`, `british_kings.py` (which houses and lands), `ruler_shields.py` (their shields), `colonial_flags.py` (colonies), `greece/`, `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
+| Flags | `polish_kings.py`, `british_kings.py` (which houses and lands), `ruler_shields.py` (their shields), `colonial_flags.py` (colonies), `greece/`, `anjou/`, `port_eu5_flags.py`, `flag_rules.py`, `flag_exceptions.tsv`, `build_flag_tgas.py`, `coa_defs.py` (definitions), `coa_templates.py` (arms that EU5 makes up), `eu5_countries.py` (EU5's triggers for them), `coa_compose.py` (painting) |
 | Ranks, read by the shim | `make_setup_ranks.py`, `make_eu4_ranks.py` (from a `DYN_RANK_DUMP` log) |
 | Simulator | `eu4_state.py` (history files), `trigger_eval.py` (conditions), `simulator.py` (the shim's steps) |
 | Checks | `check_generated.py`, `golden.py`, `verify_names.py`, `audit_all_tags.py`, `audit_dynasties.py`, `capture_engine_log.sh`, `verify_all_tags.py` (against the game), `uncertain_picks.py` |

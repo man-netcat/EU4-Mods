@@ -366,8 +366,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('ENG_quarterly_france_ancient', self.defs)
 
     def test_ANJ_1444_start(self):
-        self.assertEqual(self.picks.get("ANJ"), ('ANJ_valois', 'Appanage of Anjou'))
-        self.assertIn('ANJ_valois', self.defs)
+        self.assertEqual(self.picks.get("ANJ"), ('ANJ_rene', 'Appanage of Anjou'))
+        self.assertIn('ANJ_rene', self.defs)
 
     def test_AVI_1444_start(self):
         self.assertEqual(self.picks.get('AVI'), ('VNS', 'Prince-Bishopric of Venaissin'))
@@ -3108,8 +3108,8 @@ class TestEveryTag1444Start(unittest.TestCase):
         self.assertIn('PRM', self.defs)
 
     def test_PRO_1444_start(self):
-        self.assertEqual(self.picks.get("PRO"), ('PRO', 'Duchy of Provence'))
-        self.assertIn('PRO', self.defs)
+        self.assertEqual(self.picks.get("PRO"), ('ANJ_rene', 'Duchy of Provence'))
+        self.assertIn('ANJ_rene', self.defs)
 
     def test_PRU_1444_start(self):
         self.assertEqual(self.picks.get("PRU"), ('PRU', 'Kingdom of Prussia'))
